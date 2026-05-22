@@ -510,13 +510,18 @@
     pointer-events: auto;
     flex: 0 0 auto;
   }
-  /* Trade-stats absorbs the remaining vertical space so an oversized
-     HUD doesn't push welfare off the bottom — it just makes the
-     middle scroll. */
+  /* Trade-stats sizes to its content; welfare anchors to the bottom
+     of the stack so leftover vertical space sits as a transparent
+     gap between the two rather than as cream fill below the trades
+     content. At short viewports, trade-stats still shrinks and
+     scrolls internally so it can't push welfare off the bottom. */
   #right-stack > #trade-stats-panel {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-height: 0;
     overflow-y: auto;
+  }
+  #right-stack > #welfare-panel {
+    margin-top: auto;
   }
 
   /* HUD readout — top-right under the control bar. Geometry and
@@ -1430,7 +1435,7 @@
   </div>
 
   <div id="levers-pending-row" style="display:none">
-    <span id="levers-pending-text">structural changes queued — click Restart</span>
+    <span id="levers-pending-text">structural changes queued — click Reset</span>
   </div>
   <!-- Plan §G.1 — restart preview. Visible only when there are
        pending structural changes. The numbers project what the
