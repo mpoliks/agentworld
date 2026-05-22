@@ -53,48 +53,103 @@
   #status[data-kind="error"]     { color: var(--red); }
   #status[data-kind="cancelled"] { color: var(--text-3); }
 
-  /* Init loader. Centered card with a thick progress bar and a
-     label that names the current phase — visible enough that a 5–7
-     sec substrate build at the 2× / 4× scaling doesn't read as
-     "the page is broken." Fades out once the first cast snapshot
-     arrives. */
+  /* Init loader / splash. Full-bleed opaque cream surface that hides
+     the page entirely during init so the user never sees the half-
+     built sphere flash before it stabilises. Centred wordmark sits
+     above a thin progress track with a phase-label below. Fades out
+     once the first cast snapshot arrives. */
   #loader {
     position: fixed;
     inset: 0;
     z-index: 100;
-    pointer-events: none;
+    pointer-events: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    background: rgba(245, 240, 230, 0.55);
-    transition: opacity 700ms ease-out;
+    gap: 28px;
+    background: #f0eee6;
+    transition: opacity 900ms ease-out, background 900ms ease-out;
   }
   #loader[data-done="1"] {
     opacity: 0;
-    background: rgba(245, 240, 230, 0);
+    pointer-events: none;
+  }
+  #loader-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    /* Subtle entrance: text rises 8px and fades in over the first
+       beat. The animation runs once on mount; data-done fades the
+       whole layer. */
+    animation: loader-rise 1100ms cubic-bezier(0.16, 0.84, 0.32, 1) both;
+  }
+  @keyframes loader-rise {
+    0%   { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  #loader-wordmark {
+    font-family: var(--serif);
+    font-size: 78px;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    color: rgba(26, 20, 18, 0.94);
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  /* The α (alpha) glyph carried in its own span so the warm accent
+     can highlight it while the wordmark stays in the dominant dark
+     ink. Slightly larger optical size and a subtle italic so it
+     reads as a mathematical symbol rather than a Latin letter. */
+  #loader-wordmark .alpha {
+    font-style: italic;
+    color: rgba(184, 154, 85, 0.95);   /* --accent, gold */
+    font-size: 92px;
+    line-height: 1;
+    margin-right: 4px;
+  }
+  #loader-wordmark .engine {
+    font-family: var(--mono);
+    font-size: 38px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(26, 20, 18, 0.88);
+    padding-bottom: 6px;            /* baseline-align with the α */
+  }
+  #loader-tagline {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: rgba(26, 20, 18, 0.55);
+  }
+  /* Thin hairline above the progress bar acts as a visual rest
+     between the wordmark band and the loading track. */
+  #loader-rule {
+    width: 64px;
+    height: 1px;
+    background: rgba(26, 20, 18, 0.18);
   }
   #loader-track {
-    width: 280px;
-    height: 10px;
-    background: rgba(158, 152, 140, 0.35);
-    border: 1px solid rgba(26, 20, 18, 0.20);
-    border-radius: 2px;
+    width: 320px;
+    height: 2px;
+    background: rgba(26, 20, 18, 0.10);
     overflow: hidden;
   }
   #loader-fill {
     height: 100%;
     width: 0%;
-    background: rgb(26, 20, 18);
-    transition: width 220ms ease-out;
+    background: rgba(26, 20, 18, 0.85);
+    transition: width 260ms ease-out;
   }
   #loader-label {
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.20em;
+    font-size: 10px;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: rgba(26, 20, 18, 0.75);
+    color: rgba(26, 20, 18, 0.55);
   }
 
   /* Layer-toggle panel. Lives in the bottom-left, matches the
@@ -428,10 +483,47 @@
     cursor: not-allowed;
   }
 
+  /* Right-column flex stack. The three right-edge panels (HUD,
+     trade-stats, welfare) are rehomed into this container at init
+     time by _initRightStack() in scene.js. The container fills the
+     vertical band between the control bar and the bottom edge so
+     the panels can never collide at short viewports — trade-stats
+     takes whatever space remains between the auto-sized HUD and the
+     auto-sized welfare panel, scrolling internally if it has to.
+     Pointer events are reactivated per child so the empty gaps
+     between panels stay click-through to the sphere. */
+  #right-stack {
+    position: fixed;
+    top: 96px;
+    right: 18px;
+    bottom: 14px;
+    width: 240px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+  }
+  #right-stack > * {
+    position: static !important;
+    inset: auto !important;
+    pointer-events: auto;
+    flex: 0 0 auto;
+  }
+  /* Trade-stats absorbs the remaining vertical space so an oversized
+     HUD doesn't push welfare off the bottom — it just makes the
+     middle scroll. */
+  #right-stack > #trade-stats-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
   /* HUD readout — top-right under the control bar. Geometry and
      section-header styling match the wealth panel at the bottom-
      right so the right-edge column reads as one consistent stack
-     of three panels. Row body retains the tabular numeric look. */
+     of three panels. Row body retains the tabular numeric look.
+     Positioning is overridden by #right-stack once init runs. */
   #hud-panel {
     position: fixed;
     top: 96px;
@@ -1114,13 +1206,18 @@
 
 <canvas id="scene"></canvas>
 <div id="loader" data-done="0">
+  <div id="loader-brand">
+    <div id="loader-wordmark"><span class="alpha">α</span><span class="engine">Engine</span></div>
+    <div id="loader-tagline">Agentic Economics Simulator</div>
+  </div>
+  <div id="loader-rule"></div>
   <div id="loader-track"><div id="loader-fill"></div></div>
   <div id="loader-label">init</div>
 </div>
 <div id="control-bar">
   <div id="preset-row">
     <select id="preset-select" title="Pick a scenario; click start to transition the levers to its configuration.">
-      <option value="" selected>— scenario —</option>
+      <option value="" selected>default</option>
       <option value="coasean_paradise">coasean paradise</option>
       <option value="universal_advocate">universal advocate</option>
       <option value="exo_baroque_singularity">exo-baroque singularity</option>

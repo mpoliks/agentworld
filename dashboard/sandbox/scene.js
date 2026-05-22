@@ -519,9 +519,42 @@ function initPinchAxis() {
   surface?.setPinchAxis?.(1.0, 0.7, 0.45);
 }
 
+// Sphere-title default. When no preset is active, the title reads
+// "DEFAULT" — same slot the preset.title fills once one is selected.
+// This keeps the STEADY STATE subtitle from appearing alone (which
+// reads as the title itself, not as a subtitle under a known regime).
+const SPHERE_TITLE_DEFAULT = 'default';
 function setSphereTitle(text) {
   const el = document.getElementById('sphere-title-main');
-  if (el) el.textContent = text || '';
+  if (el) el.textContent = text || SPHERE_TITLE_DEFAULT;
+}
+function _initSphereTitle() {
+  setSphereTitle('');     // falls through to the default label
+}
+
+// Rehome the three right-edge panels (HUD, trade-stats, welfare)
+// into a single flex-column container so they share a vertical
+// budget and can't collide at short viewports. The original CSS
+// positions each panel independently with fixed top/bottom anchors,
+// which works at desktop heights but stacks them on top of each
+// other when the window is short or zoomed in. #right-stack absorbs
+// them and lets trade-stats scroll internally when the bottom-up
+// math overflows.
+function _initRightStack() {
+  const hud     = document.getElementById('hud-panel');
+  const trade   = document.getElementById('trade-stats-panel');
+  const welfare = document.getElementById('welfare-panel');
+  if (!hud || !trade || !welfare) return;
+  // Already wrapped? Idempotent so a hot-reload doesn't double-stack.
+  if (hud.parentElement && hud.parentElement.id === 'right-stack') return;
+  const stack = document.createElement('div');
+  stack.id = 'right-stack';
+  // Insert the stack where the HUD currently lives, then move all
+  // three panels into it in the natural top-to-bottom order.
+  hud.parentNode.insertBefore(stack, hud);
+  stack.appendChild(hud);
+  stack.appendChild(trade);
+  stack.appendChild(welfare);
 }
 
 function setSphereSubtitle(text) {
@@ -1089,6 +1122,8 @@ function initScene() {
   initSectorCompass();
   initArcLegend();
   initEbiLegend();
+  _initSphereTitle();
+  _initRightStack();
 
   window.addEventListener('resize', onResize);
   renderer.domElement.addEventListener('mousemove', onPointerMove);
