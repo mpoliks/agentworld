@@ -238,6 +238,71 @@ const PRESETS = {
       'mission.enabled':      true,
     },
   },
+  // Phenotype: STARVED. Tight compute budget and expensive trades
+  // starve folding and pair clearance; wealth-weighted compute
+  // concentrates what activity remains. Sphere reads as sparse,
+  // suppressed, with low fold and cabal counts.
+  compute_famine: {
+    title: 'COMPUTE FAMINE',
+    targets: {
+      alpha: 0.40,
+      folding_propensity: 0.30,
+      agent_trade_rate_multiplier: 1.0,
+      'compute.budget_per_tick':      0.18,
+      'compute.power_cost_per_trade': 0.0008,
+      'compute.distribution':         'wealth_weighted',
+    },
+  },
+  // Phenotype: BIFURCATED. Cross-stack permeability collapses while
+  // intra-stack locality maxes out; trade balkanises into stack-
+  // bounded basins. Surface topography splits into a small number of
+  // dominant continents, cabals form within stacks but rarely span.
+  hemispherical_schism: {
+    title: 'HEMISPHERICAL SCHISM',
+    targets: {
+      agent_capability_mean: 0.65,
+      alpha: 0.55,
+      folding_propensity: 0.40,
+      base_friction: 0.045,
+      market_layer_tax: 0.05,
+      cross_stack_permeability: 0.08,
+      network_p_local: 0.92,
+    },
+  },
+  // Phenotype: FLATTENED. Heavy A2A surplus tax with steep
+  // progressivity recycled to humans levels the welfare distribution
+  // across sectors. Continents shrink and converge on the mean; the
+  // sphere reads as quiet and even rather than active and uneven.
+  pigouvian_heavy: {
+    title: 'PIGOUVIAN HEAVY',
+    targets: {
+      agent_autonomy_mean: 0.95,
+      alpha: 0.60,
+      folding_propensity: 0.45,
+      market_layer_tax: 0.06,
+      'pigouvian.tax_rate':                0.40,
+      'pigouvian.recycling_progressivity': 3.5,
+      'pigouvian.recycling':               'human_wealth',
+    },
+  },
+  // Phenotype: SATURATED. Maxed autonomy and a 4.5× trade-rate
+  // multiplier on capable agents drive runaway A2A activity; tax and
+  // friction backed off so nothing brakes the flow. Sphere reads as
+  // dense, fast, fold-heavy with deep cabal/syndicate structure.
+  synthetic_consumers: {
+    title: 'SYNTHETIC CONSUMERS',
+    targets: {
+      agent_capability_mean: 0.75,
+      human_capability_mean: 0.35,
+      agent_autonomy_mean: 0.97,
+      agent_trade_rate_multiplier: 4.5,
+      alpha: 0.72,
+      folding_propensity: 0.58,
+      fold_nominal_multiplier: 2.2,
+      market_layer_tax: 0.005,
+      'pigouvian.tax_rate': 0.0,
+    },
+  },
 };
 
 // Active preset state. The title under the sphere reads from
