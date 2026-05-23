@@ -913,6 +913,25 @@ const HWI_CAPTURE_EMA_ALPHA = 1 / 60;   // ~60-tick smoothing window
 const HWI_COASEAN_ANCHOR = 1.0e-3;      // empirical: coasean's hrw/n_humans_real ≈ 8.6e-4
 const HWI_LEGIBILITY_ANCHOR = 0.05;     // 5% h+a share saturates W to 1.0
 const HWI_TRACE_LEN = 200;
+// Trace axes use *per-tick* values, not the saturated HWI cumulative
+// components — the cumulative HRW grows monotonically so plotting W
+// directly collapses every regime to the top-right corner once W
+// crosses the Coasean anchor. The trace plots per-tick economic
+// activity (X) vs per-tick capture share (Y) so different regimes
+// occupy different regions of the plane:
+//   high X / low Y  = busy economy that humans don't share in
+//   low X / low Y   = stagnant + extractive (slop, compute famine)
+//   medium X / high Y = humans capturing what little flows (pigouvian)
+//   high X / high Y = humans winning a busy economy (rare attractor)
+// Log compression on X spreads the scale across orders of magnitude.
+// Anchor for the trace's X axis. Normalised to *real welfare per
+// real human per tick* (real_welfare_step / n_humans_real) so the
+// scale is invariant to engine prototype counts. 1e-6 puts the
+// typical default-sandbox regime (~5e-6 per-human-per-tick at
+// spatial_sandbox small scale) at X ≈ 0.75; slop-grade flows
+// (~1e-7) at X ≈ 0.05; pigouvian-heavy flows (~1e-4+) saturate at 1.
+const HWI_TRACE_FLOW_ANCHOR = 1.0e-6;
+const HWI_TRACE_EMA_ALPHA = 1 / 30;     // 30-tick smoothing on the trace axes
 // Default n_humans_real from engine/core/population.py. Kept in sync
 // with the HUMANS:AGENTS slider handler so HWI's per-human
 // normalisation tracks restructured-population restarts.
@@ -920,11 +939,15 @@ let _currentNHumansReal = 8.0e9;
 const _hwiState = {
   captureEma: NaN,                     // 60-tick EMA of human_welfare_capture
   hwiEma: NaN,                          // 30-tick EMA of HWI for HUD readout
+  traceFlowEma: NaN,                   // 30-tick EMA of real_welfare_step (X axis)
+  traceCapEma: NaN,                    // 30-tick EMA of capture (Y axis)
   trace: [],                           // ring of {level, capture, yield} points
 };
 function resetHwiState() {
   _hwiState.captureEma = NaN;
   _hwiState.hwiEma = NaN;
+  _hwiState.traceFlowEma = NaN;
+  _hwiState.traceCapEma = NaN;
   _hwiState.trace.length = 0;
 }
 function _clamp01(v) {
@@ -980,14 +1003,44 @@ function updateHwi(step, nHumansReal) {
     hrwPerHuman, captureEma: _hwiState.captureEma,
     hwiEma: _hwiState.hwiEma,
     nHumansReal,
+    traceFlowEma: _hwiState.traceFlowEma,
+    traceCapEma: _hwiState.traceCapEma,
+    traceLen: _hwiState.trace.length,
+    traceHead: _hwiState.trace[_hwiState.trace.length - 1],
   };
   // Trace point — X = level (hrw_per_human normalised to anchor,
   // capped at 1.0 for the chart), Y = smoothed capture, hue =
   // productive_welfare_yield (cool → warm with productivity).
+  // Trace axes — EMA-smoothed per-tick metrics, log-compressed level.
+  // Spread-by-construction across regimes: per-tick real welfare per
+  // real human on X (scale-invariant), instantaneous capture share
+  // on Y. See header comment above.
+  const flowRaw = Math.max(0, (Number(step.real_welfare_step) || 0) / nHumansReal);
+  if (!Number.isFinite(_hwiState.traceFlowEma)) {
+    _hwiState.traceFlowEma = flowRaw;
+  } else {
+    _hwiState.traceFlowEma =
+      _hwiState.traceFlowEma * (1 - HWI_TRACE_EMA_ALPHA) +
+      flowRaw * HWI_TRACE_EMA_ALPHA;
+  }
+  if (!Number.isFinite(_hwiState.traceCapEma)) {
+    _hwiState.traceCapEma = captureRaw;
+  } else {
+    _hwiState.traceCapEma =
+      _hwiState.traceCapEma * (1 - HWI_TRACE_EMA_ALPHA) +
+      captureRaw * HWI_TRACE_EMA_ALPHA;
+  }
+  // log10(1 + flow / anchor) / log10(11) — gives x∈[0,1] for flow in
+  // [0, 10×anchor]; values beyond saturate to 1. Coasean lands around
+  // 0.3-0.4, slop-market near 0, pigouvian-heavy near 0.7-0.9.
+  const traceX = _clamp01(
+    Math.log10(1 + _hwiState.traceFlowEma / HWI_TRACE_FLOW_ANCHOR) /
+    Math.log10(11)
+  );
   _hwiState.trace.push({
-    level: W,
-    capture: C,
-    yield: P,  // P now derived from EBI; warmer hue = more productive
+    level: traceX,
+    capture: _clamp01(_hwiState.traceCapEma),
+    yield: P,  // P derived from EBI; warmer hue = more productive
   });
   if (_hwiState.trace.length > HWI_TRACE_LEN) _hwiState.trace.shift();
   drawHwiTrace();
