@@ -1140,6 +1140,15 @@ function drawHwiTrace() {
   }
   const pts = _hwiState.trace;
   if (pts.length === 0) { ctx.restore(); return; }
+  // Inset that the head dot also uses (see below). We apply it to
+  // every trail point too, so the polyline lands at the dot's centre
+  // when level/capture saturates instead of running off ~4 px past
+  // the dot into the corner.
+  const DOT_RADIUS = 3.5;
+  const DOT_STROKE = 1;
+  const INSET = DOT_RADIUS + DOT_STROKE * 0.5;
+  const px = (lvl) => Math.max(INSET, Math.min(w - INSET, lvl * w));
+  const py = (cap) => Math.max(INSET, Math.min(h - INSET, (1 - cap) * h));
   // Trail: dim line connecting older points to newer. Faintest at
   // tail, near-opaque at head. Y axis is inverted (capture=1 at top).
   for (let i = 1; i < pts.length; i += 1) {
@@ -1150,8 +1159,8 @@ function drawHwiTrace() {
     ctx.strokeStyle = `rgba(26, 20, 18, ${opacity.toFixed(3)})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(a.level * w, (1 - a.capture) * h);
-    ctx.lineTo(b.level * w, (1 - b.capture) * h);
+    ctx.moveTo(px(a.level), py(a.capture));
+    ctx.lineTo(px(b.level), py(b.capture));
     ctx.stroke();
   }
   // Head marker: filled circle, hue from productivity (low yield =
@@ -1159,8 +1168,11 @@ function drawHwiTrace() {
   // used elsewhere (humans amber, AI blue-grey) so the metaphor
   // reads as "warmer = better for humans."
   const head = pts[pts.length - 1];
-  const hx = head.level * w;
-  const hy = (1 - head.capture) * h;
+  // Inset (DOT_RADIUS + DOT_STROKE/2) declared above — reused so the
+  // dot's outer edge sits flush with the canvas border at saturation
+  // instead of half-clipping out of the box.
+  const hx = px(head.level);
+  const hy = py(head.capture);
   const warm = head.yield;
   // Lerp between blue-grey (110,130,155) and amber (178,130,50).
   const r = Math.round(110 + (178 - 110) * warm);
@@ -1168,10 +1180,10 @@ function drawHwiTrace() {
   const b = Math.round(155 + (50 - 155) * warm);
   ctx.fillStyle = `rgb(${r},${g},${b})`;
   ctx.beginPath();
-  ctx.arc(hx, hy, 3.5, 0, Math.PI * 2);
+  ctx.arc(hx, hy, DOT_RADIUS, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = 'rgba(26, 20, 18, 0.55)';
-  ctx.lineWidth = 1;
+  ctx.lineWidth = DOT_STROKE;
   ctx.stroke();
   ctx.restore();
 }
