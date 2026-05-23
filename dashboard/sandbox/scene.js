@@ -85,7 +85,9 @@ const hudAlphaGapRowEl = document.getElementById('hud-alpha-gap-row');
 const hudAlphaGapEl = document.getElementById('hud-alpha-gap');
 const hudEbiEl = document.getElementById('hud-ebi');
 const hudWelfareStepEl = document.getElementById('hud-welfare-step');
+const hudHwiEl = document.getElementById('hud-hwi');
 const hudGiniEl = document.getElementById('hud-gini');
+const hwiTraceEl = document.getElementById('hwi-trace');
 const hudTpsEl = document.getElementById('hud-tps');
 const hudStreamEl = document.getElementById('hud-stream');
 const hudFoldsEl = document.getElementById('hud-folds');
@@ -875,6 +877,187 @@ function initWelfareMeter() {
   }
 }
 
+// Human Welfare Index — geometric mean of five normalised components
+// computed from the engine's per-tick StepMetrics fields. Composes
+// into a single scalar that translates across regimes: it stays low
+// in scenarios where humans realise no welfare regardless of how the
+// total economy is doing (slop_market, productive_baroque,
+// synthetic_consumers all have human_realised_welfare ≈ 0 even when
+// the rest of the system looks busy). Coasean is the reference.
+//
+// Components (each clamped to [HWI_FLOOR, 1]):
+//   W — welfare-per-real-human / coasean_anchor, capped at 1.0
+//   C — human_welfare_capture, EMA-smoothed over 60 ticks
+//   E — 1 - gini_wealth_human (equity among humans)
+//   L — human_legibility_index / 0.05 (h2h+h2a share, anchored at 5%
+//       so default 1:100 ratio scenarios don't bottom out at zero)
+//   P — 1 / (1 + ln(max(1, EBI))) — real-vs-nominal productivity.
+//       EBI=1 → 1.0; EBI=10 → 0.30; EBI=1000 → 0.13. The engine field
+//       `productive_welfare_yield` was the natural pick but it's
+//       gated on `base_variance_absorption > 0`, off in the default
+//       sandbox factory — every regime would floor at 0.01 and the
+//       composite would track Pigouvian + legibility only. The EBI
+//       transform is always defined, monotone, and captures the
+//       same "is this economy parasitic?" intent.
+//
+// HWI = (W·C·E·L·P)^(1/5) clamped to [0, 1].
+//
+// HWI_FLOOR keeps the composite from total collapse on a single
+// noisy tick (e.g. a tick where the capture EMA hasn't yet warmed
+// up). Geometric mean's "any-zero kills" property is the whole
+// point of the formulation, but a 0.01 floor preserves it for
+// regimes that genuinely score zero on a component while protecting
+// against numerical edge cases.
+const HWI_FLOOR = 0.01;
+const HWI_CAPTURE_EMA_ALPHA = 1 / 60;   // ~60-tick smoothing window
+const HWI_COASEAN_ANCHOR = 1.0e-3;      // empirical: coasean's hrw/n_humans_real ≈ 8.6e-4
+const HWI_LEGIBILITY_ANCHOR = 0.05;     // 5% h+a share saturates W to 1.0
+const HWI_TRACE_LEN = 200;
+// Default n_humans_real from engine/core/population.py. Kept in sync
+// with the HUMANS:AGENTS slider handler so HWI's per-human
+// normalisation tracks restructured-population restarts.
+let _currentNHumansReal = 8.0e9;
+const _hwiState = {
+  captureEma: NaN,                     // 60-tick EMA of human_welfare_capture
+  hwiEma: NaN,                          // 30-tick EMA of HWI for HUD readout
+  trace: [],                           // ring of {level, capture, yield} points
+};
+function resetHwiState() {
+  _hwiState.captureEma = NaN;
+  _hwiState.hwiEma = NaN;
+  _hwiState.trace.length = 0;
+}
+function _clamp01(v) {
+  if (!Number.isFinite(v)) return 0;
+  return Math.max(0, Math.min(1, v));
+}
+function _hwiFloor(v) {
+  return Math.max(HWI_FLOOR, _clamp01(v));
+}
+function updateHwi(step, nHumansReal) {
+  if (!Number.isFinite(nHumansReal) || nHumansReal <= 0) return;
+  // Capture EMA — smooths the per-tick share so consumption-dominant
+  // ticks don't crash the composite. Seeded with the first value so
+  // there's no zero-band warm-up.
+  const captureRaw = _clamp01(step.human_welfare_capture);
+  if (!Number.isFinite(_hwiState.captureEma)) {
+    _hwiState.captureEma = captureRaw;
+  } else {
+    _hwiState.captureEma =
+      _hwiState.captureEma * (1 - HWI_CAPTURE_EMA_ALPHA) +
+      captureRaw * HWI_CAPTURE_EMA_ALPHA;
+  }
+  // Five components, each floored.
+  const hrwPerHuman =
+    Number.isFinite(step.human_realised_welfare_cumulative)
+      ? step.human_realised_welfare_cumulative / nHumansReal
+      : 0;
+  const W = _hwiFloor(hrwPerHuman / HWI_COASEAN_ANCHOR);
+  const C = _hwiFloor(_hwiState.captureEma);
+  const E = _hwiFloor(1 - (step.gini_wealth_human ?? 0));
+  const L = _hwiFloor((step.human_legibility_index ?? 0) / HWI_LEGIBILITY_ANCHOR);
+  // P uses 1 / (1 + ln(max(1, EBI))) — see header comment. EBI=1
+  // (perfect Coasean) → P=1.0; EBI grows → P decays smoothly.
+  const ebi = Math.max(1, Number(step.exo_baroque_index) || 1);
+  const P = _hwiFloor(1 / (1 + Math.log(ebi)));
+  const hwi = Math.pow(W * C * E * L * P, 0.2);
+  // Render-side EMA over 30 ticks so the HUD value glides instead of
+  // jumping. The trace point uses the raw HWI level for the X axis.
+  if (!Number.isFinite(_hwiState.hwiEma)) {
+    _hwiState.hwiEma = hwi;
+  } else {
+    _hwiState.hwiEma = _hwiState.hwiEma * (29 / 30) + hwi * (1 / 30);
+  }
+  if (hudHwiEl) hudHwiEl.textContent = _hwiState.hwiEma.toFixed(3);
+  // Phase 8 §3 — debug exposure for live calibration. The HWI's
+  // Coasean anchor is calibrated against batch-mode runs; the live
+  // sandbox runs spatial_sandbox() with different prototype counts
+  // and pop-dynamics, so the per-human HRW magnitude diverges from
+  // the batch reference. This lets the dashboard expose the raw
+  // components for in-browser tuning without restarting the engine.
+  if (window.__sandbox) window.__sandbox.hwiDebug = {
+    W, C, E, L, P, hwi,
+    hrwPerHuman, captureEma: _hwiState.captureEma,
+    hwiEma: _hwiState.hwiEma,
+    nHumansReal,
+  };
+  // Trace point — X = level (hrw_per_human normalised to anchor,
+  // capped at 1.0 for the chart), Y = smoothed capture, hue =
+  // productive_welfare_yield (cool → warm with productivity).
+  _hwiState.trace.push({
+    level: W,
+    capture: C,
+    yield: P,  // P now derived from EBI; warmer hue = more productive
+  });
+  if (_hwiState.trace.length > HWI_TRACE_LEN) _hwiState.trace.shift();
+  drawHwiTrace();
+}
+function drawHwiTrace() {
+  if (!hwiTraceEl) return;
+  const canvas = hwiTraceEl;
+  if (canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.floor(canvas.clientWidth * dpr);
+  const targetH = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== targetW) canvas.width = targetW;
+  if (canvas.height !== targetH) canvas.height = targetH;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  // Grid lines at 0.25, 0.5, 0.75 — same muted style as the wealth
+  // stock bar background.
+  ctx.strokeStyle = 'rgba(26, 20, 18, 0.08)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < 4; i += 1) {
+    const x = (i / 4) * w;
+    const y = (i / 4) * h;
+    ctx.beginPath();
+    ctx.moveTo(x, 0); ctx.lineTo(x, h);
+    ctx.moveTo(0, y); ctx.lineTo(w, y);
+    ctx.stroke();
+  }
+  const pts = _hwiState.trace;
+  if (pts.length === 0) { ctx.restore(); return; }
+  // Trail: dim line connecting older points to newer. Faintest at
+  // tail, near-opaque at head. Y axis is inverted (capture=1 at top).
+  for (let i = 1; i < pts.length; i += 1) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    const ageFrac = i / pts.length; // newer → 1
+    const opacity = 0.05 + 0.50 * ageFrac;
+    ctx.strokeStyle = `rgba(26, 20, 18, ${opacity.toFixed(3)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(a.level * w, (1 - a.capture) * h);
+    ctx.lineTo(b.level * w, (1 - b.capture) * h);
+    ctx.stroke();
+  }
+  // Head marker: filled circle, hue from productivity (low yield =
+  // cool blue-grey, high yield = warm amber). Matches the palette
+  // used elsewhere (humans amber, AI blue-grey) so the metaphor
+  // reads as "warmer = better for humans."
+  const head = pts[pts.length - 1];
+  const hx = head.level * w;
+  const hy = (1 - head.capture) * h;
+  const warm = head.yield;
+  // Lerp between blue-grey (110,130,155) and amber (178,130,50).
+  const r = Math.round(110 + (178 - 110) * warm);
+  const g = Math.round(130 + (130 - 130) * warm);
+  const b = Math.round(155 + (50 - 155) * warm);
+  ctx.fillStyle = `rgb(${r},${g},${b})`;
+  ctx.beginPath();
+  ctx.arc(hx, hy, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(26, 20, 18, 0.55)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+}
+
 // Phase 6 §7.3 — paint the stock split bar from the latest stock
 // shares. Called from onStep.
 function updateWealthStock(step) {
@@ -1236,13 +1419,40 @@ function initScene() {
     applyPreset(name);
   });
   if (ratioSliderEl) {
-    const applyRatio = () => {
+    // Total real population is preserved across slider positions so
+    // changing the ratio only redistributes between humans and agents
+    // rather than growing the world. 8.08e11 = sandbox default (8e9
+    // humans + 8e11 agents) — matches engine/core/population.py defaults.
+    const TOTAL_REAL = 8.08e11;
+    // Track the slider's "initial" value so we only queue a structural
+    // override when the user actually moves it off its starting
+    // position. Without this, the page-load applyRatio() call would
+    // mark the structural-pending banner from the very first frame.
+    const initialSliderValue = ratioSliderEl.value;
+    const applyRatio = (sourceIsUser) => {
       const n = sliderToAgentsPerHuman(ratioSliderEl.value);
       if (ratioValueEl) ratioValueEl.textContent = String(n);
+      // Immediate visual: the cast-stride change reads as fewer/more
+      // human caterpillars in the live scene. Engine population is
+      // unchanged until Reset, but the visual hint lets the user see
+      // the queued ratio before they commit.
       agents?.setAgentsPerHuman(n);
+      if (!sourceIsUser) return;
+      // Structural queue: route through the same _structuralPending
+      // map the lever panel uses so the pending banner fires and the
+      // Reset path picks the overrides up.
+      const n_humans_real = TOTAL_REAL / (1 + n);
+      const n_agents_real = TOTAL_REAL * n / (1 + n);
+      applyLeverChange('n_humans_real', n_humans_real, 'structural');
+      applyLeverChange('n_agents_real', n_agents_real, 'structural');
+      // HWI normalises by n_humans_real for the per-human level; track
+      // it so the metric stays correct across restarts.
+      _currentNHumansReal = n_humans_real;
     };
-    applyRatio();
-    ratioSliderEl.addEventListener('input', applyRatio);
+    applyRatio(false);
+    ratioSliderEl.addEventListener('input', () => {
+      applyRatio(ratioSliderEl.value !== initialSliderValue);
+    });
   }
   // Generic lever wiring. Every control inside #levers-panel that
   // carries data-key gets one listener. data-kind="live" pushes to
@@ -2502,6 +2712,7 @@ function onStep(step) {
   // so background-throttled tabs still see correct state on resume.
   updateWealthStock(step);
   pushSparklineSamples(step);
+  updateHwi(step, _currentNHumansReal);
   if (typeof step.real_welfare_cumulative === 'number') {
     cumulativeWealth = step.real_welfare_cumulative;
     if (welfareTotalEl) welfareTotalEl.textContent = Math.round(cumulativeWealth).toLocaleString();
@@ -2813,6 +3024,8 @@ async function restartRun() {
   cumulativeTrades = 0;
   resetSteadyState();
   resetSectorTopography();
+  resetHwiState();
+  if (hudHwiEl) hudHwiEl.textContent = '--';
   // Reset the trades-panel state so the cumulative counter and
   // success/fail sparklines start fresh on Reset.
   _tsCumulative = 0;
@@ -2835,7 +3048,7 @@ async function restartRun() {
   if (tradeCounterEl) tradeCounterEl.textContent = '0';
   for (const id of [
     'hud-alpha', 'hud-alpha-lever', 'hud-alpha-gap', 'hud-ebi',
-    'hud-welfare-step', 'hud-gini', 'hud-tps',
+    'hud-welfare-step', 'hud-hwi', 'hud-gini', 'hud-tps',
     'hud-folds', 'hud-compute',
     'hud-rej-cost', 'hud-rej-market', 'hud-rej-align', 'hud-rej-law',
     'hud-rej-compute', 'hud-rej-perm', 'hud-rej-reg', 'hud-rej-sum',

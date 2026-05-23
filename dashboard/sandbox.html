@@ -994,6 +994,28 @@
   }
   #wealth-stock-readout .humans { color: rgb(178, 130, 50); }
   #wealth-stock-readout .ai     { color: rgb(82, 100, 125); }
+  /* Human welfare trace — small 2-axis diagnostic under the wealth
+     flow. The canvas is sized via clientWidth in scene.js so it
+     respects the welfare panel's 240px column width minus padding. */
+  #hwi-trace {
+    display: block;
+    width: 100%;
+    height: 110px;
+    margin-top: 6px;
+    background: rgba(158, 152, 140, 0.08);
+    border-radius: 2px;
+  }
+  #hwi-trace-axes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+    font-size: 9px;
+    letter-spacing: 0.10em;
+    color: rgba(26, 20, 18, 0.45);
+    text-transform: uppercase;
+  }
+  .hwi-trace-x-label,
+  .hwi-trace-y-label { font-variant-numeric: tabular-nums; }
   /* Sparkline rows for the per-tick flow channels (matryoshka,
      legal capture, recycling). Each is a 60-tick canvas + a
      numeric readout on the right showing the most recent value. */
@@ -1253,6 +1275,14 @@
   <div class="hud-row"><span class="hud-row-label">ebi</span><span class="hud-row-value" id="hud-ebi">--</span></div>
   <div class="hud-regime-caption" id="hud-regime-caption">--</div>
   <div class="hud-row"><span class="hud-row-label">welfare Δ</span><span class="hud-row-value" id="hud-welfare-step">--</span></div>
+  <!-- Human Welfare Index — geometric mean of five normalised
+       components: welfare-per-human (W), capture share (C), human-only
+       equity (E), legibility (L), productive yield (P). 60-tick EMA on
+       the capture term so single-tick noise doesn't crash the
+       composite to zero. Coasean baseline is anchored at HWI≈0.5;
+       slop_market / synthetic_consumers / pure-baroque score ≈0
+       because humans actually realise no welfare in those regimes. -->
+  <div class="hud-row"><span class="hud-row-label">hwi</span><span class="hud-row-value" id="hud-hwi">--</span></div>
   <div class="hud-row"><span class="hud-row-label">gini</span><span class="hud-row-value" id="hud-gini">--</span></div>
   <div class="hud-row"><span class="hud-row-label">folds</span><span class="hud-row-value" id="hud-folds">--</span></div>
   <div class="hud-row"><span class="hud-row-label">compute</span><span class="hud-row-value" id="hud-compute">--</span></div>
@@ -1354,8 +1384,8 @@
     <input type="range" id="lever-market-tax" data-key="market_layer_tax" data-kind="live" min="0" max="0.25" step="0.005" value="0.025">
   </div>
   <div class="lever-row">
-    <div class="lever-header"><span class="lever-dot lever-dot-live"></span><span class="lever-label">pigouvian tax</span><span class="lever-value" id="lever-pig-tax-value">10.0%</span></div>
-    <input type="range" id="lever-pig-tax" data-key="pigouvian.tax_rate" data-kind="live" min="0" max="0.5" step="0.005" value="0.10">
+    <div class="lever-header"><span class="lever-dot lever-dot-live"></span><span class="lever-label">pigouvian tax</span><span class="lever-value" id="lever-pig-tax-value">2.0%</span></div>
+    <input type="range" id="lever-pig-tax" data-key="pigouvian.tax_rate" data-kind="live" min="0" max="1" step="0.005" value="0.02">
   </div>
   <div class="lever-row">
     <div class="lever-header"><span class="lever-dot lever-dot-live"></span><span class="lever-label">recycling progressivity</span><span class="lever-value" id="lever-pig-prog-value">1.0</span></div>
@@ -1505,6 +1535,18 @@
   <div class="meter-section-header">per-tick flow</div>
   <!-- Phase 6 §7.3 — three 60-tick sparklines instead of bars. -->
   <div id="welfare-flow"></div>
+  <!-- Human welfare trace — 2-axis diagnostic for the HWI scalar.
+       X axis: cumulative real welfare per human (level). Y axis:
+       smoothed share of new realised flow going to humans (capture).
+       Marker hue shades from cool to warm with the productive yield
+       (0 cool, 1 warm). Trail of last 200 ticks shows the regime's
+       trajectory through the level-vs-capture plane. -->
+  <div class="meter-section-header">human welfare trace</div>
+  <canvas id="hwi-trace" width="216" height="120"></canvas>
+  <div id="hwi-trace-axes">
+    <span class="hwi-trace-x-label">level →</span>
+    <span class="hwi-trace-y-label">capture ↑</span>
+  </div>
 </div>
 <!-- Phase 6 §7.1 — click-to-inspect. Stack of cards on the left.
      Plain click replaces unpinned cards; shift-click adds a new

@@ -421,13 +421,20 @@ class World:
                 # invisible drift even at tax_rate=0.50. In this mode
                 # we ignore the passed-in revenue and instead transfer
                 # a fraction of weighted agent stock per call,
-                # proportional to tax_rate. Three calls per tick (pair
-                # tax, windfall, fold tax) all hit this path, so the
-                # per-call rate is sized to land at ~0.1-0.3% of agent
-                # stock per tick at tax_rate in [0.05, 0.50].
-                # PER_CALL_RATE × 3 calls × tax_rate = per-tick fraction
+                # proportional to tax_rate. Up to three calls per tick
+                # (pair tax, windfall, fold tax) can hit this path —
+                # each is gated by `revenue > 0` so only the active
+                # taxes fire. The prior calibration (0.002) was tuned
+                # to "0.1-0.3% per tick" which loses to the baseline
+                # A2A wealth accumulation rate in practice; the
+                # human_wealth_share never crosses ~17% even at
+                # panel-max tax_rate over a typical session. Empirical
+                # sweep at PER_CALL_TRANSFER_RATE=0.01: tax=0.10/200t
+                # lands h_share at ~0.30, tax=0.50/200t at ~0.75,
+                # which is the responsive range the sandbox needs.
+                # PER_CALL_RATE × calls × tax_rate = per-tick fraction
                 # of agent stock transferred to humans.
-                PER_CALL_TRANSFER_RATE = 0.002
+                PER_CALL_TRANSFER_RATE = 0.010
                 a_mask = ~h_mask
                 a_wealth = pop.wealth[a_mask].astype(np.float64)
                 a_weight = pop.weight[a_mask].astype(np.float64)
@@ -622,6 +629,20 @@ class World:
         else:
             weight_f64 = None
             W_step_start = 0.0
+
+        # HWI base: pre-step weighted stock per (human, agent) cohort.
+        # Used at the end of the step to compute the actual realised
+        # welfare flow per cohort (post minus pre, clipped at 0). This
+        # captures every channel that moves wealth — trade surplus,
+        # Pigouvian transfers, mission disbursement, pop-dynamics
+        # consumption — so the metric is honest about what humans
+        # actually received vs the existing `real_per_capita_welfare`
+        # (which divides total realised welfare by `n_humans_real`).
+        _h_mask_pre = self.population.is_human
+        _weight_pre = self.population.weight.astype(np.float64, copy=False)
+        _wealth_pre = self.population.wealth.astype(np.float64, copy=False)
+        _h_stock_pre = float((_wealth_pre[_h_mask_pre] * _weight_pre[_h_mask_pre]).sum())
+        _a_stock_pre = float((_wealth_pre[~_h_mask_pre] * _weight_pre[~_h_mask_pre]).sum())
 
         def _total_wealth() -> float:
             return float(
@@ -961,6 +982,23 @@ class World:
             wealth_imbalance_relative = 0.0
             welfare_imbalance_abs = 0.0
 
+        # HWI base: per-prototype positive Δwealth × weight, summed
+        # within each cohort. Captures every channel that lands real
+        # welfare on a human or agent prototype this tick (trade
+        # surplus, Pigouvian transfers, mission disbursement, labor
+        # wedge). Per-prototype clip rather than cohort-level clip is
+        # essential: on a tick where consumption exceeds new trade
+        # inflow at the cohort level, some prototypes may still have
+        # net-positive flow (they were the trade winners), and
+        # cohort-level clip would erase their contribution. The cost
+        # is a single float64 wealth-array subtraction per tick.
+        _wealth_post = self.population.wealth.astype(np.float64, copy=False)
+        _delta = _wealth_post - _wealth_pre
+        np.clip(_delta, 0.0, None, out=_delta)
+        _flow_per_proto = _delta * _weight_pre
+        _h_realised = float(_flow_per_proto[_h_mask_pre].sum())
+        _a_realised = float(_flow_per_proto[~_h_mask_pre].sum())
+
         # 3. Record metrics.
         m = self.metrics.step_metrics(
             step=self.step_idx,
@@ -1015,6 +1053,8 @@ class World:
             wealth_imbalance_relative=wealth_imbalance_relative,
             welfare_imbalance_abs=welfare_imbalance_abs,
             real_surplus_per_sector_step=tx.real_surplus_per_sector_step,
+            human_realised_welfare_step=_h_realised,
+            agent_realised_welfare_step=_a_realised,
         )
 
         # Live-engine V2: attach the per-pair sample records (empty

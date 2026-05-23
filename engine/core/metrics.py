@@ -274,6 +274,29 @@ class StepMetrics:
     gini_wealth_human: float = 0.0
     real_per_capita_welfare_human: float = 0.0
 
+    # ---- Human-attributed welfare flow (HWI base) ----------------------------
+    # The pre-existing `real_per_capita_welfare` divides total realised
+    # welfare by `n_humans_real`. Empirically, at the canonical 1:100
+    # human:agent population ratio with default trade-rate multipliers,
+    # the actual share of realised welfare that lands on human prototypes
+    # is < 0.5% across every scenario — so dividing total/headcount
+    # overstates per-human welfare by 2-3 orders of magnitude. These
+    # fields measure the welfare that actually accrued to humans.
+    #
+    # `human_realised_welfare_step` is the per-tick increase in
+    # weighted human stock (`Σ(wealth_h · weight_h)` after minus
+    # before), clipped at 0 so consumption-dominant ticks read as no
+    # gain rather than a loss. Captures every channel that lands on
+    # human prototypes: trade surplus, Pigouvian transfers, mission
+    # disbursement, labor wedge. Cumulative version sums the per-tick
+    # values; `human_welfare_capture` is the share of *total* net
+    # positive stock flow (humans + agents) that went to humans this
+    # tick, the honest analog of `human_wealth_share` at the flow
+    # level rather than the stock level.
+    human_realised_welfare_step: float = 0.0
+    human_realised_welfare_cumulative: float = 0.0
+    human_welfare_capture: float = 0.0
+
 
 def gini_coefficient(x: np.ndarray, weights: Optional[np.ndarray] = None) -> float:
     """Weighted Gini coefficient. O(n log n)."""
@@ -414,6 +437,11 @@ class Metrics:
         self._last_top_decile_share: float = 0.0
         self._last_top_decile_share_change: float = 0.0
         self._last_gini_change_abs: float = 0.0
+        # HWI base: cumulative human-attributed realised welfare. The
+        # per-tick value is supplied by World.step (it is the delta of
+        # weighted human stock pre/post-step, clipped at 0). Summed
+        # across the run for the per-capita welfare-to-humans number.
+        self._cum_human_realised_welfare = 0.0
 
     def step_metrics(
         self,
@@ -461,11 +489,21 @@ class Metrics:
         wealth_imbalance_relative: float = 0.0,
         welfare_imbalance_abs: float = 0.0,
         real_surplus_per_sector_step: Optional[np.ndarray] = None,
+        human_realised_welfare_step: float = 0.0,
+        agent_realised_welfare_step: float = 0.0,
     ) -> StepMetrics:
         self._cum_real += real_step
         self._cum_nominal += nominal_step
         self._cum_pigouvian_revenue += pigouvian_revenue
         self._cum_windfall_tax_revenue += windfall_tax_revenue
+        # HWI base: accumulate the per-tick human-attributed realised
+        # welfare. World.step measures this as the post-step minus
+        # pre-step weighted human stock, clipped at 0.
+        self._cum_human_realised_welfare += float(human_realised_welfare_step)
+        _hrw = float(human_realised_welfare_step)
+        _arw = float(agent_realised_welfare_step)
+        _total_realised = _hrw + _arw
+        human_welfare_capture = (_hrw / _total_realised) if _total_realised > 0 else 0.0
         # Authentic welfare defaults to real welfare when the demand-side
         # feedback flag is off (preserves backward-compat metric values).
         if real_authentic_step is None:
@@ -787,6 +825,9 @@ class Metrics:
             ],
             gini_wealth_human=float(self._last_gini_human),
             real_per_capita_welfare_human=float(per_cap_human),
+            human_realised_welfare_step=float(human_realised_welfare_step),
+            human_realised_welfare_cumulative=float(self._cum_human_realised_welfare),
+            human_welfare_capture=float(human_welfare_capture),
             human_wealth_share=float(self._last_human_wealth_share),
         )
         self.history.append(m)

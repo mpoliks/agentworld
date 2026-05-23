@@ -1460,7 +1460,20 @@ def spatial_sandbox() -> WorldConfig:
             demand=DemandConfig(enabled=True),
             pigouvian=PigouvianConfig(
                 enabled=True,
-                tax_rate=0.10,
+                # Calibrated against the new PER_CALL_TRANSFER_RATE=0.010
+                # in world._recycle_pigouvian_revenue. Old calibration was
+                # (0.10 tax × 0.002 rate × 3 calls) = 0.060% per-tick
+                # agent-stock drain. The 5× transfer-rate bump made the
+                # slider responsive to user input (panel-max tax now
+                # reaches ~95% human share over 200 ticks), but kept this
+                # at the old tax_rate the spatial_sandbox firm dynamics
+                # destabilised because the drain rose to 0.30%/tick.
+                # 0.02 × 0.010 × 3 = 0.060% per tick — identical out-of-
+                # the-box drain to the prior calibration, so firm
+                # persistence + sandbox baselines stay the same. The
+                # slider in sandbox.html exposes [0, 1.0], so the user
+                # can crank it for the redistributive scenarios.
+                tax_rate=0.02,
                 recycling="human_wealth",
                 # Sandbox-only: Pigouvian is a real transfer (debits
                 # agent wealth before crediting humans). Without this
