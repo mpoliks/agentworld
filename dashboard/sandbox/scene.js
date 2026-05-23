@@ -19,6 +19,10 @@ import { createClusters } from './clusters.js';
 import { createClusterLabels } from './cluster_labels.js';
 import { createClusterOverlay } from './cluster_overlay.js';
 import { createInspectorAgent } from './inspector_agent.js';
+// Substrate scaffolds — Week 1 spires + sector pylons. Default OFF;
+// instantiated only when the URL carries `?scaffolds=1`. See
+// docs/plans/substrate-scaffolds.md.
+import { createScaffolds } from './scaffolds.js';
 import { OUTCOME_PALETTE } from './edges.js';
 // Plan §8.3 — dev/checks runs in-browser invariants when the URL
 // carries `?dev=1`. Imported lazily so production loads don't pay
@@ -148,6 +152,7 @@ const LEVER_FORMAT = {
   'fold_nominal_multiplier':           (v) => v.toFixed(2),
   'base_friction':                     (v) => v.toFixed(3),
   // Structural numeric levers
+  'seed':                              (v) => String(Math.round(Number(v))),
   'agent_capability_mean':             (v) => v.toFixed(2),
   'human_capability_mean':             (v) => v.toFixed(2),
   'agent_autonomy_mean':               (v) => v.toFixed(2),
@@ -483,6 +488,9 @@ function updateSectorTopography(step) {
   }
   surface?.setSectorAltitudeTargets?.(deltas);
   surface?.setSectorActivityWeights?.(weights);
+  // Scaffold pylons reuse the same squashed-z array — a dominant
+  // sector (z >> 0) grows a tall pylon, suppressed sectors stay flat.
+  scaffolds?.setSectorZScores?.(weights);
 }
 
 function resetSectorTopography() {
@@ -543,6 +551,10 @@ function pushPairFlows() {
     }
   }
   surface?.setSectorPairFlows?.(flat);
+  // Scaffolds repaints sector-pair bridges from the same upper-triangle
+  // flat array — pairs above SECTOR_PAIR_FLOW_THRESHOLD render as
+  // visible aqueducts, the rest stay hidden.
+  scaffolds?.setSectorPairFlows?.(flat);
 }
 
 function decayPairFlows() {
@@ -663,6 +675,7 @@ const btnResetEl = document.getElementById('btn-reset');
 const btnRestartEl = document.getElementById('btn-restart');
 const btnStartEl = document.getElementById('btn-start');
 const presetSelectEl = document.getElementById('preset-select');
+const btnSeedRerollEl = document.getElementById('btn-seed-reroll');
 let cumulativeTrades = 0;       // monotonic — increments per snapshot
 let cumulativeWealth = 0;       // real_welfare_cumulative from engine
 // EMA of per-tick EBI. Drives the world-shape morph. α=0.06 per
@@ -1315,6 +1328,10 @@ let agents = null;
 let edges = null;
 let firms = null;
 let folds = null;
+// scaffolds is the new spires + sector pylons render layer. Stays
+// null unless the URL carries `?scaffolds=1` so the default render
+// path is byte-identical to today.
+let scaffolds = null;
 let clusters = null;
 let clusterLabels = null;
 let clusterOverlay = null;
@@ -1423,6 +1440,18 @@ function initScene() {
     sphereRadius: theme.radius ?? 700,
   });
 
+  // Substrate scaffolds — instantiate only when explicitly enabled
+  // via `?scaffolds=1`. Spires + sector pylons live on top of the
+  // existing icosphere; they listen to the same `folds_v2` and
+  // per-step sector-welfare signals the other subsystems already
+  // consume. See docs/plans/substrate-scaffolds.md.
+  if (typeof location !== 'undefined'
+      && new URLSearchParams(location.search).has('scaffolds')) {
+    scaffolds = createScaffolds(scene, surface, agents, {
+      sphereRadius: theme.radius ?? 700,
+    });
+  }
+
   clusters = createClusters();
   clusterLabels = createClusterLabels();
   // Phase 2 §3.2 follow-on: secondary clusterer in a Web Worker.
@@ -1522,6 +1551,17 @@ function initScene() {
     const name = presetSelectEl?.value;
     if (!name || !PRESETS[name]) return;
     applyPreset(name);
+  });
+  // Seed reroll — pick a fresh random integer in [1, 2^31-1] and
+  // dispatch an input event so the existing structural-lever pipeline
+  // queues it for the next restart (same path a manual edit would
+  // take).
+  btnSeedRerollEl?.addEventListener('click', () => {
+    const seedInput = document.querySelector('[data-key="seed"]');
+    if (!seedInput) return;
+    const next = 1 + Math.floor(Math.random() * 0x7ffffffe);
+    seedInput.value = String(next);
+    seedInput.dispatchEvent(new Event('input', { bubbles: true }));
   });
   if (ratioSliderEl) {
     // Total real population is preserved across slider positions so
@@ -2170,6 +2210,9 @@ function animate() {
     // Folds re-anchor to their agent's current face each frame, so
     // icospheres follow the caterpillar over their 150-frame life.
     folds?.tick();
+    // Scaffolds re-anchor too — spires ride the deformed substrate
+    // and pylons ease toward their sector-z-score targets.
+    scaffolds?.tick();
     // Wealth-flow meter bars jitter every frame so the readout has
     // life even when the underlying shares are stable.
     updateWelfareMeter();
@@ -2872,7 +2915,17 @@ function onCastSnapshot(ev) {
   agents?.handleCastSnapshot(ev.snapshot);
   firms?.handleCastSnapshot(ev.snapshot);
   folds?.handleCastSnapshot(ev.snapshot);
+  scaffolds?.handleCastSnapshot(ev.snapshot);
   clusters?.ingestSnapshot(ev.snapshot);
+  // Scaffold firm platforms + cabal walls refresh on every cast
+  // snapshot. Platforms read the firm membership the firms subsystem
+  // just rebuilt; walls read the Louvain partition the clusters
+  // subsystem just rebuilt. Both run face-locally and complete in
+  // single-digit ms at canonical scale.
+  if (scaffolds) {
+    scaffolds.handleFirms(firms?.membersByFirm?.() ?? new Map());
+    scaffolds.handleCabalPartition(clusters?.partition?.() ?? new Map());
+  }
   // Phase 6 §7.1 — keep a flat idx → entry index so the inspector
   // and other consumers can read agent state without re-walking
   // the snapshot array.
@@ -2893,6 +2946,7 @@ function onCastSnapshot(ev) {
 function onFolds(ev) {
   if (paused) return;
   folds?.handleFolds(ev);
+  scaffolds?.handleFolds(ev);
 }
 
 // Trade-driven altitude bumps. Successful pairs push both partners'
@@ -3089,12 +3143,22 @@ async function restartRun() {
   // separated out so RunRequest carries it as a sibling of overrides.
   const overrides = {};
   let scaleOverride = null;
+  // Seed is a top-level RunRequest field (sibling of overrides), not
+  // an override key — the engine reads `req.seed` to drive the RNG.
+  // Intercepted here so a manual number-input edit, a reroll-button
+  // click, or a structural-pending entry all funnel to req.seed below.
+  let seedOverride = null;
   const panel = document.getElementById('levers-panel');
   if (panel) {
     for (const el of panel.querySelectorAll('[data-key]')) {
       const key = el.dataset.key;
       if (key === 'scale') {
         scaleOverride = el.value;
+        continue;
+      }
+      if (key === 'seed') {
+        const sv = parseInt(el.value, 10);
+        if (Number.isFinite(sv)) seedOverride = sv;
         continue;
       }
       if (el.tagName.toLowerCase() === 'select') {
@@ -3108,8 +3172,16 @@ async function restartRun() {
     }
   }
   // Structural pending takes precedence (the user's most recent
-  // edits should win over the seeded DOM values).
-  for (const [k, v] of _structuralPending) overrides[k] = v;
+  // edits should win over the seeded DOM values). Seed bypasses
+  // overrides since it's a top-level RunRequest field.
+  for (const [k, v] of _structuralPending) {
+    if (k === 'seed') {
+      const sv = parseInt(v, 10);
+      if (Number.isFinite(sv)) seedOverride = sv;
+      continue;
+    }
+    overrides[k] = v;
+  }
   _structuralPending.clear();
   if (leversPendingRowEl) leversPendingRowEl.style.display = 'none';
   if (leversPreviewRowEl) leversPreviewRowEl.style.display = 'none';
@@ -3124,6 +3196,7 @@ async function restartRun() {
   edges?.reset();
   firms?.reset();
   folds?.reset();
+  scaffolds?.reset();
   clusters?.reset();
   clusterLabels?.reset();
   clusterOverlay?.reset();
@@ -3205,6 +3278,7 @@ async function restartRun() {
   try {
     const req = { ...LEVERS, overrides };
     if (scaleOverride) req.scale = scaleOverride;
+    if (seedOverride !== null) req.seed = seedOverride;
     stream = await startStream(req, {
       onHello, onStep, onCastSnapshot, onEdges,
       onFolds,
@@ -3230,6 +3304,11 @@ async function main() {
   // dashboard-side α mapping shows the right value before the first
   // user interaction.
   seedLeverStateFromDom();
+  // Scaffolds reads pigouvian.tax_rate × recycling_progressivity off
+  // the live lever state to compute the mesa-ceiling clip on pylons.
+  // Pass a reference (not a copy) so a slider drag is reflected next
+  // tick.
+  scaffolds?.setLeverState?.(_leverState);
   // Fetch weights in parallel with topology build — the JSON is
   // tiny and not on the render critical path.
   // Plan §A.1 — call without a URL so the loader uses its module-
@@ -3314,6 +3393,7 @@ window.__sandbox = {
   firms: () => firms?.diagnostics?.(),
   firmMembers: () => firms?.membersByFirm?.() ?? {},
   folds: () => folds?.diagnostics?.(),
+  scaffolds: () => scaffolds?.diagnostics?.(),
   foldDepthColors: () => folds?.depthColors?.() ?? {},
   clusters: () => clusters?.diagnostics?.(),
   clusterPartition: () => clusters?.partition?.() ?? new Map(),

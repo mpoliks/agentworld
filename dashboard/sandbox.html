@@ -1463,6 +1463,17 @@
       <option value="large">large</option>
     </select>
   </div>
+  <!-- Seed lever — controls the RNG seed for prototype init, network
+       topology, and initial wealth distribution. Reroll picks a fresh
+       random integer. Structural: changes are queued and applied on
+       Reset (or on Start when a preset is clicked). -->
+  <div class="lever-row">
+    <div class="lever-header"><span class="lever-dot lever-dot-structural"></span><span class="lever-label">seed</span><span class="lever-value" id="lever-seed-value">24601</span></div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <input type="number" id="lever-seed" data-key="seed" data-kind="structural" min="0" max="2147483647" step="1" value="24601" style="flex:1; min-width:0; font-family: var(--mono); font-size: 11px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: rgba(245, 240, 230, 0.94); color: rgba(26, 20, 18, 0.95);">
+      <button id="btn-seed-reroll" class="control-btn" type="button" title="Pick a random seed (queues a structural restart)." style="padding: 4px 10px;">reroll</button>
+    </div>
+  </div>
 
   <div id="levers-pending-row" style="display:none">
     <span id="levers-pending-text">structural changes queued — click Reset</span>
