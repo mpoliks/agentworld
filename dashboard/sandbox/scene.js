@@ -1034,6 +1034,15 @@ function updateHwi(step, nHumansReal) {
   // and pop-dynamics, so the per-human HRW magnitude diverges from
   // the batch reference. This lets the dashboard expose the raw
   // components for in-browser tuning without restarting the engine.
+  if (window.__sandbox) {
+    window.__sandbox.presetState = () => ({
+      tweenActive: _presetTweenActive,
+      restarting: _restarting,
+      structuralPendingKeys: Array.from(_structuralPending.keys()),
+      streamPresent: !!stream,
+      streamRunId: stream?.runId ?? null,
+    });
+  }
   if (window.__sandbox) window.__sandbox.hwiDebug = {
     W, C, E, L, P, hwi,
     hrwPerHuman, captureEma: _hwiState.captureEma,
@@ -3019,8 +3028,18 @@ async function applyPreset(name) {
       await restartRun();
     }
     if (liveChanges.length > 0) {
+      // Tween cadence runs on setTimeout, not requestAnimationFrame.
+      // rAF is throttled to 0 fps when the dashboard tab is
+      // backgrounded or hidden, which would leave _presetTweenActive
+      // stuck at `true` forever — once that happens every subsequent
+      // applyPreset call early-returns and the preset selector
+      // appears wedged. setTimeout still fires (at reduced rate) in
+      // background tabs, so the tween always reaches t=1.0 and the
+      // surrounding `finally` clears the active flag. 30 Hz across
+      // a 5 s tween is ~150 frames — plenty for a smoothstep.
       const starts = liveChanges.map((c) => parseFloat(c.el.value));
       const t0 = performance.now();
+      const TICK_MS = 33;
       await new Promise((resolve) => {
         function step() {
           const now = performance.now();
@@ -3034,9 +3053,9 @@ async function applyPreset(name) {
             c.el.dispatchEvent(new Event('input', { bubbles: true }));
           }
           if (t >= 1) resolve();
-          else requestAnimationFrame(step);
+          else setTimeout(step, TICK_MS);
         }
-        requestAnimationFrame(step);
+        setTimeout(step, TICK_MS);
       });
     }
   } finally {
