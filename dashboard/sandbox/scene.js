@@ -886,8 +886,11 @@ function initWelfareMeter() {
 // the rest of the system looks busy). Coasean is the reference.
 //
 // Components (each clamped to [HWI_FLOOR, 1]):
-//   W — welfare-per-real-human / coasean_anchor, capped at 1.0
-//   C — human_welfare_capture, EMA-smoothed over 60 ticks
+//   W — log-compressed per-tick real welfare per real human against
+//       HWI_TRACE_FLOW_ANCHOR. Same scale as the trace X axis.
+//   C — capture share normalised against the random-pairing fair
+//       share at the current population ratio. 1 = humans get their
+//       fair share of trade welfare; > 1 = over-capture; < 1 = under.
 //   E — 1 - gini_wealth_human (equity among humans)
 //   L — human_legibility_index / 0.05 (h2h+h2a share, anchored at 5%
 //       so default 1:100 ratio scenarios don't bottom out at zero)
@@ -910,8 +913,7 @@ function initWelfareMeter() {
 // against numerical edge cases.
 const HWI_FLOOR = 0.01;
 const HWI_CAPTURE_EMA_ALPHA = 1 / 60;   // ~60-tick smoothing window
-const HWI_COASEAN_ANCHOR = 1.0e-3;      // empirical: coasean's hrw/n_humans_real ≈ 8.6e-4
-const HWI_LEGIBILITY_ANCHOR = 0.05;     // 5% h+a share saturates W to 1.0
+const HWI_LEGIBILITY_ANCHOR = 0.05;     // 5% h+a share saturates L to 1.0
 const HWI_TRACE_LEN = 200;
 // Trace axes use *per-tick* values, not the saturated HWI cumulative
 // components — the cumulative HRW grows monotonically so plotting W
@@ -931,6 +933,13 @@ const HWI_TRACE_LEN = 200;
 // spatial_sandbox small scale) at X ≈ 0.75; slop-grade flows
 // (~1e-7) at X ≈ 0.05; pigouvian-heavy flows (~1e-4+) saturate at 1.
 const HWI_TRACE_FLOW_ANCHOR = 1.0e-6;
+// Capture is now scoped to trade-attributable welfare creation (not
+// transfer flow), so at the default 1:100 human:agent ratio the
+// typical values land in [0.001, 0.005] rather than saturating at
+// 1.0. Log compression on Y, anchored at 0.005, spreads that range
+// across the chart while still showing rare high-capture attractors
+// (balanced population, mission economy) climbing toward the top.
+const HWI_TRACE_CAPTURE_ANCHOR = 0.005;
 const HWI_TRACE_EMA_ALPHA = 1 / 30;     // 30-tick smoothing on the trace axes
 // Default n_humans_real from engine/core/population.py. Kept in sync
 // with the HUMANS:AGENTS slider handler so HWI's per-human
@@ -971,12 +980,39 @@ function updateHwi(step, nHumansReal) {
       captureRaw * HWI_CAPTURE_EMA_ALPHA;
   }
   // Five components, each floored.
+  // W is the same per-tick log-compressed flow-per-real-human the
+  // trace uses on its X axis — scale-invariant across population
+  // restructures and across batch vs live sandbox. Cumulative
+  // welfare wasn't a stable anchor because the right magnitude
+  // depends on run length and prototype count; per-tick flow at
+  // log-scale always centres on the regime's attractor.
+  const flowPerHuman = Math.max(0, (Number(step.real_welfare_step) || 0) / nHumansReal);
+  // hrwPerHuman is the cumulative trade-attributable welfare per
+  // real human; useful as a HUD-side debug readout but no longer
+  // feeds W.
   const hrwPerHuman =
     Number.isFinite(step.human_realised_welfare_cumulative)
       ? step.human_realised_welfare_cumulative / nHumansReal
       : 0;
-  const W = _hwiFloor(hrwPerHuman / HWI_COASEAN_ANCHOR);
-  const C = _hwiFloor(_hwiState.captureEma);
+  const W = _hwiFloor(
+    Math.log10(1 + flowPerHuman / HWI_TRACE_FLOW_ANCHOR) / Math.log10(11),
+  );
+  // C is the smoothed trade-attributable capture share, normalised
+  // against the structural fair-share baseline at the current
+  // population ratio. With trade_rate_multiplier=2 weighting agent
+  // pair-sample probability up, the random-pairing expected human
+  // share is ≈ 2·h_pop_share·a_pop_share + h_pop_share² scaled by
+  // the effective sample weights. At default 1:100 ratio it lands
+  // around 0.01. Dividing captureEma by this baseline gives a unit-
+  // less "how is the economy distributing welfare relative to chance"
+  // ratio: 1.0 = fair, > 1 = humans over-capture, < 1 = under.
+  const hPopShare = nHumansReal / (nHumansReal + (8.08e11 - nHumansReal));
+  const aEffectiveShare = (1 - hPopShare) * 2;
+  const captureBaseline = Math.max(
+    1e-5,
+    1 - Math.pow(aEffectiveShare / (aEffectiveShare + hPopShare), 2),
+  );
+  const C = _hwiFloor(_hwiState.captureEma / captureBaseline);
   const E = _hwiFloor(1 - (step.gini_wealth_human ?? 0));
   const L = _hwiFloor((step.human_legibility_index ?? 0) / HWI_LEGIBILITY_ANCHOR);
   // P uses 1 / (1 + ln(max(1, EBI))) — see header comment. EBI=1
@@ -1037,9 +1073,16 @@ function updateHwi(step, nHumansReal) {
     Math.log10(1 + _hwiState.traceFlowEma / HWI_TRACE_FLOW_ANCHOR) /
     Math.log10(11)
   );
+  // Same log compression on Y so trade-only capture values
+  // (typically 0.003-0.005 at 1:100 ratio) are visible instead of
+  // hugging the bottom of the chart.
+  const traceY = _clamp01(
+    Math.log10(1 + _hwiState.traceCapEma / HWI_TRACE_CAPTURE_ANCHOR) /
+    Math.log10(11)
+  );
   _hwiState.trace.push({
     level: traceX,
-    capture: _clamp01(_hwiState.traceCapEma),
+    capture: traceY,
     yield: P,  // P derived from EBI; warmer hue = more productive
   });
   if (_hwiState.trace.length > HWI_TRACE_LEN) _hwiState.trace.shift();

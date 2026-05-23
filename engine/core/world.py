@@ -630,19 +630,19 @@ class World:
             weight_f64 = None
             W_step_start = 0.0
 
-        # HWI base: pre-step weighted stock per (human, agent) cohort.
-        # Used at the end of the step to compute the actual realised
-        # welfare flow per cohort (post minus pre, clipped at 0). This
-        # captures every channel that moves wealth — trade surplus,
-        # Pigouvian transfers, mission disbursement, pop-dynamics
-        # consumption — so the metric is honest about what humans
-        # actually received vs the existing `real_per_capita_welfare`
-        # (which divides total realised welfare by `n_humans_real`).
+        # HWI base setup. The per-cohort positive Δwealth × weight
+        # measurement is done after coasean_step returns, against the
+        # transaction's `wealth_delta` rather than against pop.wealth
+        # pre/post — so the metric isolates *welfare creation* (trade
+        # surplus + W2c labor wedge) and excludes redistribution
+        # transfers (Pigouvian, mission disbursement, windfall
+        # recycling). The two notions are semantically distinct:
+        # `human_wealth_share` already captures where stock ends up
+        # including transfers, so the realised-welfare metric is more
+        # useful when scoped to what the productive economy actually
+        # creates and how it splits between cohorts.
         _h_mask_pre = self.population.is_human
         _weight_pre = self.population.weight.astype(np.float64, copy=False)
-        _wealth_pre = self.population.wealth.astype(np.float64, copy=False)
-        _h_stock_pre = float((_wealth_pre[_h_mask_pre] * _weight_pre[_h_mask_pre]).sum())
-        _a_stock_pre = float((_wealth_pre[~_h_mask_pre] * _weight_pre[~_h_mask_pre]).sum())
 
         def _total_wealth() -> float:
             return float(
@@ -982,20 +982,20 @@ class World:
             wealth_imbalance_relative = 0.0
             welfare_imbalance_abs = 0.0
 
-        # HWI base: per-prototype positive Δwealth × weight, summed
-        # within each cohort. Captures every channel that lands real
-        # welfare on a human or agent prototype this tick (trade
-        # surplus, Pigouvian transfers, mission disbursement, labor
-        # wedge). Per-prototype clip rather than cohort-level clip is
-        # essential: on a tick where consumption exceeds new trade
-        # inflow at the cohort level, some prototypes may still have
-        # net-positive flow (they were the trade winners), and
-        # cohort-level clip would erase their contribution. The cost
-        # is a single float64 wealth-array subtraction per tick.
-        _wealth_post = self.population.wealth.astype(np.float64, copy=False)
-        _delta = _wealth_post - _wealth_pre
-        np.clip(_delta, 0.0, None, out=_delta)
-        _flow_per_proto = _delta * _weight_pre
+        # HWI base: per-prototype positive Δwealth × weight from the
+        # transaction-step's wealth_delta only. This is the welfare
+        # CREATED by trade and the W2c labor wedge this tick — it
+        # excludes Pigouvian transfers (which are redistribution, not
+        # creation), mission capability uplifts (no wealth flow),
+        # and the pop-dynamics consumption clamp (those would muddle
+        # the "what fraction of new welfare landed on humans"
+        # reading). The complement — wealth that actually accrued to
+        # humans including transfers — is already legible from
+        # `human_wealth_share` over time, so the two metrics together
+        # separate creation from distribution.
+        _wd = np.asarray(tx.wealth_delta, dtype=np.float64)
+        np.clip(_wd, 0.0, None, out=_wd)
+        _flow_per_proto = _wd * _weight_pre
         _h_realised = float(_flow_per_proto[_h_mask_pre].sum())
         _a_realised = float(_flow_per_proto[~_h_mask_pre].sum())
 

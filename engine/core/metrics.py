@@ -281,18 +281,19 @@ class StepMetrics:
     # the actual share of realised welfare that lands on human prototypes
     # is < 0.5% across every scenario — so dividing total/headcount
     # overstates per-human welfare by 2-3 orders of magnitude. These
-    # fields measure the welfare that actually accrued to humans.
+    # fields measure the welfare creation that lands on humans.
     #
-    # `human_realised_welfare_step` is the per-tick increase in
-    # weighted human stock (`Σ(wealth_h · weight_h)` after minus
-    # before), clipped at 0 so consumption-dominant ticks read as no
-    # gain rather than a loss. Captures every channel that lands on
-    # human prototypes: trade surplus, Pigouvian transfers, mission
-    # disbursement, labor wedge. Cumulative version sums the per-tick
-    # values; `human_welfare_capture` is the share of *total* net
-    # positive stock flow (humans + agents) that went to humans this
-    # tick, the honest analog of `human_wealth_share` at the flow
-    # level rather than the stock level.
+    # `human_realised_welfare_step` is sum of `max(0, Δwealth_proto)
+    # × weight_proto` over human prototypes, computed against the
+    # transaction step's wealth_delta (trade surplus + W2c labor
+    # wedge). It excludes redistribution channels (Pigouvian
+    # transfers, windfall recycling, mission capability uplifts) —
+    # those move existing stock around but don't create new welfare.
+    # The redistributive complement is already legible from
+    # `human_wealth_share` over time. `human_welfare_capture` is the
+    # share of total positive trade-attributable flow that went to
+    # humans this tick — the cohort split of welfare creation, not
+    # of accumulated stock.
     human_realised_welfare_step: float = 0.0
     human_realised_welfare_cumulative: float = 0.0
     human_welfare_capture: float = 0.0
