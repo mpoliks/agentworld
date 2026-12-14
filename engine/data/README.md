@@ -20,7 +20,7 @@ For the rules of what does and does not get anchored here, see [`docs/concepts/e
 When updating any anchor:
 
 1. Bump the `vintage` in the corresponding `AnchorProvenance` entry.
-2. Re-run `pytest engine/tests/` to confirm nothing breaks.
+2. Re-run `pytest tests/` to confirm nothing breaks.
 3. Re-run `agentworld run-all` (or only the scenarios you suspect are sensitive).
 4. Re-run `agentworld sobol` and `agentworld exo sobol` to re-fit Sobol indices under the new noise structure.
 5. Re-run `agentworld build-dashboard` to refresh the dashboard's About / Sources panel.

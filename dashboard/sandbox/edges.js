@@ -103,7 +103,7 @@ const REASON_TO_PALETTE = {
 export function outcomeColor(reason) {
   // Exported so the trade-arc legend in scene.js builds against
   // the same source-of-truth palette; the contract test in
-  // engine/tests/test_outcome_palette_contract.py pins it.
+  // tests/test_outcome_palette_contract.py pins it.
   const key = REASON_TO_PALETTE[reason ?? ''] ?? 'executed';
   return OUTCOME_COLORS[key];
 }

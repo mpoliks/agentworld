@@ -22,7 +22,7 @@ Two accounts:
     entry, `max(0, welfare_in - welfare_out) == real_step`.
 
 The artifact this enables is a quantitative answer to: *did this step's
-math close?*  See `engine/tests/test_stock_flow.py` for the regression.
+math close?*  See `tests/test_stock_flow.py` for the regression.
 """
 
 from __future__ import annotations

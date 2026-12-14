@@ -36,7 +36,7 @@ Linear scaling is correct for first-order Euler integration of a rate ODE. The d
 
 For folding, `dt` rescales *only* the per-step probability of the cascade firing at all. Once the cascade fires, its contents — branching ratio, depth-decay constant, Hawkes self-excitation `n_eff`, Gamma shape `k` — are *intra-cascade* and remain `dt`-invariant. The empirical anchor for the Hawkes machinery (Bacry & Muzy 2015 endogeneity ratio) is a property of the cascade microstructure, not of how often the cascade fires.
 
-`dt = 1.0` reproduces all canonical scenario outputs bit-for-bit; the unit tests in [`engine/tests/test_dt.py`](../../engine/tests/test_dt.py) pin the bit-equivalence, the linear scaling, the exact multiplicative scaling, and the discrete-time-analog scaling.
+`dt = 1.0` reproduces all canonical scenario outputs bit-for-bit; the unit tests in [`tests/test_dt.py`](../../tests/test_dt.py) pin the bit-equivalence, the linear scaling, the exact multiplicative scaling, and the discrete-time-analog scaling.
 
 ---
 
@@ -70,6 +70,6 @@ Code that adds a new rate-like sub-process to the engine should:
 
 1. Multiply per-step deltas by `dt` at the call site (or accept `dt` as a parameter and apply it inside the function — matches `capability_update` / `wealth_depreciation`).
 2. Add a unit test in `test_dt.py` that pins the linear (or exact-multiplicative) scaling.
-3. Default behaviour at `dt = 1.0` must remain bit-identical to the prior code path. The canonical regression suite ([`test_regression_canonical.py`](../../engine/tests/test_regression_canonical.py)) is the gate.
+3. Default behaviour at `dt = 1.0` must remain bit-identical to the prior code path. The canonical regression suite ([`test_regression_canonical.py`](../../tests/test_regression_canonical.py)) is the gate.
 
 Code that adds a new discrete-event sub-process should leave it per-step and document why in this file.

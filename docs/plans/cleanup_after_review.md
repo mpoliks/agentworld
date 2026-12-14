@@ -8,10 +8,10 @@ What remains is naming hygiene, regression-baseline housekeeping, and three targ
 - `engine/scenarios/__init__.py`
 - `engine/build_dashboard.py` (the productive-fold panel and its JS bindings)
 - `engine/sensitivity.py` (the Sobol output list)
-- `engine/tests/test_demand.py`, `engine/tests/test_productive_folding.py`, `engine/tests/test_law.py`
+- `tests/test_demand.py`, `tests/test_productive_folding.py`, `tests/test_law.py`
 - `docs/concepts/epistemic_status.md`, `docs/concepts/demand_and_intermediation.md`
 
-Each task below has a concrete entry condition, file pointers, an exit condition, and where applicable, an acceptance number. Do them in order. Run `python -m pytest engine/tests/ -x` after each task and confirm all tests still pass.
+Each task below has a concrete entry condition, file pointers, an exit condition, and where applicable, an acceptance number. Do them in order. Run `python -m pytest tests/ -x` after each task and confirm all tests still pass.
 
 ---
 
@@ -37,7 +37,7 @@ Files that need editing (use Grep to confirm none missed):
 - `engine/core/world.py` — the `productive_welfare_yield=fold.productive_welfare_yield` keyword argument to `metrics.step_metrics`.
 - `engine/build_dashboard.py` — the JS `h.productive_welfare_yield`, `h.parasitic_nominal_residual` lookups around lines 873–876.
 - `engine/sensitivity.py` — `productive_welfare_yield` appears in the `outputs` tuple of `run_sobol_sensitivity`.
-- `engine/tests/test_productive_folding.py` — every reference (about a dozen).
+- `tests/test_productive_folding.py` — every reference (about a dozen).
 - `docs/concepts/demand_and_intermediation.md` — the "Reading the metrics" section names these explicitly. Update.
 - `docs/concepts/epistemic_status.md` — does not reference the metric names directly; check anyway.
 
@@ -83,7 +83,7 @@ The plan that produced the demand and productive-folding work had an acceptance 
 
 ### What to do
 
-Create `engine/tests/test_regression_canonical.py`:
+Create `tests/test_regression_canonical.py`:
 
 ```python
 """Regression test against saved canonical baselines.
@@ -106,7 +106,7 @@ Implement:
 
 ### Exit condition
 
-`pytest engine/tests/test_regression_canonical.py` passes for all 15 baselines.
+`pytest tests/test_regression_canonical.py` passes for all 15 baselines.
 
 ---
 
@@ -118,7 +118,7 @@ Implement:
 
 ### What to do
 
-Append to `engine/tests/test_productive_folding.py`:
+Append to `tests/test_productive_folding.py`:
 
 ```python
 def test_productive_real_added_capped_by_max_share():
@@ -263,16 +263,16 @@ Either `coasean_paradise` reproduces baseline EBI to within float noise (< 0.05%
 ## Done criteria for the whole plan
 
 - All 8 tasks marked done.
-- `python -m pytest engine/tests/ -x` passes (target: 85+ tests).
+- `python -m pytest tests/ -x` passes (target: 85+ tests).
 - `outputs/runs/*.json` baselines regenerated and committed.
 - `docs/concepts/demand_and_intermediation.md` and `docs/concepts/epistemic_status.md` updated where tasks called for it.
-- A short status note in `brief/dynamic_mechanisms.md` (top of file) acknowledging that §3 (law) shipped alongside the demand/productive-folding plan and is currently flag-gated. This unblocks future work on §4–§6 of the brief.
+- A short status note in `docs/brief/dynamic_mechanisms.md` (top of file) acknowledging that §3 (law) shipped alongside the demand/productive-folding plan and is currently flag-gated. This unblocks future work on §4–§6 of the brief.
 
 ---
 
 ## What this plan deliberately does not do
 
-- **Does not start §4–§6 of `brief/dynamic_mechanisms.md`.** Crowding-out, principal-agent decay, debt/leverage, and the bifurcation experiment all wait for a clean baseline.
+- **Does not start §4–§6 of `docs/brief/dynamic_mechanisms.md`.** Crowding-out, principal-agent decay, debt/leverage, and the bifurcation experiment all wait for a clean baseline.
 - **Does not extend the Sobol problem.** `cap_slope` and the new parameters are already swept.
 - **Does not refactor the law mechanism.** It is shipped, flag-gated, tested. Leave it alone until §4 begins.
 - **Does not touch the exo-engine.** Out of scope.

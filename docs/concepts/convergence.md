@@ -26,7 +26,7 @@ agentworld convergence --scales small --scales medium --scales large \
     --seeds 4 --only baroque_cathedral --only productive_baroque
 ```
 
-For the curated subset (3 scenarios, small + medium, 2 seeds), the small-scale terminal EBI mean is expected to lie within the medium-scale bootstrap CI. The pinned regression is in [`engine/tests/test_convergence_pinned.py`](../../engine/tests/test_convergence_pinned.py); it runs a 30-step in-process sweep on each canonical scenario and fails the build if the small-scale mean strays outside the medium-scale CI plus a 50% slack on either side.
+For the curated subset (3 scenarios, small + medium, 2 seeds), the small-scale terminal EBI mean is expected to lie within the medium-scale bootstrap CI. The pinned regression is in [`tests/test_convergence_pinned.py`](../../tests/test_convergence_pinned.py); it runs a 30-step in-process sweep on each canonical scenario and fails the build if the small-scale mean strays outside the medium-scale CI plus a 50% slack on either side.
 
 What "fragile" looks like in practice:
 

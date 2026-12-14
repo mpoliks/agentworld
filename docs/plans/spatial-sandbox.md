@@ -55,7 +55,7 @@ proactively — the user makes those pointer-bump commits themselves.
 | --- | --- |
 | `engine/core/` | The vectorized simulation engine. `world.py`, `population.py`, `topology.py`, `transactions.py`, `norms.py`, `institutions.py`, `folding.py`, and the new (post-Week 1) `compute.py`. |
 | `engine/scenarios/` | The 40-scenario canonical suite. Touch only to add the two new compute scenarios in Week 1. |
-| `engine/tests/` | pytest suite; the Week-1 PRs each ship one new test file. |
+| `tests/` | pytest suite; the Week-1 PRs each ship one new test file. |
 | `engine/bench/` | Benchmark scripts. Week 1 adds `spatial_sandbox.py`. |
 | `engine/serve.py` | FastAPI live bridge with SSE channel. Already wired. |
 | `engine/sensitivity.py` | The Sobol sweep entry point. Do not break the N=2048 baseline at `outputs/sensitivity/sobol_indices.n2048.json`. |
@@ -90,7 +90,7 @@ agentworld run baroque_cathedral
 uvicorn engine.serve:app --host 0.0.0.0 --port 8765
 
 # Tests
-pytest engine/tests/
+pytest tests/
 
 # Benchmark added in Week 1
 python engine/bench/spatial_sandbox.py
@@ -389,17 +389,17 @@ The hyperbolic network model option (`network_model = "hyperbolic"`,
 
 Six PRs above, plus tests:
 
-- `engine/tests/test_cross_sector_firms.py` — firms form across
+- `tests/test_cross_sector_firms.py` — firms form across
   sectors when binning rule allows it; `firm_sectors` metadata is
   correct.
-- `engine/tests/test_certified_fraction.py` — alignment gate scales
+- `tests/test_certified_fraction.py` — alignment gate scales
   correctly; per-agent state is reproducible from seed.
-- `engine/tests/test_transaction_size_cap.py` — windfall tax revenue
+- `tests/test_transaction_size_cap.py` — windfall tax revenue
   is captured; recycling channels work; reject mode rejects.
-- `engine/tests/test_compute_config.py` — distribution rules
+- `tests/test_compute_config.py` — distribution rules
   partition pairs correctly; pool recovery is monotone; reject mix
   surfaces `compute_reject_rate`.
-- `engine/tests/test_rich_stream.py` — `cast_snapshot_v2` shape is
+- `tests/test_rich_stream.py` — `cast_snapshot_v2` shape is
   stable; identity persistence works under churn.
 
 Ship target end of Week 1: CLI benchmark prints tick latency for

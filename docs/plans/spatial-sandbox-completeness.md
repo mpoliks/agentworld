@@ -223,7 +223,7 @@ Acting on the Phase-0 root cause:
 - If snapshot-omitted: extend `_assemble_cast_snapshot_v2` in
   `engine/core/world.py` to include `firm_id` and `firm_sectors`
   (list of sector ids spanned by the firm). Tests in
-  `engine/tests/test_rich_stream.py` confirm field presence.
+  `tests/test_rich_stream.py` confirm field presence.
 - If insufficient-ticks: lower the formation threshold for the
   sandbox scenario only.
 
@@ -350,7 +350,7 @@ component most likely to produce false positives.
   distribution as the real stream, but with rewired endpoints.
   Modularity must stay below 0.10. If Leiden finds clusters in
   noise the test fails. CI test in
-  `engine/tests/test_sandbox_clusters_synthetic.py`.
+  `tests/test_sandbox_clusters_synthetic.py`.
 - **Planted partition recovery.** Synthetic stochastic block model
   graph with K = 6 planted communities, intra-block edge probability
   10× inter-block. Run Leiden. Assert recovered partition has
@@ -479,14 +479,14 @@ it live; otherwise leave structural.
 
 - **Live response.** For each live-flagged lever: drive from its
   default to the min and to the max in a CI test
-  (`engine/tests/test_lever_response.py`). For each, identify the
+  (`tests/test_lever_response.py`). For each, identify the
   engine metric expected to respond (e.g. `LawConfig.strength` ↔
   `rejected_law` rate). Assert the metric changes by ≥3× the
   noise floor within 50 ticks of the change.
 - **Structural override.** For each structural lever: set the slider,
   click Restart, capture the first cast snapshot's relevant config
   field. Assert it matches the slider value. Test in
-  `engine/tests/test_lever_restart.py`.
+  `tests/test_lever_restart.py`.
 - **Bounds containment.** UI slider min/max must lie inside the
   engine `_LIVE_TUNABLE` bounds. No slider value can be rejected by
   the engine validator. CI test pulls both schemas and verifies
@@ -557,7 +557,7 @@ the shape morph *means*.
   fails.
 - **HUD ↔ engine consistency.** Each numeric row reads from a
   specific `StepMetrics` field; a CI test
-  (`engine/tests/test_hud_field_mapping.py`) drives random metric
+  (`tests/test_hud_field_mapping.py`) drives random metric
   values via a mock SSE stream and asserts the DOM text matches the
   injected value within rounding tolerance.
 - **Folds count.** HUD FOLDS row must equal
@@ -687,14 +687,14 @@ Don't reduce arc density — add information.
 Three layers.
 
 ### 8.1 Engine-side response and invariant tests
-`engine/tests/test_dashboard_invariants.py`. Spins up the FastAPI
+`tests/test_dashboard_invariants.py`. Spins up the FastAPI
 test client, starts a run with controlled overrides, drives lever
 updates, asserts the SSE stream's metrics behave as the dashboard
 expects. Covers checks 2.2 (firms), 5.x (levers), 6.x (HUD field
 mappings), and parts of 7.x (stall detection).
 
 ### 8.2 Synthetic graph tests for clustering
-`engine/tests/test_sandbox_clusters_synthetic.py`. Generates Erdős-
+`tests/test_sandbox_clusters_synthetic.py`. Generates Erdős-
 Rényi, planted SBM, and permuted-real-data graphs in pure Python,
 feeds them through the same Leiden / SBM code paths the dashboard
 uses (via a small Node.js subprocess for graphology, or a Python

@@ -210,7 +210,7 @@ Targets tier-1 issue 1 and cross-cutting epistemic-status hardening.
 
 ## Validation lift
 
-Each new flag gets a pin test on the `engine/tests/test_validation_*.py`
+Each new flag gets a pin test on the `tests/test_validation_*.py`
 pattern. The canonical N=2048 Sobol stays bit-identical with all new
 flags off.
 

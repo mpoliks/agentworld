@@ -1,6 +1,6 @@
 # Plan — Demand-Side Feedback and the Productive/Parasitic Folding Split
 
-This is an implementation plan, not a brief. It is the prerequisite work for `brief/dynamic_mechanisms.md`. It changes two things in the α-engine:
+This is an implementation plan, not a brief. It is the prerequisite work for `docs/brief/dynamic_mechanisms.md`. It changes two things in the α-engine:
 
 1. **Demand-side feedback.** Real welfare from a transaction depends on whether the produced thing has a human (or human-controlled agent) consumer. A2A activity creates nominal but not real welfare unless it ultimately reaches human consumption.
 2. **Productive vs parasitic folding.** The folding operator is split into two channels — one that creates real welfare proportional to the risk it absorbs (derivatives as productive tool), one that only inflates nominal (rent extraction). The split is governed by intermediating-agent capability and fold depth.
@@ -87,7 +87,7 @@ Pick A. Migrate scenarios one at a time over a follow-up PR.
 
 ### Tests
 
-`agentworld/engine/tests/test_demand.py`:
+`agentworld/tests/test_demand.py`:
 
 1. With `a2a_floor = 1.0`, the new pipeline produces results identical to the old pipeline (regression).
 2. With `a2a_floor = 0.0` and an all-agent population (no humans), `real_welfare_cumulative_authentic` is exactly zero.
@@ -151,7 +151,7 @@ The productive folding contribution must equal zero under the default `TopologyC
 
 ### Tests
 
-`agentworld/engine/tests/test_productive_folding.py`:
+`agentworld/tests/test_productive_folding.py`:
 
 1. With `base_variance_absorption = 0.0` (the backward-compatible default), `FoldingResult.real_added_productive` is exactly zero and `real_subtracted` matches the old implementation bit-for-bit at the same seed.
 2. At default `base_variance_absorption = 0.40` and `agent_capability_mean = 0.95`, depth-1 productive folding adds at least 30% of its nominal contribution as real welfare.
@@ -219,4 +219,4 @@ All are **speculative** in the sense of `epistemic_status.md` — sweep them, do
 
 ## When this is done
 
-The two mechanisms are stable, behind their compatibility defaults, with three new scenarios each, regression tests passing, Sobol indices in the dashboard, concept doc written. Then `brief/dynamic_mechanisms.md` becomes the next workstream and the §3 implementation can begin.
+The two mechanisms are stable, behind their compatibility defaults, with three new scenarios each, regression tests passing, Sobol indices in the dashboard, concept doc written. Then `docs/brief/dynamic_mechanisms.md` becomes the next workstream and the §3 implementation can begin.

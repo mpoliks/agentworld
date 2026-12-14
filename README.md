@@ -7,13 +7,37 @@ scene, three lever panels (27 controls), six scenario presets, a
 deformable hyperspherical substrate, ~10K visible agents.
 
 ```bash
-cd agentworld
-uv run agentworld serve --host 127.0.0.1 --port 8765
+uv run --extra serve agentworld serve --host 127.0.0.1 --port 8765
 # open http://127.0.0.1:8765/dashboard/sandbox.html
 ```
 
 See [`dashboard/README.md`](dashboard/README.md) for the lever map,
 preset descriptions, sphere semantics, and steady-state detector.
+
+## Repository layout
+
+```
+agentworld/
+├── engine/        Python package: the α-engine (core/), exo-engine (exo/),
+│                  scenarios, validation, sensitivity, the FastAPI server
+│                  (serve.py) and the `agentworld` CLI. See engine/README.md.
+├── dashboard/     Browser front-ends: sandbox.html (primary), live.html and
+│                  index.html (legacy cockpit + baked atlas). See dashboard/README.md.
+├── tests/         pytest suite, including contract tests that pin dashboard
+│                  JS/HTML and canonical outputs/ baselines.
+├── scripts/       One-off maintenance scripts (baseline regeneration, calibration).
+├── notebooks/     Exploratory notebooks.
+├── docs/
+│   ├── brief/     The Agentworld brief(s).
+│   ├── concepts/  One page per model concept.
+│   ├── scenarios/ Scenario atlas and adversarial notes.
+│   ├── research/  Background research notes.
+│   ├── plans/     Implementation plans; finished/handoff plans in plans/_archive/.
+│   └── bibliography.md
+└── outputs/       Generated results. Small canonical artifacts (runs/, validation/,
+                   sensitivity/, ensemble *.bands.json) are tracked because tests and
+                   the dashboard read them; raw ensemble parquet and logs are gitignored.
+```
 
 ---
 
@@ -179,8 +203,6 @@ pre-baked, no-engine version that slides through the 25 dashboard
 scenarios and compares attractor basins. Use it when the live engine
 is not running.
 
-A Cursor canvas (`review/`) provides the executive-summary view for in-IDE review.
-
 ---
 
 ## What this artifact is *not*
@@ -264,7 +286,6 @@ For the technical reader:
 For the executive reader:
 1. This file
 2. `dashboard/README.md` — run the sandbox locally; lever map and presets
-3. `review/agentworld.canvas.tsx` (open in Cursor)
 
 ---
 
@@ -275,7 +296,7 @@ Python 3.9 and will not have the dev dependencies installed. Use `uv` to run
 tests in the project environment:
 
 ```bash
-uv run --extra dev python -m pytest engine/tests/
+uv run --extra dev python -m pytest
 ```
 
 ---
@@ -307,7 +328,7 @@ the engine still runs without it.
 ### 2. Verify (the floor)
 
 ```bash
-python -m pytest engine/tests/ -v        # ~30s, expect 176/176
+python -m pytest -v                 # ~5 min, 466 tests
 ```
 
 The test that matters most for trust is `test_regression_canonical.py` —
@@ -378,7 +399,7 @@ agentworld ensemble-all --seeds 32 --workers 4                  # ~30-60 min
 A reasonable end-to-end "solid test" in one shell:
 
 ```bash
-python -m pytest engine/tests/ \
+python -m pytest tests/ \
   && agentworld validate anchor --no-progress \
   && agentworld validate adversarial --n-evals 1000 --no-progress \
   && agentworld validate priors --samples 2000 --no-progress \
@@ -420,7 +441,7 @@ proxies strip SSE.
 
 | Check | Expected | Where it lives |
 | --- | --- | --- |
-| `pytest engine/tests/` | 176/176 | — |
+| `pytest` | all pass (466 tests) | — |
 | `outputs/validation/historical_anchor.json` | `rmse ≈ 0.063`, `bias ≈ -0.061` | A1 |
 | `outputs/validation/adversarial_search.json` | `"found_counter_example": true` | A3 |
 | `outputs/validation/posterior_sweep.summary.json` | `p_baroque > p_smooth × 10` | A2 |
@@ -431,7 +452,7 @@ proxies strip SSE.
 
 | Workload | RAM | Time (small scale) |
 | --- | --- | --- |
-| `pytest engine/tests/` | <2 GB | ~30s |
+| `pytest` | <2 GB | ~5 min |
 | `agentworld validate anchor` | ~1 GB | ~1 min |
 | `agentworld validate priors --samples 2000` | ~2 GB | ~1 min |
 | `agentworld run-all --scale small` | ~3 GB peak | ~2-4 min |

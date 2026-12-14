@@ -38,7 +38,7 @@ Demand-and-intermediation scenarios (18-22, see docs/concepts/demand_and_interme
     21. derivatives_revolution  — Aggressive productive folding; bounded-welfare check
     22. casino_collapse         — High alpha + low cap; productivity gated by capability
 
-Dynamic-law scenarios (23-25, see brief/dynamic_mechanisms.md):
+Dynamic-law scenarios (23-25, see docs/brief/dynamic_mechanisms.md):
     23. legal_collapse       — law strength decays without upkeep
     24. regulatory_capture   — concentrated wealth captures the legal layer
     25. civic_renaissance    — upkeep + civic pushback restore legal capacity
@@ -1181,7 +1181,7 @@ def baroque_with_high_welfare() -> WorldConfig:
 
     The parameters below are pinned from
     `outputs/validation/adversarial_search.json`. Keep the two in sync; the
-    test in `engine/tests/test_validation_adversarial.py` checks the
+    test in `tests/test_validation_adversarial.py` checks the
     persisted JSON rather than this scenario, but if you retune the search
     update both.
     """
@@ -1547,7 +1547,7 @@ def cabals_seeded() -> WorldConfig:
     A clone of ``spatial_sandbox`` with the SBM density knobs cranked
     so the population partitions into per-sector cliques with almost
     no cross-sector adjacency. Used by
-    ``engine/tests/test_cabals_seeded_scenario.py`` to assert that
+    ``tests/test_cabals_seeded_scenario.py`` to assert that
     the dashboard's HUD reports CABALS ≥ 3 within 60 ticks — if it
     doesn't, the wiring between Louvain → stable id map → overlay
     is broken; if it does, the absence of cabals in the default
@@ -1664,7 +1664,7 @@ SCENARIO_DESCRIPTIONS = {
     "norms_capture": "Adversarial sibling of norms_drift. Initial norm distribution is deliberately skewed (humans tightly clustered around the origin, agents broadly drawn), and `update_rate` is raised to 0.08. The densest cluster acts as an attractor and pulls peripheral norms toward it; alignment converges on the cluster's norm rather than a population-wide compromise. Read alongside norms_drift to see what gradient capture does to the binding-constraint rejection share.",
     "norms_brittle": "Adversarial sibling of norms_drift. `update_rate` raised to 0.50 so each step's executed partners overwhelm prior norm state. Norms oscillate rather than converging and the `align_reject` rate fluctuates with the per-step partner draw. The point: fast norm update is not automatically a good thing — there is a brittleness regime where Hadfield's alignment-as-participation flips into permanent whiplash.",
     "spatial_sandbox": "The single scenario the spatial-sandbox dashboard runs. Every optional subsystem is on with the lever-panel defaults from `docs/plans/spatial-sandbox.md` §3: norms with K=8 dimensions and a certified fraction, demand-side weighting, Pigouvian recycling to human wealth, registration, cross-sector firms, population dynamics, mission economy, strategic emergence, dynamic law with a per-pair size cap, regulator, and the new ComputeConfig admission filter. Cast size 5,000 and pair-sample K=1,500 so the rich SSE sub-events stream every tick. The dashboard's three lever panels patch this config through `RunRequest.overrides`; clusters appear because they form, not because they were drawn.",
-    "cabals_seeded": "Plan §C.3 contract sibling of spatial_sandbox. SBM density knobs are pushed to extremes (network_intra_sector_share=0.99, network_mean_degree=30, network_p_local=0.95) so the population partitions into 12 near-clique sector blocks with almost no cross-sector adjacency. The dashboard's HUD must report CABALS ≥ 3 within 60 ticks; if it doesn't, the wiring between Louvain → stable id map → cluster overlay is broken. Used by engine/tests/test_cabals_seeded_scenario.py to separate 'engine produces no community structure' from 'detector or overlay never wires up.'",
+    "cabals_seeded": "Plan §C.3 contract sibling of spatial_sandbox. SBM density knobs are pushed to extremes (network_intra_sector_share=0.99, network_mean_degree=30, network_p_local=0.95) so the population partitions into 12 near-clique sector blocks with almost no cross-sector adjacency. The dashboard's HUD must report CABALS ≥ 3 within 60 ticks; if it doesn't, the wiring between Louvain → stable id map → cluster overlay is broken. Used by tests/test_cabals_seeded_scenario.py to separate 'engine produces no community structure' from 'detector or overlay never wires up.'",
 }
 
 

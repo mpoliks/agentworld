@@ -245,7 +245,7 @@ What they do is establish that:
 
 Future engine work that perturbs any of these three numbers is required
 to say so, by name, and explain whether the change is intentional. The
-pin tests in `engine/tests/test_validation_*.py` exist to catch silent
+pin tests in `tests/test_validation_*.py` exist to catch silent
 drift.
 
 ---

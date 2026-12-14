@@ -103,12 +103,12 @@ after the scenario factory builds it.
 - `curl -X POST /runs -d '{"scenario":"coasean_paradise","overrides":{"alpha":0.7,"folding_propensity":0.3}}'`
   starts a run with the patched config and the SSE stream returns
   StepMetrics matching the patch.
-- New unit test `engine/tests/test_serve_overrides.py` covers: valid
+- New unit test `tests/test_serve_overrides.py` covers: valid
   patch, out-of-bounds rejection, unknown-key rejection, family
   validation.
 
 **Files touched.**
-`engine/serve.py`, `engine/tests/test_serve_overrides.py` (new).
+`engine/serve.py`, `tests/test_serve_overrides.py` (new).
 
 ### S2 — Parameter terminal in `live.html`
 
@@ -209,7 +209,7 @@ depend on it being time-varying. A flat slider cannot represent them.
 - All current `live.html` features (scenario presets, scale, n_steps,
   seed, event log, single-seed charts, scenario description) still
   work — V1 is additive, not a rewrite.
-- `engine/tests/` test count climbs by at least 4 (override
+- `tests/` test count climbs by at least 4 (override
   application + family validation + bounds check + alpha_schedule
   round-trip).
 - `docs/concepts/live_parameters.md` and the rendered UI agree
@@ -277,7 +277,7 @@ return site; the work is sampling K of them and packaging records.
    0xC0DEC0DE)` — deterministic per seed, isolated from every other
    stream.
 
-**Tests.** New `engine/tests/test_pair_sampling.py`:
+**Tests.** New `tests/test_pair_sampling.py`:
 - K=0 yields zero records and consumes no extra RNG draws (pinned
   output bit-identical against a recorded fixture).
 - K=50 yields 50 distinct records with the expected schema.
@@ -288,7 +288,7 @@ return site; the work is sampling K of them and packaging records.
 
 **Files touched.**
 `engine/core/transactions.py`, `engine/core/world.py`,
-`engine/core/metrics.py` (StepMetrics field), `engine/tests/
+`engine/core/metrics.py` (StepMetrics field), `tests/
 test_pair_sampling.py` (new).
 
 ### S5 — Trade tape + Living grid (UI)

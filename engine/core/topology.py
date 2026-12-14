@@ -703,7 +703,7 @@ class TopologyConfig:
     pigouvian: PigouvianConfig = field(default_factory=PigouvianConfig)
 
     # ---- Dynamic law layer ----------------------------------------------------
-    # See `brief/dynamic_mechanisms.md`, §3. Default-off until the law
+    # See `docs/brief/dynamic_mechanisms.md`, §3. Default-off until the law
     # mechanism is evaluated separately. `World` carries the mutable
     # law-strength/capture state; this config supplies initial conditions
     # and policy controls.

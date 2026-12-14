@@ -140,7 +140,7 @@ Both panels use the existing JSON-loader path in
   (the permeability lever moves the basin distribution by ≥ 15
   percentage points between 0.0 and 1.0; the norms toggle moves the
   alignment-share median by ≥ 5 percentage points).
-- `engine/tests/test_validation_*.py` gain pin tests on the new
+- `tests/test_validation_*.py` gain pin tests on the new
   artifacts in the existing pattern.
 
 ## Notes for the executor

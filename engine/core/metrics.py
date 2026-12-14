@@ -142,7 +142,7 @@ class StepMetrics:
     # net. All three should be tiny (~ float32 quantization) when the
     # engine respects its own accounting identity. See
     # `docs/concepts/stock_flow_consistency.md` and
-    # `engine/tests/test_stock_flow.py`.
+    # `tests/test_stock_flow.py`.
     wealth_imbalance_abs: float = 0.0
     wealth_imbalance_relative: float = 0.0
     welfare_imbalance_abs: float = 0.0

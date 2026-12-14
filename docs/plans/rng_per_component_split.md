@@ -68,7 +68,7 @@ Nine subsystems get their own stream under `per_component`:
 
 ## Verification
 
-`engine/tests/test_rng_isolation.py` is parametrised over both modes:
+`tests/test_rng_isolation.py` is parametrised over both modes:
 
 - Under `per_component`, terminal `(EBI, welfare, gini)` is
   bit-for-bit identical whether or not we burn 10k draws on `rngs["exo"]`
@@ -84,16 +84,16 @@ Nine subsystems get their own stream under `per_component`:
 158/158 alpha-engine tests pass:
 
 ```bash
-python -m pytest engine/tests/test_engine.py \
-                 engine/tests/test_regression_canonical.py \
-                 engine/tests/test_rng_isolation.py \
-                 engine/tests/test_law.py \
-                 engine/tests/test_demand.py \
-                 engine/tests/test_productive_folding.py \
-                 engine/tests/test_dt.py \
-                 engine/tests/test_stock_flow.py \
-                 engine/tests/test_step_callback.py \
-                 engine/tests/test_fold_per_depth.py
+python -m pytest tests/test_engine.py \
+                 tests/test_regression_canonical.py \
+                 tests/test_rng_isolation.py \
+                 tests/test_law.py \
+                 tests/test_demand.py \
+                 tests/test_productive_folding.py \
+                 tests/test_dt.py \
+                 tests/test_stock_flow.py \
+                 tests/test_step_callback.py \
+                 tests/test_fold_per_depth.py
 ```
 
 Canonical pinned scenarios remain bit-identical (legacy default holds
@@ -148,7 +148,7 @@ under a tighter Sobol CI, i.e. larger N).
 
 The implementation contract — *streams are isolated so a parameter's
 draw consumption cannot perturb another subsystem's sequence* — is
-verified independently by `engine/tests/test_rng_isolation.py`. The
+verified independently by `tests/test_rng_isolation.py`. The
 empirical Sobol comparison is a downstream consequence of that
 contract, not a test of it. The honest takeaway is: the per-component
 layout makes the signal/noise classifier defensible per-parameter,

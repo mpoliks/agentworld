@@ -90,7 +90,7 @@ serialise cleanly via the existing `to_dict()` path).
 
 ### Task 5 — Test coverage
 
-Extend `engine/tests/test_labor.py` with:
+Extend `tests/test_labor.py` with:
 
 - A pin test that with the wedge on and `labor_share=[0.6 if s==9 else 0.0 for s in range(N_SECTORS)]` (mission-style health-sector-only labor share), wage cumulative is concentrated on the health sector and zero elsewhere.
 - A pin test on the no-humans-in-sector edge case: with the wedge on, no failure / no NaN.

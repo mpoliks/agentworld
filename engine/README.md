@@ -117,7 +117,7 @@ The cleanest extension points:
 
 ## Tests
 
-A minimal test suite lives in `engine/tests/`. Add tests when:
+A minimal test suite lives in `tests/`. Add tests when:
 
 - introducing a new scenario (smoke-test that it runs without error and the qualitative direction is right);
 - changing the transaction or folding kernels (regression-test EBI on the canonical Coasean Paradise and Baroque Cathedral runs).
