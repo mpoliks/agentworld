@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentworld Lab · trace inspector</title>
+<style>
+:root {
+  --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --rule: #e4e3df;
+  --bid: #2f6fb3; --ask: #c46a1c; --trade: #1d1d1b; --band: rgba(47, 140, 90, .14);
+  --band-edge: #2f8c5a; --bad: #b33a3a; --sel: #fff6d6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #9b9a93; --rule: #33332f;
+    --bid: #6aa5e6; --ask: #e69a55; --trade: #ecebe6; --band: rgba(90, 190, 130, .16);
+    --band-edge: #5abe82; --bad: #e07070; --sel: #3a3522; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+header { padding: 14px 20px 10px; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 14px; padding: 14px 20px 30px; }
+section { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; min-width: 0; }
+.span2 { grid-column: 1 / -1; }
+#chart svg { width: 100%; height: 300px; display: block; cursor: crosshair; }
+.axis text { fill: var(--muted); font-size: 11px; }
+.axis line, .axis path { stroke: var(--rule); }
+.controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.controls input[type=range] { flex: 1; }
+button { font: inherit; padding: 3px 10px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 4px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; border-bottom: 1px solid var(--rule); padding: 4px 6px; }
+td { padding: 4px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--sel); }
+tr.selected td { background: var(--sel); }
+.num { text-align: right; }
+.st-traded { font-weight: 600; }
+.st-rejected { color: var(--bad); }
+.st-pass { color: var(--muted); }
+.bad { color: var(--bad); }
+pre { font: 12px/1.4 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 8px; margin: 4px 0 10px; max-height: 260px; overflow: auto; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; margin-bottom: 8px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bars div { display: grid; grid-template-columns: 110px 1fr 46px; gap: 6px; align-items: center; font: 12px var(--mono); }
+.bars i { display: block; height: 8px; background: var(--bid); border-radius: 2px; }
+#drop { padding: 60px 20px; text-align: center; color: var(--muted); }
+#drop.hover { background: var(--sel); }
+.empty { color: var(--muted); font-style: italic; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Trace inspector</h1>
+  <div class="sub" id="subtitle">Load a run: <code>awlab inspect &lt;run_dir&gt;</code>, or drop a <code>trace.json</code> here.
+    <input type="file" id="file" accept=".json"></div>
+  <div class="stats" id="stats"></div>
+</header>
+<div id="drop" hidden>Drop trace.json</div>
+<main id="app" hidden>
+  <section class="span2" id="chart">
+    <h2>Prices by round</h2>
+    <svg id="svg" role="img" aria-label="Bids, asks and trades by round with the competitive equilibrium band"></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--bid)"></i>bid</span>
+      <span><i class="sw" style="background:var(--ask)"></i>ask</span>
+      <span><i class="sw" style="background:var(--trade)"></i>trade</span>
+      <span><i class="sw" style="background:var(--band);outline:1px solid var(--band-edge)"></i>equilibrium price range</span>
+      <span>hollow = rejected</span>
+    </div>
+    <div class="controls">
+      <button id="prev" title="Previous round (←)">◀</button>
+      <button id="play">Play</button>
+      <button id="next" title="Next round (→)">▶</button>
+      <input type="range" id="scrub" min="0" value="0">
+      <span id="roundlabel" class="sub"></span>
+    </div>
+  </section>
+  <section>
+    <h2 id="roundtitle">Round</h2>
+    <div id="round"></div>
+  </section>
+  <section>
+    <h2>Agent decision</h2>
+    <div id="decision"><p class="empty">Select an agent below or an order in the round.</p></div>
+  </section>
+  <section>
+    <h2>Agents</h2>
+    <div id="agents"></div>
+  </section>
+  <section>
+    <h2>Ledger flows (cumulative to this round)</h2>
+    <div id="ledger"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = (x, d = 0) => x == null ? "–" : Number(x).toLocaleString(undefined, {maximumFractionDigits: d, minimumFractionDigits: d});
+let T = null, R = 0, idx = 0, agentSel = null, timer = null;
+
+function g(period, round) { return period * R + round; }
+
+function load(trace) {
+  T = trace;
+  const m = T.manifest, env = m.environment;
+  R = env.rounds_per_period;
+  T.total = env.periods * R;
+  T.byRound = Array.from({length: T.total}, () => ({events: [], trades: [], calls: {}, decisions: {}}));
+  for (const e of T.events) T.byRound[g(e.period, e.round)]?.events.push(e);
+  for (const t of T.trades) T.byRound[g(t.period, t.round)]?.trades.push(t);
+  for (const c of T.calls) { const r = T.byRound[g(c.period, c.round)]; if (r) r.calls[c.agent] = c; }
+  for (const d of T.decisions) { const r = T.byRound[g(d.period, d.round)]; if (r) r.decisions[d.agent] = d; }
+  T.lastRound = Math.max(0, ...T.events.map((e) => g(e.period, e.round)));
+  $("title").textContent = m.run_id;
+  const pop = m.population;
+  $("subtitle").textContent = `population ${pop.name} · buyers ${pop.buyers.policy}${pop.buyers.backend ? "@" + pop.buyers.backend : ""} · sellers ${pop.sellers.policy}${pop.sellers.backend ? "@" + pop.sellers.backend : ""} · seed ${m.seed} · status ${m.status} · code ${(m.code.commit || "").slice(0, 8)}${m.code.dirty ? "+dirty" : ""}`;
+  const ms = m.measures, eq = m.equilibrium;
+  const stats = [
+    ["efficiency", fmt(ms.efficiency_mean * 100, 1) + "%"],
+    ["trades / eq. quantity", `${ms.trades_total} / ${eq.quantity * env.periods}`],
+    ["eq. price range", `${eq.price_low}–${eq.price_high}`],
+    ["Smith's α, last period", fmt(ms.smith_alpha_last_period, 1)],
+    ["losing trades", ms.losing_trades],
+    ["model calls", ms.model_calls],
+    ["parse / model errors", `${ms.parse_errors} / ${ms.model_errors}`],
+    ["tokens in / out", `${fmt(ms.input_tokens)} / ${fmt(ms.output_tokens)}`],
+    ["cost", "$" + fmt(ms.usd, 4)],
+  ];
+  $("stats").innerHTML = stats.map(([k, v]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+  $("scrub").max = T.total - 1;
+  $("app").hidden = false;
+  agentSel = null;
+  setRound(0);
+}
+
+function setRound(i) {
+  idx = Math.max(0, Math.min(T.total - 1, i));
+  $("scrub").value = idx;
+  const p = Math.floor(idx / R), r = idx % R;
+  $("roundlabel").textContent = `period ${p + 1}, round ${r + 1}  (${idx + 1}/${T.total})`;
+  drawChart(); drawRound(); drawAgents(); drawLedger(); drawDecision();
+}
+
+function drawChart() {
+  const svg = $("svg"), W = svg.clientWidth || 900, H = 300, m = {l: 40, r: 10, t: 8, b: 24};
+  const env = T.manifest.environment, eq = T.manifest.equilibrium;
+  const lo = env.price_range[0], hi = env.price_range[1];
+  const x = (k) => m.l + (k + 0.5) * (W - m.l - m.r) / T.total;
+  const y = (p) => m.t + (1 - (p - lo) / (hi - lo)) * (H - m.t - m.b);
+  let s = `<rect x="${m.l}" y="${y(eq.price_high)}" width="${W - m.l - m.r}" height="${Math.max(1, y(eq.price_low) - y(eq.price_high))}" fill="var(--band)" stroke="var(--band-edge)" stroke-width=".5"/>`;
+  s += `<g class="axis">`;
+  const step = Math.ceil((hi - lo) / 5 / 10) * 10;
+  for (let p = Math.ceil(lo / step) * step; p <= hi; p += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p)}" y2="${y(p)}" stroke-dasharray="2 3"/><text x="${m.l - 6}" y="${y(p) + 4}" text-anchor="end">${p}</text>`;
+  for (let p = 0; p < env.periods; p++) {
+    const xp = m.l + p * R * (W - m.l - m.r) / T.total;
+    s += `<line x1="${xp}" x2="${xp}" y1="${m.t}" y2="${H - m.b}"/><text x="${xp + 4}" y="${H - 8}">period ${p + 1}</text>`;
+  }
+  s += `</g>`;
+  s += `<line x1="${x(idx)}" x2="${x(idx)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1"/>`;
+  for (const e of T.events) {
+    if (e.price == null || e.status === "pass" || e.status === "traded") continue;
+    const k = g(e.period, e.round), col = e.kind === "bid" ? "var(--bid)" : "var(--ask)";
+    const rej = e.status === "rejected";
+    if (e.price < lo || e.price > hi) continue;
+    s += `<circle cx="${x(k) + (e.kind === "bid" ? -2 : 2)}" cy="${y(e.price)}" r="2.6" fill="${rej ? "none" : col}" stroke="${col}" stroke-width="${rej ? 0.8 : 0}" opacity="${rej ? 0.55 : 0.8}"/>`;
+  }
+  let path = "";
+  for (const t of T.trades) {
+    const k = g(t.period, t.round);
+    path += (path && T.trades.indexOf(t) > 0 && t.period === T.trades[T.trades.indexOf(t) - 1].period ? "L" : "M") + x(k) + " " + y(t.price);
+  }
+  s += `<path d="${path}" fill="none" stroke="var(--trade)" stroke-width="1" opacity=".5"/>`;
+  for (const t of T.trades) s += `<circle cx="${x(g(t.period, t.round))}" cy="${y(t.price)}" r="4" fill="var(--trade)"><title>${esc(`${t.buyer} ← ${t.seller} at ${t.price} (value ${t.value}, cost ${t.cost})`)}</title></circle>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+  svg.onclick = (ev) => {
+    const rect = svg.getBoundingClientRect();
+    const k = Math.floor(((ev.clientX - rect.left) * W / rect.width - m.l) / ((W - m.l - m.r) / T.total));
+    setRound(k);
+  };
+}
+
+function drawRound() {
+  const r = T.byRound[idx], p = Math.floor(idx / R) + 1;
+  $("roundtitle").textContent = `Round ${idx % R + 1} of period ${p}: orders in arrival order`;
+  if (!r.events.length) { $("round").innerHTML = `<p class="empty">No orders${idx > T.lastRound ? " (the run ended earlier)" : ""}.</p>`; return; }
+  const book = T.book.find((b) => b.period === Math.floor(idx / R) && b.round === idx % R) || {};
+  let h = `<table><tr><th>#</th><th>agent</th><th>action</th><th class="num">price</th><th>result</th></tr>`;
+  for (const e of r.events.sort((a, b) => a.seq - b.seq)) {
+    h += `<tr class="click${e.agent === agentSel ? " selected" : ""}" data-agent="${esc(e.agent)}"><td>${e.seq}</td><td>${esc(e.agent)}</td><td>${esc(e.kind)}</td><td class="num">${fmt(e.price)}</td><td class="st-${esc(e.status)}">${esc(e.status)}${e.detail ? " · " + esc(e.detail) : ""}</td></tr>`;
+  }
+  h += `</table><p class="sub">Book after the round: best bid ${fmt(book.best_bid)}, best ask ${fmt(book.best_ask)}.</p>`;
+  $("round").innerHTML = h;
+  for (const tr of $("round").querySelectorAll("tr[data-agent]")) tr.onclick = () => { agentSel = tr.dataset.agent; drawRound(); drawAgents(); drawDecision(); };
+}
+
+function drawAgents() {
+  const m = T.manifest, upto = (o) => g(o.period, o.round) <= idx;
+  const profit = {}, trades = {}, errs = {};
+  for (const t of T.trades.filter(upto)) {
+    profit[t.buyer] = (profit[t.buyer] || 0) + t.value - t.price; trades[t.buyer] = (trades[t.buyer] || 0) + 1;
+    profit[t.seller] = (profit[t.seller] || 0) + t.price - t.cost; trades[t.seller] = (trades[t.seller] || 0) + 1;
+  }
+  for (const d of T.decisions.filter(upto)) if (d.parse_status && d.parse_status !== "ok" && d.parse_status !== "instant") errs[d.agent] = (errs[d.agent] || 0) + 1;
+  let h = `<table><tr><th>agent</th><th>role</th><th>policy</th><th>values / costs</th><th class="num">trades</th><th class="num">profit</th><th class="num">errors</th></tr>`;
+  for (const t of m.traders) {
+    const p = m.policies[t.id];
+    h += `<tr class="click${t.id === agentSel ? " selected" : ""}" data-agent="${esc(t.id)}"><td>${esc(t.id)}</td><td>${esc(t.role)}</td><td>${esc(p.policy)}${p.framing && p.framing !== "standard" ? " (" + esc(p.framing) + ")" : ""}</td><td>${esc(t.units.join(", "))}</td><td class="num">${trades[t.id] || 0}</td><td class="num${(profit[t.id] || 0) < 0 ? " bad" : ""}">${fmt(profit[t.id] || 0)}</td><td class="num${errs[t.id] ? " bad" : ""}">${errs[t.id] || 0}</td></tr>`;
+  }
+  $("agents").innerHTML = h + "</table>";
+  for (const tr of $("agents").querySelectorAll("tr[data-agent]")) tr.onclick = () => { agentSel = tr.dataset.agent; drawRound(); drawAgents(); drawDecision(); };
+}
+
+function drawDecision() {
+  if (!agentSel) return;
+  const r = T.byRound[idx], d = r.decisions[agentSel], c = r.calls[agentSel];
+  const e = r.events.find((x) => x.agent === agentSel);
+  if (!d) { $("decision").innerHTML = `<p class="empty">${esc(agentSel)} did not act in this round (no units left, or the run had ended).</p>`; return; }
+  let h = `<dl class="kv"><dt>agent</dt><dd>${esc(agentSel)} (${esc(d.role)}, ${esc(d.policy)}, ${esc(d.substrate)})</dd>`;
+  h += `<dt>decided</dt><dd>${esc(d.kind)}${d.price != null ? " at " + d.price : ""}</dd>`;
+  h += `<dt>parse</dt><dd class="${d.parse_status === "ok" || d.parse_status === "instant" ? "" : "bad"}">${esc(d.parse_status)}</dd>`;
+  if (e) h += `<dt>market result</dt><dd class="st-${esc(e.status)}">${esc(e.status)}${e.detail ? " · " + esc(e.detail) : ""}</dd>`;
+  if (c) h += `<dt>model</dt><dd>${esc(c.model)} · seed ${c.seed} · ${fmt(c.input_tokens)} in / ${fmt(c.output_tokens)} out · ${fmt(c.latency_s, 2)} s · $${fmt(c.usd, 5)}</dd>`;
+  h += `</dl>`;
+  if (c) {
+    if (c.reasoning) h += `<h2>Reasoning (as returned by the model)</h2><pre>${esc(c.reasoning)}</pre>`;
+    if (c.probabilities) {
+      const top = Object.entries(c.probabilities).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const mx = top.length ? top[0][1] || 1 : 1;
+      h += `<h2>Decision distribution (top 12 of ${Object.keys(c.probabilities).length})</h2><div class="bars">` + top.map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${(100 * v / mx).toFixed(1)}%"></i><span>${(100 * v).toFixed(1)}%</span></div>`).join("") + `</div>`;
+    }
+    if (c.response != null) h += c.probabilities
+      ? `<p class="sub">Model's single most likely option: <b>${esc(c.response)}</b>. The move above was sampled from the full distribution with the recorded seed.</p>`
+      : `<h2>Response</h2><pre>${esc(c.response)}</pre>`;
+    if (c.error) h += `<h2>Error</h2><pre class="bad">${esc(c.error)}</pre>`;
+    h += `<h2>What the agent saw</h2><pre>${esc(typeof c.prompt === "string" ? c.prompt : JSON.stringify(c.prompt, null, 1))}</pre>`;
+  } else {
+    h += `<p class="sub">Instant policy: no model call. The decision comes from its rule and the run's random stream.</p>`;
+  }
+  $("decision").innerHTML = h;
+}
+
+function drawLedger() {
+  const flows = {};
+  for (const p of T.ledger) {
+    if (p.function === "endowment" || g(p.period, p.round) > idx) continue;
+    const k = `${p.function}|${p.asset}`;
+    flows[k] = (flows[k] || 0) + p.qty;
+  }
+  const keys = Object.keys(flows).sort();
+  if (!keys.length) { $("ledger").innerHTML = `<p class="empty">No flows yet.</p>`; return; }
+  let h = `<table><tr><th>function</th><th>asset</th><th class="num">gross flow</th></tr>`;
+  for (const k of keys) { const [f, a] = k.split("|"); h += `<tr><td>${esc(f)}</td><td>${esc(a)}</td><td class="num">${fmt(flows[k])}</td></tr>`; }
+  const cons = flows["consumption|cash"] || 0, prod = flows["production|cash"] || 0;
+  h += `</table><p class="sub">Real surplus so far = consumption value − production cost = ${fmt(cons - prod)}. Exchange moves cash between agents and adds nothing to it.</p>`;
+  $("ledger").innerHTML = h;
+}
+
+$("scrub").oninput = (e) => setRound(+e.target.value);
+$("prev").onclick = () => setRound(idx - 1);
+$("next").onclick = () => setRound(idx + 1);
+$("play").onclick = () => {
+  if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { if (idx >= T.total - 1) $("play").click(); else setRound(idx + 1); }, 350);
+};
+document.addEventListener("keydown", (e) => {
+  if (!T || e.target.tagName === "INPUT" && e.target.type !== "range") return;
+  if (e.key === "ArrowRight") setRound(idx + 1);
+  if (e.key === "ArrowLeft") setRound(idx - 1);
+});
+window.addEventListener("resize", () => T && drawChart());
+$("file").onchange = (e) => e.target.files[0]?.text().then((t) => load(JSON.parse(t)));
+document.addEventListener("dragover", (e) => { e.preventDefault(); });
+document.addEventListener("drop", (e) => { e.preventDefault(); e.dataTransfer.files[0]?.text().then((t) => load(JSON.parse(t))); });
+const q = new URLSearchParams(location.search).get("trace");
+if (q) fetch(q).then((r) => r.json()).then(load).catch((err) => { $("subtitle").textContent = "Could not load " + q + ": " + err; });
+</script>
+</body>
+</html>

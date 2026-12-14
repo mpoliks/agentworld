@@ -14,8 +14,8 @@ and the notes behind it in `research_notes/Agentworld agent economy experiments/
 | Experiments 1 and 2 | Instrument checks only: replicate known results to validate the platform; the full versions become experiment cards |
 | Definitions | `docs/concepts/exocapitalism.md` and `empire.md` are canonical; Marek corrects them before pre-registration |
 | Venues | A theory-journal paper (Theory, Culture & Society / Economy and Society class), a methods preprint, and a long-form Antikythera / e-flux piece, all built from one set of runs |
-| Models | Claude API (Haiku 5.5 workhorse, Sonnet 5.5 / Opus 5.5 cross-check) plus an open-weight arm |
-| Budget | Under $1,000 in model spend |
+| Models | Local first (decided 2026-12-14): free baselines, local open-weight models via Ollama/vLLM (this Mac or a GPU laptop on the network), and TypeSafe's Jev as the cheap hosted arm. The Claude API stays optional. |
+| Budget | Under $1,000 ceiling; expected spend near zero (local models) plus Jev |
 | Capacity | Marek plus Claude, focused 4-week sprint |
 | Visual surfaces | Paper figures, regime atlas, trace inspector, public explorable |
 
@@ -245,23 +245,14 @@ understood before any headline run.
 
 ## Budget (model spend)
 
-These are estimates from current Anthropic list prices: Haiku 5.5 at $0.10/$0.50 per million tokens for prompts up to 100K, Sonnet 5.5 at $2/$10, Opus 5.5 at $4/$20, and Batches at 50% off. The working assumption is about 2,000 input and 150 output tokens per agent-round, before thinking tokens.
+Revised 2026-12-14: the default substrates cost nothing per call.
+- Zero-intelligence and scripted agents run in-process.
+- Open-weight models run on local hardware (this Mac or the GPU laptop) through an OpenAI-compatible server.
+- Jev is the hosted arm and is reported to cost orders of magnitude less per call than Claude Haiku. Its price per token goes in the card once confirmed.
 
-Week 1 measures real per-step token use, including thinking at the chosen effort, and this table is re-cut before week 3.
+Any backend with a price needs an explicit cap (`--max-usd`), and requests are priced before they are sent. The cost table this section previously held assumed Claude Haiku for most runs; it now applies only if a Claude arm is added later.
 
-| Line | Models | Estimate |
-| --- | --- | --- |
-| Week-1 pilots and instrument checks | Haiku, open-weight | $50 |
-| 3A substrate invariance | Haiku, open-weight, small Sonnet slice | $120 |
-| 3B lift / drag / last mile | Haiku | $250 |
-| 3C convex suppression | Haiku | $100 |
-| 3D performativity | Haiku | $70 |
-| Frontier cross-check (about 10% of cells) | Sonnet 5.5, Opus 5.5 | $150 |
-| Open-weight arm | Hosted API or rented GPU | $60 (price in week 1) |
-| Reserve | | $200 |
-| **Total** | | **$1,000** |
-
-Zero-intelligence and scripted runs cost nothing, so every card's full grid runs there first, and LLM spend goes only to the cells the pre-registration needs.
+The real constraint is time. Local generation speed, not dollars, bounds how many LLM cells fit in weeks 2 and 3. The week-1 pilot measures seconds per decision on each machine.
 
 ## Visualisation
 

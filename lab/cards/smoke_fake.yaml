@@ -1,0 +1,11 @@
+# Offline smoke test of the whole model path with stand-in backends. No model.
+name: smoke_fake
+environment: {kind: double_auction, n_buyers: 3, n_sellers: 3, units_per_trader: 2, rounds_per_period: 10, periods: 2}
+populations:
+  - {name: zic, buyers: {policy: zic}, sellers: {policy: zic}}
+  - {name: fake_chat, buyers: {policy: chat, backend: chat}, sellers: {policy: chat, backend: chat, framing: neutral}}
+  - {name: fake_choice, buyers: {policy: choice, backend: choice}, sellers: {policy: choice, backend: choice}}
+backends:
+  chat: {kind: fake_chat, malformed_rate: 0.1}
+  choice: {kind: fake_choice}
+seeds: 3

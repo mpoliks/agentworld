@@ -1,0 +1,38 @@
+# Week-1 pilot: same markets (paired by seed) played by free baselines, a local
+# open-weight chat model in both framings, and Jev-style typed decisions served
+# by a local-jev server. Everything here is free. Small on purpose: the point
+# is measuring tokens, latency and parse failures per decision.
+#
+# Local chat model: Ollama on this machine by default. To use a GPU laptop on
+# the network instead:  awlab run cards/pilot_local.yaml --url local=http://<host>:11434/v1
+# Jev: a local-jev server on 127.0.0.1:8765, or hosted Jev with
+# TYPESAFE_BASE_URL / TYPESAFE_API_KEY set, a price_per_mtok, and --max-usd.
+name: pilot_local
+description: ZI-C vs local open model (standard and neutral framing) vs typed decisions
+environment:
+  kind: double_auction
+  n_buyers: 4
+  n_sellers: 4
+  units_per_trader: 2
+  value_range: [60, 200]
+  cost_range: [1, 140]
+  price_range: [1, 200]
+  rounds_per_period: 12
+  periods: 2
+populations:
+  - {name: zic, buyers: {policy: zic}, sellers: {policy: zic}}
+  - {name: local_standard, buyers: {policy: chat, backend: local}, sellers: {policy: chat, backend: local}}
+  - {name: local_neutral, buyers: {policy: chat, backend: local, framing: neutral}, sellers: {policy: chat, backend: local, framing: neutral}}
+  - {name: jev_local, buyers: {policy: choice, backend: jev}, sellers: {policy: choice, backend: jev}}
+backends:
+  local:
+    kind: openai_compat
+    model: qwen3:8b
+    base_url: http://localhost:11434/v1
+    temperature: 0.7
+    max_concurrency: 4
+  jev:
+    kind: jev
+    model: jev-latest
+    base_url: http://127.0.0.1:8765
+seeds: 3

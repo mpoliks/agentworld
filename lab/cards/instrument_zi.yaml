@@ -1,0 +1,21 @@
+# Instrument check 1: Gode & Sunder (1993). Budget-constrained zero-intelligence
+# traders (ZI-C) should reach near-full allocative efficiency in a double
+# auction; unconstrained ones (ZI-U) should not. A scripted markup rule is a
+# third behaviour-free baseline. Costs nothing.
+name: instrument_zi
+description: ZI-C vs ZI-U vs scripted markup in a round-synchronous double auction
+environment:
+  kind: double_auction
+  n_buyers: 6
+  n_sellers: 6
+  units_per_trader: 3
+  value_range: [60, 200]
+  cost_range: [1, 140]
+  price_range: [1, 200]
+  rounds_per_period: 30
+  periods: 3
+populations:
+  - {name: zic, buyers: {policy: zic}, sellers: {policy: zic}}
+  - {name: ziu, buyers: {policy: ziu}, sellers: {policy: ziu}}
+  - {name: markup, buyers: {policy: markup}, sellers: {policy: markup}}
+seeds: 30
