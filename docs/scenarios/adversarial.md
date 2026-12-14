@@ -4,7 +4,7 @@
 
 The brief's load-bearing claim is that high intermediation (high EBI) does
 not coexist with high welfare. The adversarial search at
-[`engine/validation/adversarial.py`](../../engine/validation/adversarial.py)
+[`engine/validation/adversarial.py`](../../legacy/engine/validation/adversarial.py)
 asks: *under the model's stipulated bounds on speculative folding
 parameters, is there a region where terminal EBI > 10 AND terminal
 real-per-capita welfare exceeds `coasean_paradise`'s?*
@@ -42,7 +42,7 @@ two thresholds, normalized so neither axis dominates.
 ## Result, current vintage (seed=0, n_evals=200)
 
 The canonical artifact at
-[`outputs/validation/adversarial_search.json`](../../outputs/validation/adversarial_search.json):
+[`outputs/validation/adversarial_search.json`](../../legacy/outputs/validation/adversarial_search.json):
 
 ```
 found_counter_example: TRUE
@@ -66,7 +66,7 @@ agent_capability_mean:       0.8279
 ```
 
 The scenario `baroque_with_high_welfare` (registered in
-[`engine/scenarios/__init__.py`](../../engine/scenarios/__init__.py)) pins
+[`engine/scenarios/__init__.py`](../../legacy/engine/scenarios/__init__.py)) pins
 these parameters; running it reproduces the counter-example.
 
 ## What this counter-example actually shows

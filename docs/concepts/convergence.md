@@ -8,8 +8,8 @@ Two harnesses exist to test those assumptions, and the answer they produce is su
 
 | Harness | Sweeps | Question it answers |
 | --- | --- | --- |
-| [`engine.convergence`](../../engine/convergence.py) | population scale | Is the population large enough that small-scale point estimates fit inside larger-scale bootstrap CIs? |
-| [`engine.stability`](../../engine/stability.py) | `n_steps` budget | Has the trajectory finished moving? Do terminal medians at `n_steps = N` and `n_steps = 2N` agree within CI? |
+| [`engine.convergence`](../../legacy/engine/convergence.py) | population scale | Is the population large enough that small-scale point estimates fit inside larger-scale bootstrap CIs? |
+| [`engine.stability`](../../legacy/engine/stability.py) | `n_steps` budget | Has the trajectory finished moving? Do terminal medians at `n_steps = N` and `n_steps = 2N` agree within CI? |
 
 Together they cover the two questions the brief is most often asked:
 
@@ -26,7 +26,7 @@ agentworld convergence --scales small --scales medium --scales large \
     --seeds 4 --only baroque_cathedral --only productive_baroque
 ```
 
-For the curated subset (3 scenarios, small + medium, 2 seeds), the small-scale terminal EBI mean is expected to lie within the medium-scale bootstrap CI. The pinned regression is in [`tests/test_convergence_pinned.py`](../../tests/test_convergence_pinned.py); it runs a 30-step in-process sweep on each canonical scenario and fails the build if the small-scale mean strays outside the medium-scale CI plus a 50% slack on either side.
+For the curated subset (3 scenarios, small + medium, 2 seeds), the small-scale terminal EBI mean is expected to lie within the medium-scale bootstrap CI. The pinned regression is in [`tests/test_convergence_pinned.py`](../../legacy/tests/test_convergence_pinned.py); it runs a 30-step in-process sweep on each canonical scenario and fails the build if the small-scale mean strays outside the medium-scale CI plus a 50% slack on either side.
 
 What "fragile" looks like in practice:
 

@@ -32,8 +32,12 @@ htmlcov/
 
 # Regenerable bulk outputs: raw per-seed ensemble tables (nothing reads them
 # back; the dashboard uses the sibling *.bands.json) and run logs.
-# outputs/validation/posterior_sweep.parquet stays tracked: tests pin it.
-outputs/ensembles/*.parquet
-outputs/exo_ensembles/*.parquet
-outputs/substrate_sweep/*.parquet
-outputs/**/*.log
+# legacy/outputs/validation/posterior_sweep.parquet stays tracked: tests pin it.
+legacy/outputs/ensembles/*.parquet
+legacy/outputs/exo_ensembles/*.parquet
+legacy/outputs/substrate_sweep/*.parquet
+legacy/outputs/**/*.log
+
+# Lab run store: runs stay local until a run archive is published
+lab/runs/*
+!lab/runs/README.md

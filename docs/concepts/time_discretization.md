@@ -26,17 +26,17 @@ The following sub-processes have continuous-time interpretations and scale with 
 
 | Sub-process | Scaling | Where |
 | --- | --- | --- |
-| Law strength (`natural_decay`, `law_decay_recovery × upkeep_investment`) | linear in `dt` | [`World._advance_law_state`](../../engine/core/world.py) |
+| Law strength (`natural_decay`, `law_decay_recovery × upkeep_investment`) | linear in `dt` | [`World._advance_law_state`](../../legacy/engine/core/world.py) |
 | Law capture (`beta_capture_growth`, `gamma_civic_pushback × civic_pushback_default`) | linear in `dt` | same |
-| Capability drift (`capability_learning_rate`, `capability_decay_rate`) | linear in `dt` | [`engine/core/dynamics.py:capability_update`](../../engine/core/dynamics.py) |
-| Wealth depreciation | exact: `wealth ← wealth × (1 − rate)^dt` | [`engine/core/dynamics.py:wealth_depreciation`](../../engine/core/dynamics.py) |
-| Fold cascade *firing probability* (`Topology.folding_propensity`) | discrete-time analog: `p ← 1 − (1 − p_unit)^dt` | [`engine/core/topology.py:folding_propensity`](../../engine/core/topology.py), [`engine/core/folding.py`](../../engine/core/folding.py) |
+| Capability drift (`capability_learning_rate`, `capability_decay_rate`) | linear in `dt` | [`engine/core/dynamics.py:capability_update`](../../legacy/engine/core/dynamics.py) |
+| Wealth depreciation | exact: `wealth ← wealth × (1 − rate)^dt` | [`engine/core/dynamics.py:wealth_depreciation`](../../legacy/engine/core/dynamics.py) |
+| Fold cascade *firing probability* (`Topology.folding_propensity`) | discrete-time analog: `p ← 1 − (1 − p_unit)^dt` | [`engine/core/topology.py:folding_propensity`](../../legacy/engine/core/topology.py), [`engine/core/folding.py`](../../legacy/engine/core/folding.py) |
 
 Linear scaling is correct for first-order Euler integration of a rate ODE. The depreciation and folding-firing cases are probabilistic: the exact relation `(1 − rate)^dt` (and its complement `1 − (1 − p)^dt`) is the correct discrete-time analog of an exponential rate, and it makes multi-step composition cleanly correct (running once at `dt = 2` matches running twice at `dt = 1` in expectation).
 
 For folding, `dt` rescales *only* the per-step probability of the cascade firing at all. Once the cascade fires, its contents — branching ratio, depth-decay constant, Hawkes self-excitation `n_eff`, Gamma shape `k` — are *intra-cascade* and remain `dt`-invariant. The empirical anchor for the Hawkes machinery (Bacry & Muzy 2015 endogeneity ratio) is a property of the cascade microstructure, not of how often the cascade fires.
 
-`dt = 1.0` reproduces all canonical scenario outputs bit-for-bit; the unit tests in [`tests/test_dt.py`](../../tests/test_dt.py) pin the bit-equivalence, the linear scaling, the exact multiplicative scaling, and the discrete-time-analog scaling.
+`dt = 1.0` reproduces all canonical scenario outputs bit-for-bit; the unit tests in [`tests/test_dt.py`](../../legacy/tests/test_dt.py) pin the bit-equivalence, the linear scaling, the exact multiplicative scaling, and the discrete-time-analog scaling.
 
 ---
 
@@ -70,6 +70,6 @@ Code that adds a new rate-like sub-process to the engine should:
 
 1. Multiply per-step deltas by `dt` at the call site (or accept `dt` as a parameter and apply it inside the function — matches `capability_update` / `wealth_depreciation`).
 2. Add a unit test in `test_dt.py` that pins the linear (or exact-multiplicative) scaling.
-3. Default behaviour at `dt = 1.0` must remain bit-identical to the prior code path. The canonical regression suite ([`test_regression_canonical.py`](../../tests/test_regression_canonical.py)) is the gate.
+3. Default behaviour at `dt = 1.0` must remain bit-identical to the prior code path. The canonical regression suite ([`test_regression_canonical.py`](../../legacy/tests/test_regression_canonical.py)) is the gate.
 
 Code that adds a new discrete-event sub-process should leave it per-step and document why in this file.

@@ -181,7 +181,7 @@ and reproduction. Artifact: `outputs/validation/historical_anchor.{json,png}`.
 
 Eleven of the engine's load-bearing speculative knobs (seven α-engine,
 four exo) now carry declared priors in
-[`engine/validation/priors.py`](../../engine/validation/priors.py). A
+[`engine/validation/priors.py`](../../legacy/engine/validation/priors.py). A
 2000-sample Sobol-coverage sweep over the α-engine subset produces an
 outcome distribution under stated parameter ignorance:
 

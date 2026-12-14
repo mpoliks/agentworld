@@ -15,7 +15,7 @@ under stated parameter ignorance.
 ## The inventory
 
 Eleven priors, declared in
-[`engine/validation/priors.py`](../../engine/validation/priors.py).
+[`engine/validation/priors.py`](../../legacy/engine/validation/priors.py).
 
 ### α-engine subset (drives the canonical sweep)
 
@@ -44,7 +44,7 @@ inherits the same priors-as-documentation contract.
 
 ## How the sweep works
 
-[`engine/validation/posterior_sweep.py`](../../engine/validation/posterior_sweep.py)
+[`engine/validation/posterior_sweep.py`](../../legacy/engine/validation/posterior_sweep.py)
 draws *n* Sobol samples in [0, 1]ⁿ_priors, maps each to the prior's
 support, and runs a short-horizon (n_steps=20) α-engine evaluation per
 sample. Sobol is used for *coverage*, not Sobol *indices*: 2000 samples
