@@ -7,7 +7,8 @@ booked on a double-entry ledger. The plan it implements is
 [`docs/plans/experiment_generator.md`](../docs/plans/experiment_generator.md).
 
 Week 1 status: the instrument is built and checked on free agents. No model
-has been run yet.
+has been run yet. Model runs move to the Tensorbook: see
+[`docs/plans/tensorbook_handoff.md`](../docs/plans/tensorbook_handoff.md).
 
 ## Setup
 

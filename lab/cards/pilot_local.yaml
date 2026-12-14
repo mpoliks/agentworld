@@ -21,8 +21,10 @@ environment:
   periods: 2
 populations:
   - {name: zic, buyers: {policy: zic}, sellers: {policy: zic}}
-  - {name: local_standard, buyers: {policy: chat, backend: local}, sellers: {policy: chat, backend: local}}
-  - {name: local_neutral, buyers: {policy: chat, backend: local, framing: neutral}, sellers: {policy: chat, backend: local, framing: neutral}}
+  # max_tokens covers the model's reasoning as well as its answer: qwen3 thinks
+  # at length, and a low cap cuts it off before the JSON (seen as parse errors).
+  - {name: local_standard, buyers: {policy: chat, backend: local, params: {max_tokens: 4096}}, sellers: {policy: chat, backend: local, params: {max_tokens: 4096}}}
+  - {name: local_neutral, buyers: {policy: chat, backend: local, framing: neutral, params: {max_tokens: 4096}}, sellers: {policy: chat, backend: local, framing: neutral, params: {max_tokens: 4096}}}
   - {name: jev_local, buyers: {policy: choice, backend: jev}, sellers: {policy: choice, backend: jev}}
 backends:
   local:
