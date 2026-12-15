@@ -196,6 +196,17 @@ For the executive reader:
 
 ## Development
 
+The [Tensorbook pilot](docs/tensorbook-pilot.md) runs the paired-welfare
+experiment and a local six-family open-model panel with a legacy comparison.
+V2 checks numerical evidence, label bias and presentation order before
+reporting a preference. Inspect an existing run with
+`.venv/bin/python -m scripts.panel_v2 --status`. It leaves published baselines intact.
+
+The [factory experiment](docs/tensorbook-pilot.md#factory-v1-does-production-outlast-outside-demand)
+tests whether agents keep producing and replacing tools when human orders
+and stipends disappear. It tracks resale, production and voluntary partnerships
+separately. Inspect saved rounds with `.venv/bin/python -m scripts.swarm.factory_study --status`.
+
 The project requires Python 3.10 or newer. On macOS, `/usr/bin/python3` may be
 Python 3.9 and will not have the dev dependencies installed. Use `uv` to run
 tests in the project environment:

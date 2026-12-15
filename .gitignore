@@ -29,3 +29,6 @@ htmlcov/
 # Local config
 .env
 .env.local
+
+# Local model weights and experiment runs (never canonical outputs)
+/.agentworld/
