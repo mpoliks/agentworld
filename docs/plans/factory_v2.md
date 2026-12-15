@@ -1,6 +1,6 @@
 # Factory V2 — can agents create reasons to keep producing?
 
-**Handoff · 2026-12-15 · Stage 1 in progress — see [stage 1 findings](factory_v2_stage1.md).** Runnable baseline:
+**Handoff · 2026-12-15 · Stage 1 complete (seeds 1–3) — see [stage 1 findings](factory_v2_stage1.md).** Runnable baseline:
 `c0075120e1872b82fa9bd98880fdc04b6dbda9ff`. No V2 batch is pending.
 Start with the **read-only replay audit** below, then implement the capacity ×
 interface experiment. Do not launch all the proposed treatments at once.
@@ -253,7 +253,7 @@ proof of competence as a trader.
    scaling. One GPU worker at a time on the Lambda Tensorbook (16 GiB VRAM).
    Check `llama-server --list-devices` as well as `nvidia-smi`; CUDA once
    failed after suspend. Keep AC connected, lid open and cooling unobstructed.
-6. [ ] Review stage 1 outcomes and invalid-action breakdown before adding
+6. [x] Review stage 1 outcomes and invalid-action breakdown before adding
    stage 2 mechanisms. Write a compact per-seed findings note and next
    decision, not a dump of model replies. Do not replace canonical engine
    outputs or extrapolate eight-agent behavior to population scale.
