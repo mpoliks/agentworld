@@ -24,6 +24,8 @@ brief for a Claude Code session on the Tensorbook.
 
 ## Decisions already made (carry these forward)
 
+The full log is [`docs/decisions.md`](../decisions.md), and every piece of research is indexed in [`research_notes/README.md`](../../research_notes/README.md).
+
 - **Models:** local first. Free baselines and local open-weight models do the bulk of the work; TypeSafe's Jev is the cheap hosted arm. The Claude API is optional and off by default. Any paid backend needs `--max-usd`.
 - **Headline experiment:** Experiment 3, the Exocapitalism module (instruction set, lift/drag/last mile, convex suppression, performativity). Experiments 1 and 2 are instrument checks only.
 - **Definitions:** `docs/concepts/exocapitalism.md` and `empire.md` are canonical. Marek corrects them before pre-registration, at the end of week 2.
