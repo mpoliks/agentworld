@@ -1,6 +1,6 @@
 # Factory V2 — can agents create reasons to keep producing?
 
-**Handoff · 2026-12-15 · Design, not implemented.** Runnable baseline:
+**Handoff · 2026-12-15 · Stage 1 in progress — see [stage 1 findings](factory_v2_stage1.md).** Runnable baseline:
 `c0075120e1872b82fa9bd98880fdc04b6dbda9ff`. No V2 batch is pending.
 Start with the **read-only replay audit** below, then implement the capacity ×
 interface experiment. Do not launch all the proposed treatments at once.
@@ -223,30 +223,30 @@ proof of competence as a trader.
 
 ## 4. Implementation and operating checklist
 
-1. [ ] Ship the read-only audit and deterministic fixture first. Check
+1. [x] Ship the read-only audit and deterministic fixture first. Check
    credit conservation including bids and external flows, inventory by
    unit ID including escrow, exact returns on cancellation, double-spend
    rejection, and separate price transfers from real resource costs.
-2. [ ] Implement immutable config, treatment forks, observation/feasibility
+2. [x] Implement immutable config, treatment forks, observation/feasibility
    logic and logs. Generate buyer arrivals, priority, shocks and model seeds
    independently of the number of actions. Verify identical pre-fork state
    and exogenous schedules where matched. Test full inventories, same-turn
    races, expiration, zero demand and malformed replies. Retain V1's idle,
    direct, resell, renew and compact controls; add stockpiler and consumer.
-3. [ ] Use `.agentworld/runs/factory-v2/<batch>/` and one writer lock.
+3. [x] Use `.agentworld/runs/factory-v2/<batch>/` and one writer lock.
    Pin code, schema, prompts, weights, build, seeds, treatment graph and
    **planned unique round count** in a manifest before inference. Write
    atomically per settled round, verify ancestry on resume, reject mismatched
    plans, and retry bounded failures from the last verified checkpoint.
    Never turn missing replies into economic inactivity.
-4. [ ] **Live progress is a user requirement.** Extend `scripts/progress.py`
+4. [x] **Live progress is a user requirement.** Extend `scripts/progress.py`
    and `engine/tests/test_progress.py` before launching V2. Show planned vs
    saved unique rounds, model/seed/arm, last checkpoint age, rate, ETA and
    running/queued/stalled/failed/completed states. Include not-yet-started
    seeds. Preserve V0/V1 support. Run unbuffered in `agentworld-factory-v2`
    tmux, and give the user `python3 -m scripts.progress --watch` at launch
    and in status updates. A live process alone doesn't establish progress.
-5. [ ] Validate scripted controls, interruption/resume equivalence and one
+5. [x] Validate scripted controls, interruption/resume equivalence and one
    eight-agent structured-output smoke round before a single-seed GPU pilot.
    For a fresh stage 1 pilot budget 8 + 8 × 23 = 192 unique rounds (1,536
    decisions) per seed. V1 took roughly 14–16 s/round; retime V2 before
