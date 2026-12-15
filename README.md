@@ -207,6 +207,11 @@ tests whether agents keep producing and replacing tools when human orders
 and stipends disappear. It tracks resale, production and voluntary partnerships
 separately. Inspect saved rounds with `.venv/bin/python -m scripts.swarm.factory_study --status`.
 
+**Next agent:** start with the [Factory V2 handoff and experimental plan](docs/plans/factory_v2.md).
+It records the V1 inventory bottleneck, the first matched controls to implement,
+and how to distinguish resale from productive investment. Watch local jobs
+with `python3 -m scripts.progress --watch`.
+
 The project requires Python 3.10 or newer. On macOS, `/usr/bin/python3` may be
 Python 3.9 and will not have the dev dependencies installed. Use `uv` to run
 tests in the project environment:

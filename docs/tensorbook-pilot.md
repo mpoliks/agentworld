@@ -163,6 +163,10 @@ prototype, not estimates for the engine.
 
 ## Factory V1: does production outlast outside demand?
 
+For the completed V1 findings and the next implementation steps, see the
+[Factory V2 handoff](plans/factory_v2.md). V2 of the **model panel** above
+is separate from the proposed V2 of the **factory**.
+
 Inspired by [The Superdark Factory](https://superdark.antikythera.org/).
 This is a separate market, not a change to the running swarm. Eight copies
 of one local model can trade inventory, post messages, produce four kinds
