@@ -299,7 +299,7 @@ Update this table in the same pull request as the work.
 | ID | Owner | Status | Branch / batch | Plan commit | Notes |
 | --- | --- | --- | --- | --- | --- |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
-| H2 | Marek | not started | | | |
+| H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | not started | | | |
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |

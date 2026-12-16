@@ -181,10 +181,10 @@ pip install -e ".[dev,viz,serve]"
 python -m pytest engine/tests/          # 317 tests
 ```
 
-Known issues: in the lightweight Tensorbook environment, without pandas and
-SALib, the ensemble and Sobol tests fail to import. Two numerical tests also
-fail: `test_convergence_pinned[baroque_cathedral]` and the adversarial
-counter-example reproduction. Both failures predate the 2026-12 cleanup.
+On the Tensorbook, install the tested pins with `pip install -e ".[tensorbook]"`.
+Known issues: two numerical tests fail there (NumPy 2.4):
+`test_convergence_pinned[baroque_cathedral]` and the adversarial counter-example
+reproduction. Both predate the 2026-12 cleanup and are tracked as test-plan item H3.
 `test_regression_canonical.py` checks that the canonical scenarios reproduce
 `outputs/runs/` to float noise. Treat a failure there as a blocker.
 

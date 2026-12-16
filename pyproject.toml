@@ -36,6 +36,16 @@ serve = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
 ]
+# Pinned set tested on the Tensorbook (Python 3.12, CPU engine + local GPU studies):
+# pip install -e ".[tensorbook]"
+tensorbook = [
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "SALib==1.6.0",
+    "pytest==9.0.3",
+]
 
 [project.scripts]
 agentworld = "engine.cli:main"
