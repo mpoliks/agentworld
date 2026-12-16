@@ -1,6 +1,6 @@
 # Factory V2 — can agents create reasons to keep producing?
 
-**Handoff · 2026-12-15 · Stage 1 complete (seeds 1–3) — see [stage 1 findings](factory_v2_stage1.md).** Runnable baseline:
+**Handoff · 2026-12-16 · Stage 1 complete (seeds 1–3) — see [stage 1 findings](factory_v2_stage1.md). Stage 2 complete (seeds 101–108) — see [stage 2 findings](factory_v2_stage2.md).** Runnable baseline:
 `c0075120e1872b82fa9bd98880fdc04b6dbda9ff`. No V2 batch is pending.
 Start with the **read-only replay audit** below, then implement the capacity ×
 interface experiment. Do not launch all the proposed treatments at once.
