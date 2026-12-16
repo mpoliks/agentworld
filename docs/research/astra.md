@@ -199,3 +199,34 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
    on both accepted panels gave six byte-identical JSON files. The two
    original H3 failures remain unresolved. No threshold or source edits to
    the engine. Integrated tracker preserves Cycle 1 and Cycle 2 references.
+
+## 2026-12-16 · Cycle 3 · Passive intermediation
+
+- Fetched origin before and after the study. Main at a5d902b, no open PRs.
+  Independent ws/N1-passive branched directly from that base. No model loads,
+  main edits, new engine code or changes to shared studies. Internal replication
+  only under the plan's merge rule.
+- Model 238d75a, measurement b5bcb12. An initial unit test detected floating
+  point ties discarding free maintenance. Fixed before simulation. Pilot
+  seeds 75001–75016, nine settings, ten arms, two maintenance costs and
+  three policies. 8,640 paths. A request to lower process priority was denied
+  by macOS. Simulation proceeded as a single regular CPU process.
+- Pilot e76d03b motivated a strict control for handling parity from entry.
+  Published [protocol](../plans/passive_protocol.md) bd3a49a before running
+  76001–76032. Complete block, no interim outcome analyses. 7,680 fresh
+  paths in four settings. No selective retries. [Findings](../plans/passive_results.md)
+  5ffdfe7. The main effect was a temporary loss after voluntary underinvestment
+  in direct links. Removing the initial handling saving as a prerequisite
+  did not materially reduce that loss. The predefined late durability criterion
+  failed. All lifetime comparisons favored the previously served path.
+- Rechecked all 48 source and archive manifest sets, regenerated estimates
+  byte-for-byte, and reproduced all 20 alternatives per viewer seed for pilot
+  75001 and held-out 76001. Verified offline rendering and exercised all
+  3,200 turn × arm × maintenance combinations for 76001. Viewer builder
+  5ec97a4, integrated at 5797b9b. Ruff clean, 91 integrated targeted CPU
+  tests passed, one missing-local-V1 skip, stage 3 scripted controls complete.
+- Raw local paths .agentworld/astra/cycle3/{pilot,holdout} remain ignored.
+  See [reproduction instructions](../plans/passive_replay.md). Keep
+  previous directories immutable. Next isolate open access, reactivation
+  costs and genuinely independent provider histories before claims about
+  functional indispensability.
