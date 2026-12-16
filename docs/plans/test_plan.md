@@ -316,3 +316,4 @@ Update this table in the same pull request as the work.
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
+| N1 | Collaborator | exploratory CPU audit, proposed design for review | `ws/N1-necessity` | | [Endogenous necessity](cycle2_necessity.md), no batch |
