@@ -1,0 +1,2065 @@
+[
+  {
+    "seed": 73001,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.0324466542379296,
+          "different_fields": [],
+          "peak_abs_gap": 0.0036425627524168435
+        },
+        "retain": {
+          "flow_delta": 0.0324466542379296,
+          "different_fields": [],
+          "peak_abs_gap": 0.0036425627524168435
+        },
+        "no_credit": {
+          "flow_delta": -0.00828136971004652,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009459447083817776
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.004430092600701237,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009642486852475656
+        },
+        "retain": {
+          "flow_delta": -0.004430092600701237,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009642486852475656
+        },
+        "no_credit": {
+          "flow_delta": -0.004430092600701237,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009642486852475656
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.009389733219374675,
+          "different_fields": [],
+          "peak_abs_gap": 0.0011801429687947678
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73001,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.03309515030044896,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0050247534381536564
+        },
+        "retain": {
+          "flow_delta": 0.03309515030044896,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0050247534381536564
+        },
+        "no_credit": {
+          "flow_delta": -0.008517011764781967,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0030545543401831426
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.007501210697425092,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003819939837136671
+        },
+        "retain": {
+          "flow_delta": -0.007501210697425092,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003819939837136671
+        },
+        "no_credit": {
+          "flow_delta": -0.007501210697425092,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003819939837136671
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.00236113706078174,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0021502148690591325
+        },
+        "retain": {
+          "flow_delta": -0.011180267905647,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0036799979831339605
+        },
+        "no_credit": {
+          "flow_delta": -0.00236113706078174,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0021502148690591325
+        }
+      }
+    }
+  },
+  {
+    "seed": 73001,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04895129209006472,
+          "different_fields": [],
+          "peak_abs_gap": 0.0052413524649069865
+        },
+        "retain": {
+          "flow_delta": 0.04895129209006472,
+          "different_fields": [],
+          "peak_abs_gap": 0.0052413524649069865
+        },
+        "no_credit": {
+          "flow_delta": -0.012496612502784613,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013611377389868983
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006665558306880497,
+          "different_fields": [],
+          "peak_abs_gap": 0.001405643803556634
+        },
+        "retain": {
+          "flow_delta": -0.006665558306880497,
+          "different_fields": [],
+          "peak_abs_gap": 0.001405643803556634
+        },
+        "no_credit": {
+          "flow_delta": -0.006665558306880497,
+          "different_fields": [],
+          "peak_abs_gap": 0.001405643803556634
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.014115097017195675,
+          "different_fields": [],
+          "peak_abs_gap": 0.001627687104950551
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73001,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04203296201664808,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.007161626400259977
+        },
+        "retain": {
+          "flow_delta": 0.04203296201664808,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.007161626400259977
+        },
+        "no_credit": {
+          "flow_delta": -0.01924330934049819,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002990571064188538
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.010337076950085376,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0031243504132422535
+        },
+        "retain": {
+          "flow_delta": -0.010337076950085376,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0031243504132422535
+        },
+        "no_credit": {
+          "flow_delta": -0.010337076950085376,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0031243504132422535
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.0037768027278695664,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0015579936881805602
+        },
+        "retain": {
+          "flow_delta": -0.015214408331136109,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0028117224201548697
+        },
+        "no_credit": {
+          "flow_delta": -0.0037768027278695664,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0015579936881805602
+        }
+      }
+    }
+  },
+  {
+    "seed": 73002,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.030346328067809774,
+          "different_fields": [],
+          "peak_abs_gap": 0.004070007696527272
+        },
+        "retain": {
+          "flow_delta": 0.030346328067809774,
+          "different_fields": [],
+          "peak_abs_gap": 0.004070007696527272
+        },
+        "no_credit": {
+          "flow_delta": -0.007731265131136369,
+          "different_fields": [],
+          "peak_abs_gap": 0.000999457870901158
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0036640838064279173,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008308117503496353
+        },
+        "retain": {
+          "flow_delta": -0.0036640838064279173,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008308117503496353
+        },
+        "no_credit": {
+          "flow_delta": -0.0036640838064279173,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008308117503496353
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.006898442332971172,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009972188944781068
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73002,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.029335445081487173,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004365017380103223
+        },
+        "retain": {
+          "flow_delta": 0.029335445081487173,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004365017380103223
+        },
+        "no_credit": {
+          "flow_delta": -0.005274913394558179,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019103390847173035
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0029931442602569636,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0010913677698033033
+        },
+        "retain": {
+          "flow_delta": -0.0029931442602569636,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0010913677698033033
+        },
+        "no_credit": {
+          "flow_delta": -0.0029931442602569636,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0010913677698033033
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0010418532236207531,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.001534714630804589
+        },
+        "retain": {
+          "flow_delta": -0.009180317943976545,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0021234594624592626
+        },
+        "no_credit": {
+          "flow_delta": 0.0010418532236207531,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.001534714630804589
+        }
+      }
+    }
+  },
+  {
+    "seed": 73002,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.05002415249623666,
+          "different_fields": [],
+          "peak_abs_gap": 0.005968525301437968
+        },
+        "retain": {
+          "flow_delta": 0.05002415249623666,
+          "different_fields": [],
+          "peak_abs_gap": 0.005968525301437968
+        },
+        "no_credit": {
+          "flow_delta": -0.012758681418949605,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014656703463447392
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0063567386695039625,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013601044572086316
+        },
+        "retain": {
+          "flow_delta": -0.0063567386695039625,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013601044572086316
+        },
+        "no_credit": {
+          "flow_delta": -0.0063567386695039625,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013601044572086316
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.012531090433540634,
+          "different_fields": [],
+          "peak_abs_gap": 0.0015638429674745128
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73002,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.043685198710568605,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005786232517920926
+        },
+        "retain": {
+          "flow_delta": 0.043685198710568605,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005786232517920926
+        },
+        "no_credit": {
+          "flow_delta": -0.014716790873472814,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025005939719693997
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006515139674428521,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018057540336064231
+        },
+        "retain": {
+          "flow_delta": -0.006515139674428521,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018057540336064231
+        },
+        "no_credit": {
+          "flow_delta": -0.006515139674428521,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018057540336064231
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.001115280658882353,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003250977099746186
+        },
+        "retain": {
+          "flow_delta": -0.01265530331389174,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0031868691397560814
+        },
+        "no_credit": {
+          "flow_delta": 0.001115280658882353,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003250977099746186
+        }
+      }
+    }
+  },
+  {
+    "seed": 73003,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.02589620999089312,
+          "different_fields": [],
+          "peak_abs_gap": 0.00320421434946917
+        },
+        "retain": {
+          "flow_delta": 0.02589620999089312,
+          "different_fields": [],
+          "peak_abs_gap": 0.00320421434946917
+        },
+        "no_credit": {
+          "flow_delta": -0.006625408751863437,
+          "different_fields": [],
+          "peak_abs_gap": 0.0007958187994656107
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0038452855265259213,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008569305848880913
+        },
+        "retain": {
+          "flow_delta": -0.0038452855265259213,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008569305848880913
+        },
+        "no_credit": {
+          "flow_delta": -0.0038452855265259213,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008569305848880913
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.007738757787392171,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009475135135501652
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73003,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.022336324896518794,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004111139264873566
+        },
+        "retain": {
+          "flow_delta": 0.022336324896518794,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004111139264873566
+        },
+        "no_credit": {
+          "flow_delta": -0.011784598137973052,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004031996223599927
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.005492022029906483,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018665179472239306
+        },
+        "retain": {
+          "flow_delta": -0.005492022029906483,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018665179472239306
+        },
+        "no_credit": {
+          "flow_delta": -0.005492022029906483,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018665179472239306
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.002330030244593282,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002731306896935651
+        },
+        "retain": {
+          "flow_delta": -0.004867356566645413,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025519100297432627
+        },
+        "no_credit": {
+          "flow_delta": 0.002330030244593282,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002731306896935651
+        }
+      }
+    }
+  },
+  {
+    "seed": 73003,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04543066649293055,
+          "different_fields": [],
+          "peak_abs_gap": 0.005208100835202953
+        },
+        "retain": {
+          "flow_delta": 0.04543066649293055,
+          "different_fields": [],
+          "peak_abs_gap": 0.005208100835202953
+        },
+        "no_credit": {
+          "flow_delta": -0.011616222192384116,
+          "different_fields": [],
+          "peak_abs_gap": 0.0012935166321983709
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006527144889701363,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013931534324118924
+        },
+        "retain": {
+          "flow_delta": -0.006527144889701363,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013931534324118924
+        },
+        "no_credit": {
+          "flow_delta": -0.006527144889701363,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013931534324118924
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.013350294618766637,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014830509944396989
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73003,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.049371746071401004,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.006549046818488141
+        },
+        "retain": {
+          "flow_delta": 0.049371746071401004,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.006549046818488141
+        },
+        "no_credit": {
+          "flow_delta": -0.010078014198514104,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002447629097578398
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.007399641233718365,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002203869021902577
+        },
+        "retain": {
+          "flow_delta": -0.007399641233718365,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002203869021902577
+        },
+        "no_credit": {
+          "flow_delta": -0.007399641233718365,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002203869021902577
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0015344300977911277,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002217179209372051
+        },
+        "retain": {
+          "flow_delta": -0.010265612424836389,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0026946150027408844
+        },
+        "no_credit": {
+          "flow_delta": 0.0015344300977911277,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002217179209372051
+        }
+      }
+    }
+  },
+  {
+    "seed": 73004,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.030032647034300322,
+          "different_fields": [],
+          "peak_abs_gap": 0.0038563320729383594
+        },
+        "retain": {
+          "flow_delta": 0.030032647034300322,
+          "different_fields": [],
+          "peak_abs_gap": 0.0038563320729383594
+        },
+        "no_credit": {
+          "flow_delta": -0.007672433011719163,
+          "different_fields": [],
+          "peak_abs_gap": 0.0010125020323512154
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0040395042831261295,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009713595546826236
+        },
+        "retain": {
+          "flow_delta": -0.0040395042831261295,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009713595546826236
+        },
+        "no_credit": {
+          "flow_delta": -0.0040395042831261295,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009713595546826236
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.008077024811167443,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009403421752436701
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73004,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.025840179212706794,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005289870928062601
+        },
+        "retain": {
+          "flow_delta": 0.025840179212706794,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005289870928062601
+        },
+        "no_credit": {
+          "flow_delta": -0.008844248021900182,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0022420693298671134
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0032465883683606388,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0014102298946633376
+        },
+        "retain": {
+          "flow_delta": -0.0032465883683606388,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0014102298946633376
+        },
+        "no_credit": {
+          "flow_delta": -0.0032465883683606388,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0014102298946633376
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.0026094125107702193,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019278913669164442
+        },
+        "retain": {
+          "flow_delta": -0.011325312835663624,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002751421468927524
+        },
+        "no_credit": {
+          "flow_delta": -0.0026094125107702193,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019278913669164442
+        }
+      }
+    }
+  },
+  {
+    "seed": 73004,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04930457784212436,
+          "different_fields": [],
+          "peak_abs_gap": 0.005724609841165045
+        },
+        "retain": {
+          "flow_delta": 0.04930457784212436,
+          "different_fields": [],
+          "peak_abs_gap": 0.005724609841165045
+        },
+        "no_credit": {
+          "flow_delta": -0.012593130575003804,
+          "different_fields": [],
+          "peak_abs_gap": 0.0015030290413192901
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006681092263796675,
+          "different_fields": [],
+          "peak_abs_gap": 0.0015029197032930366
+        },
+        "retain": {
+          "flow_delta": -0.006681092263796675,
+          "different_fields": [],
+          "peak_abs_gap": 0.0015029197032930366
+        },
+        "no_credit": {
+          "flow_delta": -0.006681092263796675,
+          "different_fields": [],
+          "peak_abs_gap": 0.0015029197032930366
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.01359899081575898,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014763776098662056
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73004,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.0430839448936086,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005809187819331031
+        },
+        "retain": {
+          "flow_delta": 0.0430839448936086,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005809187819331031
+        },
+        "no_credit": {
+          "flow_delta": -0.01613887505419163,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0024285063277601376
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0050752298541182125,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025326186444957982
+        },
+        "retain": {
+          "flow_delta": -0.0050752298541182125,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025326186444957982
+        },
+        "no_credit": {
+          "flow_delta": -0.0050752298541182125,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025326186444957982
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.0021942053129770382,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018633285162222386
+        },
+        "retain": {
+          "flow_delta": -0.016216353639662413,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.00294989133888341
+        },
+        "no_credit": {
+          "flow_delta": -0.0021942053129770382,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0018633285162222386
+        }
+      }
+    }
+  },
+  {
+    "seed": 73005,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.028113321467179934,
+          "different_fields": [],
+          "peak_abs_gap": 0.0032712906286443202
+        },
+        "retain": {
+          "flow_delta": 0.028113321467179934,
+          "different_fields": [],
+          "peak_abs_gap": 0.0032712906286443202
+        },
+        "no_credit": {
+          "flow_delta": -0.007183383932753164,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008683065239607832
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0042729201668075985,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009696729321756186
+        },
+        "retain": {
+          "flow_delta": -0.0042729201668075985,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009696729321756186
+        },
+        "no_credit": {
+          "flow_delta": -0.0042729201668075985,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009696729321756186
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.008339897431512686,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009430765470230923
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73005,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.02314325977721086,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004096434753164526
+        },
+        "retain": {
+          "flow_delta": 0.02314325977721086,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.004096434753164526
+        },
+        "no_credit": {
+          "flow_delta": -0.01106785504512732,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003064363127010968
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0014766805959180685,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019352996459911568
+        },
+        "retain": {
+          "flow_delta": -0.0014766805959180685,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019352996459911568
+        },
+        "no_credit": {
+          "flow_delta": -0.0014766805959180685,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019352996459911568
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.0045125248131144685,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003415024382491899
+        },
+        "retain": {
+          "flow_delta": -0.012705242974256575,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003354847737815799
+        },
+        "no_credit": {
+          "flow_delta": -0.0045125248131144685,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003415024382491899
+        }
+      }
+    }
+  },
+  {
+    "seed": 73005,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.047508615279127364,
+          "different_fields": [],
+          "peak_abs_gap": 0.005189609852141101
+        },
+        "retain": {
+          "flow_delta": 0.047508615279127364,
+          "different_fields": [],
+          "peak_abs_gap": 0.005189609852141101
+        },
+        "no_credit": {
+          "flow_delta": -0.012137161463810659,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013774906001833007
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006898421712773692,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014825726430893111
+        },
+        "retain": {
+          "flow_delta": -0.006898421712773692,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014825726430893111
+        },
+        "no_credit": {
+          "flow_delta": -0.006898421712773692,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014825726430893111
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.01387963930520749,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014876854444560782
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73005,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.05442437170181694,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.007231445238467304
+        },
+        "retain": {
+          "flow_delta": 0.05442437170181694,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.007231445238467304
+        },
+        "no_credit": {
+          "flow_delta": -0.006264401110556686,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.001625292637571346
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.00385706648371318,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025491842711670323
+        },
+        "retain": {
+          "flow_delta": -0.00385706648371318,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025491842711670323
+        },
+        "no_credit": {
+          "flow_delta": -0.00385706648371318,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0025491842711670323
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.004349804182592783,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002044201066728292
+        },
+        "retain": {
+          "flow_delta": -0.019342761279454758,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0030057327641798853
+        },
+        "no_credit": {
+          "flow_delta": -0.004349804182592783,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002044201066728292
+        }
+      }
+    }
+  },
+  {
+    "seed": 73006,
+    "graph": 0,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.029317599619488644,
+          "different_fields": [],
+          "peak_abs_gap": 0.0033092306161637652
+        },
+        "retain": {
+          "flow_delta": 0.029317599619488644,
+          "different_fields": [],
+          "peak_abs_gap": 0.0033092306161637652
+        },
+        "no_credit": {
+          "flow_delta": -0.007495777448567384,
+          "different_fields": [],
+          "peak_abs_gap": 0.0008783770259191422
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.004080866644199712,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009854602548854834
+        },
+        "retain": {
+          "flow_delta": -0.004080866644199712,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009854602548854834
+        },
+        "no_credit": {
+          "flow_delta": -0.004080866644199712,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009854602548854834
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.008065573830966892,
+          "different_fields": [],
+          "peak_abs_gap": 0.0009110087020594384
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73006,
+    "graph": 0,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.030572483951496268,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005765165873925024
+        },
+        "retain": {
+          "flow_delta": 0.030572483951496268,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.005765165873925024
+        },
+        "no_credit": {
+          "flow_delta": -0.005643202811672612,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003707998270086536
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.0035646439389310776,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0020429246651742384
+        },
+        "retain": {
+          "flow_delta": -0.0035646439389310776,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0020429246651742384
+        },
+        "no_credit": {
+          "flow_delta": -0.0035646439389310776,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0020429246651742384
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": -0.002309606634325319,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.001419938479678629
+        },
+        "retain": {
+          "flow_delta": -0.007219295513939762,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0016763683685936481
+        },
+        "no_credit": {
+          "flow_delta": -0.002309606634325319,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.001419938479678629
+        }
+      }
+    }
+  },
+  {
+    "seed": 73006,
+    "graph": 1,
+    "mode": "per_component",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04835254163952699,
+          "different_fields": [],
+          "peak_abs_gap": 0.005191525359918986
+        },
+        "retain": {
+          "flow_delta": 0.04835254163952699,
+          "different_fields": [],
+          "peak_abs_gap": 0.005191525359918986
+        },
+        "no_credit": {
+          "flow_delta": -0.01235749168835889,
+          "different_fields": [],
+          "peak_abs_gap": 0.0013779990380107649
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006648906068653022,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014984867491263803
+        },
+        "retain": {
+          "flow_delta": -0.006648906068653022,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014984867491263803
+        },
+        "no_credit": {
+          "flow_delta": -0.006648906068653022,
+          "different_fields": [],
+          "peak_abs_gap": 0.0014984867491263803
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": -0.01360967150712296,
+          "different_fields": [],
+          "peak_abs_gap": 0.001453733538325304
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      }
+    }
+  },
+  {
+    "seed": 73006,
+    "graph": 1,
+    "mode": "legacy",
+    "observed_membership": false,
+    "phases": {
+      "initial": {
+        "withdraw": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "retain": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        },
+        "no_credit": {
+          "flow_delta": 0.0,
+          "different_fields": [],
+          "peak_abs_gap": 0.0
+        }
+      },
+      "active": {
+        "withdraw": {
+          "flow_delta": 0.04245846729451778,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0056905525627945494
+        },
+        "retain": {
+          "flow_delta": 0.04245846729451778,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0056905525627945494
+        },
+        "no_credit": {
+          "flow_delta": -0.015830817292140562,
+          "different_fields": [
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003403706864307644
+        }
+      },
+      "withdrawal": {
+        "withdraw": {
+          "flow_delta": -0.006664586290052097,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002061689840110956
+        },
+        "retain": {
+          "flow_delta": -0.006664586290052097,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002061689840110956
+        },
+        "no_credit": {
+          "flow_delta": -0.006664586290052097,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.002061689840110956
+        }
+      },
+      "removed": {
+        "withdraw": {
+          "flow_delta": 0.0010772173236320056,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019032934240004085
+        },
+        "retain": {
+          "flow_delta": -0.016615646939116793,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.003226453605133714
+        },
+        "no_credit": {
+          "flow_delta": 0.0010772173236320056,
+          "different_fields": [
+            "capability",
+            "wealth"
+          ],
+          "peak_abs_gap": 0.0019032934240004085
+        }
+      }
+    }
+  }
+]
