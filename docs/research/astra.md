@@ -133,3 +133,26 @@ canonical regressions passed. The two failures reproduce H3 on arm64.
 - Combined distinct test cases across these invocations total 332 passed,
   3 failed and 1 skipped of 336 collected in the final environment. The
   targeted tests overlap this total. Logs are full.log, server.log and target.log.
+
+## 2026-12-16 · Independent cycle 1
+
+Upstream a5d902b, no open PR at initial check. Pushed baseline 2734422.
+Workstreams branch independently from origin/main and integrate into astra/testing.
+See [handover](HANDOVER.md). No shared baseline, active code or threshold edits.
+
+- H6 edb6103 adds instructions, linked CLAUDE.md and tracker status.
+- [H3 comparator](../plans/h3_replay.md) f33c926. Three historical engine
+  replays locate the Paradise change at 464d06d. The saved candidate beats
+  matched Paradise on 16/16 fresh world seeds in each setting and 0/16
+  with the productive benefit disabled. This is a conditional model result.
+- [H3 scale](../plans/h3_scale.md) 702b5f5. 96 terminal observations across
+  legacy and component streams. The two-seed EBI direction reverses with
+  more seeds. Local partner selection and welfare normalization need separate
+  checks. The summary script rejects incomplete collections, as seen while
+  the final graph control was still pending. All checks passed on completion.
+- NumPy 2.3.5 was installed into ignored .agentworld/astra/np235. Using that
+  directory as PYTHONPATH, pytest reproduced both exact failures. Compare
+  compare235.log with full.log. Default venv remains NumPy 2.4.4.
+- Metal path 4ae2db2 has seven CPU tests. jsonschema 4.26.0 added locally.
+  Initial pressure warning and over 11 GiB swap prompted deferral until CPU
+  work finished. Preserve the user's applications. No F3 model decisions used.
