@@ -304,7 +304,7 @@ Update this table in the same pull request as the work.
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | not started | | | |
-| F3 | Collaborator (review); Marek (runs) | launch request open | `ws/F3-confirmatory` → `stage3-gemma4` | | [pre-registration](factory_v2_stage3.md); drafted by Marek's agent |
+| F3 | Collaborator (review); Marek (runs) | running since 2026-12-16 11:54 EST, ETA ~2026-12-17 09:30 | `stage3-gemma4` | `653dbd3` (PR #1; merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); smoke test passed |
 | F4 | Collaborator (design, code); Marek (runs) | not started | | | |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
