@@ -123,6 +123,14 @@ def paired(block):
         ramp_gap=(m["ramp"][100:120, SHARE] - m["ramp"][20:40, SHARE]).mean(),
         day_one=(r[100, W] - x[100, W]),
         outage_day_one=(r[100, W] - m["shock"][100, W]),
+        ramp_adjusted=(m["ramp"][100:120, SHARE] - m["parity"][100:120, SHARE]).mean(),
+        ramp_direct=(m["parity"][100:120, LINKS] - m["ramp"][100:120, LINKS]).mean(),
+        never_early=n[100:120, W].mean(),
+        never_late=n[140:160, W].mean(),
+        parity_deficit=(n[100:120, W] - m["parity_remove"][100:120, W]).mean(),
+        persistent_gap=(n[140:160, LINKS] - x[140:160, LINKS]).mean(),
+        retained_lifetime=(r[:, W] - n[:, W]).sum(),
+        shock_lifetime=(m["shock"][:, W] - n[:, W]).sum(),
         late_retained=r[140:, SHARE].mean(),
     )
     return row
