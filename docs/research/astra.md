@@ -1,0 +1,135 @@
+# Astra research log
+
+Append a dated entry for each investigation. Record the question, commit, environment,
+inputs, seeds, commands, results, failures, limits and next decision. Keep raw runs
+local. Share reviewed summaries and link the workstream PR when available.
+
+## 2026-12-16 — M1 onboarding and independent CPU baseline
+
+### Scope and provenance
+
+- Base `a5d902bef8a976e36265256867290b3c58282886` on local `astra/testing`.
+  GitHub CLI authenticated as robertoalonsotrillo with WRITE on mpoliks/agentworld.
+  The sandbox initially blocked DNS and keychain access. A network-enabled check succeeded.
+- Recent changes exported Factory V2 summaries (H1), pinned Python packages (H2),
+  merged the F3 preregistration at `653dbd3` and recorded launch at `a5d902b`.
+  The [tracker](../plans/test_plan.md) records F3 as running on Marek's Tensorbook.
+  This is a repository snapshot. No live telemetry was consulted.
+- No AGENTS.md or CLAUDE.md at this revision. H6 is open. Follow the test plan,
+  [F3 protocol](../plans/factory_v2_stage3.md) and [runbook](../tensorbook-pilot.md).
+  Preserve V1, pinned code, completed batches and saved decisions. Marek operates
+  the single GPU queue. No interim F3 analysis.
+- MacBookPro17,1, macOS 26.6.2 arm64, Apple M1, 8 CPU and 8 GPU cores,
+  16 GiB unified memory, about 91 GiB disk available at setup.
+- Isolated pyenv Python 3.12.0. Installed editable `.[tensorbook,serve]` and Ruff,
+  then HTTPX to enable optional tests. NumPy 2.4.4, SciPy 1.17.1, pandas 3.1.2,
+  PyArrow 26.0.1, SALib 1.6.0 and pytest 9.0.3. pip check clean.
+  Full local freeze and logs live in ignored `.agentworld/astra/`.
+
+### Reproduction
+
+From the repository root in zsh with the environment active. Use a fresh output directory each time.
+
+```bash
+source .venv/bin/activate
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=$(mktemp -d .agentworld/astra-XXXXXX)
+export MPLCONFIGDIR="$d/mpl"
+python -m pytest -q -rs engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_export,progress,rng_isolation,productive_folding}.py
+python -m pytest -q -rs engine/tests
+python -m scripts.swarm.run --policy rational --out "$d/swarm"
+python -m scripts.swarm.factory_study --out "$d/v1" --seeds 1 2 3
+for module in study stage2 stage3; do
+  python -m scripts.swarm.factory_v2.$module --out "$d/v2" --controls --seeds 1
+done
+python -m scripts.swarm.factory_v2.analyze2 --batch stage1-gemma4 --control cap6-legacy-closed --window late
+python -m scripts.swarm.factory_v2.analyze2
+```
+
+### Controls and existing evidence
+
+- Targeted suite passed 68 with one skip. The V1 audit needs Marek's original local
+  Gemma manifests and rounds. Scripted runs cannot replace those inputs.
+- Swarm rational completed 12 condition-seed combinations with zero turn errors.
+  Factory V1 produced 15 policy-seed summaries. V2 ran 7, 8 and 8 policies respectively
+  across stages 1–3 on seed 1. No error.json in the scratch tree.
+- F3 scripted control and rerun summaries matched for all eight policies.
+  Compact and renew each made ten post-cutoff joint builds per arm. Idle and
+  stockpiler made none. Eater consumed 160 units in each eating arm and zero elsewhere.
+  These validate metric behavior under scripts. They provide no F3 model evidence.
+- All 7 Stage 1 and 17 Stage 2 indexed files matched SHA-256. Both analysis commands
+  reproduced tables from committed summaries. In Stage 2, any joint build in turns
+  12–51 occurred on 2/8 control seeds, 3/8 placebo and 5/8 combination.
+  The sample is exploratory. More production can reflect waste or replacement,
+  and high nominal activity alone cannot establish welfare gains.
+
+### Metal feasibility
+
+The [upstream release](https://github.com/ggml-org/llama.cpp/releases/tag/b13304)
+provided `llama-b13304-bin-macos-arm64.tar.gz`, verified SHA-256
+`6c4d5ed3789979c6fc1849fea865f81e1bb3cc076eda7c2dfeb5b8a00e27f769`.
+Installed under `.agentworld/runtime/llama-b13304/`. Server version 13304,
+commit 2dbf557c4, Darwin arm64. Device enumeration only detected MTL0 Apple M1
+(12,124 MiB reported capacity) and Accelerate BLAS.
+
+[Model pin](../../scripts/open_models.py) for unsloth/gemma-4-12b-it-GGUF,
+revision `fc034cfff751157913579611efad8462ac1be606`, file
+`gemma-4-12b-it-Q4_K_M.gguf`, 7,121,861,440 bytes (6.63 GiB), SHA-256
+`0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42`.
+Remote HEAD matched revision, size and linked ETag. No download of weights,
+file verification, inference or throughput measurement.
+
+A single 4,096-token slot looks plausible. About 5.2 GiB remain within the reported
+Metal budget after weights alone. This is shared memory. KV cache, graph buffers,
+macOS and other apps constrain headroom. The real study uses eight parallel slots,
+32,768 total context, six threads, fit on, target 1024, temperature 0.7 and top_p 0.95.
+Fit, speed and output comparability remain unverified.
+
+[Worker](../../scripts/local_llama.py) explicitly requires CUDA0. A separate reviewed
+Metal adapter should validate MTL0 and select it with `--device MTL0`, retain offline
+mode, private Unix socket, template and build checks, and log effective offload.
+For an operator-approved portability study, fetch via the pinned model helper,
+verify bytes, start with one slot, then measure at 2/4/8 slots with 4096 tokens each.
+Track memory pressure, swap delta, actual context, valid actions, ledger, latency
+and tokens/s. Stop on sustained pressure, swapping or timeouts. Keep Metal data
+in a separate batch with backend provenance. Never pool it into F3.
+
+### Research queue
+
+1. Collaborator priorities are H6 instructions, H3 numerical diagnosis and H5 CI.
+   Marek owns H4 raw archives. Use a separate ws/<id>-<slug> branch per reviewed PR.
+2. After complete F3 export, verify hashes and seeds 201–232, then run analyze3
+   and analyze2 on stage3-gemma4. Preserve Fisher's exact test and decision order.
+   Report effect direction explicitly. The code says “beats” for either significant
+   direction. A nonsignificant placebo cannot establish treatment specificity.
+   As exploratory diagnostics, tabulate matched discordant pairs and sustained
+   builds across windows. Keep these separate from the preregistered decision.
+3. Prepare F4 scripted payoff checks against hoarding while waiting. Distinguish
+   replacement from net productive use and measure whether cooperation persists
+   after outside demand ends. Gate F4 design on noise, mechanism, prompt or null.
+4. Start CPU E1 with held-out years and a second intermediation series. Follow
+   with E2 sensitivity and E3 constrained adversarial replication. Defer E4
+   fitting until F3 establishes stable observables. Keep calibrated inputs,
+   stipulated mechanisms and speculative extrapolations separate.
+
+### CPU failures and triage
+
+The full invocation before HTTPX installation finished in 573.63 s with 323 passed,
+2 failed and 3 skipped (two optional module skips plus the V1 audit). All 30
+canonical regressions passed. The two failures reproduce H3 on arm64.
+
+- Baroque cathedral small-scale EBI mean 2353.181 exceeded the allowed
+  [1794.033, 2100.595]. At 660,000 nodes, the 200,000-node cap switched SBM to
+  well-mixed sampling. Test matched topology at both scales before attributing
+  divergence to NumPy. Keep original thresholds intact.
+- Baroque with high welfare cleared EBI > 10 but per-capita welfare was
+  0.284475 against 0.411965 for paradise. Compare scenario parameters, sampling
+  budget and seed with the stored search before attempting a version bisect.
+- After installing HTTPX, running test_fold_per_depth.py and test_serve.py
+  separately added 9 passes and one failure. GET /scenarios raised KeyError
+  on coasean_paradise_anchored. A registry difference check found 39 of 79
+  keys absent from SCENARIO_DESCRIPTIONS. Add a registry coverage check
+  and review descriptions separately. Starlette also warned about HTTPX deprecation.
+- Combined distinct test cases across these invocations total 332 passed,
+  3 failed and 1 skipped of 336 collected in the final environment. The
+  targeted tests overlap this total. Logs are full.log, server.log and target.log.
