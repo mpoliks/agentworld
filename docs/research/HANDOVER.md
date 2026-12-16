@@ -1,21 +1,20 @@
-# Astra handover · 2026-12-16
+# Astra handover · 2026-12-16 · Cycle 2
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
-Fetch origin, inspect open PRs, compare with origin/main and preserve local changes.
-Last upstream check a5d902b. F3 recorded running on Marek's Tensorbook. No interim
-analysis. Nothing merged into main. Workstream branches share that same base.
+Fetch origin, inspect open PRs and compare with origin/main. Last checked a5d902b.
+F3 recorded running on Marek's Tensorbook. No interim analysis or changes to pinned
+files. No merge to main. [Briefing for Marek](marek_cycle2.md) prepared, no message sent.
 
-- ws/H6-agent-instructions · edb6103 ready for review.
-- ws/H3-replay · f33c926 and 702b5f5. Read [comparator](../plans/h3_replay.md)
-  and [scale](../plans/h3_scale.md). Both original tests still fail by design of
-  this audit. Decide reference topology and interaction exposure before fixes.
-- ws/metal-portability · 4ae2db2. [Probe](../plans/metal_portability.md)
-  only. No standing authorization for model studies or overnight runs.
-- See .agentworld/astra for local telemetry and logs. Preserve all prior
-  directories. Leave user applications running.
-- Next check upstream F3 export for completeness and hashes. If complete,
-  run preregistered analysis unchanged and explicitly report effect direction.
-  If pending, prepare the separate CPU normalization control and H5 CI proposal.
-- Verified pinned weights are local. Probe stopped at one-slot loading under
-  pressure. No throughput data. Do not assume overnight capacity. The next
-  portability test needs additional headroom and a fresh scratch path.
+- Review ws/H3-exposure first (40f8f39). Both ws/E3-productivity (151a493)
+  and ws/N1-necessity (c87f0a5) depend on its code. Use astra/testing for
+  integrated reports. H6, H3-replay and metal-portability remain separate.
+- Run the [exposure commands](../plans/cycle2_exposure.md) in a fresh directory
+  before the [sweep](../plans/cycle2_productivity.md). Local accepted paths are
+  .agentworld/astra/cycle2/discovery2 and holdout. Discarded discovery lacks
+  dynamic state advances. Do not reuse held-out seeds to validate new claims.
+- No engine repair yet. Decide encounter target and whether changed weights
+  should affect state updates. Next implement the CPU fixtures in the
+  [broker design](../plans/cycle2_necessity.md) after review. No N1 batch yet.
+  Check F3 export completeness and hashes when available. Run its analysis unchanged.
+- Metal deferred by user. Preserve pinned weights, monitor, prior outputs and
+  open apps. No GPU work or overnight experiments.
