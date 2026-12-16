@@ -45,3 +45,38 @@ For eight replies in t seconds, Stage 3 takes roughly 180t / 3600 hours per
 seed and Stage 2 takes 309t / 3600. Floor 28800 / (rounds × t) for complete
 seeds per eight hours. These are planning estimates from one opening round.
 No overnight run is part of this test.
+
+## 2026-12-16 · M1 16 GiB, mixed desktop workload
+
+Probe 4ae2db2 on macOS 26.6.2 arm64. Model helper verified all 7,121,861,440
+bytes of gemma-4-12b-it-Q4_K_M.gguf against SHA-256
+0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42.
+Device enumeration verified MTL0. Actual layer offload was not established.
+
+| Attempt | Slots | Initial pressure | Initial swap MiB | Max sampled RSS MiB | Outcome |
+|---|---:|---|---:|---:|---|
+| 1 | 1 | Warning | 10861.12 | — | Preflight stopped before spawn |
+| 2 | 1 | Normal | 10853.12 | 3363.125 | Warning during model load, monitor terminated worker |
+
+Attempt 2 sampled and final swap equalled initial usage. No response was generated.
+Prompt ingestion, generation rate, validity, final resident footprint and measured
+capacity remain unknown. Slots 2, 4 and 8 were not attempted. The pressure guard
+triggered on this workload. This does not establish a hardware limit on an idle M1.
+Retry only under normal pressure with substantially more headroom and explicit
+authorization. Retain the same model, slot sequence and monitor.
+
+### Conditional planning scenarios
+
+These are arithmetic examples, independent of hardware performance. Each cell gives
+hours per seed and complete seeds in eight hours, excluding overhead.
+
+| Assumed seconds per eight replies | Stage 3 · 180 rounds | Stage 2 · 309 rounds |
+|---:|---:|---:|
+| 30 | 1.50 h / 5 | 2.58 h / 3 |
+| 60 | 3.00 h / 2 | 5.15 h / 1 |
+| 120 | 6.00 h / 1 | 10.30 h / 0 |
+| 180 | 9.00 h / 0 | 15.45 h / 0 |
+
+One complete seed requires an average round no slower than 160 seconds for
+Stage 3 or 93.2 seconds for Stage 2, before allowances for startup and retries.
+Do not schedule overnight work from these scenarios.
