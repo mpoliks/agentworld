@@ -16,3 +16,6 @@ analysis. Nothing merged into main. Workstream branches share that same base.
 - Next check upstream F3 export for completeness and hashes. If complete,
   run preregistered analysis unchanged and explicitly report effect direction.
   If pending, prepare the separate CPU normalization control and H5 CI proposal.
+- Verified pinned weights are local. Probe stopped at one-slot loading under
+  pressure. No throughput data. Do not assume overnight capacity. The next
+  portability test needs additional headroom and a fresh scratch path.
