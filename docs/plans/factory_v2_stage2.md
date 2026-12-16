@@ -116,8 +116,8 @@ trade growth beyond control.
 ## What next
 
 1. **Settle the combination arm's joint-build lead with more seeds.** Run 16+
-   seeds of control, placebo and scrap-slowrest-eat only. That is about 1h05m per
-   seed at 3 arms, so 16 seeds fit about 17h. Pre-register "joint builds after the
+   seeds of control, placebo and scrap-slowrest-eat only. That is about 35 min per
+   seed at 3 arms (137 rounds at about 15 s), so 16 seeds take about 9.5 h. Pre-register "joint builds after the
    cut > 0" as the primary binary outcome.
 2. **Raise the value of eating instead of adding rules.** For example, make
    tools reduce make energy enough that eating pays. Eating is now a marginal

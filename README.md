@@ -139,7 +139,9 @@ Findings notes:
 [stage 2](docs/plans/factory_v2_stage2.md).
 Setup and rules: [Tensorbook runbook](docs/tensorbook-pilot.md).
 
-The next experiment adds more seeds for control, placebo and the combination
+The [long-horizon test plan](docs/plans/test_plan.md) sets the order of work,
+pre-registration, result sharing and who runs what. The next experiment adds
+more seeds for control, placebo and the combination
 arm, with "joint building after the cutoff" as the pre-registered primary
 outcome. Read the plan before launching anything; one GPU job runs at a time.
 
