@@ -310,7 +310,7 @@ Update this table in the same pull request as the work.
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
-| E3 | Collaborator | not started | | | |
+| E3 | Collaborator | exploratory sensitivity complete, new search pending | `ws/E3-productivity` | `0327890` | [Fixed-point sweep](cycle2_productivity.md) |
 | E4 | Collaborator | blocked on F3 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
 | U2 | Marek | not started | | | |
