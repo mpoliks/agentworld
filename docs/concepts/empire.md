@@ -151,8 +151,8 @@ gore-layer floor exists whether or not any polity authored it.
 
 For interpretation: this concept doc, then `docs/concepts/exocapitalism.md`
 for the Lift/Drag/Last-Mile/Differential ontology that the imperial layer
-sits inside, then `docs/concepts/phase_space.md` for the α-engine's
-phase structure that the imperial sweep is the exo analogue of.
+sits inside. The imperial sweep is the exo analogue of the α-engine's
+phase-space sweep in `engine/sensitivity.py`.
 
 For code: `engine/exo/imperial.py` (≈ 200 lines) for the state and
 operators, then `engine/exo/world.py` for the wiring.

@@ -8,7 +8,6 @@ import pytest
 
 from engine.validation.adversarial import _RunSpec
 from scripts import open_models
-from scripts.model_panel import score, trials
 from scripts.paired_pilot import POINT, SETTINGS, configs, run_pair, summarize
 
 POINT_DATA = json.loads(POINT.read_text())["best_point"]
@@ -40,25 +39,6 @@ def test_trajectory_checkpoints_and_determinism():
     for entry in summary:
         assert entry["n"] == 1
         assert entry["medians"]["reference"]["welfare"] > 0
-
-
-def test_swapped_controls_and_position_bias():
-    medians = {
-        "reference": {"welfare": 2, "ebi": 1},
-        "productive": {"welfare": 3, "ebi": 10},
-        "disabled": {"welfare": 1, "ebi": 20},
-    }
-    jobs = list(
-        trials([{"steps": 200, "n": 4, "setting": s, "medians": medians} for s in SETTINGS])
-    )
-    assert len(jobs) == 24
-    assert all("productive" not in j["prompt"] and "reference" not in j["prompt"] for j in jobs)
-    first = score([{**j, "choice": j["order"][0]} for j in jobs])
-    assert first["order_sensitive_pairs"] == 12
-    assert first["controls_correct_both_orders"] == 0
-    consistent = score([{**j, "choice": j["expected"] or "reference"} for j in jobs])
-    assert consistent["controls_correct_both_orders"] == 8
-    assert consistent["order_sensitive_pairs"] == 0
 
 
 def test_weights_resume_and_verify(tmp_path, monkeypatch):

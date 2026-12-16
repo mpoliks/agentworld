@@ -175,7 +175,7 @@ For the conceptual reader:
 5. `docs/concepts/matryoshkan_alignment.md` — the nested governance
 6. `docs/concepts/parasociety.md` — the demographic substrate
 7. `docs/concepts/epistemic_status.md` — what is and isn't claimed
-8. `docs/scenarios/` — the 25 scenarios
+8. `docs/scenarios/adversarial.md` — the adversarial scenario search
 
 For the technical reader:
 1. This file
@@ -185,7 +185,6 @@ For the technical reader:
 5. `engine/scenarios/` — the parameterizations
 6. `engine/ensemble.py` / `engine/exo/ensemble.py` — N-seed ensembles
 7. `engine/sensitivity.py` — Saltelli/Sobol global sensitivity (and legacy phase-space sweep)
-8. `notebooks/` — the runs
 
 For the executive reader:
 1. This file
@@ -197,10 +196,8 @@ For the executive reader:
 ## Development
 
 The [Tensorbook pilot](docs/tensorbook-pilot.md) runs the paired-welfare
-experiment and a local six-family open-model panel with a legacy comparison.
-V2 checks numerical evidence, label bias and presentation order before
-reporting a preference. Inspect an existing run with
-`.venv/bin/python -m scripts.panel_v2 --status`. It leaves published baselines intact.
+CPU experiment and sets up local GPU inference. The earlier open-model judge
+panels are archived at the `archive/pre-cleanup-2026-12-16` tag.
 
 The [factory experiment](docs/tensorbook-pilot.md#factory-v1-does-production-outlast-outside-demand)
 tests whether agents keep producing and replacing tools when human orders

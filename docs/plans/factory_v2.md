@@ -26,9 +26,10 @@ of welfare. A finite experiment cannot establish indefinite self-sufficiency.
 Read the [Tensorbook runbook](../tensorbook-pilot.md) for setup and the
 original rules. These are distinct experiments:
 
-- The CPU engine and `scripts/folding_robustness.py` test consequences of
+- The CPU engine and the folding-robustness pilot test consequences of
   stipulated folding. They do not show that agents choose to subcontract.
-  `scripts/panel_v2.py` tests numerical decisions, not market behavior.
+  The judge panel tested numerical decisions, not market behavior. Both pilots
+  are archived at the `archive/pre-cleanup-2026-12-16` tag.
 - Swarm V0: eight Gemma 4 agents, four conditions, three seeds, 40 rounds.
   Untied purchases totaled 245 credits for first-party agents vs 30 for
   delegated agents. Income and role varied together; some buyers appeared
@@ -74,7 +75,7 @@ file names and commands below are proposals.
 python3 -m scripts.progress --watch
 # In a second terminal:
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,panel_v2,swarm,factory,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,progress,rng_isolation,productive_folding}.py
 .venv/bin/python -m scripts.swarm.factory_study --status
 ```
 
