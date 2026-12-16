@@ -300,7 +300,7 @@ Update this table in the same pull request as the work.
 | --- | --- | --- | --- | --- | --- |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
-| H3 | Collaborator | investigating | `ws/H3-replay` | | [Comparator](h3_replay.md) and [scale](h3_scale.md) audits, thresholds unchanged |
+| H3 | Collaborator | investigating | `ws/H3-replay`, `ws/H3-exposure` | `0327890` | [Comparator](h3_replay.md), [scale](h3_scale.md), [exposure](cycle2_exposure.md). Thresholds unchanged |
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Root instructions and CLAUDE.md link |
@@ -310,7 +310,7 @@ Update this table in the same pull request as the work.
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
-| E3 | Collaborator | not started | | | |
+| E3 | Collaborator | exploratory sensitivity complete, new search pending | `ws/E3-productivity` | `0327890` | [Fixed-point sweep](cycle2_productivity.md) |
 | E4 | Collaborator | blocked on F3 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
 | U2 | Marek | not started | | | |
