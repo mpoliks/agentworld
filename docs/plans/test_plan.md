@@ -300,7 +300,7 @@ Update this table in the same pull request as the work.
 | --- | --- | --- | --- | --- | --- |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
-| H3 | Collaborator | not started | | | |
+| H3 | Collaborator | investigating | `ws/H3-replay` | | [Comparator](h3_replay.md) and [scale](h3_scale.md) audits, thresholds unchanged |
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Root instructions and CLAUDE.md link |
