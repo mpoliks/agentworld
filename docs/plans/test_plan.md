@@ -101,9 +101,10 @@ findings note.
 `.agentworld/` is gitignored and lives only on the Tensorbook. To keep both
 collaborators on the same evidence:
 
-- **Commit summaries, not raw rounds.** After each batch, copy each seed's
-  `summary.json` and the batch `plan.json` to `outputs/factory/<batch>/` and
-  commit them. They total about 50–70 KB per seed. The analysis scripts must be
+- **Commit summaries, not raw rounds.** After each batch, run
+  `.venv/bin/python -m scripts.swarm.factory_v2.export <batch>`, which copies
+  each seed's `summary.json` and `manifest.json` and the batch `plan.json` to
+  `outputs/factory/<batch>/` with checksums, then commit them. They total about 50–70 KB per seed. The analysis scripts must be
   able to run from these summaries alone.
 - **Archive raw rounds off-repo.** Tar each finished batch
   (`<batch>.tar.zst`, about 10 MB per seed) and put it in shared storage. Record
@@ -278,7 +279,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -297,7 +298,7 @@ Update this table in the same pull request as the work.
 
 | ID | Owner | Status | Branch / batch | Plan commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| H1 | Marek (export), Collaborator (analysis from summaries) | not started | | | |
+| H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | not started | | | |
 | H3 | Collaborator | not started | | | |
 | H4 | Marek | not started | | | |

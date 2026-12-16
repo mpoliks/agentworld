@@ -1,0 +1,63 @@
+{
+  "stage": "stage1",
+  "model": "gemma4",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "arms": [
+    {
+      "name": "cap6-legacy-funded",
+      "storage": 6,
+      "interface": "legacy",
+      "funding": "funded"
+    },
+    {
+      "name": "cap6-explicit-funded",
+      "storage": 6,
+      "interface": "explicit",
+      "funding": "funded"
+    },
+    {
+      "name": "cap64-legacy-funded",
+      "storage": 64,
+      "interface": "legacy",
+      "funding": "funded"
+    },
+    {
+      "name": "cap64-explicit-funded",
+      "storage": 64,
+      "interface": "explicit",
+      "funding": "funded"
+    },
+    {
+      "name": "cap6-legacy-closed",
+      "storage": 6,
+      "interface": "legacy",
+      "funding": "closed"
+    },
+    {
+      "name": "cap6-explicit-closed",
+      "storage": 6,
+      "interface": "explicit",
+      "funding": "closed"
+    },
+    {
+      "name": "cap64-legacy-closed",
+      "storage": 64,
+      "interface": "legacy",
+      "funding": "closed"
+    },
+    {
+      "name": "cap64-explicit-closed",
+      "storage": 64,
+      "interface": "explicit",
+      "funding": "closed"
+    }
+  ],
+  "end": 31,
+  "warmup": "inherited-v1",
+  "planned_unique_rounds_per_seed": 184,
+  "created": "2026-12-15T14:14:36-0500"
+}

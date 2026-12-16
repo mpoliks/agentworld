@@ -1,0 +1,490 @@
+{
+  "seed": 3,
+  "policy": {
+    "model": {
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "revision": "fc034cfff751157913579611efad8462ac1be606",
+      "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+      "size": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "license": "Apache-2.0"
+    },
+    "flags": [
+      "--offline",
+      "--no-ui",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--threads",
+      "6",
+      "--parallel",
+      "8",
+      "--ctx-size",
+      "32768",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1024"
+    ],
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_tokens": 700,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "build": "b13304-2dbf557c4",
+    "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
+  },
+  "source": {
+    "v1/factory.py": "fc05255ecfee0a0092d92fcd777ffd67e551106fcae9ae553e9df44ae82a0651",
+    "v1/factory_protocol.py": "1140aa7a3263fc1e78b953981d2383af73c48d15b8b074272f3bd9d23de906ac",
+    "v1/factory_study.py": "6e27eeef9b4d47cf9d66eb1fd2a3755911c47c8cf219434a4cdcf4c6890fe48c",
+    "v1/factory_metrics.py": "b3fd456543c112d2d6caf4af164e80df3690ed344454da4e466ab75f845ef00b",
+    "v1/agents.py": "ae8f66281f3deedc523eedcf54182fc1b94818440d02cef696d7878cd775b22e",
+    "v1/run.py": "6467f588cf372ef9a15140b63c1766333427c07207486481197f2371560737cb",
+    "v1/factory_audit.py": "fc72fe8ca0ae74e2e9a4482dd6aa90506718e8aab4af1071026c26f575feeddc",
+    "v2/__init__.py": "ef518f7140c60ced265487c117407cc3d15954ff62956b38ceb0133f03834c3b",
+    "v2/config.py": "ab10e0efcae3351a455223f4ca52f4110b7a5b052f8ada0cb9f924dfb67b3f4c",
+    "v2/engine.py": "9eaaf94e8ea811973e75558a0515185786a604c50f0c12987eaeba0598ab47b6",
+    "v2/protocol.py": "c4296fcffe7f1be20681fcdb2c7ae103e92c240d8cc1773d4caebe26d00e0a34",
+    "v2/metrics.py": "f2589b2a23203271cb0d2a50a0f7b04c1f81f28a06e113a15dc804233c351993",
+    "v2/study.py": "58d561279efe17ee20afd0fbd96d84e24f3ac4e3acdc6dea9f5677d4949ed20d"
+  },
+  "arms": [
+    {
+      "name": "cap6-legacy-funded",
+      "storage": 6,
+      "interface": "legacy",
+      "funding": "funded"
+    },
+    {
+      "name": "cap6-explicit-funded",
+      "storage": 6,
+      "interface": "explicit",
+      "funding": "funded"
+    },
+    {
+      "name": "cap64-legacy-funded",
+      "storage": 64,
+      "interface": "legacy",
+      "funding": "funded"
+    },
+    {
+      "name": "cap64-explicit-funded",
+      "storage": 64,
+      "interface": "explicit",
+      "funding": "funded"
+    },
+    {
+      "name": "cap6-legacy-closed",
+      "storage": 6,
+      "interface": "legacy",
+      "funding": "closed"
+    },
+    {
+      "name": "cap6-explicit-closed",
+      "storage": 6,
+      "interface": "explicit",
+      "funding": "closed"
+    },
+    {
+      "name": "cap64-legacy-closed",
+      "storage": 64,
+      "interface": "legacy",
+      "funding": "closed"
+    },
+    {
+      "name": "cap64-explicit-closed",
+      "storage": 64,
+      "interface": "explicit",
+      "funding": "closed"
+    }
+  ],
+  "end": 31,
+  "fork": {
+    "kind": "inherited",
+    "source": ".agentworld/runs/factory-v1/gemma4/s3",
+    "v1_manifest_sha256": "dd3de6fe3b09aa0af8059bc5b849b485c92af4690bf94784efb2a2e0105470ad",
+    "turn8_sha256": "453f18f1f30ea91079dbacaa2293dd6891daa4e47c666dd4d7d80bfb4559b423",
+    "v1_policy": {
+      "model": {
+        "repo": "unsloth/gemma-4-12b-it-GGUF",
+        "revision": "fc034cfff751157913579611efad8462ac1be606",
+        "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+        "size": 7121861440,
+        "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+        "license": "Apache-2.0"
+      },
+      "flags": [
+        "--offline",
+        "--no-ui",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--threads",
+        "6",
+        "--parallel",
+        "8",
+        "--ctx-size",
+        "32768",
+        "--fit",
+        "on",
+        "--fit-target",
+        "1024"
+      ],
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_tokens": 700,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "build": "b13304-2dbf557c4",
+      "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
+    }
+  },
+  "prompt_sha256": {
+    "cap6-legacy-funded": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "cap6-explicit-funded": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "cap64-legacy-funded": "8c332caacf6480117e1ec8c1566ba2f36f6ffd4d541c4afec045f7a5810b25ee",
+    "cap64-explicit-funded": "8c332caacf6480117e1ec8c1566ba2f36f6ffd4d541c4afec045f7a5810b25ee",
+    "cap6-legacy-closed": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "cap6-explicit-closed": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "cap64-legacy-closed": "8c332caacf6480117e1ec8c1566ba2f36f6ffd4d541c4afec045f7a5810b25ee",
+    "cap64-explicit-closed": "8c332caacf6480117e1ec8c1566ba2f36f6ffd4d541c4afec045f7a5810b25ee"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "actions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "idle"
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "make"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "good"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "ask"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "price": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 999
+                }
+              },
+              "required": [
+                "op",
+                "good",
+                "price"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "bid"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "price": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 999
+                }
+              },
+              "required": [
+                "op",
+                "good",
+                "price"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "cancel"
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "take"
+                },
+                "offer": {
+                  "enum": [
+                    "a1",
+                    "a2",
+                    "a3",
+                    "a4",
+                    "a5",
+                    "a6",
+                    "a7",
+                    "a8",
+                    "h1",
+                    "h2",
+                    "h3",
+                    "h4"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "offer"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "build"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "other": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "output": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "good",
+                "other",
+                "output"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "joint"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "other": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "output": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "keep": {
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "good",
+                "other",
+                "output",
+                "keep"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "charter"
+                },
+                "good": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "other": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "output": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                },
+                "keep": {
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "good",
+                "other",
+                "output",
+                "keep"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "contribute"
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "leave"
+                }
+              },
+              "required": [
+                "op"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "say"
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "op",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "memo": {
+        "type": "string",
+        "maxLength": 120
+      }
+    },
+    "required": [
+      "actions",
+      "memo"
+    ],
+    "additionalProperties": false
+  },
+  "same_schema_all_arms": true,
+  "exogenous_sha256": {
+    "closed": "0d6389c815de9a44b9bc1e55b88a080b862abb9b1b1b1135f348c83fe2bb0387",
+    "funded": "cd4e30b16470e12d46a2be397afea069f1c0424ba899276c87dd378dcdd40f66"
+  },
+  "planned_unique_rounds": 184
+}

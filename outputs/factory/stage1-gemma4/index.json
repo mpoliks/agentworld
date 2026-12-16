@@ -1,0 +1,17 @@
+{
+  "batch": "stage1-gemma4",
+  "files": {
+    "plan.json": "2d8b1bb7b108d80e0524759167079630638a9bda00185ecdc0e3d315752d1ae8",
+    "s1/manifest.json": "d892f35dd71d9d87284c5c1ee1aea47e31ef2e0bd659ce97442e4c8231fccfa3",
+    "s1/summary.json": "14fdaedafcdfdb9a758ec3e1850a1dc276dfe3d7ffa3268e7a82dfa2638634da",
+    "s2/manifest.json": "ba06f44bf76f3444acc56f95f56cfc77a76431afc6acc408db05abf7e4d22487",
+    "s2/summary.json": "e82c4b0e52a4e09d036b4bfc4e10cb3bbc186042cb159d45b8237fc94908d71a",
+    "s3/manifest.json": "8276d5469e27dbdc5fb3de6b8dff5265fce22cb9e4cf263c8615c32687358db8",
+    "s3/summary.json": "c30446a5b600cfef094a3daaa5a7d710091de4dba72eca35da2cb9d0d368b4c3"
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ]
+}
