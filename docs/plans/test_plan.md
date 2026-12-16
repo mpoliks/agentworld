@@ -279,7 +279,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -304,7 +304,7 @@ Update this table in the same pull request as the work.
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | not started | | | |
-| F3 | Collaborator (design, code); Marek (runs) | not started | `stage3-gemma4` | | needs `control-rerun` arm |
+| F3 | Collaborator (review); Marek (runs) | launch request open | `ws/F3-confirmatory` → `stage3-gemma4` | | [pre-registration](factory_v2_stage3.md); drafted by Marek's agent |
 | F4 | Collaborator (design, code); Marek (runs) | not started | | | |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
