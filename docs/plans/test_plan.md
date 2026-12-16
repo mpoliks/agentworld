@@ -17,14 +17,63 @@ missing-dependency failures on the Tensorbook.
 
 ### Roles
 
-| Role | Responsibility |
-| --- | --- |
-| **GPU operator** | Owns the Tensorbook queue. Launches, monitors and resumes agent-market batches. One GPU job at a time. |
-| **Analyst / engine lead** | Owns CPU engine work, analysis scripts, dashboard, and findings-note review. |
+| Role | Who | Works from | Responsibility |
+| --- | --- | --- | --- |
+| **GPU operator** | Marek | The Tensorbook (only machine with the GPU and `.agentworld/` data) | Reviews launch requests, runs smoke tests and batches, monitors and resumes them, archives raw rounds, commits summaries |
+| **Planner** | Collaborator | A fresh clone, CPU only, with frontier foundation models for planning, code and analysis | Writes study designs, implements arms and metrics, runs CPU tests and scripted controls, analyses committed summaries, drafts findings notes |
 
-Assign names to roles in the tracker table (§6), not in code. Either person can
-hold both roles for a workstream; the point is that each workstream has exactly
-one owner.
+Each workstream has exactly one owner, recorded in the tracker (§6). The
+planner cannot run GPU batches and cannot see `.agentworld/`. Anything they
+need from a run must reach `main` as a committed summary (§1, "Sharing
+results").
+
+### Planner ↔ GPU handoff
+
+The GPU is the scarce resource. Planning runs ahead of it, so the queue never
+sits idle.
+
+1. **Launch request (planner).** Open a pull request containing:
+   - the study design in `docs/plans/<study>.md`;
+   - the code, as new modules only;
+   - tests and scripted-control output that pass on CPU;
+   - the exact launch command, batch name, seeds and expected runtime from §2.
+
+   For example:
+   `.venv/bin/python -m scripts.swarm.factory_v2.<stage> --controls --seeds 1`
+   must succeed and show that every new metric moves in the expected direction
+   for the scripted policies.
+2. **Review (GPU operator).** Check the invariants (§5), run the CPU tests on the
+   Tensorbook, merge, then run a 1-seed GPU smoke test. Post the smoke summary
+   (valid replies, notices shown, ledger balanced) on the pull request.
+3. **Run (GPU operator).** Launch in tmux `agentworld-<batch>` and post the ETA.
+   If a seed fails, post its `error.json` on the pull request. Never patch a
+   running batch.
+4. **Return (GPU operator).** Commit the summaries to `outputs/factory/<batch>/`,
+   archive the raw rounds, and post completion.
+5. **Analyse (planner).** Generate tables from the committed summaries and draft
+   the findings note. The GPU operator reviews the note against the raw rounds
+   when a claim depends on individual events.
+
+Keep **at least one approved launch request queued** behind the running batch.
+When the queue is empty, the GPU operator runs the next exploratory item in §4.
+
+### Working with frontier-model agents
+
+Much of the planning and code will be drafted by frontier models. To keep that
+safe and reproducible:
+
+- **Repo-level instructions.** `AGENTS.md` (with `CLAUDE.md` pointing to it)
+  states the invariants in §5, the seed blocks, the batch naming rules and the
+  test command. Every agent session reads it first (task H6).
+- **Plans are specs.** Each workstream item names its files, its inputs and
+  outputs, and an acceptance check that a model can run on CPU.
+- **Write code, not results.** Models write code and analysis scripts. Every
+  number in a findings note comes from a script run on committed data, never
+  from a model's paraphrase.
+- **Same rules for model-drafted pull requests.** They get the same review as
+  hand-written ones. The GPU operator checks especially for edits to pinned
+  files and to completed batch directories.
+- **Agents never launch GPU jobs** and never write under `.agentworld/runs/`.
 
 ### Branches and reviews
 
@@ -90,7 +139,7 @@ help, because the GPU is saturated at 8.
 | 8 warmup turns + 4 arms × 43 turns | 180 | ≈ 46 min | ≈ 24.5 h |
 | 8 warmup turns + 7 arms × 43 turns (stage 2) | 309 | ≈ 78 min | ≈ 42 h |
 
-Plan for about 60 GPU-hours a week if the machine runs overnight and over
+Only the GPU operator's machine runs batches. Plan for about 60 GPU-hours a week if the machine runs overnight and over
 weekends. CPU engine work runs anywhere, in parallel with the GPU queue.
 
 ---
@@ -109,6 +158,7 @@ evidence; **P2** extends it; **P3** is UX and presentation.
 | H3 | Diagnose `test_convergence_pinned[baroque_cathedral]` and the adversarial counter-example reproduction under NumPy 2.4 vs the pinned versions | Each is fixed, re-pinned with a documented reason, or marked `xfail` with an issue |
 | H4 | Archive stage 1 and 2 raw rounds off-repo with checksums | Hashes recorded in the findings notes |
 | H5 | CI: a GitHub Action running the targeted suite and ruff on changed files | Green badge on `main` |
+| H6 | `AGENTS.md` at the repo root (with `CLAUDE.md` pointing to it): invariants, seed blocks, batch naming, test command, handoff steps | A fresh agent session follows the rules without being told |
 
 ### F — Agent-market experiments (P1, GPU)
 
@@ -202,7 +252,7 @@ the observables are stable.
 
 | Weeks | GPU | CPU / analysis | UX |
 | --- | --- | --- | --- |
-| 1–2 | idle or F3 smoke test | H1–H5 | U2 |
+| 1–2 | F3 smoke test once its request is merged | H1, H6 first, then H2–H5; F3 launch request | U2 |
 | 2–4 | **F3 confirmatory** (32 seeds) | E1 | U3 |
 | 5–8 | F4 exploratory, then confirmatory | E2, E3 | U1 |
 | 6–10 | F5 cross-model | F3 and F4 findings notes | U4 |
@@ -247,20 +297,21 @@ Update this table in the same pull request as the work.
 
 | ID | Owner | Status | Branch / batch | Plan commit | Notes |
 | --- | --- | --- | --- | --- | --- |
-| H1 | | not started | | | |
-| H2 | | not started | | | |
-| H3 | | not started | | | |
-| H4 | | not started | | | |
-| H5 | | not started | | | |
-| F3 | | not started | `stage3-gemma4` | | needs `control-rerun` arm |
-| F4 | | not started | | | |
-| F5 | | not started | | | |
-| F6 | | not started | | | |
-| E1 | | not started | | | |
-| E2 | | not started | | | |
-| E3 | | not started | | | |
-| E4 | | blocked on F3 | | | |
-| U1 | | blocked on H1 | | | |
-| U2 | | not started | | | |
-| U3 | | not started | | | |
-| U4 | | not started | | | |
+| H1 | Marek (export), Collaborator (analysis from summaries) | not started | | | |
+| H2 | Marek | not started | | | |
+| H3 | Collaborator | not started | | | |
+| H4 | Marek | not started | | | |
+| H5 | Collaborator | not started | | | |
+| H6 | Collaborator | not started | | | |
+| F3 | Collaborator (design, code); Marek (runs) | not started | `stage3-gemma4` | | needs `control-rerun` arm |
+| F4 | Collaborator (design, code); Marek (runs) | not started | | | |
+| F5 | Marek | not started | | | |
+| F6 | Collaborator (design, code); Marek (runs) | not started | | | |
+| E1 | Collaborator | not started | | | |
+| E2 | Collaborator | not started | | | |
+| E3 | Collaborator | not started | | | |
+| E4 | Collaborator | blocked on F3 | | | |
+| U1 | Collaborator | blocked on H1 | | | |
+| U2 | Marek | not started | | | |
+| U3 | Collaborator | not started | | | |
+| U4 | Collaborator | not started | | | |
