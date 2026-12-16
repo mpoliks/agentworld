@@ -316,3 +316,4 @@ Update this table in the same pull request as the work.
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
+| N1 | Collaborator | internal N1–N3 replication complete, for review | `ws/N1-passive` | `bd3a49a` | [Passive market](passive_results.md), no model runs |

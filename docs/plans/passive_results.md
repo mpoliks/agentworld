@@ -79,7 +79,7 @@ net deficit to 25.09. Lifetime net gain was 340.60 [333.73, 347.88], with
 6.82 extra deliveries and 93.33 extra nominal receipts per buyer. Thus temporary
 fragility and lifetime benefit coexist here. All held-out seed-level removal
 paths beat their never-served match on cumulative welfare, even outside the
-primary setting. The 60-turn subsidy in handling effort, non-rival supply
+primary setting. The 60-turn saving in handling effort, non-rival supply
 and short rebuilding time matter for this result.
 
 ## Attempts to falsify the mechanism
