@@ -1,0 +1,10 @@
+{
+  "vectors": 319770,
+  "mass": 2562890625,
+  "laws": 704,
+  "risks": 39,
+  "signed_pp": 0.18598379827985645,
+  "absolute_pp": 1.068846824344127,
+  "expected_exceed": 48.75184607224509,
+  "probability_all_change": 0.5849502157857902
+}
