@@ -1,0 +1,10 @@
+[
+{"seed": 99001, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99002, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99003, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99004, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99005, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99006, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99007, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]},
+{"seed": 99008, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]}
+]

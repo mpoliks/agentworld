@@ -1,0 +1,4 @@
+[
+{"seed": 98991, "mode": "pair", "forget": true, "T": 10000, "arms": ["remove", "rotate"]},
+{"seed": 98992, "mode": "pair", "forget": true, "T": 100000, "arms": ["remove", "rotate"]}
+]
