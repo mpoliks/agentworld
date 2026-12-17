@@ -1,0 +1,4 @@
+[
+{"seed":100701,"menu":[{"name":"fixed","strategy":"fixed"},{"name":"rotate","strategy":"rotate"},{"name":"fixedlow","strategy":"fixed","loss":0.001},{"name":"rotatelow","strategy":"rotate","loss":0.001},{"name":"fixedhigh","strategy":"fixed","loss":0.02},{"name":"rotatehigh","strategy":"rotate","loss":0.02},{"name":"fixednever","strategy":"fixed","origin":"never"},{"name":"rotatenever","strategy":"rotate","origin":"never"}]},
+{"seed":100702,"menu":[{"name":"fixed","strategy":"fixed"},{"name":"rotate","strategy":"rotate"},{"name":"fixedlow","strategy":"fixed","loss":0.001},{"name":"rotatelow","strategy":"rotate","loss":0.001},{"name":"fixedhigh","strategy":"fixed","loss":0.02},{"name":"rotatehigh","strategy":"rotate","loss":0.02},{"name":"fixednever","strategy":"fixed","origin":"never"},{"name":"rotatenever","strategy":"rotate","origin":"never"}]}
+]
