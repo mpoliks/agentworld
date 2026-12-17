@@ -113,7 +113,7 @@ export function simulate(cfg){
   assert.deepEqual(rows.find(r=>r.name==='remove').snapshot,target);
   assert.deepEqual(rows.find(r=>r.name==='rewire').snapshot,target);
  }
- return {rows,MiB:process.resourceUsage().maxRSS/1024};
+ return {rows,record,MiB:process.resourceUsage().maxRSS/1024};
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)
  console.log(JSON.stringify(simulate(JSON.parse(process.argv[2]))));
