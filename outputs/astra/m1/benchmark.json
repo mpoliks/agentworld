@@ -1,0 +1,42 @@
+{
+  "evidence": "SCRIPTED BENCHMARK",
+  "ledger_sha256": "3872e466189f58c1744aa7a0884e321b62c65d3f6f5c66bc0be6014ab07335fe",
+  "cases": {
+    "2": {
+      "buyer": {
+        "abandon": 39,
+        "protect": 40,
+        "function": 42,
+        "acquire": 41
+      },
+      "seller": {
+        "reject": 3.5,
+        "accept": 8
+      }
+    },
+    "3": {
+      "buyer": {
+        "abandon": 32.5,
+        "protect": 32,
+        "function": 34,
+        "acquire": 38
+      },
+      "seller": {
+        "reject": 7,
+        "accept": 8
+      }
+    },
+    "5": {
+      "buyer": {
+        "abandon": 19.5,
+        "protect": 16,
+        "function": 18,
+        "acquire": 32
+      },
+      "seller": {
+        "reject": 14,
+        "accept": 8
+      }
+    }
+  }
+}
