@@ -5,6 +5,11 @@ Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [4B conditional futures](../plans/futures_results.md) on ws/N4-futures
+  at 1e0814f. Seeds 97001–97128 and redraw offsets +100000 on fresh and
+  original origins consumed. All fresh order-count laws differ, with no
+  systematic severe-risk change beyond the chosen band. Ordinary random
+  rebuilding is sufficient to explain the magnitude. Keep Cycle 5 deferred.
 - [Cycle 4B audit](../plans/temporal_methods.md), [results](../plans/temporal_results.md)
   and [runner](../plans/temporal_runner.md) on ws/N4-temporal at f2ddb9f.
   Bench 94001–2, exploratory 94101–16, test 93998–9 and neighborhood

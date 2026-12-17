@@ -291,3 +291,19 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   a fresh temporary directory. Raw .agentworld/astra/cycle4b stays private.
   No Cycle 5 implementation. Preserve the negative result and the
   inconclusive four-seed 100k closing window separately.
+
+## 17 December 2026 · Cycle 4B conditional futures
+
+- Interpreted the repeated 4B report's concluding proposal as the study.
+  Checked upstream a5d902b, no open PRs returned. CPU only.
+  [Design](../plans/futures_protocol.md) 31ec12c before simulation.
+  [Results and commands](../plans/futures_results.md) 1e0814f.
+- Reconstructed 16 network pairs and 128 fresh origins. Exact 64-state
+  enumeration, 512 common-shock futures each plus independent audit stream.
+  First simulation error −.0149 percentage points on fresh origins, second
+  −.0095. Both retained. Exhaustive transition check passed. Primary tables
+  regenerated identically. 68 targeted tests passed, local V1 skip, stage
+  3 scripted control complete. No large queue, F3 inspection or GPU.
+- Risk changed across individual networks, with mean change within the
+  ±1 point band and similar absolute changes under random redraw. No
+  directional fragility or distinct brokerage mechanism established.
