@@ -202,8 +202,12 @@ Weeks 2–4, about 25 GPU-hours.
   both `t32-41` and `t42-51` as exploratory diagnostics, never a new decision rule.
 
 **F4. Does production renew itself after outside demand ends?** Weeks 5–8,
-about 40 GPU-hours. Design proposal, not a registration. Start with 8 exploratory
-seeds (301–308); reserve disjoint seeds within 309–399 for confirmation.
+about 40 GPU-hours. The first slice is exploratory, specified in
+[factory_v2_stage4.md](factory_v2_stage4.md): seeds 301–308, about 5 GPU-hours.
+`eat-fullrest` is the eating-enabled control, `eat-fullrest-rerun` is the
+resampling band, and `eat-beats-rest` is the only payoff change (idle restores
+1 instead of 6). Confirmation, if the exploratory rule says advance, uses new
+seeds inside 309–399 and a separate protocol.
 
 - In stage 2's `slowrest-eat` arm, agents ate only 1–10 units per seed.
   Raise the payoff instead of adding rules.
@@ -381,7 +385,7 @@ Update this table in the same pull request as the work.
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
-| F4 | Collaborator (design, code); Marek (runs) | CPU renewal fixtures pass; no launch | `ws/F4-reproduction-plan` | | F3 = NULL: joint building secondary. `stage4 --controls` is not a registration |
+| F4 | Collaborator (design, code); Marek (runs) | scripted screen passed; smoke before the 301–308 run | `ws/F4-reproduction-plan` | | [Protocol](factory_v2_stage4.md). One payoff, rerun arm, joint building secondary |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
