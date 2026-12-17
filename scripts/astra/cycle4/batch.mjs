@@ -29,7 +29,7 @@ export function paths(seed,visit){
  const shocks=tape(seed);
  for(const h of hazards)for(const [kind,spec] of Object.entries(strategies(h))){
   const p=plan(spec);
-  visit({panel:'risk',h,kind,config:p.c,...predict(spec,h),frames:riskRun(shocks,p,h)});
+  visit({panel:'risk',h,kind,config:p.c,...predict(spec,h),frames:riskRun(shocks,p,h),uninterrupted:riskRun(shocks,p,0).map(f=>f.rows.map(r=>r.w))});
  }
  for(const arch of architectures)for(const arm of arms){
   visit({panel:'network',arch,arm,frames:networkRun(shocks,plan({belief:0}),arm,arch)});
