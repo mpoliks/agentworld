@@ -1,10 +1,16 @@
-# Astra handover · 17 December 2026 · Cycle 8
+# Astra handover · 17 December 2026 · M1 operator review
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [M1 draft PR #2](https://github.com/mpoliks/agentworld/pull/2) at 88c32ba.
+  [Decision sheet](../plans/m1_margin_swap.md) and [runbook](../plans/m1_operator.md).
+  Scripted fixtures only. Cycle 9 paused. No model calls, no Factory data.
+  Await Marek's review, CPU replication, merge and queue clearance. Operator
+  only. Mac pressure still warning at 14:50 UTC. Keep 130000, 130001–4 and
+  131001–96 reserved. Do not mix backends or substitute weights.
 - [Cycle 8](../plans/cycle8_results.md), ws/C8-interdependence c2475fd,
   [Cycles 1–7 briefing](marek_cycles1_7.md), offline ../The-Fourth-Vote.html.
   Keep .agentworld/astra/cycle8 and C7 inputs. Exclude 120000–24 and

@@ -418,3 +418,24 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   tests passed, local V1 run absent skip. Stage 3 CPU control complete.
   No GPU, operator data, main edits or active jobs. Briefing prepared
   for review. Upstream a5d902b unchanged.
+
+## 17 December 2026 · M1 · Scripted fixtures only — no LLM decisions
+
+- Cycle 9 paused. [Draft PR #2](https://github.com/mpoliks/agentworld/pull/2)
+  from ws/M1-margin-swap based on upstream a5d902b. e78ce6c reconciled
+  independent formulas with unchanged C8 on both shocks. 8a4ee73 separated
+  choices, consent, independent payoff checks and scoring. 1576fe3 added
+  [protocol](../plans/m1_margin_swap.md), safety and operator controls.
+  88c32ba recorded the review request. Main and Factory remain untouched.
+- Only price 3 yields joint acquisition under payoff maximization. Buyer
+  preference alone also favors acquisition at 5. This conditional prediction
+  assumes externally supplied orders and a nonintervention outside option.
+  No evidence yet about model decisions, bargaining or demand formation.
+- Eight CPU controls, 384 pairs each. Targeted suite including 16 M1 tests
+  passed 84, skipped one absent V1 dataset. Ruff and Stage 3 CPU controls
+  passed. Mocked archive resume, tamper detection and CSV reanalysis passed.
+  All 9,604 planned model request seeds distinct. No real transport tested.
+- Gemma file checksum matched. Both prior Metal attempts stopped without
+  replies. At 14:50 UTC pressure remained level 2, swap 14,303.56 MiB,
+  314 MiB unused. No new load. Await operator review per
+  [runbook](../plans/m1_operator.md). Keep all raw decisions out of Git.
