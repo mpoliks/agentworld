@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the Broker · The next supplier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101711;color:#efeeda;font:15px/1.45 system-ui,sans-serif;--lime:#c8f480;--warm:#ffab84;--edge:#394639;--dim:#b2bfae}
+main{width:min(1130px,94%);margin:26px auto}h1,h2{font:normal clamp(40px,6vw,78px)/1 Georgia,serif;letter-spacing:-.05em;margin:10px 0 18px}h2{font-size:28px;letter-spacing:-.025em}
+small,label,th,footer,.tag,output{font:12px/1.4 ui-monospace,monospace;color:var(--dim)}small,.tag{letter-spacing:.1em;text-transform:uppercase}b,output,summary,.yes{color:var(--lime)}.no{color:var(--warm)}
+header,.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}label{display:grid;gap:5px}input,button,select{accent-color:var(--lime);font:inherit;cursor:pointer}select,button{padding:10px;color:#eeeede;background:#1f2c20;border:1px solid #536353;border-radius:4px;font:14px system-ui}button:hover,select:hover{border-color:var(--lime)}
+.bar{border-block:1px solid var(--edge);padding:14px 0;justify-content:start;align-items:end}#withdraw{margin-left:auto;background:var(--warm);color:#171912;border:0}#withdraw[aria-pressed=true]{background:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stats div{padding:15px;background:#1b251c;border-top:2px solid var(--lime)}strong{display:block;font:39px Georgia;color:var(--lime)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--edge)}td:first-child{font-family:monospace}
+.track{display:inline-block;width:62%;margin-left:7px;background:#485046;height:7px}.track i{display:block;background:var(--lime);height:100%}
+.off{opacity:.55}.off .track i{background:var(--warm)}.wrap{overflow:auto}.note{font:22px/1.3 Georgia;margin:15px 0}details{margin:14px 0;max-width:860px;color:var(--dim)}summary{cursor:pointer}footer{margin-top:22px}
+@media(max-width:740px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:9px}#withdraw{margin:0}.track{display:none}td,th{padding:8px 4px;font-size:12px}main{margin:14px auto}.bar{gap:9px}input{width:125px}}
+</style>
+<main>
+<header><small>Agentworld &nbsp; / &nbsp; After the Broker &nbsp; · &nbsp; 05B</small><span class="tag">Offline research edition</span></header>
+<h1>The next supplier</h1>
+<p>Six suppliers can make the goods. Which ones can this buyer put to work in time?</p>
+<div class="bar">
+<label>Recorded policy<select id="arm"><option value="rotate">Rotate every 100 turns</option><option value="fixed">Keep two contacts</option><option value="neverRotate">Rotate · never brokered</option><option value="slow">Slow learning</option><option value="rapidLoss">Rapid forgetting</option><option value="freeCare">Free preservation</option><option value="tight">Low replenishment</option><option value="three">Three contacts</option><option value="vol40">Voluntary third contact</option><option value="practice">Parallel practice</option><option value="unlimited">Unlimited reserve</option></select></label>
+<label>Seed<select id="seed"></select></label><label>Buyer<select id="buyer"></select></label><label>Turn<select id="turn"></select></label>
+<button id="withdraw" aria-pressed="false">Withdraw principal</button></div>
+<p class="tag" id="source"></p>
+<div class="stats" id="stats"></div>
+<div class="wrap"><table><thead><tr><th>Supplier</th><th>Knowledge</th><th>Credential</th><th>Effort R</th><th>Turns T</th><th>Budget</th><th>By deadline</th><th>Usable</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="note" class="note"></p>
+<div class="bar"><label><span>Reserve <output id="cash"></output></span><input id="budget" type="range" min="0" max="35" step=".01"></label>
+<label><span>Deadline <output id="time"></output></span><input id="limit" type="range" value="12" min="0" max="100"></label>
+<button id="reset">Restore observation</button></div>
+<details><summary>How to read this experiment</summary>
+<p>The recorded panel contains 12 independent histories and five observations of each buyer in each policy. The principal is the most knowledgeable current contact. Withdrawal removes that supplier for this buyer alone. Changing the budget or deadline re-evaluates the recorded alternatives without changing the past.</p>
+<p>A credential costs 5 effort and takes one turn to acquire. Practice costs 0.25 plus training per session. A qualifying supplier needs knowledge of at least 0.60, equivalent to production effort at most 3.40. A lower-skill supplier may still deliver. Effort and preparation time exclude missed sales and random waiting for live supply.</p>
+<p>Each row is a separate option using the same reserve. The buyer cannot necessarily finance all rows at once. The immediate delivery probability uses all remaining credentialed suppliers at their current skill and independent 65% availability. This is a one-turn calculation. The display makes no prediction of long-run collapse.</p></details>
+<footer>AGENTWORLD &nbsp; · &nbsp; ASTRA &nbsp; / &nbsp; EXPLORATORY RESOURCE SCREEN &nbsp; · &nbsp; 12 SEEDS</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+for(const [id,list] of Object.entries({seed:Object.keys(data),buyer:[1,2,3,4,5,6,7,8],turn:[1160,1180,1200,1220,1240]}))
+ for(const v of list)el(id).add(new Option(v,v));
+let removed=false,changed=false;
+function current(){return data[val('seed')][val('arm')][el('turn').selectedIndex*8+el('buyer').selectedIndex]}
+function reset(){
+ removed=changed=false;el('limit').value=12;el('budget').value=Math.min(35,current()[0]);render();
+}
+function render(){
+ const [money,p,options]=current(),cash=changed?+val('budget'):money,limit=+val('limit');
+ let tech=0,afford=0,usable=0,licensed=0,prior=0;
+ const yes=x=>x?'<span class="yes">Yes</span>':'<span class="no">No</span>';
+ el('rows').innerHTML=options.map(([j,k,link,r,t])=>{
+   const off=removed&&j===p,can=r<=cash+1e-10,soon=t<=limit,ok=can&&soon;
+   prior+=link;
+   if(!off){tech++;licensed+=link;afford+=+can;usable+=+ok}
+   return '<tr class="'+(off?'off':'')+'"><td>S'+(j+1)+(j===p?' · '+(off?'withdrawn':'principal'):'')+'</td><td>'+k.toFixed(3)+'<span class="track"><i style="width:'+100*k+'%"></i></span></td><td>'+(link?'Held':'Acquire')+'</td><td>'+r.toFixed(2)+'</td><td>'+t+'</td><td>'+yes(can)+'</td><td>'+yes(soon)+'</td><td>'+(off?'Out':yes(ok))+'</td></tr>';
+ }).join('');
+ const probability=n=>((1-.35**n)*100).toFixed(1)+'%';
+ el('stats').innerHTML=[[tech,'Technical'],[afford,'Affordable'],[usable,'Within both limits'],[probability(licensed),'Immediate delivery']].map(([n,k])=>'<div><small>'+k+'</small><strong>'+n+'</strong></div>').join('');
+ el('note').textContent=(removed?'Removing S'+(p+1)+' changes immediate delivery from '+probability(prior)+' to '+probability(licensed)+'. ':'S'+(p+1)+' is the strongest current contact. ')+(usable===0?'No route meets both limits. Lower-skill trade may still be possible.':usable+' qualifying '+(usable===1?'route fits':'routes fit')+' the available effort and time.');
+ el('source').textContent=(removed||changed||limit!==12?'Hypothetical change to recorded state':'Recorded state · calculated options')+' / Knowledge target 0.60';
+ el('withdraw').textContent=removed?'Restore principal':'Withdraw principal';el('withdraw').setAttribute('aria-pressed',removed);
+ el('cash').value=cash>35?'Unlimited':cash.toFixed(2);el('time').value=limit+' turns';
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=reset);
+el('withdraw').onclick=()=>{removed=!removed;render()};el('reset').onclick=reset;
+el('budget').oninput=()=>{changed=true;render()};el('limit').oninput=render;reset();
+</script></html>
