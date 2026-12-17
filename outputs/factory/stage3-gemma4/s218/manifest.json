@@ -1,0 +1,133 @@
+{
+  "stage": 2,
+  "seed": 218,
+  "policy": {
+    "study": "stage3",
+    "source": {
+      "v2/stage3.py": "8dbdcc40f3b5e7e40be6aade66a1053b4fdb576fb6df851183664973a41e18d4"
+    },
+    "model": {
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "revision": "fc034cfff751157913579611efad8462ac1be606",
+      "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+      "size": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "license": "Apache-2.0"
+    },
+    "flags": [
+      "--offline",
+      "--no-ui",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--threads",
+      "6",
+      "--parallel",
+      "8",
+      "--ctx-size",
+      "32768",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1024"
+    ],
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_tokens": 700,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "build": "b13304-2dbf557c4",
+    "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
+  },
+  "source": {
+    "v1/factory.py": "fc05255ecfee0a0092d92fcd777ffd67e551106fcae9ae553e9df44ae82a0651",
+    "v1/factory_protocol.py": "1140aa7a3263fc1e78b953981d2383af73c48d15b8b074272f3bd9d23de906ac",
+    "v1/factory_study.py": "6e27eeef9b4d47cf9d66eb1fd2a3755911c47c8cf219434a4cdcf4c6890fe48c",
+    "v1/factory_metrics.py": "b3fd456543c112d2d6caf4af164e80df3690ed344454da4e466ab75f845ef00b",
+    "v1/agents.py": "ae8f66281f3deedc523eedcf54182fc1b94818440d02cef696d7878cd775b22e",
+    "v1/run.py": "6467f588cf372ef9a15140b63c1766333427c07207486481197f2371560737cb",
+    "v1/factory_audit.py": "fc72fe8ca0ae74e2e9a4482dd6aa90506718e8aab4af1071026c26f575feeddc",
+    "v2/__init__.py": "ef518f7140c60ced265487c117407cc3d15954ff62956b38ceb0133f03834c3b",
+    "v2/config.py": "ab10e0efcae3351a455223f4ca52f4110b7a5b052f8ada0cb9f924dfb67b3f4c",
+    "v2/engine.py": "9eaaf94e8ea811973e75558a0515185786a604c50f0c12987eaeba0598ab47b6",
+    "v2/protocol.py": "c4296fcffe7f1be20681fcdb2c7ae103e92c240d8cc1773d4caebe26d00e0a34",
+    "v2/metrics.py": "f2589b2a23203271cb0d2a50a0f7b04c1f81f28a06e113a15dc804233c351993",
+    "v2/study.py": "58d561279efe17ee20afd0fbd96d84e24f3ac4e3acdc6dea9f5677d4949ed20d",
+    "v2/mechanisms.py": "0a9b3421111a1e936ba885215b4a7b98e6a20cbd446059d474e1a6df3ecce854",
+    "v2/protocol2.py": "9dcfd7ed863b1e7d85cf984bba4976c845e87b570b8c43348a8ab8d5858731c1",
+    "v2/metrics2.py": "0e8b2de3685e61df130c9147ed37e7f734d20df7e4f87f3aefb3418b0360d5e7",
+    "v2/stage2.py": "d336f50a0cd2a8f241831897603d6056a342127cef9ddedf3e5c4a0b19dad16f"
+  },
+  "interface": "explicit (frozen after stage 1)",
+  "warmup": "fresh, explicit interface, V1 rules, storage 6",
+  "arms": [
+    {
+      "name": "control",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 0
+      },
+      "reseed": ""
+    },
+    {
+      "name": "control-rerun",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 0
+      },
+      "reseed": "rerun"
+    },
+    {
+      "name": "eat-fullrest",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 6
+      },
+      "reseed": ""
+    },
+    {
+      "name": "scrap-slowrest-eat",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": true,
+        "spoil": 0,
+        "rest": 2,
+        "consume": 6
+      },
+      "reseed": ""
+    }
+  ],
+  "end": 51,
+  "prompt_sha256": {
+    "control": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "control-rerun": "3fd34a4489ed78ecc70b86e7aac1d95656d9fdebf09e6115a61c29d3cb485c4c",
+    "eat-fullrest": "ee02c45e1e8f56abe7034ea3b8f0e9fa53239de82a65855a633c59394222f18d",
+    "scrap-slowrest-eat": "c5147b0c9055eeeca7778254f713a7e68258bc24b46626b254687d1ada6405fe"
+  },
+  "schema_sha256": {
+    "control": "41b03c4239592f095a1e81f4f17f419cd9d5c69763e66dbd9cf87c75fe691c81",
+    "control-rerun": "41b03c4239592f095a1e81f4f17f419cd9d5c69763e66dbd9cf87c75fe691c81",
+    "eat-fullrest": "2bec596d84bfa9eb553bf48684566c28cb63b36cf894f2c9ec2bdb4244db9d69",
+    "scrap-slowrest-eat": "7910e186a9b5b6e0b85001e144fa307aab313e4b43f973947489273aaad8d18a"
+  },
+  "exogenous_sha256": {
+    "closed": "3d32940b398c2111623dad6bc88e6b88edf2350f9669827b619de8f3011f4587"
+  },
+  "planned_unique_rounds": 180
+}

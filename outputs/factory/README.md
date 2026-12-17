@@ -8,6 +8,7 @@ are archived separately (test plan task H4).
 | --- | --- | --- | --- |
 | `stage1-gemma4` | 1–3 | storage × interface × funding, 8 arms | [stage 1](../../docs/plans/factory_v2_stage1.md) |
 | `stage2-gemma4` | 101–108 | 7 rule arms including a placebo, horizon 51 | [stage 2](../../docs/plans/factory_v2_stage2.md) |
+| `stage3-gemma4` | 201–232 | confirmatory: control, control-rerun, placebo, combination | [stage 3](../../docs/plans/factory_v2_stage3_results.md) |
 
 Each batch holds `plan.json`, `index.json` (SHA-256 of every file) and, for each seed,
 `summary.json` (metrics by arm and window) and `manifest.json` (pinned source, prompt
@@ -15,6 +16,8 @@ and schema hashes).
 
 ```bash
 .venv/bin/python -m scripts.swarm.factory_v2.analyze2                      # stage 2 vs control
+.venv/bin/python -m scripts.swarm.factory_v2.analyze3                      # stage 3 registered test
+.venv/bin/python -m scripts.swarm.factory_v2.analyze2 --batch stage3-gemma4
 .venv/bin/python -m scripts.swarm.factory_v2.analyze2 --batch stage1-gemma4 \
     --control cap6-legacy-closed --window late
 ```

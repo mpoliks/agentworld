@@ -376,8 +376,8 @@ Update this table in the same pull request as the work.
 | H4 | Marek | not started | | | |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
-| F3 | Collaborator (review); Marek (runs) | running since 2026-12-16 11:54 EST; see live monitor for ETA | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); smoke test passed |
-| F4 | Collaborator (design, code); Marek (runs) | screen proposed; CPU fixtures next | `ws/F4-reproduction-plan` | | Launch gated on F3 decision and review |
+| F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
+| F4 | Collaborator (design, code); Marek (runs) | screen proposed; CPU fixtures next | `ws/F4-reproduction-plan` | | F3 = NULL: joint building secondary only; needs a rerun arm. Launch gated on review |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
