@@ -1,0 +1,4 @@
+endpoint,estimate,lowerAdjusted,upperAdjusted,threshold
+funding,0.63020833,0.54584261,0.71457405,0.125
+continuity,0.41666667,0.33050816,0.50282517,0.125
+residual,0.1421875,0.10429116,0.18008384,0.075
