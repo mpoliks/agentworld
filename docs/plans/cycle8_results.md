@@ -1,15 +1,20 @@
+**Scripted simulations — no LLM decisions**
+
 # Cycle 8 · The material interdependence of autonomy
 
 [Static predictions](cycle8_design.md) · [History](cycle8_history.md) ·
 [Decision sheet](cycle8_protocol.md) · [Tables](../../outputs/astra/cycle8) ·
 [Source](../../scripts/astra/cycle8)
 
-**Yes, conditionally.** A permanently secure assembler can rationally pay
-to keep a vulnerable supplier operating. The interest can disappear when
-the same function is available elsewhere, or reverse when the secure firm
-can take over the lost sale. An affirmative vote does not identify which
-of continued service, continued ownership or continued participation the
-voter values.
+The experiment supplies final demand and specifies the production network,
+prices and voting rule. A secure firm votes for protection when its expected
+private gain covers its fee. The margin swap shows when protection pays
+under that rule. It leaves open whether agents spontaneously bargain,
+organize production or generate new demand.
+
+All results below come from scripted CPU simulations. Factory model runs
+are a separate evidence base. The [proposed model test](../research/marek_cycles1_7.md#proposed-language-model-tests)
+has yet to run.
 
 ## Starting evidence and discipline
 
@@ -64,11 +69,13 @@ fee. All eight pay if at least five approve.
 | Complete independent fallback or disconnected | −1 | 0 | −8 |
 | Rival capturing every displaced sale | −2.50 | 0 | −8 |
 
-With supplier dependency, secure firms together lose .50 despite majority
-approval. Plant A gains three. At a kit price of five, supplier protection
-gets zero votes and customer protection gets five. Both interventions
-still restore 1.5 expected orders and create 2.5 aggregate units. The vote
-depends on where the margin accrues even when output stays fixed.
+At a kit price of three, a linked assembler expects to recover .30 × 5
+in margin for a fee of one. A linked kit seller expects only .30 × 2.
+Raising the kit price to five exchanges those margins. The script therefore
+reduces support for protecting a supplier from five votes to zero and
+raises support for protecting a customer from zero to five. At either price, protection restores
+1.5 expected orders and adds 2.5 units of total surplus. The experiment
+sets the price in each case. No bargaining takes place.
 
 The static sweep crosses network type, three load counts, three hazards
 and seven interventions. Price, displacement and depth vary separately.
@@ -118,8 +125,9 @@ the seller needs ten and buyers can pay fourteen. The displayed price
 eight would fail the second consent test. At equal real costs, uninterrupted
 delivery and identical input use, aggregate welfare ties by construction.
 The cost schedule cannot establish a general superiority of acquisition.
-The rights table separates collective affordability, five-voter maximum
-and compensation. No bargaining or forced transfer is inferred.
+The rights table calculates a buyer ceiling and a seller reservation
+price. The consent column records whether the price satisfies both payoff
+constraints. No buyer or seller was asked to accept a transaction.
 
 ## History, accounting and persistence
 
