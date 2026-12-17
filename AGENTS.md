@@ -2,6 +2,14 @@
 
 ## Start each session
 
+- Always run `bash scripts/astra/session.sh` before research. Check upstream
+  revisions, active work, issues, commit comments, PR conversations, inline
+  comments and formal reviews, including on closed PRs. Compare timestamps
+  and links against the last handover. Read new feedback in context, report
+  actionable changes from Marek and log their disposition and latest check.
+  Treat any failed check as incomplete. Never assume silence or approval.
+  Keep M1 first in the inference queue ahead of M2. Only Marek schedules GPU work.
+
 - Read [the shared plan](docs/plans/test_plan.md), especially roles, tracker and
   invariants, the relevant study protocol and [epistemic status](docs/concepts/epistemic_status.md).
   Read any branch handover and research log. Check git status, fetch origin,
