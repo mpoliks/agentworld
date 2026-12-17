@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Vote · Agentworld 06</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111917;color:#eeeede;font:16px/1.5 system-ui}main{max-width:1160px;margin:auto;padding:28px 4vw}header,nav,.line,.bars,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #576863;padding-bottom:18px}h1,h2,.big{font:normal clamp(38px,6vw,76px)/1.05 Georgia;margin:15px 0;letter-spacing:-.03em}h2{font-size:clamp(29px,4vw,47px)}small,label,th,.cap{font:12px/1.5 monospace;letter-spacing:.07em;color:#acbfb3;text-transform:uppercase}nav{gap:4px}button,select{padding:10px 14px;border:1px solid #59716a;border-radius:4px;color:inherit;background:#20322d;cursor:pointer;font:15px system-ui}button:hover,button[aria-pressed=true]{border-color:#d6ff96;color:#d6ff96}button.yes{background:#d6ff96;color:#14251e;border:0}button.no{color:#ffb291;border-color:#976853}button:disabled{opacity:.45}b,.green{color:#d6ff96}.red{color:#ffb291}.tag{padding:5px 9px;border:1px solid currentColor;border-radius:20px;font:12px monospace;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:4vw;margin:25px 0}article{padding:24px;background:#1d2b26;border-radius:5px}p{margin:12px 0}.lead{font:23px/1.35 Georgia}.big{font-size:52px;color:#d6ff96}.buttons{margin:20px 0}.buttons button{font-size:18px;padding:14px 22px}.bars{margin:22px 0;flex-wrap:nowrap;gap:5px}.bars i{height:48px;flex:1;background:#475850;border-radius:3px;display:grid;place-items:center;font:14px monospace}.bars .on{background:#ccf999;color:#17221a}.bars .off{background:#aa6046;color:white}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #41524c;padding:9px 5px}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}footer{margin-top:24px;padding-top:14px;border-top:1px solid #546761;color:#acbfb3;font-size:14px}.line{justify-content:space-between}.dots{display:flex;gap:4px;flex-wrap:wrap;margin:15px 0}.dots span{background:#39433c;padding:3px 7px;font:13px monospace}.dots .active{color:#19221b;background:#d6ff96}input{width:100%;accent-color:#cafa98}#body{margin-top:24px}button:focus-visible{outline:2px solid white}@media(max-width:750px){.grid{display:block}article{margin-top:20px;padding:16px}main{padding:18px}button{padding:9px}td,th{font-size:12px}}
+</style>
+<main><header><div><small>Agentworld &nbsp; / &nbsp; 06 &nbsp; · &nbsp; transmediale 2027</small><h1>The Second Vote</h1></div>
+<nav><button id="live">Live assembly</button><button id="record">Recorded path</button><button id="evidence">Study results</button></nav></header>
+<div id="body"></div>
+<footer>Eight participants · one mobile reserve · five disruptions per lease. Each supplier can serve two buyers. Every disruption closes all primary links for twelve days. One extra slot can rescue one denied buyer. The institution has no strategic objectives. This file runs offline and stores no audience data.</footer></main>
+<script>
+/*CORE*/
+const data=/*DATA*/,el=id=>document.getElementById(id),body=el('body'),fmt=x=>x.toFixed(2),pct=x=>Math.round(x*100)+'%';
+const signed=x=>(x>0?'+':'')+fmt(x);
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bars=v=>'<div class="bars">'+people.map(i=>'<i class="'+(v[i]===undefined?'':v[i]?'on':'off')+'">'+(v[i]===undefined?'?':v[i]?'Yes':'No')+'</i>').join('')+'</div>';
+let s,base,seats,blind,move,index,log,mode,first,phase;
+function reset(){
+ s=start(data.origin);s.visitors=true;base=start(data.origin,{rule:'none'});seats=[...people];
+ for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[seats[i],seats[j]]=[seats[j],seats[i]]}
+ s.order=[...seats];seats=seats.slice(0,1);blind=true;move={};index=0;log=[];first=null;phase='ballot';show('live');
+}
+function show(m){
+ mode=m;for(const k of ['live','record','evidence'])el(k).setAttribute('aria-pressed',m===k);
+ if(m==='live')return phase==='report'?report():vote();
+ if(m==='record')return recorded(0);
+ body.innerHTML='<span class="tag green">Recorded simulation summaries · 192 histories</span><h2>Which arrangements lasted?</h2><p>Three comparisons were frozen before running the held-out histories. Differences in welfare are per person per 500 modeled days.</p>'+table(['Comparison','Difference','Adjusted interval'],data.evidence.map(([v,a,b],i)=>{const k=i?1:100,u=i?'':' pp';return [['Informed minus anonymous support','Voluntary minus universal levy','Mutual minus screened levy'][i],signed(v*k)+u,fmt(a*k)+' to '+fmt(b*k)+u]}))+'<p>In 119 of 146 economies that gained from screened protection, the first informed majority declined it. All 146 funded at least one lease by voluntary pledges. Beliefs, fees and voting rules are stipulated. These observations describe simulated buyers.</p>';
+}
+function vote(){
+ const i=seats[index],q=ballot(s,blind);
+ const intro=blind?'Would you share the cost?':s.epoch?'Renew collective protection?':'Knowing your position, vote again.';
+ body.innerHTML='<div class="line"><span class="tag red">Live hypothetical · '+(blind?'A / anonymous':s.epoch?'C / renewal':'B / informed')+'</span><button id="reset">Start over</button></div><div class="grid"><section><small>Visitor '+(index+1)+' of '+seats.length+' · '+(blind?'position hidden':'Buyer '+(i+1))+'</small><h2>'+intro+'</h2>'+
+ (blind?'<p class="lead">Before you know who you are, decide whether to pay 22.50 each to keep a reserve available.</p><p>You estimate a 75% chance that somebody will need it. You have 210 in cash. This vote is advisory. You will vote again before the first payment.</p>':
+ '<p class="lead">Your fallback is S'+(s.route[i]+1)+'. '+s.route.filter(j=>j===s.route[i]).length+' buyers depend on it. It has two places.</p><p>You have '+fmt(s.balance[i])+' in cash. Your estimated benefit is '+fmt(q.value[i])+' and your proposed contribution is <b>'+fmt(q.due[i])+'</b>.</p><p>'+(!s.epoch?'First vote · '+total(first)+' of 8 in favor. ':'')+''+(s.visitors?'A strict majority of visitors decides. Other buyers are advisory.':'Five of eight buyers must agree.')+' Everyone must be able to pay. A failed renewal leaves the next five disruptions uncovered.</p>')+
+ '<div class="buttons"><button class="yes" id="yes">Vote yes</button><button class="no" id="no">Vote no</button></div><small>Pass the screen after each vote. Unoccupied seats follow the model.</small></section><article>'+
+ (blind?'<label>Visitors at the table <select id="count" '+(index?'disabled':'')+'>'+people.map(k=>'<option '+(seats.length===k+1?'selected':'')+'>'+(k+1)+'</option>').join('')+'</select></label><p><label>Binding electorate <select id="electorate" '+(index?'disabled':'')+'><option value="visitors">Visitors only</option><option value="all">All eight buyers</option></select></label></p><div class="big">180</div><small>Lease price · five disruptions</small><p>One extra place goes to a randomly chosen buyer who could not get a slot. The reserve may serve a different person each time.</p>':
+ '<small>Individual denial risk per disruption</small><div class="big">'+pct(s.risk[i])+'</div><p>Without protection, a missed order period costs up to 120 in output. Restoring service also costs resources.</p><p>Payment rule · '+(s.scheme||'equal')+'</p><p>Lease '+(s.epoch+1)+' / 20 · five disruptions ahead</p>')+'</article></div>';
+ el('reset').onclick=reset;
+ if(blind){el('electorate').value=s.visitors?'visitors':'all';el('electorate').onchange=e=>s.visitors=e.target.value==='visitors'}
+ if(blind&&!index)el('count').onchange=e=>{seats=s.order.slice(0,+e.target.value);vote()};
+ for(const id of ['yes','no'])el(id).onclick=()=>{
+  move[i]=id==='yes';index++;
+  if(index<seats.length)return vote();
+  s.live=move;move={};index=0;
+  if(blind){first=ballot(s,true).votes;blind=false;delete s.live;return vote()}
+  const e=step(s),control=step(base);delete s.live;
+  log.push({e,control});phase='report';report();
+ };
+}
+function report(){
+ const {e,control}=log.at(-1),q=e.q;
+ const net=s.welfare.map((x,i)=>x-base.welfare[i]);
+ const title=q.funded?'Protection funded':q.approve?'Funding fell short':'No mandate';
+ body.innerHTML='<div class="line"><span class="tag red">Live hypothetical · lease '+s.epoch+' / 20</span><button id="reset">Start over</button></div><div class="grid"><section><h2>'+title+'</h2>'+bars(q.votes)+'<p>'+total(q.votes)+' of eight in favor · '+(s.visitors?'visitors decide ('+seats.filter(i=>q.votes[i]).length+'/'+seats.length+' yes)':'all eight decide')+' · '+e.r.rescues+' reserve assignments · '+total(e.served)+' of 40 orders restored.</p><p>Material gain this period versus no institution <b>'+signed(total(e.gain)-total(control.gain))+'</b>. Includes '+fmt(total(q.pay))+' capital and '+fmt(8*(q.monitor+q.admin))+' administration and monitoring.</p><div class="dots">'+log.map(({e},j)=>'<span class="'+(e.r.active?'active':'')+'">'+(j+1)+'</span>').join('')+'</div><small>Green periods had protection</small></section><article><small>Economy · cumulative gain</small><div class="big">'+signed(total(net))+'</div><p>'+net.filter(x=>x>0).length+' of 8 people are ahead of their matched unprotected path.</p>'+
+ (s.epoch<20?'<label>Next proposal <select id="scheme"><option value="equal">Equal shares</option><option value="resources">Cash proportional</option><option value="benefit">Expected benefit</option><option value="risk">Risk weighted</option></select></label><div class="buttons"><button class="yes" id="again">Vote again</button></div><small>Reject to dissolve. A later vote can restore protection.</small>':'<b>10,000 days complete</b>')+'</article></div>'+
+ table(['Buyer','Vote','Paid','Served','Recovery','Cash','Cumulative gain'],people.map(i=>[(seats.includes(i)?'★ ':'')+(i+1),q.votes[i]?'Yes':'No',fmt(q.pay[i]),e.served[i]+'/5',fmt(e.recovery[i]),fmt(s.balance[i]),signed(net[i])]))+'<p>★ Audience seat. Payments and deliveries cover the latest lease. The live assembly uses majority voting fees for all amendments. Gains compare the same lottery without a reserve.</p>';
+ el('reset').onclick=reset;if(el('again')){el('scheme').value=s.scheme||'equal';el('again').onclick=()=>{s.scheme=el('scheme').value;phase='ballot';vote()}};
+}
+function recorded(j){
+ const d=data.replay[j];
+ body.innerHTML='<span class="tag green">Recorded CPU trajectory · seed 107001</span><h2>Informed majority · period <span id="num">'+(j+1)+'</span> / 20</h2><p>This is the first held-out economy. The assembly uses its starting conditions. Audience decisions never alter this record.</p><label>Move through 10,000 days<input id="time" type="range" min="0" max="19" value="'+j+'"></label><div id="frame"></div>';
+ const frame=k=>{const r=data.replay[k];el('num').textContent=+k+1;el('frame').innerHTML='<p>'+pct(r.r.approval)+' support · '+(r.r.active?'funded':'unfunded')+' · '+fmt(r.r.welfare)+' mean material welfare</p>'+table(['Buyer','Paid','Served','Cash','Period welfare'],people.map(i=>[i+1,fmt(r.pay[i]),r.served[i]+'/5',fmt(r.cash[i]),fmt(r.gain[i])]))};
+ el('time').oninput=e=>frame(e.target.value);frame(j);
+}
+for(const k of ['live','record','evidence'])el(k).onclick=()=>show(k);reset();
+</script></html>
