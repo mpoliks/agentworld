@@ -2,13 +2,14 @@
 
 import csv
 import sys
+from functools import lru_cache
 from pathlib import Path
 from statistics import mean, stdev
-from functools import lru_cache
+
 from scipy.stats import t
 
 root, out = map(Path, sys.argv[1:])
-rules = "optimal independent arrival auction cooperative minimum invest".split()
+rules = ["optimal", "independent", "arrival", "auction", "cooperative", "minimum", "invest"]
 
 
 @lru_cache(None)

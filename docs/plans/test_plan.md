@@ -322,3 +322,4 @@ Update this table in the same pull request as the work.
 | N4B futures | Collaborator | exploratory conditional futures complete | `ws/N4-futures` | `31ec12c` | [Future risk](futures_results.md), CPU only |
 | C5 | Collaborator | symmetric learning pilot complete | `ws/C5-asymmetry` | `46638a7` | [Design](cycle5_design.md), [pilot](cycle5_pilot.md), CPU only |
 | C5B | Collaborator | internal replication and resource screen complete | `ws/C5B-alternatives` | `cceec4d` | [Findings](cycle5b_results.md), [replay](cycle5b_replay.md), CPU only |
+| C5C | Collaborator | branch-frozen internal replication and exploratory drills complete | `ws/C5C-collective` | `39346dd` | [Findings](cycle5c_results.md), [briefing](../research/marek_cycle5c.md), CPU only |

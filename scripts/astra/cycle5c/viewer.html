@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Next Supplier · Shared claims</title>
+<style>
+*{box-sizing:border-box}body{background:#141913;color:#efeee3;margin:auto;padding:3vw;max-width:1220px;font:16px/1.45 system-ui}header,.bar,.stats,.options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #57614f;padding-bottom:15px}h1{font:normal clamp(38px,5vw,71px)/1 Georgia;margin:12px 0}small,label,.tag,th{font:12px/1.5 monospace;letter-spacing:.06em;text-transform:uppercase;color:#b8c2b1}b,.tag{color:#d2fc87}em,#live{color:#ffac82;font-style:normal}select,button{background:#242d20;border:1px solid #53604b;color:inherit;padding:9px;font:15px system-ui;border-radius:4px;cursor:pointer}select{display:block;width:100%;margin-top:5px}button:hover,button.active{border-color:#d2fc87;color:#d2fc87}#trigger{background:#d2fc87;color:#152008;border:0;font-weight:600}button:disabled{opacity:.5;cursor:default}.options{margin:18px 0}.options label{flex:auto}.stats{background:#242d20;padding:14px 20px;justify-content:space-between}.stats strong{font:32px Georgia;display:block}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:25px}svg{width:100%;display:block}aside{border-left:1px solid #53604b;padding:0 20px;margin-top:18px}h2{font:26px Georgia;margin:10px 0}table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{border-bottom:1px solid #434d3c;padding:5px}td:first-child,th:first-child{text-align:left}p{margin:10px 0}input{accent-color:#d2fc87;width:100%}footer{margin-top:20px;border-top:1px solid #53604b;padding-top:12px;color:#c0c9b8;font-size:14px}.bar{margin:12px 0}#buyers{gap:4px}#buyers button{padding:7px}#chart text{fill:#eee;font:15px monospace}#chart .bad{fill:#ffac82}#chart .ok{fill:#d2fc87}@media(max-width:760px){.grid{display:block}aside{border:0;padding:0}.stats>div{width:44%}.options label{width:44%}#chart text{font-size:18px}}
+</style>
+<header><div><small>Agentworld &nbsp; / &nbsp; 05C &nbsp; · &nbsp; The collective reproduction of autonomy</small><h1>The Next Supplier</h1></div><div>Eight buyers. Six suppliers.<br>Can all eight plans work at once?</div></header>
+<div class="options">
+<label>Recorded seed<select id="seed"></select></label>
+<label>Relationships<select id="arm"><option>Fixed</option><option>Rotating</option></select></label>
+<label>Turn<select id="date"></select></label>
+<label>Slots per supplier<select id="cap"></select></label>
+<label>Allocation<select id="rule"></select></label>
+<label>Shared limit<select id="res"></select></label></div>
+<div class="bar"><button id="trigger">Withdraw all primary links</button><button id="reset">Reset</button><button id="plus">+ Build one slot · 24</button><button id="minus">− Undo slot</button><span id="live"></span></div>
+<div class="stats" id="stats"></div>
+<div class="grid"><section><svg id="chart" viewBox="0 0 560 364" role="img" aria-label="Fallback requests, supplier loads and reserved routes"></svg>
+<small id="legend"></small><p id="verdict"></p>
+<label id="clock">Recovery turn <span id="day"></span><input type="range" min="0" max="12" value="12" id="time"></label>
+<div id="cost"></div></section>
+<aside><span class="tag">Recorded · Cycle 5B exploratory</span><h2>Inspect a buyer</h2><div class="bar" id="buyers"></div><p id="plan"></p><table><thead><tr><th>Route</th><th>Turns</th><th>Cost</th><th>Plan</th></tr></thead><tbody id="routes"></tbody></table><p id="personal"></p></aside></div>
+<footer>These twelve saved histories supply the skills, links and budgets. All withdrawals, assignments, investments and losses here are live hypotheticals. A fallback must reach 60% proficiency in at most twelve turns within budget. Each new slot goes to the largest excess of first choices over capacity. The investment rule includes one slot. Priority protects least-served buyers where feasible. This single drill starts everyone tied. Auction receipts are transfers. Loss counts ten per missing order plus reconstruction and coordination. The time slider changes the display of service. Costs cover all twelve turns.</footer>
+<script>
+/*MODEL*/
+const panel=/*PANEL*/;
+const el=id=>document.getElementById(id);
+function fill(id,items){items.forEach(([v,label])=>el(id).add(new Option(label,v)))}
+fill('seed',ids(12).map(i=>[i,99201+i]));fill('date',ids(5).map(i=>[i,1160+20*i]));
+fill('cap',[1,2,3,4,8].map(i=>[i,i]));el('cap').value=2;
+fill('rule',rules.map((r,i)=>[r,['Maximum coverage','Independent','Arrival order','Auction','Cooperative','Minimum priority','Invest + match'][i]]));
+fill('res',['','training','registry','lanes','compute','inputs','joint'].map((r,i)=>[r,['None','Training','Credentials','Rebuild queue','Computation','Inputs','All limits'][i]]));
+let active=false,extra=0,who=0;
+for(const i of ids(8)){
+ const b=document.createElement('button');b.textContent='B'+(i+1);b.onclick=()=>{who=i;show()};el('buyers').append(b);
+}
+const fmt=x=>x.toFixed(2),name=j=>'S'+(j+1);
+function show(){
+ const seed=+el('seed').value,t=+el('date').value,c=+el('cap').value,rule=el('rule').value;
+ const rows=panel[seed][el('arm').selectedIndex].slice(t*8,t*8+8),day=+el('time').value;
+ const {metrics:m,edges,picks,jobs,history,losses,a}=episode(rows,{seed:99201+seed,t,c,rule,resource:el('res').value,extra:extra+Number(rule==='invest')});
+ const count=edges.filter(x=>x.length).length,requests=ids(6).map(j=>edges.filter(x=>x[0]?.j===j).length);
+ el('live').textContent=active?'Live hypothetical · withdrawal':'Live hypothetical · contingency plans';
+ el('trigger').disabled=active;el('minus').disabled=!extra;el('plus').disabled=extra>=8;
+ el('clock').hidden=!active;el('day').textContent=day+' / 12';
+ el('stats').innerHTML=[['Viable alone',count+'/8'],['Joint ceiling',m.M*8+'/8'],['Reserved',active?a.count+'/8':'—'],['Producing now',active&&day?history[day].length+'/8':'—'],['Slots built',a.capital/24]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ let svg='',labels='';
+ const y=i=>36+42*i,z=j=>52+52*j;
+ function line(i,j,color,w,dash=''){
+  svg+='<path d="M120 '+y(i)+' C245 '+y(i)+' 275 '+z(j)+' 393 '+z(j)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ }
+ for(const i of ids(8)){
+  const e=edges[i][0],p=picks[i];
+  for(const x of edges[i])line(i,x.j,i===who?'#a2ad96':'#424e3e',1);
+  if(e&&active&&!p)line(i,e.j,'#ffac82',2,'5 4');
+  const status=!active?(edges[i].length+' viable'):!p?'denied':day&&history[day].includes(i)?'working':jobs[i].ready<=day?'ready':'waiting';
+  labels+='<text x="6" y="'+(y(i)+5)+'" class="'+(i===who?'ok':!e||active&&!p?'bad':'')+'">B'+(i+1)+' '+status+'</text>';
+ }
+ for(const i of ids(8)){
+  const x=active?picks[i]:edges[i][0];
+  if(x)line(i,x.j,i===who?'#fff':'#c6ee81',i===who?4:2);
+ }
+ for(const j of ids(6)){
+  const used=picks.filter(x=>x?.j===j).length;
+  labels+='<text x="402" y="'+z(j)+'" class="'+(requests[j]>a.cap[j]?'bad':'')+'">'+name(j)+' · '+requests[j]+' want '+a.cap[j]+'</text>';
+  for(const h of ids(a.cap[j]))labels+='<rect x="'+(402+135*h/a.cap[j])+'" y="'+(z(j)+8)+'" width="'+(135/a.cap[j]-2)+'" height="6" fill="'+(active&&h<used?'#c6ee81':'#53604b')+'"/>';
+ }
+ el('chart').innerHTML=svg+labels;
+ el('legend').textContent=(active?'Solid · reserved   /   dashed · rejected':'Solid · first choice')+'   /   grey · other viable routes';
+ el('verdict').textContent=(count===8?'Everyone has a backup. ':8-count+' buyers lack a backup. ')+(count>8*m.M?(count-8*m.M)+' viable plans cannot fit even with perfect assignment.':'All viable plans fit with the right assignment.');
+ el('cost').innerHTML=active?'<b>'+sum(jobs.map(x=>x.units))+' / 96 orders</b> over twelve turns · loss '+fmt(m.loss*8)+'<br>Missed output '+fmt(m.miss*8)+' · rebuilding '+fmt(m.rebuilding*8)+' · coordination '+fmt(a.cost-a.capital)+' · capital '+a.capital+' · transfers '+fmt(a.fees):'Planned capital cost '+a.capital+' · withdraw to test all eight plans.';
+ Array.from(el('buyers').children).forEach((b,i)=>b.className=i===who?'active':'');
+ const r=rows[who];
+ el('plan').textContent='Primary '+name(r.primary)+' · budget '+fmt(r.money);
+ el('routes').innerHTML=r.choices.map(e=>'<tr><td>'+name(e.j)+'</td><td>'+e.T+'</td><td>'+fmt(e.R)+'</td><td>'+(e.principal?'primary':edges[who].includes(e)?'<b>viable</b>':!e.afford?'budget':'late')+'</td></tr>').join('');
+ el('personal').textContent=active?(picks[who]?'Reserved '+name(picks[who].j):'No reservation')+' · '+jobs[who].units+' orders · loss '+fmt(losses[who]):'First fallback '+(edges[who][0]?name(edges[who][0].j):'unavailable');
+}
+el('trigger').onclick=()=>{active=true;show()};el('reset').onclick=()=>{active=false;extra=0;el('time').value=12;show()};
+el('plus').onclick=()=>{extra++;show()};el('minus').onclick=()=>{extra--;show()};
+document.querySelectorAll('select,input').forEach(x=>x.oninput=show);show();
+</script></html>

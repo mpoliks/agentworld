@@ -1,8 +1,11 @@
 """Descriptive recovery, paired policy changes and within-history inequality."""
 
-import csv, json, sys
+import csv
+import json
+import sys
 from pathlib import Path
 from statistics import mean, stdev
+
 from scipy.stats import t
 
 root, out = map(Path, sys.argv[1:])
