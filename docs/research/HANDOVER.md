@@ -1,15 +1,22 @@
-# Astra handover · 17 December 2026 · Cycle 5 pilot
+# Astra handover · 17 December 2026 · Cycle 5B
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 5B](../plans/cycle5b_results.md) and [replay](../plans/cycle5b_replay.md)
+  on ws/C5B-alternatives at 91aca24. Consumed 98991–2, 99001–96, 99199,
+  99201–12 and rotation offsets +300000. Preserve .agentworld/astra/cycle5b
+  including grid/{prefix,0}.jsonl. Offline ../The-Next-Supplier.html.
+  G direction replicated, +.02 materiality unresolved. Coverage and mean
+  option count move apart. Test simultaneous losses and resource allocation
+  separately before claiming systemic consequences. No queue active.
 - [Cycle 5 design](../plans/cycle5_design.md) and [pilot](../plans/cycle5_pilot.md)
   ws/C5-asymmetry a316fb2. First three mechanisms implemented. Wealth,
   capital, succession and heterogeneous robustness remain proposals.
-  Exact reconstruction null verified. No large batch scheduled. Consider
-  96 fresh origin blocks after choosing the primary substitution measure.
+  Exact reconstruction null verified. No large batch scheduled. 96-seed
+  follow-up completed in 5B.
   Keep .agentworld/astra/cycle5/{bench,pilot,pilot2} intact. Consumed
   97999, 98001–8, 98101–2 and redraw offsets +300000. Avoid interpreting
   more customers per supplier as a pure population effect.

@@ -328,3 +328,26 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   Asymmetry occurs without brokerage. Loss of unused knowledge can keep
   the best and next best apart. Do not equate convergence at a skill
   ceiling with convergence through general deterioration.
+
+## 17 December 2026 · Cycle 5B · reproduction of alternatives
+
+- Upstream main a5d902b, F3 launch recorded, no open PRs returned.
+  No interim data access, GPU or canonical changes. Verified pilot from
+  original seed rows. [Decision sheet](../plans/cycle5b_freeze.md)
+  cceec4d pushed before launch. Measured benchmark before each grid.
+  [Commands and replay](../plans/cycle5b_replay.md).
+- 96 matched fresh seeds at 10k plus first eight at 100k. Primary G
+  +.01356 [.00653,.02060]. Positive direction, materiality unresolved.
+  3e5c0e8. No pooled turns. Secondary D, knowledge and W moved as
+  predicted. No asymptotic conclusion from small long panel.
+- d226a92 resource screen, 354cf36 tables and portable inspector.
+  12 independent origins × 43 cases. Higher average number of viable
+  substitutes under rotation coexists with 7.5% zero coverage at the
+  12-turn deadline. Rehearsal preserved incumbent order histories on
+  checked paths. Resource and deadline definitions remain conditional.
+- [Findings](../plans/cycle5b_results.md) 91aca24. All numeric summary
+  files reproduced byte for byte. Offline desktop and narrow browser
+  checks passed. Ruff clean, targeted CPU suite 68 passed and missing
+  local V1 skip, fresh stage 3 scripted control complete. Elevated memory
+  pressure, single guarded worker, no queue left running. No strategic
+  operator, generation changes or larger populations.
