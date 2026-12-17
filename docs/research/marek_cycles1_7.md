@@ -1,6 +1,11 @@
+**Scripted simulations — no LLM decisions**
+
 # Agentworld · Methods briefing for Marek · Cycles 1–7
 
 17 December 2026 · Independent CPU workstreams · [C8 follow-up](../plans/cycle8_results.md)
+
+This summary covers scripted CPU studies only. Factory model runs are
+reported separately. No Factory observations enter the estimates below.
 
 **What survived.** Passive coordination can make independent routes less
 attractive, individual plans can compete for the same spare capacity, and
@@ -30,7 +35,16 @@ funded continuously and gained nine per person per epoch on average. These
 are realized individual comparisons under fixed beliefs. Neither condition
 learned. [Conditional ledger](../../outputs/astra/cycle8/audit.csv).
 
-## Independent language-model replications, in priority order
+**C8 follow-up.** The experiment supplies final demand. Swapping the
+margin changes the prescribed vote because it changes whose expected
+receipts cover the protection fee. This identifies a payoff threshold.
+Whether agents spontaneously bargain, organize production or create new
+demand remains untested.
+
+## Proposed language-model tests
+
+These proposals are listed in priority order. Report any future model
+decisions separately from the scripted benchmarks and Factory runs.
 
 1. **C7 three decisions.** Give an agent a budget and anonymous prior,
    reveal its position, then a truthful announced transition rule. Independently
@@ -46,10 +60,16 @@ learned. [Conditional ledger](../../outputs/astra/cycle8/audit.csv).
    bills. Hide the realized removal date, include no-withdrawal and
    provider-replacement controls, and measure rebuilding and lifetime costs.
    Check the negative result as seriously as the short-run shock.
-4. **C8 extension.** Swap which side earns the margin while keeping physical
-   production and total surplus fixed. Ask for protection, a service guarantee
-   or purchase at a disclosed price. Test sensitivity to identities and labels
-   with blinded role swaps. Distinguish seller consent from the buyer vote.
+4. **C8 margin swap.** Replay identical orders, inputs, capacities, outages
+   and deliveries for each matched pair. Vary only the division of the
+   margin. Hold total surplus and the offered acquisition price fixed.
+   Ask the buyer to choose protection, a service guarantee, acquisition
+   or no intervention. Independently ask the seller to accept or decline
+   the same acquisition offer, without revealing the buyer's response.
+   Record `buyer_choice` and `seller_consent` separately under the same case
+   ID. Flag missing or invalid responses separately. Count a joint agreement
+   only if the buyer chooses acquisition and the seller explicitly accepts.
+   Score choices after the fixed replay so they cannot change its flows.
 
 Freeze the economic cases, reference policies, model and prompt hashes,
 sampling settings, token budgets, invalid-action fallback, outcomes and
