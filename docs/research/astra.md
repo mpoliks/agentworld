@@ -259,3 +259,35 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   N4 in the tracker. No engine or Cycle 3 changes. Node invariants and
   Ruff passed. AGENTS.md CPU subset 68 passed, one skipped. Stage 3
   scripted controls wrote to fresh temporary storage. No main merge.
+
+## 17 December 2026 · Cycle 4B · temporal robustness
+
+- Checked main a5d902b and open reviews. No open PRs returned. No F3
+  inspection, inference, model changes or edits to previous evidence.
+  Separate ws/N4-temporal at f2ddb9f, based on integrated 67b163d.
+- [Questions](../plans/temporal_protocol.md) 11957c7. The existing N4
+  random index aliases buyer 16 with a different event. Added disjoint
+  higher keys, verified original tape and decisions, and kept the core
+  frozen. Initial benchmark 450b4f9. Sandbox denied process priority and
+  pressure checks. Ran outside it with reduced priority and safeguards.
+  Reported initial costs and structural audit before the follow-up panel.
+- abfb1ca ran 276 matched jobs across 16 exploratory blocks with one
+  160-turn recording. Four 100k pairs and eight population blocks are
+  nested subsets. No large overnight batch. Elevated system pressure.
+  [Commands](../plans/temporal_runner.md) and [results](../plans/temporal_results.md).
+  The earlier passive directory lacked the synchronization metric.
+  Kept it and reran passive2. N1 closing contrasts have zero sample
+  variance. The first power calculation failed there. Mark those cells
+  undefined. Historical timings are partial. Keep archival spans distinct
+  from new wall measurements.
+- 77e4f47 tables and diagnostics. Reproduced summaries byte for byte.
+  N1 contact sets synchronize within matched pairs, N4 can permanently
+  change contact identities while returning to equal expected W.
+  Shared sources retain high aggregate volatility at 512 buyers.
+  [Methods](../plans/temporal_methods.md) and [proposals](../plans/temporal_extensions.md).
+- Controlled worker stop and resume passed. Full original N4 arm parity
+  and risk checks passed. Ruff clean. AGENTS subset plus passive tests
+  79 passed, one absent-local-V1 skip. Stage 3 CPU controls completed in
+  a fresh temporary directory. Raw .agentworld/astra/cycle4b stays private.
+  No Cycle 5 implementation. Preserve the negative result and the
+  inconclusive four-seed 100k closing window separately.

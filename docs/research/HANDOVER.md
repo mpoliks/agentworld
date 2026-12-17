@@ -1,10 +1,21 @@
-# Astra handover · 17 December 2026 · Cycle 4
+# Astra handover · 17 December 2026 · Cycle 4B
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 4B audit](../plans/temporal_methods.md), [results](../plans/temporal_results.md)
+  and [runner](../plans/temporal_runner.md) on ws/N4-temporal at f2ddb9f.
+  Bench 94001–2, exploratory 94101–16, test 93998–9 and neighborhood
+  streams within 96001–96511 consumed. Raw local .agentworld/astra/cycle4b.
+  No queue active. Preserve 450b4f9 benchmark and abfb1ca panel fingerprints.
+  No large batches before review. No Cycle 5 implementation.
+- N4 mean welfare recovery coexists with permanent supplier identities.
+  N1 base expected deficit decays quickly. Four 100k seeds cannot rule
+  out a material final-window deficit by themselves. Compare common versus
+  independent supplier shocks and predefine terminal windows before any
+  wider follow-up. [Future mechanisms](../plans/temporal_extensions.md).
 - [Cycle 4 results and reproduction](../plans/cycle4_results.md) on
   ws/N4-autonomy at 40dabd2. Internal validation only. Freeze 37bcbfa.
   Seeds 81001–81008 and 82001–82048 consumed. Keep local
