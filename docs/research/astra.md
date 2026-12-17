@@ -351,3 +351,23 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   local V1 skip, fresh stage 3 scripted control complete. Elevated memory
   pressure, single guarded worker, no queue left running. No strategic
   operator, generation changes or larger populations.
+
+## 17 December 2026 · Cycle 5C
+
+- Checked main a5d902b. No operator data accessed. Reproduced all twelve
+  prior histories and both exact counts at ce5e1ba before design. Froze
+  39346dd before 320 fresh paired histories. At b887047 all endpoints met
+  thresholds. Fixed individual overstatement 13.67 points at two, rotating
+  coverage advantage +6.29 then −4.10 at three. Secondary counterexamples
+  include independent choice, pooling and deadline changes.
+- 479e88c adds queue and investment drills. First 64 paths continued for
+  10,000 turns each. Temporary overlays, no feedback to ordinary budgets.
+  Pooled protection at 180 reduced fixed average loss despite 67% hurt.
+  Investigate incidence with identical products. 516278b checks minimum
+  access, publishes [methods](../plans/cycle5c_results.md), viewer builder
+  and briefing. Keep institutional interpretation narrow.
+- Regenerated replay, primary, sensitivity, pooled and recovery summaries
+  and viewer byte-identically. 3,500 randomized assignment checks, queue
+  controls, offline browser interactions, Ruff, 68 selected tests passed.
+  One skip for absent local V1 runs. Fresh stage 3 scripted control complete.
+  No GPU, main edits, modified experiments, active queue or sent briefing.

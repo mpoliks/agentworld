@@ -1,10 +1,18 @@
-# Astra handover · 17 December 2026 · Cycle 5B
+# Astra handover · 17 December 2026 · Cycle 5C
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 5C](../plans/cycle5c_results.md) on ws/C5C-collective at 516278b.
+  [Marek briefing](marek_cycle5c.md) prepared for review. Preserve local
+  .agentworld/astra/cycle5c and ../Collective-Autonomy.html. No jobs running.
+  Exclude 100701–2, 101001–101320 and +300000 rotation tapes from future
+  holdouts. Twelve earlier origins used for exact replay only in the main
+  comparison. Reversal met branch thresholds. Independent requests,
+  longer deadlines and pooling break it. Next match capital and portability,
+  vary drill phase and study cost incidence before inferring governance effects.
 - [Cycle 5B](../plans/cycle5b_results.md) and [replay](../plans/cycle5b_replay.md)
   on ws/C5B-alternatives at 91aca24. Consumed 98991–2, 99001–96, 99199,
   99201–12 and rotation offsets +300000. Preserve .agentworld/astra/cycle5b
