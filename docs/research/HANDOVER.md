@@ -10,7 +10,7 @@ modify pinned files. No merge to main. Metal remains deferred by user.
   Bench 94001–2, exploratory 94101–16, test 93998–9 and neighborhood
   streams within 96001–96511 consumed. Raw local .agentworld/astra/cycle4b.
   No queue active. Preserve 450b4f9 benchmark and abfb1ca panel fingerprints.
-  No large batches before review. No Cycle 5 implementation.
+  Initial costs reported. No Cycle 5 implementation.
 - N4 mean welfare recovery coexists with permanent supplier identities.
   N1 base expected deficit decays quickly. Four 100k seeds cannot rule
   out a material final-window deficit by themselves. Compare common versus
