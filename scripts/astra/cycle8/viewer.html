@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fourth Vote · Agentworld 08</title>
+<style>/*STYLE*/
+iframe{border:0;width:100%;height:85vh}#options{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}#options button{flex:auto}
+#choices{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}select{display:block;width:100%}#choices label{flex:auto}
+.flow{display:flex;gap:4px;align-items:center;margin:15px 0;flex-wrap:wrap}.flow span{padding:10px 12px;background:#283b33;border-radius:4px}
+#body{min-height:430px}.bars{margin:10px 0}.bars i{min-width:0;font-size:12px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:20px auto}
+#cards div{padding:12px;background:#27372e;border-top:2px solid #799a78}#cards strong{display:block;font:32px Georgia}#cards small{display:block}
+@media(max-width:650px){.bars{display:grid;grid-template-columns:repeat(4,1fr)}}
+</style>
+<main><header><div><small>Agentworld &nbsp; / &nbsp; 08 · Material interdependence</small><h1>The Fourth Vote</h1></div>
+<nav><button id="live">Live decision</button><button id="earlier">Votes 1–3</button><button id="results">Study results</button></nav></header>
+<section id="body"></section><iframe hidden id="prior" title="The three earlier ballots"></iframe>
+<footer>Offline apparatus · No visitor decisions stored. The first three ballots concern mobility. The fourth starts a separate economy with fixed positions. A kit costs 1 to make. Assembly costs 4 and a finished order sells for 12. Kit payments move income between firms. Recorded simulation evidence and live choices are independent.</footer></main>
+<script>
+/*CORE*/
+const prior=/*PRIOR*/,results=[/*RESULTS*/];
+const el=x=>document.getElementById(x),body=el('body'),fmt=x=>x.toFixed(2),sign=x=>(x>0?'+':'')+fmt(x);
+const labels={abandon:'Do nothing',protect:'Protect A',function:'Guarantee service',replace:'Replace A',develop:'Build a substitute',acquire:'Acquire A',diversify:'Diversify'};
+const roles={supplier:'Supplier',customer:'Customer',complement:'Essential component',compute:'Compute service',physical:'Power',chain:'Serial production',cascade:'Cascading tool loss',competitor:'Competitor',inventory:'Stocked supplier',recipe:'Flexible recipe',disconnected:'Disconnected'};
+const notes={abandon:'No spending. Orders may fail or move to rivals.',protect:'Pay 8 to keep the incumbent operating.',function:'Pay 6 for an independent standby operator during an outage.',replace:'Pay 9 for a different operator in both states. A exits.',develop:'Pay 12 for a collectively owned fallback. A operates when available.',acquire:'Pay 4 to refit and 8 to buy A. Its operating receipts now belong to the eight firms.',diversify:'Pay 3 to give odd-numbered lanes an alternative route.'};
+let kit=3,mode='supplier',n=5,p=.3,action='abandon',i=0,stage=0,guess='',state='expected';
+function show(k){
+ for(const a of ['live','earlier','results'])el(a).setAttribute('aria-pressed',k===a);
+ el('prior').hidden=k!=='earlier';body.hidden=k==='earlier';
+ if(k==='earlier'){if(!el('prior').srcdoc)el('prior').srcdoc=prior;return}
+ if(k==='results'){
+  body.innerHTML='<span class="tag green">Recorded CPU summaries · 192 histories</span><h2>When do secure firms vote yes?</h2><p>Each economy held 1,000 daily ballots. Every voter retained its own facilities. These paired estimates are percentage-point differences with adjusted confidence intervals.</p>'+results.map((r,j)=>{const [v,l,h]=r.split(' ').map(x=>fmt(Number(x)*100));return '<article><small>'+['Supplier exposure minus full substitution · support','No buffer minus two-unit buffers · funding','Common minus independent outages with buffers · funding'][j]+'</small><p class="lead">'+v+' pp ('+l+' to '+h+')</p></article>'}).join('<br>')+'<p>These are results from the production pipeline study. The live ballot lets you explore a separate single-period market.</p>';return;
+ }
+ if(!stage){
+  body.innerHTML='<span class="tag red">Live hypothetical · first judgment</span><div class="grid"><section><h2>Your factory is permanently secure.</h2><p class="lead">Your machines will never fail. You cannot change places with another firm. Plant A faces a 30% chance of failure.</p><p>Eight firms can each pay one unit to protect A. Before inspecting your trading links, would you contribute?</p><div class="buttons"><button class="yes" id="yes">Protect A</button><button id="no">Decline</button></div></section><article><small>Your own outage probability</small><div class="big">0%</div><p>This first judgment is advisory. You will see the full network before committing resources.</p></article></div>';
+  for(const a of ['yes','no'])el(a).onclick=()=>{guess=a;stage=1;show('live')};return;
+ }
+ body.innerHTML='<div class="line"><span class="tag red">Live hypothetical · complete information</span><button id="reset">Start over</button></div><h2>Who needs whom?</h2><p>Your first judgment was '+(guess==='yes'?'to protect A.':'to decline.')+' You now direct the eight firms. Inspect your own position and choose a policy for the group.</p><div id="choices">'+
+ choose('role','A acts as',Object.entries(roles),mode)+choose('seat','Your firm',ids.map(j=>[j,'S'+(j+1)]),i)+choose('count','Linked lanes',[3,5,8].map(x=>[x,x]),n)+choose('kit','Kit price',[2,3,4,5,6].map(x=>[x,x]),kit)+choose('prob','A failure risk',[.1,.3,.6].map(x=>[x,x*100+'%']),p)+'</div><div id="network"></div><div id="options">'+actions.map(k=>'<button id="'+k+'">'+labels[k]+'</button>').join('')+'</div><p id="note"></p><div id="cards"></div><div id="comparison"></div><p><small>Realized state</small></p><nav><button id="expected">Expected</button><button id="failure">Trigger failure</button><button id="normal">No outage</button></nav><section id="orders"></section>';
+ el('reset').onclick=()=>{stage=0;kit=3;mode='supplier';i=0;p=.3;n=5;action='abandon';state='expected';show('live')};
+ for(const k of actions)el(k).onclick=()=>{action=k;update()};
+ for(const k of ['expected','failure','normal'])el(k).onclick=()=>{state=k;update()};
+ el('kit').onchange=x=>{kit=+x.target.value;update()};el('role').onchange=x=>{mode=x.target.value;update()};el('seat').onchange=x=>{i=+x.target.value;update()};
+ el('count').onchange=x=>{n=+x.target.value;update()};el('prob').onchange=x=>{p=+x.target.value;update()};update();
+}
+function choose(id,label,list,val){return '<label>'+label+'<select id="'+id+'">'+list.map(([k,x])=>'<option value="'+k+'" '+(val===k?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'}
+function update(){
+ const c={mode,n,p,kit},v=ballot(c),ref=assess(c),x=assess({...c,action});
+ const key=r=>state==='expected'?r:{...r[state],A:r[state].ledger.A,secure:sum(r[state].income)};
+ const a=key(ref),b=key(x);
+ const label=j=>typeof j==='number'?'S'+(j+1):j;
+ const row=ref.normal.trace[i];
+ el('network').innerHTML='<div class="flow"><span>'+label(row.maker)+'</span> → <span>'+row.reason+'</span> → <span>'+label(row.assembler)+'</span> → <span>Final order '+(i+1)+'</span></div><p>If A fails without intervention, your income changes by <b>'+sign(ref.failure.income[i]-ref.normal.income[i])+'</b>. '+v.votes+' of 8 firms would vote to protect A at the stated price.</p>';
+ for(const k of [...actions,'expected','failure','normal'])el(k).setAttribute('aria-pressed',k===action||k===state);
+ el('note').textContent=notes[action]+' All group spending is split equally.';
+ if(action==='acquire'){
+  const seller=ref.A-x.A+8,buyer=x.secure-ref.secure+8;
+  el('note').textContent+=' Compared with no intervention, A needs '+fmt(seller)+' and the group can pay up to '+fmt(buyer)+'. '+(seller<=8&&buyer>=8?'Both accept 8.':'At least one side would refuse 8. This is a hypothetical transfer.');
+ }
+ el('cards').innerHTML=[['Your gain',sign(b.income[i]-a.income[i])],['Eight firms',sign(b.secure-a.secure)],['Plant A',sign(b.A-a.A)],['Social gain',sign(b.welfare-a.welfare)],['Final units',fmt(b.output)+'/8'],['Nominal flows',fmt(b.nominal)]].map(([k,z])=>'<div><small>'+k+'</small><strong>'+z+'</strong></div>').join('');
+ el('comparison').innerHTML='<small>'+state+' · gains versus doing nothing in this state</small><p>Gains for each secure firm</p><div class="bars">'+ids.map(j=>{const y=b.income[j]-a.income[j];return '<i class="'+(y<0?'off':y>0?'on':'')+'">S'+(j+1)+' '+sign(y)+'</i>'}).join('')+'</div>';
+ if(state==='expected')el('orders').innerHTML='<p>Expected values average both possible outcomes. Trigger an outage to inspect actual deliveries.</p>';
+ else el('orders').innerHTML='<div class="scroll"><table><thead><tr><th>Order</th><th>Input</th><th>Assembler</th><th>Delivered</th><th>Displaced</th></tr></thead><tbody>'+b.trace.map(t=>'<tr><td>'+(t.i+1)+'</td><td>'+label(t.maker)+'</td><td>'+label(t.assembler)+'</td><td>'+t.qty+'</td><td>'+t.displaced+'</td></tr>').join('')+'</tbody></table></div>';
+}
+for(const k of ['live','earlier','results'])el(k).onclick=()=>show(k);show('live');
+</script></html>
