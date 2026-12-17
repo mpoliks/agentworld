@@ -1,0 +1,17 @@
+[
+ {
+  "seed": 111000,
+  "days": 10000,
+  "small": false
+ },
+ {
+  "seed": 111000,
+  "days": 100000,
+  "small": false
+ },
+ {
+  "seed": 111000,
+  "days": 1000000,
+  "small": true
+ }
+]
