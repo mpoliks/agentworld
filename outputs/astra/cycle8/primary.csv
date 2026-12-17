@@ -1,0 +1,4 @@
+arm,minus,measure,estimate,lowerAdjusted,upperAdjusted,minimum
+bare,isolate,yes,0.54361979,0.48591717,0.60132241,0.15
+bare,buffer,active,0.45360417,0.37570771,0.53150063,0.12
+commonStock,splitStock,active,0.05001563,0.04009006,0.05994119,0.02
