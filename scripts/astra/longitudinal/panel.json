@@ -1,0 +1,2263 @@
+[
+ {
+  "seed": 94101,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove",
+  "record": true
+ },
+ {
+  "seed": 94101,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94101,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94101,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94101,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94101,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94101,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94101,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94101,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94101,
+  "case": "deep",
+  "T": 100000
+ },
+ {
+  "seed": 94102,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94102,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94102,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94102,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94102,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94102,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94102,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94102,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94102,
+  "case": "deep",
+  "T": 100000
+ },
+ {
+  "seed": 94103,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94103,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94103,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94103,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94103,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94103,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94103,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94103,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94103,
+  "case": "deep",
+  "T": 100000
+ },
+ {
+  "seed": 94104,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94104,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94104,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94104,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94104,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94104,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94104,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94104,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94104,
+  "case": "deep",
+  "T": 100000
+ },
+ {
+  "seed": 94105,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94105,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94105,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94105,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94105,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94105,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94105,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94105,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94105,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94106,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94106,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94106,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94106,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94106,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94106,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94106,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94106,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94107,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94107,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94107,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94107,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94107,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94107,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94107,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94107,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94108,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94108,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94108,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94108,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94108,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94108,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94108,
+  "case": "scale8d6",
+  "n": 8,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale8d3",
+  "n": 8,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale32d6",
+  "n": 32,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale32d3",
+  "n": 32,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale128d6",
+  "n": 128,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale128d3",
+  "n": 128,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale512d6",
+  "n": 512,
+  "degree": 6,
+  "T": 320
+ },
+ {
+  "seed": 94108,
+  "case": "scale512d3",
+  "n": 512,
+  "degree": 3,
+  "T": 320
+ },
+ {
+  "seed": 94109,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94109,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94109,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94109,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94109,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94109,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94109,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94110,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94110,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94110,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94110,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94110,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94110,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94110,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94111,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94111,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94111,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94111,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94111,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94111,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94111,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94112,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94112,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94112,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94112,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94112,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94112,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94112,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94113,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94113,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94113,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94113,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94113,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94113,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94113,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94114,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94114,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94114,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94114,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94114,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94114,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94114,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94115,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94115,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94115,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94115,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94115,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94115,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94115,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ },
+ {
+  "seed": 94116,
+  "case": "short",
+  "T": 160,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "medium",
+  "T": 1000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "long",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "extended",
+  "T": 11000,
+  "entry": 21,
+  "exit": 1001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "stable",
+  "T": 20000,
+  "entry": 21,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "delayed",
+  "T": 20000,
+  "entry": 9921,
+  "exit": 10001,
+  "repeat": false,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "cycles",
+  "T": 9620,
+  "entry": 21,
+  "exit": 101,
+  "repeat": true,
+  "arm": "remove"
+ },
+ {
+  "seed": 94116,
+  "case": "retain",
+  "T": 10000,
+  "entry": 21,
+  "exit": 101,
+  "repeat": false,
+  "arm": "retain"
+ },
+ {
+  "seed": 94116,
+  "case": "fixed",
+  "risk": "fixed",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94116,
+  "case": "rise",
+  "risk": "rise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94116,
+  "case": "surprise",
+  "risk": "surprise",
+  "T": 10000,
+  "exit": 9001,
+  "belief": 0.2
+ },
+ {
+  "seed": 94116,
+  "case": "finite",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": true
+ },
+ {
+  "seed": 94116,
+  "case": "rolling",
+  "T": 160,
+  "risk": "fixed",
+  "belief": 0.2,
+  "terminal": false
+ }
+]

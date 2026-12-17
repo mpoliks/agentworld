@@ -1,16 +1,19 @@
 """Single-worker job checkpoints. Use a fresh directory per immutable plan."""
 
+import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 src = Path(__file__).resolve().parent
 root = Path(sys.argv[1])
 root.mkdir(parents=True, exist_ok=True)
+lock = (root / "lock").open("a")
+fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 os.nice(12)
 plan = json.loads(Path(sys.argv[2]).read_text())
 digest = hashlib.sha256(json.dumps(plan).encode())
@@ -69,7 +72,10 @@ for i, cfg in enumerate(plan):
                         if time.monotonic() - start > 600:
                             raise SystemExit("Job timeout")
                         rss = subprocess.run(
-                            ["ps", "-o", "rss=", "-p", str(p.pid)], capture_output=True, text=True
+                            ["ps", "-o", "rss=", "-p", str(p.pid)],
+                            check=False,
+                            capture_output=True,
+                            text=True,
                         )
                         if rss.stdout.strip() and int(rss.stdout) > 192 * 1024:
                             raise SystemExit("RSS exceeded 192 MiB")

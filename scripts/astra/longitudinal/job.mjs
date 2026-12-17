@@ -15,8 +15,9 @@ if(risk){
  pair=[pol,m.solve({belief:0})].map(p=>m.riskRun(cfg,tape,p,hazard));
 }else pair=[arm,'never'].map(a=>m.networkRun(cfg,tape,pol,a,'standard',entry,exit));
 const zeros=()=>Array(n).fill(0);
-let totals=zeros(),block=zeros(),prior=zeros(),closing=zeros(),tail=zeros(),late=zeros();
+let totals=zeros(),closing=zeros(),tail=zeros(),late=zeros();
 let early=0,post=0,base=0,linkGap=0,earlyLinks=0,lastBase=0,lastGap=0,avg=0;
+let mismatch=0,settled=0,switches=0,repeatCost=0,repeatN=0,finish=0,mid=0;
 let worst=Infinity,run=0,longest=0,blackouts=0,rec=0,good=false,failed=0,down=0;
 let prevDown=false,episode=0,maxDown=0,blocks=0,preLinks=0,prev;
 let moments=[0,0,0,0,0],count=0,batch=0,batches=0,b2=0,b1=0;
@@ -29,14 +30,20 @@ for(let t=1;t<=T;t++){
  for(let i=0;i<n;i++){
   const x=a.rows[i],y=b.rows[i],gap=x.w-y.w;
   wa+=x.w;wb+=y.w;units+=+(x.seller!==null);la+=x.end.length;lb+=y.end.length;
+  if(t===T&&x.end.some(j=>!y.end.includes(j)))mismatch++;
+  if(t>start+20&&(x.start.length!==x.end.length||x.start.some(j=>!x.end.includes(j))))switches++;
   totals[i]+=gap;
-  if(t>=start){block[i]+=gap;late[i]+=gap}
+  if(t>=start){late[i]+=gap}
   if(t>T-10)closing[i]+=gap;
   else if(t>T-20)tail[i]+=gap;
  }
  wa/=n;wb/=n;la/=n;lb/=n;
  const diff=wa-wb;
  totalOutput+=units/n;totalW+=wa;
+ if(t>=start&&!settled&&la===2)settled=t-start+1;
+ if(t>T-10)finish+=wa/10;
+ if(t>T-30&&t<=T-20)mid+=wa/10;
+ if(cfg.repeat&&t>=exit&&(t-exit)%160<20){repeatCost+=diff;repeatN++}
  if(t===exit-1)preLinks=la;
  if(t>=start){
   post+=diff;base+=wb;linkGap+=la-lb;postN++;
@@ -52,7 +59,7 @@ for(let t=1;t<=T;t++){
    good=ok;worst=Math.min(worst,loss/20);
    if(blocks<5||postN>length-60||[200,500,1000,5000,10000,50000].includes(postN))
     windows.push([postN,loss/20,avg/20,la]);
-   blocks++;avg=loss=0;prior=block;block=zeros();
+   blocks++;avg=loss=0;
   }
   // Estimate serial dependence within the second half of a fixed regime.
   if(postN>Math.floor(length/2)){
@@ -70,6 +77,7 @@ const [a,b,c,d,e]=moments,k=count-1,v=c-a*a/k;
 const rho=(e-a*b/k)/Math.sqrt(v*(d-b*b/k));
 const ess=batches>=10?batches*v/(k-1)/((b2-b1*b1/batches)/(batches-1)):null;
 const result={MiB:process.resourceUsage().maxRSS/1024,...cfg,n,degree,arm,entry,exit,belief,terminal,risk,
+ mismatch,settled,switches,repeatCost:repeatCost/(repeatN||1),finish,mid,
  w:totalW/T,output:totalOutput/T,preLinks,early:early/20,earlyLinks:earlyLinks/20,
  post:post/postN,base:base/postN,links:linkGap/postN,last:lastGap/20,lastBase:lastBase/20,
  worst,blackouts,longest,rec,failed,maxDown,down,rho,ess,count,
