@@ -226,13 +226,17 @@ seeds (301–308); reserve disjoint seeds within 309–399 for confirmation.
   energy changes, and gains/losses by agent. Trace inputs to rule out drawing
   down inherited stock or relying on outside credits. If none qualify, report
   that. Passing shows repeated use, not net welfare or market demand.
-- **CPU acceptance before launch:** implement new F4 metrics and fixtures in
-  new modules. Resale loops, spoilage, unused builds and inherited inventory
-  alone must score zero. A replenishing solo fixture must pass without trade;
-  a pooled fixture must trace fresh inputs → tool → subsequent output → use.
-  Export those counts by window. A joint build alone establishes neither a
-  firm nor new demand. Apply the [Factory accounting rules](factory_v2.md);
-  a designed appetite is not an agent-invented objective.
+- **CPU acceptance before launch:** `metrics4.py` and `stage4.py` are the new
+  modules. Resale loops, spoilage, unused builds, and inherited inventory
+  alone score zero. A replenishing solo fixture passes without trade. A pooled
+  fixture traces fresh inputs to a tool, then to output consumed for positive
+  energy. Counts are reported for `t32-41` and `t42-51`. A joint build alone
+  establishes neither a firm nor new demand. Apply the [Factory accounting
+  rules](factory_v2.md). A designed appetite is not an agent-invented objective.
+
+```bash
+.venv/bin/python -m scripts.swarm.factory_v2.stage4 --controls
+```
 
 **F5. Cross-model replication.** Weeks 6–10, about 30 GPU-hours.
 
@@ -351,7 +355,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -377,7 +381,7 @@ Update this table in the same pull request as the work.
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
-| F4 | Collaborator (design, code); Marek (runs) | screen proposed; CPU fixtures next | `ws/F4-reproduction-plan` | | F3 = NULL: joint building secondary only; needs a rerun arm. Launch gated on review |
+| F4 | Collaborator (design, code); Marek (runs) | CPU renewal fixtures pass; no launch | `ws/F4-reproduction-plan` | | F3 = NULL: joint building secondary. `stage4 --controls` is not a registration |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
