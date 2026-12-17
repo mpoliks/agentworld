@@ -313,6 +313,7 @@ Update this table in the same pull request as the work.
 | E3 | Collaborator | not started | | | |
 | E4 | Collaborator | blocked on F3 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
+| M1 | Collaborator | CPU validated, awaiting review | `ws/M1-margin-swap` | `1576fe3` | [Independent language-model study](m1_margin_swap.md), [operator handoff](m1_operator.md). Scripted fixtures only. |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
