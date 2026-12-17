@@ -1,3 +1,9 @@
+**Scripted simulations — no LLM decisions**
+
+A programmed rule cast every buyer vote. The rise from 23 to 144 funded
+economies out of 192 follows from that rule when expected mobility changes.
+Whether language models would cast similar votes remains an open question.
+
 # Cycle 7 · The temporality of solidarity
 
 [Derivation](cycle7_design.md) · [Decision sheet](cycle7_protocol.md) ·
