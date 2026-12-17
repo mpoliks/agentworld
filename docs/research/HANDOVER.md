@@ -2,15 +2,16 @@
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-17 December 2026 around 18:05 UTC, main a5d902b. Commit comments
-215818750 and 215818751 addressed. PR #2 draft, no review yet.
+17 December 2026 around 18:46 UTC, main a5d902b. Commit comments
+215818750 and 215818751 addressed. PR #2 ready, approval pending.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
-[M2](../plans/m2_temporality.md) f27a205 prepares first ballots only.
+[M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
+Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
-- [M1 draft PR #2](https://github.com/mpoliks/agentworld/pull/2) at 88c32ba.
+- [M1 PR #2](https://github.com/mpoliks/agentworld/pull/2) at 88c32ba.
   [Decision sheet](../plans/m1_margin_swap.md) and [runbook](../plans/m1_operator.md).
   Scripted fixtures only. Cycle 9 paused. No model calls, no Factory data.
   Await Marek's review, CPU replication, merge and queue clearance. Operator

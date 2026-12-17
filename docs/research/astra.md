@@ -456,3 +456,21 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   identical. --plan emitted 9,216 requests with no M1 seed collisions.
   Proposal only. Review power, independent pilot cases and operator adapter
   after M1. No GPU or Factory data accessed.
+
+## 17 December 2026 · M1 ready for review, M2 internal draft
+
+- Session check around 18:46 UTC. Main a5d902b. No newer comments than
+  215818750/1 or operator completion posted in the reviewed threads.
+  [M1 #2](https://github.com/mpoliks/agentworld/pull/2) marked ready.
+  Await human review, merged protocol and operator clearance. No inference.
+- [M2 #3](https://github.com/mpoliks/agentworld/pull/3) internal draft
+  against astra/testing. 7daf099 proposed protocol, 0e94a4f tracker.
+  First ballots only. Run node scripts/astra/m2/plan.mjs audit and
+  .venv/bin/python -m scripts.astra.m2.power on ws/M2-temporality.
+  Reproduced benchmark and power files. 87 CPU tests passed, local V1
+  absent skip, Stage 3 CPU controls and Ruff passed. Mock transport only.
+  Review control margin and isolate dependencies before a main launch PR.
+- GPU planning only. [Runpod](https://www.runpod.io/pricing) listed RTX
+  3090 at USD 0.50/h and 4090 at 0.89/h. [Lambda](https://lambda.com/pricing)
+  listed A10 at 1.29/h. Verify current rates, availability, artifact and
+  privacy constraints before considering rental. No purchase or upload.
