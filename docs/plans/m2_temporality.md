@@ -1,6 +1,6 @@
 # M2 — The Temporality of Solidarity under Model Decisions
 
-**Proposal behind M1 · scripted CPU checks only · no LLM decisions**
+**Proposed preregistration behind M1 · scripted CPU checks only · no LLM decisions**
 
 [Marek’s question](https://github.com/mpoliks/agentworld/commit/b335e6bd4509016a01db8472ab398adcd60185e4#commitcomment-215818750)
 asks whether buyers given the C7 economic facts independently vote as the
@@ -97,10 +97,87 @@ Gemma 4 12B Q4_K_M pin, one slot, temperature .7, top-p .95, top-k 40,
 reasoning disabled, 32 completion tokens. At an assumed 3 s/request allow
 7.68 hours plus overhead. Rebudget after M1. No GPU reservation.
 
-Before a launch request, review these contrasts and equivalence margin,
-assess power for the narrow comparison, freeze separate smoke and pilot
-cases, and bind an isolated operator adapter to the reviewed M1 runtime.
-Keep raw receipts private under .agentworld/m2 and future exports under
-outputs/astra/m2/model, apart from fixtures and Factory. Require human
-review, merged protocol and operator clearance. No launch command exists
-in this CPU preparation branch.
+## Sensitivity and interpretation
+
+The study is a fixed replication of C7's first ballot. The 9,216 planned
+calls contain only 6,348 distinct user texts. Economies can present identical
+loads to different people. Treat each network as one paired observation and
+report results conditional on these cases and this model.
+
+[Planning calculations](../../outputs/astra/m2/fixtures/power.json) assume
+independent paired network differences, a known standard deviation and no
+missing votes. For n=143 and SD .30, approximate power for a +10 percentage
+point change is 94%, and for the short control falling entirely within ±10
+points when the true effect is zero it is 88%. At SD .50 these fall to
+48% and zero under the fixed-SE approximation. The latter interval is wider
+than the equivalence region even when centered at zero. Approximately 345
+eligible networks would be needed for 80% equivalence power in that scenario.
+Variance is unknown. These are sensitivity scenarios, not a joint guarantee.
+Keep the original sample fixed. Report unresolved controls and do not add
+histories after viewing outcomes. The ten-point margin is a proposed
+tolerance for a spurious response to irrelevant information, subject to
+human review. Report exact estimates regardless of this convention.
+
+## Presentation and operator stages
+
+[Plan generator](../../scripts/astra/m2/plan.mjs) audits 3,072 within-buyer
+and term groups. Rate changes leave all other prompt text fixed. The audit
+checks for explicit advice and answer leakage. It cannot rule out framing
+effects or memorized information. The uncongested markets, single-period
+ballots and pilot repeat give three distinct negative controls.
+
+- Smoke uses network 140100 and the five-period 25% case. Eight votes.
+- Pilot uses networks 140101–140108, all arms and buyers. Each of the 384
+  ballots gets four independent contexts. Repeat unchanged, reverse the
+  yes/no order in both prompt and schema, and replace “reserve” with “extra
+  slot” alongside the base prompt. Record within-ballot disagreement against
+  base for each variant and compare to ordinary stochastic disagreement.
+  Inspect validity, timing, tokens and vote counts. The eight networks are
+  diagnostic only. Never select a preferred version from these votes.
+- Study uses the unchanged C7 replication above. No pilot votes included.
+  The operator exports anonymized votes, valid denominators, counts,
+  paired estimates, timing and token summaries. Missing and malformed
+  replies are unresolved. Keep the private archive for independent audit.
+
+Smoke decoding seeds are 21000003 + 6i for buyer i=0…7. Pilot seeds are
+21001000 + 48n + 6i + a + 10000j, zero-based network, buyer, arm and variant
+indices in generator order (base, order, wording, repeat). All stages
+are disjoint from M1. Require every smoke reply valid, and ≥98% in each
+pilot arm by variant and each study arm. Do not interpret invalid runs.
+Any protocol revision requires new review and unused seeds.
+
+### Reproduction and clearance
+
+Use the M1 environment and CUDA pin in [the runbook](m1_operator.md).
+Only the human operator may launch, after M1, review and merge into main,
+queue clearance, clean checkout and GPU checks. No cloud delegation.
+The branch depends on the Astra C4/C5/C7 reconstruction modules and M1.
+Review the dependency set before proposing integration into main.
+Run these CPU checks first.
+
+```bash
+node scripts/astra/m2/plan.mjs audit
+.venv/bin/python -m scripts.astra.m2.power
+.venv/bin/python -m pytest -q scripts/astra/m2
+```
+
+[Adapter](../../scripts/astra/m2/operator.py) shares the one-slot M1 lock.
+Schedule each stage individually in tmux agentworld-m2-gemma4-cuda-STAGE.
+At 3 s/request allow 24 seconds, 76.8 minutes and 7.68 hours respectively
+plus loading, verification and export. Replace assumptions with measured
+rates. For the operator after approval, use the commands below once for
+smoke. Change stage to pilot and then study only after separate clearance
+and inspection of prior outputs, actual offload and validity.
+
+```bash
+stage=smoke
+rev=$(git rev-parse HEAD)
+.venv/bin/python -m scripts.astra.m2.operator launch "$stage" --reviewed-revision "$rev" --operator-approved-after-m1
+.venv/bin/python -m scripts.astra.m2.operator export "$stage" --reviewed-revision "$rev"
+```
+
+Raw receipts and logs stay under .agentworld/m2/m2-gemma4-cuda-STAGE.
+STOP in the batch directory halts work. Inspect partial files and failures
+before continuation. Resume only unchanged commands after human clearance,
+never replacing a saved response. Archive raw files with checksums.
+Only reviewed exports under outputs/astra/m2/model belong in Git.

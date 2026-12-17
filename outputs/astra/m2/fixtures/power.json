@@ -1,0 +1,50 @@
+[
+  {
+    "networks": 143,
+    "assumed_paired_sd": 0.2,
+    "effect_80": 0.054717342326897844,
+    "power_plus_10pp": 0.9998067471650511,
+    "equivalence_at_zero": 0.9996134943301023,
+    "networks_80_equivalence": 56
+  },
+  {
+    "networks": 143,
+    "assumed_paired_sd": 0.3,
+    "effect_80": 0.08207601349034675,
+    "power_plus_10pp": 0.940156286883771,
+    "equivalence_at_zero": 0.8803125737675419,
+    "networks_80_equivalence": 124
+  },
+  {
+    "networks": 143,
+    "assumed_paired_sd": 0.5,
+    "effect_80": 0.13679335581724458,
+    "power_plus_10pp": 0.48470516946906905,
+    "equivalence_at_zero": 0,
+    "networks_80_equivalence": 345
+  },
+  {
+    "networks": 192,
+    "assumed_paired_sd": 0.2,
+    "effect_80": 0.04722178499724545,
+    "power_plus_10pp": 0.9999965734913715,
+    "equivalence_at_zero": 0.999993146982743,
+    "networks_80_equivalence": 56
+  },
+  {
+    "networks": 192,
+    "assumed_paired_sd": 0.3,
+    "effect_80": 0.07083267749586816,
+    "power_plus_10pp": 0.9856943884250761,
+    "equivalence_at_zero": 0.9713887768501521,
+    "networks_80_equivalence": 124
+  },
+  {
+    "networks": 192,
+    "assumed_paired_sd": 0.5,
+    "effect_80": 0.11805446249311362,
+    "power_plus_10pp": 0.6335540849259904,
+    "equivalence_at_zero": 0.2671081698519808,
+    "networks_80_equivalence": 345
+  }
+]
