@@ -1,0 +1,962 @@
+[
+ {
+  "seed": 107001,
+  "turns": 10000,
+  "capture": true
+ },
+ {
+  "seed": 107002,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107003,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107004,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107005,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107006,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107007,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107008,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107009,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107010,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107011,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107012,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107013,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107014,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107015,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107016,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107017,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107018,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107019,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107020,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107021,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107022,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107023,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107024,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107025,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107026,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107027,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107028,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107029,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107030,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107031,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107032,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107033,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107034,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107035,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107036,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107037,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107038,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107039,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107040,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107041,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107042,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107043,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107044,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107045,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107046,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107047,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107048,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107049,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107050,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107051,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107052,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107053,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107054,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107055,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107056,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107057,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107058,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107059,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107060,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107061,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107062,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107063,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107064,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107065,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107066,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107067,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107068,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107069,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107070,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107071,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107072,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107073,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107074,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107075,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107076,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107077,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107078,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107079,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107080,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107081,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107082,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107083,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107084,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107085,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107086,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107087,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107088,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107089,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107090,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107091,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107092,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107093,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107094,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107095,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107096,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107097,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107098,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107099,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107100,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107101,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107102,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107103,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107104,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107105,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107106,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107107,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107108,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107109,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107110,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107111,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107112,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107113,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107114,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107115,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107116,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107117,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107118,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107119,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107120,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107121,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107122,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107123,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107124,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107125,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107126,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107127,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107128,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107129,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107130,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107131,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107132,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107133,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107134,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107135,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107136,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107137,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107138,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107139,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107140,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107141,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107142,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107143,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107144,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107145,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107146,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107147,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107148,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107149,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107150,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107151,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107152,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107153,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107154,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107155,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107156,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107157,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107158,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107159,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107160,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107161,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107162,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107163,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107164,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107165,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107166,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107167,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107168,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107169,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107170,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107171,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107172,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107173,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107174,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107175,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107176,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107177,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107178,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107179,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107180,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107181,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107182,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107183,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107184,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107185,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107186,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107187,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107188,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107189,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107190,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107191,
+  "turns": 10000,
+  "capture": false
+ },
+ {
+  "seed": 107192,
+  "turns": 10000,
+  "capture": false
+ }
+]

@@ -1,4 +1,4 @@
-// Fixed fallback commitments. One portable, non-rival-in-financing lease.
+// Fixed fallback commitments. One portable, shared lease.
 // Shocks are indexed independently of policy branches.
 export const people=Array.from({length:8},(_,i)=>i);
 const total=a=>a.reduce((x,y)=>x+y,0),avg=a=>total(a)/a.length;
@@ -20,7 +20,7 @@ export function start(origin,opt={}){
  return {cfg,seed,route,skill:[...skill],risk,excess,epoch:0,active:false,ever:false,
   changed:false,balance:arr(()=>210),saved:arr(()=>0),denials:arr(()=>0),
   members:arr(()=>false),welfare:arr(()=>0),paid:arr(()=>0),income:arr(()=>0),
-  poor:arr(()=>0),history:[],last:arr(()=>false)};
+  poor:arr(()=>0),lastFailed:false};
 }
 export const rules=['none','voluntary','majority','qualified','unanimity','equal','resources','benefit','risk','mutual','private','adaptive','exclusive'];
 const fees={none:0,voluntary:.3,majority:.25,qualified:.25,unanimity:.25,equal:.1,
@@ -28,12 +28,12 @@ const fees={none:0,voluntary:.3,majority:.25,qualified:.25,unanimity:.25,equal:.
 export function ballot(s,blind=false){
  const {cfg:c,epoch:h,skill,risk,excess,balance,denials}=s;
  const p=c.price,rule=c.rule;
- const monitor=c.free||rule==='none'?0:.1,admin=c.free?0:fees[rule];
+ const monitor=c.free||rule==='none'?0:.1,admin=c.free?0:fees[rule]+(c.screen?.1:0);
  const costs=monitor+admin;
- const avail=arr(i=>c.credit?1e6:Math.max(0,balance[i]-costs));
+ const avail=arr(i=>c.credit?1e6:Math.max(0,balance[i]+(c.unlock?s.saved[i]:0)-costs));
  // Expected incremental output after mobilization, with no future draws.
  const exposure=arr(i=>blind?c.prior/8:excess?((1-c.rate)*risk[i]+c.rate*(risk[i]*5+denials[i])/(5+5*h))/excess:0);
- const value=arr(i=>5*exposure[i]*(120-(blind?12:18-10*skill[i])));
+ const value=arr(i=>5*exposure[i]*(rule==="exclusive"?Math.max(1,excess):1)*(120-(blind?12:18-10*skill[i])));
  const willing=arr(i=>Math.min(avail[i],value[i]));
  const share=arr(i=>willing[i]>=p/8);
  const kind=rule==='adaptive'&&s.changed?'benefit':rule;
@@ -42,13 +42,13 @@ export function ballot(s,blind=false){
  if(!total(w))w.fill(1);
  const denom=total(w);
  let due=w.map(x=>x*p/denom);
- const votes=arr(i=>value[i]>0&&willing[i]>=due[i]-1e-8);
+ const votes=arr(i=>(value[i]>0||(rule==="adaptive"&&due[i]===0))&&willing[i]>=due[i]-1e-8);
  let approve=total(votes)>=({qualified:6,unanimity:8,majority:5,adaptive:5}[rule]??0);
  let members=arr(()=>true),proposal=approve;
  if(rule==='none'){approve=false;proposal=false;members.fill(false)}
  if(rule==='voluntary'){
   // Pledge half of personal surplus. Public use includes noncontributors.
-  const offer=willing.map((x,i)=>u(s.seed,h,i,3)<.8?x/2:0);
+  const offer=willing.map((x,i)=>u(s.seed,h,i,3)<(c.participation??.8)?x*(c.pledge??.5):0);
   approve=total(offer)>=p;proposal=total(offer)>0;
   due=offer.map(x=>x*p/(total(offer)||1));
  }else if(rule==='mutual'){
@@ -65,6 +65,7 @@ export function ballot(s,blind=false){
   due=arr(i=>i===buyer?p:0);
   if(rule==='exclusive')members=arr(i=>i===buyer);
  }
+ if(c.screen&&!excess){approve=false;proposal=false}
  const solvent=due.every((x,i)=>x<=avail[i]+1e-8);
  const funded=approve&&solvent;
  const pay=due.map(x=>funded?x:0);
@@ -83,6 +84,7 @@ export function step(s){
  const debit=(i,x)=>{s.welfare[i]-=x;s.balance[i]-=x};
  const earn=(i,x)=>{earned[i]+=x;s.income[i]+=x;s.welfare[i]+=x;s.balance[i]+=x};
  for(const i of people){
+  if(c.unlock){s.balance[i]+=s.saved[i];s.saved[i]=0}
   debit(i,q.monitor+q.admin+pay[i]);s.paid[i]+=pay[i];
  }
  for(let d=0;d<5;d++){
@@ -91,7 +93,7 @@ export function step(s){
   for(const i of people){
    earn(i,88*(9+c.refill));
    s.balance[i]-=88*9;
-   const saving=Math.max(0,s.balance[i]-240);
+   const saving=c.unlock?0:Math.max(0,s.balance[i]-240);
    s.saved[i]+=saving;s.balance[i]-=saving;
   }
   const slots=Array(6).fill(2),winners=new Set(),waiting=[];
@@ -109,7 +111,7 @@ export function step(s){
   for(const i of people){
    const bill=18-10*s.skill[i];
    if(winners.has(i)&&(c.credit||s.balance[i]>=bill)){
-    debit(i,bill);recovery[i]+=bill;served[i]++;
+    debit(i,bill);if(c.rebate)s.balance[i]+=bill;recovery[i]+=bill;served[i]++;
     earn(i,120);
     if(!c.fixed)s.skill[i]+=.08*(1-s.skill[i]);
    }else{
@@ -129,7 +131,7 @@ export function step(s){
   support:avg(q.share),willing:avg(q.willing),expected:avg(q.value),
   sufficient:+(total(q.willing)>=c.price),default:+(q.approve&&!q.solvent),
   shortfall:+(q.proposal&&!funded),entries:total(entrants),exits:total(exit),
-  lowExit:total(exit.map((x,i)=>+(x&&!risk[i]))),members:total(next),
+  failedThenFunded:+(s.lastFailed&&funded),lowExit:total(exit.map((x,i)=>+(x&&!risk[i]))),members:total(next),
   selected:funded?total(risk.map((x,i)=>x*next[i]))/total(next):0,
   exposed:avg(risk),hhi:total(pay.map(x=>(x/c.price)**2)),
   freeUse:total(rescues.map((x,i)=>pay[i]?0:x)),rescues:total(rescues),
@@ -137,7 +139,7 @@ export function step(s){
   monitoring:q.monitor,admin:q.admin,recovery:avg(recovery),skill:avg(s.skill),
   liquid:avg(s.balance),wealth:avg(s.saved)+avg(s.balance),denied:total(lost)};
  if(c.rule==='adaptive'&&!funded)s.changed=!s.changed;
- s.members=next;s.active=funded;s.ever||=funded;s.epoch++;
+ s.lastFailed=q.approve&&!q.solvent;s.members=next;s.active=funded;s.ever||=funded;s.epoch++;
  return {r,q,gain,earned,initial,recovery,served,blocked,rescues,lost};
 }
 export function panel(origin,opt,n,trace=false){
@@ -160,11 +162,14 @@ export function panel(origin,opt,n,trace=false){
  const low=early.map(x=>x<median(early)-1e-8);
  const outcome=s.welfare.map(x=>x/n);
  const final=ballot(s).share;
+ const peopleData=arr(i=>({i,risk:s.risk[i],paid:s.paid[i]/n,welfare:outcome[i],early:early[i]*4/n,late:late[i]*4/n,
+  poor:s.poor[i]/(5*n),liquid:s.balance[i],wealth:s.balance[i]+s.saved[i],skill:s.skill[i],
+  A:+a.share[i],B:+b.share[i],C:+post[i],final:+final[i]}));
  const m={...metrics,A:avg(a.share),B:avg(b.share),C:avg(post),endSupport:avg(final),
   flipAB:avg(arr(i=>+(a.share[i]!==b.share[i]))),flipBC:avg(arr(i=>+(b.share[i]!==post[i]))),
   first,last,ever:+s.ever,inactiveWindows:no,median:median(outcome),worst:Math.min(...outcome),
   poor:avg(s.poor)/(5*n),persistent:avg(arr(i=>+(low[i]&&late[i]<median(late)-1e-8))),
   maxPaid:Math.max(...s.paid)/n,turns:500*n};
  if(!Object.values(m).every(Number.isFinite)||Math.abs(m.welfare-m.income+m.monitoring+m.admin+m.investment+m.recovery)>1e-6)throw Error('accounting');
- return {m,outcome,records};
+ return {m,outcome,peopleData,records};
 }
