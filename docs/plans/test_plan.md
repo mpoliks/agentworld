@@ -323,3 +323,4 @@ Update this table in the same pull request as the work.
 | C5 | Collaborator | symmetric learning pilot complete | `ws/C5-asymmetry` | `46638a7` | [Design](cycle5_design.md), [pilot](cycle5_pilot.md), CPU only |
 | C5B | Collaborator | internal replication and resource screen complete | `ws/C5B-alternatives` | `cceec4d` | [Findings](cycle5b_results.md), [replay](cycle5b_replay.md), CPU only |
 | C5C | Collaborator | branch-frozen internal replication and exploratory drills complete | `ws/C5C-collective` | `39346dd` | [Findings](cycle5c_results.md), [briefing](../research/marek_cycle5c.md), CPU only |
+| C6 | Collaborator | branch-frozen internal validation and exploratory stress tests complete | `ws/C6-resilience` | `d349c8e` | [Methods](cycle6_results.md), [briefing](../research/marek_cycle6.md), CPU only |
