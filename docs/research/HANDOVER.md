@@ -1,10 +1,16 @@
-# Astra handover · 17 December 2026 · Cycle 7
+# Astra handover · 17 December 2026 · Cycle 8
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 8](../plans/cycle8_results.md), ws/C8-interdependence c2475fd,
+  [Cycles 1–7 briefing](marek_cycles1_7.md), offline ../The-Fourth-Vote.html.
+  Keep .agentworld/astra/cycle8 and C7 inputs. Exclude 120000–24 and
+  121001–192. No active jobs. Preserve the difference between protecting
+  an owner and delivering a service. [C9](../plans/cycle9_expectations.md)
+  and [C10](../plans/cycle10_recursive.md) are proposals only. No inference.
 - [Cycle 7](../plans/cycle7_results.md), ws/C7-solidarity b335e6b,
   [briefing](marek_cycle7.md), offline ../Moving-Positions.html. Keep
   .agentworld/astra/cycle7. Exclude 111000–16, 112001–192 plus corresponding

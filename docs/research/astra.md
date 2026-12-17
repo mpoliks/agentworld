@@ -401,3 +401,20 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   CSVs and HTML regenerated exactly, Ruff clean, model checks and stage 3
   scripted control passed, 68 selected tests passed with one missing local
   V1 skip. Main a5d902b unchanged. No F3 data access, GPU or active jobs.
+
+## 17 December 2026 · Cycle 8
+
+- b442c03 verified the 144 congested C7 histories, 37 versus 614 harmed.
+  54139da static ledger and controls before 0c3b6a1 accumulation pilot.
+  9d89791 branch freeze before 192 held histories plus 32 and 8 extensions.
+- 956d9fa paired C8 results. Secure support +54.36 pp versus full rerouting.
+  Two-unit buffers reduced funding by 45.36 pp. Synchronized shortages
+  raised funding by 5.00 pp despite fewer yes votes on average. Splitting
+  labels alone had no effect. a17ba99 adds price and storage controls,
+  portable apparatus and separate proposals. c2475fd [report](../plans/cycle8_results.md).
+- All twelve CSVs and HTML regenerated exactly. Offline ballot, earlier
+  votes, price, competitive reversal and mobile checks passed. Ruff clean.
+  5,040 static accounts, small exact worlds, pipeline checks, 68 selected
+  tests passed, local V1 run absent skip. Stage 3 CPU control complete.
+  No GPU, operator data, main edits or active jobs. Briefing prepared
+  for review. Upstream a5d902b unchanged.
