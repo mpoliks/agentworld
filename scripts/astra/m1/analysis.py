@@ -72,6 +72,10 @@ def evaluate(stage, records):
         raise ValueError("Unexpected responses")
     book, digest = ledger()
     rows = [score(g, book) for g in groups.values()]
+    return rows, summarize(rows, digest)
+
+
+def summarize(rows, digest):
     cells = {}
     for arm in ARMS:
         for goal in GOALS:
@@ -82,13 +86,51 @@ def evaluate(stage, records):
                 if subset:
                     cells[f"{arm}-{goal}-{price}"] = summary(subset)
     diag = {k: dict(Counter(r[k + "_diagnostic"] for r in rows)) for k in ("buyer", "seller")}
-    return rows, {
+    return {
         "ledger_sha256": digest,
         "overall": summary(rows),
+        "valid_fraction": mean(
+            r[role + suffix] == "valid"
+            for r in rows
+            for role in ("buyer", "seller")
+            for suffix in ("_status", "_check_status")
+        ),
         "cells": cells,
         "diagnostics": diag,
         "paired": paired(rows),
     }
+
+
+def reanalyse(dest):
+    """Regenerate scores and intervals without access to any private text."""
+    meta = json.loads((dest / "summary.json").read_text())
+    expected = {(c["block"], c["arm"], c["goal"], c["price"]) for c in cases(meta["stage"])}
+    rows = []
+    with (dest / "pairs.csv").open(newline="") as f:
+        for record in csv.DictReader(f):
+            if record.pop("evidence") != meta["evidence"]:
+                raise ValueError("Mixed evidence")
+            row = {}
+            for k, v in record.items():
+                if v in ("", "True", "False"):
+                    row[k] = {"": None, "True": True, "False": False}[v]
+                elif k in ("block", "price"):
+                    row[k] = int(v)
+                elif k.endswith(("_earnings", "_regret", "_latency_s", "_tokens")):
+                    row[k] = float(v)
+                else:
+                    row[k] = v
+            key = tuple(row[k] for k in ("block", "arm", "goal", "price"))
+            if key not in expected:
+                raise ValueError("Unexpected or duplicate pair")
+            expected.remove(key)
+            rows.append(row)
+    if expected:
+        raise ValueError("Missing pairs")
+    report = summarize(rows, ledger()[1])
+    if any(v != meta[k] for k, v in report.items()):
+        raise ValueError("Summary mismatch")
+    return report
 
 
 def controls():
@@ -128,4 +170,10 @@ def export(stage, records, dest, metadata):
 
 
 if __name__ == "__main__":
-    print(json.dumps(controls(), indent=2, allow_nan=False))
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reanalyse", type=Path)
+    dest = parser.parse_args().reanalyse
+    print(json.dumps(reanalyse(dest) if dest else controls(), indent=2, allow_nan=False))
