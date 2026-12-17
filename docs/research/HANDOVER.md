@@ -1,21 +1,29 @@
-# Astra handover · 17 December 2026 · Cycle 4B
+# Astra handover · 17 December 2026 · Cycle 5 pilot
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 5 design](../plans/cycle5_design.md) and [pilot](../plans/cycle5_pilot.md)
+  ws/C5-asymmetry a316fb2. First three mechanisms implemented. Wealth,
+  capital, succession and heterogeneous robustness remain proposals.
+  Exact reconstruction null verified. No large batch scheduled. Consider
+  96 fresh origin blocks after choosing the primary substitution measure.
+  Keep .agentworld/astra/cycle5/{bench,pilot,pilot2} intact. Consumed
+  97999, 98001–8, 98101–2 and redraw offsets +300000. Avoid interpreting
+  more customers per supplier as a pure population effect.
 - [4B conditional futures](../plans/futures_results.md) on ws/N4-futures
   at 1e0814f. Seeds 97001–97128 and redraw offsets +100000 on fresh and
   original origins consumed. All fresh order-count laws differ, with no
   systematic severe-risk change beyond the chosen band. Ordinary random
-  rebuilding is sufficient to explain the magnitude. Keep Cycle 5 deferred.
+  rebuilding is sufficient to explain the magnitude.
 - [Cycle 4B audit](../plans/temporal_methods.md), [results](../plans/temporal_results.md)
   and [runner](../plans/temporal_runner.md) on ws/N4-temporal at f2ddb9f.
   Bench 94001–2, exploratory 94101–16, test 93998–9 and neighborhood
   streams within 96001–96511 consumed. Raw local .agentworld/astra/cycle4b.
   No queue active. Preserve 450b4f9 benchmark and abfb1ca panel fingerprints.
-  Initial costs reported. No Cycle 5 implementation.
+  Initial costs reported.
 - N4 mean welfare recovery coexists with permanent supplier identities.
   N1 base expected deficit decays quickly. Four 100k seeds cannot rule
   out a material final-window deficit by themselves. Compare common versus

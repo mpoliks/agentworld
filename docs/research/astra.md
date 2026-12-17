@@ -307,3 +307,24 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
 - Risk changed across individual networks, with mean change within the
   ±1 point band and similar absolute changes under random redraw. No
   directional fragility or distinct brokerage mechanism established.
+
+## 17 December 2026 · Cycle 5 · symmetric specialization pilot
+
+- Checked main a5d902b, no open reviews returned. No F3 access or model
+  runs. [Design](../plans/cycle5_design.md) 46638a7. Multinomial enumeration
+  reproduces all four ordinary reconstruction predictions.
+- Isolated ws/C5-asymmetry. Timing 33f9c94. First pilot stopped on a missing
+  record path after writing its first representative history. Kept the
+  partial run. Fixed only worker metadata d1a8795 and used fresh pilot2.
+  First complete recording identical. The unmodified 4B runner retained
+  low priority and memory guards. Pressure elevated. No large batch.
+- [Findings and commands](../plans/cycle5_pilot.md) a316fb2. Seed 97999
+  fixture, 98001–8 exploratory, 98101–2 timing. Reserve redraw offsets
+  +300000 too. Raw .agentworld/astra/cycle5/pilot2/{1,2,3}.jsonl includes
+  six paths per mechanism for seed 98001. Hashes tracked. Recomputed tables
+  byte-identical. Node checks, Ruff and scripted controls passed. CPU subset
+  68 passed and missing-local-V1 skip.
+- Distinguish effort dispersion from losing the closest substitute.
+  Asymmetry occurs without brokerage. Loss of unused knowledge can keep
+  the best and next best apart. Do not equate convergence at a skill
+  ceiling with convergence through general deterioration.
