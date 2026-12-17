@@ -387,3 +387,17 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   allocation checks passed. 68 targeted tests passed, local V1 run absent
   skip, stage 3 scripted control complete. No GPU or operator data access.
   Main a5d902b unchanged. No pending worker or external message.
+
+## 17 December 2026 · Cycle 7
+
+- bf987a0 audited 1,536 decisions and anonymous tie discrepancy. 59dce24
+  derives thresholds and pilots. 82ed0e4 pushed before 192 held histories
+  with nested extensions to 1,000,000 modeled days.
+- 94c604c matched findings and stationarity. Funding +63.02 pp, uninterrupted
+  gap 41.67 pp, temporary post-stop learning gap 14.22 pp. Imagined mobility
+  replicated votes but hurt 39.97% versus 2.41% with actual reassignment.
+- b335e6b independently enumerated all 7,741,440 assignments. [Results](../plans/cycle7_results.md),
+  briefing prepared, third ballot offline checks passed including narrow screen.
+  CSVs and HTML regenerated exactly, Ruff clean, model checks and stage 3
+  scripted control passed, 68 selected tests passed with one missing local
+  V1 skip. Main a5d902b unchanged. No F3 data access, GPU or active jobs.

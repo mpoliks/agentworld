@@ -1,10 +1,17 @@
-# Astra handover · 17 December 2026 · Cycle 6
+# Astra handover · 17 December 2026 · Cycle 7
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 7](../plans/cycle7_results.md), ws/C7-solidarity b335e6b,
+  [briefing](marek_cycle7.md), offline ../Moving-Positions.html. Keep
+  .agentworld/astra/cycle7. Exclude 111000–16, 112001–192 plus corresponding
+  offset tapes. No active workers. C6 prior tie rounding documented.
+  Exact mixed dynamics in stationary.csv. Preserve negative result on
+  permanent hysteresis. [Structural interdependence](../plans/cycle7_interdependence.md)
+  remains a separate proposal, with mobility disabled.
 - [Cycle 6](../plans/cycle6_results.md), ws/C6-resilience 144a451,
   [briefing](marek_cycle6.md), offline ../The-Second-Vote.html. Keep
   .agentworld/astra/cycle6. Exclude 106001, 106010–25 and 107001–192,
