@@ -1,0 +1,4 @@
+endpoint,estimate,lowerAdjusted,upperAdjusted
+fixedI-M2,0.1367188,0.1231004,0.1503371
+rotate-fixedM2,0.0628906,0.0482771,0.0775041
+rotate-fixedM3,-0.0410156,-0.0508868,-0.0311444
