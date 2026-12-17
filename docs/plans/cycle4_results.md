@@ -173,3 +173,26 @@ choice minus reference except lost and recovery_loss which measure
 uninterrupted minus observed. Onset delivery pools events within the seed
 bootstrap. Frontier flags retain all tied policy names at a coordinate.
 Raw event streams stay local.
+
+## Portable demonstration
+
+With the original checked archive, run from the project root
+
+```sh
+node scripts/astra/cycle4/pack.mjs .agentworld/astra/cycle4/holdout After-the-Broker.html
+```
+
+Copy just the generated HTML file to another computer and open in a
+modern browser with JavaScript enabled. The builder checks the recorded
+archive digest and reproduces all eleven standard N4 trajectories for
+82001 before embedding them. Use the original Node runtime for matching
+gzip hashes. Keep the generated recording outside Git.
+
+Recorded mode plays one held-out seed. Scrub across 100–103 for the
+immediate withdrawal shock and inspect the closing links versus turn
+welfare. Compare removal with retention and with never served. Live risk
+and What if run the study code in the browser, starting at illustrative
+seed 90001. Changes recompute paired histories from turn one. Only Live
+risk solves the risk model. In What if, risk affects the upkeep heuristic
+while the user sets intervention timing. For a single-mechanism comparison
+against retention use zero expected risk and neutral discretion.

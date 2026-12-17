@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Broker · Agentworld</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111713;color:#f4f1de;font:14px/1.45 system-ui,sans-serif;--line:#394139;--green:#caf77b;--warm:#ffa57e;--muted:#b0bbad}
+main{width:min(1260px,94%);margin:22px auto}header,nav,.bar,.title,.controls,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.title{justify-content:space-between}
+h1,h2{font:normal clamp(38px,5vw,69px)/1 Georgia,serif;letter-spacing:-.05em;margin:6px 0 16px}h2{font-size:clamp(23px,2.4vw,34px);letter-spacing:-.025em;margin:0}
+small,label,.mono,.legend,footer{font:12px/1.4 ui-monospace,monospace;color:var(--muted)}small{letter-spacing:.13em;text-transform:uppercase}b,output{color:var(--green)}
+button,select,input{font:inherit;accent-color:var(--green);cursor:pointer}select,button{background:#202920;color:inherit;border:1px solid #495748;padding:9px;border-radius:4px}button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true],#play{color:#141912;background:var(--green);border-color:transparent}nav{gap:4px}label{display:grid;gap:4px}label select{color:#fff;font:14px system-ui}input[type=range]{margin:0;height:20px;max-width:100%}
+.controls{align-items:flex-end;padding:14px 0;border-block:1px solid var(--line);gap:14px}#status{margin:10px 0;color:var(--muted)}.bar{margin:14px 0}#clock{flex:1;min-width:60px}#play{min-width:70px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border-top:2px solid var(--accent);background:#19201b;padding:16px}article:first-child{--accent:var(--green)}article:last-child{--accent:var(--warm)}
+article small,.stats strong{color:var(--accent)}svg{display:block;width:100%;font:12px monospace;fill:#d7decd}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 3px;border-block:1px solid var(--line);padding:10px 0;gap:5px}
+strong{display:block;font:normal clamp(19px,2vw,28px) Georgia,serif;font-variant-numeric:tabular-nums}
+.legend{justify-content:center;margin:10px 0}.legend span:before{content:'━ ';font-size:15px}
+#gap{font:23px Georgia;margin:15px 0}#people{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}#people div{padding:9px;background:#1d251f;border-bottom:2px solid}
+footer{padding:18px 0}details{margin-top:16px;max-width:900px}summary{cursor:pointer;color:var(--green)}[hidden]{display:none!important}
+@media(max-width:760px){.pair{grid-template-columns:1fr}#people{grid-template-columns:repeat(4,1fr)}article{padding:10px}.controls{gap:9px}nav button{font-size:12px;padding:8px}main{margin:12px auto}.mono,label,small{font-size:11px}.bar{gap:6px}#phase{width:100%}}
+</style>
+<main>
+<header><div><small>Agentworld &nbsp; / &nbsp; Study 04 &nbsp; · &nbsp; Autonomy</small><h1>After the Broker</h1></div>
+<nav><button id="record">Recorded</button><button id="live">Live risk</button><button id="what">What if</button></nav></header>
+<div class="controls">
+<label id="intervention">Intervention<select id="arm"></select></label>
+<label>Compare with<select id="ref"></select></label>
+<label class="custom">Introduce at<select id="entry"><option>1</option><option selected>21</option><option>41</option><option>61</option></select></label>
+<label class="custom">Intervene at<select id="exit"><option>71</option><option>81</option><option selected>101</option><option>121</option><option>141</option></select></label>
+<label class="custom">Interface<select id="arch"><option>standard</option><option>lean</option><option>fragmented</option></select></label>
+<label class="custom"><span><input type="checkbox" id="file"> Transfer records</span></label>
+<label class="risk"><span>Actual risk <output id="actualPct"></output></span><input type="range" min="0" max="100" value="5" id="actual"></label>
+<label class="sim"><span>Expected risk <output id="beliefPct"></output></span><input type="range" min="0" max="100" value="5" id="belief"></label>
+<label class="sim">Direct capability<select id="rule"><option value="free">Discretion</option><option value="reserve">Protect one</option><option value="abandon">Abandon upkeep</option></select></label>
+<label class="sim">Preference<select id="pref"><option>Neutral</option><option>Risk averse</option></select></label>
+<button class="sim" id="next">Next seed ↗</button>
+</div>
+<p id="status"></p>
+<div class="bar"><button id="play">Play</button><button id="back" aria-label="Previous turn">−</button><button id="forward" aria-label="Next turn">+</button><input id="clock" type="range" aria-label="Turn" min="1" value="101" max="160"><output id="time"></output><span class="mono" id="phase"></span></div>
+<div class="pair"><article id="left"></article><article id="right"></article></div>
+<div class="legend"><span style="color:#caf77b">Direct</span><span style="color:#ffa57e">Broker</span><span style="color:#85d7fc">Buyer search</span><span style="color:#c4abff">Commons</span> · Dotted lines show independent links at start</div>
+<div id="gap"></div><div id="people" class="mono"></div>
+<details><summary>Reading the experiment</summary>
+<p>Each buyer can produce one order worth 18 with an available supplier. Welfare deducts effort and shared costs. Payments are transfers. The panels show current orders, closing links and payments, plus cumulative welfare per buyer. Lines below the networks trace mean welfare per order by turn. The eight differences below compare cumulative buyer welfare, left minus right. Grey suppliers are unavailable.</p>
+<p>Recorded replays eleven standard N4 paths from held-out seed 82001, frozen at 37bcbfa. Brokers enter at 21, their handling advantage ends at 81 and the intervention starts at 101. This one seed cannot establish a general result.</p>
+<p>What if recomputes both paths with common supply shocks. The left path uses a risk-based upkeep heuristic while matching is available. The comparison uses continuity. Handling parity always starts at 81. Records provide names, with validation or scanning still required. Search, commons and quorum include publication. Quorum requires four votes. Without matching, buyers aim to rebuild two links.</p>
+<p>Live risk uses a separate 120-turn optimizer with full service from turn one. Probabilities apply after each online turn. Recovery probability is 20% each down turn. Setup costs 3 or 8 per outage. Discretion maximizes discounted private utility. Protection and abandonment constrain online upkeep. The reference uses neutral preferences and either zero perceived risk or calibrated risk with a reserve. Expected lifetime values use actual risks. No premium is assigned to autonomy.</p>
+</details><footer>AGENTWORLD &nbsp; / &nbsp; ASTRA &nbsp; · &nbsp; CPU market study &nbsp; · &nbsp; Offline edition 04</footer>
+</main>
+<script>
+'use strict';
+/*MARKET*/
+const archive=/*ARCHIVE*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const labels={remove:'Remove both',loseA:'Remove A',loseB:'Remove B',entrant:'New competitor',clone:'Identical successor',publish:'Publish records',local:'Buyer search',commons:'Open matcher',rebuild:'Rebuild by vote',retain:'Keep both',never:'Never served'};
+const options=(id,map)=>el(id).replaceChildren(...Object.entries(map).map(([v,s])=>new Option(s,v)));
+options('arm',labels);
+let mode,seed=90001,timer,paths4,titles,forecast;
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function switchTo(m){
+ mode=m;stop();
+ for(const id of ['record','live','what'])el(id).setAttribute('aria-pressed',id===m);
+ for(const [cls,show] of [['custom',m==='what'],['risk',m==='live'],['sim',m!=='record']])
+  document.querySelectorAll('.'+cls).forEach(x=>x.hidden=!show);
+ el('intervention').hidden=m==='live';
+ options('ref',m==='live'?{continuity:'Continuity',reserve:'Calibrated reserve'}:{never:'Never served',retain:'Keep both',remove:'Remove both',local:'Buyer search',commons:'Open matcher'});
+ el('clock').max=m==='live'?120:160;
+ el('clock').value=m==='live'?40:m==='what'?val('exit'):101;
+ calculate();
+}
+function calculate(){
+ stop();
+ const arm=val('arm'),ref=val('ref'),belief=val('belief')/100,h=val('actual')/100;
+ for(const id of ['belief','actual'])el(id+'Pct').value=val(id)+'%';
+ const auto=['publish','local','commons','rebuild'].includes(arm);
+ el('file').disabled=auto||arm==='never';
+ if(auto)el('file').checked=true;
+ if(arm==='never')el('file').checked=false;
+ forecast=[];
+ titles=[labels[arm],labels[ref]];
+ if(mode==='record'){
+  paths4=[archive[arm],archive[ref]];
+  el('status').textContent='Recorded holdout 82001   /   Entry 21   ·   Handling parity 81   ·   Intervention 101   ·   Standard interface';
+ }else{
+  const shocks=tape(seed),policy=solve({belief,rule:val('rule'),averse:val('pref')==='Risk averse'});
+  if(mode==='live'){
+   const policies=[policy,solve(ref==='reserve'?{belief:h,rule:'reserve'}:{belief:0})];
+   paths4=policies.map(p=>riskRun(shocks,p,h));
+   forecast=policies.map(p=>expected(p,h).w);
+   titles=[el('rule').selectedOptions[0].text,el('ref').selectedOptions[0].text];
+   el('status').textContent='Live simulation '+seed+'   /   Optimized decisions   ·   120 turns   ·   Matched outages and supply';
+  }else{
+   paths4=[networkRun(shocks,policy,arm,val('arch'),+val('entry'),+val('exit'),el('file').checked),
+    networkRun(shocks,solve({belief:0}),ref,val('arch'),+val('entry'),+val('exit'))];
+   el('status').textContent='Hypothetical scenario '+seed+'   /   Expected risk guides upkeep only   ·   Comparison assumes continuity   ·   Parity at 81';
+  }
+ }
+ draw();
+}
+const line=(x,y,a,b,color,width=2,dash='')=>'<path d="M'+x+' '+y+' C'+(x+62)+' '+y+' '+(a-62)+' '+b+' '+a+' '+b+'" stroke="'+color+'" stroke-width="'+width+'" '+dash+' fill="none"/>';
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+function panel(frames,i,t){
+ const f=frames[t-1],w=agents.map(j=>sum(frames.slice(0,t).map(g=>g.rows[j].w)));
+ let edges='',nodes='',hubs={};
+ const current=Object.keys(f.records||{});if(f.e===0)current.push('broker');
+ current.forEach((name,j)=>{
+  const y=current.length===1?101:59+84*j;
+  hubs[name]=y;
+  const tag=name==='A'&&titles[i]===labels.clone&&t>=(mode==='record'?101:+val('exit'))?'clone':name;
+  nodes+='<rect x="215" y="'+(y-12)+'" width="70" height="24" rx="12" fill="#222c24" stroke="'+(name==='open'?'#c4abff':'#ffa57e')+'"/>'+txt(228,y+4,tag+(f.records?' ·'+f.records[name].length:''));
+ });
+ const sy=j=>18+j*33;
+ sellers.forEach(j=>nodes+='<circle cx="451" cy="'+sy(j)+'" r="6" fill="'+(f.up.includes(j)?'#f2edd7':'#4c544d')+'"/>'+txt(467,sy(j)+4,'S'+(j+1)));
+ f.rows.forEach((r,j)=>{
+  const y=13+j*25;
+  nodes+=txt(5,y+4,'B'+(j+1))+'<circle cx="48" cy="'+y+'" r="5" fill="'+(r.seller===null?'#555e58':'#f2edd7')+'"/>';
+  for(const s of r.start)edges=line(48,y,451,sy(s),'#616c60',1,'stroke-dasharray="2 5"')+edges;
+  if(r.seller===null)return;
+  const via=hubs[r.route==='clone'?'A':r.route],z=sy(r.seller);
+  const c=r.route==='direct'?'#caf77b':r.route==='search'?'#85d7fc':r.route==='open'?'#c4abff':'#ffa57e';
+  edges+=via?line(48,y,215,via,c)+line(285,via,451,z,c):line(48,y,451,z,c);
+ });
+ const stats=[[mean(w).toFixed(1),'W / buyer'],[f.rows.filter(r=>r.seller!==null).length+'/8','Orders'],[sum(f.rows.map(r=>r.end.length)),'Links'],[sum(f.rows.map(r=>r.paid)),'Payments']];
+ const x=k=>4+492*k/(frames.length-1),y=g=>248-mean(g.rows.map(r=>r.w))*2;
+ const curve=frames.slice(0,t).map((g,k)=>x(k)+','+y(g)).join(' ');
+ const caption=mode==='live'?'Expected lifetime W '+forecast[i].toFixed(1):f.file.length+' public IDs · '+f.overhead.toFixed(2)+' common effort'+(f.votes.length?' · '+f.votes.filter(Boolean).length+' votes':'');
+ el(i?'right':'left').innerHTML='<div class="title"><h2>'+titles[i]+'</h2><small>'+(i?'Reference':'Study')+'</small></div><div class="stats mono">'+stats.map(([a,b])=>'<div><strong>'+a+'</strong>'+b+'</div>').join('')+'</div><svg viewBox="0 0 500 274" role="img" aria-label="Eight buyers and six suppliers, with welfare history">'+edges+nodes+'<path d="M4 248H496" stroke="#525d50"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+curve+'"/><circle cx="'+x(t-1)+'" cy="'+y(f)+'" r="4" fill="var(--accent)"/></svg><div class="mono">'+caption+' · Turn W '+mean(f.rows.map(r=>r.w)).toFixed(2)+'</div>';
+ return w;
+}
+const signed=v=>(v>0?'+':'')+v.toFixed(1);
+function draw(){
+ const t=+val('clock'),a=panel(paths4[0],0,t),b=panel(paths4[1],1,t);
+ const delta=a.map((v,j)=>v-b[j]);
+ el('time').value=t+' / '+el('clock').max;
+ const entry=mode==='record'?21:+val('entry'),exit=mode==='record'?101:+val('exit');
+ el('phase').textContent=mode==='live'?['Online','Outage · setup 3','Outage · setup 8'][paths4[0][t-1].e]:t>=exit?'After intervention':t<entry?'Before entry':t<81?'Handling advantage':'Handling parity';
+ el('gap').textContent=signed(mean(delta))+' lifetime welfare per buyer so far';
+ el('people').innerHTML=delta.map((v,j)=>'<div style="border-color:'+(v<0?'#ffa57e':'#caf77b')+'">B'+(j+1)+' '+signed(v)+'</div>').join('');
+}
+function move(step){el('clock').value=+val('clock')+step;draw();if(+val('clock')===+el('clock').max)stop()}
+for(const id of ['record','live','what'])el(id).onclick=()=>switchTo(id);
+for(const control of document.querySelectorAll('.controls select,.controls input'))control.oninput=()=>{
+ if(control.id==='exit')el('clock').value=val('exit');
+ if(control.id==='arm')el('file').checked=false;
+ calculate();
+};
+el('clock').oninput=()=>{stop();draw()};
+el('next').onclick=()=>{seed++;calculate()};
+el('play').onclick=()=>{
+ if(timer)return stop();
+ if(val('clock')===el('clock').max)el('clock').value=1;
+ timer=setInterval(()=>move(1),230);el('play').textContent='Pause';
+};
+el('forward').onclick=()=>{stop();move(1)};
+el('back').onclick=()=>{stop();move(-1)};
+switchTo('record');
+</script></html>
