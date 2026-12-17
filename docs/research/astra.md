@@ -439,3 +439,20 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   replies. At 14:50 UTC pressure remained level 2, swap 14,303.56 MiB,
   314 MiB unused. No new load. Await operator review per
   [runbook](../plans/m1_operator.md). Keep all raw decisions out of Git.
+
+## 17 December 2026 · C7 feedback and M2 preparation
+
+- Session check around 18:05 UTC. Upstream a5d902b, PR #2 draft without
+  reviews. [C8 feedback](https://github.com/mpoliks/agentworld/commit/c2475fdd79a2b6a516778406792b997966502d38#commitcomment-215818751)
+  previously addressed. [C7 feedback](https://github.com/mpoliks/agentworld/commit/b335e6bd4509016a01db8472ab398adcd60185e4#commitcomment-215818750)
+  addressed in f89df1e. On every session run bash scripts/astra/session.sh
+  (14fcb24). No newer comments observed. PR #1 records F3 launch only.
+- Rebuilt Moving-Positions.html with cycle7/pack.mjs from original held data.
+  Node ballot, recorded replay, study view and cycle7/check.mjs passed.
+  Targeted pytest 68 passed, one absent local V1 skip. Stage 3 CPU controls
+  passed in scratch. Untracked M1 duplicate filenames left untouched.
+- [M2](../plans/m2_temporality.md) 97117c8, tracker f27a205. CPU checks
+  including --verify matched all 192 archived networks. Regenerated fixture
+  identical. --plan emitted 9,216 requests with no M1 seed collisions.
+  Proposal only. Review power, independent pilot cases and operator adapter
+  after M1. No GPU or Factory data accessed.

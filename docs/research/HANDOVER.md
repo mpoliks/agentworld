@@ -1,7 +1,12 @@
 # Astra handover · 17 December 2026 · M1 operator review
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
-Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
+Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
+17 December 2026 around 18:05 UTC, main a5d902b. Commit comments
+215818750 and 215818751 addressed. PR #2 draft, no review yet.
+C7 labels f89df1e and offline ../Moving-Positions.html updated.
+[M2](../plans/m2_temporality.md) f27a205 prepares first ballots only.
+M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
