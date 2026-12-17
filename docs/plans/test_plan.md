@@ -320,3 +320,4 @@ Update this table in the same pull request as the work.
 | N4 | Collaborator | internal holdout complete, for review | `ws/N4-autonomy` | `37bcbfa` | [Autonomy](cycle4_results.md), CPU only |
 | N4B | Collaborator | exploratory temporal audit complete | `ws/N4-temporal` | `abfb1ca` | [Methods](temporal_methods.md), [results](temporal_results.md), CPU only |
 | N4B futures | Collaborator | exploratory conditional futures complete | `ws/N4-futures` | `31ec12c` | [Future risk](futures_results.md), CPU only |
+| C5 | Collaborator | symmetric learning pilot complete | `ws/C5-asymmetry` | `46638a7` | [Design](cycle5_design.md), [pilot](cycle5_pilot.md), CPU only |
