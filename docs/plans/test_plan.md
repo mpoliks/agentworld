@@ -318,3 +318,4 @@ Update this table in the same pull request as the work.
 | U4 | Collaborator | not started | | | |
 | N1 | Collaborator | internal N1–N3 replication complete, for review | `ws/N1-passive` | `bd3a49a` | [Original diagnostic](cycle2_necessity.md), [passive market](passive_results.md), no model runs |
 | N4 | Collaborator | internal holdout complete, for review | `ws/N4-autonomy` | `37bcbfa` | [Autonomy](cycle4_results.md), CPU only |
+| N4B | Collaborator | exploratory temporal audit complete | `ws/N4-temporal` | `abfb1ca` | [Methods](temporal_methods.md), [results](temporal_results.md), CPU only |
