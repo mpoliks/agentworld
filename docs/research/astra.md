@@ -230,3 +230,32 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   previous directories immutable. Next isolate open access, reactivation
   costs and genuinely independent provider histories before claims about
   functional indispensability.
+
+## 17 December 2026 · Cycle 4 · autonomy
+
+- Checked main a5d902b and open reviews before branching ws/N4-autonomy
+  from 5ec97a4. F3 belongs to Marek. No partial data accessed. No Metal.
+  Defined institutions and rejection criteria at 7ccee72. Two distinct
+  panels isolate belief optimization from passive multi-provider routing.
+- The initial pilot omitted the matched uninterrupted welfare trace.
+  Kept the superseded run and invalid summary locally. Rebuilt pilot2
+  at e591ab4, checked all 840 common trajectories. Decision sheet 37bcbfa
+  published before the 48-seed block. 5,040 paths plus uninterrupted
+  comparisons. All archive hashes verified. Correct and continuity
+  decisions matched frame by frame at 5% hazard across the block.
+- [Findings and commands](../plans/cycle4_results.md) at 7564e44.
+  Informed exposure survives at low risk, with meaningful protection
+  at higher risk. Buyer losses survive positive aggregate differences.
+  Operator equivalence criteria met. Direct recovery rejects functional
+  necessity. Self-search welfare reverses sign across interfaces. Search
+  behavior and effort costs are specified. No external confirmation.
+- Offline builder 40dabd2 embeds eleven verified paths and the same
+  simulation code. Local copy ../After-the-Broker.html relative to repo.
+  SHA-256 c72f699aabaf7367808b9518236bcca2ab77b8536bdb2b94e1b6d99e4048f26f.
+  Bundled Playwright required newer Node than the research runtime.
+  Used Node 24 for offline Chrome smoke checks, including controls and
+  narrow layout. Study runs and builder used Node 18.20.8.
+- Integrated at 737c2ac. Retained both historical N1 links and appended
+  N4 in the tracker. No engine or Cycle 3 changes. Node invariants and
+  Ruff passed. AGENTS.md CPU subset 68 passed, one skipped. Stage 3
+  scripted controls wrote to fresh temporary storage. No main merge.
