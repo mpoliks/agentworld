@@ -1,0 +1,109 @@
+{
+  "evidence": "SCRIPTED SIMULATIONS — NO LLM DECISIONS",
+  "networks": 192,
+  "requests": 9216,
+  "subgroups": "Congested economies only",
+  "rows": [
+    {
+      "term": 5,
+      "p": 0,
+      "funded": 23,
+      "secureYes": 0,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    },
+    {
+      "term": 5,
+      "p": 20,
+      "funded": 23,
+      "secureYes": 0,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    },
+    {
+      "term": 5,
+      "p": 21,
+      "funded": 144,
+      "secureYes": 613,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    },
+    {
+      "term": 5,
+      "p": 25,
+      "funded": 144,
+      "secureYes": 613,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    },
+    {
+      "term": 1,
+      "p": 0,
+      "funded": 23,
+      "secureYes": 0,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    },
+    {
+      "term": 1,
+      "p": 25,
+      "funded": 23,
+      "secureYes": 0,
+      "secure": 613,
+      "exposedYes": 539,
+      "exposed": 539
+    }
+  ],
+  "paired": {
+    "funding": {
+      "n": 192,
+      "limits": [
+        {
+          "estimate": 0.6302083333333334,
+          "se": 0.03493043122857817,
+          "limit": 0.5453273854478884
+        },
+        {
+          "estimate": 0.6302083333333334,
+          "se": 0.03493043122857817,
+          "limit": 0.7150892812187783
+        }
+      ]
+    },
+    "threshold": {
+      "n": 143,
+      "limits": [
+        {
+          "estimate": 1,
+          "se": 0,
+          "limit": 1
+        },
+        {
+          "estimate": 1,
+          "se": 0,
+          "limit": 1
+        }
+      ]
+    },
+    "short": {
+      "n": 143,
+      "limits": [
+        {
+          "estimate": 0,
+          "se": 0,
+          "limit": 0
+        },
+        {
+          "estimate": 0,
+          "se": 0,
+          "limit": 0
+        }
+      ]
+    }
+  }
+}
