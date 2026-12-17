@@ -1,10 +1,17 @@
-# Astra handover · 17 December 2026 · Cycle 5C
+# Astra handover · 17 December 2026 · Cycle 6
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Fetch origin, inspect open PRs and compare with origin/main. Last check a5d902b.
 F3 recorded running on Marek's Tensorbook. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
+- [Cycle 6](../plans/cycle6_results.md), ws/C6-resilience 144a451,
+  [briefing](marek_cycle6.md), offline ../The-Second-Vote.html. Keep
+  .agentworld/astra/cycle6. Exclude 106001, 106010–25 and 107001–192,
+  plus corresponding offset tapes. No queue active. Political support
+  conditional on prior. Voluntary comparison reversed from pilot.
+  Mutual advantage concentrated in 32 economies with prepayment failures.
+  Next isolate turnover of exposure, holding total congestion fixed.
 - [Cycle 5C](../plans/cycle5c_results.md) on ws/C5C-collective at 516278b.
   [Marek briefing](marek_cycle5c.md) prepared for review. Preserve local
   .agentworld/astra/cycle5c and ../Collective-Autonomy.html. No jobs running.

@@ -371,3 +371,19 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   controls, offline browser interactions, Ruff, 68 selected tests passed.
   One skip for absent local V1 runs. Fresh stage 3 scripted control complete.
   No GPU, main edits, modified experiments, active queue or sent briefing.
+
+## 17 December 2026 · Cycle 6
+
+- b0eba8d reran 64 fixed and rotation continuations and verified monitoring
+  correction. 2b66b1d pilot and d349c8e branch freeze before held generation.
+- b1f024b matched 192 histories, first 32 continued to 100k. Voluntary
+  provision trailed equal by 4.51 despite favorable pilot. Mutual exceeded
+  screened equal by 2.11. ac3979a diagnostics attribute the positive result
+  to histories with failed mandatory payments. No universal governance claim.
+- 144a451 [findings](../plans/cycle6_results.md) and prepared briefing.
+  Offline voting counter initially failed in browser, fixed and retested
+  solo, multi-seat, renewal, dissolution, replay and narrow screen. Main
+  summaries, audit and viewer regenerated exactly. Ruff, accounting and
+  allocation checks passed. 68 targeted tests passed, local V1 run absent
+  skip, stage 3 scripted control complete. No GPU or operator data access.
+  Main a5d902b unchanged. No pending worker or external message.
