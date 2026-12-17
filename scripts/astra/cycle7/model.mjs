@@ -71,11 +71,12 @@ export function run(e,tape,opt={},capture=false){
    const belief=learn?(1+notices)/(4+opps):opt.belief??actual;
    const votes=pos.map((j,i)=>{
     const type=k=>rnd(e.seed,0,k,i);
-    const perceived=mixed?Math.min(1,belief*(.25+1.5*type(5))):belief;
-    const H=forever?Infinity:Math.min(L,mixed?(type(6)<.5?2:L):opt.H??L);
-    const disc=mixed?(type(7)<.5?.7:.98):b;
-    const av=mixed?type(8)<.5:!!opt.averse;
-    const key=(mixed?i:0)+':'+(t%freq)+':'+perceived;
+    const vary=k=>mixed||opt.vary===k;
+    const perceived=vary('belief')?Math.min(1,belief*(.25+1.5*type(5))):belief;
+    const H=forever?Infinity:Math.min(L,vary('horizon')?(type(6)<.5?2:L):opt.H??L);
+    const disc=vary('discount')?(type(7)<.5?.7:.98):b;
+    const av=vary('risk')?type(8)<.5:!!opt.averse;
+    const key=((mixed||opt.vary)?i:0)+':'+(t%freq)+':'+perceived;
     let v=cache.get(key);
     if(!v){v=values(e,perceived,H,disc,av,kind,freq,t%freq);if(!learn)cache.set(key,v)}
     return yes(v[j]);

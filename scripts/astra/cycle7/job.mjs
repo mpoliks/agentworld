@@ -13,6 +13,7 @@ if(!small)Object.assign(arms,{rotate:{kind:'cycle'},iid:{p:1},rare:{p:.01},slow:
  discounted:{b:.8},risk:{averse:true},lifetime:{forever:true,b:.95},
  lifetimeLow:{forever:true,b:.8},short:{L:1},two:{L:2},ten:{L:10},
  infrequent:{freq:5},tenSlow:{freq:5,L:10},rareLong:{p:.01,L:20},
+ beliefMix:{vary:'belief'},horizonMix:{vary:'horizon'},discountMix:{vary:'discount'},riskMix:{p:.1,vary:'risk'},
  slowRisk:{p:.1,averse:true},fixedMixed:{p:0,mixed:true},stopMixed:{stop:true,mixed:true}});
 const result={},records={};
 for(const [k,v] of Object.entries(arms)){
