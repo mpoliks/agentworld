@@ -9,9 +9,9 @@ export function origin(seed){
 }
 export const menu={
  bare:{},none:{rule:'none'},always:{rule:'always'},deep:{d:4},deepFlat:{d:4,b:1},
- buffer:{buf:2},stock:{buf:8},shallow:{buf:2,d:1},deepStock:{buf:2,d:4},
+ buffer:{buf:2},stock:{buf:8},bufferNone:{buf:2,rule:"none"},splitNone:{buf:2,plants:4,rule:"none"},isolate:{safe:8},deepStock:{buf:2,d:4},
  substitute:{alt:1},flex:{alt:.5},special:{safe:2},split:{plants:4},
- splitStock:{plants:4,buf:2},rewire:{offset:3},private:{invest:true},
+ splitStock:{plants:4,buf:2},commonStock:{plants:4,buf:2,common:true},rewire:{offset:3},private:{invest:true},
  cheap:{invest:true,build:3},dear:{invest:true,build:30},
  combined:{buf:2,d:4,plants:4,alt:.25,invest:true},
  combinedNone:{buf:2,d:4,plants:4,alt:.25,invest:true,rule:'none'}
@@ -57,7 +57,7 @@ export function simulate(o,T,opts={},capture=false){
    l.stock+=arrived;
    const sold=+(l.stock>0);
    l.stock-=sold;
-   const failure=l.risk&&u(seed,t,l.plant)<p;
+   const failure=l.risk&&u(seed,t,opts.common?0:l.plant)<p;
    const backup=failure&&!cover&&(l.contract>0||u(seed,t,50+(i+offset)%8)<l.flex);
    const live=!failure||cover||backup;
    // One catch-up unit when past shortfalls leave room. Outstanding units

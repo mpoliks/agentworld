@@ -10,6 +10,9 @@ for(const [k,v] of Object.entries(menu)){
  if(r.trace.length)sample=r.trace;
 }
 if(!small){
+ assert.equal(result.buffer.active,result.commonStock.active);
+ assert.equal(result.buffer.units,result.commonStock.units);
+ assert.equal(result.isolate.yes,0);
  assert.equal(result.rewire.active,result.bare.active);
  assert.equal(result.rewire.units,result.bare.units);
  assert.equal(result.substitute.active,0);assert.equal(result.substitute.units,8);
