@@ -498,3 +498,7 @@ The tree at a4ef8b1 matches the tested 88c32ba. No newer review comments
 or queue clearance found. The registered run remains with the operator.
 Coordinate any independent CUDA replication separately before scheduling.
 No inference or resource deployment in this session.
+
+## 18 December 2026 · HW1
+
+[Hardware only](cuda_check.md). Both pins verified. Recovered from a missing log marker. No economic prompts or GPU resources left running. M1 queue clearance remains outstanding.

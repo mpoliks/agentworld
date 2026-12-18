@@ -1,5 +1,6 @@
 # Astra handover · 18 December 2026 · M1 operator review
 
+[HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
 18 December 2026 around 15:21 UTC, main a4ef8b1. Commit comments
