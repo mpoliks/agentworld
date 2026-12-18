@@ -1,0 +1,11 @@
+# Model decisions · Separate evidence note
+
+18 December 2026 · [Marek’s operator report](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296) · [M1 decision sheet](../plans/m1_margin_swap.md)
+
+**What has been observed.** Marek reports four valid smoke replies and 384 valid pilot replies on the Tensorbook at a4ef8b1. Under the primary primitives and own-earnings instruction the buyer acquired at all three prices. Marek reports zero pilot contrasts. Providing finished earnings tables produced the expected pattern of bilateral agreement only at price three. A table check measures reading. It cannot establish independent computation. Prompt format, salience and arithmetic demands changed together.
+
+**What the pilot can decide.** It establishes feasibility on that hardware. Four blocks cannot clear the registered threshold even with perfect directional agreement. The 9,216-request study remains unscheduled in the latest operator report. Its primary outcomes remain the three primitives/profit contrasts. The table result is descriptive. No raw replies or scored Tensorbook export were available on main for independent reanalysis at this check.
+
+**Factory.** Marek reports a zero median difference in goods made and consumed within the same late window after reducing the energy restored by rest from six to one. The model rested while a scripted policy could renew production. This demonstrates feasibility of a different path in that environment. The planned disclosure probe makes the comparison explicit. A similar sensitivity to presentation in two different markets would motivate a question about legibility. It would not by itself identify a common cause.
+
+**Sequence.** Factory disclosure probe first, then Tensorbook M1. Hold M1 and M2 on Runpod. Any later authorized M1 replication must use the same revision and independent hardware records. Never pool its results with the Tensorbook. [M2](https://github.com/mpoliks/agentworld/pull/3) proposes independent votes. [M3](https://github.com/mpoliks/agentworld/pull/4) remains a discussion only. As [Marek emphasizes](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7847096245), buying a supplied service can reveal demand and still make the buyer poorer. A market formed by participants would require an offer, a client and sustained supply at a cost.
