@@ -173,3 +173,9 @@ The distinction connects three operations in [Exocapitalism](../concepts/exocapi
 These chapters synthesize the linked reports at [Astra revision bc7e0a1](https://github.com/mpoliks/agentworld/tree/bc7e0a1). The linked protocols identify exploratory and held-out comparisons. Internal freezes preceded generation on dedicated branches. They do not imply external confirmation. C3 and C4 report pointwise paired bootstrap intervals. C5C through C8 use paired history-level intervals with family adjustment for their three primary comparisons in each study. Exploratory diagnostics retain their original scope. Independent histories across differently defined experiments should never be combined into one sample size.
 
 For the discussion, start with [the simultaneous access test](../plans/cycle5c_results.md), [the incidence audit](../../outputs/astra/cycle8/audit.csv) and [the margin swap](../plans/cycle8_results.md). For the exhibition, see [Eight Promises](eight_promises.md). For the separate language-model evidence and research queue, see [Model decisions](model_boundary.md).
+
+### Offline edition
+
+From this branch's repository root with Python 3.12 and markdown-it-py 4.4.0, run
+`python -m scripts.astra.dossier.render /path/to/Agentworld-Dossier.html`.
+The HTML contains all three texts and the source-derived figures. The selector switches between recorded aggregates. It never simulates buyers. External links to source material require network access.
