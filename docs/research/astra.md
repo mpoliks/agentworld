@@ -474,3 +474,19 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   3090 at USD 0.50/h and 4090 at 0.89/h. [Lambda](https://lambda.com/pricing)
   listed A10 at 1.29/h. Verify current rates, availability, artifact and
   privacy constraints before considering rental. No purchase or upload.
+
+## 18 December 2026 · M1 independent preflight
+
+- Session check 08:29 UTC. Main a5d902b. No newer feedback or verified F3
+  completion. GitHub now lists mpoliks as requested reviewer on [#2](https://github.com/mpoliks/agentworld/pull/2).
+  Review and operator clearance remain pending. M2 stays behind M1.
+- Fresh local clone of ws/M1-margin-swap at 88c32ba with the existing Python
+  environment. Targeted suite plus scripts/astra/m1 passed 84, one skip for
+  missing local V1 data. Stage 3 CPU control passed. Both economy and analysis
+  module outputs matched the committed JSON byte for byte.
+- Scripted checks only. Generated plan(stage) for smoke, pilot and study,
+  populated each ID with fixture(case, "perfect") and dummy zero telemetry,
+  then ran export and reanalyse in scratch. All 9,604 requests valid. All
+  three contrasts had 96 positive study blocks. Even perfect pilot responses
+  leave the lower bounds below zero. Keep pilot strictly for feasibility.
+  No model execution, GPU rental or main changes.

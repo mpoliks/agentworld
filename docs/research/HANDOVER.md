@@ -1,9 +1,9 @@
-# Astra handover · 17 December 2026 · M1 operator review
+# Astra handover · 18 December 2026 · M1 operator review
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-17 December 2026 around 18:46 UTC, main a5d902b. Commit comments
-215818750 and 215818751 addressed. PR #2 ready, approval pending.
+18 December 2026 around 08:29 UTC, main a5d902b. Commit comments
+215818750 and 215818751 addressed. PR #2 review requested from mpoliks, approval pending.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
