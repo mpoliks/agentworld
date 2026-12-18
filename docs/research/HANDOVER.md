@@ -3,20 +3,24 @@
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-18 December 2026 around 15:21 UTC, main a4ef8b1. Commit comments
-215818750 and 215818751 addressed. Marek merged PR #2. Queue clearance unconfirmed.
+18 December 2026 16:03 UTC, main a4ef8b1. [Marek’s update](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296)
+supersedes the older queue entry. **Hold M1 and M2 on Runpod.**
+Next on Tensorbook is a short Factory notice probe, then the proposed
+M1 study (unscheduled). Only after separate clearance consider an independent
+Runpod replication at a4ef8b1. Keep hardware results separate, never pooled.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
-F3 recorded running on Marek's Tensorbook. Never analyse partial data or
+Stage 4 complete per operator. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
 - [M1 PR #2](https://github.com/mpoliks/agentworld/pull/2) at 88c32ba.
   [Decision sheet](../plans/m1_margin_swap.md) and [runbook](../plans/m1_operator.md).
-  Scripted fixtures only. Cycle 9 paused. No model calls, no Factory data.
-  Await operator confirmation of CPU replication and queue clearance. Operator
-  only. Mac previously at warning pressure. Keep 130000, 130001–4 and
+  Tensorbook smoke 4/4 and pilot 384/384 valid per operator. Feasibility
+  only. No scored exports on main yet. Raw replies stay outside Git.
+  Cycle 9 paused. Preserve the frozen primitives/profit decision rule.
+  Keep 130000, 130001–4 and
   131001–96 reserved. Do not mix backends or substitute weights.
 - [Cycle 8](../plans/cycle8_results.md), ws/C8-interdependence c2475fd,
   [Cycles 1–7 briefing](marek_cycles1_7.md), offline ../The-Fourth-Vote.html.

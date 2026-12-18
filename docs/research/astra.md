@@ -502,3 +502,26 @@ No inference or resource deployment in this session.
 ## 18 December 2026 · HW1
 
 [Hardware only](cuda_check.md). Both pins verified. Recovered from a missing log marker. No economic prompts or GPU resources left running. M1 queue clearance remains outstanding.
+
+## 18 December 2026 · Tensorbook feasibility and Runpod hold
+
+[Operator report](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296)
+checked 16:03 UTC. No model summaries in origin/main at a4ef8b1. These
+observations are attributed to Marek, pending independent summary checks.
+
+- M1 smoke 4/4 and pilot 384/384 valid on pinned Gemma, b13304-2dbf557c4,
+  one CUDA slot. Primitives/profit buyer acquired at all three prices.
+  The reported primary differences were zero. Completed tables reproduced
+  the joint benchmark. A table check measures reading. Presentation and
+  calculation demands change together. Preserve the registered primary arm.
+- CPU check of analysis.interval with four positive discordances gives
+  lower bound −0.491867, below +0.20 even in this ideal case. No pilot
+  inference about the 96-block study. Reanalyse scored exports when available.
+- Factory Stage 4 reduced rest restoration from six to one. Median change
+  in same-window late production and consumption versus eating control was
+  zero. Scripted renewal was feasible. Next probe makes the comparison
+  explicit under unchanged rules. Keep this separate from M1.
+- Hold both Runpod studies. Tensorbook M1 study unscheduled after the probe.
+  A later independent replication requires clearance, identical revision and
+  separate provenance. Both machines use CUDA, so isolate export directories
+  by hardware before any transfer. No pooling or raw replies in Git.
