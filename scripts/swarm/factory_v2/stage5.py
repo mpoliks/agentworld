@@ -186,3 +186,7 @@ def main():
                     raise
     if failed:
         raise SystemExit(f"failed seeds: {failed}")
+
+
+if __name__ == "__main__":
+    main()
