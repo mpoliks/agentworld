@@ -2,8 +2,8 @@
 
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-18 December 2026 around 08:29 UTC, main a5d902b. Commit comments
-215818750 and 215818751 addressed. PR #2 review requested from mpoliks, approval pending.
+18 December 2026 around 15:21 UTC, main a4ef8b1. Commit comments
+215818750 and 215818751 addressed. Marek merged PR #2. Queue clearance unconfirmed.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
@@ -14,8 +14,8 @@ modify pinned files. No merge to main. Metal remains deferred by user.
 - [M1 PR #2](https://github.com/mpoliks/agentworld/pull/2) at 88c32ba.
   [Decision sheet](../plans/m1_margin_swap.md) and [runbook](../plans/m1_operator.md).
   Scripted fixtures only. Cycle 9 paused. No model calls, no Factory data.
-  Await Marek's review, CPU replication, merge and queue clearance. Operator
-  only. Mac pressure still warning at 14:50 UTC. Keep 130000, 130001–4 and
+  Await operator confirmation of CPU replication and queue clearance. Operator
+  only. Mac previously at warning pressure. Keep 130000, 130001–4 and
   131001–96 reserved. Do not mix backends or substitute weights.
 - [Cycle 8](../plans/cycle8_results.md), ws/C8-interdependence c2475fd,
   [Cycles 1–7 briefing](marek_cycles1_7.md), offline ../The-Fourth-Vote.html.

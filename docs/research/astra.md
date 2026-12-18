@@ -490,3 +490,11 @@ Marek's recorded F3 run. Metal deferred and weights untouched. See the
   three contrasts had 96 positive study blocks. Even perfect pilot responses
   leave the lower bounds below zero. Keep pilot strictly for feasibility.
   No model execution, GPU rental or main changes.
+
+## 18 December 2026 · M1 merged upstream
+
+At 15:21 UTC the session check found Marek merged PR #2 at 15:15 UTC.
+The tree at a4ef8b1 matches the tested 88c32ba. No newer review comments
+or queue clearance found. The registered run remains with the operator.
+Coordinate any independent CUDA replication separately before scheduling.
+No inference or resource deployment in this session.
