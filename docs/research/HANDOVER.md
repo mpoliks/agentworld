@@ -1,5 +1,7 @@
 # Astra handover · 18 December 2026 · M1 operator review
 
+[Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
+Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. The latter is a random fixture.
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
