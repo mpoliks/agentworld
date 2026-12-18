@@ -534,3 +534,12 @@ separates assistance, paid uptake and net benefit. Checked six best actions,
 earnings and maximum gains against scripts.astra.m1.economy.ledger().
 The 17-unit fee exceeds every legal improvement. No experimental code,
 inference or spending. Review after Factory probe and M1. Runpod hold remains.
+
+## 18 December 2026 · M3 review
+
+18:30 UTC session check, main a4ef8b1. [Marek’s reply](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7847096245)
+endorses the draft's distinction between demand for an offered service and
+spontaneous market formation. Retain purchases at 17 as payoff violations
+and report buyer losses separately from provider revenue. The draft already
+covers these cases. No implementation or GPU time. Factory disclosure probe
+and M1 remain ahead, with the M1 decision rule unchanged. Runpod hold stands.

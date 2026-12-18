@@ -3,7 +3,7 @@
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-18 December 2026 16:03 UTC, main a4ef8b1. [Marek’s update](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296)
+18 December 2026 18:30 UTC, main a4ef8b1. [Marek’s update](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296)
 supersedes the older queue entry. **Hold M1 and M2 on Runpod.**
 Next on Tensorbook is a short Factory notice probe, then the proposed
 M1 study (unscheduled). Only after separate clearance consider an independent
@@ -13,6 +13,7 @@ C7 labels f89df1e and offline ../Moving-Positions.html updated.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
 [M3 draft #4](https://github.com/mpoliks/agentworld/pull/4) at 177b4d5 on ws/M3-legibility. Design only. Revisit after Factory probe and M1.
+[Marek’s M3 feedback](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7847096245) confirms the distinction. Retain overpriced and loss-making purchases. No M3 implementation or GPU time. Keep M1 decision rule unchanged.
 Stage 4 complete per operator. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
