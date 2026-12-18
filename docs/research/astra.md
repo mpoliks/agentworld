@@ -525,3 +525,12 @@ observations are attributed to Marek, pending independent summary checks.
   A later independent replication requires clearance, identical revision and
   separate provenance. Both machines use CUDA, so isolate export directories
   by hardware before any transfer. No pooling or raw replies in Git.
+
+## 18 December 2026 · M3 design only
+
+16:05 UTC session check, upstream a4ef8b1. No feedback after 7845564296.
+[M3 draft #4](https://github.com/mpoliks/agentworld/pull/4) at 177b4d5
+separates assistance, paid uptake and net benefit. Checked six best actions,
+earnings and maximum gains against scripts.astra.m1.economy.ledger().
+The 17-unit fee exceeds every legal improvement. No experimental code,
+inference or spending. Review after Factory probe and M1. Runpod hold remains.

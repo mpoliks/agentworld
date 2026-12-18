@@ -12,6 +12,7 @@ C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
+[M3 draft #4](https://github.com/mpoliks/agentworld/pull/4) at 177b4d5 on ws/M3-legibility. Design only. Revisit after Factory probe and M1.
 Stage 4 complete per operator. Never analyse partial data or
 modify pinned files. No merge to main. Metal remains deferred by user.
 
