@@ -359,7 +359,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -386,6 +386,7 @@ Update this table in the same pull request as the work.
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
+| F4-stated | Marek | running 2026-12-18; exploratory | `stage5-gemma4` | | [Probe](factory_v2_stage5.md). Same payoff, comparison stated. Seeds 309–316 |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
 | F5 | Marek | not started | | | |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
