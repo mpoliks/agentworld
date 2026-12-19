@@ -12,8 +12,8 @@ Next on Tensorbook is a short Factory notice probe, then the proposed
 M1 study (unscheduled). Only after separate clearance consider an independent
 Runpod replication at a4ef8b1. Keep hardware results separate, never pooled.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
-[M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 9aef1eb targets astra/testing.
-Review docs/plans/m2_disclosure.md on that branch. Agree prior, binding ballot and private vote memory before tokenizer checks and pilot sizing.
+[M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 8698570 targets astra/testing.
+Review docs/plans/m2_memory.md on that branch. User text matched offline. Agree prior, ballot draw and reminder control before full template checks and pilot sizing.
 [C5C and C3 draft #7](https://github.com/mpoliks/agentworld/pull/7) b6a3929 on ws/R2-replication-designs has proposals and CPU examples only.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.

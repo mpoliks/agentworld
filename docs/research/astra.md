@@ -592,3 +592,18 @@ C5C congestion and C3 provider withdrawal. On ws/R2-replication-designs
 `python scripts/astra/replication/controls.py` passed allocation and budget
 cases. No new empirical conclusions. Preserve C3's negative finding.
 No inference or GPU booking. Both drafts target astra/testing.
+
+## 19 December 2026 · M2 offline token audit
+
+10:10 UTC. Session checks complete. Main a4ef8b1, F4 branch 6e1b7d3,
+latest Marek feedback 7847096245 unchanged. M1 before M2. No clearance.
+[Draft #3](https://github.com/mpoliks/agentworld/pull/3) 8698570 includes
+[the reminder proposal](https://github.com/mpoliks/agentworld/blob/44f6f09/docs/plans/m2_memory.md).
+Verified the pinned GGUF SHA-256. Ran node scripts/astra/m2/disclosure/audit.mjs
+with b13304 offline. Original B and C histories vary by up to one and two
+user tokens respectively. All 1,536 revised within-stage groups matched.
+Full template counts unverified. No model decisions. Original disclosure
+and M2 benchmark fixtures identical. C7 checks and Factory Stage 3 CPU
+control passed. AGENTS targeted suite 68 passed, one absent V1 data skip.
+No GPU job or protocol freeze. A reminder adds 48 prospective calls per
+network. Review before adopting it.
