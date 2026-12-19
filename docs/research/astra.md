@@ -624,3 +624,19 @@ Corrected to seven and added a separate occupied fallback case yielding six.
 C5C queue and 3,500 allocation checks, exact Python controls and Stage 3 CPU
 control passed. Targeted suite 68 passed, one absent local V1 skip.
 Next review opportunity strata, information costs and service law.
+
+## 19 December 2026 · Shared switching
+
+10:31 UTC. Session checks complete. Main a4ef8b1, F4 6e1b7d3, no new
+Marek feedback after 7847096245. No operator request. M1 remains first.
+[Draft #7](https://github.com/mpoliks/agentworld/pull/7), design af8090d,
+analysis 9b1b486. Scripted replay of 320 existing seeds. Follow commands
+in docs/plans/r2_synchrony.md on ws/R2-replication-designs. At equal
+50% switching, rotating menus, two slots and .65 service, shared minus
+independent delivery −2.85 pp. All eight served −10.50 pp. Fixed null.
+A constructed reversal is possible. No evidence that communication causes
+synchronized choices. Keep that question separate for future testing.
+Repeated aggregate output identical. Priority recursion and 1,280 archived
+baselines passed. Eight seeds regenerated exactly. Ruff clean. Original
+delivery fixture, 3,500 allocation checks, exact controls and Stage 3 CPU
+control passed. 68 tests passed, one absent local V1 skip. No GPU work.
