@@ -14,7 +14,7 @@ Runpod replication at a4ef8b1. Keep hardware results separate, never pooled.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 8698570 targets astra/testing.
 Review docs/plans/m2_memory.md on that branch. User text matched offline. Agree prior, ballot draw and reminder control before full template checks and pilot sizing.
-[C5C and C3 draft #7](https://github.com/mpoliks/agentworld/pull/7) b6a3929 on ws/R2-replication-designs has proposals and CPU examples only.
+[C5C and C3 draft #7](https://github.com/mpoliks/agentworld/pull/7) 6c29262 on ws/R2-replication-designs includes C5C scripted delivery checks and C3 design. Review r2_delivery_checks.md before sizing any pilot.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
 [M3 draft #4](https://github.com/mpoliks/agentworld/pull/4) at 177b4d5 on ws/M3-legibility. Design only. Revisit after Factory probe and M1.

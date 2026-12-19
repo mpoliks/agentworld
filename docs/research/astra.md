@@ -607,3 +607,20 @@ and M2 benchmark fixtures identical. C7 checks and Factory Stage 3 CPU
 control passed. AGENTS targeted suite 68 passed, one absent V1 data skip.
 No GPU job or protocol freeze. A reminder adds 48 prospective calls per
 network. Review before adopting it.
+
+## 19 December 2026 · C5C delivery controls
+
+10:25 UTC. Session check complete, no newer Marek feedback than 7847096245.
+Main a4ef8b1. M1 first, no inference or launch. [Draft #7](https://github.com/mpoliks/agentworld/pull/7)
+at 6c29262. Scripted only. Ran node scripts/astra/replication/check_delivery.mjs
+twice with identical summaries. Matched 160 archived buyer probes across
+two reused benchmark seeds. Fixed menus had no alternative beyond the
+first fallback. In rotating 100702 at two slots, counts delivered 32/40
+versus board 29/40 at .65. Exploratory .10 stress added after .65 showed
+no execution loss. In 100701 rotating at two slots, maximum reservations
+36 delivered 22 versus counts 33 delivering 25. Hindsight bound 26.
+First synthetic test expected six incorrectly with an empty fallback.
+Corrected to seven and added a separate occupied fallback case yielding six.
+C5C queue and 3,500 allocation checks, exact Python controls and Stage 3 CPU
+control passed. Targeted suite 68 passed, one absent local V1 skip.
+Next review opportunity strata, information costs and service law.
