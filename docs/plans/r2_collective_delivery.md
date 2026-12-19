@@ -1,6 +1,8 @@
 # C5C replication · Does knowing the queue improve delivery?
 
-**CPU design only. Scripted controls. No model decisions or GPU request.**
+**CPU prototype. Scripted controls. No model decisions or GPU request.**
+See [scripted delivery checks](r2_delivery_checks.md) for the separate CPU replay.
+
 Second in [the proposed replication sequence](https://github.com/mpoliks/agentworld/blob/6e1b7d3/docs/plans/test_plan.md#r--independent-model-replications-cpu-design-first-no-gpu-allocation).
 Retain the [original eligibility definition](cycle5c_protocol.md).
 Do buyers avoid simultaneous collisions when all can inspect demand for
@@ -55,8 +57,7 @@ alternatives give counts (8,7,7,7). With three slots (8,8,8,8). Two buyers
 with menus {A,B} and {A} can achieve two with one slot each. Two nominations
 of A give only one. Correct routing followed by one service failure gives
 (2,2,2,1). [Small checks](../../scripts/astra/replication/controls.py)
-cover these identities. The flexible arrival script needs a separate full
-history implementation before any pilot.
+cover these identities. The CPU replay now checks flexible arrival on both benchmark histories.
 
 Primary proposed contrasts are paired changes in D from private to disclosure
 and disclosure to board. A higher R without higher D fails the delivery claim.
