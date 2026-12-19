@@ -568,3 +568,27 @@ seeds planned. No completion or M1 clearance seen. The branch’s R section
 prioritizes C7, C5C, C3 and C8 for CPU preparation. Compare the three
 disclosures and retained history in C7 with M2’s first-ballot design.
 Keep the original M1 decision rule and all launch holds unchanged.
+
+## 19 December 2026 · Staged C7 disclosure and follow-up designs
+
+07:41 UTC. Initial HTTP/2 fetch failed. HTTP/1.1 retry completed the session
+checks. No newer feedback than 7847096245 or launch clearance. Main a4ef8b1.
+[Draft #3](https://github.com/mpoliks/agentworld/pull/3) 9aef1eb adds three
+potentially binding ballots with one common settlement draw. Retained
+contexts reconstruct own votes only. The prior and lottery are proposals.
+
+Scripted simulations — no LLM decisions. On ws/M2-temporality run
+`node scripts/astra/m2/disclosure/check.mjs` and compare the fixture.
+32 networks, 3,584 scripted payloads. Potential passage at the final
+25% announcement was 25/32. If that ballot settled, 125/256 buyers lost
+with fixed positions and 114/256 with mobility. Same total gain. These
+are paired counterfactuals, not additional independent observations.
+Original 192-network fixture identical. Targeted tests 87 passed, one
+skip for unavailable local Factory V1 data. Token matching, comprehension,
+independent pilot sizing and preregistration remain pending. M1 first.
+
+[Draft #7](https://github.com/mpoliks/agentworld/pull/7) b6a3929 covers
+C5C congestion and C3 provider withdrawal. On ws/R2-replication-designs
+`python scripts/astra/replication/controls.py` passed allocation and budget
+cases. No new empirical conclusions. Preserve C3's negative finding.
+No inference or GPU booking. Both drafts target astra/testing.

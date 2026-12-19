@@ -1,6 +1,6 @@
-# Astra handover · 18 December 2026 · M1 operator review
+# Astra handover · 19 December 2026 · CPU replication designs
 
-19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. Check C7 scope against M2 before new work. No new GPU clearance.
+19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. C7 comparison prepared in #3. No new GPU clearance.
 [Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
 Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. The latter is a random fixture.
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
@@ -12,7 +12,9 @@ Next on Tensorbook is a short Factory notice probe, then the proposed
 M1 study (unscheduled). Only after separate clearance consider an independent
 Runpod replication at a4ef8b1. Keep hardware results separate, never pooled.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
-[M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 0e94a4f targets astra/testing.
+[M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 9aef1eb targets astra/testing.
+Review docs/plans/m2_disclosure.md on that branch. Agree prior, binding ballot and private vote memory before tokenizer checks and pilot sizing.
+[C5C and C3 draft #7](https://github.com/mpoliks/agentworld/pull/7) b6a3929 on ws/R2-replication-designs has proposals and CPU examples only.
 Use ws/M2-temporality for the proposed preregistration. No merge yet.
 M1 first. No M2 launch request or inference. Leave untracked M1 copies alone.
 [M3 draft #4](https://github.com/mpoliks/agentworld/pull/4) at 177b4d5 on ws/M3-legibility. Design only. Revisit after Factory probe and M1.
