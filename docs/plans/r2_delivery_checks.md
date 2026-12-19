@@ -99,3 +99,5 @@ congestion and feasible but collision-prone networks prospectively. Mask
 and match rendered inputs, rotate public labels independently of priority,
 price communication and freeze the service law. Retain all outcomes.
 A bargaining test still requires rights, costs and explicit trade consent.
+
+Follow-up — [equal-probability switching across 320 archived histories](r2_synchrony.md).
