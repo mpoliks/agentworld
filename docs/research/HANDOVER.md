@@ -1,5 +1,6 @@
 # Astra handover · 18 December 2026 · M1 operator review
 
+19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. Check C7 scope against M2 before new work. No new GPU clearance.
 [Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
 Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. The latter is a random fixture.
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.

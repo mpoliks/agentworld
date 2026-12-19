@@ -558,3 +558,13 @@ pytest including scripts/astra/review and the two tracked M1 test files
 passed 87, one absent local V1 skip. Ruff and Stage 3 CPU controls passed.
 Host check syntax only. No raw or actual model exports used. Await
 operator evidence and review. Never pool devices.
+
+## 19 December 2026 · Marek’s replication plan
+
+07:27 UTC. Main a4ef8b1, no newer comments than 7847096245. New remote
+[branch at 6e1b7d3](https://github.com/mpoliks/agentworld/tree/6e1b7d3)
+reports Stage 3 null and Stage 4 stop. Stage 5 compares wording, eight
+seeds planned. No completion or M1 clearance seen. The branch’s R section
+prioritizes C7, C5C, C3 and C8 for CPU preparation. Compare the three
+disclosures and retained history in C7 with M2’s first-ballot design.
+Keep the original M1 decision rule and all launch holds unchanged.
