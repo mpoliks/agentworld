@@ -2,6 +2,8 @@
 
 **Proposed preregistration behind M1 · scripted CPU checks only · no LLM decisions**
 
+For the subsequent CPU-only [three-ballot disclosure extension](m2_disclosure.md), see its separate settlement checks. The commands below apply only to the original first-ballot design. Both remain on hold.
+
 [Marek’s question](https://github.com/mpoliks/agentworld/commit/b335e6bd4509016a01db8472ab398adcd60185e4#commitcomment-215818750)
 asks whether buyers given the C7 economic facts independently vote as the
 analytical benchmark predicts. This draft replicates the **first ballot**.
