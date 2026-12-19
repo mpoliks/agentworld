@@ -2,6 +2,8 @@
 
 **Scripted simulations — no LLM decisions. CPU preparation for review only.**
 
+See the [matched reminder proposal and tokenizer audit](m2_memory.md) for a separate three-context variant.
+
 This extension follows [Marek’s C7 replication brief](https://github.com/mpoliks/agentworld/blob/6e1b7d3/docs/plans/test_plan.md#r--independent-model-replications-cpu-design-first-no-gpu-allocation).
 The [original M2](m2_temporality.md) isolates the first ballot near the
 analytical threshold. Keep that benchmark intact. This separate experiment

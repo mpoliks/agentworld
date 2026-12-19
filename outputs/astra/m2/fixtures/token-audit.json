@@ -1,0 +1,57 @@
+{
+  "scope": "Offline user text only. No model decisions.",
+  "model": ".agentworld/models/gemma-4-12b-it-Q4_K_M.gguf",
+  "build": "b13304",
+  "uniqueTexts": 16307,
+  "sha256": "f649f5d571220e6bbc2e578549e2714b9044fbb3dedef4e2eac61bdef9628163",
+  "summary": [
+    {
+      "stage": 0,
+      "groups": 512,
+      "original": {
+        "unequal": 0,
+        "maxGap": 0,
+        "min": 289,
+        "max": 300
+      },
+      "candidate": {
+        "unequal": 0,
+        "maxGap": 0,
+        "min": 294,
+        "max": 305
+      }
+    },
+    {
+      "stage": 1,
+      "groups": 512,
+      "original": {
+        "unequal": 512,
+        "maxGap": 1,
+        "min": 289,
+        "max": 301
+      },
+      "candidate": {
+        "unequal": 0,
+        "maxGap": 0,
+        "min": 295,
+        "max": 306
+      }
+    },
+    {
+      "stage": 2,
+      "groups": 512,
+      "original": {
+        "unequal": 512,
+        "maxGap": 2,
+        "min": 278,
+        "max": 291
+      },
+      "candidate": {
+        "unequal": 0,
+        "maxGap": 0,
+        "min": 287,
+        "max": 298
+      }
+    }
+  ]
+}
