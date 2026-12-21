@@ -1,16 +1,16 @@
-# Astra handover · 19 December 2026 · CPU replication designs
+# Astra handover · 21 December 2026 · Tensorbook M1 approved after F5
 
-19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. C7 comparison prepared in #3. No new GPU clearance.
+19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. C7 comparison prepared in #3. No Runpod clearance.
 [Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
 Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. The latter is a random fixture.
 [HW1 synthetic CUDA check](cuda_check.md) complete. Temporary Pod terminated. No M1 launch.
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
-18 December 2026 18:30 UTC, main a4ef8b1. [Marek’s update](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7845564296)
-supersedes the older queue entry. **Hold M1 and M2 on Runpod.**
-Next on Tensorbook is a short Factory notice probe, then the proposed
-M1 study (unscheduled). Only after separate clearance consider an independent
-Runpod replication at a4ef8b1. Keep hardware results separate, never pooled.
+[Marek’s Stage 5 report and F5 queue](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7917058912).
+Exploratory Stage 5 complete, both paired medians zero. F5 repeats Stage 3 on Granite.
+[Roberto approved Tensorbook M1 after F5](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7923065220).
+Marek operates a4ef8b1, 9,216 requests, seeds 131001–131096, CUDA one slot.
+No launch confirmation yet. Hold Runpod, M2 and M3. Never pool hardware results.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 8698570 targets astra/testing.
 Review docs/plans/m2_memory.md on that branch. User text matched offline. Agree prior, ballot draw and reminder control before full template checks and pilot sizing.

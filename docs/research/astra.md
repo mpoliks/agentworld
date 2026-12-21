@@ -649,3 +649,36 @@ Runpod hold remains in place. No review or launch requested.
 
 17:31 UTC. Full GitHub check repeated. No upstream change, new review,
 Stage 5 report or scheduling update since 16:46. Hold unchanged.
+
+19:57 UTC. GitHub checks complete. No new feedback or upstream changes
+since 17:31. No posted Stage 5 result, M1 schedule or Runpod clearance.
+
+## 20 December 2026 · GitHub status check
+
+08:22 UTC. Session checks complete. No new feedback or upstream changes
+since 19:57 UTC yesterday. Stage 5 results and M1 schedule remain unposted.
+Runpod hold unchanged.
+
+18:28 UTC. GitHub checks complete. No new commits, comments, reviews,
+Stage 5 results or M1 schedule since 08:22. Runpod hold unchanged.
+
+## 21 December 2026 · GitHub status check
+
+06:54 UTC. All session checks complete. No changes since 20 December
+18:28 UTC. No posted Stage 5 results, M1 schedule or Runpod clearance.
+
+15:17 UTC. GitHub checks complete. No new feedback, upstream changes,
+Stage 5 results or M1 schedule since 06:54. Runpod hold unchanged.
+
+18:52 UTC. [Marek’s 15:22 update](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7917058912)
+supersedes the previous queue. Operator reports exploratory Stage 5 finished
+8/8, median paired difference zero both windows. Findings note pending.
+F5 stage3-granite42 seeds 401–432 reported running. No interim analysis.
+Marek requests Roberto’s GitHub decision on Tensorbook M1 after F5 at
+a4ef8b1, 9,216 requests, 131001–131096, CUDA one slot. Decision pending.
+Runpod held. M2 and M3 unlaunched. No reply sent.
+
+18:54 UTC. Rechecked GitHub. [Posted Roberto’s approval](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7923065220)
+for Marek to run M1 on the Tensorbook after F5 under the frozen protocol.
+No launch confirmation. Wait for complete exports before scoring. Runpod
+requires separate clearance. M2 and M3 remain on hold.
