@@ -7,12 +7,11 @@ import numpy as np
 import pytest
 
 from scripts.astra.m1 import cases as m1
-from scripts.astra.m1.runtime import BUILD
 from scripts.astra.m1b import operator as op
 from scripts.astra.m1b import study
 from scripts.astra.m1b.controls import payoffs
 
-PROPS = {"build_info": BUILD, "chat_template": "fake"}
+PROPS = {"total_slots": op.SLOTS, "default_generation_settings": {"n_ctx": op.CONTEXT}}
 
 
 def answer(c, policy):
@@ -42,7 +41,9 @@ class Stub:
     def __init__(self, policy, fail_after=None):
         self.policy, self.calls, self.fail_after = policy, [], fail_after
 
-    def query(self, endpoint, payload):
+    def query(self, endpoint, payload=None):
+        if endpoint == "/props":
+            return PROPS
         if self.fail_after is not None and len(self.calls) >= self.fail_after:
             raise TimeoutError("scripted interruption")
         self.calls.append(payload["seed"])
@@ -73,14 +74,16 @@ def rig(tmp_path, monkeypatch):
 
         @contextmanager
         def fake(*args):
-            yield stub, PROPS, 0
+            yield stub, "fake template"
 
         monkeypatch.setattr(op, "worker", fake)
+        monkeypatch.setattr(op, "connect", lambda client: stub)
         return stub
 
     monkeypatch.setattr(op, "BASE", tmp_path)
     monkeypatch.setattr(op, "git", lambda *a: "")
     monkeypatch.setattr(op, "server_running", lambda: False)
+    monkeypatch.setattr(op, "verify_weights", lambda *a: None)
     return use
 
 
@@ -210,13 +213,16 @@ def test_sizing_is_cautious():
 def test_launch_resume_seal_export_and_tamper(rig, tmp_path):
     with pytest.raises(ValueError):
         op.launch("smoke", False)
-    first = rig("good", fail_after=30)
-    with pytest.raises(TimeoutError):
-        op.launch("smoke", True)
-    second = rig("good")
+    done = []
+    for stop in (7, 25):  # once among the parallel sheets, once among the decisions
+        stub = rig("good", fail_after=stop)
+        with pytest.raises(TimeoutError):
+            op.launch("smoke", True)
+        done += stub.calls
+    last = rig("good")
     op.launch("smoke", True)
-    assert len(first.calls) == 30 and len(second.calls) == study.PER_BLOCK - 30
-    assert not set(first.calls) & set(second.calls)
+    done += last.calls
+    assert len(done) == len(set(done)) == study.PER_BLOCK and last.calls
     with pytest.raises(RuntimeError):
         op.launch("smoke", True)
     op.launch("pilot", True)

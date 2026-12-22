@@ -1,6 +1,6 @@
 # M1B amendment: written steps and an accuracy minimum
 
-**Fixed 2026-12-22, before any M1B model call.** This amends
+**Fixed 2026-12-22, before the pilot.** This amends
 [Roberto's M1B draft](m1b_working_space.md), which stays unedited. Where the two differ, this
 note applies. Marek, who operates the Tensorbook, asked for the two additions and for the run
 to go ahead once they were in. Roberto has not reviewed this note.
@@ -69,7 +69,10 @@ worst false-support rate was 0.7% per endpoint against a nominal 0.5%.
 - **Sizing:** gains are sized at .45, not .25. M1's direct joint contrast was −.07, so a route
   that reaches .45 should also gain about that much. At .25 the study would need several hundred
   blocks. A true gain near .25 may therefore come out unresolved.
-- **Token caps:** 1,024 for Steps, 256 for the worksheet, 128 for decisions.
+- **Token caps:** 2,048 for Steps, 256 for the worksheet, 128 for decisions.
+- **Four slots for sheets.** Sheets do not depend on each other, so four run at once, each with
+  M1's 4,096-token context. Decisions run one at a time, as in M1. Batching can change a sheet's
+  sampled text, so sheets may not replay exactly from their seeds.
 - **No review pause** between pilot and study. The rules here decide, and the operator starts it.
 
 ## Size and stopping
@@ -82,8 +85,7 @@ There is no interim scoring and no extension.
 
 ## Run
 
-Gemma 4 12B Q4_K_M, build b13304, one CUDA slot, 4,096 context, reasoning off, temperature 0.7,
-as in M1. All sheets run first in random order, then all decisions.
+Gemma 4 12B Q4_K_M, build b13304, CUDA, 4,096 context per slot, reasoning off, temperature 0.7. All sheets run first in random order, then all decisions.
 
 ```bash
 python -m scripts.astra.m1b.operator launch smoke --operator-approved
@@ -93,8 +95,11 @@ python -m scripts.astra.m1b.operator launch study --operator-approved
 ```
 
 The smoke test is one block (170000). Every reply must be valid. It checks the format and token
-cap, and enters no result. At M1's speed the pilot should take about 45 minutes and a study
-5 to 9 hours.
+cap, and enters no result.
+
+A first smoke test at `4dce70b` used one slot and a 1,024-token cap for Steps. All 69 replies were
+valid, but the longest working took 928 tokens and Steps averaged 24 seconds. The cap and the slots
+were changed for those reasons. The prompts, accuracy minimum and analysis were not changed.
 
 ## Limits
 

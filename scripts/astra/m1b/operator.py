@@ -20,18 +20,23 @@ import json
 import math
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from scripts.astra.m1.economy import ledger
 from scripts.astra.m1.operator import digest, git, store, write_once
-from scripts.astra.m1.runtime import BUILD, MODEL, call, flags, worker
+from scripts.astra.m1.runtime import BUILD, MODEL, call
+from scripts.astra.m1.runtime import flags as m1_flags
 from scripts.astra.m1b import study
-from scripts.open_models import ROOT
+from scripts.local_llama import LocalConnection, worker
+from scripts.open_models import CACHE, ROOT
+from scripts.open_models import verify as verify_weights
 
 HERE = Path(__file__).resolve().parent
 BASE = ROOT / ".agentworld" / "m1b"
 EXPORT = ROOT / "outputs/astra/m1b"
 STAGES = ("smoke", "pilot", "study")
+SLOTS, CONTEXT = 4, 4096  # sheets run four at a time; decisions run one at a time, as in M1
 INPUTS = (
     "scripts/astra/m1b/study.py",
     "scripts/astra/m1b/controls.py",
@@ -56,6 +61,18 @@ def batch(stage):
 
 def sources():
     return {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in INPUTS}
+
+
+def flags():
+    """M1's flags with four slots, each keeping M1's 4,096-token context."""
+    out = m1_flags("cuda")
+    out[out.index("--parallel") + 1] = str(SLOTS)
+    out[out.index("--ctx-size") + 1] = str(SLOTS * CONTEXT)
+    return out
+
+
+def connect(client):
+    return LocalConnection(client.path)
 
 
 def server_running():
@@ -111,6 +128,50 @@ def decide():
     return meta, result
 
 
+def run(stage, n, root, client, total):
+    """Answer what is missing: independent sheets in parallel, then decisions in sequence."""
+    records, start, fresh = {}, time.monotonic(), 0
+
+    def one(c):
+        if (root / "STOP").exists():
+            raise RuntimeError("Stop requested")
+        r = call(connect(client), c["payload"])
+        store(root, c, r)
+        return r
+
+    def saved(c, r, phase):
+        nonlocal fresh
+        records[c["id"]] = r
+        fresh += 1
+        if fresh % 25 == 0 or len(records) == total:
+            each = (time.monotonic() - start) / fresh
+            print(f"{stage} {len(records)}/{total} {phase} {each:.2f}s/request", flush=True)
+
+    todo = []
+    for c in map(study.request, study.keys(stage, n)[0]):
+        if (root / (c["id"] + ".json")).exists():
+            records[c["id"]] = receipt(root, c)
+        else:
+            todo.append(c)
+    with ThreadPoolExecutor(SLOTS) as pool:
+        jobs = {pool.submit(one, c): c for c in todo}
+        try:
+            for job in as_completed(jobs):
+                saved(jobs[job], job.result(), "sheets")
+        except BaseException:
+            pool.shutdown(cancel_futures=True)
+            raise
+    start, fresh = time.monotonic(), 0
+    for c in requests(stage, n, records):
+        if c["id"] in records:
+            continue
+        if (root / (c["id"] + ".json")).exists():
+            records[c["id"]] = receipt(root, c)
+        else:
+            saved(c, one(c), "decisions")
+    return records
+
+
 def launch(stage, approved):
     if not approved:
         raise ValueError("Explicit operator approval required")
@@ -138,9 +199,16 @@ def launch(stage, approved):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if server_running():
             raise RuntimeError("Another model server is running")
-        with worker("cuda", root) as (client, props, _):
-            sheet_keys, decision_keys = study.keys(stage, n)
-            total = len(sheet_keys) + len(decision_keys)
+        weights = CACHE / MODEL.filename
+        verify_weights(weights, MODEL)
+        with worker(weights, root / f"{time.time_ns()}.log", flags()) as (client, template):
+            props = client.query("/props")
+            if (props["total_slots"], props["default_generation_settings"]["n_ctx"]) != (
+                SLOTS,
+                CONTEXT,
+            ):
+                raise RuntimeError("Unexpected slots or context")
+            total = study.PER_BLOCK * (n or len(study.blocks(stage)))
             meta = {
                 "stage": stage,
                 "evidence": f"M1B MODEL DECISIONS / cuda / {stage}",
@@ -148,10 +216,10 @@ def launch(stage, approved):
                 "requests": total,
                 "revision": git("rev-parse", "HEAD"),
                 "build": BUILD,
-                "flags": flags("cuda"),
+                "flags": flags(),
                 "model": MODEL.filename,
                 "model_sha256": MODEL.sha256,
-                "template_sha256": digest(props["chat_template"]),
+                "template_sha256": digest(template),
                 "ledger_sha256": ledger()[1],
                 "source_sha256": sources(),
             }
@@ -163,20 +231,7 @@ def launch(stage, approved):
                     raise ValueError("Different resume manifest")
             else:
                 write_once(path, meta)
-            records, start, fresh = {}, time.monotonic(), 0
-            for i, c in enumerate(requests(stage, n, records), 1):
-                if (root / "STOP").exists():
-                    raise RuntimeError("Stop requested")
-                if (root / (c["id"] + ".json")).exists():
-                    records[c["id"]] = receipt(root, c)
-                    continue
-                records[c["id"]] = r = call(client, c["payload"])
-                store(root, c, r)
-                fresh += 1
-                if fresh % 25 == 0 or i == total:
-                    each = (time.monotonic() - start) / fresh
-                    phase = "sheets" if i <= len(sheet_keys) else "decisions"
-                    print(f"{stage} {i}/{total} {phase} {each:.2f}s/request", flush=True)
+            records = run(stage, n, root, client, total)
         write_once(root / "complete.json", digest([meta, records]))
     print(f"{stage} complete: {total} requests", flush=True)
 

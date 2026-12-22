@@ -25,7 +25,7 @@ from scripts.astra.m1b.controls import FEES, checked, minmax, order, payoffs, te
 SHEETS = ("worksheet", "steps")
 SOURCE = {"shown": "worksheet", "worked": "steps"}
 DECISIONS = ("anchor", "direct", "shown", "worked", "masked", "table")
-TOKENS = {"worksheet": 256, "steps": 1024}
+TOKENS = {"worksheet": 256, "steps": 2048}
 MASK = "X.X"  # Gemma splits numbers into digits, so this is as long as a two-digit number.
 STATES = ("normal", "outage", "expected")
 PER_BLOCK = 69
