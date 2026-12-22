@@ -742,3 +742,18 @@ interval endpoints differing by <2e-16. All counts and decisions agree.
 No tolerance or file changes. Private archive not independently verified.
 F5 Granite engagement failed descriptively. Review shuffled options,
 working space, wider payoff gap and a centered joint contrast next.
+
+## 22 December 2026 · M1B draft and M1 review
+
+16:04 UTC. Session checks complete. No newer feedback than 7955578843.
+[Review on #8](https://github.com/mpoliks/agentworld/pull/8#issuecomment-7957963450).
+Reproduced 12 profit rows, role payoffs, valid statuses and registered
+decisions from e6b2b3e. Three last-digit discrepancies remain. Requested
+operator versions. Centered −7/96 is descriptive only.
+[Draft #9](https://github.com/mpoliks/agentworld/pull/9) e9b3462 on
+ws/M1B-working-space. Run .venv/bin/python -m scripts.astra.m1b.review and
+.venv/bin/python -m scripts.astra.m1b.controls there. Scripted checks,
+48 order pairs, 51 requests per proposed block. 84 M1 and engine tests
+passed, one missing local V1 skip. Ruff and Stage 3 CPU control passed.
+Review worksheet, fee change and power before any request. No new
+inference or training. All prior holds remain.

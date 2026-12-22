@@ -1,5 +1,7 @@
 # Astra handover · 22 December 2026 · M1 and F5 complete
 
+[M1B draft #9](https://github.com/mpoliks/agentworld/pull/9) e9b3462 on ws/M1B-working-space. [Review posted on #8](https://github.com/mpoliks/agentworld/pull/8#issuecomment-7957963450). Await review. No launch or seed reservation.
+
 22 Dec · [Marek’s protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487).
 [AT1 published for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581). Local branch ws/AT1-auto-training at f1082e4 is held. See docs/plans/at1_auto_training.md there.
 Only scripted arithmetic checks. Review before implementation. No training or GPU allocation.
