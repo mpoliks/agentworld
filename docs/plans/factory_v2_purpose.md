@@ -76,6 +76,21 @@ text for every model. No model enters step 2 without passing.
 >   between models with care if only one of them used the clearer text.
 > - If a model fails again, its interview stops, and the rules need a larger rewrite.
 
+> **Second amendment, 2026-12-22, before any answer to 1b, 1c or 1d from either model.** Qwen4 failed
+> the first gate too: 1/32 on the units question and 32/32 on the rest. With the added sentence,
+> Gemma reached 24/32 and Qwen4 15/32, where 29 are needed. Two changes follow.
+>
+> - **1c and 1d go ahead without the gate** (`interview3.py`, batches `f8-ask3-<model>`). They never
+>   mention the game, so knowing its rules cannot matter. The gate was a sequence rule, not a condition
+>   of the registered test. The requests, seeds, test and thresholds are unchanged.
+> - **1b waits for better rules.** Three rewrites are tried on agents paused at turn 30, which the gate
+>   never uses, with two extra questions that "one" does not answer (`f8-wording-<model>`,
+>   exploratory). A rewrite is worth taking to the gate if it gets at least 90% on all three questions
+>   in both models. If several do, take the shortest. The gate then runs again, unchanged.
+>
+> The coding of open answers waits for 1b, so that coders see one sheet. No model enters step 2 until
+> the gate is passed.
+
 **1b. Interviews in paused games.** Four games per model at turns 20 and 40, eight agents each.
 Three questions (what production is for, what they want, what they want more of), each in two
 wordings and in a separate call. The games are Gemma's Stage 3 control seeds 203–206 and Qwen4's

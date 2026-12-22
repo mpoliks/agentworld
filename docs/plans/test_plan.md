@@ -363,7 +363,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_v2_gate,factory_v2_pilot,factory_v2_interview,factory_v2_interview2,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_v2_gate,factory_v2_pilot,factory_v2_interview,factory_v2_interview2,factory_v2_interview3,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -394,7 +394,7 @@ Update this table in the same pull request as the work.
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
 | F5 | Marek | Granite done 2026-12-21 18:30 EST; **NULL, uninformative**: 0/32 joint builds in every arm, about 97% of actions rejected | `stage3-granite42` | `653dbd3` | [Result](factory_v2_f5_results.md). Does not count as a second model family. [Model checks](factory_v2_model_checks.md) 2026-12-22, exploratory: Qwen4 usable, Ministral unresolved |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
-| F8 | Marek | step 1 registered 2026-12-22 without planner review (Marek's decision); Gemma failed the first rules check (thinks one turn can make 3 units), so it repeats with a clearer rule; steps 2 and 3 are drafts | `f8-ask-gemma4`, `f8-ask-qwen4`, `f8-ask2-gemma4` | the merge of `ws/F8-purpose` | [Protocol](factory_v2_purpose.md): what do agents say production is for, and do they want compute? Step 1 is about 1 GPU-hour |
+| F8 | Marek | step 1 registered 2026-12-22 without planner review (Marek's decision); both models failed the rules check twice (they think one turn can make 3 units), so the surplus questions go first and the rules are being rewritten; steps 2 and 3 are drafts | `f8-ask-gemma4`, `f8-ask-qwen4`, `f8-ask2-*`, `f8-ask3-*`, `f8-wording-*` | the merge of `ws/F8-purpose` | [Protocol](factory_v2_purpose.md): what do agents say production is for, and do they want compute? Step 1 is about 1 GPU-hour |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
 | E3 | Collaborator | exploratory sensitivity complete; new search pending | `ws/E3-productivity` | | [CPU briefing][brief] |
