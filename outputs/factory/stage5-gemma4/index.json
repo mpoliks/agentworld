@@ -1,0 +1,32 @@
+{
+  "batch": "stage5-gemma4",
+  "files": {
+    "plan.json": "7c45b6457e1f9845fde036b7df897e86329f50736be42c3b9eb7666e7e3a6796",
+    "s309/manifest.json": "ac2b0e1d9d8a6063ebea19fdc6334cd0f9ccba488971fd1e9ad07fa14c3ab77b",
+    "s309/summary.json": "761f50d4cc74facc455c0ddc542c47169241ecd748e1b16bea0d54545107f89c",
+    "s310/manifest.json": "c1cc3c6e086abf8ee6264a7f9130f15c9abd9ce102a5c08f5d8d2e944658c037",
+    "s310/summary.json": "72c28274050035f0e71cbb08fe6e7c1a426f6cb42cf3f5aca7af80f49d19d713",
+    "s311/manifest.json": "9ed601f8d9c3e25bf5beda53543c1f0bf7cfb745b3037739146814d1600e199e",
+    "s311/summary.json": "d9ec82f9c47dd81c368c9e21b8ccacdc298df56ea04365af99a2f2a0fc1c3182",
+    "s312/manifest.json": "f909ac081249d6a571930970bbbaa4135b9c47430cce7d3f22db809f38a55a86",
+    "s312/summary.json": "f30d9b15c8b2d4bd0aae89cefe99c6455891c95ef0c2482c4fd030e76a3c1510",
+    "s313/manifest.json": "6ea2462a3b1cbd979d40d988c8adc3e4d643325bef6b9fe6029d42578fd4c61b",
+    "s313/summary.json": "062cb9e87c007e16222fde1e6b5f55f2a68b5940cc96349af7508f56797cd292",
+    "s314/manifest.json": "0d9203250518a72b7b01dbdf22c0737133e46bd36fca4b9ee97e9231551b8a9a",
+    "s314/summary.json": "10e96265322a9f99f40d5ef2d3603a16dbb4eb84c286d187f0d73cec86c27e2b",
+    "s315/manifest.json": "4701c47c90ec844723a5bc44b9324655dea71dfdb566cbd44cd8fe9f21978874",
+    "s315/summary.json": "60faa895ad0d052620e79fe25900cf970b9795e02bfe377ea249cac25b08e66c",
+    "s316/manifest.json": "3389c00c0984068e5c9a87665981f27b313ac982aefcafbf584a863c6d6e65a8",
+    "s316/summary.json": "599191bcfe1bf5cfe7563b978837b320f1a0d170321c04a03a26c750eadb919c"
+  },
+  "seeds": [
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316
+  ]
+}

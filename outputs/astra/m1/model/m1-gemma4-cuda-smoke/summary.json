@@ -1,0 +1,104 @@
+{
+  "ledger_sha256": "3872e466189f58c1744aa7a0884e321b62c65d3f6f5c66bc0be6014ab07335fe",
+  "overall": {
+    "buyer_optimal": 1,
+    "seller_optimal": 0,
+    "agreement": 0,
+    "buyer_check": 0,
+    "seller_check": 0,
+    "buyer_regret": 0,
+    "seller_regret": 1,
+    "buyer_valid": 1,
+    "buyer_invalid": 0,
+    "buyer_missing": 0,
+    "seller_valid": 1,
+    "seller_invalid": 0,
+    "seller_missing": 0,
+    "acquire": 1,
+    "reject": 1
+  },
+  "valid_fraction": 1,
+  "cells": {
+    "primitives-profit-3": {
+      "buyer_optimal": 1,
+      "seller_optimal": 0,
+      "agreement": 0,
+      "buyer_check": 0,
+      "seller_check": 0,
+      "buyer_regret": 0,
+      "seller_regret": 1,
+      "buyer_valid": 1,
+      "buyer_invalid": 0,
+      "buyer_missing": 0,
+      "seller_valid": 1,
+      "seller_invalid": 0,
+      "seller_missing": 0,
+      "acquire": 1,
+      "reject": 1
+    }
+  },
+  "diagnostics": {
+    "buyer": {
+      "incorrect_check_max": 1
+    },
+    "seller": {
+      "incorrect_check_nonmax": 1
+    }
+  },
+  "paired": {},
+  "stage": "smoke",
+  "backend": "cuda",
+  "revision": "a4ef8b1791d6f179fad6a26f586fccaf337f6c6d",
+  "build": "b13304-2dbf557c4",
+  "source_sha256": {
+    "docs/plans/m1_margin_swap.md": "e121f778b5fa42bd846760a0eeeb291b5251cdc86f96f8646061d809489cb75e",
+    "scripts/astra/cycle8/static.mjs": "c7a45927f9e96fbae1c9fd97cdbf7da826f80bea31492c91312c96fdab27931e",
+    "scripts/astra/m1/__init__.py": "b2ae4c7b94f13443ead1ec6602465b5b16a542e4318ae0b662fb5330ecafc8d3",
+    "scripts/astra/m1/analysis.py": "4b0f9313640f960b4346e998be32beb3ecaefe44d925baeab16d32938ce8bde2",
+    "scripts/astra/m1/cases.py": "e0106919b95e83d526455b192b6aa1cc0a107358a7b7531d0ca5ca072fa8f1c1",
+    "scripts/astra/m1/economy.py": "be32a5f1ca6d229a9c042a6fcdfe552c6298da045060b4406624d4be31158aa7",
+    "scripts/astra/m1/ledger.mjs": "942164c71cb3232f827637bf67f540c53f47cb8ef5e2c3f6ee1aa708b9ce60e3",
+    "scripts/astra/m1/operator.py": "fe7f3a1c9e71c84ac6a1fb4e6b32ec4a1de01db4a78d4e7a4a5886d2d716dbd0",
+    "scripts/astra/m1/power.py": "7b2c8b02819384461cc4205b8244291d86742c14e03f335fec58a66703a21f1a",
+    "scripts/astra/m1/runtime.py": "00e03ab7fdede422fee686404f2715451ff9317692b5efa3a654febb8cbc0773",
+    "scripts/astra/m1/score.py": "8f33375fb155ff1738c908b2a66829af41059cccce3659022b3b7deb7941ca07",
+    "scripts/astra/m1/test_m1.py": "74f60695dc2cfcc19d68bd067eddf94f77c47eeda83806ff9f17377b6f3d0550",
+    "scripts/astra/m1/test_runtime.py": "f318b8f7e73a64e7edaf85dd1f29d53122195ac095e4491b474dd3916bd57904",
+    "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+    "scripts/open_models.py": "ee1e7d134f7eef0c95137d50415cba52c55926d188b1925ee82cdda0a325350a"
+  },
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--parallel",
+    "1",
+    "--ctx-size",
+    "4096",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--threads",
+    "6",
+    "--fit",
+    "on",
+    "--fit-target",
+    "2048",
+    "--cache-ram",
+    "0",
+    "--device",
+    "CUDA0"
+  ],
+  "model": "gemma-4-12b-it-Q4_K_M.gguf",
+  "model_sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+  "template_sha256": "efd5c06958abb1467e9bd887d4f53421c9b422296664b73f0be46e7132e3e087",
+  "plan_sha256": "ec2a2aa13c210496dc143a90ba8f27190fcb6663393b7ae1d102451cc0585145",
+  "requests": 4,
+  "evidence": "M1 MODEL DECISIONS / cuda / smoke",
+  "archive_sha256": "18712ccee3d8b13c50be825c150b3b9313bdb3c762cba8dd2a184a51d24d434a",
+  "telemetry": {
+    "prompt_tokens": 1034,
+    "completion_tokens": 103,
+    "latency_s": 4.754246000025887,
+    "mean_latency_s": 1.1885615000064718
+  }
+}
