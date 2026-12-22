@@ -402,6 +402,7 @@ Update this table in the same pull request as the work.
 | U1 | Collaborator | blocked on H1 | | | |
 | M1 | Collaborator (design); Marek (runs) | done 2026-12-21 21:35 EST; **full claim not supported** | `m1-gemma4-cuda-study` | `a4ef8b1` | [Protocol](m1_margin_swap.md), [result](m1_results.md), [operator handoff](m1_operator.md). Follows printed earnings; does not calculate them in one shot |
 | M1 corrected | Collaborator (design); Marek (runs) | **stopped at the comprehension gate** 2026-12-22: 86/96 margins right, every miss in the narrative seller cells; no decisions asked | `ws/M1-corrected-results` | `289d286` | [Calculation repeat and comprehension gate](m1_corrected.md). Blocks 175001–175008 used. M1B held |
+| M1 corrected 2 | Marek | registered 2026-12-22 without planner review (Marek's decision); queued behind F8 step 1 | `ws/M1-corrected2` | the merge of `ws/M1-corrected2` | [Clearer seller question, one gate per format](m1_corrected2.md). Blocks 177000–177104 and 178001–178096 |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
