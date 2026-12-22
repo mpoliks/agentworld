@@ -325,6 +325,7 @@ Update this table in the same pull request as the work.
 | C5 | Collaborator | symmetric learning pilot complete | `ws/C5-asymmetry` | `46638a7` | [Design](cycle5_design.md), [pilot](cycle5_pilot.md), CPU only |
 | C5B | Collaborator | internal replication and resource screen complete | `ws/C5B-alternatives` | `cceec4d` | [Findings](cycle5b_results.md), [replay](cycle5b_replay.md), CPU only |
 | C5C | Collaborator | branch-frozen internal replication and exploratory drills complete | `ws/C5C-collective` | `39346dd` | [Findings](cycle5c_results.md), [briefing](../research/marek_cycle5c.md), CPU only |
+| R2 | Collaborator | CPU delivery checks and C3 design | `ws/R2-replication-designs` | `9b1b486` | [Shared switching](r2_synchrony.md), [C5C checks](r2_delivery_checks.md), [C5C allocation](r2_collective_delivery.md), [C3 withdrawal](r2_provider.md), no GPU request |
 | C6 | Collaborator | branch-frozen internal validation and exploratory stress tests complete | `ws/C6-resilience` | `d349c8e` | [Methods](cycle6_results.md), [briefing](../research/marek_cycle6.md), CPU only |
 | C7 | Collaborator | branch-frozen mobility study and exact coalition enumeration complete | `ws/C7-solidarity` | `82ed0e4` | [Methods](cycle7_results.md), [briefing](../research/marek_cycle7.md), CPU only |
 | C8 | Collaborator | isolated production accounts and branch-frozen histories complete | `ws/C8-interdependence` | `9d89791` | [Methods](cycle8_results.md), [briefing](../research/marek_cycles1_7.md), CPU only |

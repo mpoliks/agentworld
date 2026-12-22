@@ -1,0 +1,700 @@
+{
+  "status": "Scripted simulations — no LLM decisions",
+  "sha256": "3698a41f44b3c651cb9fec7364cb2aaeb6e41a78672bc19aa76e4e5dccf7c087",
+  "syntheticDelivery": {
+    "private": 7,
+    "disclosure": 7,
+    "sham": 7,
+    "board": 8
+  },
+  "summary": [
+    {
+      "seed": 100701,
+      "mode": "fixed",
+      "slots": 2,
+      "availability": 0.65,
+      "flexible": 0,
+      "congested": 5,
+      "I": 40,
+      "M": 35,
+      "hindsight": 35,
+      "arms": {
+        "private": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "sham": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "board": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "fixed",
+      "slots": 2,
+      "availability": 0.1,
+      "flexible": 0,
+      "congested": 5,
+      "I": 40,
+      "M": 35,
+      "hindsight": 30,
+      "arms": {
+        "private": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        },
+        "sham": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        },
+        "board": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 35,
+          "D": 30,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "fixed",
+      "slots": 3,
+      "availability": 0.65,
+      "flexible": 0,
+      "congested": 0,
+      "I": 40,
+      "M": 40,
+      "hindsight": 40,
+      "arms": {
+        "private": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "sham": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "board": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "fixed",
+      "slots": 3,
+      "availability": 0.1,
+      "flexible": 0,
+      "congested": 0,
+      "I": 40,
+      "M": 40,
+      "hindsight": 35,
+      "arms": {
+        "private": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        },
+        "sham": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        },
+        "board": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 40,
+          "D": 35,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "rotate",
+      "slots": 2,
+      "availability": 0.65,
+      "flexible": 29,
+      "congested": 1,
+      "I": 37,
+      "M": 36,
+      "hindsight": 36,
+      "arms": {
+        "private": {
+          "R": 31,
+          "D": 31,
+          "cost": 119.913862
+        },
+        "disclosure": {
+          "R": 33,
+          "D": 33,
+          "cost": 133.149843
+        },
+        "sham": {
+          "R": 33,
+          "D": 33,
+          "cost": 133.149843
+        },
+        "board": {
+          "R": 33,
+          "D": 33,
+          "cost": 128.799557
+        },
+        "arrival": {
+          "R": 34,
+          "D": 34,
+          "cost": 147.961921
+        },
+        "maximum": {
+          "R": 36,
+          "D": 36,
+          "cost": 142.636664
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "rotate",
+      "slots": 2,
+      "availability": 0.1,
+      "flexible": 29,
+      "congested": 1,
+      "I": 37,
+      "M": 36,
+      "hindsight": 26,
+      "arms": {
+        "private": {
+          "R": 31,
+          "D": 23,
+          "cost": 119.913862
+        },
+        "disclosure": {
+          "R": 33,
+          "D": 25,
+          "cost": 133.149843
+        },
+        "sham": {
+          "R": 33,
+          "D": 25,
+          "cost": 133.149843
+        },
+        "board": {
+          "R": 33,
+          "D": 24,
+          "cost": 128.799557
+        },
+        "arrival": {
+          "R": 34,
+          "D": 23,
+          "cost": 147.961921
+        },
+        "maximum": {
+          "R": 36,
+          "D": 22,
+          "cost": 142.636664
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "rotate",
+      "slots": 3,
+      "availability": 0.65,
+      "flexible": 29,
+      "congested": 0,
+      "I": 37,
+      "M": 37,
+      "hindsight": 37,
+      "arms": {
+        "private": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        },
+        "disclosure": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        },
+        "sham": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        },
+        "board": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        },
+        "arrival": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        },
+        "maximum": {
+          "R": 37,
+          "D": 37,
+          "cost": 140.689201
+        }
+      }
+    },
+    {
+      "seed": 100701,
+      "mode": "rotate",
+      "slots": 3,
+      "availability": 0.1,
+      "flexible": 29,
+      "congested": 0,
+      "I": 37,
+      "M": 37,
+      "hindsight": 29,
+      "arms": {
+        "private": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        },
+        "disclosure": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        },
+        "sham": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        },
+        "board": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        },
+        "arrival": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        },
+        "maximum": {
+          "R": 37,
+          "D": 27,
+          "cost": 140.689201
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "fixed",
+      "slots": 2,
+      "availability": 0.65,
+      "flexible": 0,
+      "congested": 5,
+      "I": 40,
+      "M": 35,
+      "hindsight": 35,
+      "arms": {
+        "private": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "sham": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "board": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 35,
+          "D": 35,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "fixed",
+      "slots": 2,
+      "availability": 0.1,
+      "flexible": 0,
+      "congested": 5,
+      "I": 40,
+      "M": 35,
+      "hindsight": 28,
+      "arms": {
+        "private": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        },
+        "sham": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        },
+        "board": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 35,
+          "D": 28,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "fixed",
+      "slots": 3,
+      "availability": 0.65,
+      "flexible": 0,
+      "congested": 0,
+      "I": 40,
+      "M": 40,
+      "hindsight": 40,
+      "arms": {
+        "private": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "sham": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "board": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 40,
+          "D": 40,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "fixed",
+      "slots": 3,
+      "availability": 0.1,
+      "flexible": 0,
+      "congested": 0,
+      "I": 40,
+      "M": 40,
+      "hindsight": 33,
+      "arms": {
+        "private": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        },
+        "disclosure": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        },
+        "sham": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        },
+        "board": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        },
+        "arrival": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        },
+        "maximum": {
+          "R": 40,
+          "D": 33,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "rotate",
+      "slots": 2,
+      "availability": 0.65,
+      "flexible": 30,
+      "congested": 0,
+      "I": 36,
+      "M": 36,
+      "hindsight": 36,
+      "arms": {
+        "private": {
+          "R": 28,
+          "D": 28,
+          "cost": 103.619479
+        },
+        "disclosure": {
+          "R": 32,
+          "D": 32,
+          "cost": 128.028624
+        },
+        "sham": {
+          "R": 32,
+          "D": 32,
+          "cost": 128.028624
+        },
+        "board": {
+          "R": 29,
+          "D": 29,
+          "cost": 106.219217
+        },
+        "arrival": {
+          "R": 30,
+          "D": 30,
+          "cost": 110.956253
+        },
+        "maximum": {
+          "R": 36,
+          "D": 36,
+          "cost": 155.804863
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "rotate",
+      "slots": 2,
+      "availability": 0.1,
+      "flexible": 30,
+      "congested": 0,
+      "I": 36,
+      "M": 36,
+      "hindsight": 30,
+      "arms": {
+        "private": {
+          "R": 28,
+          "D": 20,
+          "cost": 103.619479
+        },
+        "disclosure": {
+          "R": 32,
+          "D": 24,
+          "cost": 128.028624
+        },
+        "sham": {
+          "R": 32,
+          "D": 24,
+          "cost": 128.028624
+        },
+        "board": {
+          "R": 29,
+          "D": 21,
+          "cost": 106.219217
+        },
+        "arrival": {
+          "R": 30,
+          "D": 22,
+          "cost": 110.956253
+        },
+        "maximum": {
+          "R": 36,
+          "D": 26,
+          "cost": 155.804863
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "rotate",
+      "slots": 3,
+      "availability": 0.65,
+      "flexible": 30,
+      "congested": 0,
+      "I": 36,
+      "M": 36,
+      "hindsight": 36,
+      "arms": {
+        "private": {
+          "R": 32,
+          "D": 32,
+          "cost": 119.395281
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 35,
+          "cost": 153.15761
+        },
+        "sham": {
+          "R": 35,
+          "D": 35,
+          "cost": 153.15761
+        },
+        "board": {
+          "R": 34,
+          "D": 34,
+          "cost": 119.851178
+        },
+        "arrival": {
+          "R": 36,
+          "D": 36,
+          "cost": 141.147377
+        },
+        "maximum": {
+          "R": 36,
+          "D": 36,
+          "cost": 149.060753
+        }
+      }
+    },
+    {
+      "seed": 100702,
+      "mode": "rotate",
+      "slots": 3,
+      "availability": 0.1,
+      "flexible": 30,
+      "congested": 0,
+      "I": 36,
+      "M": 36,
+      "hindsight": 32,
+      "arms": {
+        "private": {
+          "R": 32,
+          "D": 22,
+          "cost": 119.395281
+        },
+        "disclosure": {
+          "R": 35,
+          "D": 27,
+          "cost": 153.15761
+        },
+        "sham": {
+          "R": 35,
+          "D": 27,
+          "cost": 153.15761
+        },
+        "board": {
+          "R": 34,
+          "D": 24,
+          "cost": 119.851178
+        },
+        "arrival": {
+          "R": 36,
+          "D": 26,
+          "cost": 141.147377
+        },
+        "maximum": {
+          "R": 36,
+          "D": 24,
+          "cost": 149.060753
+        }
+      }
+    }
+  ]
+}
