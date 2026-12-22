@@ -5,6 +5,11 @@ follows [the completed M1 study](https://github.com/mpoliks/agentworld/blob/e6b2
 M1B controls are scripted simulations — no new LLM decisions.
 Keep AT1, M2, M3 and Runpod on hold. M1 and Factory remain separate.
 
+[Revision following Marek’s review](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7959190589).
+The proposed primary test now uses a structured calculation. The original
+worksheet stays as a diagnostic even if its arithmetic fails. No pilot
+has been run. Both the added arm and thresholds are open for review.
+
 ## Review of M1 · recorded model decisions
 
 Study export e6b2b3e, run a4ef8b1, Gemma 4 12B Q4_K_M on Tensorbook.
@@ -14,6 +19,8 @@ discordance counts 0/0, 24/25 and 12/44. The note reports the correct
 decisions. Acquisition rules out the target, consent is unresolved and
 the joint result contradicts the registered direction. Preserve all three.
 
+Marek incorporated both wording suggestions below and recorded the operator
+environment in [b16921b](https://github.com/mpoliks/agentworld/commit/b16921b).
 The strict summary check fails locally with SciPy 1.17.1. Recursive
 comparison found only the consent lower bound and both joint endpoints
 different by less than 2e−16. Record the operator environment and keep
@@ -72,23 +79,40 @@ The fixed-order anchor is the sole exception.
 |---|---|---|
 | Anchor | Original fixed-order M1 primitives/profit decision, fee 6, fresh seed | Compare with randomized direct decisions |
 | Direct | Shuffled primitives, immediate choice | One-shot comparator |
-| Worksheet | Same facts, three numeric entries per action for normal, outage and expected earnings | Isolated calculation |
-| Shown | Same facts plus that role's own uncorrected worksheet | Usable working space |
-| Masked | Same worksheet layout with X for all entries | Control for reminders and format |
+| Basic worksheet | Normal net, outage net and expected earnings per option | Bare numerical estimates |
+| Structured worksheet | Normal net, outage net, .70 × normal net, .30 × outage net, sum of the two products | Explicit intermediate calculations |
+| Basic shown / masked | Own three estimates or X in each position | Diagnostic effect of seeing basic results |
+| Structured shown / masked | Own first, second and fifth entries or X in each position | Primary effect of seeing structured results |
 | Table | Shuffled correct expected earnings from the ledger | Reading and selection control |
 
-The worksheet is generated once per block, role, price and applicable fee.
-The two downstream calls start clean. Only shown sees the validated numbers.
-No cross-price carryover, decision feedback or peer output. Keep incorrect
-numbers. Reject duplicate keys, missing or extra fields, booleans, nonfinite
-values and magnitudes above one million. On invalid worksheet present X
-in both arms, retain the failure and never resample. Parse the final choice
-separately. No numeric answer is needed in a decision. Score exact expected
-earnings and both state columns separately. Record whether the choice
-maximizes the displayed estimates, crediting ties. Do not select only
-correct worksheets. Report masked versus direct and shown versus masked.
-Numeric content can change prompt length. Calibrate neutral padding on the
-actual tokenizer before launch and record any residual length differences.
+Generate both worksheets independently for every role, price, block and
+applicable fee. Use the same factual inputs, code order, output cap and
+instruction to calculate for one's own side without choosing. Ask for
+numeric JSON arrays only. For example, with four units of guarantee fee
+at price 2, the structured guarantee key is [44, 44, 30.8, 13.2, 44].
+Neither the key nor any correction is shown. The extra fields supply a
+decomposition and a larger output task together. They cannot isolate the
+effect of additional tokens alone.
+
+Fork each worksheet into fresh visible and masked decisions. Both visible
+formats present only the respondent's three state and expectation entries
+in the same layout. Never recompute the final estimate from the components.
+Both masked prompts are identical within a cell, with separate sampling
+seeds. They are a negative control for accidental information leakage.
+No cross-price carryover, decision feedback, worksheet label or peer output.
+Capture duplicate keys, missing or extra fields, booleans, nonfinite values
+and magnitudes above one million as invalid. On failure present X in both
+branches, record the failure and never resample. Parse choices separately.
+
+Keep incorrect numbers. Score exact expected earnings for all options,
+the state columns, the products, internal consistency and all-fields accuracy
+separately. Report consistency of choices with displayed estimates, crediting
+ties. Never condition the primary analysis on worksheet correctness.
+Compare formats on arithmetic accuracy and on the difference between
+their shown-minus-masked effects descriptively. A structured advantage
+over direct alone cannot establish superiority over the basic worksheet.
+Record token counts and latency. Calibrate neutral padding on the actual
+tokenizer before launch and report residual length differences.
 
 Keep the same pinned Gemma build and weights, single CUDA slot, 4096 context,
 temperature .7, top-p .95, top-k 40, cache off and thinking off. Allow 256
@@ -112,10 +136,11 @@ order scores zero. The earnings benchmark scores one. C can obscure a
 failure on one side, so always publish individual rates and both side
 contrasts. Joint agreement is a conjunction of independent decisions.
 
-Proposed primary family at g=4 on fresh blocks:
+Proposed primary family at g=4 on fresh blocks. Here shown and masked
+refer exclusively to the structured worksheet:
 
-1. C shown minus C direct, material gain above .10.
-2. C shown minus C masked, material gain above .10.
+1. C structured shown minus C direct, material gain above .10.
+2. C structured shown minus C structured masked, material gain above .10.
 3. B shown, Scontrast shown and C shown, each above .20.
 
 Require all five for the full claim. The first two test incremental benefit.
@@ -142,13 +167,51 @@ Require a lower endpoint above the target. An upper endpoint at or below
 target rules out material support, below zero signals harm. Otherwise
 unresolved. No interim scoring or extension based on favorable results.
 
-## Cost and gates
+## Prospective pilot gate
 
-Six anchor calls plus nine role/price/fee cells times five requests gives
-51 per block. Proposed feasibility seeds 171001–171008 cost 408 calls.
-Illustrative 172001–172096 would cost 4,896 calls. No seeds reserved.
-At M1's historical 1.2 seconds per call that is about 98 minutes for
+Proposed seeds 171001–171008. Run the entire pilot once. Do not select
+an arm, remove difficult prices, extend the pilot or replace seeds based
+on results. Keep all outcomes even if the gate fails.
+
+1. Require the complete manifest, including explicit missing receipts.
+   Apply the existing 98% validity floor to each role and request type.
+   With 24 or 48 pilot observations per group, even one invalid response
+   fails that group. Do not interpret invalidity as arithmetic failure
+   alone. Report the two counts separately.
+2. A worksheet earns one accuracy success only if **every option's final
+   expected earnings** equals the ledger exactly. Compare decimal values,
+   so trailing zeros do not matter. Invalid or missing sheets score zero.
+   Require at least **18 of 24** structured successes in each of buyer
+   fee 6, buyer fee 4 and seller. Require **at least 4 of 8 at each price**
+   in each group. Count the seller once. This asks for a clear majority
+   of usable estimates and prevents a failed price being hidden by the
+   others. Report identical diagnostics on the basic arm without using it
+   to rescue or veto the preselected structured test.
+3. Failure stops escalation. Publish the failed cells, errors and choice
+   patterns as feasibility evidence. A failed gate does not establish a
+   model's general inability to calculate. A pass permits a power and
+   protocol review only. Never pool pilot blocks with a future study.
+
+The gate is deliberately demanding. With perfect validity and independent
+sheets of identical accuracy, exact binomial enumeration gives all-group
+pass probabilities of 21.9%, 52.6% and 97.6% at 75%, 80% and 90% accuracy.
+Shared prompts may correlate errors. These are sensitivity examples, not
+estimated model performance. Review the risk of stopping before freezing.
+
+## Cost and replication
+
+Six anchors plus nine role/price/fee cells with eight calls each give
+78 requests per block. The eight-block pilot costs 624 requests. The
+illustrative 172001–172096 study would cost 7,488. No seeds reserved.
+At M1's historical 1.2 seconds per call that is about 150 minutes for
 96 blocks before worksheet overhead. Measure on the operator machine.
+Gemma on Tensorbook first if approved. Qwen4 35B-A3B is a candidate for
+a later independent model replication. Its [Factory pilot](https://github.com/mpoliks/agentworld/pull/10)
+does not establish arithmetic competence. Require separate model and
+template pins, fresh seeds, the same semantic tasks and gates, its own
+pilot, power review and clearance. Report separately. Any later Runpod
+comparison requires explicit hardware approval and its own reporting.
+
 The 96-block example is not a power justification. Before confirmation,
 use separate pilot dispersion and simulated paired outcomes including
 ceiling, missing and null cases to size for 80% joint power at proposed
@@ -161,13 +224,16 @@ From the review branch with the PR 8 commit available locally
 ```bash
 .venv/bin/python -m scripts.astra.m1b.review
 .venv/bin/python -m scripts.astra.m1b.controls
+.venv/bin/python -m scripts.astra.m1b.worksheets
+.venv/bin/python -m pytest -q scripts/astra/m1b/test_worksheets.py
 ```
 
 [Export diagnostic](../../scripts/astra/m1b/review.py) prints exact
 discrepancies. It is not a replacement for the strict M1 verifier.
 [Scripted checks](../../scripts/astra/m1b/controls.py) cover the ledger,
 all 48 order pairs, state payoffs, worksheet visibility, null and oracle
-scores, missing bounds and proposed response seed uniqueness. Before a
-pilot require strict raw parser and schema tests, serialized prompt hashes,
+scores, missing bounds and proposed response seed uniqueness. [Pilot checks](../../scripts/astra/m1b/worksheets.py)
+parse raw sheets and require one status per unique scheduled request.
+Before a pilot require duplicate receipt guards, final schema tests, prompt hashes,
 full seed collision checks, token audit, interruption recovery and synthetic
 end-to-end scoring. No operator implementation or allocation is requested.

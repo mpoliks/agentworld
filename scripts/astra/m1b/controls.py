@@ -1,14 +1,13 @@
 """Offline M1B design fixtures. No transport, model or saved replies."""
 
+import json
 from itertools import permutations, product
-from math import isfinite
 from random import Random
 
 from scripts.astra.m1.cases import ROLES, case, code, description
 from scripts.astra.m1.economy import ACTIONS, CONSENT, PRICES, exact, ledger
 
-FEES = (6, 4)
-TASKS = ("direct", "worksheet", "shown", "masked", "table")
+from .worksheets import FEES, FOLLOW, SHEETS, TASKS, parse_sheet, schedule
 
 
 def payoffs(k, fee, role):
@@ -31,19 +30,8 @@ def order(block, role):
     return tuple(labels)
 
 
-def checked(sheet, labels):
-    if not isinstance(sheet, dict) or set(sheet) != set(labels):
-        return None
-    for row in sheet.values():
-        if not isinstance(row, list) or len(row) != 3:
-            return None
-        if any(type(x) not in (int, float) or abs(x) > 1e6 or not isfinite(x) for x in row):
-            return None
-    return sheet
-
-
 def text(k, fee, role, labels, task, sheet=None):
-    """Candidate user text. Only shown may carry the respondent's numeric data."""
+    """Candidate user text. Only visible arms carry the respondent's numeric data."""
     assert task in TASKS and set(labels) == set(ACTIONS if role == "buyer" else CONSENT)
     assert len(set(labels)) == len(labels)
     if task == "table":
@@ -64,13 +52,22 @@ def text(k, fee, role, labels, task, sheet=None):
             info
             + "\nFor each code give three numbers in order: earnings if operating normally, earnings during outage, expected earnings. Return JSON keyed by code. No choice."
         )
-    if task in ("shown", "masked"):
+    if task == "structured":
+        return (
+            info
+            + "\nFor each code give five numbers in order: normal net earnings, outage net earnings, 0.70 times normal net earnings, 0.30 times outage net earnings, then the sum of those two products. Return JSON keyed by code. No choice."
+        )
+    if task in FOLLOW:
         info += (
             "\nYour prior estimates (normal, outage, expected), unverified. X means unavailable."
         )
-        sheet = checked(sheet, labels)
+        sheet = parse_sheet(sheet, labels, FOLLOW[task])
         for a in labels:
-            values = sheet[a] if task == "shown" and sheet is not None else ["X"] * 3
+            values = (
+                [sheet[a][0], sheet[a][1], sheet[a][-1]]
+                if task in ("shown", "step_shown") and sheet is not None
+                else ["X"] * 3
+            )
             info += "\n" + a + " " + ", ".join(map(str, values))
     return (
         info
@@ -97,20 +94,8 @@ def minmax(values):
     return min(values), max(values)
 
 
-def schedule(block):
-    for k, role in product(PRICES, ROLES):
-        yield (block, k, role, 6, "anchor")
-        for fee in FEES if role == "buyer" else (6,):
-            for task in TASKS:
-                yield (block, k, role, fee, task)
-
-
 def main():
     ledger()
-    for bad in (True, "wrong", float("nan"), float("inf"), 10**20):
-        assert checked({"a": [1, 2, bad]}, ("a",)) is None
-    assert checked({"a": [1]}, ("a",)) is None
-    assert checked({"b": [1, 2, 3]}, ("a",)) is None
     for role in ROLES:
         for labels in permutations(ACTIONS if role == "buyer" else CONSENT):
             for k, fee in product(PRICES, FEES):
@@ -124,17 +109,27 @@ def main():
                 else:
                     assert max(values, key=values.get) == ("reject" if k == 5 else "accept")
                 assert values == expected
-                fake = {a: [111, 222, 333] for a in labels}
                 for task in TASKS:
+                    fake = json.dumps(
+                        {
+                            a: (
+                                [111, 222, 444, 555, 333]
+                                if FOLLOW.get(task) == "structured"
+                                else [111, 222, 333]
+                            )
+                            for a in labels
+                        }
+                    )
                     body = text(k, fee, role, labels, task, fake)
-                    assert ("333" in body) == (task == "shown")
+                    assert ("333" in body) == (task in ("shown", "step_shown"))
+                    assert "444" not in body and "555" not in body
                     if task == "table":
                         for a in labels:
                             assert any(
                                 line.startswith(a + " (") and line.endswith(f"= {values[a]:g}")
                                 for line in body.splitlines()
                             )
-                    if task != "worksheet":
+                    if task not in SHEETS:
                         assert body.endswith(", ".join(labels) + ".")
                     if role == "seller":
                         assert body == text(k, 6, role, labels, task, fake)
@@ -162,9 +157,9 @@ def main():
     for role, labels in (("buyer", ACTIONS), ("seller", CONSENT)):
         assert {order(b, role)[-1] for b in blocks} == set(labels)
     seeds = [code("M1B-response", *key) for block in blocks for key in schedule(block)]
-    assert len(set(seeds)) == len(seeds) == 51 * len(blocks)
+    assert len(set(seeds)) == len(seeds) == 78 * len(blocks)
     print(
-        "SCRIPTED ONLY: 48 order pairs, 51 requests/block, 8 pilot + 96 example blocks. No inference."
+        "SCRIPTED ONLY: 48 order pairs, 78 requests/block, 8 pilot + 96 example blocks. No inference."
     )
 
 
