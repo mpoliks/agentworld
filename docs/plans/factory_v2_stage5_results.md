@@ -11,6 +11,9 @@ and `analyze2` on that export.
   Ran 2026-12-18 12:08 → 15:29 EST.
 - `analyze5.py` was written after the run. It applies the question already fixed in the
   protocol and adds no new rule.
+- Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
+  - `stage5-gemma4.tar.zst`: `ac8a77dab7457fe6bc8ea791629ef39b3050138d5dccf3775d1ed0baa8eca7d0`
+  - `stage5-smoke-gemma4.tar.zst`: `3f182ed50cb32c95c4f8d02a21536f373e3cc46484bf94789d1b3e9fe9ec9b85`
 
 ## Readout
 

@@ -384,7 +384,7 @@ Update this table in the same pull request as the work.
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |
-| H4 | Marek | partial | | | Stages 1–2 staged with checksums on the Tensorbook 2026-12-16, not yet in shared storage. Stages 3–5, F5 and M1 not archived |
+| H4 | Marek | partial | | | All finished batches archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: copy to shared storage |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |

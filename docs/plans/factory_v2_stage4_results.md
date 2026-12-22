@@ -14,6 +14,9 @@ output of `analyze4` and `analyze2` on that export.
 - The scripted screen, run before launch, renewed 32 goods in each late window
   under `eat-beats-rest` and zero under `eat-fullrest`. That is a CPU policy,
   not model evidence.
+- Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
+  - `stage4-gemma4.tar.zst`: `f0d5714642a81a8319e79d21c64d733ed22ccb38d343d6152eec97ca31746679`
+  - `stage4-smoke-gemma4.tar.zst`: `0c67d0bf572f363e8901b3ee47baff47ec602aeace15c4d33b1888918aeb22ab`
 
 ## Decision
 

@@ -11,6 +11,9 @@ from Gemma and not pooled.
   rounds, 0 failed seeds. Ran 2026-12-21 10:30 → 18:30 EST, about 5 s per round.
 - `v2/stage3.py` has the same hash as in the Gemma batch (`8dbdcc40…18d4`).
 - `analyze3` was first run after all 32 seeds had finished.
+- Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
+  - `stage3-granite42.tar.zst`: `54a8754983a4e1c5abfc8cf8022a455fe0fe2767357a377fa1a4112ec2297de2`
+  - `stage3-smoke-granite42.tar.zst`: `f66933ca28edb777720ac0ca53a6db3fda11b8c60759d8ac63b409fe2bd057fc`
 
 ## Registered result
 

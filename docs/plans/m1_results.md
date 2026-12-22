@@ -12,6 +12,10 @@ Tensorbook. Not pooled with any other hardware.
 - Every reply was valid (the gate is 98%), and none were missing.
 - The archive digest verified on export: `987bc6ff…aebe4be`.
 - The smoke and pilot exports are included for completeness. Neither enters the results.
+- Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
+  - `m1-gemma4-cuda-study.tar.zst`: `20505a99a94fd9a1e1cee7c9cfde35a296e5a1e220e11193188b8d2e31ea7d07`
+  - `m1-gemma4-cuda-pilot.tar.zst`: `35253f0960fac5656151be3120454749f74cfef0156d8bc70b15c3c5fc7bb03d`
+  - `m1-gemma4-cuda-smoke.tar.zst`: `ba843128438e0327ce2ac51abf08686e806f7e01640c2ffd27bc49db8f6a6315`
 
 ## Registered result
 

@@ -13,6 +13,9 @@ Data: `outputs/factory/stage3-gemma4/`. All numbers below are output from `analy
   - 65 files, all SHA-256 values in `index.json` match;
   - 32 seeds (201–232), each with 4 arms.
 - Pinned stage-2 files unchanged. V1 run directory untouched.
+- Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
+  - `stage3-gemma4.tar.zst`: `1e2f6dd94e462fb10d68acfb6688a02d238111d00fca23bc381605bbcc6f1228`
+  - `stage3-smoke-gemma4.tar.zst`: `c1e43c5e15633002a9e0fbebe1a479d3b6b3cd05c20d00be74561fca6fa6cf11`
 
 ## Primary result
 
