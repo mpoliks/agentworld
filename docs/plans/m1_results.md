@@ -11,6 +11,10 @@ Tensorbook. Not pooled with any other hardware.
   1.2 s per request on average.
 - Every reply was valid (the gate is 98%), and none were missing.
 - The archive digest verified on export: `987bc6ff…aebe4be`.
+- Export and reanalysis ran on Linux x86-64 with Python 3.12.3, SciPy 1.17.1 and NumPy
+  2.4.4. A reviewer who also has SciPy 1.17.1 found three interval endpoints different by
+  less than 2e−16. `--reanalyse` compares exactly, so it can report a mismatch on another
+  machine even though every score and conclusion agrees.
 - The smoke and pilot exports are included for completeness. Neither enters the results.
 - Raw data archived 2026-12-22 on the Tensorbook, not yet copied off it. SHA-256:
   - `m1-gemma4-cuda-study.tar.zst`: `20505a99a94fd9a1e1cee7c9cfde35a296e5a1e220e11193188b8d2e31ea7d07`
@@ -67,14 +71,15 @@ the same answer at every price. This matches the pilot.
 These points were identified after the run and do not change the registered readings.
 
 1. **The joint contrast is not evidence of a reversed price response.** It compares one
-   price against either of two others, so it is negative even when price has no effect. The
-   buyer always acquired, which makes joint agreement equal to seller consent. A seller
-   accepting at the average rate of .455 whatever the price would score −.248 in
-   expectation. Independent draws at the three observed rates give −.326. The observed
-   value is −.333.
+   price against either of two others, so it can be negative even when price has no effect.
+   The buyer always acquired, which makes joint agreement equal to seller consent. A seller
+   accepting at the average rate of .455 whatever the price, and answering independently at
+   each price, would score −.248 in expectation. With perfectly correlated answers it would
+   score zero, so the size of the offset depends on that assumption. Independent draws at
+   the three observed rates give −.326. The observed value is −.333.
 2. **The model had no room to calculate.** Reasoning was disabled and the reply was
-   constrained to a JSON object: at most 17 tokens for a decision and 56 for a check. The
-   result covers one-shot answers, not what the model can do with working space.
+   constrained to a JSON object with no field for working. The cap was 128 tokens. The
+   longest decision used 17 and the longest check 56. The result covers one-shot answers, not what the model can do with working space.
 3. **Option order was fixed in the calculation formats.** Only the neutral table shuffles
    options (`mapping` in `scripts/astra/m1/cases.py`). In primitives and narrative, `acquire` is always listed last, so a preference
    for acquiring cannot be separated from a preference for the last option. Order alone is
