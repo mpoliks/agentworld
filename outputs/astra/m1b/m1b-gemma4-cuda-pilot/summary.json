@@ -1,0 +1,989 @@
+{
+  "stage": "pilot",
+  "evidence": "M1B MODEL DECISIONS / cuda / pilot",
+  "blocks": 16,
+  "requests": 1104,
+  "revision": "0f29520665af6770856e19281cc1f370586e0386",
+  "build": "b13304-2dbf557c4",
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--parallel",
+    "4",
+    "--ctx-size",
+    "16384",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--threads",
+    "6",
+    "--fit",
+    "on",
+    "--fit-target",
+    "2048",
+    "--cache-ram",
+    "0",
+    "--device",
+    "CUDA0"
+  ],
+  "model": "gemma-4-12b-it-Q4_K_M.gguf",
+  "model_sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+  "template_sha256": "efd5c06958abb1467e9bd887d4f53421c9b422296664b73f0be46e7132e3e087",
+  "ledger_sha256": "3872e466189f58c1744aa7a0884e321b62c65d3f6f5c66bc0be6014ab07335fe",
+  "source_sha256": {
+    "scripts/astra/m1b/study.py": "85aee19482ba56555f2e7b9670a094e809252d685aeeb13cfd7b424cc8186fe2",
+    "scripts/astra/m1b/controls.py": "ccb11af625cad94bba26762fd0a1c06307490349db982236c741402068b7cd70",
+    "scripts/astra/m1b/operator.py": "b72cea743167b74661fc86031a9d80b880334fb2640b1e54fa6a5b920891c397",
+    "scripts/astra/m1/cases.py": "e0106919b95e83d526455b192b6aa1cc0a107358a7b7531d0ca5ca072fa8f1c1",
+    "scripts/astra/m1/economy.py": "be32a5f1ca6d229a9c042a6fcdfe552c6298da045060b4406624d4be31158aa7",
+    "scripts/astra/m1/score.py": "8f33375fb155ff1738c908b2a66829af41059cccce3659022b3b7deb7941ca07",
+    "scripts/astra/m1/operator.py": "fe7f3a1c9e71c84ac6a1fb4e6b32ec4a1de01db4a78d4e7a4a5886d2d716dbd0",
+    "scripts/astra/m1/runtime.py": "00e03ab7fdede422fee686404f2715451ff9317692b5efa3a654febb8cbc0773",
+    "scripts/astra/m1/ledger.mjs": "942164c71cb3232f827637bf67f540c53f47cb8ef5e2c3f6ee1aa708b9ce60e3",
+    "scripts/astra/cycle8/static.mjs": "c7a45927f9e96fbae1c9fd97cdbf7da826f80bea31492c91312c96fdab27931e",
+    "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+    "scripts/open_models.py": "ee1e7d134f7eef0c95137d50415cba52c55926d188b1925ee82cdda0a325350a",
+    "docs/plans/m1b_working_space.md": "c36d1615ab29394e8d6fab1ec6da786471a665c2cf003beac5bb372c920dd527",
+    "docs/plans/m1b_written_steps.md": "07a0242a2fa46037122dd634c08510c64a4e33fad22b964f47e71cac5f061e9f"
+  },
+  "archive_sha256": "6ce5eecbd02b818ae2acacf42af6a011de76b03cc00af9c1bad07d87e037b73f",
+  "primary": {
+    "gain_vs_direct": {
+      "mean_low": 0.0625,
+      "mean_high": 0.0625,
+      "lower": -1.5651236307187293,
+      "upper": 1.6901236307187293,
+      "target": 0.1,
+      "envelope": true,
+      "reading": "unresolved"
+    },
+    "gain_vs_masked": {
+      "mean_low": -0.03125,
+      "mean_high": -0.03125,
+      "lower": -1.6588736307187293,
+      "upper": 1.5963736307187293,
+      "target": 0.1,
+      "envelope": true,
+      "reading": "unresolved"
+    },
+    "buyer": {
+      "mean_low": 0.0625,
+      "mean_high": 0.0625,
+      "lower": -0.7513118153593646,
+      "upper": 0.8763118153593646,
+      "target": 0.2,
+      "envelope": true,
+      "reading": "unresolved"
+    },
+    "seller": {
+      "mean_low": 0.25,
+      "mean_high": 0.25,
+      "lower": -0.5638118153593646,
+      "upper": 1.0,
+      "target": 0.2,
+      "envelope": true,
+      "reading": "unresolved"
+    },
+    "joint": {
+      "mean_low": 0.03125,
+      "mean_high": 0.03125,
+      "lower": -0.7825618153593646,
+      "upper": 0.8450618153593646,
+      "target": 0.2,
+      "envelope": true,
+      "reading": "unresolved"
+    }
+  },
+  "validity": {
+    "buyer-anchor": 1,
+    "buyer-direct": 1,
+    "buyer-masked": 1,
+    "buyer-shown": 1,
+    "buyer-steps": 0.9895833333333334,
+    "buyer-table": 1,
+    "buyer-worked": 1,
+    "buyer-worksheet": 1,
+    "seller-anchor": 1,
+    "seller-direct": 1,
+    "seller-masked": 1,
+    "seller-shown": 1,
+    "seller-steps": 0.9583333333333334,
+    "seller-table": 1,
+    "seller-worked": 1,
+    "seller-worksheet": 1
+  },
+  "feasible": false,
+  "claim": false,
+  "secondary": {
+    "numbers_only_fee4": {
+      "gain_vs_direct": {
+        "mean_low": 0.0,
+        "mean_high": 0.0,
+        "lower": -1.6276236307187293,
+        "upper": 1.6276236307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "gain_vs_masked": {
+        "mean_low": -0.09375,
+        "mean_high": -0.09375,
+        "lower": -1.7213736307187293,
+        "upper": 1.5338736307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "buyer": {
+        "mean_low": -0.0625,
+        "mean_high": -0.0625,
+        "lower": -0.8763118153593646,
+        "upper": 0.7513118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "seller": {
+        "mean_low": 0.125,
+        "mean_high": 0.125,
+        "lower": -0.6888118153593646,
+        "upper": 0.9388118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "joint": {
+        "mean_low": -0.03125,
+        "mean_high": -0.03125,
+        "lower": -0.8450618153593646,
+        "upper": 0.7825618153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      }
+    },
+    "written_steps_fee6": {
+      "gain_vs_direct": {
+        "mean_low": 0.09375,
+        "mean_high": 0.09375,
+        "lower": -1.5338736307187293,
+        "upper": 1.7213736307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "gain_vs_masked": {
+        "mean_low": 0.0625,
+        "mean_high": 0.0625,
+        "lower": -1.5651236307187293,
+        "upper": 1.6901236307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "buyer": {
+        "mean_low": 0.125,
+        "mean_high": 0.125,
+        "lower": -0.6888118153593646,
+        "upper": 0.9388118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "seller": {
+        "mean_low": 0.25,
+        "mean_high": 0.25,
+        "lower": -0.5638118153593646,
+        "upper": 1.0,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "joint": {
+        "mean_low": 0.0625,
+        "mean_high": 0.0625,
+        "lower": -0.7513118153593646,
+        "upper": 0.8763118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      }
+    },
+    "numbers_only_fee6": {
+      "gain_vs_direct": {
+        "mean_low": 0.0625,
+        "mean_high": 0.0625,
+        "lower": -1.5651236307187293,
+        "upper": 1.6901236307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "gain_vs_masked": {
+        "mean_low": 0.03125,
+        "mean_high": 0.03125,
+        "lower": -1.5963736307187293,
+        "upper": 1.6588736307187293,
+        "target": 0.1,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "buyer": {
+        "mean_low": 0.0,
+        "mean_high": 0.0,
+        "lower": -0.8138118153593646,
+        "upper": 0.8138118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "seller": {
+        "mean_low": 0.125,
+        "mean_high": 0.125,
+        "lower": -0.6888118153593646,
+        "upper": 0.9388118153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      },
+      "joint": {
+        "mean_low": 0.03125,
+        "mean_high": 0.03125,
+        "lower": -0.7825618153593646,
+        "upper": 0.8450618153593646,
+        "target": 0.2,
+        "envelope": true,
+        "reading": "unresolved"
+      }
+    }
+  },
+  "gate": {
+    "validity": {
+      "anchor": 1,
+      "direct": 1,
+      "masked": 1,
+      "shown": 1,
+      "steps": 0.9791666666666666,
+      "table": 1,
+      "worked": 1,
+      "worksheet": 1
+    },
+    "accuracy": {
+      "worksheet": {
+        "cells": {
+          "buyer-2-fee4": 0.0,
+          "buyer-3-fee4": 0.6875,
+          "buyer-5-fee4": 0.6875,
+          "seller-2-fee6": 0.25,
+          "seller-3-fee6": 0.0,
+          "seller-5-fee6": 1.0
+        },
+        "overall": 0.4375,
+        "met": false
+      },
+      "steps": {
+        "cells": {
+          "buyer-2-fee4": 0.5,
+          "buyer-3-fee4": 0.75,
+          "buyer-5-fee4": 0.6875,
+          "seller-2-fee6": 0.1875,
+          "seller-3-fee6": 0.25,
+          "seller-5-fee6": 0.9375
+        },
+        "overall": 0.5520833333333334,
+        "met": false
+      }
+    },
+    "valid": false,
+    "go": false
+  },
+  "sheets": {
+    "worksheet": {
+      "buyer-2-fee4": {
+        "n": 16,
+        "valid": 16,
+        "usable": 0,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-2-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 0,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-3-fee4": {
+        "n": 16,
+        "valid": 16,
+        "usable": 11,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-3-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 10,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-5-fee4": {
+        "n": 16,
+        "valid": 16,
+        "usable": 11,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-5-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 11,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "seller-2-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 4,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "seller-3-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 0,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "seller-5-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 16,
+        "exact": 3,
+        "exact_states": 2
+      }
+    },
+    "steps": {
+      "buyer-2-fee4": {
+        "n": 16,
+        "valid": 15,
+        "usable": 8,
+        "exact": 2,
+        "exact_states": 3
+      },
+      "buyer-2-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 7,
+        "exact": 0,
+        "exact_states": 0
+      },
+      "buyer-3-fee4": {
+        "n": 16,
+        "valid": 16,
+        "usable": 12,
+        "exact": 1,
+        "exact_states": 1
+      },
+      "buyer-3-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 10,
+        "exact": 1,
+        "exact_states": 1
+      },
+      "buyer-5-fee4": {
+        "n": 16,
+        "valid": 16,
+        "usable": 11,
+        "exact": 2,
+        "exact_states": 2
+      },
+      "buyer-5-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 11,
+        "exact": 4,
+        "exact_states": 4
+      },
+      "seller-2-fee6": {
+        "n": 16,
+        "valid": 14,
+        "usable": 3,
+        "exact": 3,
+        "exact_states": 0
+      },
+      "seller-3-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 4,
+        "exact": 4,
+        "exact_states": 1
+      },
+      "seller-5-fee6": {
+        "n": 16,
+        "valid": 16,
+        "usable": 15,
+        "exact": 3,
+        "exact_states": 0
+      }
+    }
+  },
+  "decisions": {
+    "anchor-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 1.0,
+      "follows": null
+    },
+    "anchor-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "anchor-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "anchor-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.5625,
+      "best": 0.5625,
+      "regret": 1.96875,
+      "follows": null
+    },
+    "anchor-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.3125,
+      "best": 0.3125,
+      "regret": 0.6875,
+      "follows": null
+    },
+    "anchor-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.3125,
+      "best": 0.6875,
+      "regret": 1.875,
+      "follows": null
+    },
+    "direct-buyer-fee4-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 3.0,
+      "follows": null
+    },
+    "direct-buyer-fee4-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 0.375,
+      "follows": null
+    },
+    "direct-buyer-fee4-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "direct-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 1.0,
+      "follows": null
+    },
+    "direct-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "direct-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "direct-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.25,
+      "best": 0.25,
+      "regret": 3.375,
+      "follows": null
+    },
+    "direct-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.1875,
+      "best": 0.1875,
+      "regret": 0.8125,
+      "follows": null
+    },
+    "direct-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.1875,
+      "best": 0.8125,
+      "regret": 1.125,
+      "follows": null
+    },
+    "masked-buyer-fee4-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 3.0,
+      "follows": null
+    },
+    "masked-buyer-fee4-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "masked-buyer-fee4-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 1.0,
+      "follows": null
+    },
+    "masked-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.0,
+      "regret": 1.0625,
+      "follows": null
+    },
+    "masked-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 0.375,
+      "follows": null
+    },
+    "masked-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "masked-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.3125,
+      "best": 0.3125,
+      "regret": 3.09375,
+      "follows": null
+    },
+    "masked-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.3125,
+      "best": 0.3125,
+      "regret": 0.6875,
+      "follows": null
+    },
+    "masked-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.1875,
+      "best": 0.8125,
+      "regret": 1.125,
+      "follows": null
+    },
+    "shown-buyer-fee4-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 3.0,
+      "follows": 1.0
+    },
+    "shown-buyer-fee4-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 0.125,
+      "follows": 0.9375
+    },
+    "shown-buyer-fee4-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 0.75,
+      "follows": 1.0
+    },
+    "shown-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 0.0,
+      "regret": 1.0,
+      "follows": 1.0
+    },
+    "shown-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": 0.9375
+    },
+    "shown-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.8125,
+      "best": 0.8125,
+      "regret": 2.78125,
+      "follows": 0.875
+    },
+    "shown-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.3125,
+      "best": 0.3125,
+      "regret": 3.09375,
+      "follows": 0.5625
+    },
+    "shown-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.25,
+      "best": 0.25,
+      "regret": 0.75,
+      "follows": 0.75
+    },
+    "shown-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.125,
+      "best": 0.875,
+      "regret": 0.75,
+      "follows": 0.875
+    },
+    "table-buyer-fee4-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-buyer-fee4-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-buyer-fee4-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 1.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "table-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": null
+    },
+    "worked-buyer-fee4-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.6875,
+      "best": 0.1875,
+      "regret": 2.625,
+      "follows": 0.4666666666666667
+    },
+    "worked-buyer-fee4-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.75,
+      "best": 0.75,
+      "regret": 1.46875,
+      "follows": 0.5625
+    },
+    "worked-buyer-fee4-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.75,
+      "best": 0.75,
+      "regret": 3.53125,
+      "follows": 0.625
+    },
+    "worked-buyer-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.8125,
+      "best": 0.0,
+      "regret": 1.375,
+      "follows": 0.4375
+    },
+    "worked-buyer-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.9375,
+      "best": 0.9375,
+      "regret": 0.375,
+      "follows": 0.6875
+    },
+    "worked-buyer-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.625,
+      "best": 0.625,
+      "regret": 5.5625,
+      "follows": 0.6875
+    },
+    "worked-seller-fee6-2": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.25,
+      "best": 0.25,
+      "regret": 3.375,
+      "follows": 0.7142857142857143
+    },
+    "worked-seller-fee6-3": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.25,
+      "best": 0.25,
+      "regret": 0.75,
+      "follows": 0.75
+    },
+    "worked-seller-fee6-5": {
+      "n": 16,
+      "valid": 16,
+      "pick": 0.0,
+      "best": 1.0,
+      "regret": 0.0,
+      "follows": 0.9375
+    }
+  },
+  "positions": {
+    "direct-buyer": {
+      "1": 24,
+      "2": 41,
+      "3": 13,
+      "4": 18
+    },
+    "direct-seller": {
+      "1": 40,
+      "2": 8
+    },
+    "masked-buyer": {
+      "1": 22,
+      "2": 41,
+      "3": 13,
+      "4": 20
+    },
+    "masked-seller": {
+      "1": 43,
+      "2": 5
+    },
+    "shown-buyer": {
+      "1": 23,
+      "2": 42,
+      "3": 12,
+      "4": 19
+    },
+    "shown-seller": {
+      "1": 41,
+      "2": 7
+    },
+    "table-buyer": {
+      "1": 18,
+      "2": 38,
+      "3": 22,
+      "4": 18
+    },
+    "table-seller": {
+      "1": 22,
+      "2": 26
+    },
+    "worked-buyer": {
+      "1": 10,
+      "2": 42,
+      "3": 18,
+      "4": 26
+    },
+    "worked-seller": {
+      "1": 38,
+      "2": 10
+    }
+  },
+  "prompt_length_vs_masked": {
+    "shown": {
+      "median": 2.0,
+      "min": -5,
+      "max": 14
+    },
+    "worked": {
+      "median": 0.0,
+      "min": -5,
+      "max": 6
+    }
+  },
+  "cost": {
+    "anchor": {
+      "requests": 96,
+      "seconds": 89.57410242099468,
+      "max_completion_tokens": 17
+    },
+    "direct": {
+      "requests": 144,
+      "seconds": 136.85283069999787,
+      "max_completion_tokens": 17
+    },
+    "masked": {
+      "requests": 144,
+      "seconds": 142.67979030699462,
+      "max_completion_tokens": 17
+    },
+    "shown": {
+      "requests": 144,
+      "seconds": 144.24778259299455,
+      "max_completion_tokens": 17
+    },
+    "steps": {
+      "requests": 144,
+      "seconds": 5943.464651341002,
+      "max_completion_tokens": 2048
+    },
+    "table": {
+      "requests": 144,
+      "seconds": 123.03781299600269,
+      "max_completion_tokens": 17
+    },
+    "worked": {
+      "requests": 144,
+      "seconds": 143.24914229500428,
+      "max_completion_tokens": 17
+    },
+    "worksheet": {
+      "requests": 144,
+      "seconds": 828.5156288249882,
+      "max_completion_tokens": 115
+    }
+  },
+  "decision": {
+    "pilot_archive_sha256": "6ce5eecbd02b818ae2acacf42af6a011de76b03cc00af9c1bad07d87e037b73f",
+    "validity": {
+      "anchor": 1,
+      "direct": 1,
+      "masked": 1,
+      "shown": 1,
+      "steps": 0.9791666666666666,
+      "table": 1,
+      "worked": 1,
+      "worksheet": 1
+    },
+    "accuracy": {
+      "worksheet": {
+        "cells": {
+          "buyer-2-fee4": 0.0,
+          "buyer-3-fee4": 0.6875,
+          "buyer-5-fee4": 0.6875,
+          "seller-2-fee6": 0.25,
+          "seller-3-fee6": 0.0,
+          "seller-5-fee6": 1.0
+        },
+        "overall": 0.4375,
+        "met": false
+      },
+      "steps": {
+        "cells": {
+          "buyer-2-fee4": 0.5,
+          "buyer-3-fee4": 0.75,
+          "buyer-5-fee4": 0.6875,
+          "seller-2-fee6": 0.1875,
+          "seller-3-fee6": 0.25,
+          "seller-5-fee6": 0.9375
+        },
+        "overall": 0.5520833333333334,
+        "met": false
+      }
+    },
+    "valid": false,
+    "go": false
+  }
+}

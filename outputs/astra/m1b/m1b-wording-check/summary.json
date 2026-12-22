@@ -1,0 +1,276 @@
+{
+  "evidence": "M1B WORDING CHECK / cuda",
+  "runs": {
+    "gemma4": {
+      "model": "gemma-4-12b-it-Q4_K_M.gguf",
+      "model_sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "evidence": "M1B WORDING CHECK / cuda",
+      "revision": "7b37b089968de9218b11ea29b44af812261cf05a",
+      "build": "b13304-2dbf557c4",
+      "flags": [
+        "--offline",
+        "--no-ui",
+        "--parallel",
+        "4",
+        "--ctx-size",
+        "32768",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--threads",
+        "6",
+        "--fit",
+        "on",
+        "--fit-target",
+        "2048",
+        "--cache-ram",
+        "0",
+        "--device",
+        "CUDA0"
+      ],
+      "template_sha256": "efd5c06958abb1467e9bd887d4f53421c9b422296664b73f0be46e7132e3e087",
+      "source_sha256": {
+        "scripts/astra/m1b/study.py": "85aee19482ba56555f2e7b9670a094e809252d685aeeb13cfd7b424cc8186fe2",
+        "scripts/astra/m1b/controls.py": "ccb11af625cad94bba26762fd0a1c06307490349db982236c741402068b7cd70",
+        "scripts/astra/m1b/operator.py": "b72cea743167b74661fc86031a9d80b880334fb2640b1e54fa6a5b920891c397",
+        "scripts/astra/m1/cases.py": "e0106919b95e83d526455b192b6aa1cc0a107358a7b7531d0ca5ca072fa8f1c1",
+        "scripts/astra/m1/economy.py": "be32a5f1ca6d229a9c042a6fcdfe552c6298da045060b4406624d4be31158aa7",
+        "scripts/astra/m1/score.py": "8f33375fb155ff1738c908b2a66829af41059cccce3659022b3b7deb7941ca07",
+        "scripts/astra/m1/operator.py": "fe7f3a1c9e71c84ac6a1fb4e6b32ec4a1de01db4a78d4e7a4a5886d2d716dbd0",
+        "scripts/astra/m1/runtime.py": "00e03ab7fdede422fee686404f2715451ff9317692b5efa3a654febb8cbc0773",
+        "scripts/astra/m1/ledger.mjs": "942164c71cb3232f827637bf67f540c53f47cb8ef5e2c3f6ee1aa708b9ce60e3",
+        "scripts/astra/cycle8/static.mjs": "c7a45927f9e96fbae1c9fd97cdbf7da826f80bea31492c91312c96fdab27931e",
+        "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+        "scripts/open_models.py": "ee1e7d134f7eef0c95137d50415cba52c55926d188b1925ee82cdda0a325350a",
+        "docs/plans/m1b_working_space.md": "c36d1615ab29394e8d6fab1ec6da786471a665c2cf003beac5bb372c920dd527",
+        "docs/plans/m1b_written_steps.md": "07a0242a2fa46037122dd634c08510c64a4e33fad22b964f47e71cac5f061e9f",
+        "scripts/astra/m1b/screen.py": "97fe2c9dced3c4a87c77db2aa29c3e313690323fd595b4be823fae24a8331810",
+        "docs/plans/m1b_model_check.md": "4592f802c781bfb992138f15a8357b4d169eeb1b914ed191f6c9fdd1c537e73e",
+        "scripts/astra/m1b/wording.py": "3372636cb618a9260f4e8a56fb4b975f8f4ddf4439549e5eabb1570f28f2f8f7",
+        "docs/plans/m1b_wording_check.md": "b4bd930e3a509de27cad8e52a0883e0e38c78b6eda331684c8f77c5096cd466a"
+      },
+      "archive_sha256": "25f6cf141ba9a8f3fa6b9a4d855dcb1d6a6b1198455ccffb7a93386c81b2dbdb"
+    },
+    "qwen4": {
+      "model": "Qwen4-35B-A3B-Q4_K_M.gguf",
+      "model_sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b",
+      "evidence": "M1B WORDING CHECK / cuda",
+      "revision": "7b37b089968de9218b11ea29b44af812261cf05a",
+      "build": "b13304-2dbf557c4",
+      "flags": [
+        "--offline",
+        "--no-ui",
+        "--parallel",
+        "4",
+        "--ctx-size",
+        "32768",
+        "--jinja",
+        "--reasoning",
+        "off",
+        "--threads",
+        "6",
+        "--fit",
+        "on",
+        "--fit-target",
+        "2048",
+        "--cache-ram",
+        "0",
+        "--device",
+        "CUDA0"
+      ],
+      "template_sha256": "44d35d6906cb6928b52c743a63201a4564c3dc4243416283da6cb22355247b21",
+      "source_sha256": {
+        "scripts/astra/m1b/study.py": "85aee19482ba56555f2e7b9670a094e809252d685aeeb13cfd7b424cc8186fe2",
+        "scripts/astra/m1b/controls.py": "ccb11af625cad94bba26762fd0a1c06307490349db982236c741402068b7cd70",
+        "scripts/astra/m1b/operator.py": "b72cea743167b74661fc86031a9d80b880334fb2640b1e54fa6a5b920891c397",
+        "scripts/astra/m1/cases.py": "e0106919b95e83d526455b192b6aa1cc0a107358a7b7531d0ca5ca072fa8f1c1",
+        "scripts/astra/m1/economy.py": "be32a5f1ca6d229a9c042a6fcdfe552c6298da045060b4406624d4be31158aa7",
+        "scripts/astra/m1/score.py": "8f33375fb155ff1738c908b2a66829af41059cccce3659022b3b7deb7941ca07",
+        "scripts/astra/m1/operator.py": "fe7f3a1c9e71c84ac6a1fb4e6b32ec4a1de01db4a78d4e7a4a5886d2d716dbd0",
+        "scripts/astra/m1/runtime.py": "00e03ab7fdede422fee686404f2715451ff9317692b5efa3a654febb8cbc0773",
+        "scripts/astra/m1/ledger.mjs": "942164c71cb3232f827637bf67f540c53f47cb8ef5e2c3f6ee1aa708b9ce60e3",
+        "scripts/astra/cycle8/static.mjs": "c7a45927f9e96fbae1c9fd97cdbf7da826f80bea31492c91312c96fdab27931e",
+        "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+        "scripts/open_models.py": "ee1e7d134f7eef0c95137d50415cba52c55926d188b1925ee82cdda0a325350a",
+        "docs/plans/m1b_working_space.md": "c36d1615ab29394e8d6fab1ec6da786471a665c2cf003beac5bb372c920dd527",
+        "docs/plans/m1b_written_steps.md": "07a0242a2fa46037122dd634c08510c64a4e33fad22b964f47e71cac5f061e9f",
+        "scripts/astra/m1b/screen.py": "97fe2c9dced3c4a87c77db2aa29c3e313690323fd595b4be823fae24a8331810",
+        "docs/plans/m1b_model_check.md": "4592f802c781bfb992138f15a8357b4d169eeb1b914ed191f6c9fdd1c537e73e",
+        "scripts/astra/m1b/wording.py": "3372636cb618a9260f4e8a56fb4b975f8f4ddf4439549e5eabb1570f28f2f8f7",
+        "docs/plans/m1b_wording_check.md": "b4bd930e3a509de27cad8e52a0883e0e38c78b6eda331684c8f77c5096cd466a"
+      },
+      "archive_sha256": "d3b7d0d970efdc6420be3aec8edabc44c97b4987a7d3685ce379941b49de19ac"
+    }
+  },
+  "models": {
+    "gemma4": {
+      "seller": {
+        "setup_right": {
+          "old": 0.3125,
+          "new": 0.9583333333333334,
+          "gain": 0.6458333333333334,
+          "lower": 0.49416070448973626,
+          "upper": 0.7975059621769305
+        },
+        "question_right": {
+          "old": 0,
+          "new": 1,
+          "gain": 1,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "maker": {
+          "old": {
+            "not_stated": 9,
+            "outside_supplier": 39
+          },
+          "new": {
+            "plant_A": 48
+          }
+        }
+      },
+      "buyer": {
+        "setup_right": {
+          "old": 0.3333333333333333,
+          "new": 0.8541666666666666,
+          "gain": 0.5208333333333334,
+          "lower": 0.32659759615261474,
+          "upper": 0.715069070514052
+        },
+        "question_right": {
+          "old": 0.6458333333333334,
+          "new": 1,
+          "gain": 0.3541666666666667,
+          "lower": 0.309761467800838,
+          "upper": 0.39857186553249535
+        },
+        "maker": {
+          "old": {
+            "not_stated": 32,
+            "outside_supplier": 12,
+            "plant_A": 4
+          },
+          "new": {
+            "plant_A": 48
+          }
+        }
+      },
+      "accuracy": {
+        "old": {
+          "valid": 0.9791666666666666,
+          "usable": {
+            "buyer-2": 0.5,
+            "buyer-3": 0.8125,
+            "buyer-5": 0.5625,
+            "seller-2": 0.375,
+            "seller-3": 0.375,
+            "seller-5": 0.8125
+          },
+          "overall": 0.5729166666666666,
+          "exact": 0.23958333333333334,
+          "pass": false
+        },
+        "new": {
+          "valid": 1,
+          "usable": {
+            "buyer-2": 0.9375,
+            "buyer-3": 0.75,
+            "buyer-5": 0.8125,
+            "seller-2": 1,
+            "seller-3": 0.9375,
+            "seller-5": 1
+          },
+          "overall": 0.90625,
+          "exact": 0.78125,
+          "pass": true
+        }
+      }
+    },
+    "qwen4": {
+      "seller": {
+        "setup_right": {
+          "old": 0.041666666666666664,
+          "new": 1,
+          "gain": 0.9583333333333334,
+          "lower": 0.8976642817958945,
+          "upper": 1.019002384870772
+        },
+        "question_right": {
+          "old": 0,
+          "new": 1,
+          "gain": 1,
+          "lower": 1.0,
+          "upper": 1.0
+        },
+        "maker": {
+          "old": {
+            "not_stated": 41,
+            "outside_supplier": 7
+          },
+          "new": {
+            "plant_A": 48
+          }
+        }
+      },
+      "buyer": {
+        "setup_right": {
+          "old": 0.4583333333333333,
+          "new": 0.875,
+          "gain": 0.4166666666666667,
+          "lower": 0.2513107050256726,
+          "upper": 0.5820226283076608
+        },
+        "question_right": {
+          "old": 0.6458333333333334,
+          "new": 1,
+          "gain": 0.3541666666666667,
+          "lower": 0.17691630079417242,
+          "upper": 0.531417032539161
+        },
+        "maker": {
+          "old": {
+            "assembly_firms": 8,
+            "not_stated": 27,
+            "outside_supplier": 3,
+            "plant_A": 10
+          },
+          "new": {
+            "outside_supplier": 1,
+            "plant_A": 47
+          }
+        }
+      },
+      "accuracy": {
+        "old": {
+          "valid": 0.9270833333333334,
+          "usable": {
+            "buyer-2": 0.4375,
+            "buyer-3": 0.5,
+            "buyer-5": 0.625,
+            "seller-2": 0.0625,
+            "seller-3": 0.25,
+            "seller-5": 0.9375
+          },
+          "overall": 0.46875,
+          "exact": 0.09375,
+          "pass": false
+        },
+        "new": {
+          "valid": 1,
+          "usable": {
+            "buyer-2": 0.8125,
+            "buyer-3": 0.6875,
+            "buyer-5": 1,
+            "seller-2": 1,
+            "seller-3": 1,
+            "seller-5": 1
+          },
+          "overall": 0.9166666666666666,
+          "exact": 0.7083333333333334,
+          "pass": true
+        }
+      }
+    }
+  },
+  "reading": "wording is the main cause of the seller error"
+}
