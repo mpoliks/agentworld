@@ -267,7 +267,7 @@ All live in `scripts/swarm/factory_v2/`, with tests in `engine/tests/`. Batches 
 
 ## Open for review
 
-1. Is "agents per firm" the right meaning of firm density? The alternative is how many of the
-   market's agents belong to any firm.
+1. **Settled 2026-12-22 (Marek):** firm density means the number of agents per firm, as this draft
+   assumes, not the share of the market's agents that belong to a firm.
 2. Is it acceptable for agents to label their own statement's priority?
 3. Is 10 credits the right price? The pilot could test 5 and 20 as well, at the cost of more runs.
