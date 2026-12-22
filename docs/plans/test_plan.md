@@ -328,3 +328,4 @@ Update this table in the same pull request as the work.
 | C6 | Collaborator | branch-frozen internal validation and exploratory stress tests complete | `ws/C6-resilience` | `d349c8e` | [Methods](cycle6_results.md), [briefing](../research/marek_cycle6.md), CPU only |
 | C7 | Collaborator | branch-frozen mobility study and exact coalition enumeration complete | `ws/C7-solidarity` | `82ed0e4` | [Methods](cycle7_results.md), [briefing](../research/marek_cycle7.md), CPU only |
 | C8 | Collaborator | isolated production accounts and branch-frozen histories complete | `ws/C8-interdependence` | `9d89791` | [Methods](cycle8_results.md), [briefing](../research/marek_cycles1_7.md), CPU only |
+| D1 | Collaborator | synthesis for review | `ws/D1-research-dossier` | `9f0d27b` | [Dossier and exhibition concept](../research/dossier.md) |
