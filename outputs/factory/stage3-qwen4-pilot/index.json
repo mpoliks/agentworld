@@ -1,0 +1,20 @@
+{
+  "batch": "stage3-qwen4-pilot",
+  "files": {
+    "plan.json": "896e7eabca4882d5fa3a7588c58e1e75b851a26fa5eae7523c489d41ed18dcff",
+    "s435/manifest.json": "b27414632e43cfbb8cc29ed62036596fb35a72d5997acd9476fb1304f207d72c",
+    "s435/summary.json": "7c1770ee364abeffff182488246511a1b770f8fe34b91ab9acda28ea4522b636",
+    "s436/manifest.json": "47447a6ab4bd30a594acba243f315eb77e862fdfa78afe18251d941d3087fd74",
+    "s436/summary.json": "349322085f2805eea0c287c82e28e9c13777a7c8176856b299d0be2de602f081",
+    "s437/manifest.json": "1d77c32020b0f8bace36c2bdf860a915b5ce3b5524bd98dbccb7f95e64cc0786",
+    "s437/summary.json": "577f917a124333c8f3e2b870605a202c04dfc4d9d05ff33ee6bd697c5461d629",
+    "s438/manifest.json": "8e1d446ea620cd02645d1a44e2d662442b972ae3a91b543cbe16bd853b794f8e",
+    "s438/summary.json": "fafd412c99b242d07f566a5b3facc78e6b674266789387aa3eff84a10d8f4b7f"
+  },
+  "seeds": [
+    435,
+    436,
+    437,
+    438
+  ]
+}

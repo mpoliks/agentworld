@@ -121,7 +121,7 @@ collaborators on the same evidence:
   `stage3-granite42`.
 - Seeds: each stage gets a fresh block of seeds, so no seed is ever reused
   across stages. Used so far: 1–3 (stage 1), 101–108 (stage 2). Reserved:
-  201–299 (stage 3), 301–399 (stage 4), 401–499 (cross-model).
+  201–299 (stage 3), 301–399 (stage 4), 401–499 (cross-model; 401–438 used).
 
 ### Monitoring
 
@@ -362,7 +362,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_v2_gate,factory_v2_pilot,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -384,14 +384,14 @@ Update this table in the same pull request as the work.
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |
-| H4 | Marek | partial | | | All finished batches archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: copy to shared storage |
+| H4 | Marek | partial | | | Archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: archive the 2026-12-22 model checks, and copy everything to shared storage |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
 | F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
-| F5 | Marek | Granite done 2026-12-21 18:30 EST; **NULL, uninformative**: 0/32 joint builds in every arm, about 97% of actions rejected | `stage3-granite42` | `653dbd3` | [Result](factory_v2_f5_results.md). Does not count as a second model family. Engagement gate proposed before the next model |
+| F5 | Marek | Granite done 2026-12-21 18:30 EST; **NULL, uninformative**: 0/32 joint builds in every arm, about 97% of actions rejected | `stage3-granite42` | `653dbd3` | [Result](factory_v2_f5_results.md). Does not count as a second model family. [Model checks](factory_v2_model_checks.md) 2026-12-22, exploratory: Qwen4 usable, Ministral unresolved |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
