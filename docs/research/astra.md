@@ -776,3 +776,15 @@ Review stringency before freeze. M1B controls, Ruff, 23 worksheet tests,
 84 other regression tests and Stage 3 CPU control passed. One missing V1
 skip. Run python -m scripts.astra.m1b.worksheets for sensitivity.
 Gemma first, Qwen4 a separate candidate only. No inference or training.
+
+18:37 UTC. Full GitHub check complete. No new feedback after our M1B reply,
+upstream results or launch clearance. Draft #9 awaits review.
+
+2026-12-22 20:34 UTC · astra/testing 925cae6. Session checks completed after
+retrying GitHub access. [Marek on PR 9](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7966559976)
+reports ambiguous ownership wording and a failed pilot. Hold M1B. Review
+ws/M1B-written-steps, clarify that A produces kits, revisit M1 calculations
+first and add a comprehension check before study. Treat blocks 171001–171016,
+173000–173016 and 174000–174016 as used. No inference or protocol edits.
+
+20:37 UTC. Full GitHub check confirms #9 comment 7966559976, wording results 96755fb and M1 caveat 88f9a05. M1B pilot remains held.
