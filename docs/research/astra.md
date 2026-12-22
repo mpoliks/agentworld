@@ -757,3 +757,9 @@ ws/M1B-working-space. Run .venv/bin/python -m scripts.astra.m1b.review and
 passed, one missing local V1 skip. Ruff and Stage 3 CPU control passed.
 Review worksheet, fee change and power before any request. No new
 inference or training. All prior holds remain.
+
+16:43 UTC. Session checks complete. [Marek’s M1B review](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7959190589)
+accepts shuffling, centering and separate price reports. Before freeze
+consider a calculation-steps arm or a prospective worksheet accuracy gate.
+M1 edits and environment recorded at b16921b. New PR 10 at 2d16f30.
+No launch clearance. M1B remains a draft.
