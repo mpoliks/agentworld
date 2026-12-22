@@ -1,0 +1,93 @@
+{
+  "stage": "stage3",
+  "model": "granite42",
+  "seeds": [
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432
+  ],
+  "arms": [
+    {
+      "name": "control",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 0
+      },
+      "reseed": ""
+    },
+    {
+      "name": "control-rerun",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 0
+      },
+      "reseed": "rerun"
+    },
+    {
+      "name": "eat-fullrest",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 6,
+        "consume": 6
+      },
+      "reseed": ""
+    },
+    {
+      "name": "scrap-slowrest-eat",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": true,
+        "spoil": 0,
+        "rest": 2,
+        "consume": 6
+      },
+      "reseed": ""
+    }
+  ],
+  "end": 51,
+  "warmup": "fresh-explicit",
+  "planned_unique_rounds_per_seed": 180,
+  "preregistration": "docs/plans/factory_v2_stage3.md",
+  "created": "2026-12-21T10:30:05-0500"
+}

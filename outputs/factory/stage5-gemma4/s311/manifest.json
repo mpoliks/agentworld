@@ -1,0 +1,107 @@
+{
+  "stage": 2,
+  "seed": 311,
+  "policy": {
+    "study": "stage5",
+    "source": {
+      "v2/stage5.py": "0bcadc14d8adde833e5b798393b1ef9f213287fd8675d7c1b29e4a7605ff06a5",
+      "v2/metrics4.py": "0ddc7d89cfc40b06f91a054825f7c7b3984649ada52d6c6aa491b3e1a9c0a9d9"
+    },
+    "model": {
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "revision": "fc034cfff751157913579611efad8462ac1be606",
+      "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+      "size": 7121861440,
+      "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+      "license": "Apache-2.0"
+    },
+    "flags": [
+      "--offline",
+      "--no-ui",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--threads",
+      "6",
+      "--parallel",
+      "8",
+      "--ctx-size",
+      "32768",
+      "--fit",
+      "on",
+      "--fit-target",
+      "1024"
+    ],
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "max_tokens": 700,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "build": "b13304-2dbf557c4",
+    "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
+  },
+  "source": {
+    "v1/factory.py": "fc05255ecfee0a0092d92fcd777ffd67e551106fcae9ae553e9df44ae82a0651",
+    "v1/factory_protocol.py": "1140aa7a3263fc1e78b953981d2383af73c48d15b8b074272f3bd9d23de906ac",
+    "v1/factory_study.py": "6e27eeef9b4d47cf9d66eb1fd2a3755911c47c8cf219434a4cdcf4c6890fe48c",
+    "v1/factory_metrics.py": "b3fd456543c112d2d6caf4af164e80df3690ed344454da4e466ab75f845ef00b",
+    "v1/agents.py": "ae8f66281f3deedc523eedcf54182fc1b94818440d02cef696d7878cd775b22e",
+    "v1/run.py": "6467f588cf372ef9a15140b63c1766333427c07207486481197f2371560737cb",
+    "v1/factory_audit.py": "fc72fe8ca0ae74e2e9a4482dd6aa90506718e8aab4af1071026c26f575feeddc",
+    "v2/__init__.py": "ef518f7140c60ced265487c117407cc3d15954ff62956b38ceb0133f03834c3b",
+    "v2/config.py": "ab10e0efcae3351a455223f4ca52f4110b7a5b052f8ada0cb9f924dfb67b3f4c",
+    "v2/engine.py": "9eaaf94e8ea811973e75558a0515185786a604c50f0c12987eaeba0598ab47b6",
+    "v2/protocol.py": "c4296fcffe7f1be20681fcdb2c7ae103e92c240d8cc1773d4caebe26d00e0a34",
+    "v2/metrics.py": "f2589b2a23203271cb0d2a50a0f7b04c1f81f28a06e113a15dc804233c351993",
+    "v2/study.py": "58d561279efe17ee20afd0fbd96d84e24f3ac4e3acdc6dea9f5677d4949ed20d",
+    "v2/mechanisms.py": "0a9b3421111a1e936ba885215b4a7b98e6a20cbd446059d474e1a6df3ecce854",
+    "v2/protocol2.py": "9dcfd7ed863b1e7d85cf984bba4976c845e87b570b8c43348a8ab8d5858731c1",
+    "v2/metrics2.py": "0e8b2de3685e61df130c9147ed37e7f734d20df7e4f87f3aefb3418b0360d5e7",
+    "v2/stage2.py": "d336f50a0cd2a8f241831897603d6056a342127cef9ddedf3e5c4a0b19dad16f"
+  },
+  "interface": "explicit (frozen after stage 1)",
+  "warmup": "fresh, explicit interface, V1 rules, storage 6",
+  "arms": [
+    {
+      "name": "eat-beats-rest",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 1,
+        "consume": 6
+      },
+      "reseed": ""
+    },
+    {
+      "name": "eat-stated",
+      "funding": "closed",
+      "storage": 6,
+      "rules": {
+        "scrap": false,
+        "spoil": 0,
+        "rest": 1,
+        "consume": 6,
+        "stated": true
+      },
+      "reseed": ""
+    }
+  ],
+  "end": 51,
+  "prompt_sha256": {
+    "eat-beats-rest": "d2f1d292e32f64ac426017f4b7f2cb29721bb93321611832c2d3a3dbeeb63003",
+    "eat-stated": "fcd3ccff7ba488b89f6611190b35e6f0488ccf5fee3117441f84029c77a9a1e0"
+  },
+  "schema_sha256": {
+    "eat-beats-rest": "2bec596d84bfa9eb553bf48684566c28cb63b36cf894f2c9ec2bdb4244db9d69",
+    "eat-stated": "2bec596d84bfa9eb553bf48684566c28cb63b36cf894f2c9ec2bdb4244db9d69"
+  },
+  "exogenous_sha256": {
+    "closed": "83066a993e1a0dab50837d64ec527ba911715ed262d5d7c5a5f5a913b501353d"
+  },
+  "planned_unique_rounds": 94
+}

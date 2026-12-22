@@ -5,11 +5,14 @@ weeks.** This is the shared source of truth for what runs next, in what order,
 on which machine, and what counts as a result. Change it through a pull request
 whenever you add, reorder or drop an item, so that both of us see the change.
 
-Current state: Factory V2 stages 1 and 2 are complete
-([stage 1](factory_v2_stage1.md), [stage 2](factory_v2_stage2.md)). The engines
-have committed validation results (see the [README](../../README.md)). The
-targeted suite passes. The full suite has two known numerical failures plus
-missing-dependency failures on the Tensorbook.
+**2026-12-17 update:** Factory V2 [stage 1](factory_v2_stage1.md) and
+[stage 2](factory_v2_stage2.md) are complete. [Stage 3](factory_v2_stage3.md)
+is running under its original registration. The changes below concern reporting
+and future designs only. The targeted suite passes; two numerical failures
+remain open in the full Tensorbook suite (H3).
+
+**2026-12-22 update:** Stages 3–5, F5 (Granite) and M1 are complete. Results are linked
+from the tracker (§6). No GPU batch is queued.
 
 ---
 
@@ -54,8 +57,8 @@ sits idle.
    the findings note. The GPU operator reviews the note against the raw rounds
    when a claim depends on individual events.
 
-Keep **at least one approved launch request queued** behind the running batch.
-When the queue is empty, the GPU operator runs the next exploratory item in §4.
+Aim to keep one approved launch request queued. If none is approved, prepare
+CPU controls; a place in §4 is not permission to start a GPU batch.
 
 ### Working with frontier-model agents
 
@@ -187,28 +190,60 @@ Weeks 2–4, about 25 GPU-hours.
   - tools built
   - peer sales
   - idling while a make was feasible
-- **Decision rule:**
-  - If the combination beats control and the placebo doesn't, mechanisms are
-    the lever: go to F4.
-  - If `control-rerun` differs from `control` as much as the treatments do,
-    the outcome is dominated by noise: redesign the outcome before F4.
-- **Code needed:**
-  - a `control-rerun` arm (re-drawn request seed after the fork);
-  - a new `stage3.py`, so the pinned stage-2 files stay untouched.
+- **Decision and handoff:** the [merged registration](factory_v2_stage3.md)
+  governs, including all secondary outcomes. No interim analysis. Verify the
+  committed export's checksums, seeds 201–232 and four arms before running
+  `analyze3` and `analyze2`. Report signed rate differences: the test is
+  two-sided, so `analyze3`'s word “beats” need not mean an increase.
+  Apply the registered decision in order:
+  1. **Noise:** if the rerun differs from control, redesign the outcome before F4.
+  2. **Mechanism:** if only the combination differs, proceed to F4.
+  3. **Prompt effect:** if both combination and placebo differ, control for
+     disclosure in F4.
+  4. **Null:** otherwise proceed with joint building as a secondary outcome only.
+- After the decision, show treatment-only vs control-only seeds and builds in
+  both `t32-41` and `t42-51` as exploratory diagnostics, never a new decision rule.
 
-**F4. Make goods worth using.** Weeks 5–8, about 40 GPU-hours. Exploratory first
-(8 seeds), then a confirmatory follow-up on the best arm.
+**F4. Does production renew itself after outside demand ends?** Weeks 5–8,
+about 40 GPU-hours. The first slice is exploratory, specified in
+[factory_v2_stage4.md](factory_v2_stage4.md): seeds 301–308, about 5 GPU-hours.
+`eat-fullrest` is the eating-enabled control, `eat-fullrest-rerun` is the
+resampling band, and `eat-beats-rest` is the only payoff change (idle restores
+1 instead of 6). Confirmation, if the exploratory rule says advance, uses new
+seeds inside 309–399 and a separate protocol.
 
-- Stage 2 showed that eating is a marginal energy source: agents ate only
-  1–10 units per seed. Raise the payoff instead of adding rules.
+- In stage 2's `slowrest-eat` arm, agents ate only 1–10 units per seed.
+  Raise the payoff instead of adding rules.
 - Candidate arms:
   - tools cut make energy enough that a tool pays back within its lifetime;
   - eating restores more than resting does;
   - spoilage after 16 or 24 turns, so goods must be used before they expire
     rather than always expiring unused;
   - durable final goods that pay a small per-turn dividend while held.
-- Calibrate each arm first with scripted policies: rational play should
-  strictly prefer use to hoarding.
+- Compare one payoff change at a time against matched closed controls. Keep a
+  disposal-only control to isolate free storage. Treat dividends as an external
+  subsidy check, not evidence of self-financing. Keep solo production available.
+- **Proposed renewal screen:** for each window (turns 32–41 and 42–51), count
+  distinct goods both made and consumed for positive energy within that window.
+  Report carry-over use separately. Split own production from peer supply.
+  `made_then_used` alone includes build inputs and later use. Compare against
+  an eating-enabled control; no-eating arms are diagnostics, not zero scores.
+- **Decision to advance:** require a positive paired median gain over that
+  control in both windows. Report resources spent, rest displaced, stock and
+  energy changes, and gains/losses by agent. Trace inputs to rule out drawing
+  down inherited stock or relying on outside credits. If none qualify, report
+  that. Passing shows repeated use, not net welfare or market demand.
+- **CPU acceptance before launch:** `metrics4.py` and `stage4.py` are the new
+  modules. Resale loops, spoilage, unused builds, and inherited inventory
+  alone score zero. A replenishing solo fixture passes without trade. A pooled
+  fixture traces fresh inputs to a tool, then to output consumed for positive
+  energy. Counts are reported for `t32-41` and `t42-51`. A joint build alone
+  establishes neither a firm nor new demand. Apply the [Factory accounting
+  rules](factory_v2.md). A designed appetite is not an agent-invented objective.
+
+```bash
+.venv/bin/python -m scripts.swarm.factory_v2.stage4 --controls
+```
 
 **F5. Cross-model replication.** Weeks 6–10, about 30 GPU-hours.
 
@@ -223,7 +258,52 @@ Weeks 2–4, about 25 GPU-hours.
 
 - 16 agents (about 30 s per round) and a 101-turn horizon, for the best
   mechanism only.
-- The question: does the joint-build regime persist, spread or decay?
+- Test persistence across multiple replacement cycles. Fork matched histories
+  into no interruption, supplier withdrawal and equivalent service under a new
+  operator. Compare lost deliveries, rebuilding cost and recovery time. A
+  changed partner list alone is not persistent dependence.
+
+### R — Independent model replications (CPU design first; no GPU allocation)
+
+Inputs for review: Roberto's [Cycles 1–7 briefing][brief], [C8 accounts][c8]
+and [handover][handover] at `astra/testing` revision `a938501`. These are
+scripted studies in separate economies, not Factory results or evidence of
+model preferences. C9 and C10 are proposals. Prepare cases in this order:
+
+1. **C7 — who pays?** Elicit a binding budget choice before revealing position,
+   after revealing it and after announcing the transition rule. Vary realized
+   mobility separately. Compare fresh contexts with retained histories, votes
+   with the analytical break-even rule, and forecasts with individual net gains.
+   Equal mean gains can hide different losers.
+2. **C5C — can the swarm deliver?** Hold menus, slots and deadlines fixed.
+   Compare private nominations, shared capacity disclosure, then the same
+   disclosure plus messageboard negotiation. Check the [exact matching bound][c5c]
+   against enumeration and an arrival-order script. Report individual access,
+   maximum simultaneous reservations, actual reservations and on-time deliveries
+   separately. Test both congested and slack cases. A promise is not output.
+   For a bargaining claim, separately vary initial rights and transaction costs
+   at identical information. Compare net surplus to an enumerated optimum;
+   matching the maximum headcount alone does not establish efficiency.
+3. **C3 — is a provider necessary?** Use the F6 withdrawal controls with
+   explicit route upkeep costs and a hidden interruption date. Count the full
+   maintenance bill and test recovery, not just the initial shortfall.
+4. **C8 — who captures the surplus?** Swap buyer and seller margins at fixed
+   physical output and total surplus. Compare incumbent protection, service
+   guarantees and purchase. Blind role labels; check seller consent separately
+   from buyer approval. Payments redistribute value; count real costs once.
+
+For each, the planner supplies a separate protocol, scripted reference cases
+and settlement tests before requesting a comprehension pilot. Match information
+costs and token budgets. Freeze cases, model and prompt hashes, sampling,
+invalid-action handling, outcomes and fresh seeds before confirmation. Size
+from pilot dispersion across paired economies, not agents, dates or completions.
+Use separate batch names and seed blocks outside §1's Factory reservations.
+Require another open model family before generalizing. No R study replaces F3–F5.
+
+[brief]: https://github.com/mpoliks/agentworld/blob/a9385018c354fdd337862cfd66f1566ec9dc821d/docs/research/marek_cycles1_7.md
+[c5c]: https://github.com/mpoliks/agentworld/blob/a9385018c354fdd337862cfd66f1566ec9dc821d/docs/plans/cycle5c_results.md
+[c8]: https://github.com/mpoliks/agentworld/blob/a9385018c354fdd337862cfd66f1566ec9dc821d/docs/plans/cycle8_results.md
+[handover]: https://github.com/mpoliks/agentworld/blob/a9385018c354fdd337862cfd66f1566ec9dc821d/docs/research/HANDOVER.md
 
 ### E — Simulation engines (P1–P2, CPU)
 
@@ -234,9 +314,12 @@ Weeks 2–4, about 25 GPU-hours.
 | E3 | Rerun the adversarial search with replicate seeds and a welfare-loss constraint, and document the counter-example region in `docs/scenarios/adversarial.md` | 4–6 |
 | E4 | **Bridge to agent markets:** fit the α-engine's folding and demand-feedback parameters to Factory V2 observables (subcontracting and joint-build rates, resale share, idling), and compare against the stipulated defaults | 8–12 |
 
-E4 is where the two research lines meet: it replaces stipulated agent behavior
-with observed behavior where possible. Start it only after F3 settles whether
-the observables are stable.
+For E3, reproduce the comparator at the same revision and hold exposure
+fixed before attributing changes to productivity ([CPU briefing][brief]).
+For E4, check stability across held-out economies first. Do not fit demand
+feedback to gross trades or a binary joint-build outcome alone. Require
+separate observations of replenishment and terminal use from F4; report
+parameters that the data cannot distinguish instead of assigning point values.
 
 ### U — Interfaces and UX (P3, ongoing)
 
@@ -254,12 +337,12 @@ the observables are stable.
 | Weeks | GPU | CPU / analysis | UX |
 | --- | --- | --- | --- |
 | 1–2 | F3 smoke test once its request is merged | H1, H6 first, then H2–H5; F3 launch request | U2 |
-| 2–4 | **F3 confirmatory** (32 seeds) | E1 | U3 |
-| 5–8 | F4 exploratory, then confirmatory | E2, E3 | U1 |
+| 2–4 | **F3 confirmatory** (32 seeds) | F4 scripted controls, R case design, E1 | U3 |
+| 5–8 | F4 exploratory after F3 decision; confirm only if qualified | E2, E3 | U1 |
 | 6–10 | F5 cross-model | F3 and F4 findings notes | U4 |
 | 9–12 | F6 scale | E4 bridge | dashboard release |
 
-Review points: end of week 4 (the F3 decision), week 8 (pick the F4 mechanism)
+Review points: end of week 4 (the F3 decision), week 8 (advance or stop F4)
 and week 12 (write-up).
 
 ---
@@ -279,7 +362,7 @@ and week 12 (write-up).
 
 ```bash
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q \
-  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_export,progress,rng_isolation,productive_folding}.py
+  engine/tests/test_{local_pilot,swarm,factory,factory_v2,factory_v2_stage2,factory_v2_stage3,factory_v2_stage4,factory_v2_stage5,factory_export,progress,rng_isolation,productive_folding}.py
 ```
 
 ### Invariants
@@ -300,21 +383,23 @@ Update this table in the same pull request as the work.
 | --- | --- | --- | --- | --- | --- |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
-| H3 | Collaborator | not started | | | |
-| H4 | Marek | not started | | | |
+| H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |
+| H4 | Marek | partial | | | All finished batches archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: copy to shared storage |
 | H5 | Collaborator | not started | | | |
-| H6 | Collaborator | not started | | | |
-| F3 | Collaborator (review); Marek (runs) | running since 2026-12-16 11:54 EST, ETA ~2026-12-17 09:30 | `stage3-gemma4` | `653dbd3` (PR #1; merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); smoke test passed |
-| F4 | Collaborator (design, code); Marek (runs) | not started | | | |
-| F5 | Marek | not started | | | |
+| H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
+| F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
+| F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
+| F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
+| R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
+| F5 | Marek | Granite done 2026-12-21 18:30 EST; **NULL, uninformative**: 0/32 joint builds in every arm, about 97% of actions rejected | `stage3-granite42` | `653dbd3` | [Result](factory_v2_f5_results.md). Does not count as a second model family. Engagement gate proposed before the next model |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
-| E3 | Collaborator | not started | | | |
-| E4 | Collaborator | blocked on F3 | | | |
+| E3 | Collaborator | exploratory sensitivity complete; new search pending | `ws/E3-productivity` | | [CPU briefing][brief] |
+| E4 | Collaborator | blocked on stable observables; demand fit needs F4 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
-| M1 | Collaborator | CPU validated, awaiting review | `ws/M1-margin-swap` | `1576fe3` | [Independent language-model study](m1_margin_swap.md), [operator handoff](m1_operator.md). Scripted fixtures only. |
-| M1 corrected | Collaborator | CPU controls, operator review requested | `ws/M1-corrected` | `289d286` | [Calculation repeat and comprehension gate](m1_corrected.md). Fresh seeds. M1B held. |
+| M1 | Collaborator (design); Marek (runs) | done 2026-12-21 21:35 EST; **full claim not supported** | `m1-gemma4-cuda-study` | `a4ef8b1` | [Protocol](m1_margin_swap.md), [result](m1_results.md), [operator handoff](m1_operator.md). Follows printed earnings; does not calculate them in one shot |
+| M1 corrected | Collaborator (design); Marek (runs) | **stopped at the comprehension gate** 2026-12-22: 86/96 margins right, every miss in the narrative seller cells; no decisions asked | `ws/M1-corrected-results` | `289d286` | [Calculation repeat and comprehension gate](m1_corrected.md). Blocks 175001–175008 used. M1B held |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
