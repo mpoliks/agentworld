@@ -37,6 +37,17 @@
   commit. No interim F3 analysis. Never change a running protocol or loosen a
   test threshold to obtain a pass.
 
+## Before future model studies
+
+- Require a separate short comprehension check before any study decisions.
+  Specify roles, a material implication, correct responses, fresh seeds and
+  a stop rule before inference. Repeat after model, task or wording changes.
+  Never feed answers into decisions. Archive failures and seek review.
+- Check block IDs and derived response seeds against operator use before
+  proposing or running a study. M1B blocks 171001–171016, 173000–173016 and
+  174000–174016 are consumed. Protect proposed blocks in open requests too.
+  See [the corrected M1 request](https://github.com/mpoliks/agentworld/pull/11).
+
 ## Validate and hand off
 
 Use the Python 3.12 tensorbook extra. From the repository root in bash or zsh run

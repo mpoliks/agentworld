@@ -1,6 +1,8 @@
-# Astra handover · 22 December 2026 · M1 and F5 complete
+# Astra handover · 22 December 2026 · Corrected M1 first
 
-[M1B draft #9](https://github.com/mpoliks/agentworld/pull/9) 0029f84 on ws/M1B-working-space. [Review posted on #8](https://github.com/mpoliks/agentworld/pull/8#issuecomment-7957963450). [Structured worksheet and gate proposed](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7959471813). Await review. No launch or seed reservation.
+[Corrected M1 #11](https://github.com/mpoliks/agentworld/pull/11) · ws/M1-corrected 36e4915, plan 289d286. Operator review and Tensorbook run requested. No inference yet. Await Marek’s queue check, review and comprehension gate. Keep proposed 175000–175008, 175101–175104 and 176001–176096 clear. CPU tests and controls recorded in [log](astra.md).
+
+[M1B draft #9 held](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7966559976). Wording correction 96755fb supersedes the earlier draft. Do not reuse 171001–171016, 173000–173016 or 174000–174016. Require separate comprehension checks before future model decisions.
 
 22 Dec · [Marek’s protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487).
 [AT1 published for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581). Local branch ws/AT1-auto-training at f1082e4 is held. See docs/plans/at1_auto_training.md there.

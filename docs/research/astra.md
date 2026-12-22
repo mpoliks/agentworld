@@ -788,3 +788,18 @@ first and add a comprehension check before study. Treat blocks 171001–171016,
 173000–173016 and 174000–174016 as used. No inference or protocol edits.
 
 20:37 UTC. Full GitHub check confirms #9 comment 7966559976, wording results 96755fb and M1 caveat 88f9a05. M1B pilot remains held.
+
+22 Dec · [Corrected M1 #11](https://github.com/mpoliks/agentworld/pull/11).
+Plan 289d286 and runner 36e4915 on ws/M1-corrected from a4ef8b1. Matched
+the five wording constants to 96755fb. Narrative retains M1 labels.
+Initial seed namespace collided with the conservative exclusion set
+(1466109453). Replaced before inference. The v2 audit found 4,900 unique
+seeds clear of that set. Operator must still check concurrent allocations.
+Proposed comprehension threshold requires all producers correct and ≥7 of 8
+margins in every cell. Wrong producer blocked progression in offline tests.
+On the review branch run .venv/bin/python -m scripts.astra.m1_corrected.operator audit
+and .venv/bin/python -m scripts.astra.m1_corrected.controls. Scripted acquisition,
+consent and joint contrasts were 1/1/1 for exact responses, 0/1/0 for always
+acquire and 1/0/0 for always reject. AGENTS CPU suite plus original and new
+M1 tests passed 98, skipped 1 (absent V1 archives). Stage 3 controls and
+Ruff passed. No model calls. Await Marek’s review and operator exports.
