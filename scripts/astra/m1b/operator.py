@@ -80,6 +80,11 @@ def server_running():
     return found.returncode == 0
 
 
+def checksum(meta, records):
+    """Seal a batch. Sorted, because parallel sheets arrive in no fixed order."""
+    return digest([meta, {k: records[k] for k in sorted(records)}])
+
+
 def receipt(root, c):
     data = json.loads((root / (c["id"] + ".json")).read_text())
     if data["case"] != c or data["digest"] != digest([data["case"], data["response"]]):
@@ -111,7 +116,7 @@ def verify(stage):
     saved = {p.stem for p in root.glob("*.json")} - {"manifest", "complete"}
     if saved != set(records):
         raise ValueError("Unexpected case files")
-    seal = digest([meta, records])
+    seal = checksum(meta, records)
     if json.loads((root / "complete.json").read_text()) != seal:
         raise ValueError("Archive checksum mismatch")
     return {**meta, "archive_sha256": seal}, records
@@ -232,7 +237,7 @@ def launch(stage, approved):
             else:
                 write_once(path, meta)
             records = run(stage, n, root, client, total)
-        write_once(root / "complete.json", digest([meta, records]))
+        write_once(root / "complete.json", checksum(meta, records))
     print(f"{stage} complete: {total} requests", flush=True)
 
 
