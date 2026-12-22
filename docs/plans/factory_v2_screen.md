@@ -1,0 +1,39 @@
+# Factory V2 model screen: which models can play?
+
+**Status: screening, not a study. Pass marks fixed 2026-12-22, before any model ran this screen.**
+Marek asked for it, without planner review.
+
+We want several model families in later studies. Granite showed that a full batch from a model that
+cannot play tells us little ([F5](factory_v2_f5_results.md)). This screen takes minutes.
+
+| Part | What | Pass mark |
+|---|---|---|
+| Rules | 32 agents in four scripted games paused at turn 20. Four questions: actions per turn, `idle`, storage, tools | At least 80% right on each |
+| Arithmetic | 48 sums of four kinds: total gain, credits after two trades, average payout, better of two offers after a fee | At least 80% right overall |
+| Games | Three 8-turn warmups, seeds 701–703, stage 3 rules | At most 25% of actions rejected, at least 24 goods made in total (one per agent per game), at most 2% of replies unusable |
+
+All parts must pass. Reasoning is off, with Factory's sampling. An unreadable answer is wrong.
+
+**Units per turn is reported, not marked.** Gemma and Qwen4 both fail it under the original rules.
+It is asked with the original text and the `limit` rewrite from `interview3.py`.
+
+## Order
+
+Ministral 3 14B and Olmo 3 7B come first. Granite 4.2 8B, Gemma 4 12B and Qwen4 35B-A3B follow as
+references. Granite should fail, and Gemma and Qwen4 should pass. **If a reference comes out the other
+way, the screen is wrong and its verdicts are not used.**
+
+## Limits
+
+- The goods mark was chosen knowing that Ministral made 7 goods in one earlier warmup, Qwen4 13 and
+  Gemma 22–37. One good per agent is a round number, not a tuned one, and Ministral was near it.
+- The paused games are scripted and the same for everyone, so no model is asked about its own play.
+- Passing means a model is worth a longer pilot. It does not show that it plays well.
+- Nothing here bears on the registered F8 test, which stays with Gemma and Qwen4.
+
+```bash
+.venv/bin/python -m scripts.swarm.factory_v2.screen --controls
+.venv/bin/python -m scripts.swarm.factory_v2.screen --score ministral3 olmo3 granite42 gemma4 qwen4
+```
+
+Batches: `screen-<model>` and `screen-game-<model>-<seed>`.
