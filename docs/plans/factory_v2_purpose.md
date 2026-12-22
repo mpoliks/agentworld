@@ -1,10 +1,10 @@
-# Factory V2, F8 — draft protocol: what do agents say production is for, and do they act on it?
+# Factory V2, F8 — protocol: what do agents say production is for, and do they act on it?
 
-**Status: DRAFT for review, 2026-12-22. Not registered, not launched.** Step 1's code is written and
-tested on scripted answers only. Steps 2 and 3 have no code. Drafted on the Tensorbook by the GPU
-operator's agent. Under the [test plan](test_plan.md), the commit that merges this file is the
-pre-registration for steps 2 and 3 and for the one registered test in step 1. The rest of step 1 is
-exploratory.
+**Status: step 1 registered 2026-12-22, by the commit that merges this file to `main`. Steps 2 and 3
+are drafts.** Marek approved the merge and launch without the planner's review. The registration covers
+the one registered test in step 1; the rest of step 1 is exploratory. Steps 2 and 3 have no code and two
+open questions (below), and each needs its own registration before launch. Drafted on the Tensorbook by
+the GPU operator's agent under the [test plan](test_plan.md).
 
 ## Questions
 
