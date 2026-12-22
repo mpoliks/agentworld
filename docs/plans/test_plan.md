@@ -314,7 +314,7 @@ Update this table in the same pull request as the work.
 | E4 | Collaborator | blocked on F3 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
 | M1 | Collaborator | CPU validated, awaiting review | `ws/M1-margin-swap` | `1576fe3` | [Independent language-model study](m1_margin_swap.md), [operator handoff](m1_operator.md). Scripted fixtures only. |
-| M2 | Collaborator | CPU proposal only, behind M1 | `ws/M2-temporality` | `97117c8` | [Independent C7 first ballots](m2_temporality.md), no GPU request |
+| M2 | Collaborator | CPU disclosure extension behind M1 | `ws/M2-temporality` | `44f6f09` | [Independent C7 first ballots](m2_temporality.md), [staged votes](m2_disclosure.md), [memory audit](m2_memory.md), no GPU request |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
