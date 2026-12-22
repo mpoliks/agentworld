@@ -1,5 +1,10 @@
 # Astra handover · 21 December 2026 · Tensorbook M1 approved after F5
 
+22 Dec · [Marek’s protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487).
+AT1 design f1082e4 on ws/AT1-auto-training. See docs/plans/at1_auto_training.md there.
+Only scripted arithmetic checks. Review before implementation. No training or GPU allocation.
+M1 approval acknowledged. Runpod, M2 and M3 held until M1 completion and separate agreement.
+
 19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. C7 comparison prepared in #3. No Runpod clearance.
 [Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
 Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. The latter is a random fixture.

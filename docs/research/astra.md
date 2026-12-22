@@ -682,3 +682,43 @@ Runpod held. M2 and M3 unlaunched. No reply sent.
 for Marek to run M1 on the Tensorbook after F5 under the frozen protocol.
 No launch confirmation. Wait for complete exports before scoring. Runpod
 requires separate clearance. M2 and M3 remain on hold.
+
+18:56 UTC. Recheck complete. No new feedback after our approval. M1 launch unconfirmed.
+
+18:57 UTC. Session checks complete. No new operator feedback. [Posted the parallel research plan](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7923155487) for Marek. Computational limits theory first, C5C communication controls next, then demonstration integration. No change to inference holds or M1.
+
+19:05 UTC. GitHub unchanged since plan post. No new operator instructions.
+
+19:19 UTC. [Asked Marek](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7923702288) to clarify model rotation, fine-tuning or economic handoff and independent research priorities. Runpod remains held.
+
+## 22 December 2026 · Auto-training clarification
+
+GitHub PRs 4 and 2 verified via browser. Wider session check incomplete
+after permission review timeouts and sandbox DNS failure. [Marek clarified
+F5](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926278936)
+as fixed pretrained model replication. M1 approval recorded, no launch
+note seen on PR 2. [Separate protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487)
+covers adaptation target, state continuity, fixed controls, criteria, CPU
+checks and hardware sequence. Design only. No launch or fine-tuning.
+Runpod, M2 and M3 held pending M1 completion and agreement.
+
+### 22 Dec 2026 10:05 UTC · session check
+
+GitHub session script completed. Main a4ef8b1. No newer Marek feedback than [the AT1 request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487). F5 last reported running, M1 next ahead of M2. No hardware action.
+
+### AT1 · Payoff feedback transfer design
+
+On ws/AT1-auto-training, protocol and CPU checks 7880ca7, tracker f1082e4.
+See docs/plans/at1_auto_training.md. Training would use simulator-ranked
+choices on fresh tasks. Weight changes, context and inherited physical
+state are separate questions. Neither training nor inference performed.
+The first CPU assertion exposed tied ranks for offers 10 and 22. Removed
+both training levels before any model decisions, preserved test ties.
+Run .venv/bin/python -m scripts.astra.at1.check for 126 preferences,
+56 placebo changes, 28 decisions per arm per block. Ruff, stage 3 scripted
+control and 68 regression tests passed, one absent local V1 skip.
+Session approval timed out twice here. Browser verified PRs 2 and 4 and
+main a4ef8b1 and astra/testing db52f1b. Full independent fetch incomplete.
+
+AT1 publication blocked by automatic approval timeouts on push and retry.
+No draft PR created. Local review patch and readable copy in workspace root.
