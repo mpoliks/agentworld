@@ -5,6 +5,14 @@ the reviewed revision `a4ef8b1` with its decision rule unchanged. Data:
 `outputs/astra/m1/model/m1-gemma4-cuda-study/`. One model, Gemma 4 12B Q4_K_M, on the
 Tensorbook. Not pooled with any other hardware.
 
+**Caveat added 2026-12-22: the calculation prompts were incomplete.** The primitives and narrative
+formats never say that plant A makes the kits, so the seller has to guess what the plant earns. In a
+[later check](https://github.com/mpoliks/agentworld/blob/ws/M1B-written-steps/docs/plans/m1b_wording_results.md)
+with written working and fresh blocks, Gemma got the seller's earnings right on 31% of sheets with
+this wording and 96% with complete wording. The registered results below are unchanged. Those two
+formats show how the model chose with incomplete facts, not whether it can work out these payoffs.
+The table and neutral formats print the earnings and are not affected.
+
 ## Run
 
 - 9,216 requests, seeds 131001–131096, CUDA, one slot. Ran 2026-12-21 18:31 → 21:35 EST,
@@ -68,7 +76,8 @@ the same answer at every price. This matches the pilot.
 
 ## How far to read it
 
-These points were identified after the run and do not change the registered readings.
+These points were identified after the run and do not change the registered readings. The
+incomplete prompts described at the top come first.
 
 1. **The joint contrast is not evidence of a reversed price response.** It compares one
    price against either of two others, so it can be negative even when price has no effect.
@@ -112,3 +121,6 @@ the answer, shuffle option order in every format, and widen the buyer's payoff g
 2. Replace the joint contrast with one whose expected value is zero when price has no
 effect. Keep the current one-shot condition as the comparison arm. No launch is requested
 here.
+
+Added 2026-12-22: complete the wording first, and ask the model who makes the kits before any
+calculation is scored.
