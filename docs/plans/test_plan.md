@@ -11,6 +11,9 @@ is running under its original registration. The changes below concern reporting
 and future designs only. The targeted suite passes; two numerical failures
 remain open in the full Tensorbook suite (H3).
 
+**2026-12-22 update:** Stages 3–5, F5 (Granite) and M1 are complete. Results are linked
+from the tracker (§6). No GPU batch is queued.
+
 ---
 
 ## 1. Working in sync
@@ -381,21 +384,21 @@ Update this table in the same pull request as the work.
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |
-| H4 | Marek | not started | | | |
+| H4 | Marek | partial | | | Stages 1–2 staged with checksums on the Tensorbook 2026-12-16, not yet in shared storage. Stages 3–5, F5 and M1 not archived |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
-| F4-stated | Marek | running 2026-12-18; exploratory | `stage5-gemma4` | | [Probe](factory_v2_stage5.md). Same payoff, comparison stated. Seeds 309–316 |
+| F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
 | R | Collaborator (design); Marek (review) | proposed, no GPU allocation | `ws/F4-reproduction-plan` | | C7 → C5C → C3 → C8; [source brief][brief] |
-| F5 | Marek | not started | | | |
+| F5 | Marek | Granite done 2026-12-21 18:30 EST; **NULL, uninformative**: 0/32 joint builds in every arm, about 97% of actions rejected | `stage3-granite42` | `653dbd3` | [Result](factory_v2_f5_results.md). Does not count as a second model family. Engagement gate proposed before the next model |
 | F6 | Collaborator (design, code); Marek (runs) | not started | | | |
 | E1 | Collaborator | not started | | | |
 | E2 | Collaborator | not started | | | |
 | E3 | Collaborator | exploratory sensitivity complete; new search pending | `ws/E3-productivity` | | [CPU briefing][brief] |
 | E4 | Collaborator | blocked on stable observables; demand fit needs F4 | | | |
 | U1 | Collaborator | blocked on H1 | | | |
-| M1 | Collaborator | CPU validated, awaiting review | `ws/M1-margin-swap` | `1576fe3` | [Independent language-model study](m1_margin_swap.md), [operator handoff](m1_operator.md). Scripted fixtures only. |
+| M1 | Collaborator (design); Marek (runs) | done 2026-12-21 21:35 EST; **full claim not supported** | `m1-gemma4-cuda-study` | `a4ef8b1` | [Protocol](m1_margin_swap.md), [result](m1_results.md), [operator handoff](m1_operator.md). Follows printed earnings; does not calculate them in one shot |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
