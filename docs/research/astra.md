@@ -730,3 +730,15 @@ Ruff and scripted AT1 checks passed again. Automatic approval timed out on
 the branch publication and retry. [Published the full protocol for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581)
 in the existing discussion. Local branch f1082e4 and CPU check code remain
 unpublished. No separate PR, no training or inference.
+
+## 22 December 2026 · Marek's M1 and F5 results
+
+15:54 UTC. Complete GitHub check. [PR 8](https://github.com/mpoliks/agentworld/pull/8)
+at e6b2b3e and [feedback](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7955578843).
+AT1 held per request pending M1 follow-up. No new launches or outreach.
+M1 study only. R1 pinned metadata checks succeeded. Strict summary equality
+failed locally under SciPy 1.17.1. Recursive comparison isolated three
+interval endpoints differing by <2e-16. All counts and decisions agree.
+No tolerance or file changes. Private archive not independently verified.
+F5 Granite engagement failed descriptively. Review shuffled options,
+working space, wider payoff gap and a centered joint contrast next.

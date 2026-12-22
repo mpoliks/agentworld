@@ -1,9 +1,9 @@
-# Astra handover · 21 December 2026 · Tensorbook M1 approved after F5
+# Astra handover · 22 December 2026 · M1 and F5 complete
 
 22 Dec · [Marek’s protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487).
-[AT1 published for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581). Local branch ws/AT1-auto-training at f1082e4 awaits push. See docs/plans/at1_auto_training.md there.
+[AT1 published for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581). Local branch ws/AT1-auto-training at f1082e4 is held. See docs/plans/at1_auto_training.md there.
 Only scripted arithmetic checks. Review before implementation. No training or GPU allocation.
-M1 approval acknowledged. Runpod, M2 and M3 held until M1 completion and separate agreement.
+[Marek requests M1 follow-up before AT1](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7955578843). Runpod, M2 and M3 remain held.
 
 19 Dec 07:27 UTC · [Marek’s F4 branch](https://github.com/mpoliks/agentworld/tree/6e1b7d3) adds Stage 3/4 reports, Stage 5 design and a CPU-first replication sequence. C7 comparison prepared in #3. No Runpod clearance.
 [Cycles 1–8 dossier and installation proposal](https://github.com/mpoliks/agentworld/pull/5) on ws/D1-research-dossier. [Offline M1 review](https://github.com/mpoliks/agentworld/pull/6) on ws/R1-replication-prep. Both drafts. No clearance.
@@ -12,10 +12,10 @@ Local ../Agentworld-Dossier.html and ../M1-Scripted-Preview.html are separate. T
 Start on astra/testing. Read AGENTS.md, [log](astra.md), tracker and study protocols.
 Always run `bash scripts/astra/session.sh` first. Compare feedback to the log.
 [Marek’s Stage 5 report and F5 queue](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7917058912).
-Exploratory Stage 5 complete, both paired medians zero. F5 repeats Stage 3 on Granite.
+Exploratory Stage 5 complete, both paired medians zero. F5 completed on Granite with poor engagement.
 [Roberto approved Tensorbook M1 after F5](https://github.com/mpoliks/agentworld/pull/2#issuecomment-7923065220).
 Marek operates a4ef8b1, 9,216 requests, seeds 131001–131096, CUDA one slot.
-No launch confirmation yet. Hold Runpod, M2 and M3. Never pool hardware results.
+[Results in PR 8](https://github.com/mpoliks/agentworld/pull/8). See log for strict summary mismatch. Hold Runpod, M2 and M3. Never pool hardware results.
 C7 labels f89df1e and offline ../Moving-Positions.html updated.
 [M2 draft PR #3](https://github.com/mpoliks/agentworld/pull/3) 8698570 targets astra/testing.
 Review docs/plans/m2_memory.md on that branch. User text matched offline. Agree prior, ballot draw and reminder control before full template checks and pilot sizing.
