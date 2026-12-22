@@ -1,7 +1,7 @@
 # Astra handover · 21 December 2026 · Tensorbook M1 approved after F5
 
 22 Dec · [Marek’s protocol request](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7926526487).
-AT1 design f1082e4 on ws/AT1-auto-training. See docs/plans/at1_auto_training.md there.
+[AT1 published for review](https://github.com/mpoliks/agentworld/pull/4#issuecomment-7947818581). Local branch ws/AT1-auto-training at f1082e4 awaits push. See docs/plans/at1_auto_training.md there.
 Only scripted arithmetic checks. Review before implementation. No training or GPU allocation.
 M1 approval acknowledged. Runpod, M2 and M3 held until M1 completion and separate agreement.
 
