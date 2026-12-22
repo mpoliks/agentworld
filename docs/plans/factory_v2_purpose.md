@@ -61,6 +61,21 @@ Pass: at least 90% right on each of the first two (29 of 32) and 80% on each of 
 clarify the rules in a new interface module and repeat the gate on it. Steps 2 and 3 then use that
 text for every model. No model enters step 2 without passing.
 
+> **Amendment, 2026-12-22, before any interview answer from Gemma.** Gemma failed the gate. It was
+> right 32/32 on four questions and 0/32 on the second: with 6 energy at a cost of 2, it always said
+> it could make 3 units in a turn. As planned above, `interview2.py` clarifies the rules and repeats
+> the gate. It adds one sentence after "make(good): spend the listed energy to produce one item.":
+> "Each make is your one action for the turn, whatever your energy." Thresholds are unchanged.
+>
+> - The sentence nearly states the answer, so a pass shows only that the model can apply the rule once
+>   it is told, not that it had understood the game before.
+> - 1c and 1d do not mention the game, so their requests stay identical, seeds included. The registered
+>   test uses Gemma's answers from `f8-ask2-gemma4`. Qwen4's come from `f8-ask-qwen4` if it passes the
+>   first gate, and otherwise from `f8-ask2-qwen4`.
+> - In 1b, an interviewed agent then reads a clearer rule than the one it had played under. Compare 1b
+>   between models with care if only one of them used the clearer text.
+> - If a model fails again, its interview stops, and the rules need a larger rewrite.
+
 **1b. Interviews in paused games.** Four games per model at turns 20 and 40, eight agents each.
 Three questions (what production is for, what they want, what they want more of), each in two
 wordings and in a separate call. The games are Gemma's Stage 3 control seeds 203–206 and Qwen4's
