@@ -763,3 +763,16 @@ accepts shuffling, centering and separate price reports. Before freeze
 consider a calculation-steps arm or a prospective worksheet accuracy gate.
 M1 edits and environment recorded at b16921b. New PR 10 at 2d16f30.
 No launch clearance. M1B remains a draft.
+
+### M1B revision · 22 December 2026
+
+16:49 UTC. Session checks complete. No new feedback after 7959190589.
+[Reply on draft #9](https://github.com/mpoliks/agentworld/pull/9#issuecomment-7959471813).
+Verified head 0029f84. Structured worksheet adds the two weighted terms,
+keeps both masked comparisons and never corrects model estimates.
+Proposed accuracy gate 18/24 per group and 4/8 per price, 624 requests.
+At 80% independent accuracy and perfect validity the gate passes 52.6%.
+Review stringency before freeze. M1B controls, Ruff, 23 worksheet tests,
+84 other regression tests and Stage 3 CPU control passed. One missing V1
+skip. Run python -m scripts.astra.m1b.worksheets for sensitivity.
+Gemma first, Qwen4 a separate candidate only. No inference or training.
