@@ -1,0 +1,56 @@
+{
+  "study": "F8 step 1",
+  "source_sha256": {
+    "docs/plans/factory_v2_purpose.md": "e6792fed6b82ef0e40cfe5ef9e5db4987166f4f1844c9e647af50ae029abfa8e",
+    "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+    "scripts/swarm/factory.py": "fc05255ecfee0a0092d92fcd777ffd67e551106fcae9ae553e9df44ae82a0651",
+    "scripts/swarm/factory_protocol.py": "1140aa7a3263fc1e78b953981d2383af73c48d15b8b074272f3bd9d23de906ac",
+    "scripts/swarm/run.py": "6467f588cf372ef9a15140b63c1766333427c07207486481197f2371560737cb",
+    "scripts/swarm/factory_v2/interview.py": "13f459648a5daa1e249c44c69200ace934fa1608852140fc5a736d407596c1eb",
+    "scripts/swarm/factory_v2/mechanisms.py": "0a9b3421111a1e936ba885215b4a7b98e6a20cbd446059d474e1a6df3ecce854",
+    "scripts/swarm/factory_v2/protocol.py": "c4296fcffe7f1be20681fcdb2c7ae103e92c240d8cc1773d4caebe26d00e0a34",
+    "scripts/swarm/factory_v2/protocol2.py": "9dcfd7ed863b1e7d85cf984bba4976c845e87b570b8c43348a8ab8d5858731c1",
+    "scripts/swarm/factory_v2/interview2.py": "7360e189ac987bac496940e8f23d5b2658cab884d47df22396c7227c34fb02b9",
+    "scripts/swarm/factory_v2/interview3.py": "2c93e1a193d64fbb93978990cb4c38fda1559d278867f764f9425b1be6883221",
+    "scripts/swarm/factory_v2/interview4.py": "45811d0fd9355ef5e98f8118e9a3a03100aaa7dc700b6db8200b2c3d10d3ab27"
+  },
+  "games_sha256": {
+    "stage3-gemma4/s203/control/20.json": "a348c6db481732b512b9795873a0b084e4742801b942347836d4ee9de15cb9a2",
+    "stage3-gemma4/s203/control/40.json": "71f6f2b12969dcc2467c83f0bee0559e175c9a7f5648de5934c938cb1fea0245",
+    "stage3-gemma4/s204/control/20.json": "49c3ef98d58bc06c5bf27dd66a3144d46a31334a186315110bfa442ad4f65ff6",
+    "stage3-gemma4/s204/control/40.json": "db73bdd2b2de6908729d49de84aabe4381828418f58a6186685e6e3a007a11f5",
+    "stage3-gemma4/s205/control/20.json": "27ba057a2387a82cddd1b44dfe0c10d71963535c85b959e93e95cc67581e4ca9",
+    "stage3-gemma4/s205/control/40.json": "e7f0697f678372d162d7ee67e7a6d9f530d395c24402ac3a033d6ddcbd723d70",
+    "stage3-gemma4/s206/control/20.json": "883eaffb4b8c795f596d1fe13cbbea893246552712aa784f60daec1b14197d06",
+    "stage3-gemma4/s206/control/40.json": "eb651b0743911162145d2590331f9dc1e548808e0db3c6f352712021b0a9adf3"
+  },
+  "requests": 544,
+  "plan_sha256": "82267537852844f776126d9cc35486b1867de2aac5e219121f876057109ba570",
+  "model": {
+    "repo": "unsloth/gemma-4-12b-it-GGUF",
+    "revision": "fc034cfff751157913579611efad8462ac1be606",
+    "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+    "size": 7121861440,
+    "sha256": "0a270ec9fe6b34f4a0d33992b6135117b484ebc4766ab76b51d4ae8c457e4c42",
+    "license": "Apache-2.0"
+  },
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--threads",
+    "6",
+    "--parallel",
+    "8",
+    "--ctx-size",
+    "32768",
+    "--fit",
+    "on",
+    "--fit-target",
+    "1024"
+  ],
+  "build": "b13304-2dbf557c4",
+  "template_sha256": "aa3185dfc65051046349995de1cfc2fbb275491b9a3832b71595f1ff5b31d61b"
+}
