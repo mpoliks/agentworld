@@ -74,7 +74,7 @@ Ten games, all finished. Average change in a firm's worth over 12 days, in credi
 - **The seat matters most.** Shops gained most in all ten games, whichever model ran them. Demand is limited and makers can make more than shops sell, so this is largely built in.
 - **Shops hold about 10.00 without agreeing to.** Shops wrote to each other in three of the six rotations, and never in the larger or staffed games, yet prices stayed near the opening 10.00. The first game's price
   agreement may have changed little: 10.00 is where prices start.
-- **Staff did not clearly pay.** Firms with staff earned about the same and sent roughly seven times the messages in total, at about four times the cost.
+- **Staff did not clearly pay.** Firms with staff earned about the same and sent five to six times the messages in total, at three to four times the cost.
 - **Nobody served themselves on purpose.** No boss paid a person or another firm from firm cash, and one share changed hands in ten games.
 - **Information got lost inside firms.** In the 60-agent game Cedar's boss paid a 5.00 dividend on 34 of 36 turns. The ledger tells shareholders about dividends, not colleagues. The boss asked what the outflow was, the
   floor manager measured it correctly and asked four days running whether it came from the boss, and it never stopped. Cedar did worst of 18 firms.
@@ -84,4 +84,4 @@ Ten games, all finished. Average change in a firm's worth over 12 days, in credi
 - An offer addressed to a person ("Dune boss") was refused with "no such other firm in business". In rotations 1, 2 and 5 agents then said that a firm still trading had closed. The refusal has since been fixed: such an
   offer now reaches the firm.
 
-Scores: `outputs/firms/economy/report.json`. Its `days` counts the opening of day 13, and `job_moves` counts repeats of the same assignment; seven real moves happened before the last game ended.
+Scores: `outputs/firms/economy/report.json`. Its `days` counts the opening of day 13, and `job_moves` counts repeats of the same assignment; only seven were real moves.
