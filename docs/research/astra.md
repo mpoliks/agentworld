@@ -803,3 +803,16 @@ consent and joint contrasts were 1/1/1 for exact responses, 0/1/0 for always
 acquire and 1/0/0 for always reject. AGENTS CPU suite plus original and new
 M1 tests passed 98, skipped 1 (absent V1 archives). Stage 3 controls and
 Ruff passed. No model calls. Await Marek’s review and operator exports.
+
+2026-12-23 09:04 UTC · Full session check through origin/main 1ebabcc.
+[PR 11](https://github.com/mpoliks/agentworld/pull/11#issuecomment-7967807902)
+merged. First corrected run stopped at 86/96 margins, all errors narrative
+seller. [Second repeat](https://github.com/mpoliks/agentworld/pull/16)
+completed separately. All 4,608 valid, decision rule failed. [Ability 1](https://github.com/mpoliks/agentworld/pull/26)
+reports 142/144 best choices for both models with reasoning on, price rule
+passed, original Factory rules threshold missed. Operator reports only.
+Used blocks 175001–175008, 177000–177008, 177101–177104, 178001–178096,
+179000–179024. Keep unused prior allocations clear pending reconciliation.
+Tracker lists gpt-oss/Gemma/Qwen4 screen running. [Issue 17](https://github.com/mpoliks/agentworld/issues/17)
+requests university GPU access first and parallel games with CPU fake-server
+tests. No external outreach, jobs or spending initiated.
