@@ -72,7 +72,9 @@ and ceiling scores on its seeds, and a rise will not be called better play.
 - Give goods a final use that agents value, so that a best play exists and can be computed. Then choose an
   outcome that random play fails and the cycler does not top.
 - Run models with buyers leaving and staying. The question is the difference between them.
-- Check how far the random scores depend on how "random" is defined. This is one definition of several.
+- Done: [ten definitions of random](factory_v2_random.md). Production continues under all of them. Whether
+  Gemma falls below random depends on the definition, and it scores about the same as its own mix of moves
+  with random details.
 
 ## Limits
 
