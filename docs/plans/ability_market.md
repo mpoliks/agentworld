@@ -29,6 +29,9 @@ stage 3, looks different when they can.
 | Difference, p < 0.05 | Whether agents can reason changes this market. Stage 3-type results hold only for agents that cannot |
 | No difference | Either reasoning matters little here or eight pairs are too few. The spread between seeds is large: 0 to 73 for Gemma in stage 3 |
 
+> **Fix, 2026-12-23, before any turn was saved.** The first launch sent Qwen4 an effort setting with
+> reasoning off, which its template refuses. The setting is now sent only with reasoning on.
+
 If a game fails it is resumed. The test is reported only with all eight pairs.
 
 ## Limits
