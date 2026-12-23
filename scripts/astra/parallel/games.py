@@ -28,6 +28,7 @@ class Server:
     model: str
     revision: str
     configuration: str
+    timeout: int = TIMEOUT
 
     def query(self, payload):
         body = dict(payload)
@@ -39,7 +40,7 @@ class Server:
                 "json_schema": {"name": "factory_turn", "schema": schema},
             },
         )
-        conn = HTTPConnection("127.0.0.1", self.port, timeout=TIMEOUT)
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
         path = "/v1/chat/completions"
         try:
             conn.request("POST", path, json.dumps(body), {"Content-Type": "application/json"})

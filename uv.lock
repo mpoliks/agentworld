@@ -37,6 +37,7 @@ dependencies = [
 [package.optional-dependencies]
 dev = [
     { name = "ipykernel" },
+    { name = "jsonschema" },
     { name = "jupyter" },
     { name = "pytest" },
     { name = "ruff" },
@@ -55,6 +56,7 @@ requires-dist = [
     { name = "click", specifier = ">=8.1" },
     { name = "fastapi", marker = "extra == 'serve'", specifier = ">=0.115" },
     { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.27" },
+    { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4.18" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.0" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "networkx", specifier = ">=3.2" },

@@ -55,6 +55,7 @@ def note(root):
                 + " | ".join(map(fmt, values))
                 + " | "
                 + (r["reason"] or "complete")
+                + f" (over 180s {r.get('slow_over_180s', '—')}, timeouts {r.get('timeouts', '—')})"
                 + " |"
             )
     return "\n".join(

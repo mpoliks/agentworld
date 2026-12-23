@@ -117,3 +117,39 @@ def test_partial_note(tmp_path, bank):
     rendered = note(tmp_path)
     assert rendered.count("unavailable") == 7 and "preflight" in rendered
     assert "messages" not in rendered
+
+
+@pytest.mark.parametrize("reason", ["TimeoutError", "RuntimeError", "budget"])
+def test_mode_isolation(tmp_path, monkeypatch, reason):
+    calls = []
+
+    def fixture(server, bank, schema, root, slot, load, on, *args):
+        assert server.timeout == 600
+        calls.append((load, on))
+        return {"reason": reason if load == 64 and not on else None}
+
+    monkeypatch.setattr(b, "cell", fixture)
+    monkeypatch.setattr(b, "prompts", lambda: ([], {}))
+    monkeypatch.setattr(b, "check_server", lambda port: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "fixture",
+            "--operator-approved",
+            "--port",
+            "18000",
+            "--out",
+            str(tmp_path / "out"),
+            "--usd-hour",
+            "1",
+            "--setup-seconds",
+            "1",
+            "--configuration",
+            "a" * 64,
+        ],
+    )
+    with pytest.raises(SystemExit):
+        b.main()
+    assert calls[:5] == [(8, False), (8, True), (32, False), (32, True), (64, False)]
+    assert calls[5:] == ([(64, True), (128, True)] if reason == "TimeoutError" else [])

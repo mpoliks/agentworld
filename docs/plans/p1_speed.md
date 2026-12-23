@@ -82,10 +82,12 @@ does not check economic competence or action feasibility.
 
 Each timed cell admits work for 180 seconds, replacing completed calls up
 to its concurrency limit. Include final drain in throughput. Eight windows
-total 24 minutes plus warmup, setup and drain. No new cells after failure.
+total 24 minutes plus warmup, setup and drain. A timed timeout or subthreshold
+coverage/validity ends admission and skips higher loads in that mode only.
+Preflight, accounting, server errors and STOP still halt both modes.
 Create STOP in the output directory to prevent further admission. The
 client checks a one-hour deadline between submissions and allows up to
-180 s socket timeout per call. Log each completed call immediately.
+600 s socket timeout per benchmark call. Count calls over 180 s and timeouts. Log each completed call immediately.
 A failed attempt stays in the denominator. Preserve failed loads and
 mark subsequent unavailable cells. No automatic replay. Verify any
 suspected OOM against server logs. Review any new attempt on fresh seeds.

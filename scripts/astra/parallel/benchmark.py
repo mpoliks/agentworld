@@ -171,7 +171,7 @@ def cell(server, bank, schema, root, slot, load, thinking, seconds, rate, deadli
         with ThreadPoolExecutor(max_workers=load) as pool:
             while True:
                 if (root.parent / "STOP").exists() or time.monotonic() >= deadline:
-                    reason = reason or "stop"
+                    reason = "stop"
                 while not reason and len(pending) < load and time.monotonic() - start < seconds:
                     data = payload(bank, schema, slot, count, thinking)
                     pending.add(pool.submit(measure, server, validator, data))
@@ -183,14 +183,18 @@ def cell(server, bank, schema, root, slot, load, thinking, seconds, rate, deadli
                     r = future.result()
                     save(r, "timed")
                     rows.append(r)
-                    if r["error"] not in (None, "unfinished", "schema"):
-                        reason = reason or r["error"]
+                    if r["error"] == "TimeoutError":
+                        reason = reason or "TimeoutError"
+                    elif r["error"] not in (None, "unfinished", "schema"):
+                        reason = r["error"]
         elapsed = time.monotonic() - start
     result = summary(rows, elapsed, rate, thinking)
     if not reason and thinking and not any(r.get("thinking", 0) for r in rows):
         reason = "no timed reasoning"
     if not reason and (len(rows) < load or result["valid_fraction"] < 0.98):
         reason = "insufficient coverage or validity"
+    result["timeouts"] = sum(r["error"] == "TimeoutError" for r in rows)
+    result["slow_over_180s"] = sum(r["seconds"] > 180 for r in rows)
     result.update(warmup_s=start - warm_start, reason=reason, load=load, thinking=thinking)
     write_json(root / "summary.json", result)
     return result
@@ -254,7 +258,7 @@ def main():
     ):
         parser.error("Need tunnel port, hourly rate <= $3, setup seconds <3600 and launch SHA256")
     check_server(args.port)
-    server = Server(args.port, MODEL, REV, args.configuration)
+    server = Server(args.port, MODEL, REV, args.configuration, timeout=600)
     args.out.mkdir(parents=True)
     write_json(
         args.out / "plan.json",
@@ -267,15 +271,22 @@ def main():
         },
     )
     deadline = time.monotonic() + 3600
+    blocked = set()
     for slot, load in enumerate(LOADS):
         for on in (False, True):
+            if on in blocked:
+                continue
             name = f"{load}-{'on' if on else 'off'}"
             result = cell(
                 server, bank, schema, args.out / name, slot, load, on, 180, args.usd_hour, deadline
             )
             print(name, json.dumps(result), flush=True)
-            if result["reason"]:
+            if result["reason"] in ("TimeoutError", "insufficient coverage or validity"):
+                blocked.add(on)
+            elif result["reason"]:
                 raise SystemExit("Stopped for operator review. Shut down the rented GPU.")
+    if blocked:
+        raise SystemExit("Partial benchmark. Review failed loads.")
 
 
 if __name__ == "__main__":
