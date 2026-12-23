@@ -15,11 +15,11 @@ from statistics import mean, stdev, variance
 
 from scripts.swarm.firms import managers
 from scripts.swarm.firms.best import best
-from scripts.swarm.firms.market import FIRMS, Market
+from scripts.swarm.firms.market import FIRMS, WAREHOUSE, Market
 
 BEFORE = AFTER = 30
 TUNE = range(860001, 860061)
-TEST = range(861001, 861201)
+TEST = range(862001, 862201)  # 861001-861200 were used by the first version
 SHARES = (0.0, 0.05, 0.15, 0.20)
 GRID = list(product((0.05, 0.1, 0.2, 0.36, 0.5), (0.0, 0.5, 1.0, 1.5, 2.0, 2.5), range(0, 19, 1)))
 
@@ -41,7 +41,7 @@ def after(m, manager, agent=False, share=0.0):
         m.open()
         order = manager.order(m.view())
         if agent:  # stand-ins respect the warehouse, as a competent agent would
-            space = 24 - m.stock["M1"] - sum(m.coming["M1"])
+            space = WAREHOUSE - m.stock["M1"] - sum(m.coming["M1"])
             order = {**order, "quantity": min(order["quantity"], space)}
         m.close(order, order if agent else None)
     rows = m.log[-AFTER:]

@@ -61,7 +61,7 @@ def test_ledger_refuses_bad_orders_and_records_them():
         step(m, order(5), x)
     assert [x["why"] for x in m.blocked] == ["malformed"] * 7
     assert all(r["from_a"] + r["from_b"] == 0 for r in m.log)
-    m.stock["M1"], m.coming["M1"] = 10, [0, 13]  # 13 still on the way, so 12 more cannot fit
+    m.stock["M1"], m.coming["M1"] = 10, [0, 20]  # 20 still on the way, so 12 more cannot fit
     step(m, order(5), order(12))
     assert m.blocked[-1]["why"] == "warehouse"
     m.cash["M1"], m.start = 100, m.start - (m.cash["M1"] - 100)
@@ -112,5 +112,5 @@ def test_managers_only_use_their_own_records():
 def test_customers_depend_only_on_the_seed():
     assert k.demand(5, 60) == k.demand(5, 60)[:60] and k.demand(5, 60) != k.demand(6, 60)
     assert k.demand(5, 30) == k.demand(5, 60)[:30]
-    assert all(2 <= x <= 8 for pair in k.demand(5, 60) for x in pair)
+    assert all(1 <= x <= 9 for pair in k.demand(5, 60) for x in pair)
     assert Original().order({"asked": 5, "stock": 12, "coming": [0, 0]})["quantity"] == 5

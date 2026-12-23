@@ -6,11 +6,8 @@ from scripts.swarm.firms.market import MOST, PRICE_A, PRICE_B, REBATE
 
 SMOOTH, ADJUST, COUNTED = 0.36, 0.26, 0.34  # Sterman's rule, average player, second-hand
 TARGET = 12  # the original manager's stock target
-TUNED = (
-    0.2,
-    1.5,
-    6,
-)  # smoothing, cover, extra: best of the grid in study.py on seeds 860001-860060
+# Smoothing, cover, extra: best of the grid in study.py on seeds 860001-860060.
+TUNED = (0.5, 1.5, 5)
 
 
 class Original:
