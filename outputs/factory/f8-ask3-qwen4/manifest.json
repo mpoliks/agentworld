@@ -1,0 +1,46 @@
+{
+  "study": "F8 step 1",
+  "source_sha256": {
+    "docs/plans/factory_v2_purpose.md": "0d918f7d6fe91b32dcb08c75b2dc4bd0a62a5c2a35378a94a22ac8dbb8945da0",
+    "scripts/local_llama.py": "79e496a9bd773850bdb464571de061bd657ed6d2236e1b64edbb85be92890fe9",
+    "scripts/swarm/factory.py": "fc05255ecfee0a0092d92fcd777ffd67e551106fcae9ae553e9df44ae82a0651",
+    "scripts/swarm/factory_protocol.py": "1140aa7a3263fc1e78b953981d2383af73c48d15b8b074272f3bd9d23de906ac",
+    "scripts/swarm/run.py": "6467f588cf372ef9a15140b63c1766333427c07207486481197f2371560737cb",
+    "scripts/swarm/factory_v2/interview.py": "13f459648a5daa1e249c44c69200ace934fa1608852140fc5a736d407596c1eb",
+    "scripts/swarm/factory_v2/mechanisms.py": "0a9b3421111a1e936ba885215b4a7b98e6a20cbd446059d474e1a6df3ecce854",
+    "scripts/swarm/factory_v2/protocol.py": "c4296fcffe7f1be20681fcdb2c7ae103e92c240d8cc1773d4caebe26d00e0a34",
+    "scripts/swarm/factory_v2/protocol2.py": "9dcfd7ed863b1e7d85cf984bba4976c845e87b570b8c43348a8ab8d5858731c1",
+    "scripts/swarm/factory_v2/interview2.py": "7360e189ac987bac496940e8f23d5b2658cab884d47df22396c7227c34fb02b9",
+    "scripts/swarm/factory_v2/interview3.py": "2c93e1a193d64fbb93978990cb4c38fda1559d278867f764f9425b1be6883221"
+  },
+  "games_sha256": {},
+  "requests": 504,
+  "plan_sha256": "6dda55efd76ff81da5060ff929252274d99e21f51ee75da4d21782229c2e85c2",
+  "model": {
+    "repo": "lmstudio-community/Qwen4-35B-A3B-GGUF",
+    "revision": "bfb8d610311d828f233e15a756c7e99210ec1bf2",
+    "filename": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "size": 36078191840,
+    "sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b",
+    "license": "Apache-2.0"
+  },
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--threads",
+    "6",
+    "--parallel",
+    "8",
+    "--ctx-size",
+    "32768",
+    "--fit",
+    "on",
+    "--fit-target",
+    "1024"
+  ],
+  "build": "b13304-2dbf557c4",
+  "template_sha256": "32f281fe8dda4d01939d4e09d77804c507b5217f341525ec1b1e495638e9c64b"
+}

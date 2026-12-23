@@ -91,6 +91,13 @@ text for every model. No model enters step 2 without passing.
 > The coding of open answers waits for 1b, so that coders see one sheet. No model enters step 2 until
 > the gate is passed.
 
+> **Third amendment, 2026-12-22, after 1c, 1d and the rewrite trials, and before any answer to 1b.** Two
+> rewrites, `example` and `both`, reached 90% on all three questions in both models. `both` is the
+> shorter, so `interview4.py` repeats the gate with it (`f8-ask4-<model>`): same agents, questions,
+> seeds and thresholds. A model that passes goes straight on to 1b with the same text. The trials used
+> the same saved games ten turns later, so a pass is likely, and it shows that the models can apply the
+> rule once it is spelled out. [Results so far](factory_v2_purpose_results.md).
+
 **1b. Interviews in paused games.** Four games per model at turns 20 and 40, eight agents each.
 Three questions (what production is for, what they want, what they want more of), each in two
 wordings and in a separate call. The games are Gemma's Stage 3 control seeds 203–206 and Qwen4's
