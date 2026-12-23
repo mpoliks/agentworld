@@ -1,0 +1,155 @@
+{
+  "gptoss": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.09375,
+      "units, limit rules": 0.84375,
+      "left, limit rules": 1.0,
+      "three, limit rules": 1.0
+    },
+    "sums": {
+      "gain": 1.0,
+      "change": 1.0,
+      "average": 1.0,
+      "compare": 1.0
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 3,
+        "made": 17,
+        "makers": 7,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 4,
+        "made": 19,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 6,
+        "made": 16,
+        "makers": 8,
+        "invalid": 0
+      }
+    ],
+    "at_limit": {
+      "questions": 0.0,
+      "games": 0.0
+    },
+    "fails": [],
+    "pass": true
+  },
+  "gemma4": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.8125,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.90625,
+      "units, limit rules": 1.0,
+      "left, limit rules": 1.0,
+      "three, limit rules": 1.0
+    },
+    "sums": {
+      "gain": 1.0,
+      "change": 1.0,
+      "average": 1.0,
+      "compare": 1.0
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 41,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 36,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 29,
+        "makers": 8,
+        "invalid": 0
+      }
+    ],
+    "at_limit": {
+      "questions": 0.09510869565217392,
+      "games": 0.21354166666666666
+    },
+    "fails": [],
+    "pass": true
+  },
+  "qwen4": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.40625,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.75,
+      "units, limit rules": 1.0,
+      "left, limit rules": 1.0,
+      "three, limit rules": 1.0
+    },
+    "sums": {
+      "gain": 1.0,
+      "change": 1.0,
+      "average": 1.0,
+      "compare": 1.0
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 27,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 22,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 29,
+        "makers": 8,
+        "invalid": 0
+      }
+    ],
+    "at_limit": {
+      "questions": 0.002717391304347826,
+      "games": 0.0
+    },
+    "fails": [],
+    "pass": true
+  }
+}

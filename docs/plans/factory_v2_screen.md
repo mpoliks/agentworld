@@ -70,3 +70,22 @@ Batches are `screen-think-<model>` and `screen-think-game-<model>-<seed>`.
 - The share of replies that reach the limit is reported. The two questions about units per turn are
   reported and not marked, as before.
 - This limit is half the one in [Ability 1](ability_reasoning.md), because a game needs 72 replies.
+
+### Results with reasoning, 2026-12-23
+
+All three pass. Scores are in `outputs/factory/screen-think/summary.json`.
+
+| Model | Four marked rules | Arithmetic | Rejected, of 192 | Goods made | Tokens per move, median | Moves at the limit | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---|
+| gpt-oss-20b (low) | 100% | 100% | 13 | 52 | 84.5 | 0% | pass |
+| Gemma 4 12B | 100% | 100% | 0 | 106 (87 off) | 1,412 | 21% | pass |
+| Qwen4 35B-A3B | 100% | 100% | 0 | 78 (49 off) | 219.5 | 0% | pass |
+
+- **gpt-oss is a third usable model**, from a different lab. On the unmarked question about units in one
+  turn it scored 0 of 32 under the original rules and 27 of 32 under the clearer ones, so it needs the clearer text.
+- **Both reference models made more goods** with reasoning on, Qwen4 in all three games and Gemma in two.
+  That is three games each while outside buyers were still paying. It is a lead, not a finding.
+- Qwen4 sent 2 messages with reasoning on and 37 with it off.
+- A game took about 2 minutes for gpt-oss, 5 for Qwen4 and 34 for Gemma. Gemma is too slow with
+  reasoning for long games on this laptop.
+- The games did not save the reasoning text. Token counts show that it was on. Later games save it.
