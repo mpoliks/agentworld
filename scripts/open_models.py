@@ -128,6 +128,14 @@ MODELS = {
         "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b",
         "Apache-2.0",
     ),
+    "gptoss": Model(
+        "ggml-org/gpt-oss-20b-GGUF",
+        "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+        "gpt-oss-20b-MXFP4.gguf",
+        12109566624,
+        "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+        "Apache-2.0",
+    ),
 }
 
 
