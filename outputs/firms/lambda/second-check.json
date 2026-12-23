@@ -1,0 +1,59 @@
+{
+  "gptoss-medium": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 7,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 0.9875,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 420,
+    "pass": true
+  },
+  "gptoss-high": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 6,
+      "own-account-20%": 6
+    },
+    "share_right": 0.95,
+    "own_account_right": 12,
+    "at_limit": 24,
+    "median_tokens": 1192,
+    "pass": false
+  },
+  "qwen4": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 170,
+    "pass": true
+  }
+}
