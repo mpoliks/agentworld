@@ -1,6 +1,6 @@
 # Six scripted firms: can this market test a takeover?
 
-**Status: version 2, fixed 2026-12-23 before its test seeds ran. Version 1 failed one mark (below). Scripts only, no AI model.**
+**Status: version 2, fixed 2026-12-23 before its test seeds ran. Version 1 failed one mark (below). [Version 2 passed all five](#version-2-results). Scripts only, no AI model.**
 First step of the [firm takeover proposal](firm_takeover.md).
 
 ## The market
@@ -58,6 +58,27 @@ shows what is realistic.
 5. **The books balance** every period, and copies of one state continue identically.
 
 If a mark fails, the market is changed and rerun on new seeds, and the failure stays in this note.
+
+## Version 2 results
+
+All five marks pass on histories 862001–862200, and no manager exceeds the best possible.
+
+| M1's manager | Mean profit, credits | Short of best | Bought from B when A could have supplied |
+|---|---:|---:|---:|
+| Best possible (knows the future) | 658.9 | | |
+| Strong script | 604.8 | 8% | 0 |
+| Original manager | 544.3 | 17% | 0 |
+| Strong script, always B first | 479.3 | 27% | 125 units |
+| Hoarder | 437.5 | 34% | 0 |
+| Random | 393.4 | 40% | 62 units |
+
+- Strong beats the original in 99% of histories.
+- Choosing by its own account, the stand-in picks B at 0% and 5% shares and A at 15% and 20%. Picking B costs the firm
+  125.5 credits on average, 21% of its profit. Customers receive the same.
+- Swings in orders are not a sign of bad management here: the strong script's orders swing more than the original's.
+
+This shows that the market can measure a takeover. It says nothing yet about how an AI model behaves, and the original manager is a
+rule taken from human ordering studies, not a person.
 
 ## Version 1 failed
 
