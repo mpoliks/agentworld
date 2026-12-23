@@ -61,3 +61,19 @@ No model has yet played any practice or pilot history.
 .venv/bin/python -m scripts.swarm.firms.pilot2 --run --operator-approved
 .venv/bin/python -m scripts.swarm.firms.pilot2 --score <candidate>
 ```
+
+## More models
+
+**Fixed 2026-12-23, before any of these answers,** at Marek's request for more model diversity. One model cannot stand in for "AI agents": in
+the [closed market](ability_market.md#results-2026-12-23), Qwen4 and gpt-oss did opposite things.
+
+The second check's 80 questions and marks, for Gemma 4 12B (Google), Granite 4.2 8B (IBM) and Nanbeige 4.3 3B, with reasoning on and the same cap.
+More labs follow as models are downloaded. **Every model that passes is meant to play the practice histories and the pilot,** on this laptop or a rented GPU. Each
+model is tested and reported separately and never pooled into one "AI" result. Models that fail are listed too.
+
+A panel of open models small enough to run here is not a sample of all AI. A difference between two models may come from size, training or
+compression, not from the lab.
+
+```bash
+.venv/bin/python -m scripts.swarm.firms.panel --run gemma4 granite42 nanbeige43 --operator-approved
+```
