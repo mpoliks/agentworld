@@ -123,7 +123,7 @@ def noise(person, e, rng):
         if "settings" in props:
             keys = props["settings"]["items"]["properties"]
             said["settings"] = [{k: rng.randint(0, 14) if k in ("make", "price") else rng.choice([0, 3]) if k == "dividend"
-                                 else rng.choice(keys[k]["enum"]) for k in keys}]  # fmt: skip
+                                 else rng.choice(keys[k].get("enum", [1])) for k in keys}]  # fmt: skip
         if "jobs" in props:
             said["jobs"] = [{"job": "floor", "person": rng.choice(e.firms[e.home[person]].people)}]
         return {"content": json.dumps(said), "cost": 0.0}
