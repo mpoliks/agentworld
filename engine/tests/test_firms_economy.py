@@ -49,6 +49,15 @@ def test_jobs_are_enforced_and_can_be_moved():
     assert e.firms["Cobalt"].parts == 9
 
 
+def test_an_offer_to_a_person_reaches_the_firm_and_no_open_firm_is_called_closed():
+    e = Economy(1)
+    e.act("Elm boss", offer("Dune boss", give_money=5, get_goods=1))
+    e.act("Elm boss", offer("Dunes", give_money=5, get_goods=1))
+    e.act("Elm boss", offer("Elm boss", give_money=5, get_goods=1))
+    assert [d["to"] for d in e.offers.values()] == ["Dune"]
+    assert "no firm called Dunes" in e.news["Elm boss"][0] and "your own firm" in e.news["Elm boss"][1]
+
+
 def test_shares_dividends_control():
     e = Economy(1)
     e.own["Elm boss"] = 100000

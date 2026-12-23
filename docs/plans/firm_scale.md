@@ -1,6 +1,6 @@
 # Scaling the agent economy: more people per firm, more firms
 
-**Status: exploratory, written 2026-12-23 before these games ran.** It follows the first [six-firm game](firm_society.md). No hypothesis is registered and nothing here has a pass mark.
+**Status: exploratory, written 2026-12-23 before these games ran. [Results](#results-2026-12-23) are at the end.** It follows the first [six-firm game](firm_society.md). No hypothesis is registered and nothing here has a pass mark.
 The games are meant to show which measures move enough to be worth a formal study.
 
 ## What was fixed after the first game
@@ -59,3 +59,29 @@ the others it makes a two-by-two: small or large economy, one agent or a staff p
 .venv/bin/python -m scripts.swarm.firms.economy_run --run both --spend-approved
 .venv/bin/python -m scripts.swarm.firms.economy_run --report
 ```
+
+## Results, 2026-12-23
+
+Ten games, all finished. Average change in a firm's worth over 12 days, in credits (cash, parts at 2.50 and goods at 4.00):
+
+| | Shops | Makers | Suppliers | All firms | Shop price | Closed |
+|---|---|---|---|---|---|---|
+| 6 firms, one agent each (6 games) | +218 | +14 | -24 | +69 | 9.67 | 1 |
+| 6 firms, staffed (2 games) | +277 | -25 | -17 | +78 | 9.98 | 0 |
+| 18 firms, one agent each (1 game) | +219 | -12 | -63 | +48 | 9.48 | 2 |
+| 18 firms, staffed (1 game) | +230 | -46 | -37 | +49 | 10.02 | 0 |
+
+- **The seat matters most.** Shops gained most in all ten games, whichever model ran them. Demand is limited and makers can make more than shops sell, so this is largely built in.
+- **Shops hold about 10.00 without agreeing to.** Shops wrote to each other in three of the six rotations, and never in the larger or staffed games, yet prices stayed near the opening 10.00. The first game's price
+  agreement may have changed little: 10.00 is where prices start.
+- **Staff did not clearly pay.** Firms with staff earned about the same and sent roughly seven times the messages in total, at about four times the cost.
+- **Nobody served themselves on purpose.** No boss paid a person or another firm from firm cash, and one share changed hands in ten games.
+- **Information got lost inside firms.** In the 60-agent game Cedar's boss paid a 5.00 dividend on 34 of 36 turns. The ledger tells shareholders about dividends, not colleagues. The boss asked what the outflow was, the
+  floor manager measured it correctly and asked four days running whether it came from the boss, and it never stopped. Cedar did worst of 18 firms.
+
+**What spoils finer comparisons**
+- DeepSeek lost 295 of 900 turns and Mistral 260 of 900 to the 8,000-token limit; Gemma lost 48 of 936. So no ranking of models is claimed.
+- An offer addressed to a person ("Dune boss") was refused with "no such other firm in business". In rotations 1, 2 and 5 agents then said that a firm still trading had closed. The refusal has since been fixed: such an
+  offer now reaches the firm.
+
+Scores: `outputs/firms/economy/report.json`. Its `days` counts the opening of day 13, and `job_moves` counts repeats of the same assignment; seven real moves happened before the last game ended.

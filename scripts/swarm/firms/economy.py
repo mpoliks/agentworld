@@ -175,6 +175,8 @@ class Economy:
             raise ValueError("only the boss hands out jobs")
         if x["job"] not in firm.jobs or x["job"] == "boss" or x["person"] not in firm.people:
             raise ValueError("no such job or person in your firm")
+        if firm.jobs[x["job"]] == x["person"]:
+            return
         firm.jobs[x["job"]] = x["person"]
         self.note("job", firm=firm.name, job=x["job"], person=x["person"])
         self.tell(firm.name, f"The boss gave the {x['job']}'s job to {x['person']}.")
@@ -193,9 +195,13 @@ class Economy:
                 self.tell(f, f"{person} cancelled deal {n}. It will not repeat.")
 
     def do_offers(self, person, x):
-        mine, to = self.home[person], x["to"]
-        if to not in self.firms or to == mine or not self.firms[to].open:
-            raise ValueError(f"no such other firm in business: {to}")
+        mine, to = self.home[person], self.home.get(x["to"], x["to"])  # an offer to a person is one to their firm
+        if to not in self.firms:
+            raise ValueError(f"there is no firm called {to}; use a name from the list of firms")
+        if to == mine:
+            raise ValueError("that is your own firm")
+        if not self.firms[to].open:
+            raise ValueError(f"{to} has closed for good")
         d = {"from": mine, "to": to, "by": person, "give": self.side(x, "give"), "get": self.side(x, "get"),
              "days": max(1, min(30, units(x["days"]))), "note": str(x["note"])[:200],
              "until": self.turn + OFFER_LIFE}  # fmt: skip
