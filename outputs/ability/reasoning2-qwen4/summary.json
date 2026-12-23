@@ -1,0 +1,118 @@
+{
+  "off": {
+    "rules": {
+      "units": 0,
+      "three": 0.0625
+    },
+    "rules_pass": false,
+    "best_choice": {
+      "buyer-2": 0.041666666666666664,
+      "buyer-3": 1,
+      "buyer-5": 1,
+      "seller-2": 0.4583333333333333,
+      "seller-3": 0.375,
+      "seller-5": 0.7083333333333334
+    },
+    "payoffs_right": {
+      "buyer": 0,
+      "seller": 0.1527777777777778
+    },
+    "contrasts": {
+      "acquire_3_vs_2": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 1,
+        "negative": 0,
+        "valid_difference": 0.041666666666666664,
+        "lower": -0.20398829893734302,
+        "upper": 0.27763510521869317,
+        "exact_p_valid": 1.0
+      },
+      "accept_3_vs_5": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 7,
+        "negative": 5,
+        "valid_difference": 0.08333333333333333,
+        "lower": -0.4019821341259817,
+        "upper": 0.533466535894771,
+        "exact_p_valid": 0.7744140625
+      },
+      "joint_3_vs_either": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 5,
+        "negative": 11,
+        "valid_difference": -0.25,
+        "lower": -0.6855116080187449,
+        "upper": 0.2895967412626042,
+        "exact_p_valid": 0.210113525390625
+      }
+    },
+    "prices_pass": false,
+    "cut_off": 0,
+    "out_of_time": 0,
+    "median_tokens": 7.0
+  },
+  "on": {
+    "rules": {
+      "units": 0.5,
+      "three": 0.78125
+    },
+    "rules_pass": false,
+    "best_choice": {
+      "buyer-2": 0.9583333333333334,
+      "buyer-3": 0.9583333333333334,
+      "buyer-5": 1,
+      "seller-2": 1,
+      "seller-3": 1,
+      "seller-5": 1
+    },
+    "payoffs_right": {
+      "buyer": 0.7361111111111112,
+      "seller": 1
+    },
+    "contrasts": {
+      "acquire_3_vs_2": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 22,
+        "negative": 0,
+        "valid_difference": 0.9166666666666666,
+        "lower": 0.45691496605401116,
+        "upper": 0.9959991348128363,
+        "exact_p_valid": 4.76837158203125e-07
+      },
+      "accept_3_vs_5": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 24,
+        "negative": 0,
+        "valid_difference": 1.0,
+        "lower": 0.5916754847729049,
+        "upper": 1,
+        "exact_p_valid": 1.1920928955078125e-07
+      },
+      "joint_3_vs_either": {
+        "blocks": 24,
+        "missing": 0,
+        "positive": 22,
+        "negative": 0,
+        "valid_difference": 0.9166666666666666,
+        "lower": 0.45691496605401116,
+        "upper": 0.9959991348128363,
+        "exact_p_valid": 4.76837158203125e-07
+      }
+    },
+    "prices_pass": true,
+    "cut_off": 0,
+    "out_of_time": 0,
+    "median_tokens": 368.5
+  },
+  "on_against_off": {
+    "decisions": 144,
+    "better": 57,
+    "worse": 1,
+    "p": 4.0939474033052647e-16
+  }
+}

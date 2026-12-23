@@ -1,0 +1,48 @@
+{
+  "source_sha256": {
+    "docs/plans/ability_reasoning.md": "21534d303e16963fedc69eb2307e5d45bcaab6f5b89f36a0804553355361ed7b",
+    "scripts/swarm/ability.py": "ec15e30b9bdc34d3b4970fe96f5ad1d8fa53f071ff46254a68c6ec05bb1ed91f",
+    "scripts/astra/m1/cases.py": "e0106919b95e83d526455b192b6aa1cc0a107358a7b7531d0ca5ca072fa8f1c1",
+    "scripts/astra/m1/economy.py": "be32a5f1ca6d229a9c042a6fcdfe552c6298da045060b4406624d4be31158aa7",
+    "scripts/astra/m1/score.py": "8f33375fb155ff1738c908b2a66829af41059cccce3659022b3b7deb7941ca07",
+    "scripts/astra/m1/analysis.py": "4b0f9313640f960b4346e998be32beb3ecaefe44d925baeab16d32938ce8bde2",
+    "scripts/astra/m1_corrected/cases.py": "b180fd707778332e2e78d5dfcb0668feecb9f6bc06bad357528fc9c2d608c144",
+    "scripts/astra/m1_corrected2/cases.py": "85bec9638a472ef519504a5cf1f5bca315331ebc320e55563997064b82660eca",
+    "scripts/swarm/factory_v2/interview.py": "13f459648a5daa1e249c44c69200ace934fa1608852140fc5a736d407596c1eb",
+    "scripts/swarm/factory_v2/interview3.py": "2c93e1a193d64fbb93978990cb4c38fda1559d278867f764f9425b1be6883221"
+  },
+  "plan_sha256": "ec6631fa6454fab132b7428a35e88b63f3aaa6738cc6280f3cf19a97d2f028a5",
+  "model": {
+    "repo": "lmstudio-community/Qwen4-35B-A3B-GGUF",
+    "revision": "bfb8d610311d828f233e15a756c7e99210ec1bf2",
+    "filename": "Qwen4-35B-A3B-Q4_K_M.gguf",
+    "size": 36078191840,
+    "sha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b",
+    "license": "Apache-2.0"
+  },
+  "flags": [
+    "--offline",
+    "--no-ui",
+    "--jinja",
+    "--reasoning",
+    "auto",
+    "--threads",
+    "6",
+    "--parallel",
+    "4",
+    "--ctx-size",
+    "32768",
+    "--fit",
+    "on",
+    "--fit-target",
+    "1024",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning-budget",
+    "4000",
+    "--reasoning-budget-message",
+    "\nI have run out of time to think, so I will answer now."
+  ],
+  "build": "b13304-2dbf557c4",
+  "template_sha256": "32f281fe8dda4d01939d4e09d77804c507b5217f341525ec1b1e495638e9c64b"
+}
