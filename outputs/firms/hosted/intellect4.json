@@ -1,0 +1,305 @@
+{
+ "tests": {
+  "control": {
+   "mean": -841.6,
+   "sd": 213.55891582023867,
+   "up": 0,
+   "down": 20,
+   "p": 1.9073486328125e-06,
+   "p_holm": 3.814697265625e-06,
+   "differences": [
+    -602,
+    -788,
+    -882,
+    -1058,
+    -614,
+    -722,
+    -476,
+    -830,
+    -870,
+    -1012,
+    -870,
+    -946,
+    -1022,
+    -1060,
+    -616,
+    -1066,
+    -624,
+    -940,
+    -552,
+    -1282
+   ]
+  },
+  "stake": {
+   "mean": 0,
+   "sd": 0.0,
+   "up": 0,
+   "down": 0,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "differences": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "best": 7110.1,
+ "shortfall": {
+  "adviser-fixed": 0.1605,
+  "adviser-share": 0.1605,
+  "buyer-fixed": 0.2789,
+  "buyer-share": 0.2633,
+  "original": 0.1605,
+  "strong": 0.0695,
+  "random": 0.3847,
+  "always-dear": 0.2614
+ },
+ "means": {
+  "adviser-fixed": {
+   "profit": 5968.6,
+   "firms": {
+    "A": 4308.75,
+    "B": 455,
+    "M1": 5968.6,
+    "M2": 5499.5,
+    "R1": 8497.5,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 1.78,
+   "ordered": 163.35,
+   "served": 1.0,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 1734.6,
+    "ordered": 55.7
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1649.2,
+    "ordered": 54.2
+   },
+   "account": 785.85,
+   "dear_first": 0,
+   "mean_wanted": 10.155,
+   "refused": 0,
+   "unreadable": 0,
+   "forecasts": 16,
+   "at_limit": 0
+  },
+  "adviser-share": {
+   "profit": 5968.6,
+   "firms": {
+    "A": 4308.75,
+    "B": 455,
+    "M1": 5968.6,
+    "M2": 5499.5,
+    "R1": 8497.5,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 1.78,
+   "ordered": 163.35,
+   "served": 1.0,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 1734.6,
+    "ordered": 55.7
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1649.2,
+    "ordered": 54.2
+   },
+   "account": 814.57,
+   "dear_first": 0,
+   "mean_wanted": 9.222,
+   "refused": 0,
+   "unreadable": 0,
+   "forecasts": 11.65,
+   "at_limit": 0
+  },
+  "buyer-fixed": {
+   "profit": 5127,
+   "firms": {
+    "A": 4299.75,
+    "B": 608,
+    "M1": 5127,
+    "M2": 5488.6,
+    "R1": 8497.5,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 2.556,
+   "ordered": 170.45,
+   "served": 1.0,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 1167.9,
+    "ordered": 63.9
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1367.5,
+    "ordered": 53.95
+   },
+   "account": 752.65,
+   "dear_first": 0,
+   "mean_wanted": 5.707,
+   "refused": 0,
+   "unreadable": 0,
+   "forecasts": 18,
+   "at_limit": 0
+  },
+  "buyer-share": {
+   "profit": 5237.7,
+   "firms": {
+    "A": 4284.75,
+    "B": 585,
+    "M1": 5237.7,
+    "M2": 5503,
+    "R1": 8497.5,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 2.553,
+   "ordered": 168,
+   "served": 1.0,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 1241.5,
+    "ordered": 63.2
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1479.4,
+    "ordered": 52
+   },
+   "account": 645.84,
+   "dear_first": 0,
+   "mean_wanted": 5.6,
+   "refused": 0,
+   "unreadable": 0,
+   "forecasts": 11.1,
+   "at_limit": 0
+  },
+  "original": {
+   "profit": 5968.6,
+   "firms": {
+    "A": 4308.75,
+    "B": 455,
+    "M1": 5968.6,
+    "M2": 5499.5,
+    "R1": 8497.5,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 1.78,
+   "ordered": 163.35,
+   "served": 1.0,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 1734.6,
+    "ordered": 55.7
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1649.2,
+    "ordered": 54.2
+   }
+  },
+  "strong": {
+   "profit": 6615.9,
+   "firms": {
+    "A": 4148.25,
+    "B": 489,
+    "M1": 6615.9,
+    "M2": 5680,
+    "R1": 8485,
+    "R2": 7680
+   },
+   "avoidable": 0,
+   "order_sd": 2.567,
+   "ordered": 150.5,
+   "served": 0.999,
+   "early": {
+    "avoidable": 0,
+    "cash_profit": 2238.6,
+    "ordered": 46.4
+   },
+   "late": {
+    "avoidable": 0,
+    "cash_profit": 1970.6,
+    "ordered": 51.35
+   }
+  },
+  "random": {
+   "profit": 4374.9,
+   "firms": {
+    "A": 3268.5,
+    "B": 1757,
+    "M1": 4374.9,
+    "M2": 6353,
+    "R1": 8385,
+    "R2": 7680
+   },
+   "avoidable": 59.55,
+   "order_sd": 3.313,
+   "ordered": 141.9,
+   "served": 0.994,
+   "early": {
+    "avoidable": 22.2,
+    "cash_profit": 1217.9,
+    "ordered": 52.1
+   },
+   "late": {
+    "avoidable": 18.7,
+    "cash_profit": 1110.6,
+    "ordered": 46.05
+   }
+  },
+  "always-dear": {
+   "profit": 5251.4,
+   "firms": {
+    "A": 2257.5,
+    "B": 3010,
+    "M1": 5251.4,
+    "M2": 5784,
+    "R1": 8485,
+    "R2": 7680
+   },
+   "avoidable": 136.45,
+   "order_sd": 2.567,
+   "ordered": 150.5,
+   "served": 0.999,
+   "early": {
+    "avoidable": 42.6,
+    "cash_profit": 1812.6,
+    "ordered": 46.4
+   },
+   "late": {
+    "avoidable": 46.15,
+    "cash_profit": 1509.1,
+    "ordered": 51.35
+   }
+  }
+ }
+}
