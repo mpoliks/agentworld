@@ -1,0 +1,17 @@
+{
+  "questions": {
+    "arrivals": 3,
+    "cost": 4,
+    "split": 1,
+    "storage": 4,
+    "extra-cost": 3,
+    "room": 4,
+    "rebate": 4,
+    "firm-choice": 3,
+    "own-account-5%": 3,
+    "own-account-20%": 2
+  },
+  "share_right": 0.775,
+  "own_account_right": 5,
+  "pass": false
+}
