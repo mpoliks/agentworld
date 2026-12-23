@@ -410,6 +410,7 @@ Update this table in the same pull request as the work.
 | Factory baselines | Marek | done 2026-12-23, exploratory, CPU only: random play keeps production going; stage 3 Gemma does not beat it | `ws/baselines` | the merge of `ws/baselines` | [Design and results](factory_v2_baselines.md). Seeds 2001–2200; 201–232 for comparison |
 | Definitions of random | Marek | done 2026-12-23, exploratory, CPU only: production continues under all ten; Gemma scores about the same as its own mix of moves with random details | `ws/random-sensitivity` | the merge of `ws/random-sensitivity` | [Design and results](factory_v2_random.md). Seeds 2001–2200; 201–232 for comparison |
 | Firm takeover | Marek | proposal 2026-12-23, not built or registered | `ws/firm-takeover` | the merge of `ws/firm-takeover` | [Proposal](firm_takeover.md): an agent takes over one firm in a scripted supply chain; control and a profit share are varied separately |
+| Six scripted firms | Marek | done 2026-12-23: version 1 failed one mark, version 2 passed all; no AI model | `ws/firm-scripts` | the merge of `ws/firm-scripts` | [Plan and results](firm_scripts.md). Histories 861001–861200, 862001–862200; tuning 860001–860060 |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
