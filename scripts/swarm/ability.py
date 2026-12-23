@@ -40,6 +40,8 @@ MODES = ("off", "on")
 BLOCKS, SMOKE = tuple(range(179001, 179025)), 179000
 GAMES, TURN, QUESTIONS = (1, 2, 3, 4), 20, ("units", "three")
 SLOTS, CONTEXT, THINK_TOKENS, TIMEOUT = 4, 8192, 5000, 3600
+THINK_LIMIT = 4000  # then the server ends the thinking and the model has to answer
+TIME_UP = "I have run out of time to think, so I will answer now."
 MARGIN, MIN_RULES = 0.20, 0.90  # M1's decision rule and the Factory rules check
 SOURCES = (
     "docs/plans/ability_reasoning.md", "scripts/swarm/ability.py", "scripts/astra/m1/cases.py",
@@ -53,7 +55,8 @@ def flags():
     out = server_flags(SLOTS)
     out[out.index("--reasoning") + 1] = "auto"
     out[out.index("--ctx-size") + 1] = str(SLOTS * CONTEXT)
-    return [*out, "--reasoning-format", "deepseek"]
+    return [*out, "--reasoning-format", "deepseek", "--reasoning-budget", str(THINK_LIMIT),
+            "--reasoning-budget-message", f"\n{TIME_UP}"]  # fmt: skip
 
 
 def both(c, name, **facts):
@@ -119,7 +122,7 @@ def ready(cells, got):
 
 
 def folder(model, out=iv.OUT):
-    return out.parent / "ability" / f"reasoning-{model}"
+    return out.parent / "ability" / f"reasoning2-{model}"
 
 
 def launch(model, approved):
@@ -174,6 +177,7 @@ def results(cells, got):
             "contrasts": pairs,
             "prices_pass": all(p["lower"] > MARGIN for p in pairs.values()),
             "cut_off": sum(got[c["id"]]["finish"] == "length" for c in mine),
+            "out_of_time": sum(TIME_UP in got[c["id"]]["reasoning"] for c in mine),
             "median_tokens": median(got[c["id"]]["completion_tokens"] for c in mine),
         }  # fmt: skip
     right = {c["id"]: chose_best(c, got[c["id"]]) for c in cells
