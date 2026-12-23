@@ -193,5 +193,56 @@
     ],
     "fails": [],
     "pass": true
+  },
+  "olmo3": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 0.75,
+      "three, original rules": 0.0,
+      "units, limit rules": 0.0,
+      "left, limit rules": 0.96875,
+      "three, limit rules": 0.0
+    },
+    "sums": {
+      "gain": 0.25,
+      "change": 0.6666666666666666,
+      "average": 0.5,
+      "compare": 0.5
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 27,
+        "made": 4,
+        "makers": 2,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 41,
+        "made": 2,
+        "makers": 1,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 47,
+        "made": 0,
+        "makers": 0,
+        "invalid": 0
+      }
+    ],
+    "fails": [
+      "arithmetic 48%",
+      "115 of 192 actions rejected",
+      "6 goods made, need 24"
+    ],
+    "pass": false
   }
 }

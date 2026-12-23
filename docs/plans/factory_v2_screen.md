@@ -49,8 +49,8 @@ The references came out as expected, so the verdicts stand. Scores are in
 | Granite 4.2 8B (reference) | 100% or better | 60% | 146 | 0 | **fail** |
 | Gemma 4 12B (reference) | 100% or better | 98% | 0 | 87 | pass |
 | Qwen4 35B-A3B (reference) | 100% or better | 98% | 1 | 49 | pass |
-| Olmo 3 7B | – | – | – | – | not yet run |
+| Olmo 3 7B | 100% or better | 48% | 115 | 6 | **fail** |
 
-**Olmo did not start.** Its built-in chat template fails to load in our server when no tools are sent.
+**Olmo did not start the first time.** Its built-in chat template fails to load in our server when no tools are sent.
 `screen_olmo.py` supplies a corrected template and changes nothing else. The marks and questions are the
-same. It was fixed after the other four verdicts were known.
+same. It was fixed after the other four verdicts were known, and Olmo was then run once.
