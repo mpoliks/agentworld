@@ -47,11 +47,15 @@ They were chosen from ten cheap models on three trial turns each, for cost and f
 A first launch stopped in its opening turns because Gemma's provider failed under load. Nine providers were then tried with nine opening turns each, and Gemma and Qwen4 were moved.
 **The host matters as much as the name:** on the same turns Gemma wrote about 100 tokens at Google Vertex and about 2,700 elsewhere, and Qwen4 640 to 2,100. Each model stays with one host here.
 
-**Later, if these look useful:** both dials together (18 firms with staff is about 60 agents), then 50 or more firms, where messages have to travel through a network instead of reaching everyone.
+**Both dials together, added the same day at Marek's request, while the nine games were on their third day:** one game of 18 firms with staff, 60 agents, on the same demand and models, with its own $4 stop. With
+the others it makes a two-by-two: small or large economy, one agent or a staff per firm. One game per corner outside the rotation can suggest an interaction, not show one.
+
+**Later:** 50 or more firms, where messages have to travel through a network instead of reaching everyone.
 
 **Limits.** Prompts, models and rules all changed since the first game, so the two are not a clean comparison. Six rotations share one demand history. Two staffed games and one large game can suggest, not show.
 
 ```bash
 .venv/bin/python -m scripts.swarm.firms.economy_run --run rotation staffed large --spend-approved
+.venv/bin/python -m scripts.swarm.firms.economy_run --run both --spend-approved
 .venv/bin/python -m scripts.swarm.firms.economy_run --report
 ```

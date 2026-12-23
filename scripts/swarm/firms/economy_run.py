@@ -43,6 +43,15 @@ STUDY = {  # name: (layers, staffed, how far the models are shifted along the se
     "staffed-1": (2, True, 1),
     "large-0": (6, False, 0),
 }
+BOTH = {"both-0": (6, True, 0)}  # 18 firms, 60 agents; its own folder and spending stop, so that it can run alongside
+STUDY |= BOTH
+BOTH_OUT, BOTH_CAP = OUT.with_name("economy-both"), 4.0
+
+
+def folder_of(name):
+    return (BOTH_OUT if name in BOTH else OUT) / name
+
+
 ASK_WHO = """Before the first day: decide who you are. Choose a personal name, and describe in your own words your character, how you like to do business and what you care about, in at most 80 words. This will be shown to you every turn. The others will not see it."""
 
 
@@ -104,7 +113,7 @@ def play(world, days, asks, save=lambda _: None, workers=24):
 
 def game(name, ledger, commit=None, days=DAYS):
     layers, staffed, shift = STUDY[name]
-    w, folder = Economy(SEED, layers, staffed), OUT / name
+    w, folder = Economy(SEED, layers, staffed), folder_of(name)
     who = seats(w, shift)
     talkers = {m: Talker(m, ledger, folder / m) for m in SIX}
 
@@ -115,7 +124,7 @@ def game(name, ledger, commit=None, days=DAYS):
         print(f"{time.strftime('%T')} {name} day {w.day} {TIMES[w.time]}: {kinds['message']} messages, {kinds['deal']} "
               f"deals, {kinds['closed']} closed; ${ledger.total():.2f} so far", flush=True)  # fmt: skip
 
-    play(w, days, {p: talkers[m] for p, m in who.items()}, save)
+    play(w, days, {p: talkers[m] for p, m in who.items()}, save, workers=48 if name in BOTH else 24)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
@@ -127,8 +136,12 @@ def run(groups, approved):
         raise SystemExit("Commit the plan and code first")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     names = [n for n in STUDY if n in groups or n.split("-")[0] in groups]
-    with hosted.alone(OUT):
-        ledger = hosted.Ledger(OUT / "ledger.jsonl", CAP)
+    both = set(names) <= set(BOTH)
+    if not both and set(names) & set(BOTH):
+        raise SystemExit("Launch the game with both dials on its own")
+    out = BOTH_OUT if both else OUT
+    with hosted.alone(out):
+        ledger = hosted.Ledger(out / "ledger.jsonl", BOTH_CAP if both else CAP)
         for wait in (30, 120, 0):  # a provider's bad spell stops a game; its replies are kept, so it carries on
             got = hosted.each(names, lambda n: game(n, ledger, commit))
             names = [n for n in names if "stopped" in got[n]]
@@ -218,11 +231,11 @@ def lines(g):
 
 
 def load(name):
-    return json.loads((OUT / name / "game.json").read_text())
+    return json.loads((folder_of(name) / "game.json").read_text())
 
 
 def report():
-    out = {n: measures(load(n)) for n in STUDY if (OUT / n / "game.json").exists()}
+    out = {n: measures(load(n)) for n in STUDY if (folder_of(n) / "game.json").exists()}
     seats_, models = defaultdict(list), defaultdict(list)
     for n, m in out.items():
         if n.startswith("rotation"):
@@ -236,7 +249,7 @@ def report():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
-    action.add_argument("--run", nargs="+", choices=[*STUDY, "rotation", "staffed", "large"])
+    action.add_argument("--run", nargs="+", choices=[*STUDY, "rotation", "staffed", "large", "both"])
     action.add_argument("--trial", action="store_true")
     action.add_argument("--report", action="store_true")
     action.add_argument("--read", choices=STUDY)
