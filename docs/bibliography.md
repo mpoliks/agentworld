@@ -88,3 +88,7 @@ The conceptual scaffolding for this artifact lives in the following texts, in ro
 ---
 
 A note on dates: this is April 2026, and many of the most relevant papers (the agent-payment-protocol literature in particular) are extremely recent. Citations with arXiv IDs in the 2603–2606 range are from this year. The bibliography is *as of writing*; the field is moving in months.
+
+## Agent economics and AI agents in firms
+
+The papers behind the agent experiments are listed separately, by topic and with BibTeX, in [references](references/README.md).
