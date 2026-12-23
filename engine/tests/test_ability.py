@@ -41,6 +41,7 @@ def test_score_tells_better_agents_from_the_same_habits(cells):
     out = ability.results(rest, got)
     assert out["on"]["prices_pass"] and out["on"]["rules_pass"]
     assert not out["off"]["prices_pass"] and not out["off"]["rules_pass"]
+    assert out["on"]["out_of_time"] == 0
     assert out["on_against_off"] == {"decisions": 144, "better": 48, "worse": 0, "p": pytest.approx(2**-47)}
 
 
@@ -54,5 +55,6 @@ def test_check_stops_a_model_whose_reasoning_did_not_switch(cells):
 
 def test_server_leaves_room_to_reason():
     f = ability.flags()
+    assert int(f[f.index("--reasoning-budget") + 1]) + 500 <= ability.THINK_TOKENS
     assert f[f.index("--reasoning") + 1] == "auto"
     assert int(f[f.index("--ctx-size") + 1]) / int(f[f.index("--parallel") + 1]) == 8192

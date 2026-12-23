@@ -20,6 +20,14 @@ server are the same. With reasoning on, a reply may use 5,000 tokens.
 Each model first answers eight check questions (block 179000). It goes on only if reasoning switches
 on and off as asked and every answer can be read.
 
+> **Amendment, 2026-12-22, before any test answer from either model.** Gemma failed the check: three of
+> its four reasoning replies were still thinking at 5,000 tokens. The fourth gave all four payoffs
+> correctly. Thinking now stops at 4,000 tokens, where the server adds "I have run out of time to think,
+> so I will answer now." and the model must answer. This applies to both models, in fresh batches
+> (`reasoning2-<model>`). Questions, seeds and pass marks are unchanged. Qwen4 had started loading and had
+> answered nothing. The number of replies that reach the limit is reported, because a failure with many
+> of them may mean too little time and not too little ability.
+
 ## Pass marks, unchanged
 
 - **Prices:** M1's rule. All three simultaneous lower bounds above +0.20.
