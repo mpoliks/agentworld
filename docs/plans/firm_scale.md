@@ -44,6 +44,8 @@ Six firms, or eighteen (six of each kind). Each shop keeps the same number of cu
 
 12 days each, same demand. **Models:** Gemma 4 26B, Qwen4 35B, DeepSeek V4.1 Flash, Mistral 5 Nano, Inkling 2 Mini and gpt-oss-120b, at low reasoning with up to 8,000 tokens a reply. Spending stop: $5.
 They were chosen from ten cheap models on three trial turns each, for cost and for giving usable replies.
+A first launch stopped in its opening turns because Gemma's provider failed under load. Nine providers were then tried with nine opening turns each, and Gemma and Qwen4 were moved.
+**The host matters as much as the name:** on the same turns Gemma wrote about 100 tokens at Google Vertex and about 2,700 elsewhere, and Qwen4 640 to 2,100. Each model stays with one host here.
 
 **Later, if these look useful:** both dials together (18 firms with staff is about 60 agents), then 50 or more firms, where messages have to travel through a network instead of reaching everyone.
 

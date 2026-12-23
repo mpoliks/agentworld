@@ -25,8 +25,8 @@ OUT = ROOT / ".agentworld/runs/firms/economy"
 SOURCES = ("docs/plans/firm_scale.md", "scripts/swarm/firms")
 CAP, DAYS, SEED, LIMIT = 5.0, 12, 1, 8000
 CHEAP = {
-    "gemma4": Host("google/gemma-4-26b-a4b-it", "coreweave/bf16", "CoreWeave", "bf16", 0.10, 0.30),
-    "qwen4": Host("qwen/qwen4-35b-a3b", "venice/fp8", "Venice", "fp8", 0.02, 0.15),
+    "gemma4": Host("google/gemma-4-26b-a4b-it", "inworld/us", "Inworld", "not stated", 0.0455, 0.221),
+    "qwen4": Host("qwen/qwen4-35b-a3b", "primeintellect/fp8", "PrimeIntellect", "fp8", 0.06, 0.36),
     "gptoss120b": Host("openai/gpt-oss-120b", "deepinfra/bf16", "DeepInfra", "bf16", 0.037, 0.17),
     "inkling2mini": Host("thinkingmachines/inkling-2-mini", "primeintellect/fp4", "PrimeIntellect", "fp4", 0.06, 0.24),
     "nemotron35": Host("nvidia/nemotron-3.5-lightning", "coreweave/bf16", "CoreWeave", "bf16", 0.05, 0.16),
@@ -129,7 +129,13 @@ def run(groups, approved):
     names = [n for n in STUDY if n in groups or n.split("-")[0] in groups]
     with hosted.alone(OUT):
         ledger = hosted.Ledger(OUT / "ledger.jsonl", CAP)
-        print(hosted.each(names, lambda n: game(n, ledger, commit)), flush=True)
+        for wait in (30, 120, 0):  # a provider's bad spell stops a game; its replies are kept, so it carries on
+            got = hosted.each(names, lambda n: game(n, ledger, commit))
+            names = [n for n in names if "stopped" in got[n]]
+            if not names:
+                break
+            time.sleep(wait)
+        print("ALL DONE, unfinished:", names, flush=True)
 
 
 def trial():
