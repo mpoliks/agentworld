@@ -816,3 +816,13 @@ Used blocks 175001–175008, 177000–177008, 177101–177104, 178001–178096,
 Tracker lists gpt-oss/Gemma/Qwen4 screen running. [Issue 17](https://github.com/mpoliks/agentworld/issues/17)
 requests university GPU access first and parallel games with CPU fake-server
 tests. No external outreach, jobs or spending initiated.
+
+2026-12-23 11:38 UTC · Full session check through origin/main 61a7f6b (#28). No new Marek reply on #17 at check. [Combined HKBU and Runpod proposal posted](https://github.com/mpoliks/agentworld/issues/17#issuecomment-7991090386). Await operator agreement. No rental.
+
+2026-12-23 12:00 UTC · Full session check through 61a7f6b. [Marek’s #17 update](https://github.com/mpoliks/agentworld/issues/17#issuecomment-7991380753) approves CPU tests. Benchmark reasoning off/on, 2,000 thinking tokens plus answer, report cap fraction, output tokens, cost per 408 calls and memory failures. Qwen4 optional. [Reply](https://github.com/mpoliks/agentworld/issues/17#issuecomment-7991717865) confirms HKBU request sent and invitation shared privately. No rental pending private agreement.
+
+2026-12-23 12:06 UTC · Full GitHub check through 61a7f6b. No reply after #17 comment 7991717865.
+
+2026-12-23 13:48 UTC · Full GitHub check through 61a7f6b. No new comments or reviews since #17 comment 7991717865.
+
+2026-12-23 16:16 UTC · Full GitHub check through d1db0c3 (#29). [Marek’s reply](https://github.com/mpoliks/agentworld/issues/17#issuecomment-7999520843) proposes Roberto operate the speed test after CPU PR and private agreement. [Issue 30](https://github.com/mpoliks/agentworld/issues/30) prioritizes purposeful goods and scripted controls alongside CPU work. Hold training and large current-game runs. No launch.
