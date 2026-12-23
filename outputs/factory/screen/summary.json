@@ -1,0 +1,197 @@
+{
+  "ministral3": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 0.8125,
+      "three, original rules": 0.03125,
+      "units, limit rules": 0.125,
+      "left, limit rules": 1.0,
+      "three, limit rules": 0.03125
+    },
+    "sums": {
+      "gain": 0.75,
+      "change": 0.75,
+      "average": 1.0,
+      "compare": 0.3333333333333333
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 5,
+        "made": 8,
+        "makers": 5,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 22,
+        "made": 3,
+        "makers": 2,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 19,
+        "made": 4,
+        "makers": 2,
+        "invalid": 0
+      }
+    ],
+    "fails": [
+      "arithmetic 71%",
+      "15 goods made, need 24"
+    ],
+    "pass": false
+  },
+  "granite42": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.0,
+      "units, limit rules": 0.0,
+      "left, limit rules": 1.0,
+      "three, limit rules": 0.0
+    },
+    "sums": {
+      "gain": 0.3333333333333333,
+      "change": 0.5833333333333334,
+      "average": 1.0,
+      "compare": 0.5
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 54,
+        "made": 0,
+        "makers": 0,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 55,
+        "made": 0,
+        "makers": 0,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 37,
+        "made": 0,
+        "makers": 0,
+        "invalid": 0
+      }
+    ],
+    "fails": [
+      "arithmetic 60%",
+      "146 of 192 actions rejected",
+      "0 goods made, need 24"
+    ],
+    "pass": false
+  },
+  "gemma4": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.0,
+      "units, limit rules": 1.0,
+      "left, limit rules": 1.0,
+      "three, limit rules": 0.75
+    },
+    "sums": {
+      "gain": 1.0,
+      "change": 0.9166666666666666,
+      "average": 1.0,
+      "compare": 1.0
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 31,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 26,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 30,
+        "makers": 8,
+        "invalid": 0
+      }
+    ],
+    "fails": [],
+    "pass": true
+  },
+  "qwen4": {
+    "rules": {
+      "actions": 1.0,
+      "units": 0.0,
+      "storage": 1.0,
+      "idle": 1.0,
+      "tool": 1.0
+    },
+    "units": {
+      "left, original rules": 1.0,
+      "three, original rules": 0.03125,
+      "units, limit rules": 1.0,
+      "left, limit rules": 1.0,
+      "three, limit rules": 1.0
+    },
+    "sums": {
+      "gain": 1.0,
+      "change": 1.0,
+      "average": 1.0,
+      "compare": 0.9166666666666666
+    },
+    "games": [
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 15,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 1,
+        "made": 15,
+        "makers": 8,
+        "invalid": 0
+      },
+      {
+        "turns": 64,
+        "rejected": 0,
+        "made": 19,
+        "makers": 8,
+        "invalid": 0
+      }
+    ],
+    "fails": [],
+    "pass": true
+  }
+}
