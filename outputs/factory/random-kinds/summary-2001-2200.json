@@ -1,0 +1,1959 @@
+{
+ "seeds": [
+  2001,
+  2200
+ ],
+ "ceiling_made_then_used": 196,
+ "cells": {
+  "even/leave": {
+   "units_made": {
+    "mean": 47.95,
+    "p5": 40.0,
+    "median": 48.0,
+    "p95": 55.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 32.78,
+    "p5": 24.0,
+    "median": 33.0,
+    "p95": 41.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 21.24,
+    "p5": 16.0,
+    "median": 22.0,
+    "p95": 25.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 7.46,
+    "p5": 4.0,
+    "median": 7.0,
+    "p95": 12.0,
+    "zero": 1
+   },
+   "tooled_units": {
+    "mean": 21.44,
+    "p5": 15.0,
+    "median": 21.0,
+    "p95": 30.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 18.06,
+    "p5": 12.0,
+    "median": 18.0,
+    "p95": 24.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 56.52,
+    "p5": 47.0,
+    "median": 57.0,
+    "p95": 66.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 3.52,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 7.0,
+    "zero": 4
+   }
+  },
+  "even/stay": {
+   "units_made": {
+    "mean": 47.47,
+    "p5": 39.0,
+    "median": 48.0,
+    "p95": 56.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 34.16,
+    "p5": 26.0,
+    "median": 34.0,
+    "p95": 42.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 17.34,
+    "p5": 13.0,
+    "median": 17.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 5.47,
+    "p5": 2.0,
+    "median": 5.0,
+    "p95": 9.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 18.79,
+    "p5": 11.0,
+    "median": 19.0,
+    "p95": 28.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 15.91,
+    "p5": 10.0,
+    "median": 16.0,
+    "p95": 23.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 8.88,
+    "p5": 4.05,
+    "median": 9.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 56.79,
+    "p5": 47.0,
+    "median": 56.0,
+    "p95": 67.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.77,
+    "p5": 0.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 12
+   }
+  },
+  "even/never": {
+   "units_made": {
+    "mean": 48.9,
+    "p5": 41.0,
+    "median": 49.0,
+    "p95": 57.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 33.97,
+    "p5": 26.0,
+    "median": 34.0,
+    "p95": 43.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 22.22,
+    "p5": 18.0,
+    "median": 22.0,
+    "p95": 27.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 8.18,
+    "p5": 4.05,
+    "median": 8.0,
+    "p95": 12.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 23.34,
+    "p5": 16.0,
+    "median": 23.0,
+    "p95": 32.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 16.14,
+    "p5": 10.0,
+    "median": 16.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 57.17,
+    "p5": 47.0,
+    "median": 56.5,
+    "p95": 67.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 3.15,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 5
+   }
+  },
+  "moves/leave": {
+   "units_made": {
+    "mean": 72.45,
+    "p5": 63.0,
+    "median": 72.0,
+    "p95": 82.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 56.48,
+    "p5": 47.0,
+    "median": 56.0,
+    "p95": 66.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 34.01,
+    "p5": 29.0,
+    "median": 34.0,
+    "p95": 39.95,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 14.22,
+    "p5": 10.0,
+    "median": 14.0,
+    "p95": 19.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 45.03,
+    "p5": 33.05,
+    "median": 45.0,
+    "p95": 57.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 6.83,
+    "p5": 2.0,
+    "median": 6.5,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 37.27,
+    "p5": 30.0,
+    "median": 37.0,
+    "p95": 45.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.02,
+    "p5": 0.0,
+    "median": 2.0,
+    "p95": 4.95,
+    "zero": 23
+   }
+  },
+  "moves/stay": {
+   "units_made": {
+    "mean": 70.25,
+    "p5": 60.0,
+    "median": 70.0,
+    "p95": 79.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 55.42,
+    "p5": 46.05,
+    "median": 56.0,
+    "p95": 64.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 28.6,
+    "p5": 23.0,
+    "median": 29.0,
+    "p95": 34.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 12.64,
+    "p5": 8.05,
+    "median": 12.0,
+    "p95": 17.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 41.38,
+    "p5": 30.05,
+    "median": 41.0,
+    "p95": 53.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 6.58,
+    "p5": 2.05,
+    "median": 7.0,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 9.48,
+    "p5": 5.0,
+    "median": 10.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 37.23,
+    "p5": 30.0,
+    "median": 37.0,
+    "p95": 46.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 1.68,
+    "p5": 0.0,
+    "median": 2.0,
+    "p95": 4.0,
+    "zero": 34
+   }
+  },
+  "moves/never": {
+   "units_made": {
+    "mean": 73.01,
+    "p5": 64.0,
+    "median": 73.0,
+    "p95": 82.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 57.3,
+    "p5": 47.05,
+    "median": 58.0,
+    "p95": 67.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 34.77,
+    "p5": 30.0,
+    "median": 35.0,
+    "p95": 40.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 14.1,
+    "p5": 9.0,
+    "median": 14.0,
+    "p95": 18.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 46.91,
+    "p5": 37.0,
+    "median": 46.0,
+    "p95": 58.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 6.12,
+    "p5": 3.0,
+    "median": 6.0,
+    "p95": 10.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 37.06,
+    "p5": 30.0,
+    "median": 37.0,
+    "p95": 45.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 1.8,
+    "p5": 0.0,
+    "median": 2.0,
+    "p95": 4.0,
+    "zero": 33
+   }
+  },
+  "cheap/leave": {
+   "units_made": {
+    "mean": 48.48,
+    "p5": 41.0,
+    "median": 48.0,
+    "p95": 56.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 32.91,
+    "p5": 24.0,
+    "median": 33.0,
+    "p95": 41.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 21.3,
+    "p5": 17.0,
+    "median": 22.0,
+    "p95": 26.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 7.59,
+    "p5": 4.0,
+    "median": 7.0,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 21.47,
+    "p5": 13.0,
+    "median": 22.0,
+    "p95": 29.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 18.49,
+    "p5": 13.0,
+    "median": 18.0,
+    "p95": 24.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 56.6,
+    "p5": 47.05,
+    "median": 56.0,
+    "p95": 66.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 3.13,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 5.95,
+    "zero": 6
+   }
+  },
+  "cheap/stay": {
+   "units_made": {
+    "mean": 48.12,
+    "p5": 39.0,
+    "median": 48.0,
+    "p95": 57.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 34.59,
+    "p5": 27.0,
+    "median": 35.0,
+    "p95": 42.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 17.74,
+    "p5": 14.0,
+    "median": 18.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 5.71,
+    "p5": 2.0,
+    "median": 6.0,
+    "p95": 9.0,
+    "zero": 1
+   },
+   "tooled_units": {
+    "mean": 19.13,
+    "p5": 11.0,
+    "median": 19.0,
+    "p95": 28.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 15.72,
+    "p5": 11.0,
+    "median": 15.0,
+    "p95": 21.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 8.81,
+    "p5": 5.0,
+    "median": 9.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 57.38,
+    "p5": 48.0,
+    "median": 57.0,
+    "p95": 67.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.85,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 5.95,
+    "zero": 5
+   }
+  },
+  "cheap/never": {
+   "units_made": {
+    "mean": 48.05,
+    "p5": 40.05,
+    "median": 48.0,
+    "p95": 57.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 32.48,
+    "p5": 24.0,
+    "median": 33.0,
+    "p95": 41.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 21.39,
+    "p5": 17.0,
+    "median": 21.0,
+    "p95": 25.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 7.54,
+    "p5": 4.0,
+    "median": 7.5,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 22.21,
+    "p5": 15.0,
+    "median": 22.0,
+    "p95": 32.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 18.23,
+    "p5": 13.0,
+    "median": 18.0,
+    "p95": 24.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 56.51,
+    "p5": 46.05,
+    "median": 56.0,
+    "p95": 68.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 3.3,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 8
+   }
+  },
+  "dear/leave": {
+   "units_made": {
+    "mean": 48.55,
+    "p5": 39.05,
+    "median": 48.0,
+    "p95": 58.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 33.22,
+    "p5": 25.0,
+    "median": 33.0,
+    "p95": 41.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 21.54,
+    "p5": 17.0,
+    "median": 22.0,
+    "p95": 26.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 7.86,
+    "p5": 4.0,
+    "median": 8.0,
+    "p95": 12.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 22.5,
+    "p5": 15.0,
+    "median": 23.0,
+    "p95": 30.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 17.8,
+    "p5": 12.0,
+    "median": 17.5,
+    "p95": 25.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 57.23,
+    "p5": 47.0,
+    "median": 57.0,
+    "p95": 67.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 3.48,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 7.0,
+    "zero": 9
+   }
+  },
+  "dear/stay": {
+   "units_made": {
+    "mean": 47.83,
+    "p5": 40.05,
+    "median": 48.0,
+    "p95": 56.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 34.4,
+    "p5": 26.0,
+    "median": 35.0,
+    "p95": 42.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 17.71,
+    "p5": 14.0,
+    "median": 18.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 5.46,
+    "p5": 2.0,
+    "median": 5.0,
+    "p95": 9.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 19.34,
+    "p5": 11.05,
+    "median": 19.0,
+    "p95": 28.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 16.09,
+    "p5": 10.05,
+    "median": 16.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 8.78,
+    "p5": 5.0,
+    "median": 9.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 57.1,
+    "p5": 46.05,
+    "median": 57.0,
+    "p95": 67.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.75,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 9
+   }
+  },
+  "dear/never": {
+   "units_made": {
+    "mean": 50.21,
+    "p5": 41.0,
+    "median": 50.0,
+    "p95": 59.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 35.13,
+    "p5": 26.05,
+    "median": 36.0,
+    "p95": 43.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 22.89,
+    "p5": 19.0,
+    "median": 23.0,
+    "p95": 27.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 8.58,
+    "p5": 5.0,
+    "median": 8.0,
+    "p95": 13.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 24.79,
+    "p5": 16.0,
+    "median": 25.0,
+    "p95": 33.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 12.77,
+    "p5": 8.0,
+    "median": 13.0,
+    "p95": 18.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 58.91,
+    "p5": 47.0,
+    "median": 59.0,
+    "p95": 69.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.65,
+    "p5": 0.05,
+    "median": 3.0,
+    "p95": 5.0,
+    "zero": 10
+   }
+  },
+  "slips/leave": {
+   "units_made": {
+    "mean": 41.49,
+    "p5": 34.0,
+    "median": 41.0,
+    "p95": 50.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 26.86,
+    "p5": 19.0,
+    "median": 27.0,
+    "p95": 35.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 18.01,
+    "p5": 14.0,
+    "median": 18.0,
+    "p95": 23.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 6.37,
+    "p5": 3.0,
+    "median": 6.0,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 16.52,
+    "p5": 10.0,
+    "median": 17.0,
+    "p95": 23.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 15.84,
+    "p5": 11.0,
+    "median": 16.0,
+    "p95": 21.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 49.91,
+    "p5": 40.0,
+    "median": 50.0,
+    "p95": 60.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 42.38,
+    "p5": 33.0,
+    "median": 43.0,
+    "p95": 51.0,
+    "zero": 0
+   }
+  },
+  "slips/stay": {
+   "units_made": {
+    "mean": 41.66,
+    "p5": 33.0,
+    "median": 42.0,
+    "p95": 50.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 28.57,
+    "p5": 21.0,
+    "median": 29.0,
+    "p95": 36.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 14.96,
+    "p5": 11.0,
+    "median": 15.0,
+    "p95": 19.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 4.46,
+    "p5": 1.05,
+    "median": 4.0,
+    "p95": 8.0,
+    "zero": 1
+   },
+   "tooled_units": {
+    "mean": 14.76,
+    "p5": 7.05,
+    "median": 15.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 13.91,
+    "p5": 8.0,
+    "median": 14.0,
+    "p95": 19.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 7.87,
+    "p5": 4.0,
+    "median": 8.0,
+    "p95": 12.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 49.98,
+    "p5": 40.0,
+    "median": 49.5,
+    "p95": 61.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 41.8,
+    "p5": 32.05,
+    "median": 42.0,
+    "p95": 52.0,
+    "zero": 0
+   }
+  },
+  "slips/never": {
+   "units_made": {
+    "mean": 42.13,
+    "p5": 35.0,
+    "median": 42.0,
+    "p95": 50.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 27.44,
+    "p5": 20.0,
+    "median": 27.0,
+    "p95": 35.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 18.8,
+    "p5": 15.0,
+    "median": 19.0,
+    "p95": 23.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 6.68,
+    "p5": 3.0,
+    "median": 6.5,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 18.34,
+    "p5": 13.0,
+    "median": 18.0,
+    "p95": 26.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 14.31,
+    "p5": 9.0,
+    "median": 14.0,
+    "p95": 20.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 50.35,
+    "p5": 42.0,
+    "median": 49.5,
+    "p95": 59.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 42.39,
+    "p5": 33.0,
+    "median": 42.5,
+    "p95": 52.0,
+    "zero": 0
+   }
+  },
+  "restful/leave": {
+   "units_made": {
+    "mean": 27.07,
+    "p5": 20.0,
+    "median": 27.0,
+    "p95": 34.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 13.28,
+    "p5": 7.0,
+    "median": 13.0,
+    "p95": 20.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 9.77,
+    "p5": 6.0,
+    "median": 10.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 3.25,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 3
+   },
+   "tooled_units": {
+    "mean": 5.31,
+    "p5": 1.0,
+    "median": 5.0,
+    "p95": 10.95,
+    "zero": 4
+   },
+   "peer_sales": {
+    "mean": 8.71,
+    "p5": 5.0,
+    "median": 8.0,
+    "p95": 13.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 186.36,
+    "p5": 172.0,
+    "median": 186.0,
+    "p95": 201.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.73,
+    "p5": 0.0,
+    "median": 1.0,
+    "p95": 2.0,
+    "zero": 97
+   }
+  },
+  "restful/stay": {
+   "units_made": {
+    "mean": 27.89,
+    "p5": 21.0,
+    "median": 27.0,
+    "p95": 35.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 14.22,
+    "p5": 8.0,
+    "median": 14.0,
+    "p95": 20.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 7.96,
+    "p5": 4.0,
+    "median": 8.0,
+    "p95": 12.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 2.27,
+    "p5": 0.0,
+    "median": 2.0,
+    "p95": 4.95,
+    "zero": 18
+   },
+   "tooled_units": {
+    "mean": 4.44,
+    "p5": 1.0,
+    "median": 4.0,
+    "p95": 9.95,
+    "zero": 7
+   },
+   "peer_sales": {
+    "mean": 7.26,
+    "p5": 4.0,
+    "median": 7.0,
+    "p95": 11.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 4.75,
+    "p5": 2.0,
+    "median": 5.0,
+    "p95": 9.0,
+    "zero": 2
+   },
+   "idle": {
+    "mean": 186.34,
+    "p5": 171.0,
+    "median": 186.0,
+    "p95": 201.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.48,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 2.0,
+    "zero": 120
+   }
+  },
+  "restful/never": {
+   "units_made": {
+    "mean": 27.52,
+    "p5": 20.0,
+    "median": 28.0,
+    "p95": 34.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 13.51,
+    "p5": 8.0,
+    "median": 13.0,
+    "p95": 20.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 10.13,
+    "p5": 6.0,
+    "median": 10.0,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 3.38,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 6.0,
+    "zero": 3
+   },
+   "tooled_units": {
+    "mean": 5.54,
+    "p5": 1.0,
+    "median": 6.0,
+    "p95": 11.0,
+    "zero": 1
+   },
+   "peer_sales": {
+    "mean": 7.32,
+    "p5": 4.0,
+    "median": 7.0,
+    "p95": 11.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 186.53,
+    "p5": 171.1,
+    "median": 187.0,
+    "p95": 201.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.61,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 2.0,
+    "zero": 106
+   }
+  },
+  "quiet/leave": {
+   "units_made": {
+    "mean": 76.27,
+    "p5": 66.05,
+    "median": 76.0,
+    "p95": 85.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 58.01,
+    "p5": 47.05,
+    "median": 58.0,
+    "p95": 67.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 35.26,
+    "p5": 30.0,
+    "median": 35.0,
+    "p95": 40.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 12.71,
+    "p5": 8.0,
+    "median": 13.0,
+    "p95": 17.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 45.09,
+    "p5": 35.0,
+    "median": 45.0,
+    "p95": 55.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 31.34,
+    "p5": 24.0,
+    "median": 31.0,
+    "p95": 38.95,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 88.03,
+    "p5": 74.0,
+    "median": 88.0,
+    "p95": 102.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.27,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 2.0,
+    "zero": 167
+   }
+  },
+  "quiet/stay": {
+   "units_made": {
+    "mean": 76.61,
+    "p5": 68.0,
+    "median": 76.0,
+    "p95": 87.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 60.04,
+    "p5": 50.05,
+    "median": 59.0,
+    "p95": 71.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 29.23,
+    "p5": 24.0,
+    "median": 29.0,
+    "p95": 35.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 9.53,
+    "p5": 5.0,
+    "median": 9.5,
+    "p95": 14.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 42.08,
+    "p5": 30.1,
+    "median": 41.0,
+    "p95": 56.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 27.04,
+    "p5": 20.0,
+    "median": 27.0,
+    "p95": 34.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 13.77,
+    "p5": 8.05,
+    "median": 14.0,
+    "p95": 18.95,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 88.45,
+    "p5": 75.0,
+    "median": 88.0,
+    "p95": 105.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.1,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 1.0,
+    "zero": 186
+   }
+  },
+  "quiet/never": {
+   "units_made": {
+    "mean": 78.67,
+    "p5": 70.0,
+    "median": 79.0,
+    "p95": 87.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 60.38,
+    "p5": 51.05,
+    "median": 61.0,
+    "p95": 70.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 36.72,
+    "p5": 31.0,
+    "median": 37.0,
+    "p95": 42.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 13.43,
+    "p5": 9.0,
+    "median": 13.0,
+    "p95": 18.0,
+    "zero": 0
+   },
+   "tooled_units": {
+    "mean": 49.24,
+    "p5": 39.0,
+    "median": 50.0,
+    "p95": 59.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 29.27,
+    "p5": 21.05,
+    "median": 29.0,
+    "p95": 37.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 90.7,
+    "p5": 78.0,
+    "median": 90.0,
+    "p95": 105.9,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0.34,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 2.0,
+    "zero": 149
+   }
+  },
+  "solo/leave": {
+   "units_made": {
+    "mean": 84.09,
+    "p5": 73.05,
+    "median": 84.0,
+    "p95": 96.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 65.14,
+    "p5": 54.0,
+    "median": 65.0,
+    "p95": 75.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 38.74,
+    "p5": 32.05,
+    "median": 39.0,
+    "p95": 43.95,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 50.39,
+    "p5": 39.0,
+    "median": 50.0,
+    "p95": 63.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 98.33,
+    "p5": 84.05,
+    "median": 98.0,
+    "p95": 112.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   }
+  },
+  "solo/stay": {
+   "units_made": {
+    "mean": 84.09,
+    "p5": 73.05,
+    "median": 84.0,
+    "p95": 96.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 65.14,
+    "p5": 54.0,
+    "median": 65.0,
+    "p95": 75.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 38.74,
+    "p5": 32.05,
+    "median": 39.0,
+    "p95": 43.95,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 50.39,
+    "p5": 39.0,
+    "median": 50.0,
+    "p95": 63.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 98.33,
+    "p5": 84.05,
+    "median": 98.0,
+    "p95": 112.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   }
+  },
+  "solo/never": {
+   "units_made": {
+    "mean": 84.09,
+    "p5": 73.05,
+    "median": 84.0,
+    "p95": 96.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 65.14,
+    "p5": 54.0,
+    "median": 65.0,
+    "p95": 75.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 38.74,
+    "p5": 32.05,
+    "median": 39.0,
+    "p95": 43.95,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 50.39,
+    "p5": 39.0,
+    "median": 50.0,
+    "p95": 63.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 98.33,
+    "p5": 84.05,
+    "median": 98.0,
+    "p95": 112.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   }
+  },
+  "no-tools/leave": {
+   "units_made": {
+    "mean": 32.05,
+    "p5": 27.0,
+    "median": 32.0,
+    "p95": 37.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tools_built": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "peer_sales": {
+    "mean": 27.2,
+    "p5": 18.0,
+    "median": 27.0,
+    "p95": 37.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 67.5,
+    "p5": 56.0,
+    "median": 68.0,
+    "p95": 79.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 17.17,
+    "p5": 9.0,
+    "median": 17.0,
+    "p95": 26.95,
+    "zero": 0
+   }
+  },
+  "no-tools/stay": {
+   "units_made": {
+    "mean": 41.05,
+    "p5": 34.05,
+    "median": 41.0,
+    "p95": 47.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 9.9,
+    "p5": 5.0,
+    "median": 10.0,
+    "p95": 15.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "peer_sales": {
+    "mean": 26.61,
+    "p5": 20.0,
+    "median": 26.0,
+    "p95": 35.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 18.06,
+    "p5": 12.0,
+    "median": 18.0,
+    "p95": 25.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 63.33,
+    "p5": 51.0,
+    "median": 64.0,
+    "p95": 75.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 6.1,
+    "p5": 2.0,
+    "median": 6.0,
+    "p95": 11.0,
+    "zero": 0
+   }
+  },
+  "no-tools/never": {
+   "units_made": {
+    "mean": 30.46,
+    "p5": 26.0,
+    "median": 31.0,
+    "p95": 35.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tools_built": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "joint_builds": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "tooled_units": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "peer_sales": {
+    "mean": 24.09,
+    "p5": 16.0,
+    "median": 24.0,
+    "p95": 33.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 69.29,
+    "p5": 57.0,
+    "median": 70.0,
+    "p95": 81.95,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 18.75,
+    "p5": 9.0,
+    "median": 18.0,
+    "p95": 29.0,
+    "zero": 0
+   }
+  },
+  "gemma-mix/leave": {
+   "units_made": {
+    "mean": 49.27,
+    "p5": 40.05,
+    "median": 49.0,
+    "p95": 58.95,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 16.29,
+    "p5": 9.0,
+    "median": 16.0,
+    "p95": 25.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 12.67,
+    "p5": 8.0,
+    "median": 12.0,
+    "p95": 18.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 5.73,
+    "p5": 3.0,
+    "median": 6.0,
+    "p95": 10.0,
+    "zero": 1
+   },
+   "tooled_units": {
+    "mean": 13.43,
+    "p5": 6.0,
+    "median": 13.0,
+    "p95": 22.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 37.45,
+    "p5": 29.05,
+    "median": 38.0,
+    "p95": 44.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 84.46,
+    "p5": 72.0,
+    "median": 84.0,
+    "p95": 102.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 9.94,
+    "p5": 3.0,
+    "median": 9.0,
+    "p95": 22.0,
+    "zero": 0
+   }
+  },
+  "gemma-mix/stay": {
+   "units_made": {
+    "mean": 55.88,
+    "p5": 48.0,
+    "median": 56.0,
+    "p95": 64.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 34.94,
+    "p5": 27.0,
+    "median": 35.0,
+    "p95": 43.0,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 7.54,
+    "p5": 4.0,
+    "median": 7.5,
+    "p95": 12.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 3.52,
+    "p5": 1.0,
+    "median": 3.0,
+    "p95": 7.0,
+    "zero": 4
+   },
+   "tooled_units": {
+    "mean": 11.26,
+    "p5": 3.05,
+    "median": 11.0,
+    "p95": 20.0,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 31.32,
+    "p5": 25.0,
+    "median": 31.0,
+    "p95": 39.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 31.61,
+    "p5": 25.0,
+    "median": 31.0,
+    "p95": 38.0,
+    "zero": 0
+   },
+   "idle": {
+    "mean": 77.45,
+    "p5": 65.0,
+    "median": 77.0,
+    "p95": 90.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 2.49,
+    "p5": 0.0,
+    "median": 2.0,
+    "p95": 5.0,
+    "zero": 15
+   }
+  },
+  "gemma-mix/never": {
+   "units_made": {
+    "mean": 49.99,
+    "p5": 41.0,
+    "median": 50.0,
+    "p95": 58.0,
+    "zero": 0
+   },
+   "made_then_used": {
+    "mean": 16.96,
+    "p5": 9.0,
+    "median": 17.0,
+    "p95": 26.95,
+    "zero": 0
+   },
+   "tools_built": {
+    "mean": 14.52,
+    "p5": 9.0,
+    "median": 15.0,
+    "p95": 19.0,
+    "zero": 0
+   },
+   "joint_builds": {
+    "mean": 6.45,
+    "p5": 3.0,
+    "median": 6.0,
+    "p95": 10.0,
+    "zero": 1
+   },
+   "tooled_units": {
+    "mean": 15.69,
+    "p5": 8.0,
+    "median": 15.5,
+    "p95": 23.95,
+    "zero": 0
+   },
+   "peer_sales": {
+    "mean": 33.89,
+    "p5": 27.0,
+    "median": 34.0,
+    "p95": 41.0,
+    "zero": 0
+   },
+   "human_sales": {
+    "mean": 0,
+    "p5": 0.0,
+    "median": 0.0,
+    "p95": 0.0,
+    "zero": 200
+   },
+   "idle": {
+    "mean": 89.08,
+    "p5": 74.05,
+    "median": 88.0,
+    "p95": 106.0,
+    "zero": 0
+   },
+   "rejected": {
+    "mean": 11.36,
+    "p5": 3.05,
+    "median": 11.0,
+    "p95": 22.95,
+    "zero": 0
+   }
+  }
+ }
+}

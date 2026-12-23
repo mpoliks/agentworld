@@ -23,9 +23,15 @@ def test_moves_are_legal_and_follow_the_definition(kind):
                 assert x["op"] == "ask" or x["price"] <= m.cash[a]
         before = len(m.events)
         m.settle(actions)
-        bad = {e["reason"] for e in m.events[before:]
-               if e["type"] == "invalid" and actions[e["agent"]]["op"] not in ("none", "cancel")}  # fmt: skip
-        assert not bad & {"invalid action", "need energy or storage", "invalid price", "missing input"}
+        bought = set()
+        for e in m.events[before:]:
+            if e["type"] == "sale":
+                bought.add(e["buyer"])
+            if e["type"] != "invalid" or actions[e["agent"]]["op"] in ("none", "cancel"):
+                continue
+            assert e["reason"] not in ("invalid action", "invalid price", "missing input")
+            # Someone filled this agent's own bid first, which took its last storage slot.
+            assert e["reason"] != "need energy or storage" or e["agent"] in bought
     assert not seen & r.WITHOUT.get(kind, set())
     assert (slips > 0) == (kind == "slips")
 

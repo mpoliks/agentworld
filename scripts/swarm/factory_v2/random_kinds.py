@@ -13,7 +13,16 @@ from itertools import product
 from pathlib import Path
 
 from scripts.swarm.factory import AGENTS, GOODS
-from scripts.swarm.factory_v2.baselines import BUYERS, FIRST, KEEP, Baseline, ceiling, fill, options, table
+from scripts.swarm.factory_v2.baselines import (
+    BUYERS,
+    FIRST,
+    KEEP,
+    Baseline,
+    ceiling,
+    fill,
+    options,
+    table,
+)
 from scripts.swarm.factory_v2.metrics2 import summary
 from scripts.swarm.factory_v2.stage2 import END2
 from scripts.swarm.factory_v2.study import rows_from
