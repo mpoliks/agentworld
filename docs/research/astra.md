@@ -843,3 +843,5 @@ docs/plans/g1_results.md for commands. On both branches Ruff and Stage 3
 controls passed, 68 targeted tests passed and one skipped for absent V1 runs.
 Leave optimum 640 vs independent 472, stay 816 both. Flat technology removes
 surplus. Proposed above-independent score is post-exploration, awaiting review.
+
+2026-12-23 16:34 UTC · Full GitHub check through 6e96938. No newer Marek request at session start. [P1 speed harness](https://github.com/mpoliks/agentworld/pull/32#issuecomment-8000451770) 20bcde5 on ws/P1-parallel. Offline plan via python -m scripts.astra.parallel.benchmark --out unused generated 1632 prompts. CPU suite including scripts/astra/parallel passed 85 with absent V1 archive skip. Stage 3 controls and Ruff passed. Timed fixtures only. No rental. Operator must verify private agreement, pinned AWQ/vLLM 0.35.0 compatibility, reasoning probe, costs and shutdown before reporting.

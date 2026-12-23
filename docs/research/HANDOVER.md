@@ -1,12 +1,13 @@
 # Astra handover · 23 December 2026 · CPU reviews open
 
 [Parallel runner #32](https://github.com/mpoliks/agentworld/pull/32) ws/P1-parallel
-81c674e and [scripted game #33](https://github.com/mpoliks/agentworld/pull/33)
+20bcde5 and [scripted game #33](https://github.com/mpoliks/agentworld/pull/33)
 ws/G1-final-use 4985054. See docs/plans/p1_parallel.md and g1_results.md
 on those branches. Review before model play. No GPU, training or pilot.
 Roberto agreed to operate the single-GPU benchmark after private coordination.
-Next prepare a separate timed load harness for #17 and verify the serving
-version, quantisation, thinking cap and memory. P1 only tests reasoning off.
+Two-mode harness prepared in docs/plans/p1_speed.md on #32. Next confirm private
+arrangements before operator rental. Verify runtime, cap and memory live.
+The separate game runner still uses reasoning off.
 Preserve existing protocols. M1 corrected stopped, second repeat complete.
 See the log for consumed blocks and checks. M2 and training remain held.
 
