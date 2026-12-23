@@ -826,3 +826,20 @@ tests. No external outreach, jobs or spending initiated.
 2026-12-23 13:48 UTC · Full GitHub check through 61a7f6b. No new comments or reviews since #17 comment 7991717865.
 
 2026-12-23 16:16 UTC · Full GitHub check through d1db0c3 (#29). [Marek’s reply](https://github.com/mpoliks/agentworld/issues/17#issuecomment-7999520843) proposes Roberto operate the speed test after CPU PR and private agreement. [Issue 30](https://github.com/mpoliks/agentworld/issues/30) prioritizes purposeful goods and scripted controls alongside CPU work. Hold training and large current-game runs. No launch.
+
+23 Dec · GitHub session at d1db0c3, refreshed through 6e96938.
+[Marek confirmed #30 tasks 3 and 4](https://github.com/mpoliks/agentworld/issues/30#issuecomment-8000130385).
+He completed the ten-random-policy sensitivity check. [Reply](https://github.com/mpoliks/agentworld/issues/30#issuecomment-8000217751)
+confirms Roberto willing to operate the speed test after private coordination.
+No rental or model runs. [P1](https://github.com/mpoliks/agentworld/pull/32)
+6d6a916, tracker conflict with #31 resolved on the topic branch at 81c674e.
+Loopback bind denied in sandbox, permitted rerun of .venv/bin/python -m pytest
+-q scripts/astra/parallel passed 4 including serial equivalence, STOP, 503
+isolation and duplicate rejection. Repeated after tracker resolution.
+[G1](https://github.com/mpoliks/agentworld/pull/33) design eae03fc, controls
+4985054. Scripted only. 10 tests passed in scripts/astra/final_use. Reproduced
+200-seed summary byte for byte with game --out in fresh scratch. See
+docs/plans/g1_results.md for commands. On both branches Ruff and Stage 3
+controls passed, 68 targeted tests passed and one skipped for absent V1 runs.
+Leave optimum 640 vs independent 472, stay 816 both. Flat technology removes
+surplus. Proposed above-independent score is post-exploration, awaiting review.

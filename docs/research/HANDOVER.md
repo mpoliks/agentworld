@@ -1,4 +1,16 @@
-# Astra handover · 22 December 2026 · Corrected M1 first
+# Astra handover · 23 December 2026 · CPU reviews open
+
+[Parallel runner #32](https://github.com/mpoliks/agentworld/pull/32) ws/P1-parallel
+81c674e and [scripted game #33](https://github.com/mpoliks/agentworld/pull/33)
+ws/G1-final-use 4985054. See docs/plans/p1_parallel.md and g1_results.md
+on those branches. Review before model play. No GPU, training or pilot.
+Roberto agreed to operate the single-GPU benchmark after private coordination.
+Next prepare a separate timed load harness for #17 and verify the serving
+version, quantisation, thinking cap and memory. P1 only tests reasoning off.
+Preserve existing protocols. M1 corrected stopped, second repeat complete.
+See the log for consumed blocks and checks. M2 and training remain held.
+
+## Earlier handover · 22 December (superseded)
 
 [Corrected M1 #11](https://github.com/mpoliks/agentworld/pull/11) · ws/M1-corrected 36e4915, plan 289d286. Operator review and Tensorbook run requested. No inference yet. Await Marek’s queue check, review and comprehension gate. Keep proposed 175000–175008, 175101–175104 and 176001–176096 clear. CPU tests and controls recorded in [log](astra.md).
 
