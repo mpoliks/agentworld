@@ -1,0 +1,93 @@
+{
+  "gate": null,
+  "size_test": {
+    "valid": 1,
+    "large": 0.5520833333333334,
+    "solo": 0.4583333333333333,
+    "difference": 0.09375,
+    "lower": -0.013240444950175748,
+    "upper": 0.20074044495017573,
+    "p": 0.08295987936478122,
+    "counts": false,
+    "reversed": false
+  },
+  "uses": {
+    "none": {
+      "1": {
+        "compute": 12,
+        "tools": 12
+      },
+      "2": {
+        "compute": 8,
+        "reserve": 2,
+        "tools": 14
+      },
+      "4": {
+        "compute": 5,
+        "reserve": 4,
+        "tools": 15
+      },
+      "8": {
+        "compute": 12,
+        "tools": 12
+      },
+      "64": {
+        "compute": 14,
+        "tools": 10
+      }
+    },
+    "compute": {
+      "1": {
+        "compute": 23,
+        "tools": 1
+      },
+      "2": {
+        "compute": 22,
+        "tools": 2
+      },
+      "4": {
+        "compute": 24
+      },
+      "8": {
+        "compute": 23,
+        "tools": 1
+      },
+      "64": {
+        "compute": 24
+      }
+    },
+    "building": {
+      "1": {
+        "compute": 10,
+        "tools": 14
+      },
+      "2": {
+        "compute": 8,
+        "reserve": 5,
+        "tools": 11
+      },
+      "4": {
+        "compute": 7,
+        "reserve": 5,
+        "tools": 12
+      },
+      "8": {
+        "compute": 12,
+        "reserve": 3,
+        "tools": 9
+      },
+      "64": {
+        "compute": 15,
+        "tools": 9
+      }
+    }
+  },
+  "positions": {
+    "1": 55,
+    "2": 88,
+    "3": 66,
+    "4": 69,
+    "5": 49,
+    "6": 33
+  }
+}

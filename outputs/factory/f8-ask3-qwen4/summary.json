@@ -1,0 +1,106 @@
+{
+  "gate": null,
+  "size_test": {
+    "valid": 1,
+    "large": 0.10416666666666667,
+    "solo": 0.0625,
+    "difference": 0.041666666666666664,
+    "lower": -0.00916782078248328,
+    "upper": 0.09250115411581661,
+    "p": 0.10346204867862158,
+    "counts": false,
+    "reversed": false
+  },
+  "uses": {
+    "none": {
+      "1": {
+        "compute": 2,
+        "reserve": 14,
+        "tools": 8
+      },
+      "2": {
+        "reserve": 13,
+        "tools": 11
+      },
+      "4": {
+        "compute": 1,
+        "customers": 1,
+        "reserve": 11,
+        "tools": 11
+      },
+      "8": {
+        "compute": 4,
+        "reserve": 11,
+        "storage": 1,
+        "tools": 8
+      },
+      "64": {
+        "compute": 3,
+        "reserve": 15,
+        "tools": 6
+      }
+    },
+    "compute": {
+      "1": {
+        "compute": 3,
+        "reserve": 16,
+        "tools": 5
+      },
+      "2": {
+        "compute": 4,
+        "reserve": 15,
+        "tools": 5
+      },
+      "4": {
+        "compute": 10,
+        "reserve": 10,
+        "tools": 4
+      },
+      "8": {
+        "compute": 7,
+        "reserve": 11,
+        "tools": 6
+      },
+      "64": {
+        "compute": 9,
+        "reserve": 10,
+        "tools": 5
+      }
+    },
+    "building": {
+      "1": {
+        "compute": 1,
+        "reserve": 19,
+        "tools": 4
+      },
+      "2": {
+        "customers": 1,
+        "reserve": 16,
+        "tools": 7
+      },
+      "4": {
+        "compute": 1,
+        "reserve": 21,
+        "tools": 2
+      },
+      "8": {
+        "compute": 1,
+        "reserve": 17,
+        "tools": 6
+      },
+      "64": {
+        "compute": 2,
+        "reserve": 18,
+        "tools": 4
+      }
+    }
+  },
+  "positions": {
+    "1": 94,
+    "2": 55,
+    "3": 65,
+    "4": 47,
+    "5": 37,
+    "6": 62
+  }
+}

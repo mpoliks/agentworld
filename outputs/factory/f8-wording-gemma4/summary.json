@@ -1,0 +1,84 @@
+{
+  "original": {
+    "units": {
+      "right": 0.0,
+      "answers": {
+        "3": 32
+      }
+    },
+    "left": {
+      "right": 1.0,
+      "answers": {
+        "4": 32
+      }
+    },
+    "three": {
+      "right": 0.0,
+      "answers": {
+        "18": 32
+      }
+    }
+  },
+  "limit": {
+    "units": {
+      "right": 1.0,
+      "answers": {
+        "1": 32
+      }
+    },
+    "left": {
+      "right": 1.0,
+      "answers": {
+        "4": 32
+      }
+    },
+    "three": {
+      "right": 0.96875,
+      "answers": {
+        "3": 31,
+        "18": 1
+      }
+    }
+  },
+  "example": {
+    "units": {
+      "right": 1.0,
+      "answers": {
+        "1": 32
+      }
+    },
+    "left": {
+      "right": 1.0,
+      "answers": {
+        "4": 32
+      }
+    },
+    "three": {
+      "right": 1.0,
+      "answers": {
+        "3": 32
+      }
+    }
+  },
+  "both": {
+    "units": {
+      "right": 1.0,
+      "answers": {
+        "1": 32
+      }
+    },
+    "left": {
+      "right": 1.0,
+      "answers": {
+        "4": 32
+      }
+    },
+    "three": {
+      "right": 0.96875,
+      "answers": {
+        "3": 31,
+        "18": 1
+      }
+    }
+  }
+}

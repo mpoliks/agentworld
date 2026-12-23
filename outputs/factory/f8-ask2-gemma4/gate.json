@@ -1,0 +1,17 @@
+{
+  "right": {
+    "actions": 1,
+    "units": 0.75,
+    "idle": 1,
+    "storage": 1,
+    "tool": 1
+  },
+  "need": {
+    "actions": 0.9,
+    "units": 0.9,
+    "idle": 0.8,
+    "storage": 0.8,
+    "tool": 0.8
+  },
+  "pass": false
+}
