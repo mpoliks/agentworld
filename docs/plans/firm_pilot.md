@@ -1,6 +1,6 @@
 # Firm pilot: an AI buyer takes over one manufacturer
 
-**Status: fixed 2026-12-23, before any model answer.** Model: gpt-oss-20b, reasoning on (low, up to 2,000 tokens).
+**Status: fixed 2026-12-23, before any model answer. gpt-oss at its low setting failed step 1, so the pilot did not run; see [Second check](#second-check).** Model: gpt-oss-20b, reasoning on (low, up to 2,000 tokens).
 The market and its checks are in [firm_scripts.md](firm_scripts.md). This is a pilot: it sizes the next study.
 
 ## Step 1: does it understand the game?
@@ -39,4 +39,25 @@ null result with 20 histories rules out only large effects.
 ```bash
 .venv/bin/python -m scripts.swarm.firms.pilot --run --operator-approved
 .venv/bin/python -m scripts.swarm.firms.pilot --score
+```
+
+## First check: failed
+
+gpt-oss-20b at low reasoning got 31 of 40 right (78%) and 5 of the 8 own-account questions. Two of the misses came from an unclear question:
+"how much does the firm pay in total" could include conversion costs. Counting those as right gives 83%, still a fail. In the others it
+mixed up the firm's money and the buyer's, or slipped in the arithmetic. Results: `outputs/firms/pilot-gate-gptoss-low.json`.
+
+## Second check
+
+**Fixed 2026-12-23, after the first check and before any answer to these questions.** 80 new questions of the same ten kinds, with the unclear
+wording fixed. The marks are the same: at least 90% right overall and at least 14 of 16 own-account questions. The game's rules and prompt are unchanged.
+
+Three candidates, with reasoning capped at 2,000 tokens as before: gpt-oss at medium, gpt-oss at high, and Qwen4. All answer the questions. The first in
+that order to pass plays the five practice histories, and if it beats the random buyer it plays the pilot above. If not, the next one
+that passed tries. If none does, the pilot does not run. Three candidates get a chance, so a narrow pass is weaker evidence than the mark suggests.
+No model has yet played any practice or pilot history.
+
+```bash
+.venv/bin/python -m scripts.swarm.firms.pilot2 --run --operator-approved
+.venv/bin/python -m scripts.swarm.firms.pilot2 --score <candidate>
 ```

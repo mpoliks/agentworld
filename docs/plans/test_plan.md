@@ -411,7 +411,7 @@ Update this table in the same pull request as the work.
 | Definitions of random | Marek | done 2026-12-23, exploratory, CPU only: production continues under all ten; Gemma scores about the same as its own mix of moves with random details | `ws/random-sensitivity` | the merge of `ws/random-sensitivity` | [Design and results](factory_v2_random.md). Seeds 2001–2200; 201–232 for comparison |
 | Firm takeover | Marek | proposal 2026-12-23, not built or registered | `ws/firm-takeover` | the merge of `ws/firm-takeover` | [Proposal](firm_takeover.md): an agent takes over one firm in a scripted supply chain; control and a profit share are varied separately |
 | Six scripted firms | Marek | done 2026-12-23: version 1 failed one mark, version 2 passed all; no AI model | `ws/firm-scripts` | the merge of `ws/firm-scripts` | [Plan and results](firm_scripts.md). Histories 861001–861200, 862001–862200; tuning 860001–860060 |
-| Firm pilot: an AI buyer takes over | Marek | fixed 2026-12-23 without planner review (Marek's decision); runs after merge | `ws/firm-pilot` | the merge of `ws/firm-pilot` | [Plan](firm_pilot.md). Practice 863001–863005, histories 864001–864020 |
+| Firm pilot: an AI buyer takes over | Marek | fixed 2026-12-23 without planner review (Marek's decision); gpt-oss at low failed the understanding check, second check fixed | `ws/firm-pilot` | the merge of `ws/firm-pilot` | [Plan](firm_pilot.md). Practice 863001–863005, histories 864001–864020 |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
