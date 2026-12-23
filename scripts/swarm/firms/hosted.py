@@ -189,6 +189,12 @@ class Asker:
                 row = json.loads(line)
                 self.kept[row["request"]] = row["reply"]
 
+    def body(self, payload):
+        return body(self.host, payload)
+
+    def tidy(self, raw, schema):
+        return tidy(raw, schema)
+
     def send(self, sent):
         request = urllib.request.Request(
             self.url,
@@ -225,7 +231,7 @@ class Asker:
         return got, 0, None
 
     def __call__(self, payload):
-        sent = body(self.host, payload)
+        sent = self.body(payload)
         # The game's seed is not sent, but it keeps equal-looking turns of different games apart.
         text = json.dumps([sent, payload["seed"]], sort_keys=True)
         name = hashlib.sha256(text.encode()).hexdigest()
@@ -251,7 +257,7 @@ class Asker:
         message = choice["message"]
         raw = message.get("content") or ""
         reply = {
-            "content": tidy(raw, payload["json_schema"]),
+            "content": self.tidy(raw, payload["json_schema"]),
             "raw": raw,
             "reasoning": message.get("reasoning") or "",
             "tokens": usage["completion_tokens"],
