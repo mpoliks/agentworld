@@ -42,7 +42,8 @@ ALSO = ("units_made", "tools_built", "tooled_units", "peer_sales", "joint_builds
 def sampling(mode):
     on = mode == "on"
     return {**run.SAMPLING, "max_tokens": 700 + (screen_think.LIMIT + 100 if on else 0),
-            "chat_template_kwargs": {"enable_thinking": on, "reasoning_effort": "low"}}  # fmt: skip
+            # Qwen4's template refuses an effort setting when reasoning is off.
+            "chat_template_kwargs": screen_think.KWARGS if on else {"enable_thinking": False}}  # fmt: skip
 
 
 def recorder(path):

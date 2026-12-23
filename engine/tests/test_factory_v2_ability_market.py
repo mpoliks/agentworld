@@ -11,7 +11,8 @@ def test_only_reasoning_and_its_room_differ_and_settings_stay_put():
     off, on = am.sampling("off"), am.sampling("on")
     assert {k for k in on if on[k] != off[k]} == {"max_tokens", "chat_template_kwargs"}
     assert off["max_tokens"] == run.SAMPLING["max_tokens"]
-    assert not off["chat_template_kwargs"]["enable_thinking"] and on["chat_template_kwargs"]["enable_thinking"]
+    assert off == {**run.SAMPLING, "chat_template_kwargs": {"enable_thinking": False}}
+    assert on["chat_template_kwargs"] == screen_think.KWARGS
     assert json.dumps(run.SAMPLING, sort_keys=True) == before
 
 
