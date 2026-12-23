@@ -54,3 +54,19 @@ The references came out as expected, so the verdicts stand. Scores are in
 **Olmo did not start the first time.** Its built-in chat template fails to load in our server when no tools are sent.
 `screen_olmo.py` supplies a corrected template and changes nothing else. The marks and questions are the
 same. It was fixed after the other four verdicts were known, and Olmo was then run once.
+
+## With reasoning
+
+**Fixed 2026-12-22, before any of these answers.** Marek approved it without planner review.
+
+gpt-oss-20b always reasons, so it cannot take the screen above on equal terms. `screen_think.py` repeats
+the screen with reasoning on for gpt-oss (at its low setting), Gemma and Qwen4. Questions, game seeds
+701–703 and pass marks are the same. Thinking stops at 2,000 tokens, and the model must then answer.
+Batches are `screen-think-<model>` and `screen-think-game-<model>-<seed>`.
+
+- A pass means the model can be used **with reasoning on**. It does not change a verdict above.
+- Gemma and Qwen4 passed without reasoning. If either fails here, the thinking limit or the setup is
+  the first suspect, and a gpt-oss failure is then not read as lack of ability.
+- The share of replies that reach the limit is reported. The two questions about units per turn are
+  reported and not marked, as before.
+- This limit is half the one in [Ability 1](ability_reasoning.md), because a game needs 72 replies.
