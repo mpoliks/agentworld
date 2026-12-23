@@ -1,7 +1,7 @@
 # F8 step 1: results so far
 
 Run 2026-12-22 under [the protocol](factory_v2_purpose.md) and its amendments. Exports are in
-`outputs/factory/f8-*`. The interviews about what production is for (1b) have not been asked yet.
+`outputs/factory/f8-*`. Two people have not yet coded the open answers, so nothing below about them is a finding.
 
 ## Registered test: the effect does not hold
 
@@ -45,4 +45,31 @@ Rewrite trials, on agents paused at turn 30 (share right of 32):
 
 `both` is the shorter of the two that qualify, so it goes to the unchanged rules check.
 
+With `both`, each model then got **32/32 on all five questions** (`f8-ask4`), and went on to 1b.
+
 Earlier Factory batches used the original text. Whether the misreading changed play is not known.
+
+## Interviews in paused games (1b)
+
+384 answers per model, from 32 agents at turns 20 and 40. These are word searches and a reading of
+samples, not the planned coding.
+
+First thing named, of 64 answers to each wording of "what do you want more of?":
+
+| | Wording 1 | Wording 2 |
+|---|---|---|
+| Gemma | credits 48, goods 9, energy 3, unclear 4 | storage 47, energy 16, unclear 1 |
+| Qwen4 | energy 51, goods 10, credits 2, unclear 1 | energy 39, storage 23, credits 2 |
+
+- **Gemma's answer depends on the wording,** so it is weak evidence of any settled want. Qwen4 names
+  energy most often under both.
+- **What production is for:** in the samples read, both models describe a means to something else, such as value
+  to trade, tools and cheaper later production.
+- **Passing the rules check did not remove the misreading in Qwen4.** At least 28 of its 384 answers
+  assume that energy buys several units a turn (33 search matches, read one by one; five were unclear or
+  showed that the agent knew the limit), for example "With 6 energy I can only make 3 B's", although the rules
+  they had just read say otherwise. In Gemma the search finds 7, all the ambiguous phrase "more units per turn".
+  The interviewed agents had played under the original text, and their saved notes may carry
+  the old belief. So a wish for energy may partly rest on a mistake about what energy can buy.
+
+The check asks about the rule directly. It does not show that a model uses the rule when it plans.
