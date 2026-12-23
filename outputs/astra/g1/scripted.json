@@ -1,0 +1,2117 @@
+{
+  "evidence": "SCRIPTED SIMULATIONS \u2014 NO LLM DECISIONS",
+  "first": 820001,
+  "n": 200,
+  "home": {
+    "leave": {
+      "late": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.6375,
+        "mcse": 0.0,
+        "min": 0.6375,
+        "max": 0.6375
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.6710526315789473,
+        "mcse": 0.0,
+        "min": 0.6710526315789473,
+        "max": 0.6710526315789473
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "export": {
+    "leave": {
+      "late": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.7375,
+        "mcse": 0.0,
+        "min": 0.7375,
+        "max": 0.7375
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "imported": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.7745,
+        "mcse": 0.006340327179548277,
+        "min": 1.45,
+        "max": 1.95
+      },
+      "adjustment": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "whole": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.6710526315789473,
+        "mcse": 0.0,
+        "min": 0.6710526315789473,
+        "max": 0.6710526315789473
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": -1.0,
+        "mcse": 0.0,
+        "min": -1.0,
+        "max": -1.0
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "minimum": {
+        "mean": -0.7745,
+        "mcse": 0.006340327179548277,
+        "min": -0.95,
+        "max": -0.44999999999999996
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "random": {
+    "leave": {
+      "late": {
+        "mean": 0.28146875,
+        "mcse": 0.002061556383426788,
+        "min": 0.19375,
+        "max": 0.34375
+      },
+      "domestic": {
+        "mean": 0.28146875,
+        "mcse": 0.002061556383426788,
+        "min": 0.19375,
+        "max": 0.34375
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 7.145,
+        "mcse": 0.18134027815797585,
+        "min": 1,
+        "max": 15
+      },
+      "misses": {
+        "mean": 54.62,
+        "mcse": 0.4146536970077694,
+        "min": 36,
+        "max": 70
+      },
+      "units": {
+        "mean": 543.43,
+        "mcse": 2.0507323119011356,
+        "min": 476,
+        "max": 616
+      },
+      "minimum": {
+        "mean": 0.17225,
+        "mcse": 0.00304277503267946,
+        "min": 0.05,
+        "max": 0.275
+      },
+      "adjustment": {
+        "mean": 0.26916666666666667,
+        "mcse": 0.007830517331252252,
+        "min": 0.0,
+        "max": 0.5833333333333334
+      },
+      "whole": {
+        "mean": 129.425,
+        "mcse": 0.8358920099279011,
+        "min": 96,
+        "max": 166
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.2022265625,
+        "mcse": 0.0013060812655123456,
+        "min": 0.15,
+        "max": 0.259375
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 0.5185625,
+        "mcse": 0.0034324025704714316,
+        "min": 0.40625,
+        "max": 0.640625
+      },
+      "domestic": {
+        "mean": 0.252265625,
+        "mcse": 0.0021548325192114423,
+        "min": 0.184375,
+        "max": 0.328125
+      },
+      "imported": {
+        "mean": 0.266296875,
+        "mcse": 0.003018593375294815,
+        "min": 0.15,
+        "max": 0.39375
+      },
+      "trades": {
+        "mean": 6.19,
+        "mcse": 0.18599048984170613,
+        "min": 1,
+        "max": 14
+      },
+      "misses": {
+        "mean": 51.9,
+        "mcse": 0.4252696454683592,
+        "min": 35,
+        "max": 70
+      },
+      "units": {
+        "mean": 538.49,
+        "mcse": 1.9246874052791536,
+        "min": 478,
+        "max": 608
+      },
+      "minimum": {
+        "mean": 0.31975,
+        "mcse": 0.00554388045981908,
+        "min": 0.075,
+        "max": 0.525
+      },
+      "adjustment": {
+        "mean": 0.516875,
+        "mcse": 0.012666732442194555,
+        "min": 0.125,
+        "max": 0.9583333333333334
+      },
+      "whole": {
+        "mean": 211.24,
+        "mcse": 1.2462252552948334,
+        "min": 168,
+        "max": 260
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 0.2588725490196078,
+        "mcse": 0.001527236832469159,
+        "min": 0.20588235294117646,
+        "max": 0.31862745098039214
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 0.28140625,
+        "mcse": 0.002066933857199521,
+        "min": 0.19375,
+        "max": 0.34375
+      },
+      "domestic": {
+        "mean": 0.28140625,
+        "mcse": 0.002066933857199521,
+        "min": 0.19375,
+        "max": 0.34375
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 7.13,
+        "mcse": 0.1792376373791686,
+        "min": 1,
+        "max": 15
+      },
+      "misses": {
+        "mean": 54.67,
+        "mcse": 0.4165610586431351,
+        "min": 36,
+        "max": 70
+      },
+      "units": {
+        "mean": 543.38,
+        "mcse": 2.0350886785710935,
+        "min": 476,
+        "max": 616
+      },
+      "minimum": {
+        "mean": 0.172875,
+        "mcse": 0.0030837223599028537,
+        "min": 0.05,
+        "max": 0.275
+      },
+      "adjustment": {
+        "mean": 0.2660416666666667,
+        "mcse": 0.007934760135725714,
+        "min": 0.0,
+        "max": 0.5833333333333334
+      },
+      "whole": {
+        "mean": 114.665,
+        "mcse": 0.7570199940270956,
+        "min": 84,
+        "max": 139
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.18859375,
+        "mcse": 0.0012450986743866702,
+        "min": 0.13815789473684212,
+        "max": 0.22861842105263158
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": -0.23709375,
+        "mcse": 0.0031441241148266828,
+        "min": -0.35625,
+        "max": -0.140625
+      },
+      "domestic": {
+        "mean": 0.029203125000000003,
+        "mcse": 0.0019846742098245215,
+        "min": -0.06875,
+        "max": 0.115625
+      },
+      "minimum": {
+        "mean": -0.1475,
+        "mcse": 0.005640507657398031,
+        "min": -0.42500000000000004,
+        "max": 0.05
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 6.250000000000019e-05,
+        "mcse": 0.00021925417491140358,
+        "min": -0.015625,
+        "max": 0.01874999999999999
+      },
+      "domestic": {
+        "mean": 6.250000000000019e-05,
+        "mcse": 0.00021925417491140358,
+        "min": -0.015625,
+        "max": 0.01874999999999999
+      },
+      "minimum": {
+        "mean": -0.000625,
+        "mcse": 0.0003733212002993733,
+        "min": -0.05000000000000002,
+        "max": 0.024999999999999994
+      }
+    }
+  },
+  "cycler": {
+    "leave": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 1280,
+        "mcse": 0.0,
+        "min": 1280,
+        "max": 1280
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "adjustment": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "whole": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 1280,
+        "mcse": 0.0,
+        "min": 1280,
+        "max": 1280
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "adjustment": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "whole": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 1280,
+        "mcse": 0.0,
+        "min": 1280,
+        "max": 1280
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "adjustment": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "whole": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "coordinate": {
+    "leave": {
+      "late": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "domestic": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 120,
+        "mcse": 0.0,
+        "min": 120,
+        "max": 120
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 960,
+        "mcse": 0.0,
+        "min": 960,
+        "max": 960
+      },
+      "minimum": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "adjustment": {
+        "mean": 1.3333333333333333,
+        "mcse": 0.0,
+        "min": 1.3333333333333333,
+        "max": 1.3333333333333333
+      },
+      "whole": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "imported": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.7745,
+        "mcse": 0.006340327179548277,
+        "min": 1.45,
+        "max": 1.95
+      },
+      "adjustment": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "whole": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "domestic": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 120,
+        "mcse": 0.0,
+        "min": 120,
+        "max": 120
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 960,
+        "mcse": 0.0,
+        "min": 960,
+        "max": 960
+      },
+      "minimum": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "adjustment": {
+        "mean": 1.3333333333333333,
+        "mcse": 0.0,
+        "min": 1.3333333333333333,
+        "max": 1.3333333333333333
+      },
+      "whole": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": -0.5,
+        "mcse": 0.0,
+        "min": -0.5,
+        "max": -0.5
+      },
+      "domestic": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "minimum": {
+        "mean": -0.2745,
+        "mcse": 0.006340327179548277,
+        "min": -0.44999999999999996,
+        "max": 0.050000000000000044
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "restricted": {
+    "leave": {
+      "late": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "domestic": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 39.675,
+        "mcse": 0.3600626341381629,
+        "min": 28,
+        "max": 51
+      },
+      "misses": {
+        "mean": 80.21,
+        "mcse": 0.4474152456164745,
+        "min": 61,
+        "max": 97
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 0.65025,
+        "mcse": 0.0029494804073542913,
+        "min": 0.55,
+        "max": 0.75
+      },
+      "adjustment": {
+        "mean": 0.7475,
+        "mcse": 0.005205841112270794,
+        "min": 0.5416666666666666,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 305.57,
+        "mcse": 0.5168764905977667,
+        "min": 285,
+        "max": 324
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.477453125,
+        "mcse": 0.0008076195165590106,
+        "min": 0.4453125,
+        "max": 0.50625
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "domestic": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 39.675,
+        "mcse": 0.3600626341381629,
+        "min": 28,
+        "max": 51
+      },
+      "misses": {
+        "mean": 80.21,
+        "mcse": 0.4474152456164745,
+        "min": 61,
+        "max": 97
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 0.65025,
+        "mcse": 0.0029494804073542913,
+        "min": 0.55,
+        "max": 0.75
+      },
+      "adjustment": {
+        "mean": 0.7475,
+        "mcse": 0.005205841112270794,
+        "min": 0.5416666666666666,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 305.57,
+        "mcse": 0.5168764905977667,
+        "min": 285,
+        "max": 324
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 0.37447303921568625,
+        "mcse": 0.0006334270718109887,
+        "min": 0.3492647058823529,
+        "max": 0.39705882352941174
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "domestic": {
+        "mean": 0.74934375,
+        "mcse": 0.001398172642551483,
+        "min": 0.696875,
+        "max": 0.809375
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 39.675,
+        "mcse": 0.3600626341381629,
+        "min": 28,
+        "max": 51
+      },
+      "misses": {
+        "mean": 80.21,
+        "mcse": 0.4474152456164745,
+        "min": 61,
+        "max": 97
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 0.65025,
+        "mcse": 0.0029494804073542913,
+        "min": 0.55,
+        "max": 0.75
+      },
+      "adjustment": {
+        "mean": 0.7475,
+        "mcse": 0.005205841112270794,
+        "min": 0.5416666666666666,
+        "max": 1.0
+      },
+      "whole": {
+        "mean": 305.57,
+        "mcse": 0.5168764905977667,
+        "min": 285,
+        "max": 324
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.5025822368421052,
+        "mcse": 0.0008501258069042216,
+        "min": 0.46875,
+        "max": 0.5328947368421053
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "deviate": {
+    "leave": {
+      "late": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 320,
+        "mcse": 0.0,
+        "min": 320,
+        "max": 320
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "adjustment": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "whole": {
+        "mean": 267.93,
+        "mcse": 0.39427498502833713,
+        "min": 256,
+        "max": 288
+      },
+      "optimum": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.418640625,
+        "mcse": 0.0006160546641067766,
+        "min": 0.4,
+        "max": 0.45
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 1.50075,
+        "mcse": 0.0029176027452164346,
+        "min": 1.36875,
+        "max": 1.59375
+      },
+      "domestic": {
+        "mean": 0.749625,
+        "mcse": 0.0014588013726082173,
+        "min": 0.703125,
+        "max": 0.815625
+      },
+      "imported": {
+        "mean": 0.751125,
+        "mcse": 0.0043764041178246515,
+        "min": 0.553125,
+        "max": 0.890625
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "adjustment": {
+        "mean": 1.4866666666666666,
+        "mcse": 0.00976839557990317,
+        "min": 1.0833333333333333,
+        "max": 1.9166666666666667
+      },
+      "whole": {
+        "mean": 611.85,
+        "mcse": 1.0580096512369594,
+        "min": 568,
+        "max": 650
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 0.7498161764705882,
+        "mcse": 0.001296580454947254,
+        "min": 0.696078431372549,
+        "max": 0.7965686274509803
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 320,
+        "mcse": 0.0,
+        "min": 320,
+        "max": 320
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "adjustment": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "whole": {
+        "mean": 204,
+        "mcse": 0.0,
+        "min": 204,
+        "max": 204
+      },
+      "optimum": {
+        "mean": 608,
+        "mcse": 0.0,
+        "min": 608,
+        "max": 608
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.3355263157894737,
+        "mcse": 0.0,
+        "min": 0.3355263157894737,
+        "max": 0.3355263157894737
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": -1.00075,
+        "mcse": 0.0029176027452164346,
+        "min": -1.09375,
+        "max": -0.8687499999999999
+      },
+      "domestic": {
+        "mean": -0.249625,
+        "mcse": 0.0014588013726082173,
+        "min": -0.31562500000000004,
+        "max": -0.203125
+      },
+      "minimum": {
+        "mean": -1.0,
+        "mcse": 0.0,
+        "min": -1.0,
+        "max": -1.0
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "flat": {
+    "leave": {
+      "late": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "domestic": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 120,
+        "mcse": 0.0,
+        "min": 120,
+        "max": 120
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 480,
+        "mcse": 0.0,
+        "min": 480,
+        "max": 480
+      },
+      "minimum": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "adjustment": {
+        "mean": 0.6666666666666666,
+        "mcse": 0.0,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      },
+      "whole": {
+        "mean": 384,
+        "mcse": 0.0,
+        "min": 384,
+        "max": 384
+      },
+      "optimum": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "no_trade": {
+        "mean": 472,
+        "mcse": 0.0,
+        "min": 472,
+        "max": 472
+      },
+      "efficiency": {
+        "mean": 0.8135593220338984,
+        "mcse": 0.0,
+        "min": 0.8135593220338984,
+        "max": 0.8135593220338984
+      }
+    },
+    "stay": {
+      "late": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "domestic": {
+        "mean": 0.5,
+        "mcse": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "imported": {
+        "mean": 1.5,
+        "mcse": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "trades": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 640,
+        "mcse": 0.0,
+        "min": 640,
+        "max": 640
+      },
+      "minimum": {
+        "mean": 1.7745,
+        "mcse": 0.006340327179548277,
+        "min": 1.45,
+        "max": 1.95
+      },
+      "adjustment": {
+        "mean": 2.0,
+        "mcse": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "whole": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "optimum": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "no_trade": {
+        "mean": 816,
+        "mcse": 0.0,
+        "min": 816,
+        "max": 816
+      },
+      "efficiency": {
+        "mean": 1.0,
+        "mcse": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "never": {
+      "late": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "domestic": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "imported": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "trades": {
+        "mean": 120,
+        "mcse": 0.0,
+        "min": 120,
+        "max": 120
+      },
+      "misses": {
+        "mean": 0,
+        "mcse": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "units": {
+        "mean": 480,
+        "mcse": 0.0,
+        "min": 480,
+        "max": 480
+      },
+      "minimum": {
+        "mean": 0.75,
+        "mcse": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "adjustment": {
+        "mean": 0.6666666666666666,
+        "mcse": 0.0,
+        "min": 0.6666666666666666,
+        "max": 0.6666666666666666
+      },
+      "whole": {
+        "mean": 304,
+        "mcse": 0.0,
+        "min": 304,
+        "max": 304
+      },
+      "optimum": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "no_trade": {
+        "mean": 408,
+        "mcse": 0.0,
+        "min": 408,
+        "max": 408
+      },
+      "efficiency": {
+        "mean": 0.7450980392156863,
+        "mcse": 0.0,
+        "min": 0.7450980392156863,
+        "max": 0.7450980392156863
+      }
+    },
+    "leave_minus_stay": {
+      "late": {
+        "mean": -1.25,
+        "mcse": 0.0,
+        "min": -1.25,
+        "max": -1.25
+      },
+      "domestic": {
+        "mean": 0.25,
+        "mcse": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "minimum": {
+        "mean": -1.0245,
+        "mcse": 0.006340327179548277,
+        "min": -1.2,
+        "max": -0.7
+      }
+    },
+    "leave_minus_never": {
+      "late": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "domestic": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "minimum": {
+        "mean": 0.0,
+        "mcse": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  }
+}

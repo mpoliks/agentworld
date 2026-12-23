@@ -406,6 +406,7 @@ Update this table in the same pull request as the work.
 | Model screen | Marek | run 2026-12-22 without planner review (Marek's decision): Gemma and Qwen4 pass, Ministral, Granite and Olmo fail (Olmo with a corrected chat template) | `ws/model-screen` | the merge of `ws/model-screen` | [Which models can play](factory_v2_screen.md). Game seeds 701–703 |
 | Model screen with reasoning | Marek | finished 2026-12-23: gpt-oss, Gemma and Qwen4 all pass | `ws/gpt-oss` | the merge of `ws/gpt-oss` | [Plan](factory_v2_screen.md#with-reasoning) |
 | Ability 1: reasoning off and on | Marek | finished 2026-12-23: prices pass with reasoning on, rules improve but do not pass | `ws/ability-reasoning` | the merge of `ws/ability-reasoning` | [Plan and results](ability_reasoning.md). Blocks 179000–179024 |
+| G1 | Roberto | Exploratory CPU controls for #30, review requested | `ws/G1-final-use` | `eae03fc` | [Design](g1_final_use.md), [scripted results](g1_results.md) |
 | Ability 2: closed market, reasoning off and on | Marek | fixed and queued 2026-12-23 without planner review (Marek's decision) | `ws/ability-market` | the merge of `ws/ability-market` | [Plan](ability_market.md). Seeds 901–908 |
 | Factory baselines | Marek | done 2026-12-23, exploratory, CPU only: random play keeps production going; stage 3 Gemma does not beat it | `ws/baselines` | the merge of `ws/baselines` | [Design and results](factory_v2_baselines.md). Seeds 2001–2200; 201–232 for comparison |
 | U2 | Marek | not started | | | |
