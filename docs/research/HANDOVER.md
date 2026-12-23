@@ -5,8 +5,9 @@
 ws/G1-final-use 4985054. See docs/plans/p1_parallel.md and g1_results.md
 on those branches. Review before model play. No GPU, training or pilot.
 Roberto agreed to operate the single-GPU benchmark after private coordination.
-Two-mode harness prepared in docs/plans/p1_speed.md on #32. Next confirm private
-arrangements before operator rental. Verify runtime, cap and memory live.
+Two-mode harness prepared in docs/plans/p1_speed.md on #32. Roberto confirmed private
+arrangements. Local Agentworld Speed Test.command awaits human launch.
+Check Pods and Billing before and after. Verify runtime, cap and memory live.
 The separate game runner still uses reasoning off.
 Preserve existing protocols. M1 corrected stopped, second repeat complete.
 See the log for consumed blocks and checks. M2 and training remain held.
