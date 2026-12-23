@@ -409,6 +409,7 @@ Update this table in the same pull request as the work.
 | Ability 2: closed market, reasoning off and on | Marek | fixed and queued 2026-12-23 without planner review (Marek's decision) | `ws/ability-market` | the merge of `ws/ability-market` | [Plan](ability_market.md). Seeds 901–908 |
 | Factory baselines | Marek | done 2026-12-23, exploratory, CPU only: random play keeps production going; stage 3 Gemma does not beat it | `ws/baselines` | the merge of `ws/baselines` | [Design and results](factory_v2_baselines.md). Seeds 2001–2200; 201–232 for comparison |
 | Definitions of random | Marek | done 2026-12-23, exploratory, CPU only: production continues under all ten; Gemma scores about the same as its own mix of moves with random details | `ws/random-sensitivity` | the merge of `ws/random-sensitivity` | [Design and results](factory_v2_random.md). Seeds 2001–2200; 201–232 for comparison |
+| Firm takeover | Marek | proposal 2026-12-23, not built or registered | `ws/firm-takeover` | the merge of `ws/firm-takeover` | [Proposal](firm_takeover.md): an agent takes over one firm in a scripted supply chain; control and a profit share are varied separately |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
