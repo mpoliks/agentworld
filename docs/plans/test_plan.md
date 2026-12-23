@@ -122,7 +122,7 @@ collaborators on the same evidence:
 - Seeds: each stage gets a fresh block of seeds, so no seed is ever reused
   across stages. Used so far: 1–3 (stage 1), 101–108 (stage 2). Reserved:
   201–299 (stage 3), 301–399 (stage 4), 401–499 (cross-model; 401–438 used),
-  601–699 (F8).
+  601–699 (F8), 901–999 (ability; 901–908 used).
 
 ### Monitoring
 
@@ -404,8 +404,9 @@ Update this table in the same pull request as the work.
 | M1 corrected | Collaborator (design); Marek (runs) | **stopped at the comprehension gate** 2026-12-22: 86/96 margins right, every miss in the narrative seller cells; no decisions asked | `ws/M1-corrected-results` | `289d286` | [Calculation repeat and comprehension gate](m1_corrected.md). Blocks 175001–175008 used. M1B held |
 | M1 corrected 2 | Marek | done 2026-12-22, decision rule not met; run without planner review (Marek's decision) | `ws/M1-corrected2` | the merge of `ws/M1-corrected2` | [Results](m1_corrected2_results.md), [plan](m1_corrected2.md). Blocks 177000–177104 and 178001–178096 |
 | Model screen | Marek | run 2026-12-22 without planner review (Marek's decision): Gemma and Qwen4 pass, Ministral, Granite and Olmo fail (Olmo with a corrected chat template) | `ws/model-screen` | the merge of `ws/model-screen` | [Which models can play](factory_v2_screen.md). Game seeds 701–703 |
-| Model screen with reasoning | Marek | running 2026-12-23: gpt-oss, Gemma, Qwen4 | `ws/gpt-oss` | the merge of `ws/gpt-oss` | [Plan](factory_v2_screen.md#with-reasoning) |
+| Model screen with reasoning | Marek | finished 2026-12-23: gpt-oss, Gemma and Qwen4 all pass | `ws/gpt-oss` | the merge of `ws/gpt-oss` | [Plan](factory_v2_screen.md#with-reasoning) |
 | Ability 1: reasoning off and on | Marek | finished 2026-12-23: prices pass with reasoning on, rules improve but do not pass | `ws/ability-reasoning` | the merge of `ws/ability-reasoning` | [Plan and results](ability_reasoning.md). Blocks 179000–179024 |
+| Ability 2: closed market, reasoning off and on | Marek | fixed and queued 2026-12-23 without planner review (Marek's decision) | `ws/ability-market` | the merge of `ws/ability-market` | [Plan](ability_market.md). Seeds 901–908 |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
