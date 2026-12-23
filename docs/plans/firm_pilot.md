@@ -77,3 +77,7 @@ compression, not from the lab.
 ```bash
 .venv/bin/python -m scripts.swarm.firms.panel --run gemma4 granite42 nanbeige43 --operator-approved
 ```
+
+**Second batch, fixed 2026-12-23 before any of their answers:** Nemotron 3 Nano 30B-A3B (NVIDIA), GLM-4.7-Flash (Z.ai), ERNIE 4.5 21B-A3B Thinking (Baidu),
+Apriel 1.6 15B Thinker (ServiceNow), Ministral 3 14B Reasoning (Mistral), Ling 3.0 tiny (inclusionAI) and Olmo 3 7B Think (Ai2). Same questions, marks and cap.
+All are 4-bit files pinned in `scripts/open_models.py`. A model that will not load here is reported as not tested, not as failing.

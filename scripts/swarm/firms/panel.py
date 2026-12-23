@@ -16,7 +16,17 @@ from scripts.swarm.firms import pilot, pilot2
 
 OUT = ROOT / ".agentworld/runs/firms/panel"
 SOURCES = (*pilot.SOURCES, "scripts/open_models.py")
-PANEL = {name: (name, "medium") for name in ("gemma4", "granite42", "nanbeige43")}
+FIRST = ("gemma4", "granite42", "nanbeige43")
+MORE = (
+    "nemotron3",
+    "glm47flash",
+    "ernie45",
+    "apriel16",
+    "ministral3think",
+    "ling3tiny",
+    "olmo3think",
+)
+PANEL = {name: (name, "medium") for name in (*FIRST, *MORE)}
 
 
 def check(name):
