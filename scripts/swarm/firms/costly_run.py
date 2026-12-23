@@ -23,7 +23,7 @@ from scripts.swarm.firms.society import WHO
 OUT = ROOT / ".agentworld/runs/firms/costly"
 SOURCES = ("docs/plans/firm_thinking.md", "scripts/swarm/firms")
 CAP, DAYS, LIMIT = 5.0, 15, 10000
-FIVE = ("gemma4", "qwen4", "inkling2mini", "nemotron35", "solarmini")
+FIVE = ("gemma4", "qwen4", "inkling2mini", "gptoss120b", "solarmini")
 ARMS = {  # each adds one thing to the one before
     "before": {},
     "shared": {"pool": True},

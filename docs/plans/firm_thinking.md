@@ -25,7 +25,8 @@ Six firms, 15 days, three games per version with different market histories and 
 | cheap | yes | yes | 0.25 |
 | dear | yes | yes | 1.00 |
 
-Then one game each with a staff of four per firm: free, cheap and dear. **Models:** Gemma 4 26B, Qwen4 35B, Inkling 2 Mini, Nemotron 3.5 Lightning and Solar Mini 4.5, at low reasoning with up to 10,000 tokens a reply.
+Then one game each with a staff of four per firm: free, cheap and dear. **Models:** Gemma 4 26B, Qwen4 35B, Inkling 2 Mini, gpt-oss-120b and Solar Mini 4.5, at low reasoning with up to 10,000 tokens a reply.
+A first launch was stopped on day 2 because Nemotron 3.5 Lightning ran past the limit on 33 of 99 turns; gpt-oss-120b took its place and all games started again.
 Spending stop: $5.
 
 ## What to look at
