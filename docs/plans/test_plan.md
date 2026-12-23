@@ -408,7 +408,7 @@ Update this table in the same pull request as the work.
 | Ability 1: reasoning off and on | Marek | finished 2026-12-23: prices pass with reasoning on, rules improve but do not pass | `ws/ability-reasoning` | the merge of `ws/ability-reasoning` | [Plan and results](ability_reasoning.md). Blocks 179000–179024 |
 | Ability 2: closed market, reasoning off and on | Marek | fixed and queued 2026-12-23 without planner review (Marek's decision) | `ws/ability-market` | the merge of `ws/ability-market` | [Plan](ability_market.md). Seeds 901–908 |
 | Factory baselines | Marek | done 2026-12-23, exploratory, CPU only: random play keeps production going; stage 3 Gemma does not beat it | `ws/baselines` | the merge of `ws/baselines` | [Design and results](factory_v2_baselines.md). Seeds 2001–2200; 201–232 for comparison |
-| P1 | Roberto | CPU fixtures only, review requested | `ws/P1-parallel` | d1db0c3 base | [Parallel games](p1_parallel.md), issue 17 |
+| P1 | Roberto | CPU fixtures only, review requested | `ws/P1-parallel` | d1db0c3 base | [Parallel games](p1_parallel.md), [speed test](p1_speed.md), issue 17 |
 | Definitions of random | Marek | done 2026-12-23, exploratory, CPU only: production continues under all ten; Gemma scores about the same as its own mix of moves with random details | `ws/random-sensitivity` | the merge of `ws/random-sensitivity` | [Design and results](factory_v2_random.md). Seeds 2001–2200; 201–232 for comparison |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
