@@ -179,8 +179,8 @@ def tidy(content, schema):
 class Asker:
     """Sends requests and keeps every reply, so that a stopped run picks up where it was."""
 
-    def __init__(self, name, ledger, folder=None, url=URL, wait=2.0):
-        self.name, self.host, self.ledger, self.url, self.wait = name, PANEL[name], ledger, url, wait
+    def __init__(self, name, ledger, folder=None, url=URL, wait=2.0, host=None):
+        self.name, self.host, self.ledger, self.url, self.wait = name, host or PANEL[name], ledger, url, wait
         self.path = (folder or OUT / name) / "replies.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lock, self.kept, self.dead = threading.Lock(), {}, None
