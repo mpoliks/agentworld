@@ -404,6 +404,7 @@ Update this table in the same pull request as the work.
 | M1 corrected | Collaborator (design); Marek (runs) | **stopped at the comprehension gate** 2026-12-22: 86/96 margins right, every miss in the narrative seller cells; no decisions asked | `ws/M1-corrected-results` | `289d286` | [Calculation repeat and comprehension gate](m1_corrected.md). Blocks 175001–175008 used. M1B held |
 | M1 corrected 2 | Marek | done 2026-12-22, decision rule not met; run without planner review (Marek's decision) | `ws/M1-corrected2` | the merge of `ws/M1-corrected2` | [Results](m1_corrected2_results.md), [plan](m1_corrected2.md). Blocks 177000–177104 and 178001–178096 |
 | Model screen | Marek | run 2026-12-22 without planner review (Marek's decision): Gemma and Qwen4 pass, Ministral and Granite fail, Olmo to be rerun after a template fix | `ws/model-screen` | the merge of `ws/model-screen` | [Which models can play](factory_v2_screen.md). Game seeds 701–703 |
+| Ability 1: reasoning off and on | Marek | fixed and queued 2026-12-22 without planner review (Marek's decision) | `ws/ability-reasoning` | the merge of `ws/ability-reasoning` | [Plan](ability_reasoning.md). Blocks 179000–179024 |
 | U2 | Marek | not started | | | |
 | U3 | Collaborator | not started | | | |
 | U4 | Collaborator | not started | | | |
