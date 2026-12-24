@@ -14,6 +14,17 @@ remain open in the full Tensorbook suite (H3).
 **2026-12-22 update:** Stages 3–5, F5 (Granite) and M1 are complete. Results are linked
 from the tracker (§6). No GPU batch is queued.
 
+**2026-12-24 update: hosted models, and nobody waits for a review.** Agent studies now run on hosted models through OpenRouter ([findings and setup](firm_findings.md)), so either collaborator can launch them. For these studies, this
+replaces the GPU handoff and the review rule in §1:
+
+- **Merge your own pull request** when its tests pass. Reviews are welcome and can come afterwards.
+- **Still required:** the plan is merged before the first paid study game, and is not changed after results are seen. Exploratory work is labelled so.
+- **Each run has one owner, its own block of histories, its own folder and its own spending stop.** Publish scores in `outputs/`, never keys. Transcripts stay out of the repo.
+- **Finished modules are not edited while a study that uses them is running.** Add a new module instead.
+- **Ask first** only for renting a GPU, spending past a plan's stop, or changing a fixed plan.
+
+Market histories used by the firm economies: 1 to 3 (exploratory), 101 to 118 and 199 (staff test), 203 to 244 (its repeat). **Reserved for Roberto's own firm studies: 1000 to 1999.**
+
 ---
 
 ## 1. Working in sync

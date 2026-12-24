@@ -26,7 +26,7 @@
 
 ## Next: does a staff of four run a firm better than one agent?
 
-Same total thinking for both, handed out without an auction; a stronger supplier seat; about ten games of each; the measure and pass mark fixed before any game is played. Not started.
+[The plan is fixed](firm_teams.md): 18 mirrored pairs of games, then an independent repeat on 42 new pairs. Same model and same thinking for both sides.
 
 ## Run these yourself
 

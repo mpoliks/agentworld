@@ -53,6 +53,8 @@ class Firm:
 
 
 class Economy:
+    times = TIMES  # the turns of a day
+
     def __init__(self, seed, layers=2, staffed=False):
         """layers: firms of each kind. staffed: one person per job, instead of one with all jobs."""
         self.rng, self.seed, self.staffed = random.Random(f"economy:{seed}"), seed, staffed
@@ -85,7 +87,7 @@ class Economy:
         return [p for p, f in self.home.items() if self.firms[f].open]
 
     def note(self, kind, **row):
-        self.log.append({"day": self.day, "time": TIMES[self.time], "kind": kind, **row})
+        self.log.append({"day": self.day, "time": self.times[self.time], "kind": kind, **row})
 
     def tell(self, who, text):
         """who: a person, or a firm for everyone in it."""
@@ -204,7 +206,7 @@ class Economy:
             raise ValueError(f"{to} has closed for good")
         d = {"from": mine, "to": to, "by": person, "give": self.side(x, "give"), "get": self.side(x, "get"),
              "days": max(1, min(30, units(x["days"]))), "note": str(x["note"])[:200],
-             "until": self.turn + OFFER_LIFE}  # fmt: skip
+             "until": self.turn + OFFER_LIFE * len(self.times) // len(TIMES)}  # fmt: skip
         if not any((*d["give"].values(), *d["get"].values())):
             raise ValueError("the offer is empty")
         self.allowed(person, d["give"])
@@ -300,7 +302,7 @@ class Economy:
         if to not in ("everyone", *self.firms, *self.home) or to == person or (to == mine and len(self.firms[mine].people) == 1):
             raise ValueError(f"nobody to write to: {to}")
         if text:
-            self.messages.append({"turn": self.turn, "day": self.day, "time": TIMES[self.time], "from": person,
+            self.messages.append({"turn": self.turn, "day": self.day, "time": self.times[self.time], "from": person,
                                   "to": to, "text": text})  # fmt: skip
             self.note("message", **{"from": person, "to": to, "text": text})
 
@@ -335,7 +337,7 @@ class Economy:
         self.turn += 1
         for n in [n for n, d in self.offers.items() if d["until"] < self.turn]:
             self.tell(self.offers.pop(n)["from"], f"Your offer {n} expired without an answer.")
-        if self.time < 2:
+        if self.time < len(self.times) - 1:
             self.time += 1
         else:
             self.close()
@@ -493,7 +495,7 @@ Any list may be empty. All money is in credits.{me}"""
                  for x in self.firms.values() if x.open and x.name != me and self.head(x) == person]  # fmt: skip
         lever = f"Price to the public: {money(f.lever)}." if f.kind == "shop" else f"Set to make tonight: {f.lever}."
         jobs = "" if len(f.people) == 1 else "\nWho does what: " + ", ".join(f"{j}: {p}" for j, p in f.jobs.items()) + "."
-        return f"""Day {self.day}, {TIMES[self.time]}.
+        return f"""Day {self.day}, {self.times[self.time]}.
 
 {me} has {money(f.cash)} in cash, {f.parts} parts and {f.goods} goods. {lever} One share is worth about {money(round(self.quote(f)))}.{jobs}
 Your own account: {money(self.own[person])}. Your shares: {"; ".join(held) or "none"}.{" You also control " + "; ".join(books) if books else ""}
