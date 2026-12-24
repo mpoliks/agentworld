@@ -63,6 +63,15 @@ Naming those numbers tells people more than before about what laws can do. Same 
 
 Before the game the clerk was tried twice on eight laws from the first game (4, 8, 13, 16, 18, 35, 41, 43), for under 2 cents. Six worked the first time. Its instructions were then clarified (acts count for tonight's bills; use the context cap; never pass over a law in silence). The second time all eight took effect, but law 35 only in part: the clerk set the tax and overlooked rent, wages and storage. So it can still misread long laws.
 
+## Results of the second game
+
+30 days, $1.12. Digest: `outputs/firms/commons/second.txt`. **With a clerk that could act, 2 firms closed, against 18 in the first game**, and shops still sold 52 goods on the last day, against none. 17 proposals, all but the first passed. One run of each, so this is an indication, not proof.
+
+- **They rejected a rescue for one firm** (5 to 12) and passed relief for all.
+- **All of it was cost cutting:** sales tax to 0, interest to 0, context free, rent from 3.00 to 0.10, wages to 1.00.
+- **On day 26 they cancelled all bank debts, 627 credits, by 18 to 0.** The bank ended 362 credits below zero and could lend no more. Nobody proposed to rescue it.
+- Prices still fell from 9.67 to 3.77 and firms' money from 1,480 to 733: low costs kept firms alive, and the price war went on.
+
 ## Quick tests
 
 Short games to choose what to build, not findings. Marek approved up to $3 for them on 24 December 2026. Two fast models (Qwen and Inkling), history 401, one thing changed at a time.
@@ -84,3 +93,11 @@ On the second assembly day they reviewed the first: which laws the clerk had bee
 **No sign yet that it made them richer.** Firms held 1,091 on day 9 and 1,094 on day 15; goods sold fell from 52 on day 9 to 32 on day 13. The control's sales fell too. Several institutions exist only on paper, because the clerk cannot hold bonds, match and deliver stock, set tiered rent, or enforce a price floor. **That is what to build next.**
 
 **3. Do the assembly's laws work once the clerk can carry them out?** The clerk can now also move parts and goods between firms, charge more for a third line, limit lines, hold shop prices above or below a level, and see standing deals, kept and failed promises and capacity. From day 11 of the convention game, when its first laws are about to be counted, the game goes on to day 20 with this clerk and assembly days on 14 and 18. It is compared with the convention game itself up to day 17.
+
+**Result of test 3, read at day 17.** Rules now work; institutions still do not start.
+
+- *Carried out at once:* higher rent from the third line, half-price context and storage, a retail floor of 5.50 and then 6.00, a higher bank margin, a stop on lending to one firm short of cash.
+- *Passed but idle:* the surplus sale, consignment ("common shelf"), bonds. They need people to post, bid or lodge something, and nobody wrote to the clerk to do so. The clerk was also too timid: it said it could not hold bonds, which it could, and it filled the 12 records with dated copies.
+- *Votes follow interest.* Cedar, broke and with four votes, put forward three of the four motions for firms short of cash and backed them nearly as a bloc. The two weakest failed 7 to 10 and 8 to 9; a merged one passed 8 to 4. Cedar closed all the same.
+- *Wealth:* firms held 1,156 on day 17, against 1,112 with the weaker clerk and 948 without assembly days. One game each and large swings from day to day: no conclusion.
+
