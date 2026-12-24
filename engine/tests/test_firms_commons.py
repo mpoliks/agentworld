@@ -234,3 +234,12 @@ def test_a_game_can_go_on_from_a_saved_day(tmp_path, monkeypatch):
     lr.play(again, model, 6, dict.fromkeys(lr.MODELS, ask), workers=1)
     again.audit()
     assert again.day == 7
+
+
+def test_quick_variants_differ_only_in_what_they_should():
+    a, b, c = (run.setup(n)[0] for n in ("list", "nolist", "assembly"))
+    assert "votes_by_firm." in a.rules("Dune 1") and "votes_by_firm" not in b.rules("Dune 1") and "THE ASSEMBLY" not in b.rules("Dune 1") + b.view("Dune 1")
+    c.act("Dune 1", {"speeches": [{"text": "Friends, listen."}]})
+    b.act("Dune 1", {"speeches": [{"text": "Friends, listen."}]})
+    assert "Dune 1: Friends, listen." in c.view("Birch boss") and "speeches" in c.schema("Dune 1")["properties"] and not b.speeches
+    assert a.view("Dune 1") == b.view("Dune 1")

@@ -62,3 +62,9 @@ Changed, and nothing else: laws can now set rent, storage, wages, the opening fe
 Naming those numbers tells people more than before about what laws can do. Same history, seats, models and spending stop: 30 days, $1.50. Marek approved it on 24 December 2026.
 
 Before the game the clerk was tried twice on eight laws from the first game (4, 8, 13, 16, 18, 35, 41, 43), for under 2 cents. Six worked the first time. Its instructions were then clarified (acts count for tonight's bills; use the context cap; never pass over a law in silence). The second time all eight took effect, but law 35 only in part: the clerk set the tax and overlooked rent, wages and storage. So it can still misread long laws.
+
+## Quick tests
+
+Short games to choose what to build, not findings. Marek approved up to $3 for them on 24 December 2026. Two fast models (Qwen and Inkling), history 401, one thing changed at a time.
+
+**1. Does the list of numbers make them only adjust numbers?** Halfway through the second game nearly every law moved a rate or a charge. Three games of 12 days, side by side: *list* (as now), *nolist* (the clerk's powers in general words), *assembly* (as nolist, plus a floor where everyone speaks to everyone, free to read). We compare the share of laws that only move a listed number with those that set up something: a fund, an office, a claim, a duty, a procedure.

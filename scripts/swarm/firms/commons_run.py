@@ -24,6 +24,8 @@ from scripts.swarm.firms.economy import thing
 
 OUT = ROOT / ".agentworld/runs/firms/commons2"  # the first game, with a weaker clerk, is in commons
 SOURCES = ("docs/plans/firm_commons.md", "scripts/swarm/firms")
+QUICK, BUDGET = ROOT / ".agentworld/runs/firms/commons-quick", 3.0  # short tests with the two fast models, dollars for all of them
+VARIANTS = {"list": {}, "nolist": {"listed": False}, "assembly": {"listed": False, "assembly": True}}
 CAP, DAYS = 1.5, 30  # dollars and days for the first part; going on needs a decision
 TEXT, WHOLE = {"type": "string"}, {"type": "integer"}
 WORK = thing(
@@ -64,6 +66,10 @@ def clerk(ask):
 
 def setup(name):
     w = Commons(401, lr.STAFFED)
+    if name in VARIANTS:
+        for k, v in VARIANTS[name].items():
+            setattr(w, k, v)
+        return w, {f: ("qwen4", "inkling2mini")[k] for f, k in zip(w.firms, (0, 1, 0, 1, 1, 0, 0, 0, 1), strict=True)}
     return w, {f: lr.MODELS[(i // 3 + 2 * (i % 3)) % 3] for i, f in enumerate(w.firms)}
 
 
@@ -99,7 +105,7 @@ def digest(g):
                  f"{a['to'] if a['to'] in ('mint', 'treasury', 'public', 'bank') else 'firm or person'}"] += 1  # fmt: skip
         elif r["kind"] in ("unable", "act_refused"):
             unable[(r["kind"], (r.get("reason") or r.get("why"))[:160])] += 1
-        elif r["kind"] in ("agreement", "ruling", "default"):
+        elif r["kind"] in ("agreement", "ruling", "default", "speech"):
             out.append(f"d{r['day']} {r['kind']} {json.dumps({k: v for k, v in r.items() if k not in ('day', 'time', 'kind')})[:200]}")
     out.append("ACTS " + "; ".join(f"law {n} {do} {what} x{c}" for (n, do, what), c in acts.items()))
     out += [f"{k} x{c}: {why}" for (k, why), c in unable.most_common(8)]
@@ -156,6 +162,7 @@ def report(g):
 
 
 def main():
+    global OUT, CAP
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
     for flag in ("--run", "--report", "--digest"):
@@ -164,7 +171,10 @@ def main():
     parser.add_argument("--start", help="GAME:DAY, a saved day of another game")
     parser.add_argument("--days", type=int, default=DAYS)
     parser.add_argument("--spend-approved", action="store_true")
+    parser.add_argument("--quick", action="store_true", help=f"short tests: {', '.join(VARIANTS)}")
     args = parser.parse_args()
+    if args.quick:
+        OUT, CAP = QUICK, BUDGET
     if args.report:
         print(json.dumps(report(json.loads((OUT / args.name / "game.json").read_text())), indent=1))
     elif args.digest:

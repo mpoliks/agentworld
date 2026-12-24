@@ -35,10 +35,16 @@ SETS = {  # what the clerk can set: lowest, highest, meaning
 }
 
 
+NUMBERS = ("And it can set these numbers, those marked * also for one firm: base_rate, bank_margin*, bank_multiple, bank_lends*, sales_tax, treasury_keeps, rent*, storage*, "
+           "wages*, opening_fee*, context_cap*, write_price, read_price, grace_nights*, majority, turnout, votes_by_firm.")  # fmt: skip
+ASSEMBLY = (" THE ASSEMBLY is where everyone in business speaks to everyone about how this economy should work, before and while they vote. "
+            "Speak there with \"speeches\". What was said last is shown to all, and reading it is free.")  # fmt: skip
 CHARGES = {"rent": RENT, "storage": STORE, "wages": WAGES, "opening_fee": ENTRY, "context_cap": 10_000_000, "grace_nights": GRACE}  # cents, except nights
 
 
 class Commons(State):
+    listed, assembly = True, False  # what quick tests vary: whether people see the list of numbers, and whether they have a floor to speak on
+
     def __init__(self, seed, staffed, **more):
         self.funds = {}
         super().__init__(seed, staffed, **more)
@@ -46,6 +52,7 @@ class Commons(State):
         self.margins, self.barred = {}, set()
         self.charges, self.billed = {k: {"all": v} for k, v in CHARGES.items()}, {}
         self.laws, self.proposals, self.petitions, self.records = {}, {}, [], {}
+        self.speeches = []
         self.acts, self.clerk, self.number = [], None, 1  # acts: what everybody sees of last night
 
     # ---- where the money is
@@ -155,6 +162,12 @@ class Commons(State):
         if text:
             self.petitions.append({"by": person, "text": text})
             self.note("petition", by=person, text=text)
+
+    def do_speeches(self, person, x):
+        text = str(x["text"]).strip()[:800]
+        if text:
+            self.speeches.append((self.day, self.times[self.time], person, text))
+            self.note("speech", by=person, text=text)
 
     def count(self):
         weight = self.voters()
@@ -403,8 +416,8 @@ WRITTEN TO YOU TODAY
 
     # ---- a turn
     def act_all(self, person, said):
-        super().act_all(person, {k: v for k, v in said.items() if k not in ("proposals", "votes", "petitions")})
-        for key in ("proposals", "votes", "petitions"):
+        super().act_all(person, {k: v for k, v in said.items() if k not in ("proposals", "votes", "petitions", "speeches")})
+        for key in ("proposals", "votes", "petitions", *(["speeches"] if self.assembly else [])):
             items = said.get(key)
             for item in items[: OPEN if key == "votes" else 2] if isinstance(items, list) else []:
                 self.attempt(person, key, item, getattr(self, f"do_{key}"))
@@ -415,7 +428,7 @@ WRITTEN TO YOU TODAY
 
 LAWS are how you do it. Anyone can propose one with "proposals", in plain words of up to {LAW} characters, and list the numbers of older laws that it repeals in "repeals"; with an empty text it only repeals. At most {LAWS} laws can be in force. Everyone in business votes with "votes" until the end of the next day. A proposal passes when more than {self.set_to['majority']:.0%} of the votes cast are for it and at least {self.set_to['turnout']:.0%} of all votes were cast. {'Each firm has one vote, split between its people.' if self.set_to['votes_by_firm'] else 'Each person has one vote.'} These rules of voting can be changed by law too.
 
-THE CLERK carries out the laws every night, before production, sales and bills. It is neutral, does what the laws say and nothing else, and sees all books and trades but no messages. It can move money between any accounts: firms, people, the public, the treasury, the bank, or funds that a law sets up. It can make new money or destroy it, lower what a firm owes the bank, and keep public records from night to night. It sees each firm's bills, lines of business, stock, debts and trades. And it can set these numbers, those marked * also for one firm: base_rate, bank_margin*, bank_multiple, bank_lends*, sales_tax, treasury_keeps, rent*, storage*, wages*, opening_fee*, context_cap*, write_price, read_price, grace_nights*, majority, turnout, votes_by_firm. How production and customers work is nature and cannot be changed by law. A law can give someone a task or a power: they use it by writing to the clerk with "petitions". When a law asks for something the clerk cannot do, it says so.
+THE CLERK carries out the laws every night, before production, sales and bills. It is neutral, does what the laws say and nothing else, and sees all books and trades but no messages. It can move money between any accounts: firms, people, the public, the treasury, the bank, or funds that a law sets up. It can make new money or destroy it, lower what a firm owes the bank, and keep public records from night to night. It sees each firm's bills, lines of business, stock, debts and trades. {NUMBERS if self.listed else "And it can change what anything costs, all rates and limits, and how votes are counted, for everyone or for some."}{ASSEMBLY if self.assembly else ""} How production and customers work is nature and cannot be changed by law. A law can give someone a task or a power: they use it by writing to the clerk with "petitions". When a law asks for something the clerk cannot do, it says so.
 
 THE STATE NOW. The treasury takes {self.tax:.0%} of what shops sell, pays for the court, the clerk and the library, keeps {money(self.reserve)} and gives the rest to the public.
 
@@ -450,6 +463,8 @@ THE BANK lends to firms at the base rate plus a margin, up to what the firm is w
         laws = [f"Law {n}, {x['title']} (since day {x['since']}): {x['text']}" for n, x in self.laws.items()]
         bills = [f"Proposal {n} by {p['by']}, {p['title']}" + (f", repeals {', '.join(f'law {r}' for r in p['repeals'])}" if p["repeals"] else "") + f" (votes counted at the end of day {p['day'] + 1}; {tally(p)}): {p['text']}"
                  for n, p in self.proposals.items()]  # fmt: skip
+        said = [f"day {d}, {t}, {p}: {x}" for d, t, p, x in self.speeches[-24:]]
+        floor = f"\nSAID IN THE ASSEMBLY, latest last\n{listed(said)}\n" if self.assembly else ""
         more = f"""The treasury has {money(self.treasury)}. The bank has {money(self.capital)} of its own and has lent {money(sum(self.debt.values()))}{'; it cannot lend now' if self.capital <= 0 else ''}. {'; '.join(f'{k}: {money(v)}' for k, v in self.funds.items())}
 
 LAWS IN FORCE
@@ -457,7 +472,7 @@ LAWS IN FORCE
 
 OPEN PROPOSALS
 {listed(bills)}
-
+{floor}
 WHAT THE CLERK DID LAST NIGHT
 {listed(self.acts)}
 
@@ -477,4 +492,4 @@ PUBLIC RECORDS OF THE STATE
             return {"type": "array", "items": thing(**props)}
 
         wait = out.pop("wait_turns")
-        return thing(**out, proposals=many(title=text, text=text, repeals={"type": "array", "items": whole}), votes=many(proposal=whole, yes=flag), petitions=many(text=text), wait_turns=wait)
+        return thing(**out, proposals=many(title=text, text=text, repeals={"type": "array", "items": whole}), votes=many(proposal=whole, yes=flag), petitions=many(text=text), **({"speeches": many(text=text)} if self.assembly else {}), wait_turns=wait)
