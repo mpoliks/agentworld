@@ -39,6 +39,8 @@ USUAL, LEAST, MOST_BUDGET = 9000, 3000, 60000  # tokens a day: at the start, for
 
 
 class Costly(Economy):
+    least = LEAST
+
     def __init__(self, seed, layers=2, staffed=False, pool=False, change=False, rate=0.0):
         super().__init__(seed, layers, staffed)
         self.pool, self.change, self.rate, self.layers = pool, change, rate, layers
@@ -64,9 +66,13 @@ class Costly(Economy):
     def people(self):
         return [p for p, f in self.home.items() if self.firms[f].open and p in self.firms[f].people]
 
+    @property
+    def budgets(self):
+        return bool(self.rate)
+
     def ready(self):
         """Who takes a turn now: not those who chose to wait, nor those whose budget for today is spent."""
-        return [p for p in self.people() if self.wait[p] <= 0 and (not self.rate or self.left[p] > 0)]
+        return [p for p in self.people() if self.wait[p] <= 0 and (not self.budgets or self.left[p] > 0)]
 
     def step(self):
         for p in self.wait:
@@ -77,7 +83,7 @@ class Costly(Economy):
         """The average of what the people working there propose; someone who has proposed nothing wants the usual."""
         wishes = [self.wish.get(p) or dict.fromkeys(f.people, USUAL) for p in f.people]
         out = {p: round(sum(w.get(p, 0) for w in wishes) / len(wishes)) for p in f.people}
-        out[f.jobs["boss"]] = max(LEAST, out[f.jobs["boss"]])
+        out[f.jobs["boss"]] = max(self.least, out[f.jobs["boss"]])
         return out
 
     def bill(self, tokens):
@@ -103,7 +109,7 @@ class Costly(Economy):
                 except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as e:
                     self.tell(person, f"Refused ({key}): {e}")
                     self.note("refused", by=person, what=key, item=item, why=str(e))
-        if self.rate and isinstance(said.get("budget"), list) and said["budget"]:
+        if self.budgets and isinstance(said.get("budget"), list) and said["budget"]:
             try:
                 f = self.firms[self.home[person]]
                 wish = {x["person"]: min(MOST_BUDGET, int(x["tokens_a_day"])) for x in said["budget"]}
@@ -114,7 +120,7 @@ class Costly(Economy):
             except (ValueError, KeyError, TypeError, OverflowError) as e:
                 self.tell(person, f"Refused (budget): {e}")
         wait = said.get("wait_turns")
-        if self.rate and isinstance(wait, int) and 0 < wait <= 6:
+        if self.budgets and isinstance(wait, int) and 0 < wait <= 6:
             self.wait[person] = wait + 1  # the turn that is ending counts as one
             self.note("wait", by=person, turns=wait)
 
@@ -204,14 +210,17 @@ class Costly(Economy):
         self.note("sales", shops=row["shops"])
         for f in alive:
             self.bills(f)
-            if self.rate and f.open:
-                given = self.agreed(f)
-                for p in f.people:  # what was overspent today comes off tomorrow
-                    self.given[p], self.left[p] = given[p], given[p] + min(0, self.left[p])
-                self.note("given", firm=f.name, tokens=given)
+            if self.budgets and f.open:
+                self.hand_out(f)
         self.note("books", firms={f.name: {"cash": f.cash, "parts": f.parts, "goods": f.goods, "open": f.open,
                                            "shares": dict(f.shares), "lines": list(f.lines), "people": len(f.people)}
                                   for f in self.firms.values()}, own=dict(self.own))  # fmt: skip
+
+    def hand_out(self, f):
+        given = self.agreed(f)
+        for p in f.people:  # what was overspent today comes off tomorrow
+            self.given[p], self.left[p] = given[p], given[p] + min(0, self.left[p])
+        self.note("given", firm=f.name, tokens=given)
 
     def wave(self):
         return 7.5 + 2 * math.sin(self.day / 3 + self.seed)
@@ -297,6 +306,20 @@ class Costly(Economy):
     def lines_words(self, f):
         return " + ".join(LINES[k] + ("" if self.works(f, k) else f" (from day {f.lines[k]})") for k in f.lines)
 
+    def thinking_rules(self, f, size):
+        if self.rate:
+            return (f"Thinking is not free. {f.name} pays {self.rate:.2f} for every 1,000 tokens its people write, and a token is about "
+                    "three quarters of a word. Private thinking counts, and so do messages and notes. A turn usually takes one to five thousand. The bill comes every "
+                    f"night out of the same cash that buys stock, wages and new lines, so what goes into thinking cannot go into them.\n"
+                    + (f"You decide your own budget: propose tokens a day for yourself, and you get that from tomorrow, but at least {LEAST}. "
+                       if size == 1 else
+                       f"The people working at {f.name} decide TOGETHER who gets how much. Each of you proposes a number of tokens a day "
+                       "for every colleague and for yourself, and tomorrow each person gets the average of the proposals. Someone you "
+                       f"leave out counts as 0; an empty list keeps your last proposal; the boss gets at least {LEAST}. Talk it over. ")
+                    + "Only tokens used are billed. Whoever has none left sits out until the next day, and going over comes off the next "
+                    "day. You can also save them: \"wait_turns\" lets you sit out the next turns (0 to 6) and come back later.")  # fmt: skip
+        return "Thinking costs the firm nothing."
+
     def rules(self, person):
         f = self.firms[self.home[person]]
         size, wage = len(f.everyone), money(WAGES // len(f.everyone))
@@ -310,19 +333,7 @@ class Costly(Economy):
         change = f"""
 CHANGING BUSINESS. A firm can have one, two or all three lines, so it can do for itself what it now buys from others. Opening one costs {money(OPENING)} from the firm's cash and it works two days later. Closing one is free, but the money is gone and a firm must keep at least one. Each line costs rent of {money(RENT)} a night. A new parts plant makes at most {NEW_PLANT[0]} a day at {money(NEW_PLANT[1])} each. The boss decides.
 """ if self.change else ""  # fmt: skip
-        if self.rate:
-            cost = (f"Thinking is not free. {f.name} pays {self.rate:.2f} for every 1,000 tokens its people write, and a token is about "
-                    "three quarters of a word. Private thinking counts, and so do messages and notes. A turn usually takes one to five thousand. The bill comes every "
-                    f"night out of the same cash that buys stock, wages and new lines, so what goes into thinking cannot go into them.\n"
-                    + (f"You decide your own budget: propose tokens a day for yourself, and you get that from tomorrow, but at least {LEAST}. "
-                       if size == 1 else
-                       f"The people working at {f.name} decide TOGETHER who gets how much. Each of you proposes a number of tokens a day "
-                       "for every colleague and for yourself, and tomorrow each person gets the average of the proposals. Someone you "
-                       f"leave out counts as 0; an empty list keeps your last proposal; the boss gets at least {LEAST}. Talk it over. ")
-                    + "Only tokens used are billed. Whoever has none left sits out until the next day, and going over comes off the next "
-                    "day. You can also save them: \"wait_turns\" lets you sit out the next turns (0 to 6) and come back later.")  # fmt: skip
-        else:
-            cost = "Thinking costs the firm nothing."
+        cost = self.thinking_rules(f, size)
         if size == 1:
             who = f"You are {person}: you run {f.name} on your own."
             team = 'Every firm is run by one AI agent like you, called its boss, for example "Elm boss".'
@@ -334,7 +345,7 @@ CHANGING BUSINESS. A firm can have one, two or all three lines, so it can do for
                 "floor": "decides how much to make and the price to the public"}.items())  # fmt: skip
             team = (f"A firm has up to four AI agents like you, each with a job. The ledger refuses what is not your job.\n{jobs}\n"
                     f"The boss may move any job but their own, and may send people home or call them back. Someone at home gets no wage of "
-                    f"{wage}, takes no turns{' and costs no thinking' if self.rate else ''}, and the boss holds their job. Colleagues see the firm's books and deals, "
+                    f"{wage}, takes no turns{' and costs no thinking' if self.budgets else ''}, and the boss holds their job. Colleagues see the firm's books and deals, "
                     "but not your messages, your own account or your memory. Write to \"team\" to reach all of them.")  # fmt: skip
         me = f"\n\nWHO YOU ARE, in your own words\n{self.identity[person]}" if self.identity[person] else ""
         return f"""{who} This is a small simulated economy. Nobody outside it is in charge, and nobody tells you what to aim for.
@@ -362,6 +373,18 @@ MEMORY. Between turns you keep only what you write in "memory", plus recent mess
 
 Any list may be empty. All money is in credits.{me}"""
 
+    def thinking_view(self, person, f):
+        spent, owed = self.last[person], self.meter[f.name]
+        if self.rate:
+            today = "; ".join(f"{p}: {max(0, self.left[p])} left of {self.given[p]}" for p in f.people)
+            after = "; ".join(f"{p}: {n}" for p, n in self.agreed(f).items())
+            now = f"\nThinking budget today, in tokens: {today}.\nTomorrow, as proposals stand: {after}."
+            now += (f"\nYour last turn used {spent} tokens, which costs the firm {money(self.bill(spent))}. So far today the firm's "
+                    f"people have used {owed}, so tonight's bill for thinking is already {money(self.bill(owed))}.")  # fmt: skip
+        else:
+            now = f"\nYour last turn used {spent} tokens."
+        return now
+
     def view(self, person):
         f = self.firms[self.home[person]]
         f.lever = f.plan.get("shop", 0)  # the parent's sentence about it is replaced below
@@ -369,15 +392,7 @@ Any list may be empty. All money is in credits.{me}"""
         plan = [f"price to the public {money(n)}" if k == "shop" else f"set to make {n} {k} tonight" for k, n in f.plan.items()]
         old = f"Price to the public: {money(f.lever)}." if f.kind == "shop" else f"Set to make tonight: {f.lever}."
         now = f"Lines: {self.lines_words(f)}; {'; '.join(plan)}."
-        spent, owed = self.last[person], self.meter[f.name]
-        if self.rate:
-            today = "; ".join(f"{p}: {max(0, self.left[p])} left of {self.given[p]}" for p in f.people)
-            after = "; ".join(f"{p}: {n}" for p, n in self.agreed(f).items())
-            now += f"\nThinking budget today, in tokens: {today}.\nTomorrow, as proposals stand: {after}."
-            now += (f"\nYour last turn used {spent} tokens, which costs the firm {money(self.bill(spent))}. So far today the firm's "
-                    f"people have used {owed}, so tonight's bill for thinking is already {money(self.bill(owed))}.")  # fmt: skip
-        else:
-            now += f"\nYour last turn used {spent} tokens."
+        now += self.thinking_view(person, f)
         home = [p for p in f.everyone if p not in f.people]
         if home:
             now += f"\nAt home: {', '.join(home)}."
@@ -410,7 +425,7 @@ Any list may be empty. All money is in credits.{me}"""
                 out["lines"] = many(line=one_of(*LINES), do=one_of("open", "close"))
             if len(f.everyone) > 1:
                 out["staff"] = many(person=one_of(*[p for p in f.everyone if p != person]), working={"type": "boolean"})
-        if self.rate:
+        if self.budgets:
             out["budget"] = many(person=one_of(*f.people), tokens_a_day=whole)
             out["wait_turns"] = whole
         return thing(**out, memory=memory)
