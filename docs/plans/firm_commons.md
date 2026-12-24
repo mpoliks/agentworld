@@ -1,6 +1,6 @@
 # An economy that makes its own laws
 
-**Status: exploratory. The first game is finished (results at the end). It mostly tested our clerk, not their democracy. A second game, with a clerk that has real powers, is built and waits for a decision to spend.**
+**Status: exploratory. The first game is finished (results at the end). It mostly tested our clerk, not their democracy. A second game, with a clerk that has real powers, is planned below; its plan was fixed before it started.**
 
 ## Why
 
@@ -59,4 +59,6 @@ History 401, same seats and models. **30 days, with a spending stop of $1.50.** 
 
 Changed, and nothing else: laws can now set rent, storage, wages, the opening fee, a cap on context charges, the prices of writing and reading, and how many unpaid nights close a firm, for all or (where it makes sense) for one firm. Debts can be lowered. The clerk sees every firm's bills, lines and context use, and is told that a record changes nothing. People are told exactly which numbers can be set. The limit is 40 laws, it is stated, and a proposal over it is refused before the vote; one proposal can repeal several laws. How production and customers work stays out of reach.
 
-Naming those numbers tells people more than before about what laws can do. Same history, seats, models and spending stop: 30 days, $1.50. First the clerk is tried on the laws that failed in the first game, for about a cent.
+Naming those numbers tells people more than before about what laws can do. Same history, seats, models and spending stop: 30 days, $1.50. Marek approved it on 24 December 2026.
+
+Before the game the clerk was tried twice on eight laws from the first game (4, 8, 13, 16, 18, 35, 41, 43), for under 2 cents. Six worked the first time. Its instructions were then clarified (acts count for tonight's bills; use the context cap; never pass over a law in silence). The second time all eight took effect, but law 35 only in part: the clerk set the tax and overlooked rent, wages and storage. So it can still misread long laws.
