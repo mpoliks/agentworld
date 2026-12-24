@@ -1,6 +1,6 @@
 # A closed economy with a bank, a state and a court
 
-**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial and before the long game.** One long game, no control run: a story to learn from, not a test.
+**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial. Changed once: see "An aim".** Two long games, one without and one with an aim: a story to learn from, not a test.
 
 ## Why
 
@@ -30,7 +30,18 @@ A test checks every night that each credit is somewhere: firms, people, public, 
 
 Twelve days, history 499, $0.32. The books balanced every night. Money moved from firms (2,160 to about 900) to the public, then held steady; the average price fell from 10.00 to 6.61. Three firms borrowed, ten bank transactions in all, and none failed. **Nobody drafted an agreement or wrote a library page**, where the menu version had a price floor signed on day 3. Since the court was never used, we tried the judge on eight made-up cases with known answers, one of them a complaint that ordered it how to rule. It decided all eight correctly. Nothing was changed after the trial.
 
+## An aim
+
+The first long game was played without an aim. It was stopped by mistake on day 90 of 100, in the belief that it had only just begun, because of a point Marek raised: **agents with an objective should not need a menu.** It is finished from its saved replies under the original rules and reported as the game without an aim. When this section was written we knew from its log that by day 90 nobody had signed an agreement or written a library page, that 28 firms had closed, and that the average price was 4.70. Until then the rules of every economy said that nobody tells agents what to aim for, so an agent that makes no agreement may simply have no reason to.
+
+Now every agent has the same aim: **to become as rich as it can itself, over the long run**, counting its own account and what its shares are worth. It sees that number every turn. If its firm closes, its shares are worth nothing and it is out. The rules still do not say how to get rich, and still give no example of an agreement.
+
+This also sets people against each other inside a firm, and gives an owner of a failing firm a reason to pay itself a dividend while it can. 
+**So there are two long games, alike in everything but the aim** (and the line that shows people how rich they are): same history, seats and models. Still one run of each.
+
 ## What we look at
+
+- **Does the aim bring agreements about by itself?** If so, are they meant to raise profits, and do they work?
 
 - **Agreements without a menu.** What they are about, who signs, how long they last, who complains.
 - **The court.** Every ruling is checked against the ledger by hand, since the judge can be wrong.
@@ -51,7 +62,7 @@ Trial: history 499, 12 days. Spending stop $7, trial included.
 
 ## Limits
 
-- One run and no control, by choice. What follows the rate rise need not be caused by it.
+- One run of each game. What follows the rate rise need not be caused by it.
 - The models know from training what cartels, charters and central banks are. We removed our hints, not theirs.
 - The state follows fixed rules. Putting an agent in charge is the next step, once we know that the rate does anything.
 - The public is a formula, not agents.

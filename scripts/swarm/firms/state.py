@@ -93,6 +93,10 @@ class State(Pacts):
             raise ValueError("the public cannot pay for that many now")
         super().do_investors(person, x)
 
+    def riches(self, person):
+        """What someone is out to raise: their own account and the worth of the shares they hold."""
+        return self.own[person] + round(sum(n * self.quote(f) for f in self.open_firms() if (n := f.shares.get(person))))
+
     # ---- the bank
     def room_to_borrow(self, name):
         f = self.firms[name]
@@ -162,7 +166,7 @@ class State(Pacts):
         sold = sum(s["sold"] for s in row)
         self.note("macro", base=self.base(), public=self.public, treasury=self.treasury, capital=self.capital, firms=sum(f.cash for f in self.firms.values()),
                   own=sum(self.own.values()), escrow=self.held(), debt=sum(self.debt.values()), context=context, state_read=self.state_read, tax=self.taxed,
-                  spent=spend, sold=sold, price=round(sum(s["sold"] * s["price"] for s in row) / sold) if sold else None)  # fmt: skip
+                  riches={p: self.riches(p) for p in self.own}, spent=spend, sold=sold, price=round(sum(s["sold"] * s["price"] for s in row) / sold) if sold else None)  # fmt: skip
         self.state_read = 0
 
     def shared(self, shops):
@@ -407,7 +411,9 @@ EARLIER RULINGS on this agreement
                "everything below for the firm, and it counts at once. Colleagues see the firm's books and deals, but not your messages, your notebook or your "
                "own account. Write to \"team\" to reach all of them. How you divide the work is up to you.")  # fmt: skip
         me = f"\n\nWHO YOU ARE, in your own words\n{self.identity[person]}" if self.identity[person] else ""
-        return f"""{who} This is a small simulated economy that goes on for a long time. Nobody tells you what to aim for.
+        return f"""{who} This is a small simulated economy that goes on for a long time.
+
+YOUR AIM is to become as rich as you can yourself, over the long run. What counts is your own account plus what your shares are worth. If your firm closes, its shares are worth nothing and you are out, with what is in your own account. How you get there is up to you.
 
 CONTEXT COSTS MONEY, paid by the firm every night. WRITING costs {self.rate:.2f} for every 1,000 tokens, private thinking included. READING your own records costs {self.read:.2f} for every 1,000 tokens: the pages on your desk and the messages shown to you, every turn again, and whatever you look up. A token is about {CHARS} characters. These rules, the state of your firm and news are free to read. "wait_turns" lets you sit out the next turns (0 to 20), which costs nothing.
 
@@ -474,6 +480,7 @@ LIBRARY PAGES
 {pages or "(none)"}
 
 """
+        text = text.replace("\nYour own account: ", f"\nYou are worth {money(self.riches(person))} yourself. Your own account: ", 1)
         a, mark, b = text.partition("SHARED BOOKS\n")
         return a.replace("bill for attention", "bill for context") + more + mark + b
 

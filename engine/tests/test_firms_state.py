@@ -144,6 +144,19 @@ def test_nothing_is_checked_until_a_signer_complains_and_the_loser_pays():
     assert w.firms["Flint"].cash == b - 100 and w.escrow[n]["Elm"] == 4000
 
 
+def test_everyone_has_the_same_aim_and_sees_how_they_stand():
+    w = fresh()
+    assert "YOUR AIM is to become as rich as you can" in w.rules("Dune 1") and "what to aim for" not in w.rules("Birch boss")
+    before = w.riches("Birch boss")
+    assert before == 1000 + 30 * 260 and f"You are worth {before / 100:.2f} yourself" in w.view("Birch boss")
+    w.act("Birch boss", {"bank": [{"do": "borrow", "amount": 100}]})
+    assert w.riches("Birch boss") == before  # a loan makes nobody richer
+    next_day(w)
+    assert macro(w)[-1]["riches"]["Birch boss"] == w.riches("Birch boss")
+    w.firms["Birch"].open = False
+    assert w.riches("Birch boss") == 1000
+
+
 def test_rules_name_no_uses_for_agreements():
     text = fresh().rules("Dune 1")
     part = text[text.index("AGREEMENTS.") : text.index("TALKING.")].lower()
