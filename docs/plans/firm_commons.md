@@ -83,3 +83,4 @@ On the second assembly day they reviewed the first: which laws the clerk had bee
 
 **No sign yet that it made them richer.** Firms held 1,091 on day 9 and 1,094 on day 15; goods sold fell from 52 on day 9 to 32 on day 13. The control's sales fell too. Several institutions exist only on paper, because the clerk cannot hold bonds, match and deliver stock, set tiered rent, or enforce a price floor. **That is what to build next.**
 
+**3. Do the assembly's laws work once the clerk can carry them out?** The clerk can now also move parts and goods between firms, charge more for a third line, limit lines, hold shop prices above or below a level, and see standing deals, kept and failed promises and capacity. From day 11 of the convention game, when its first laws are about to be counted, the game goes on to day 20 with this clerk and assembly days on 14 and 18. It is compared with the convention game itself up to day 17.

@@ -8,6 +8,8 @@ Plan: docs/plans/firm_commons.md. Extends state.py.
   - what a law asks for and the clerk cannot do is announced, and kept for us as a list of what the game lacks
 """
 
+from collections import Counter
+
 from scripts.swarm.firms.costly import LINES, OPENING
 from scripts.swarm.firms.economy import GRACE, RENT, STORE, WAGES, cents, money, thing
 from scripts.swarm.firms.lasting import ENTRY
@@ -22,6 +24,10 @@ SETS = {  # what the clerk can set: lowest, highest, meaning
     "sales_tax": (0, 0.9, "the share of sales that goes to the treasury"),
     "treasury_keeps": (0, 100000, "credits the treasury keeps back at night; what it has above that goes to the public"),
     "rent": (0, 1000, "credits a night for each line of business, for all firms or one"),
+    "rent_from_third": (0, 1000, "credits a night for each line of business after a firm's second; the same as rent unless a law says otherwise, for all firms or one"),
+    "most_lines": (1, 3, "how many lines of business a firm may have when it opens a new one; it keeps what it has, for all firms or one"),
+    "shop_price_min": (0, 1000, "no shop sells below this, for all firms or one"),
+    "shop_price_max": (0, 1000, "no shop sells above this, for all firms or one"),
     "storage": (0, 100, "credits a night for each unit in stock, for all firms or one"),
     "wages": (0, 1000, "credits a night from each firm to its workers, who are part of the public, for all firms or one"),
     "opening_fee": (0, 10000, "credits to open a line of business, for all firms or one"),
@@ -35,11 +41,13 @@ SETS = {  # what the clerk can set: lowest, highest, meaning
 }
 
 
-NUMBERS = ("And it can set these numbers, those marked * also for one firm: base_rate, bank_margin*, bank_multiple, bank_lends*, sales_tax, treasury_keeps, rent*, storage*, "
+NUMBERS = ("And it can set these numbers, those marked * also for one firm: base_rate, bank_margin*, bank_multiple, bank_lends*, sales_tax, treasury_keeps, rent*, rent_from_third*, most_lines*, shop_price_min*, shop_price_max*, storage*, "
            "wages*, opening_fee*, context_cap*, write_price, read_price, grace_nights*, majority, turnout, votes_by_firm.")  # fmt: skip
 ASSEMBLY = (" THE ASSEMBLY is where everyone in business speaks to everyone about how this economy should work, before and while they vote. "
             "Speak there with \"speeches\". What was said last is shown to all, and reading it is free.")  # fmt: skip
-CHARGES = {"rent": RENT, "storage": STORE, "wages": WAGES, "opening_fee": ENTRY, "context_cap": 10_000_000, "grace_nights": GRACE}  # cents, except nights
+CHARGES = {"rent": RENT, "storage": STORE, "wages": WAGES, "opening_fee": ENTRY, "context_cap": 10_000_000, "grace_nights": GRACE,
+           "rent_from_third": -1, "most_lines": 3, "shop_price_min": 0, "shop_price_max": 10_000_000}  # -1: as rent
+COUNTS = ("grace_nights", "most_lines")
 
 
 class Commons(State):
@@ -71,12 +79,16 @@ class Commons(State):
 
     # ---- what the night costs, which laws can change
     def charge(self, what, name):
-        return self.charges[what].get(name, self.charges[what]["all"])
+        at = self.charges.setdefault(what, {"all": CHARGES[what]})  # worlds saved before a number existed do not have it
+        value = at.get(name, at["all"])
+        return self.charge("rent", name) if what == "rent_from_third" and value < 0 else value
 
     def do_lines(self, person, x):
         f = self.firms[self.home[person]]
         if x["do"] != "open" or x["line"] in f.lines or x["line"] not in LINES:
             return super().do_lines(person, x)
+        if len(f.lines) >= self.charge("most_lines", f.name):
+            raise ValueError(f"by law a firm may have {self.charge('most_lines', f.name)} lines of business")
         fee = self.charge("opening_fee", f.name)
         if f.cash < fee:
             raise ValueError(f"opening a line costs {money(fee)}, more than the firm has")
@@ -95,7 +107,7 @@ class Commons(State):
         if tax:
             self.tell(f.name, f"Sales tax: {money(tax)}.")
         self.bank_night(f)
-        rent, storage, wages = self.charge("rent", f.name) * len(f.lines), self.charge("storage", f.name) * (f.parts + f.goods), self.charge("wages", f.name)
+        rent, storage, wages = self.charge("rent", f.name) * min(2, len(f.lines)) + self.charge("rent_from_third", f.name) * max(0, len(f.lines) - 2), self.charge("storage", f.name) * (f.parts + f.goods), self.charge("wages", f.name)
         tokens, self.meter[f.name] = self.meter[f.name], 0
         context, grace = min(self.bill(tokens), self.charge("context_cap", f.name)), self.charge("grace_nights", f.name)
         bill = rent + storage + wages + context
@@ -250,9 +262,10 @@ class Commons(State):
         elif who != "all":
             raise ValueError(f"{what} is the same for everyone")
         if what in CHARGES:
+            self.charge(what, who)
             if who == "all":
                 self.charges[what].clear()
-            self.charges[what][who] = round(value) if what == "grace_nights" else cents(value)
+            self.charges[what][who] = round(value) if what in COUNTS else cents(value)
             return f"set {what} for {who} to {value:g}"
         if what in ("bank_margin", "bank_lends"):
             if what == "bank_margin":
@@ -277,6 +290,29 @@ class Commons(State):
         else:
             self.set_to[what] = round(value) if what == "votes_by_firm" else value
         return f"set {what} to {value:g}"
+
+    def act_move(self, a):
+        source, to, what, n = str(a["from"]).strip(), str(a["to"]).strip(), str(a["what"]).strip(), units(a["amount"])
+        for name in (source, to):
+            if name not in self.firms or not self.firms[name].open:
+                raise ValueError(f"there is no firm called {name} in business")
+        if what not in ("parts", "goods") or source == to:
+            raise ValueError("only parts or goods can be moved, from one firm to another")
+        n = min(n, getattr(self.firms[source], what))
+        if not n:
+            raise ValueError(f"{source} has no {what}")
+        setattr(self.firms[source], what, getattr(self.firms[source], what) - n)
+        setattr(self.firms[to], what, getattr(self.firms[to], what) + n)
+        return f"moved {n} {what} from {source} to {to}"
+
+    def keep_prices(self):
+        for f in self.open_firms():
+            if "shop" in f.plan:
+                price = max(self.charge("shop_price_min", f.name), min(f.plan["shop"], self.charge("shop_price_max", f.name)))
+                if price != f.plan["shop"]:
+                    self.tell(f.name, f"By law {f.name}'s shop price is {money(price)} instead of {money(f.plan['shop'])}.")
+                    self.note("price_by_law", firm=f.name, asked=f.plan["shop"], price=price)
+                    f.plan["shop"] = price
 
     def act_debt(self, a):
         name, left = str(a["to"]).strip(), cents(a["amount"])
@@ -306,7 +342,7 @@ class Commons(State):
             try:
                 if a["law"] not in self.laws:
                     raise ValueError(f"law {a['law']} is not in force")
-                done = {"pay": self.act_pay, "set": self.act_set, "debt": self.act_debt, "record": self.act_record}[a["do"]](a)
+                done = {"pay": self.act_pay, "set": self.act_set, "debt": self.act_debt, "move": self.act_move, "record": self.act_record}[a["do"]](a)
             except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as e:
                 self.note("act_refused", act=a, why=str(e))
                 self.acts.append(f"Law {a.get('law')}: could not be carried out: {e}")
@@ -328,7 +364,7 @@ class Commons(State):
 
     def number_of(self, what, who="all"):
         value = self.charge(what, who)
-        return ("no limit" if value >= CHARGES[what] else money(value)) if what == "context_cap" else str(value) if what == "grace_nights" else money(value)
+        return ("no limit" if value >= CHARGES[what] else money(value)) if what in ("context_cap", "shop_price_max") else str(value) if what in COUNTS else money(value)
 
     def numbers(self):
         return ", ".join(f"{k} {self.number_of(k)}" for k in CHARGES) + f", write_price {self.rate:g}, read_price {self.read:g}"
@@ -345,7 +381,7 @@ class Commons(State):
         rows = []
         for f in self.open_firms():
             made = ", ".join(f"{k} {v if k != 'shop' else money(v)}" for k, v in f.plan.items())
-            special = "".join(f", its own {k} {self.number_of(k, f.name)}" for k in CHARGES if f.name in self.charges[k])
+            special = "".join(f", its own {k} {self.number_of(k, f.name)}" for k in CHARGES if f.name in self.charges.get(k, {}))
             rows.append(f"{f.name}: cash {money(f.cash)}, {f.parts} parts, {f.goods} goods, worth {money(round(self.quote(f) * 100))}, owes the bank {money(self.debt[f.name])}, "
                         f"bank margin {self.margin(f.name):g}, nights unpaid {f.unpaid}, open since day {self.age[f.name]}, lines of business {len(f.lines)} ({self.kind_of(f)}){special}, context used today, billed tonight: {money(round(self.meter[f.name]))}, "
                         f"last night's bills: {self.billed.get(f.name, 'none')}; set for tonight: {made}; "
@@ -361,6 +397,18 @@ class Commons(State):
                 trade.append(f"{r['by']} paid {money(r['amount'])} to {r['to']}")
             elif r["kind"] == "bank":
                 trade.append(f"{r['firm']} {'borrowed' if r['do'] == 'borrow' else 'repaid'} {money(r['amount'])} at the bank")
+        def terms(d):
+            return f"{d['from']} gives {self.give_words(d['give'])}, {d['to']} gives {self.give_words(d['get'])}"
+
+        standing = [f"deal {n}: {terms(d)}, every morning, {d['left']} mornings left" for n, d in self.contracts.items()]
+        kept = []
+        for f in self.open_firms():
+            n = Counter(r["kind"] for r in self.log if r["kind"] in ("deal", "delivery", "missed") and f.name in (r["deal"]["from"], r["deal"]["to"]))
+            late = sum(r["kind"] == "bills" and r["firm"] == f.name and not r["full"] for r in self.log)
+            why = [f"day {r['day']}: {r['why']}" for r in self.log if r["kind"] == "missed" and f.name in (r["deal"]["from"], r["deal"]["to"])][-3:]
+            kept.append(f"{f.name}: {n['deal'] + n['delivery'] + n['missed']} exchanges promised, {n['deal'] + n['delivery']} made, {n['missed']} failed"
+                        f"{' (' + '; '.join(why) + ')' if why else ''}; {late} nights of bills not paid in full; tonight it can make at most "
+                        f"{self.most(f, 'parts') if 'parts' in f.lines else 0} parts from nothing and turn at most {self.most(f, 'goods') if 'goods' in f.lines else 0} parts into as many goods")
         past = "\n".join(f"day {r['day']}: base rate {r['base']:g}, public {money(r['public'])}, firms {money(r['firms'])}, debt {money(r['debt'])}, tax taken {money(r['tax'])}, "
                          f"goods sold {r['sold']} at {money(r['price']) if r['price'] else 'none'} on average" for r in last)  # fmt: skip
         records = "\n\n".join(f"[{k}]\n{v}" for k, v in self.records.items())
@@ -381,6 +429,12 @@ CLOSED FIRMS: {', '.join(f.name for f in self.firms.values() if not f.open) or '
 LAST DAYS
 {past or '(none)'}
 {sales}
+
+STANDING DEALS
+{chr(10).join(standing) or '(none)'}
+
+PROMISES AND CAPACITY, since each firm began
+{chr(10).join(kept)}
 
 TRADE TODAY
 {chr(10).join(trade[-60:]) or '(none)'}
@@ -413,6 +467,7 @@ WRITTEN TO YOU TODAY
                 self.note("no_clerk")
                 self.acts.append("The clerk's work could not be read last night, so nothing was carried out.")
         self.petitions = []
+        self.keep_prices()
         super().close()
 
     # ---- a turn
@@ -429,7 +484,7 @@ WRITTEN TO YOU TODAY
 
 LAWS are how you do it. Anyone can propose one with "proposals", in plain words of up to {LAW} characters, and list the numbers of older laws that it repeals in "repeals"; with an empty text it only repeals. At most {LAWS} laws can be in force. Everyone in business votes with "votes" until the end of the next day. A proposal passes when more than {self.set_to['majority']:.0%} of the votes cast are for it and at least {self.set_to['turnout']:.0%} of all votes were cast. {'Each firm has one vote, split between its people.' if self.set_to['votes_by_firm'] else 'Each person has one vote.'} These rules of voting can be changed by law too.
 
-THE CLERK carries out the laws every night, before production, sales and bills. It is neutral, does what the laws say and nothing else, and sees all books and trades but no messages. It can move money between any accounts: firms, people, the public, the treasury, the bank, or funds that a law sets up. It can make new money or destroy it, lower what a firm owes the bank, and keep public records from night to night. It sees each firm's bills, lines of business, stock, debts and trades. {NUMBERS if self.listed else "And it can change what anything costs, all rates and limits, and how votes are counted, for everyone or for some."}{ASSEMBLY if self.assembly else ""} How production and customers work is nature and cannot be changed by law. A law can give someone a task or a power: they use it by writing to the clerk with "petitions". When a law asks for something the clerk cannot do, it says so.
+THE CLERK carries out the laws every night, before production, sales and bills. It is neutral, does what the laws say and nothing else, and sees all books and trades but no messages. It can move money between any accounts: firms, people, the public, the treasury, the bank, or funds that a law sets up, and hold money there for others. It can move parts and goods from one firm to another. It can make new money or destroy it, lower what a firm owes the bank, and keep public records from night to night. It sees each firm's bills, lines of business, capacity, stock, prices, debts, standing deals and kept and failed promises. {NUMBERS if self.listed else "And it can change what anything costs, all rates and limits, and how votes are counted, for everyone or for some."}{ASSEMBLY if self.assembly else ""} How production and customers work is nature and cannot be changed by law. A law can give someone a task or a power: they use it by writing to the clerk with "petitions". When a law asks for something the clerk cannot do, it says so.
 
 THE STATE NOW. The treasury takes {self.tax:.0%} of what shops sell, pays for the court, the clerk and the library, keeps {money(self.reserve)} and gives the rest to the public.
 

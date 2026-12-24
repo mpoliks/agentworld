@@ -260,3 +260,33 @@ def test_on_an_assembly_day_there_is_only_politics_and_it_is_free():
     next_day(w)
     assert "OFFERS" in w.view("Birch boss").upper() and "SITS ALL DAY" not in w.view("Birch boss")
     w.audit()
+
+
+def test_the_clerk_can_run_what_the_assembly_invented():
+    w = fresh()
+    pass_law(w)
+    a, b = w.firms["Alder"], w.firms["Cobalt"]
+    a.parts, b.parts, cash = 10, 0, (a.cash, b.cash)
+    w.carry_out({"acts": [act("move", **{"from": "Alder"}, to="Cobalt", what="parts", amount=30), act("pay", **{"from": "Cobalt"}, to="Alder", amount=20),
+                          act("move", **{"from": "Alder"}, to="Cobalt", what="parts", amount=1), act("move", **{"from": "Alder"}, to="Moon", what="parts", amount=1),
+                          act("set", what="rent_from_third", value=6), act("set", what="most_lines", value=1), act("set", what="shop_price_min", value=11)]}, 0)  # fmt: skip
+    assert (a.parts, b.parts, a.cash, b.cash) == (0, 10, cash[0] + 2000, cash[1] - 2000) and sum(r["kind"] == "act_refused" for r in w.log) == 2
+    boss = "Birch boss"
+    w.act(boss, {"lines": [{"line": "shop", "do": "open"}]})
+    assert "by law a firm may have 1" in w.view(boss)
+    w.firms["Birch"].lines = {"parts": 0, "goods": 0, "shop": 0}
+    w.firms["Birch"].plan |= {"goods": 0, "shop": 900}
+    next_day(w)
+    assert next(r for r in w.log if r["kind"] == "bills" and r["firm"] == "Birch" and r["day"] == w.day - 1)["rent"] == 300 * 2 + 600
+    assert w.firms["Birch"].plan["shop"] == 1100 and all(s["price"] >= 1100 for s in w.sales[-1]["shops"].values())
+    w.audit()
+    assert "STANDING DEALS" in w.file_of_state() and "exchanges promised" in w.file_of_state()
+
+
+def test_worlds_saved_before_a_number_existed_go_on():
+    w = fresh()
+    for k in ("rent_from_third", "most_lines", "shop_price_min", "shop_price_max"):
+        del w.charges[k]
+    pass_law(w)
+    w.carry_out({"acts": [act("set", what="shop_price_min", who="Heron", value=5)]}, 0)
+    assert w.charge("shop_price_min", "Heron") == 500 and w.charge("shop_price_min", "Flint") == 0 and "rent_from_third 3.00" in w.file_of_state()
