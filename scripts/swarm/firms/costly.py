@@ -180,11 +180,14 @@ class Costly(Economy):
     def most(self, f, line):
         return f.plant[0] if line == "parts" else MAKER[0]
 
+    def cost(self, f, line):
+        return f.plant[1] if line == "parts" else MAKER[1]
+
     def close(self):
         alive = [f for f in self.firms.values() if f.open]
         for f in alive:
             stock = f.parts  # parts made tonight can be used from tomorrow
-            for line, cost in (("goods", MAKER[1]), ("parts", f.plant[1])):
+            for line, cost in (("goods", self.cost(f, "goods")), ("parts", self.cost(f, "parts"))):
                 if not self.works(f, line):
                     continue
                 n = min(f.plan[line], self.most(f, line), f.cash // cost, stock if line == "goods" else 10**6)

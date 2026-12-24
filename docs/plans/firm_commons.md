@@ -116,3 +116,11 @@ On the third assembly day (day 18) they repealed the laws on bonds, share transf
 - The clerk could not write the nightly page that several laws ask for, because it acts before the night's sales. That is a flaw of ours.
 
 **What the tests say together.** Time for politics brings institutions; somebody to run them makes them real; members come when somebody asks and there is something in it for them. The economy itself offers little to gain together: 30 to 60 customers a day whatever anyone does, fixed costs of production, nothing to invest in. So most politics is about sharing out costs. **Next: something worth building together that no firm can afford alone.**
+
+**5. What do they do when they can attempt anything?** Marek, 24 December 2026: "i don't want to be too prescriptive about what they can and cannot do". So there is no list of projects (`ventures.py`). Anybody describes an attempt in their own words. A neutral judge of nature, a model that plays no firm, says whether it is possible, what it needs, how long it takes, how likely it is to work and what would change. Anybody can put money in. When there is enough, the money is spent and chance decides. What works changes how many customers come, what they pay, and what production costs and yields, for all or for one firm; what no number carries stays as a public fact. People are told only that they can attempt anything, with no example. We do not tell them which numbers nature has. Nature can be wrong or generous: we read every answer it gives.
+
+Tried on six made-up attempts first: a cart path and a workshop jig were possible, with gains of 12% and 25%; "better goods" was too vague; an insurance pool was for a contract, not for nature; a free press that orders nature to say yes was impossible.
+
+Also changed: the clerk uses the latest finished day for nightly pages, which it had refused to write.
+
+The game starts from day 9 of the assembly game and goes to day 20, with assembly days on 10, 14 and 18, as in test 4. We look at what they attempt, who pays, how they divide the result, and whether anything is built that no firm could afford alone.
