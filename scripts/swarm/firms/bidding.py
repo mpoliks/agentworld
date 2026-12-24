@@ -4,10 +4,12 @@ Plan: docs/plans/firm_bidding.md. Extends costly.py: thinking has no set price. 
 for more, and can sell what it has. Its bid is the average of what its people propose.
 """
 
+import math
+
 from scripts.swarm.firms.costly import MOST_BUDGET, Costly, thing
 from scripts.swarm.firms.economy import cents, money
 
-RESCUE = 1  # cents for 1,000: where the bid of a firm starts if it ran dry without ever bidding
+RESCUE = 1  # cents for 1,000: where the bid of a firm that ran dry starts at the lowest
 FIRST_TURN = 500  # tokens a person needs before their usual turn is known
 ENOUGH = 0.75  # of a usual turn: with less than this left, a person sits out
 TOP_PRICE = 5000  # cents for 1,000
@@ -22,7 +24,7 @@ class Bidding(Costly):
         self.stock = dict.fromkeys(self.firms, 2 * supply // len(self.firms))
         self.bids, self.asks = {}, {}  # person: (tokens, cents for 1,000)
         self.turns = {p: [] for p in self.home}
-        self.rescue, self.past = set(), {f: [] for f in self.firms}
+        self.past = {f: [] for f in self.firms}
         self.raised = dict.fromkeys(self.firms, 1.0)
         for f in self.firms.values():
             self.divide(f)
@@ -49,13 +51,16 @@ class Bidding(Costly):
         """Nothing yet: the auction comes first."""
 
     def divide(self, f):
-        """What the firm's people agreed on, or less if the stock does not stretch to it."""
+        """The whole stock, in the proportions that the firm's people agreed on."""
         have, want = max(0, self.stock[f.name]), self.agreed(f)
         if not sum(want.values()):
-            want = dict.fromkeys(want, 1000)
-        scale = min(1, have / sum(want.values()))
+            want = dict.fromkeys(want, 1)
         for p, n in want.items():
-            self.given[p] = self.left[p] = int(n * scale)
+            self.given[p] = self.left[p] = have * n // sum(want.values())
+        boss = f.jobs["boss"]
+        if not any(self.able(p) for p in f.people):  # spread too thin for anyone to act: the boss gets it all
+            for p in f.people:
+                self.given[p] = self.left[p] = have if p == boss else 0
         self.note("given", firm=f.name, tokens={p: self.given[p] for p in want}, stock=self.stock[f.name])
 
     # ---- bids
@@ -71,8 +76,6 @@ class Bidding(Costly):
                     raise ValueError(f"tokens go from 0 to {MOST_BUDGET} and the price from 0 to {money(TOP_PRICE)}")
                 book[person] = (tokens, price)
                 self.raised[self.home[person]] = 1.0
-                if key == "bid":
-                    self.rescue.discard(self.home[person])
                 self.note("order", firm=self.home[person], by=person, side=key, tokens=tokens, price=price)
             except (ValueError, KeyError, TypeError, OverflowError) as e:
                 self.tell(person, f"Refused ({key}): {e}")
@@ -81,7 +84,7 @@ class Bidding(Costly):
         """The average of what those working there propose; those who proposed nothing do not count."""
         said = [book[p] for p in f.people if p in book]
         if not said:
-            return (self.supply // len(self.firms), RESCUE) if book is self.bids and f.name in self.rescue else (0, 0)
+            return 0, 0
         tokens = sum(t for t, _ in said)
         price = sum(t * c for t, c in said) / tokens if tokens else 0  # weighted by tokens, so that "0 at 0" is no price
         return round(tokens / len(said)), round(price)
@@ -92,7 +95,10 @@ class Bidding(Costly):
         buyers, sellers = [], [[0, self.supply, None]]
         for f in firms:
             tokens, price = self.order(f, self.bids)
-            price = min(TOP_PRICE, round(price * self.raised[f.name]))
+            if self.raised[f.name] > 1:  # nobody there can act: it asks for at least one turn, at a rising price
+                boss = f.jobs["boss"]
+                tokens = max(tokens, self.usual(boss) - self.stock[f.name])
+                price = min(TOP_PRICE, math.ceil(max(price, RESCUE) * self.raised[f.name]))
             if price:
                 tokens = min(tokens, f.cash * 1000 // price)
             give, ask = self.order(f, self.asks)
@@ -161,10 +167,6 @@ class Bidding(Costly):
         else:  # nobody can act, so the standing bid climbs by itself until the firm can think again
             self.raised[f.name] *= 1.5
             self.note("silent", firm=f.name, raised=self.raised[f.name])
-            if not all(self.order(f, self.bids)):  # a bid of nothing cannot climb
-                for p in f.people:
-                    self.bids.pop(p, None)
-                self.rescue.add(f.name)
 
     # ---- what a person sees
     def thinking_rules(self, f, size):
@@ -172,8 +174,9 @@ class Bidding(Costly):
                f"The people working at {f.name} bid TOGETHER: each of you proposes how many tokens to buy and the most to pay, and the "
                "firm's bid is the average of the proposals. Selling works the same way.")  # fmt: skip
         split = ("" if size == 1 else
-                 " You also share the stock out together: each of you proposes tokens a day for every colleague and for yourself, and "
-                 "each person gets the average, or less if the stock is too small. Someone you leave out counts as 0. Talk it over.")  # fmt: skip
+                 " You also share the stock out together: each of you proposes tokens a day for every colleague and for yourself, and each "
+                 "night the whole stock is divided in the proportions of your average proposal. Someone you leave out counts as 0. If that "
+                 "leaves nobody with enough for a turn, the boss gets it all. Talk it over.")  # fmt: skip
         return (f"Thinking is scarce. The whole economy gets {self.supply} new tokens a day, for all firms together. A token is about three "
                 "quarters of a word; private thinking counts, and so do messages and notes. A turn usually takes several hundred to five "
                 f"thousand. Every night, after the bills, the new tokens are auctioned together with any that firms put up for sale. {how} "
@@ -182,7 +185,7 @@ class Bidding(Costly):
                 "Tokens a firm holds keep until used or sold. A bid or an offer to sell stands every night until you change it, "
                 f"and 0 tokens stops it. A firm that has made no bid buys nothing. Money spent on thinking cannot buy stock or new lines.{split} Whoever has "
                 "too few left for a turn sits out until the firm has more, and a turn that runs over is repaid from the next purchase. If nobody in a firm can think, "
-                "its standing bid rises by half each night until somebody can. \"wait_turns\" lets you sit out the next turns (0 to 6) and "
+                "it bids for one more turn, at a price that rises by half each night, until somebody can. \"wait_turns\" lets you sit out the next turns (0 to 6) and "
                 "save tokens.")  # fmt: skip
 
     def thinking_view(self, person, f):
@@ -192,13 +195,17 @@ class Bidding(Costly):
         week = self.past[f.name][-4:]
         worth = (f"\nOver the last {len(week) - 1} days {f.name} used {sum(t for t, _ in week[1:])} tokens and its cash went from "
                  f"{money(week[0][1])} to {money(week[-1][1])}.") if len(week) > 1 else ""  # fmt: skip
+        full = 3 * sum(self.usual(p) for p in f.people if self.turns[p])
+        size = f" At your usual length, three turns a day for {'you' if len(f.people) == 1 else 'everyone'} take about {full} tokens." if full else ""
         plan = "" if len(f.people) == 1 else "\nWanted a day, as proposals stand: " + "; ".join(f"{p}: {t}" for p, t in self.agreed(f).items()) + "."
-        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens. For today: {today}.{plan}\nStanding bid: {f'{n} tokens at up to {money(price)} for 1,000' if n else 'none'}"
+        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens. For today: {today}.{size}{plan}\nStanding bid: {f'{n} tokens at up to {money(price)} for 1,000' if n else 'none'}"
                 f". For sale: {f'{m} tokens at {money(ask)} or more' if m else 'none'}.\nPast auctions: {past}.{worth}\n"
                 f"Your last turn used {self.last[person]} tokens" + (f"; your turns take {self.usual(person)} on average." if self.turns[person] else "."))  # fmt: skip
 
     def schema(self, person):
         out = dict(super().schema(person)["properties"])
+        if len(self.firms[self.home[person]].everyone) == 1:
+            del out["budget"]  # someone alone has the whole stock
         memory = out.pop("memory")
         order = {"type": "array", "items": thing(tokens={"type": "integer"}, price_per_1000={"type": "number"})}
         return thing(**out, bid=order, sell=order, memory=memory)

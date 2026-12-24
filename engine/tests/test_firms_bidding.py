@@ -78,19 +78,39 @@ def test_a_team_bids_the_average_and_shares_the_stock():
     assert e.given["Elm buyer"] == 1500 and e.given["Elm boss"] == 500 and "Elm floor" not in e.ready()
 
 
-def test_a_firm_that_cannot_think_bids_more_until_it_can():
+def test_a_firm_that_cannot_think_buys_a_turn_as_soon_as_there_is_one():
     e = Bidding(1, supply=6000)
-    for f in e.firms:
-        if f != "Elm":
-            e.act(f"{f} boss", bid(6000, 0.4))
-    e.act("Elm boss", bid(0, 0))
-    e.used("Elm boss", 4000)
+    e.act("Elm boss", bid(100, 0))  # far too little, and for nothing
+    e.used("Elm boss", 3000)
     assert "Elm boss" not in e.ready()
-    for _ in range(75):
-        if "Elm boss" in e.ready():
-            break
+    for _ in range(6):  # one night of silence, then a bid for a whole turn
         e.step()
-    assert e.stock["Elm"] > 0 and "Elm" in e.rescue and any(r["kind"] == "silent" for r in e.log)
+    assert "Elm boss" in e.ready() and sum(r["kind"] == "silent" for r in e.log) == 1
+    e = Bidding(1, supply=6000)  # with rivals who bid 0.40 for everything, the price has to climb first
+    for f in e.firms:
+        e.act(f"{f} boss", bid(6000, 0.4) if f != "Elm" else bid(0, 0))
+    e.used("Elm boss", 5000)
+    days = 0
+    while "Elm boss" not in e.ready():
+        e.step()
+        days += 1 / 3
+    assert 5 < days < 14
+
+
+def test_no_firm_sits_silent_on_a_stock_that_covers_a_turn():
+    e = Bidding(1, supply=6000)
+    assert "budget" not in e.schema("Elm boss")["properties"]
+    e.used("Elm boss", 1500)
+    e.stock["Elm"] = 5550
+    e.act("Elm boss", {"budget": [{"person": "Elm boss", "tokens_a_day": 300}]})
+    e.share(e.firms["Elm"])
+    assert "Elm boss" in e.ready() and e.left["Elm boss"] == 5550
+    e = Bidding(1, staffed=True, supply=6000)
+    for p in e.firms["Elm"].people:
+        e.used(p, 2000)
+    e.stock["Elm"] = 2400
+    e.share(e.firms["Elm"])
+    assert [p for p in e.ready() if p.startswith("Elm")] == ["Elm boss"]
 
 
 def test_nobody_is_told_a_first_bid_and_nobody_acts_on_scraps():
