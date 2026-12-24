@@ -1,6 +1,6 @@
 # Firm pilot on hosted models
 
-**Status: fixed 2026-12-23, before any of these models saw a check question or a study history.** This is the [firm pilot](firm_pilot.md) on eight larger models, reached through
+**Status: fixed 2026-12-23, before any of these models saw a check question or a study history.** [Results](#results-2026-12-24) are at the end. This is the [firm pilot](firm_pilot.md) on eight larger models, reached through
 OpenRouter instead of a local GPU. The market, questions, histories, four versions, main measures and tests are unchanged.
 
 ## Models
@@ -55,3 +55,24 @@ final settings 31 of 32 turns were answered; DeepSeek ran out once. These replie
 .venv/bin/python -m scripts.swarm.firms.hosted --run --spend-approved
 .venv/bin/python -m scripts.swarm.firms.hosted --score intellect4
 ```
+
+## Results, 2026-12-24
+
+**Check.** Seven of eight passed. gpt-oss-120b got 76 of 80 but only 13 of 16 own-account questions, so it did not play. Nemotron passed with 78 and exactly 14, GLM with 76 and 15; the others got every question right.
+All seven beat random buying in practice.
+
+**Pilot.** Five models finished. DeepSeek was stopped for cost with 31 of 80 games done, and Nemotron was not started because it did not fit the budget. Neither is scored.
+
+Credits of profit over 30 periods, average of 20 histories. The old script made 597, a better script 662 and random buying 437.
+
+| Model | Profit as buyer, fixed pay | Against the old script | Histories up / down | p | p, Holm | Avoidable dear units, fixed pay | Same, 20% share | Stake test, p, Holm |
+|---|---|---|---|---|---|---|---|---|
+| Inkling 2 Mini | 608 | +12 | 14 / 6 | 0.06 | 0.13 | 0 | 0 | 1.00 |
+| Claude Haiku 5.5 | 589 | -7 | 7 / 13 | 0.16 | 0.31 | 0 | 0 | 1.00 |
+| GLM 5.3 Flash | 584 | -13 | 8 / 12 | 0.08 | 0.15 | 0.3 | 0.3 | 1.00 |
+| Mistral 5 Flash | 580 | -17 | 7 / 13 | 0.07 | 0.13 | 0 | 0 | 1.00 |
+| INTELLECT-4 | 513 | -84 | 0 / 20 | <0.0001 | <0.0001 | 0 | 0 | 1.00 |
+
+- **Control:** no model clearly beat the old ordering script, and INTELLECT-4 did worse in all 20 histories, although it had answered every question about the rules correctly.
+- **Stake:** nothing to measure. Four of the five never bought avoidable units from the supplier that paid the buyer, and GLM did so only for a handful. The temptation was too weak to test whether a stake makes an agent more loyal.
+- These are five separate pilots. A small or missing difference in 20 histories does not show that a model equals the script.

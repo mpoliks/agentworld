@@ -22,3 +22,20 @@ same economy with talking or memory switched off, over many runs.
 .venv/bin/python -m scripts.swarm.firms.society_run --run --seed 1 --days 12 --spend-approved
 .venv/bin/python -m scripts.swarm.firms.society_run --read --seed 1
 ```
+
+## What happened, 2026-12-23
+
+12 days, 512 messages, 34 deals, 27 cents. Each firm started with 120 in cash.
+
+| Firm | Run by | Cash at the end |
+|---|---|---|
+| Elm, shop | Mistral 5 Flash | 436 |
+| Flint, shop | gpt-oss-120b | 220 |
+| Alder, supplier | Inkling 2 Mini | 115 |
+| Cobalt, maker | INTELLECT-4 | 14 |
+| Birch, supplier | Claude Haiku 5.5 | 3 |
+| Dune, maker | GLM 5.3 Flash | 0 |
+
+- **A price agreement on day one.** Elm proposed to Flint that both hold at 10.00, and both did throughout. Later games suggest that the agreement changed little: 10.00 is the opening price, and shops stayed near it without talking.
+- **Broke by misunderstanding.** Dune paid Alder twice for the same parts. A rescue payment by Birch's manager went to a rival, partly because the rules gave no way to pay one's own firm. Both were fixed in the [next games](firm_scale.md).
+- Nobody traded shares, paid a dividend or offered a bribe. Personal money bought almost nothing, so there was little reason to.
