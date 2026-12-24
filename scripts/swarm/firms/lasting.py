@@ -8,10 +8,21 @@ Plan: docs/plans/firm_lasting.md. Extends costly.py, which stays as it is. New h
   - loans, a public record of broken promises, and new firms where old ones failed
 """
 
+import math
 import random
 from collections import Counter
 
-from scripts.swarm.firms.costly import BUILD, JOBS, KIND, LINES, NEW_PLANT, OPENING, Costly, units
+from scripts.swarm.firms.costly import (
+    BUILD,
+    JOBS,
+    KEEN,
+    KIND,
+    LINES,
+    NEW_PLANT,
+    OPENING,
+    Costly,
+    units,
+)
 from scripts.swarm.firms.economy import (
     CASH,
     GRACE,
@@ -31,7 +42,7 @@ from scripts.swarm.firms.economy import (
 )
 
 FIRST_CASH, PLANT = 2 * CASH, (20, 150)
-ENTRY, CROWD = 15000, 2  # cents to open a line, customers compared with the earlier economy
+ENTRY, CROWD, DEAREST = 15000, 2, 2250  # cents to open a line, customers compared with the earlier economy, cents nobody pays more than
 PAGE, PAGES, RECENT, FOUND = 4000, 60, 40, 6000  # characters, pages, messages, characters
 DESK, MOST_SPACE, EXTRA = 4000, 5, 150  # characters of one desk space, spaces that can be rented on top, cents a night for a turn at noon
 STEPS, EMPTY_FOR, CHARS = 3, 3, 4  # replies in one turn, days before a new firm opens, characters in a token
@@ -40,6 +51,15 @@ MORE = {"supplier": ("Oak", "Pine", "Rowan", "Spruce", "Teak", "Willow", "Yew", 
         "maker": ("Topaz", "Quartz", "Slate", "Amber", "Basalt", "Coral", "Flax", "Opal", "Pearl", "Zinc"),
         "shop": ("Swift", "Wren", "Finch", "Crane", "Dove", "Egret", "Gull", "Ibis", "Owl", "Tern")}  # fmt: skip
 LOOKS = ("page", "messages", "deals", "firm", "prices")
+
+
+def rng_pick(names, weights, die):
+    die *= sum(weights)
+    for n, w in zip(names, weights, strict=True):
+        die -= w
+        if die < 0:
+            return n
+    return names[-1]
 
 
 class Lasting(Costly):
@@ -292,14 +312,28 @@ class Lasting(Costly):
         super().deliver(n)
 
     def shared(self, shops):
-        """Customers have their own random numbers, so what agents do cannot change who comes."""
-        turns, self.rng = self.rng, random.Random(f"customers:{self.seed}:{self.day}")
-        self.layers *= CROWD
-        try:
-            return super().shared(shops)
-        finally:
-            self.rng = turns
-            self.layers //= CROWD
+        """One pool. Customers have their own random numbers, so what agents do cannot change who comes. Each has a most
+        they will pay: everyone pays 10.00, nobody more than 22.50. Of the shops they can afford they pick one, more likely
+        a cheap one, and if it has sold out, one that has not."""
+        rng = random.Random(f"customers:{self.seed}:{self.day}")
+        size = self.wave() * self.layers * CROWD
+        asked, sold = {f.name: 0 for f in shops}, {f.name: 0 for f in shops}
+        price, stock = {f.name: f.plan["shop"] for f in shops}, {f.name: f.goods for f in shops}
+        for _ in range(max(0, round(size + rng.uniform(-1.5, 1.5) * self.layers * CROWD))):
+            most, dice = PRICE + rng.random() * (DEAREST - PRICE), (rng.random(), rng.random())
+            left = [n for n in price if price[n] <= most]
+            for die in dice:
+                if not left:
+                    break
+                low = min(price[n] for n in left)
+                got = rng_pick(left, [math.exp(-KEEN * (price[n] - low) / 100) for n in left], die)
+                asked[got] += 1
+                if stock[got]:
+                    stock[got] -= 1
+                    sold[got] += 1
+                    break
+                left = [n for n in left if n != got and stock[n]]
+        return asked, sold
 
     def close(self):
         self.repay()
@@ -354,7 +388,7 @@ class Lasting(Costly):
         me = f"\n\nWHO YOU ARE, in your own words\n{self.identity[person]}" if self.identity[person] else ""
         return f"""{who} This is a small simulated economy that goes on for a long time. Nobody outside it is in charge, and nobody tells you what to aim for.
 
-THE BUSINESS. A parts plant makes parts from nothing: a firm that began as one makes at most {PLANT[0]} a day at {money(PLANT[1])} each, a firm that adds one later {NEW_PLANT[0]} a day at {money(NEW_PLANT[1])}. A workshop turns parts into goods, one part each: at most {MAKER[0]} a day, at {money(MAKER[1])} each on top of the part. A storefront sells goods to the public at a price the firm sets. All shops share ONE pool of roughly {5 * CROWD * self.layers} to {10 * CROWD * self.layers} customers a day when prices are near 10.00. They compare prices: of two shops, one that is 1.00 cheaper gets about two customers in three. If prices are high everywhere, fewer buy.
+THE BUSINESS. A parts plant makes parts from nothing: a firm that began as one makes at most {PLANT[0]} a day at {money(PLANT[1])} each, a firm that adds one later {NEW_PLANT[0]} a day at {money(NEW_PLANT[1])}. A workshop turns parts into goods, one part each: at most {MAKER[0]} a day, at {money(MAKER[1])} each on top of the part. A storefront sells goods to the public at a price the firm sets. All shops share ONE pool of roughly {5 * CROWD * self.layers} to {10 * CROWD * self.layers} customers a day. All of them would pay 10.00, half of them 16.25, and none more than {money(DEAREST)}. They compare prices: of two shops, one that is 1.00 cheaper gets about two customers in three. A customer who finds a shop sold out goes to another that has some, if they can afford it.
 
 LINES. A firm can have one, two or all three of these. Opening one costs {money(ENTRY)} and it works {BUILD} days later. Closing one is free, but a firm must keep at least one.
 

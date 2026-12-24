@@ -51,7 +51,18 @@ def test_opening_a_line_costs_150_and_customers_are_twice_as_many():
     for s in shops:
         s.goods = 200
     asked, _ = w.shared(shops)
-    assert 25 <= sum(asked.values()) <= 65 and w.layers == 3 and "30 to 60 customers" in w.rules("Elm 1")
+    assert 25 <= sum(asked.values()) <= 65
+    shops[0].plan["shop"], shops[1].goods, shops[2].goods = 2300, 0, 0
+    asked, sold = w.shared(shops)
+    assert asked["Elm"] == sold["Elm"] == 0 < asked["Flint"]
+    shops[0].plan["shop"] = 1625
+    total = [0, 0]
+    for w.day in range(1, 60):
+        asked, sold = w.shared(shops)
+        total[0] += sold["Elm"]
+        total[1] += w.wave() * 6
+    w.day = 1
+    assert 0.4 < total[0] / total[1] < 0.6 and w.layers == 3 and "30 to 60 customers" in w.rules("Elm 1")
 
 
 def test_notebook_keeps_only_what_is_written_and_shows_only_the_desk():

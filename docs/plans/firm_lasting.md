@@ -1,6 +1,6 @@
 # An economy that lasts, where remembering costs money
 
-**Status: exploratory. Draft while a trial runs.** Two long games are a story to learn from, not a test. Nothing here can show that one thing causes another on its own.
+**Status: exploratory. Plan fixed on 24 December 2026, after two trial games and before any of the two long games.** Two long games are a story to learn from, not a test. Nothing here can show that one thing causes another on its own.
 
 ## Why
 
@@ -35,7 +35,11 @@ The extra turn costs 1.50 a night in both. Rules, the firm's state and news are 
 
 ## What the first trial changed
 
-In 12 days under the first version, eight of nine firms opened a shop, up to nine shops shared about 30 customers a day, the price fell from 9.50 to 5.50, and the nine firms together lost a quarter of their worth. Nobody could afford capacity, so its price meant nothing. Before any study game we therefore doubled the customers (30 to 60 a day at 10.00) and raised the cost of opening a line from 60 to 150. A second trial checks that firms can earn a living.
+In 12 days under the first version, eight of nine firms opened a shop, up to nine shops shared about 30 customers a day, the price fell from 9.50 to 5.50, and the nine firms together lost a quarter of their worth. Nobody could afford capacity, so its price meant nothing. Before any study game we therefore doubled the customers (30 to 60 a day at 10.00) and raised the cost of opening a line from 60 to 150.
+
+In a second trial of 12 days, the firms' joint worth rose from 2,332 on day 3 to 3,333 on day 12, and none closed. But one shop, Heron, raised its price every day to 22.00 and still sold out, because customers turned away elsewhere bought at any price. Customers now have a highest price each: everyone pays 10.00, half pay 16.25 and nobody more than 22.50. This last change was rehearsed with scripted agents only.
+
+What the trials hint at, which is why we look for it below: agents say in their private thinking that they clear their desks to save on reading, and put off renting space until they are richer. No firm rented desk space in either trial.
 
 ## What we look at, in stretches of ten days
 
