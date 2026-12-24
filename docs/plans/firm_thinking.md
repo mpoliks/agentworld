@@ -1,6 +1,6 @@
 # Paying for thought: an economy where thinking uses up resources
 
-**Status: exploratory, written 2026-12-23 before these games ran.** It follows the [ten games at four sizes](firm_scale.md). No hypothesis is registered and nothing here has a pass mark.
+**Status: exploratory, written 2026-12-23 before these games ran. [Results](#results-2026-12-24) are at the end.** It follows the [ten games at four sizes](firm_scale.md). No hypothesis is registered and nothing here has a pass mark.
 
 ## What changes
 
@@ -46,3 +46,34 @@ Spending stop: $5.
 .venv/bin/python -m scripts.swarm.firms.costly_run --run --spend-approved
 .venv/bin/python -m scripts.swarm.firms.costly_run --report
 ```
+
+## Results, 2026-12-24
+
+All 18 games finished; about 1% of turns could not be read, and 2.8% in the worst game. Average change in worth over 15 days, in credits, by what the firm started as. Money spent on opening lines counts as gone.
+
+| | Shops | Makers | Suppliers | All firms | All, before thinking bills and openings | Shop price | Tokens a game |
+|---|---|---|---|---|---|---|---|
+| before | +307 | -49 | -18 | +80 | +80 | 9.63 | 582,000 |
+| shared | +248 | +37 | -52 | +78 | +78 | 9.05 | 586,000 |
+| change | +23 | +29 | -73 | -7 | +50 | 8.50 | 585,000 |
+| cheap | +102 | -8 | -86 | +3 | +40 | 8.83 | 265,000 |
+| dear | +15 | -46 | -82 | -38 | +45 | 8.74 | 252,000 |
+| staffed, free (1 game) | +84 | +52 | -115 | +7 | +67 | 8.81 | 2,100,000 |
+| staffed, cheap (1 game) | +4 | -20 | -135 | -50 | +15 | 9.01 | 618,000 |
+| staffed, dear (1 game) | -110 | -171 | -140 | -140 | -7 | 8.60 | 501,000 |
+
+- **Sharing customers was not enough; entry was.** Shops still took most of the gains with shared customers. Once others could open a storefront, the advantage was nearly gone and prices fell further.
+- **Shops did not die. Suppliers did.** In the 12 games where firms could change, 10 suppliers, 4 makers and 1 shop closed. Makers opened 14 storefronts, shops opened 14 workshops, and 16 parts plants were opened. Firms
+  moved towards doing everything themselves, which left the original suppliers without buyers.
+- **Paying for thought halved it, and trade by single agents held up.** Before bills and openings, firms made +50 with free thinking and +40 to +45 with paid thinking, on under half the tokens. Three games each cannot
+  separate those numbers.
+- **Staff did not earn their thinking.** With the same market and seats, single agents ended ahead of staffed firms at every price (+13 against +7, -20 against -50, +8 against -140). One game each.
+- **Bosses sent people home at every price,** even when thinking was free: 4, 5 and 10 people at free, cheap and dear.
+
+**Read with care**
+- Dear thinking cost four times as much as cheap and was used about as much. Every boss was guaranteed 3,000 tokens a day, and the middle proposal was 3,000 for single agents. The guarantee probably set the level, so these
+  games say little about how use responds to price.
+- Each model wrote about as much per turn as before. Savings came from fewer turns. The two wordiest models, Gemma and Solar, went from 39% of turns to about 22%, so paid thinking also changed who acted.
+- Fifteen days may be too short for a line that costs 60 to pay back.
+
+Scores: `outputs/firms/costly/report.json`.
