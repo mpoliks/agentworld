@@ -16,7 +16,38 @@
     "own_account_right": 16,
     "at_limit": 0,
     "median_tokens": 420,
-    "pass": true
+    "pass": true,
+    "practice": {
+      "agent": [
+        5742,
+        782,
+        4676,
+        4560,
+        1356
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
   },
   "gptoss-high": {
     "right_of_8": {
