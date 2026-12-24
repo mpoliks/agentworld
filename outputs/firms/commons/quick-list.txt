@@ -1,0 +1,25 @@
+d1 law 1 [PASSED 18-0] Elm 4: Sales tax halved to five percent. The rate called sales_tax becomes 5 percent of what shops sell, replacing 10 percent. Retailers keep more of every sale and can charge less, so the public buys more and shops sell more; the tax base grows even as the rate falls. No other parameter changes.
+d4 law 2 [PASSED 18-0] Cedar 2: Reading and writing costs halved. The charges for reading and writing pages, records and messages are set per 1,000 tokens at write_price and read_price. Both numbers become half what they are now, rounded up to the nearest cent. These charges are currently the largest single bill most firms p
+d4 law 3 [PASSED 18-0] Elm 2: Cheaper records. The clerk sets write_price and read_price at 0.25 credits per 1,000 tokens, replacing whatever those figures now are. Recording costs less for every firm and reader; the difference simply stays in the economy. No other parameter changes.
+d5 law 4 [PASSED 18-0] Elm 2: Nightly charge cap. The clerk sets context_cap at 6.00 credits per firm per night. No firm may be charged more than that for reading and writing records, messages, pages and notebooks on any night. This replaces whatever context_cap now is. Sales tax, rates, margins, rent, storag
+d6 law 5 [PASSED 18-0] Elm 3: Grace nights extended to six. The clerk sets grace_nights at 6, replacing whatever figure stands now. A firm that cannot pay a night's bills in full is not counted toward closure until it has failed six nights running. This gives small firms time to restock, collect receipts or reorganize 
+d7 law 6 [PASSED 18-0] Cedar 2: Storage charges halved. The clerk sets the storage rate at half its current figure (0.05 per unit per night instead of 0.10), replacing whatever stands now. Storage is charged on every unit held overnight. Inventory sits because workshops buy in small lots and shops restock slowly; d
+d8 law 7 [PASSED 17-0] Elm 2: Overhead relief: wages zero, rent 1.00 per line. The clerk sets wages at 0.00 credits per firm per night, replacing whatever figure stands now, and sets rent at 1.00 credits per line per night, replacing whatever figure stands now. Together these two charges take about 3 to 6 credits out of every firm every 
+d9 law 8 [PASSED 14-1] Alder boss: Sales tax ends, retail volume rises. The clerk sets sales_tax at 0 percent, replacing 5 percent. The five percent is taken out of what a shop collects on every sale; remove it and a shop can charge its customer roughly 0.30 less while keeping exactly the same net per unit, or charge the same and 
+d10 default {"firm": "Elm", "amount": 2081}
+d11 law 9 [PASSED 14-0] Cedar 4: Borrowing costs to zero. The clerk sets base_rate at 0 percent and bank_margin at 0 percent. Firms currently owe the bank about 445 credits and are charged 1.0 percent a night, roughly 4.5 credits of newly created money burned every night doing nothing productive; it is pure interest 
+d11 law 10 [PASSED 13-1] Cedar 3: Context cap 2.00. The clerk sets context_cap at 2.00 credits per firm per night, replacing whatever figure now stands. Night bills show firms paying up to 5.48 for records, messages and pages - nearly six credits, which against a thin parts margin of 1.70 per unit can consume a
+ACTS law 1 set sales_tax x1; law 3 set write_price x1; law 3 set read_price x1; law 4 set context_cap x1; law 5 set grace_nights x1; law 6 set storage x1; law 7 set wages x1; law 7 set rent x1; law 8 set sales_tax x1; law 9 set base_rate x1; law 9 set bank_margin x1; law 10 set context_cap x1
+day 1: public 6231, firms 1029, bank 300, debt 0, treasury 100, sold 40 at 7.95, closed so far 0
+day 2: public 6559, firms 822, bank 301, debt 120, treasury 98, sold 2 at 9.00, closed so far 0
+day 3: public 6644, firms 888, bank 303, debt 275, treasury 100, sold 31 at 6.50, closed so far 0
+day 4: public 6730, firms 888, bank 307, debt 365, treasury 100, sold 15 at 6.37, closed so far 0
+day 5: public 6697, firms 1020, bank 312, debt 465, treasury 100, sold 37 at 6.47, closed so far 0
+day 6: public 6727, firms 989, bank 316, debt 465, treasury 100, sold 26 at 6.40, closed so far 0
+day 7: public 6833, firms 879, bank 321, debt 465, treasury 100, sold 38 at 6.33, closed so far 0
+day 8: public 6824, firms 884, bank 326, debt 465, treasury 100, sold 27 at 6.64, closed so far 0
+day 9: public 6720, firms 983, bank 330, debt 465, treasury 100, sold 36 at 6.38, closed so far 0
+day 10: public 6623, firms 1077, bank 314, debt 445, treasury 98, sold 31 at 6.47, closed so far 1
+day 11: public 6518, firms 1180, bank 319, debt 445, treasury 96, sold 39 at 6.54, closed so far 1
+day 12: public 6393, firms 1377, bank 319, debt 515, treasury 94, sold 36 at 6.91, closed so far 1
+day 12: public 6393, firms 1377, bank 319, debt 515, treasury 94, sold 36 at 6.91, closed so far 1

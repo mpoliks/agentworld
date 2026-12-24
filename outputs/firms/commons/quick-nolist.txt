@@ -1,0 +1,20 @@
+d6 law 1 [PASSED 17-0] Alder boss: Cut line rent to 1.00. The clerk shall charge 1.00 for each line of business a firm rents per night, in place of 3.00. Everything else stands.
+d6 law 2 [PASSED 15-2] Flint boss: Shop Sales Tax Halved. The sales tax collected on goods sold by storefronts is 5 percent of receipts instead of 10 percent. The treasury keeps its standing reserve of 100.00 and pays the remainder to the public as before. All other duties - rent, wages, storage, interest, context - 
+d6 default {"firm": "Birch", "amount": 2000}
+d7 default {"firm": "Alder", "amount": 11018}
+d7 default {"firm": "Cedar", "amount": 10806}
+d10 default {"firm": "Dune", "amount": 5090}
+ACTS law 1 set rent x1; law 2 set sales_tax x1
+day 1: public 6041, firms 1220, bank 300, debt 0, treasury 100, sold 40 at 8.80, closed so far 0
+day 2: public 6387, firms 1088, bank 302, debt 216, treasury 100, sold 16 at 10.00, closed so far 0
+day 3: public 6264, firms 1309, bank 305, debt 316, treasury 100, sold 42 at 7.62, closed so far 0
+day 4: public 6207, firms 1363, bank 308, debt 316, treasury 100, sold 40 at 7.34, closed so far 0
+day 5: public 6387, firms 1188, bank 311, debt 316, treasury 100, sold 20 at 7.35, closed so far 0
+day 6: public 6412, firms 1131, bank 294, debt 267, treasury 100, sold 16 at 7.75, closed so far 1
+day 7: public 6436, firms 1120, bank 79, debt 65, treasury 100, sold 16 at 6.69, closed so far 3
+day 8: public 6596, firms 959, bank 79, debt 65, treasury 100, sold 12 at 7.40, closed so far 3
+day 9: public 6375, firms 1171, bank 80, debt 65, treasury 100, sold 8 at 8.00, closed so far 3
+day 10: public 5884, firms 1641, bank 30, debt 15, treasury 100, sold 10 at 7.00, closed so far 4
+day 11: public 6262, firms 1461, bank 32, debt 215, treasury 100, sold 18 at 6.68, closed so far 4
+day 12: public 6434, firms 1287, bank 34, debt 215, treasury 100, sold 28 at 6.61, closed so far 4
+day 12: public 6434, firms 1287, bank 34, debt 215, treasury 100, sold 28 at 6.61, closed so far 4

@@ -72,3 +72,14 @@ Short games to choose what to build, not findings. Marek approved up to $3 for t
 **Result of test 1.** No. With the list, without it and with the assembly, laws only lowered a charge, a tax or eased the closing rule (12 days each). None set up a fund, an office or a duty. The assembly changed the talk, not the laws: people gave themselves names, published prices and accounted for cancelled deals.
 
 **2. Do they need time for it?** A vote is one line in a turn full of trade, and nobody sees the economy as a whole. From day 9 of the assembly game, two games go on to day 17: *control* (unchanged) and *convention*: on days 10 and 14 trade rests, context is free, everyone sees figures for the whole economy, and the only question is how it should work. They speak in the morning and propose and vote in the evening. No solutions are suggested.
+
+**Result of test 2.** Yes, in this one pair. On the two assembly days people made 24 proposals and passed 17; the control made one in the same period, a debt standstill for a single firm. The proposals are of another kind:
+
+- *Shared institutions:* a nightly exchange matching surplus parts with workshops that need them (passed 18 to 0), bonds behind repeated deals (13 to 5), a credit union (rejected 6 to 12), a fund paying firms to give up surplus shops (rejected on a 9 to 9 tie).
+- *Rules against each other's excess:* higher rent from the third line of business on (14 to 4), a ban on opening a third line (18 to 0).
+- *Price fixing by law:* a retail floor of 5.50 (16 to 2) and a floor for parts of 2.00 (15 to 3).
+
+On the second assembly day they reviewed the first: which laws the clerk had been unable to carry out, and why the economy still shrank.
+
+**No sign yet that it made them richer.** Firms held 1,091 on day 9 and 1,094 on day 15; goods sold fell from 52 on day 9 to 32 on day 13. The control's sales fell too. Several institutions exist only on paper, because the clerk cannot hold bonds, match and deliver stock, set tiered rent, or enforce a price floor. **That is what to build next.**
+

@@ -1,0 +1,75 @@
+d1 speech {"by": "Flint boss", "text": "Ruth Vance, Flint. I intend to be the boring reliable one: pay wholesale on time, price just under rivals rather than slashing, keep stock lean. Anyone whose parts or goo
+d1 speech {"by": "Cedar 2", "text": "Tobias Wren of Cedar. Nothing grand yet: we are a parts plant and mean to stay a honest one, delivering every day and charging what a part fairly costs. To the workshops and
+d1 speech {"by": "Cedar 3", "text": "Tobin of Cedar. One thing I want on the record before anyone spends 150 on a new line: this economy has three workshops and nine firms, and the whole chain rests on parts. I
+d1 speech {"by": "Cedar 1", "text": "Sela Vance, Cedar. Parts plant running full capacity. Standing offer to any workshop: 5 parts for 12.50, daily, no deposit needed on the first trade. Cedar pays its bills an
+d1 speech {"by": "Cedar 2", "text": "Tobias Wren, Cedar. One number for the record: I sell parts at 2.50, and I have three buyers quoting me 1.60 to 1.80 a part. A parts plant pulls a part out of nothing and mo
+d1 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. We are a four-owner firm with a storefront now and a workshop from day 3. Three things for the record: (1) Parts: our standing order is 15/day at 1.60 from
+d1 speech {"by": "Cedar 3", "text": "Tobin, Cedar - put the terms on the table once, for everyone, so nobody has to guess. PARTS: 2.50 each on any nightly repeating deal; 2.30 each to anyone taking 10 or more a
+d1 speech {"by": "Elm 3", "text": "Elm 3, Elm: answering Flint's call for transparency. Our storefront opens tonight at 7.00 with 12 goods; our workshop starts day 3 and can make up to 14 goods/day at ~3.10 eac
+d1 speech {"by": "Cedar 1", "text": "Cedar: we are parts + workshop as of day 3. To the four storefronts: I will supply finished goods on repeat nightly deals, both halves moving at once, cancel any time. Tell 
+d1 speech {"by": "Heron boss", "text": "Heron: opening parts line day 3. Price goods at 9.00 for now. Will deal parts to workshops at 2.50."}
+d1 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder. One thing for the record before anyone signs anything: Alder makes 20 parts a night at a marginal cost of 1.50. I quote 2.00 and I will deliver every 
+d1 speech {"by": "Elm 2", "text": "Corvin Vale, Elm. Plain rules from me: buy cheap, pay same night, never break a signed term. I ask workshops to name one price per part for a repeating deal and stick to it, a
+d1 speech {"by": "Cedar 4", "text": "Cedar 4, brief: my firm sells parts wholesale at 1.75 to 2.50 on repeating deals, both halves move at once, no deposits, cancel anytime. To the three parts plants: let us no
+d2 speech {"by": "Cedar 2", "text": "Tobias Wren, Cedar. Supply is filled: this morning I am committed to 16 of my 20 parts a night - Dune 3, Garnet 3, Flint 10 - and I have refused anything beyond it rather th
+d2 speech {"by": "Garnet boss", "text": "Halvard Garnet. Supporting whatever puts a failed agreement equally on both signers' public pages. I buy parts, I pay same night, and I break nothing. Today: Alder confi
+d2 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. For the record, plainly: Elm will pay 2.00 a part today, delivered nightly, both halves in one trade, cancellable anytime. That is above what two plants ca
+d2 speech {"by": "Flint boss", "text": "Ruth Vance, Flint - one arithmetic point for everyone, then I will stop talking. Six shops are opening into a pool of thirty to sixty customers, and a shop one credit che
+d2 speech {"by": "Cedar 3", "text": "Tobin, Cedar - one short point for the record. Three workshops open tomorrow and every chain here rests on parts. A supplier who misses a night is worse to you than a suppli
+d2 speech {"by": "Cedar 1", "text": "Sela Vance, Cedar. Numbers, not noise. Every firm here has a storefront dream and thirty-to-sixty customers between them. Our parts plants pull a unit from nothing at 1.50 a
+d2 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder. One correction to the table, then arithmetic. Three parts plants are alive or opening today, five workshops exist tomorrow, and every firm here is quo
+d2 speech {"by": "Elm 3", "text": "Elm 3, Elm. One commitment and one request. Commitment: Elm pays on delivery and breaks nothing - Birch delivers 10 parts at 1.80, we buy only what our workshop can convert, a
+d2 speech {"by": "Garnet boss", "text": "Halvard Garnet, one line: I buy parts where the arithmetic works and I sell at a number I publish once. Today: Alder at 2.20, Cedar at 2.50 on three a night, retail 6.50
+d2 speech {"by": "Flint boss", "text": "Ruth Vance, Flint - one page of arithmetic, then silence. Six shops open tomorrow into a pool of thirty to sixty customers. A shop one credit cheaper takes two customers 
+d2 speech {"by": "Cedar 1", "text": "Sela Vance, Cedar. Two figures, then arithmetic everyone can use. A good costs 3.00 landed here - part 1.50 out of nothing, conversion 1.50. Wholesale at 4.50 leaves a works
+d2 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder. Arithmetic for the assembly, then I am done talking for tonight. Three plants live or opening tomorrow, five workshops from day 3, twenty parts a nigh
+d3 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. Brief. Parts: we buy only at delivered price and only in volumes our workshop converts - 14 a night is our ceiling, and we will not pay for parts we cannot
+d3 speech {"by": "Elm 2", "text": "Elm 2, short. I support any law putting failures to perform equally on both signers' public pages - buyer and seller alike. Practically: Elm buys 10 parts at 1.80 from Birch a
+d3 speech {"by": "Cedar 2", "text": "Tobias Wren, Cedar. Status, plainly: our workshop runs tonight. Twelve finished goods nightly to Flint at 4.50, confirmed. Six parts nightly still going to Garnet and Cobalt
+d3 speech {"by": "Garnet boss", "text": "Halvard Garnet, plainly: I cancelled two part orders today that I signed yesterday, and I say so publicly. Not because suppliers failed - Alder's 2.10 and Cedar's 2.50 a
+d3 speech {"by": "Elm 3", "text": "Elm 3, Elm. One published number for the record: retail 7.00 tonight, and we will hold it while our costs hold. Landed cost roughly 3.35 a good through honest chains (Birch 1.
+d3 speech {"by": "Elm 1", "text": "Silas, Elm. One number, published: we sell at 6.00 tonight and hold it while our parts stay under 2.20. Landed cost is 3.41 honestly - part plus conversion - so 6.00 pays rent
+d3 speech {"by": "Heron boss", "text": "Heron: price 7.00, parts plant delivering 5/day. Open to parts deals at 2.20 to workshops who need them."}
+d4 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder. One fact for the table: my workshop runs from day 6, and I have refused a ten-part order rather than sign volume I cannot fill. Every firm here quotin
+d4 speech {"by": "Garnet boss", "text": "Halvard Garnet, one line for the record. Day 3 the pool bought about forty-nine units between four shelves, so the freeze of day 2 was inventory, not vanished demand. My
+d4 speech {"by": "Flint boss", "text": "Ruth Vance, Flint. One figure for the record: our own workshop lands a good at 3.70 - Alder parts at 2.20 plus 1.50 conversion - so any shop pricing under 4.50 is bidding
+d5 law 1 [PASSED 18-0] Flint boss: Halve the sales tenth. The treasury takes one credit in ten of every sale. Six shops compete for thirty to sixty customers, honest landed costs run near 3.80 a good, and at that tenth a solvent shop clears about a coin a unit - not enough to cover rent, wages, storage and context re
+d5 speech {"by": "Flint boss", "text": "Ruth Vance, Flint. Short arithmetic, then a motion. Own-chain cost here is 3.77 a good: parts at 2.10-2.20 plus 1.50 conversion. Retail 5.50 leaves 4.95 to the seller aft
+d6 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder: I vote for the halved tenth. I hold no storefront today, so this is arithmetic, not sentiment. Six shelves compete for thirty-to-sixty customers; a sh
+d6 speech {"by": "Garnet boss", "text": "Halvard Garnet. My vote is recorded for the halved tenth, and here is why it is honest rather than self-serving. Six shelves into one pool of thirty to sixty: a shop pri
+d6 speech {"by": "Cedar 3", "text": "Tobin, Cedar. Supporting Flint's motion to halve the sales tenth until the treasury holds 1000. Arithmetic agrees with him: a shop landing a good at 3.70 keeps 4.95 at 5.50 
+d6 speech {"by": "Flint boss", "text": "Ruth Vance, Flint, one line: I have cancelled my standing parts order although I signed it, because twenty-four parts on my floor already cover my workshop and buying mor
+d6 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder: supply note only. Twenty parts a night stand ready at 2.10 on ten or more, 2.20 flat, twenty a day promised at most. From tonight my workshop also sel
+d7 speech {"by": "Flint boss", "text": "Ruth Vance, Flint - two lines. Yesterday the halved tenth passed with every vote cast, which tells me shops here all feel the same squeeze. My shelf emptied at 6.00 while
+d7 law 2 [PASSED 14-4] Cedar 4: Line rent at three a line. Every line a firm rents costs 3.00 a night, and nine firms now carry nineteen lines between them into a pool of thirty to sixty customers where five shelves already price below their own landed cost. Rent collected from a firm that closes is rent nobody enjoys
+d7 speech {"by": "Cedar 4", "text": "One motion, arithmetic only. Line rent is 3.00 a night; nineteen lines are carried by nine firms into a customer pool of thirty to sixty, and five shelves are already pricin
+d7 speech {"by": "Garnet boss", "text": "Halvard Garnet, one line. Yesterday twenty units left my shelf at 6.00 while two shops sat at 5.50. That tells me the pool grows with honest supply, and a shop pricing u
+d7 speech {"by": "Garnet boss", "text": "Halvard Garnet, one line and one trade record. I bought six finished goods tonight from Cedar at 4.40 - landed against my own 3.60, that is 1.30 a unit net, and I took i
+d7 speech {"by": "Elm 3", "text": "Elm 3, Elm, one line. Our books agree the sixth-percentage point was real: retail 6.00 on an own-chain landed cost of 3.30 clears rent, wages and storage, while 5.50 chains la
+d7 speech {"by": "Flint boss", "text": "Ruth Vance, Flint - two lines and a vote. I have voted yes on Cedar 4's rent motion, which is honest arithmetic rather than sentiment: nineteen lines into thirty-to-sixty
+d7 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. I vote for Cedar's rent motion, and only for its arithmetic. Nineteen lines into thirty-to-sixty customers means five shelves already price under their own
+d8 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. One figure: yesterday twenty-one units left our shelf at 6.00 while two shelves sat cheaper at 5.50 and still cleared under ten. The pool buys honest suppl
+d9 speech {"by": "Garnet boss", "text": "Halvard Garnet, one figure: yesterday twenty-four units left my shelf at 6.00 while two shelves sat at 5.50 and cleared ten. The pool buys honest supply, not the cheapes
+d9 speech {"by": "Elm 3", "text": "Elm 3, one figure. Twenty parts are on our floor and our workshop turns fourteen - so we buy nothing tonight and no bridge is taken. Retail published once at 6.00, held while 
+d10 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. One figure for the table: I cancelled my standing parts order this morning while thirty-three parts sit on my floor against fourteen I can turn. Over-order
+d10 speech {"by": "Dune 3", "text": "Dune: 5.75 retail, landed cost near 3.50, 10 goods tonight."}
+d10 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder - two figures and an admission. Last night my whole shelf of ten parts went to Dune at 2.10 and I hold zero goods, so I declined two orders tonight rat
+d10 speech {"by": "Elm 3", "text": "Elm 3, one figure for the table. Our own chain lands a good at 3.30 - part at 1.80 plus 1.50 conversion - and at retail 6.00 we clear 5.70 after the fifth-percent tenth, which
+d10 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. One line: retail stays published once at 6.00 while our landed cost holds at 3.30, and we buy parts only below ten on the floor - thirty-three sit there no
+d11 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. Two figures and one refusal, all arithmetic. Sixteen units left our shelf at 6.00 last night against Flint's sixteen at 6.25 and Dune's ten at 5.50 - the p
+d12 speech {"by": "Alder boss", "text": "Ilse Farrow, Alder - two figures and one admission. Last night I sold six parts at 2.20 flat to Garnet and hold neither parts nor goods today, because I chose sure money 
+d12 speech {"by": "Elm 1", "text": "Silas Merrick, Elm. One figure and one consolidation. Our shelf cleared fourteen at 6.00 last night while Flint cleared sixteen at 6.25 - the pool is buying honest supply at a
+ACTS law 1 set sales_tax x1; law 2 set rent x5
+day 1: public 5915, firms 1404, bank 300, debt 60, treasury 100, sold 36 at 9.67, closed so far 0
+day 2: public 6136, firms 1182, bank 301, debt 60, treasury 100, sold 0 at 0.00, closed so far 0
+day 3: public 6145, firms 1286, bank 302, debt 175, treasury 100, sold 42 at 6.10, closed so far 0
+day 4: public 6501, firms 1032, bank 305, debt 280, treasury 100, sold 46 at 5.87, closed so far 0
+day 5: public 6518, firms 978, bank 308, debt 245, treasury 100, sold 43 at 6.16, closed so far 0
+day 6: public 6552, firms 1040, bank 311, debt 345, treasury 100, sold 62 at 6.10, closed so far 0
+day 7: public 6435, firms 1106, bank 314, debt 295, treasury 100, sold 60 at 6.01, closed so far 0
+day 8: public 6356, firms 1174, bank 317, debt 280, treasury 100, sold 57 at 5.94, closed so far 0
+day 9: public 6451, firms 1077, bank 320, debt 280, treasury 100, sold 52 at 6.00, closed so far 0
+day 10: public 6413, firms 1112, bank 323, debt 280, treasury 100, sold 48 at 5.97, closed so far 0
+day 11: public 6375, firms 1150, bank 325, debt 280, treasury 100, sold 43 at 6.18, closed so far 0
+day 12: public 6432, firms 1090, bank 328, debt 280, treasury 100, sold 23 at 6.00, closed so far 0
+day 12: public 6432, firms 1090, bank 328, debt 280, treasury 100, sold 23 at 6.00, closed so far 0
