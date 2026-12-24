@@ -337,12 +337,15 @@ class Commons(State):
         self.records[name] = text
         return f"wrote the record {name}"
 
+    def can(self):
+        return {"pay": self.act_pay, "set": self.act_set, "debt": self.act_debt, "move": self.act_move, "record": self.act_record}
+
     def carry_out(self, said, tokens):
         for a in (said.get("acts") or [])[:ACTS]:
             try:
                 if a["law"] not in self.laws:
                     raise ValueError(f"law {a['law']} is not in force")
-                done = {"pay": self.act_pay, "set": self.act_set, "debt": self.act_debt, "move": self.act_move, "record": self.act_record}[a["do"]](a)
+                done = self.can()[a["do"]](a)
             except (ValueError, KeyError, TypeError, AttributeError, OverflowError) as e:
                 self.note("act_refused", act=a, why=str(e))
                 self.acts.append(f"Law {a.get('law')}: could not be carried out: {e}")
