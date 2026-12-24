@@ -124,3 +124,13 @@ Tried on six made-up attempts first: a cart path and a workshop jig were possibl
 Also changed: the clerk uses the latest finished day for nightly pages, which it had refused to write.
 
 The game starts from day 9 of the assembly game and goes to day 20, with assembly days on 10, 14 and 18, as in test 4. We look at what they attempt, who pays, how they divide the result, and whether anything is built that no firm could afford alone.
+
+**Result of test 5, days 9 to 25** (played on from day 20 to see how the tool ended). Nine attempts, by six people. Nature called five possible. Three were paid for: one worked, two failed.
+
+- **Customers for everybody: nobody paid.** Elm 3 proposed a public market quarter ("no single firm can widen the pool alone"; needs 150, 35% likely, 12% more customers for 60 days) and Cedar 1 an advertising programme (needs 100, 50% likely, 10% more for 30 days). Both lapsed after ten days without one credit.
+- **An experiment on their own economy.** Cedar 3 proposed to give the public five new credits a night and measure sales. Elm paid the 15 credits; a law did the same from day 11. On day 18 Oak told the assembly that created coin "has been measured and it did not work", and Flint and Cobalt said they would not pay for things nobody measures.
+- **A joint investment, on a false claim.** Garnet proposed a workshop jig that Flint would build and rent to all for 0.40 a good. On day 17 Flint told everybody: "I made no offer to build or run a bench jig for Garnet". The next day Oak paid 15 and Elm 35 all the same. It had a 55% chance and failed on day 23. In the two days after, nobody mentioned it.
+- **Six of the nine were questions, not plans**: can this be done, what would it cost? Nature refused most of them, because we built it to judge deeds only. One idea came back as a real plan, the jig.
+- The office of a clearing law (day 11) was their second institution. Two firms closed by day 25.
+
+**What we take from it.** Without any menu they thought of public works, advertising, monetary experiments, tools and matching. What is missing is not ideas. They want to know more before they pay, nobody pays for what helps everybody, and nobody checks who promised what. **Next, without telling them more: let nature answer questions**, as it would answer anybody who goes and looks.
