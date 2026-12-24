@@ -1,0 +1,57 @@
+# An economy that lasts, where remembering costs money
+
+**Status: exploratory. Draft while a trial runs.** Two long games are a story to learn from, not a test. Nothing here can show that one thing causes another on its own.
+
+## Why
+
+In every game so far, agents lived 15 to 25 days, woke up fresh each turn and carried one note of 1,500 characters. In the [staff test](firm_teams.md) one person on a staff got about nine turns. That is too short to learn a trade, build trust or learn to work together.
+
+Marek's question: **if agents live long, does context become a scarce good, as thinking did?** By context we mean what an agent has in front of it: its notes and old messages, which have to be read again every turn.
+
+## The world
+
+`lasting.py`, on top of the economy of `costly.py`. Nine firms at the start: three parts plants, three workshops, three storefronts. In each kind, one firm is run by four agents and two by one.
+
+| New | How it works |
+|---|---|
+| Long life | 100 days, two turns a day, the same agents throughout. Nobody is told when it ends |
+| Notebook | Up to 60 named pages of 4,000 characters each. The agent chooses which pages lie open on its desk every turn (12,000 characters at most) and how many old messages it sees again. Of other pages it sees only the names |
+| Steps | Up to three in a turn: look up a page, old messages, past deals, a firm's record or old prices, then act |
+| One purse | No token grants and no debts. The firm pays cash every night for what its people wrote (0.50 for 1,000 tokens) and, in one world, for what they reread |
+| Four without fixed jobs | A staff may divide the work as it likes, so we can see whether it does |
+| Loans | Between firms, repaid every night by the ledger. What is not repaid is lost |
+| Public record | Every failed delivery and repayment, for anyone to look up |
+| New firms | Three days after a firm closes, investors open another of the same kind with new people |
+
+## The two worlds
+
+Same history, customers, models and seats. Only one price differs:
+
+- **free:** reading one's own records costs nothing.
+- **paid:** reading them costs 0.50 for 1,000 tokens, the same as writing. Hosts charge about a fifth of that ratio; we set it high on purpose, to see what gives.
+
+Rules, the firm's state and news are always free to read.
+
+## What we look at, in stretches of ten days
+
+- **Is context a premium?** Size of notebooks and desks, tokens reread and written per turn, how often agents look something up instead of keeping it open, and what share of a firm's costs goes to rereading, in both worlds.
+- **What do agents keep?** We read the notebooks: customers, prices, promises, lessons, plans.
+- **Do they change with time?** Repeat partners, loans, broken promises, new lines, closures, and whether the first firms do better than later ones.
+- **Does a staff divide its work,** and does it stay that way?
+
+## Rules for running
+
+Models: Qwen4, Inkling 2 Mini and MiniMax M3.1 Flash, one per firm, each on one firm of every kind and one staff. MiniMax replaces gpt-oss-120b, whose four plants all failed in the last trial; it gave usable answers in 5 of 5 test turns.
+History 401; trial 499, 12 days, paid world. Spending stop $9, trial included. The two worlds run side by side and resume from saved replies.
+
+```bash
+.venv/bin/python -m scripts.swarm.firms.lasting_run --trial --spend-approved
+.venv/bin/python -m scripts.swarm.firms.lasting_run --run --spend-approved
+.venv/bin/python -m scripts.swarm.firms.lasting_run --report
+```
+
+## Limits
+
+- One history and one run per world. Two runs of the same rules can differ a great deal.
+- A token is counted as four characters when read, and as the host counts it when written.
+- Three small models at low reasoning.

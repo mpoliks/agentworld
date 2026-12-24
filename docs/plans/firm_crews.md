@@ -1,6 +1,6 @@
 # Why does a staff do worse than one agent?
 
-**Status: draft while a trial runs. It is fixed only when this line says so. No study game has been played.**
+**Status: on hold since 24 December 2026, in favour of [an economy that lasts](firm_lasting.md). One trial game was played, no study game. Its trial showed that staff also lose turns to thinking debts, which this design does not separate.**
 
 ## Where this comes from
 
