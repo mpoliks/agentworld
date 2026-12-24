@@ -851,3 +851,27 @@ surplus. Proposed above-independent score is post-exploration, awaiting review.
 2026-12-23 · Session through bced806, [operator update](https://github.com/mpoliks/agentworld/issues/17#issuecomment-8001836093). P1 only. [Review #32](https://github.com/mpoliks/agentworld/pull/32#pullrequestreview-6483457584) timeout isolation and dev dependency addressed in 1e1a675. Sandbox denied four loopback fixtures, rerun with loopback passed all 20 tests. Timed benchmark source hashes in plan.json supersede the earlier 20bcde5 wrapper label for an already open launcher. No GPU launched by agent. [G1 review](https://github.com/mpoliks/agentworld/pull/33#pullrequestreview-6483457963) supports separate coordination test. Defer post-exit scoring and visibility rules to G1 before any model play.
 
 2026-12-23 · [P1 report](https://github.com/mpoliks/agentworld/issues/17#issuecomment-8003833216). Roberto operated one A40. All 8 loads completed, 3,524 valid timed calls verified against local summaries. 60/210 exceeded 180 s at 128 reasoning on. Peak sampled 40,098 MiB. About $0.48 by displayed balance change. Pod terminated and $0.000/hr verified. Timed source hashes match 1e1a675. Single pass, includes drain. Await review before any model screen or further rental.
+
+2026-12-24 · Session complete through 9dadc7c. [Issue 44](https://github.com/mpoliks/agentworld/issues/44) supersedes #17 setup. Pause GPU rentals. P1 cleared by Marek, still unmerged. Staff first block complete, avoided results. Archived 2127817 pre-results code unchanged through 9dadc7c for firms and tests. Sandbox blocked five loopback fixtures, rerun with local binding passed all 15 teams/hosted tests. No hosted calls. Pending design audit before independent 203–244 block, then G1. No transfer of Runpod authorization to new provider.
+
+2026-12-24 · Full GitHub check through 9dadc7c. No new direction after #44.
+[Blind audit sent](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8028816303).
+Use a separate checkout at 2127817, from its root run
+`PYTHONPATH=. python /absolute/path/to/astra-testing/scripts/astra/staff_audit.py`.
+No model play or outcome files. For all 42 repeat setups, matched mirrors
+agreed on day-one shop records under no actions. Skipping one boss in the
+first shuffle changed records in 9 and unit sales totals in 8. Splitting
+the dispatch RNG eliminated differences in all 42. A sensitivity control,
+not evidence of directional bias or an estimate of actual game frequency.
+Equal grants are not equal realized compute. A simultaneous initial 950-token
+call per person at a 950 grant leaves −2850 vs 0. Later grants can repay debt,
+but the horizon can truncate repayment. Personal identity calls (four vs one)
+and inputs are excluded from the completion-token ratio. Keep frozen code
+unchanged. Check all 84 finished flags independently even on ALL DONE because
+a budget break also reaches that print. No first block scores consulted.
+
+Non-game accessibility checks on the two permitted pinned PrimeIntellect
+routes returned HTTP 200 and valid JSON. Combined USD 0.0000474 outside
+study ledger. GPT-OSS route awaiting permission clarification, no request.
+G1 f06cc2d on #33 adds prospective screens and scoring, 15 CPU tests passed.
+No hosted G1 games. No changes to main.

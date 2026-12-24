@@ -1,8 +1,10 @@
-# Astra handover · 23 December 2026 · CPU reviews open
+# Astra handover · 24 December 2026 · CPU reviews open
+
+[Issue 44](https://github.com/mpoliks/agentworld/issues/44) supersedes GPU work. Hold the full staff repeat for route eligibility and audit disposition. No substitutions. Preserve blinding. See astra.md for controls. G1 is offline only pending pilot registration.
 
 [Parallel runner #32](https://github.com/mpoliks/agentworld/pull/32) ws/P1-parallel
 1e1a675 and [scripted game #33](https://github.com/mpoliks/agentworld/pull/33)
-ws/G1-final-use 4985054. See docs/plans/p1_parallel.md and g1_results.md
+ws/G1-final-use f06cc2d. See docs/plans/p1_parallel.md and g1_results.md
 on those branches. Review before model play. No active GPU, training or pilot.
 Roberto agreed to operate the single-GPU benchmark after private coordination.
 Two-mode harness prepared in docs/plans/p1_speed.md on #32. Roberto confirmed private
