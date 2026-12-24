@@ -68,3 +68,7 @@ Before the game the clerk was tried twice on eight laws from the first game (4, 
 Short games to choose what to build, not findings. Marek approved up to $3 for them on 24 December 2026. Two fast models (Qwen and Inkling), history 401, one thing changed at a time.
 
 **1. Does the list of numbers make them only adjust numbers?** Halfway through the second game nearly every law moved a rate or a charge. Three games of 12 days, side by side: *list* (as now), *nolist* (the clerk's powers in general words), *assembly* (as nolist, plus a floor where everyone speaks to everyone, free to read). We compare the share of laws that only move a listed number with those that set up something: a fund, an office, a claim, a duty, a procedure.
+
+**Result of test 1.** No. With the list, without it and with the assembly, laws only lowered a charge, a tax or eased the closing rule (12 days each). None set up a fund, an office or a duty. The assembly changed the talk, not the laws: people gave themselves names, published prices and accounted for cancelled deals.
+
+**2. Do they need time for it?** A vote is one line in a turn full of trade, and nobody sees the economy as a whole. From day 9 of the assembly game, two games go on to day 17: *control* (unchanged) and *convention*: on days 10 and 14 trade rests, context is free, everyone sees figures for the whole economy, and the only question is how it should work. They speak in the morning and propose and vote in the evening. No solutions are suggested.

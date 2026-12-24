@@ -243,3 +243,20 @@ def test_quick_variants_differ_only_in_what_they_should():
     b.act("Dune 1", {"speeches": [{"text": "Friends, listen."}]})
     assert "Dune 1: Friends, listen." in c.view("Birch boss") and "speeches" in c.schema("Dune 1")["properties"] and not b.speeches
     assert a.view("Dune 1") == b.view("Dune 1")
+
+
+def test_on_an_assembly_day_there_is_only_politics_and_it_is_free():
+    w = fresh()
+    w.assembly, w.listed, w.convene = True, False, (2,)
+    next_day(w)
+    w.wait["Dune 1"] = 5
+    assert set(w.ready()) == set(w.people()) and "THE ASSEMBLY SITS ALL DAY" in w.view("Dune 1") and "day 1: the public holds" in w.view("Dune 1")
+    assert set(w.schema("Dune 1")["properties"]) == {"look", "proposals", "votes", "petitions", "speeches", "wait_turns"}
+    w.used("Dune 1", 5000)
+    assert not w.meter["Dune"]
+    w.act("Dune 1", {"speeches": [{"text": "Listen."}], **propose()})
+    w.step()
+    assert "Dune 1: Listen." in w.view("Birch boss") and "Save the bank." in w.view("Birch boss")
+    next_day(w)
+    assert "OFFERS" in w.view("Birch boss").upper() and "SITS ALL DAY" not in w.view("Birch boss")
+    w.audit()

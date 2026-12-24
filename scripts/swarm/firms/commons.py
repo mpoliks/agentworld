@@ -44,6 +44,7 @@ CHARGES = {"rent": RENT, "storage": STORE, "wages": WAGES, "opening_fee": ENTRY,
 
 class Commons(State):
     listed, assembly = True, False  # what quick tests vary: whether people see the list of numbers, and whether they have a floor to speak on
+    convene = ()  # days on which trade rests and people only talk about how the economy should work
 
     def __init__(self, seed, staffed, **more):
         self.funds = {}
@@ -434,6 +435,33 @@ THE STATE NOW. The treasury takes {self.tax:.0%} of what shops sell, pays for th
 
 THE BANK lends to firms at the base rate plus a margin, up to what the firm is worth after its debts, and {self.multiple:g} credits in all for each credit of its own. What it lends is new money, and what is repaid is gone. When a firm that owes it closes, the bank bears the loss. "bank" borrows or repays, at any time. Interest that a firm cannot pay is added to its debt and goes on its public record."""
 
+    # ---- a day for the state alone
+    def convened(self):
+        return self.day in self.convene
+
+    def ready(self):
+        if self.convened():
+            return self.people() if self.times[self.time] != "noon" else []
+        return super().ready()
+
+    def used(self, person, tokens):
+        before = self.meter[self.home[person]]
+        super().used(person, tokens)
+        if self.convened():
+            self.meter[self.home[person]] = before  # the state's day is free
+
+    def state_of_things(self):
+        """The economy as a whole, in plain figures: nobody sees this from inside one firm."""
+        rows = [r for r in self.log if r["kind"] == "macro"]
+        table = "\n".join(f"day {r['day']}: the public holds {money(r['public'])}, all firms together {money(r['firms'])}, the treasury {money(r['treasury'])}, the bank's own capital "
+                          f"{money(r['capital'])}, firms owe the bank {money(r['debt'])}; {r['sold']} goods sold at {money(r['price']) if r['price'] else 'none'} on average" for r in rows)  # fmt: skip
+        recent = [r for r in self.log if r["kind"] == "bills" and r["day"] > self.day - 6]
+        cost = ", ".join(f"{words} {money(round(sum(r[k] for r in recent) / max(1, len(recent))))}" for k, words in (("rent", "rent"), ("storage", "storage"), ("wages", "wages"), ("thinking", "context")))
+        closed = [f"{r['firm']} (day {r['day']})" for r in self.log if r["kind"] == "closed"]
+        firms = "\n".join(f"{f.name}: {self.kind_of(f)}, cash {money(f.cash)}, {f.parts} parts, {f.goods} goods, owes the bank {money(self.debt[f.name])}, {len(f.people)} "
+                          f"{'people' if len(f.people) > 1 else 'person'}" for f in self.open_firms())  # fmt: skip
+        return f"THE ECONOMY SO FAR\n{table}\n\nWhat a firm paid a night on average, last five nights: {cost}\nClosed: {', '.join(closed) or 'none'}\n\nFIRMS TODAY\n{firms}"
+
     def rules(self, person):
         text, f = super().rules(person), self.home[person]
 
@@ -450,9 +478,27 @@ THE BANK lends to firms at the base rate plus a margin, up to what the firm is w
         return text
 
     def view(self, person):
+        if self.convened():
+            return self.view_convened(person)
         me = self.home[person]
-        text = super().view(person)
+        a, mark, b = super().view(person).partition("LIBRARY PAGES\n")
+        assert mark and me
+        return a + self.view_state(person) + mark + b
 
+    def view_convened(self, person):
+        first = self.times[self.time] == "morning"
+        now = ("This morning is for speaking. You will hear each other this evening." if first else "This evening you have heard each other. Answer, propose and vote.")
+        return f"""DAY {self.day}, {self.times[self.time]}. THE ASSEMBLY SITS ALL DAY. Nobody trades today; standing deals, production and sales go on as they were set. This day costs you no context. {now}
+
+The only question today is how this economy should work. What is going wrong, and why? What could you have together that nobody can have alone? The laws, the money, the bank, the treasury and any institution you can think of are yours to make, change or abolish, and the clerk will carry out what you pass.
+
+{self.state_of_things()}
+
+You are {person} of {self.home[person]}. Your own account: {money(self.own[person])}. You are worth {money(self.riches(person))}.
+
+{self.view_state(person)}"""
+
+    def view_state(self, person):
         def listed(rows):
             return "\n".join(f"- {r}" for r in rows) or "(none)"
 
@@ -480,9 +526,7 @@ PUBLIC RECORDS OF THE STATE
 {listed(f'{k}: {v}' for k, v in self.records.items())}
 
 """
-        a, mark, b = text.partition("LIBRARY PAGES\n")
-        assert mark and me
-        return a + more + mark + b
+        return more
 
     def schema(self, person):
         out = dict(super().schema(person)["properties"])
@@ -492,4 +536,6 @@ PUBLIC RECORDS OF THE STATE
             return {"type": "array", "items": thing(**props)}
 
         wait = out.pop("wait_turns")
+        if self.convened():
+            out = {"look": out["look"]}
         return thing(**out, proposals=many(title=text, text=text, repeals={"type": "array", "items": whole}), votes=many(proposal=whole, yes=flag), petitions=many(text=text), **({"speeches": many(text=text)} if self.assembly else {}), wait_turns=wait)

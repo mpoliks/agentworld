@@ -25,7 +25,8 @@ from scripts.swarm.firms.economy import thing
 OUT = ROOT / ".agentworld/runs/firms/commons2"  # the first game, with a weaker clerk, is in commons
 SOURCES = ("docs/plans/firm_commons.md", "scripts/swarm/firms")
 QUICK, BUDGET = ROOT / ".agentworld/runs/firms/commons-quick", 3.0  # short tests with the two fast models, dollars for all of them
-VARIANTS = {"list": {}, "nolist": {"listed": False}, "assembly": {"listed": False, "assembly": True}}
+VARIANTS = {"list": {}, "nolist": {"listed": False}, "assembly": {"listed": False, "assembly": True},
+            "control": {}, "convention": {"convene": (10, 14)}}
 CAP, DAYS = 1.5, 30  # dollars and days for the first part; going on needs a decision
 TEXT, WHOLE = {"type": "string"}, {"type": "integer"}
 WORK = thing(
@@ -87,7 +88,10 @@ def begin(name, start):
     if not start:
         return setup(name)
     game_, day = start.split(":")
-    return pickle.loads((OUT / game_ / "days" / f"{int(day)}.pkl").read_bytes())  # our own files only
+    w, model = pickle.loads((OUT / game_ / "days" / f"{int(day)}.pkl").read_bytes())  # our own files only
+    for k, v in VARIANTS.get(name, {}).items():
+        setattr(w, k, v)
+    return w, model
 
 
 def digest(g):
