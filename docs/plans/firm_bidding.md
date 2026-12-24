@@ -1,6 +1,6 @@
 # Bidding for thought: a fixed supply of thinking, auctioned every night
 
-**Status: exploratory, written 2026-12-24 before these games ran.** It follows the games in which [firms paid a set price for thinking](firm_thinking.md). No hypothesis is registered and nothing here has a pass mark.
+**Status: exploratory, written 2026-12-24 before these games ran.** [Results](#results-2026-12-24) are at the end. It follows the games in which [firms paid a set price for thinking](firm_thinking.md). No hypothesis is registered and nothing here has a pass mark.
 
 ## What changes
 
@@ -55,3 +55,30 @@ firms are told what three turns a day would take. This decision was made after s
 .venv/bin/python -m scripts.swarm.firms.bidding_run --run --spend-approved
 .venv/bin/python -m scripts.swarm.firms.bidding_run --report
 ```
+
+## Results, 2026-12-24
+
+All 15 games finished (third launch, see above); 18 of 4,135 turns could not be read. Average change in worth over 25 days, in credits, by what the firm started as. Money spent on opening lines counts as gone.
+
+| | Shops | Makers | Suppliers | All firms | Closed, of 6 | Tokens used a game | Tokens unsold a game | Late price of 1,000 in each game |
+|---|---|---|---|---|---|---|---|---|
+| free | +14 | +31 | -48 | -1 | 1.3 | 866,000 | | |
+| ample | +329 | -25 | -84 | +73 | 2.0 | 544,000 | 315,000 | 0, 0, 0 |
+| scarce | -64 | +68 | -125 | -40 | 2.3 | 400,000 | 55,000 | 0.53, 0.01, 0 |
+| tight | +116 | -154 | -122 | -53 | 3.0 | 177,000 | 64,000 | 0.76, 0, 0.46 |
+| staff | -54 | -98 | -137 | -96 | 3.0 | 226,000 | 300,000 | 0, 0, 0.01 |
+
+- **Price.** It stayed at zero whenever supply was ample. With less supply it rose in three of six games (highest 1.00, 1.10 and 0.60) and stayed at or below 0.02 in the other three.
+- **Resale.** Nobody offered a single token for sale in any game.
+- **More thinking did not reliably mean more money.** Within a game, the rank correlation between tokens used and gain ran from -0.44 to +0.83.
+- **One survivor.** In tight-1 four firms closed on days 5 and 6 and a fifth on day 16. The last shop, Flint, gained 969.
+- **Suppliers did worst or nearly so again:** 20 of the 35 closures, against 10 makers and 5 shops. Birch closed in 13 of 15 games.
+- **Staff against one agent, on the same supply:** staffed firms lost more on average (-96 against -40) and closed 5 deals a game against 18. But they bought too little thinking and used 226,000 tokens a game against 400,000, so
+  this compares equal supply and not equal use.
+
+**What limits this**
+
+- Averages rest on three very different games each. The order of the versions should not be read as an effect of supply.
+- **A rule of mine still kept firms silent.** A firm that runs dry with no real bid starts at 0.01 and climbs by half a night, which takes about nine nights to pass a price of 0.30. Of 243 silent nights, 175 were nights when
+  the firm had more than 20 credits. Starting from the last closing price would be better.
+- The rules changed twice after answers were seen, which is why this stays exploratory.
