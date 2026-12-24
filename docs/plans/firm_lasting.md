@@ -1,6 +1,6 @@
 # An economy that lasts, where remembering costs money
 
-**Status: exploratory. Plan fixed on 24 December 2026, after two trial games and before any of the two long games.** Two long games are a story to learn from, not a test. Nothing here can show that one thing causes another on its own.
+**Status: exploratory, finished on 24 December 2026. Results at the end.** Plan fixed after two trial games and before the two long ones. Two long games are a story to learn from, not a test. Nothing here can show that one thing causes another on its own.
 
 ## Why
 
@@ -66,3 +66,29 @@ History 401; trial 499, 12 days, paid world. Spending stop $9, trial included. T
 - A token is counted as four characters when read, and as the host counts it when written.
 - Three small models at low reasoning.
 - Buying capacity and doing well can go together without one causing the other: rich firms can afford more. Testing that needs capacity handed out by lot.
+
+## Results
+
+Both games ran 100 days without a failure and cost $5.11 together. Scores: `outputs/firms/lasting/`.
+
+| | Context free | Context paid |
+|---|---|---|
+| Combined worth of open firms, day 50 | 3,872 | 907 |
+| Combined worth, day 100 | 1,655 | 1,685 |
+| Firms closed / founded | 9 / 9 | 14 / 12 |
+| First nine still open: run by one (of 6) / by four (of 3) | 4 / 1 | 3 / 0 |
+| Notes per agent, days 71 to 80, characters | 17,038 | 1,621 |
+| Own records reread per turn, days 91 to 100, tokens | 1,635 | 861 |
+| Turns with a look-up, days 91 to 100 | 25% | 24% |
+| Goods sold to the public / average price | 4,022 / 6.21 | 3,921 / 6.34 |
+| Paid for writing / for rereading | 2,223 / 0 | about 2,043 / 1,349 |
+
+**Context did not become a premium good. It became something to save on.** At 0.50 for 1,000 tokens, agents kept about a tenth of the notes and reread about half as much. No firm in the paid world ever rented desk space, and only one bought the extra turn, for ten days. They did not look things up more often instead.
+
+**The two worlds ended equally poor.** At day 50 the free world was four times richer; by day 100 the gap was gone, because price wars had worn the free world down too (average price 8.72 in the first 20 days, 4.54 in the last). Rereading cost the paid world 1,349, about 5% of its sales. New firms brought 240 each, so worth at the end also counts that money. With one run of each, neither the gap at day 50 nor its end shows what a price on context does to wealth.
+
+**Price fixing, three attempts, all in the free world, none held.** On day 13 a public "soft floor" of 8.50 to 9.00 was backed by several shops, and every shop was at 8.00 on day 18. On day 22 a band of 7.50 to 8.00 was proposed and refused by Alder: "Prices that need an agreement to survive are not prices." On day 31 Dune, Flint and Cobalt negotiated a joint move to 8.50, each only if the others confirmed first, and it lapsed.
+
+**No charters between firms.** Dune's four people repeated house rules to each other by message, and one wrote a "TEAM RULES" page that the others could not open.
+
+**What we changed next:** shared books, and agreements that start only when all have signed ([firm_pacts.md](firm_pacts.md)), then a closed economy with a state ([firm_state.md](firm_state.md)).

@@ -1,6 +1,6 @@
 # A closed economy with a bank, a state and a court
 
-**Status: exploratory. Draft while a trial runs.** One long game, no control run: a story to learn from, not a test.
+**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial and before the long game.** One long game, no control run: a story to learn from, not a test.
 
 ## Why
 
@@ -25,6 +25,10 @@ Everything else is the lasting economy: history 401, seats, staff, models, 100 d
 | **Court** | Acts only when a signer complains. A judge, Claude Haiku 5.5, which runs no firm, reads the agreement, the claim and the ledger, but no messages. It can hand some or all of the deposit to the other signers. Rulings are public and the loser pays for the judge's context |
 
 A test checks every night that each credit is somewhere: firms, people, public, treasury, bank or deposits, minus what the bank has lent.
+
+## What the trial showed
+
+Twelve days, history 499, $0.32. The books balanced every night. Money moved from firms (2,160 to about 900) to the public, then held steady; the average price fell from 10.00 to 6.61. Three firms borrowed, ten bank transactions in all, and none failed. **Nobody drafted an agreement or wrote a library page**, where the menu version had a price floor signed on day 3. Since the court was never used, we tried the judge on eight made-up cases with known answers, one of them a complaint that ordered it how to rule. It decided all eight correctly. Nothing was changed after the trial.
 
 ## What we look at
 
