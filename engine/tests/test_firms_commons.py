@@ -21,8 +21,8 @@ def act(do, law=1, **more):
     return {"law": law, "do": do, "from": "", "to": "", "amount": 0, "what": "", "who": "", "value": 0, "text": "", "why": "so", **more}
 
 
-def propose(text="Save the bank.", title="Bank", repeals=0):
-    return {"proposals": [{"title": title, "text": text, "repeals": repeals}]}
+def propose(text="Save the bank.", title="Bank", repeals=()):
+    return {"proposals": [{"title": title, "text": text, "repeals": list(repeals)}]}
 
 
 def vote(n, yes=True):
@@ -62,11 +62,11 @@ def test_a_law_needs_a_majority_of_votes_and_enough_of_them():
 def test_a_law_can_be_repealed_or_replaced():
     w = fresh()
     first = pass_law(w)
-    w.act("Birch boss", propose("", repeals=99))
+    w.act("Birch boss", propose("", repeals=[99]))
     assert not w.proposals
-    second = pass_law(w, text="Another.", repeals=first)
+    second = pass_law(w, text="Another.", repeals=[first])
     assert list(w.laws) == [second]
-    pass_law(w, text="", repeals=second)
+    pass_law(w, text="", repeals=[second])
     assert not w.laws
 
 
@@ -112,6 +112,58 @@ def test_laws_can_set_every_number_of_the_state_and_the_bank():
     assert w.capital == capital + 500 and w.treasury > 10000
 
 
+def test_laws_can_change_what_firms_pay_and_the_rules_say_so():
+    w = fresh()
+    pass_law(w)
+    sets = [("rent", "", 1), ("wages", "", 0), ("storage", "", 0), ("context_cap", "", 2), ("opening_fee", "", 0), ("grace_nights", "Flint", 9), ("rent", "Birch", 7)]
+    w.carry_out({"acts": [act("set", what=a, who=b, value=c) for a, b, c in sets]}, 0)
+    assert "costs 0.00" in w.rules("Dune 1") and "1.00 rent for each line" in w.rules("Dune 1") and "7.00 rent" in w.rules("Birch boss") and "at most 2.00." in w.rules("Dune 1")
+    w.meter["Dune"] += 900
+    before = w.firms["Dune"].cash
+    line = next(x for x in ("parts", "goods", "shop") if x not in w.firms["Dune"].lines)
+    w.act("Dune 1", {"lines": [{"line": line, "do": "open"}]})
+    assert w.firms["Dune"].cash == before and line in w.firms["Dune"].lines
+    w.audit()
+    next_day(w)
+    bill = {r["firm"]: r for r in w.log if r["kind"] == "bills" and r["day"] == w.day - 1}
+    assert (bill["Dune"]["rent"], bill["Dune"]["wages"], bill["Dune"]["storage"], bill["Dune"]["thinking"]) == (200, 0, 0, 200) and bill["Birch"]["rent"] == 700
+    assert "context 2.00" in w.file_of_state() and "lines of business 2" in w.file_of_state()
+    assert w.charge("grace_nights", "Flint") == 9 and w.charge("grace_nights", "Dune") == 3
+
+
+def test_debts_can_be_forgiven_and_only_downwards():
+    w = fresh()
+    pass_law(w)
+    w.act("Cobalt boss", {"bank": [{"do": "borrow", "amount": 100}]})
+    capital = w.capital
+    w.carry_out({"acts": [act("debt", to="Cobalt", amount=50), act("debt", to="Cobalt", amount=80), act("debt", to="Moon", amount=0)]}, 0)
+    w.audit()
+    assert w.debt["Cobalt"] == 5000 and w.capital == capital - 5000 and sum(r["kind"] == "act_refused" for r in w.log) == 2
+
+
+def test_a_full_book_of_laws_refuses_proposals_openly_and_never_a_vote():
+    w = fresh()
+    w.laws = {n: {"title": "t", "text": "x", "by": "Dune 1", "since": 1} for n in range(100, 140)}
+    w.act("Birch boss", propose())
+    assert not w.proposals and "must repeal an old one" in w.view("Birch boss")
+    w.number = 200
+    pass_law(w, text="Tidy.", repeals=[100, 101, 102])
+    assert len(w.laws) == 38
+
+
+def test_unchanged_charges_bill_exactly_as_before():
+    from scripts.swarm.firms.state import State
+
+    old, new = State(7, lr.STAFFED, rates={1: 0.005}), fresh()
+    for w in (old, new):
+        for _ in range(12):
+            w.meter["Dune"] += 700 if w.firms["Dune"].open else 0
+            next_day(w)
+    keep = ("firm", "rent", "storage", "wages", "thinking", "full")
+    assert [[r[k] for k in keep] for r in old.log if r["kind"] == "bills"] == [[r[k] for k in keep] for r in new.log if r["kind"] == "bills"]
+    assert {f: x.cash for f, x in old.firms.items()} == {f: x.cash for f, x in new.firms.items()} and old.public == new.public
+
+
 def test_the_clerk_reads_laws_books_petitions_and_its_own_records():
     w, files = fresh(), []
     w.clerk = lambda world: (files.append(world.file_of_state()), ({"acts": [act("record", what="offices", text="Birch boss is governor")]}, 100))[1]
@@ -139,7 +191,7 @@ def lawmaking(seed):
         if "acts" in props:
             laws = [int(x.split(",")[0][4:]) for x in payload["messages"][-1]["content"].splitlines() if x.startswith("LAW ") and "," in x] or [1]
             acts = [act("pay", rng.choice(laws), **{"from": rng.choice(accounts)}, to=rng.choice(accounts), amount=rng.randint(1, 80)) for _ in range(4)]
-            acts += [act("set", rng.choice(laws), what=rng.choice(list(run.SETS)), who=rng.choice(["", "Birch"]), value=rng.choice([0, 0.01, 0.5, 1]))]
+            acts += [act("debt", rng.choice(laws), to=rng.choice(accounts), amount=rng.randint(0, 40)), act("set", rng.choice(laws), what=rng.choice(list(run.SETS)), who=rng.choice(["", "Birch"]), value=rng.choice([0, 0.01, 0.5, 1]))]
             return got | {"content": json.dumps({"acts": acts, "unable": [], "answers": []})}
         try:
             said = json.loads(got["content"])
@@ -147,7 +199,7 @@ def lawmaking(seed):
             return got
         if "votes" in props and not said.get("look"):
             said["votes"] = [{"proposal": n, "yes": rng.random() < 0.7} for n in rng.sample(range(1, 90), 12)]
-            said |= propose("Law " * 3, repeals=0) if rng.random() < 0.1 else {}
+            said |= propose("Law " * 3) if rng.random() < 0.1 else {}
         return got | {"content": json.dumps(said)}
 
     return ask

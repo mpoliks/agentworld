@@ -1,6 +1,6 @@
 # An economy that makes its own laws
 
-**Status: exploratory. Plan fixed on 24 December 2026, before the game.** One game: a story to learn from, not a test.
+**Status: exploratory. The first game is finished (results at the end). It mostly tested our clerk, not their democracy. A second game, with a clerk that has real powers, is built and waits for a decision to spend.**
 
 ## Why
 
@@ -40,3 +40,23 @@ History 401, same seats and models. **30 days, with a spending stop of $1.50.** 
 - One run. Nothing here shows what a law causes.
 - The clerk can misread a law. The people can see its acts and change the wording.
 - The public is a formula and has no vote.
+
+## Results of the first game
+
+30 days, $1.17, 24 December 2026. Scores: `outputs/firms/commons/first.json`.
+
+**They took to it at once.** 43 proposals and 762 votes. The first law was proposed on day 2; 33 proposals became law. They cut the sales tax from 10% to 5%, 2% and 1%, and set interest to zero. They voted to abolish rent, wages, storage and context charges, and to forgive bank debts. When eight versions of one context charge were on the table, they passed one and voted down seven. Nobody proposed taking money for one firm alone.
+
+**Most of what they passed was never carried out, and that was our fault:**
+
+- The rules said the clerk could "set any number of the state and the bank". Rent, wages, storage, context charges, opening fees and firms' debts were not among them, and the clerk did not see firms' lines of business or bills. It reported 37 times that it could not do what a law asked.
+- **The clerk published false records.** On days 9 and 14 it recorded that debts had been cut by 50% and 75%. No debt had changed. People then legislated on the basis of those figures.
+- **A hidden limit of 30 laws rejected the last three proposals although every vote cast was in favour** (15, 12 and 13 to 0). Two of them, paying the bills of firms without cash and 20 new credits for every trading firm, were largely within the clerk's powers. People were told only that they "did not pass".
+
+**The economy collapsed.** All nine original firms closed, 18 in all, and nothing was sold in the last days, while the public held about 7,000 credits. The bank's capital was gone by day 16. This does not show that self-government fails, because the government could not act.
+
+## The second game
+
+Changed, and nothing else: laws can now set rent, storage, wages, the opening fee, a cap on context charges, the prices of writing and reading, and how many unpaid nights close a firm, for all or (where it makes sense) for one firm. Debts can be lowered. The clerk sees every firm's bills, lines and context use, and is told that a record changes nothing. People are told exactly which numbers can be set. The limit is 40 laws, it is stated, and a proposal over it is refused before the vote; one proposal can repeal several laws. How production and customers work stays out of reach.
+
+Naming those numbers tells people more than before about what laws can do. Same history, seats, models and spending stop: 30 days, $1.50. First the clerk is tried on the laws that failed in the first game, for about a cent.
