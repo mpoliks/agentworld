@@ -49,7 +49,7 @@ Spending stop: $5.
 
 ## Results, 2026-12-24
 
-All 18 games finished; about 1% of turns could not be read, and 2.8% in the worst game. Average change in worth over 15 days, in credits, by what the firm started as. Money spent on opening lines counts as gone.
+All 18 games finished; 0.6% of turns could not be read overall, and 2.8% in the worst game. Average change in worth over 15 days, in credits, by what the firm started as. Money spent on opening lines counts as gone.
 
 | | Shops | Makers | Suppliers | All firms | All, before thinking bills and openings | Shop price | Tokens a game |
 |---|---|---|---|---|---|---|---|
