@@ -298,6 +298,7 @@ Update this table in the same pull request as the work.
 
 | ID | Owner | Status | Branch / batch | Plan commit | Notes |
 | --- | --- | --- | --- | --- | --- |
+| M1B | Collaborator | Structured worksheet and pilot gates for review | `ws/M1B-working-space` | `828e9f3` | [M1 review and follow-up](m1b_working_space.md), CPU checks only, no launch |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | investigating | `ws/H3-replay`, `ws/H3-exposure` | `0327890` | [Comparator](h3_replay.md), [scale](h3_scale.md), [exposure](cycle2_exposure.md). Thresholds unchanged |
