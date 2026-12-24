@@ -25,13 +25,13 @@ from scripts.swarm.firms.teams import Teams
 OUT = ROOT / ".agentworld/runs/firms/teams"
 SOURCES = ("docs/plans/firm_teams.md", "scripts/swarm/firms")
 CAP, DAYS = 4.2, 15
-DAILY = {"qwen4": 4400, "inkling2mini": 1700, "gptoss120b": 1100}  # tokens a day: about four usual turns of that model
+DAILY = {"qwen4": 3200, "inkling2mini": 1200, "gptoss120b": 950}  # tokens a day: what four turns of a single agent on that model took in the trial
 THREE = tuple(DAILY)
 SIDES = {"a": ("Alder", "Dune", "Elm"), "b": ("Birch", "Cobalt", "Flint")}  # the firms with a staff of four
 PAIRS = range(12)
 WAVES = [[f"{i}{s}" for i in w for s in SIDES] for w in (PAIRS[:6], PAIRS[6:])]
-TRIAL = ["98a", "98b"]
-BEGIN = {"supplier": 140, "maker": 172, "shop": 168}  # what a firm is worth at the start
+TRIAL = ["98a"]
+BEGIN = {"supplier": 260, "maker": 292, "shop": 288}  # what a firm is worth at the start
 
 
 def setup(name):

@@ -3,8 +3,6 @@
 import json
 import random
 
-import pytest
-
 from scripts.swarm.firms import costly_run as cr
 from scripts.swarm.firms import teams_run as tr
 from scripts.swarm.firms.economy import Economy
@@ -25,12 +23,25 @@ def test_mirror_games_differ_only_in_who_has_the_staff():
 
 def test_both_get_the_same_supply_and_it_keeps():
     w, _ = tr.setup("0a")
-    assert w.stock["Elm"] == w.stock["Flint"] == 2 * w.daily["Elm"]
-    assert sum(w.given[p] for p in w.firms["Elm"].people) == pytest.approx(w.given["Flint boss"], abs=4)
+    assert w.stock["Elm"] == w.stock["Flint"] == w.daily["Elm"]
+    assert sum(w.left[p] for p in w.firms["Elm"].people) == w.left["Flint boss"] == w.daily["Elm"]
     w.used("Flint boss", 500)
     for _ in range(4):
         w.step()
-    assert w.day == 2 and w.stock["Flint"] == 3 * w.daily["Flint"] - 500 and w.stock["Elm"] == 3 * w.daily["Elm"]
+    assert w.day == 2 and w.stock["Flint"] == w.left["Flint boss"] == 2 * w.daily["Flint"] - 500 and w.stock["Elm"] == 2 * w.daily["Elm"]
+
+
+def test_everyone_on_a_staff_gets_turns_even_when_a_day_is_too_short_for_all():
+    w, _ = tr.setup("0a")
+    seen = {p: 0 for p in w.firms["Elm"].people}
+    for _ in range(4 * 12):
+        for p in [p for p in w.ready() if p in seen]:
+            seen[p] += 1
+            w.used(p, int(w.daily["Elm"] * 0.4))  # one turn takes more than a day's share
+        assert w.stock["Elm"] == sum(w.left[p] for p in seen)
+        w.step()
+    assert max(seen.values()) - min(seen.values()) <= 1 and min(seen.values()) >= 6
+
 
 
 def test_words_and_powers_fit_the_firm():
@@ -57,6 +68,12 @@ def reply(rng, w_schema, tokens, offers=()):
     if "settings" in props and "dividend" in props["settings"]["items"]["properties"] and rng.random() < 0.1:
         said["settings"] = [{"dividend": 1, "dividend_firm": props["settings"]["items"]["properties"]["dividend_firm"]["enum"][0]}]
     return {"content": json.dumps(said), "tokens": tokens, "cost": 0.0, "finish": "stop"}
+
+
+def test_worth_at_the_start_is_right():
+    w, _ = tr.setup("0a")
+    for f in w.firms.values():
+        assert (f.cash + 250 * f.parts + 400 * f.goods) / 100 == tr.BEGIN[f.kind]
 
 
 def test_whole_study_by_random_players(tmp_path, monkeypatch):

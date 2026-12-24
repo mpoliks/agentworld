@@ -8,7 +8,7 @@ from scripts.swarm.firms.bidding import Bidding
 from scripts.swarm.firms.economy import OWN, WAGES, money
 
 PLANT = (20, 150)  # the two original parts plants: most a day, cost of one in cents
-SPARE = 2  # days of thinking a firm starts with
+CASH = 24000  # cents a firm starts with
 
 
 class Teams(Bidding):
@@ -16,9 +16,10 @@ class Teams(Bidding):
 
     def __init__(self, seed, teams, daily):
         """teams: names of the firms run by four people. daily: tokens a day for each firm."""
-        super().__init__(seed, 2, True, supply=0)
         self.teams, self.daily = set(teams), daily
+        super().__init__(seed, 2, True, supply=0)
         for f in self.firms.values():
+            f.cash = CASH
             if f.kind == "supplier":
                 f.plant, f.plan["parts"] = PLANT, PLANT[0] // 2
             if f.name not in self.teams:
@@ -33,8 +34,25 @@ class Teams(Bidding):
         self.start = self.total()
         self.log.clear()
         for f in self.firms.values():
-            self.stock[f.name] = SPARE * daily[f.name]
+            for p in f.people:
+                self.left[p] = 0
+            self.stock[f.name] = daily[f.name]
             self.divide(f)
+
+    def able(self, person):
+        return self.left[person] > 0 if not self.turns[person] else super().able(person)
+
+    def divide(self, f):
+        """The new tokens, in the proportions that the firm's people agreed on. What someone has left stays theirs."""
+        new, want = self.daily[f.name], self.agreed(f)
+        if not sum(want.values()):
+            want = dict.fromkeys(want, 1)
+        for p, n in want.items():
+            self.given[p] = new * n // sum(want.values())
+        self.given[f.jobs["boss"]] += new - sum(self.given[p] for p in f.people)  # what rounding left over
+        for p in f.people:
+            self.left[p] += self.given[p]
+        self.note("given", firm=f.name, tokens={p: self.given[p] for p in want}, stock=self.stock[f.name])
 
     def auction(self):
         """No auction: each firm gets its own supply. What it has left keeps."""
@@ -49,12 +67,12 @@ class Teams(Bidding):
     def thinking_rules(self, f, size):
         split = ("" if size == 1 else
                  f" The people working at {f.name} share it out TOGETHER: each of you proposes tokens a day for every colleague and for "
-                 "yourself, and each night the whole stock is divided in the proportions of your average proposal. Someone you leave out "
-                 "counts as 0; an empty list keeps your last proposal. If that leaves nobody with enough for a turn, the boss gets it all.")  # fmt: skip
+                 "yourself, and each night the new tokens are divided in the proportions of your average proposal. What someone does not use "
+                 "stays theirs. Someone you leave out counts as 0; an empty list keeps your last proposal.")  # fmt: skip
         return (f"Thinking is limited. {f.name} gets {self.daily[f.name]} new tokens a day, however many people work there; that is enough for "
                 "about four usual turns. A token is about three quarters of a word; private thinking counts, and so do messages and notes. "
                 f"Thinking costs no money, cannot be traded, and keeps until used.{split} Whoever has too few left for a turn sits out until "
-                "there is more, and a turn that runs over is taken from the next day. \"wait_turns\" lets you sit out the next turns (0 to 6) "
+                "there is more, and a turn that runs over is taken from what comes next. \"wait_turns\" lets you sit out the next turns (0 to 6) "
                 "and save tokens.")  # fmt: skip
 
     def rules(self, person):
@@ -84,9 +102,9 @@ class Teams(Bidding):
         return text
 
     def thinking_view(self, person, f):
-        today = "; ".join(f"{p}: {max(0, self.left[p])} left of {self.given[p]}" for p in f.people)
+        today = "; ".join(f"{p}: {self.left[p]}" for p in f.people)
         plan = "" if len(f.people) == 1 else "\nProposed shares, on average: " + "; ".join(f"{p}: {t}" for p, t in self.agreed(f).items()) + "."
-        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens and gets {self.daily[f.name]} more tonight. For today: {today}.{plan}\n"
+        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens and gets {self.daily[f.name]} more tonight. Left now: {today}.{plan}\n"
                 f"Your last turn used {self.last[person]} tokens" + (f"; your turns take {self.usual(person)} on average." if self.turns[person] else "."))  # fmt: skip
 
     def schema(self, person):
