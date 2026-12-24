@@ -70,7 +70,7 @@ def test_a_team_bids_the_average_and_shares_the_stock():
     e.act("Elm buyer", bid(4000, 5))
     f = e.firms["Elm"]
     assert e.order(f, e.bids) == (6000, 300)
-    assert sum(e.given[p] for p in f.people) == 4000
+    assert sum(e.given[p] for p in f.people) == 8000
     for p in f.people:
         e.act(p, {"budget": [{"person": "Elm buyer", "tokens_a_day": 3000}, {"person": "Elm boss", "tokens_a_day": 1000}]})
     e.stock["Elm"] = 2000
@@ -84,13 +84,26 @@ def test_a_firm_that_cannot_think_bids_more_until_it_can():
         if f != "Elm":
             e.act(f"{f} boss", bid(6000, 0.4))
     e.act("Elm boss", bid(0, 0))
-    e.used("Elm boss", 3000)
+    e.used("Elm boss", 4000)
     assert "Elm boss" not in e.ready()
     for _ in range(75):
         if "Elm boss" in e.ready():
             break
         e.step()
-    assert e.stock["Elm"] > 0 and any(r["kind"] == "silent" for r in e.log)
+    assert e.stock["Elm"] > 0 and "Elm" in e.rescue and any(r["kind"] == "silent" for r in e.log)
+
+
+def test_nobody_is_told_a_first_bid_and_nobody_acts_on_scraps():
+    e = Bidding(1, staffed=True)
+    assert "Standing bid: none" in e.view("Elm boss")
+    e.auction()
+    assert e.log[-1]["got"] == {}
+    assert "Elm boss" in e.ready()
+    e.used("Elm boss", 4000)
+    e.left["Elm boss"] = 2900
+    assert "Elm boss" not in e.ready()
+    e.left["Elm boss"] = 3000
+    assert "Elm boss" in e.ready() and "your turns take 4000 on average" in e.view("Elm boss")
 
 
 def trader(person, e, rng):

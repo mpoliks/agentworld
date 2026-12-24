@@ -7,7 +7,9 @@ for more, and can sell what it has. Its bid is the average of what its people pr
 from scripts.swarm.firms.costly import MOST_BUDGET, Costly, thing
 from scripts.swarm.firms.economy import cents, money
 
-FIRST_BID = (6000, 10)  # tokens, cents for 1,000: what a firm bids until its people say otherwise
+RESCUE = 1  # cents for 1,000: where the bid of a firm starts if it ran dry without ever bidding
+FIRST_TURN = 500  # tokens a person needs before their usual turn is known
+ENOUGH = 0.75  # of a usual turn: with less than this left, a person sits out
 TOP_PRICE = 5000  # cents for 1,000
 
 
@@ -17,17 +19,30 @@ class Bidding(Costly):
     def __init__(self, seed, layers=2, staffed=False, supply=20000):
         super().__init__(seed, layers, staffed, pool=True, change=True)
         self.supply, self.auctions = supply, []
-        self.stock = dict.fromkeys(self.firms, supply // len(self.firms))
+        self.stock = dict.fromkeys(self.firms, 2 * supply // len(self.firms))
         self.bids, self.asks = {}, {}  # person: (tokens, cents for 1,000)
+        self.turns = {p: [] for p in self.home}
+        self.rescue, self.past = set(), {f: [] for f in self.firms}
         self.raised = dict.fromkeys(self.firms, 1.0)
         for f in self.firms.values():
             self.divide(f)
+
+    def usual(self, person):
+        took = self.turns[person]
+        return round(sum(took) / len(took)) if took else FIRST_TURN
+
+    def able(self, person):
+        return self.left[person] >= max(1, ENOUGH * self.usual(person))
+
+    def ready(self):
+        return [p for p in self.people() if self.wait[p] <= 0 and self.able(p)]
 
     def bill(self, tokens):
         return 0  # it was paid for at the auction
 
     def used(self, person, tokens):
         super().used(person, tokens)
+        self.turns[person].append(tokens)
         self.stock[self.home[person]] -= tokens  # a turn that runs over leaves a debt, repaid from the next purchase
 
     def hand_out(self, f):
@@ -56,6 +71,8 @@ class Bidding(Costly):
                     raise ValueError(f"tokens go from 0 to {MOST_BUDGET} and the price from 0 to {money(TOP_PRICE)}")
                 book[person] = (tokens, price)
                 self.raised[self.home[person]] = 1.0
+                if key == "bid":
+                    self.rescue.discard(self.home[person])
                 self.note("order", firm=self.home[person], by=person, side=key, tokens=tokens, price=price)
             except (ValueError, KeyError, TypeError, OverflowError) as e:
                 self.tell(person, f"Refused ({key}): {e}")
@@ -64,7 +81,7 @@ class Bidding(Costly):
         """The average of what those working there propose; those who proposed nothing do not count."""
         said = [book[p] for p in f.people if p in book]
         if not said:
-            return FIRST_BID if book is self.bids else (0, 0)
+            return (self.supply // len(self.firms), RESCUE) if book is self.bids and f.name in self.rescue else (0, 0)
         tokens = sum(t for t, _ in said)
         price = sum(t * c for t, c in said) / tokens if tokens else 0  # weighted by tokens, so that "0 at 0" is no price
         return round(tokens / len(said)), round(price)
@@ -114,8 +131,9 @@ class Bidding(Costly):
             self.firms[name].cash += earned[name]
             self.stock[name] -= n
         self.outside += sum(earned.values()) - sum(paid.values())
-        self.auctions.append({"day": self.day, "price": price, "tokens": sum(got.values())})
-        self.note("auction", price=price, got=got, sold=sold, paid=paid, earned=earned, wanted=sum(b[1] for b in buyers) + sum(got.values()))
+        short = sum(b[1] for b in buyers)
+        self.auctions.append({"day": self.day, "price": price, "tokens": sum(got.values()), "short": short})
+        self.note("auction", price=price, got=got, sold=sold, paid=paid, earned=earned, wanted=short + sum(got.values()))
         for f in firms:
             text = f"Last night's thinking auction closed at {money(price)} for 1,000 tokens."
             if f.name in got:
@@ -127,22 +145,26 @@ class Bidding(Costly):
             self.tell(f.name, text)
 
     def close(self):
+        used = {f: self.meter[f] for f in self.firms}
         super().close()
         self.auction()
+        for f in self.firms.values():
+            self.past[f.name].append((used[f.name], f.cash))
         for f in self.firms.values():
             if f.open:
                 self.share(f)
 
     def share(self, f):
         self.divide(f)
-        if any(self.left[p] > 0 for p in f.people):
+        if any(self.able(p) for p in f.people):
             self.raised[f.name] = 1.0
         else:  # nobody can act, so the standing bid climbs by itself until the firm can think again
             self.raised[f.name] *= 1.5
             self.note("silent", firm=f.name, raised=self.raised[f.name])
-            if self.order(f, self.bids)[1] == 0 or self.order(f, self.bids)[0] == 0:
+            if not all(self.order(f, self.bids)):  # a bid of nothing cannot climb
                 for p in f.people:
-                    self.bids.pop(p, None)  # a bid of nothing cannot climb: back to the first bid
+                    self.bids.pop(p, None)
+                self.rescue.add(f.name)
 
     # ---- what a person sees
     def thinking_rules(self, f, size):
@@ -158,19 +180,22 @@ class Bidding(Costly):
                 "The highest bids are served first, and everyone who buys pays the same price: the best bid that was not fully served. "
                 "It can be far below your bid. New tokens that nobody buys are lost. "
                 "Tokens a firm holds keep until used or sold. A bid or an offer to sell stands every night until you change it, "
-                f"and 0 tokens stops it. Money spent on thinking cannot buy stock or new lines.{split} Whoever has none left "
-                "sits out until the firm has more, and a turn that runs over is repaid from the next purchase. If nobody in a firm can think, "
+                f"and 0 tokens stops it. A firm that has made no bid buys nothing. Money spent on thinking cannot buy stock or new lines.{split} Whoever has "
+                "too few left for a turn sits out until the firm has more, and a turn that runs over is repaid from the next purchase. If nobody in a firm can think, "
                 "its standing bid rises by half each night until somebody can. \"wait_turns\" lets you sit out the next turns (0 to 6) and "
                 "save tokens.")  # fmt: skip
 
     def thinking_view(self, person, f):
         (n, price), (m, ask) = self.order(f, self.bids), self.order(f, self.asks)
-        past = "; ".join(f"day {a['day']}: {money(a['price'])} for 1,000, {a['tokens']} sold" for a in self.auctions[-4:]) or "none yet"
+        past = "; ".join(f"day {a['day']}: {money(a['price'])} for 1,000, {a['tokens']} sold, {a['short']} more wanted at lower prices" for a in self.auctions[-4:]) or "none yet"
         today = "; ".join(f"{p}: {max(0, self.left[p])} left of {self.given[p]}" for p in f.people)
+        week = self.past[f.name][-4:]
+        worth = (f"\nOver the last {len(week) - 1} days {f.name} used {sum(t for t, _ in week[1:])} tokens and its cash went from "
+                 f"{money(week[0][1])} to {money(week[-1][1])}.") if len(week) > 1 else ""  # fmt: skip
         plan = "" if len(f.people) == 1 else "\nWanted a day, as proposals stand: " + "; ".join(f"{p}: {t}" for p, t in self.agreed(f).items()) + "."
-        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens. For today: {today}.{plan}\nStanding bid: {n} tokens at up to {money(price)} for "
-                f"1,000. For sale: {f'{m} tokens at {money(ask)} or more' if m else 'none'}.\nPast auctions: {past}.\n"
-                f"Your last turn used {self.last[person]} tokens.")  # fmt: skip
+        return (f"\nThinking: {f.name} holds {self.stock[f.name]} tokens. For today: {today}.{plan}\nStanding bid: {f'{n} tokens at up to {money(price)} for 1,000' if n else 'none'}"
+                f". For sale: {f'{m} tokens at {money(ask)} or more' if m else 'none'}.\nPast auctions: {past}.{worth}\n"
+                f"Your last turn used {self.last[person]} tokens" + (f"; your turns take {self.usual(person)} on average." if self.turns[person] else "."))  # fmt: skip
 
     def schema(self, person):
         out = dict(super().schema(person)["properties"])

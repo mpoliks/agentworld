@@ -25,6 +25,10 @@ Everything else is as in the version where firms share customers and can change 
 
 Six firms each. With free thinking, single agents used about 39,000 tokens a day in the last games. **Models:** the same five as before, at low reasoning with up to 10,000 tokens a reply. Spending stop: $4.
 
+**A first launch was stopped on about day 4.** Firms had an opening bid of 6,000 tokens at 0.10, and most agents simply repeated it; in some games every later bid was still 0.10. Now nobody is given a bid, firms start
+with two days' supply, and they see how much demand went unserved and how their cash moved against the tokens they used. People also need about three quarters of their usual turn to act, because staff with a few hundred
+tokens left were taking turns of several thousand and putting their firms in debt. The free games were not affected and were kept.
+
 **Scarce against staff is the fair test of staff that was missing:** the same total thinking, spread over one or four agents a firm.
 
 ## What to look at
@@ -37,7 +41,6 @@ Six firms each. With free thinking, single agents used about 39,000 tokens a day
 ## Limits
 
 - Three games a version can suggest and not show.
-- Until its people say otherwise, a firm bids for 6,000 tokens at up to 0.10. That may anchor early bids.
 - Models differ about tenfold in how much they write a turn, so the same tokens buy some firms many more turns than others.
 - A turn in progress may run past the firm's stock. The debt is repaid from the next purchase.
 - An agent's private thinking counts at its full length, though it can hardly steer it.
