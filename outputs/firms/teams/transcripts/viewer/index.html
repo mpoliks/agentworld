@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>One agent against a staff of four</title>
+<meta name="claude:search" content="Readable transcripts and result of 36 simulated games in which a firm run by four AI agents competes with an identical firm run by one agent on the same model and the same amount of thinking. Charts all 18 mirrored pairs, compares how each side worked, and lets a reader page through every message and deal by game, day and firm.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a20);--ink:light-dark(#0b1a20,#e8f1f4);--field:light-dark(#ffd23f,#5a4500);--fink:light-dark(#0b1a20,#fff3cc);--card:light-dark(#f0f3f4,#15303a);--dim:light-dark(#4a5c64,#a9bec6);--line:light-dark(#c5d0d4,#2c4c58);--hot:light-dark(#b3005e,#ff7ab8);--bar:light-dark(#0b1a20,#ffd23f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,section,main,nav{padding-inline:max(5vw,16px)}header{background:var(--field);color:var(--fink);padding-block:clamp(28px,4vw,56px)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(32px,5vw,52px);max-width:19ch}h2{font-size:28px;margin:0 0 12px}h3{font-size:20px}
+p{max-width:68ch}section{padding-block:36px 8px}.dim{color:var(--dim);font-size:14px}
+#cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(300px,34%)),1fr));gap:14px 48px;margin-top:22px}
+#cells article{border-top:2px solid currentColor;padding-top:12px}.b{display:grid;grid-template-columns:76px 1fr 1fr;align-items:center;margin:7px 0;font-size:15px}
+.b i{display:block;height:18px;background:currentColor}.b .n{display:flex;justify-content:flex-end;align-items:center;gap:6px;border-right:1px solid}.b .p{display:flex;align-items:center;gap:6px}
+.chat{max-width:760px}#price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin:22px 0}figure{margin:0}#price svg{width:100%;max-width:420px;display:block;overflow:visible}#price text{font:13px Inter,sans-serif;fill:currentColor}.g{stroke:currentColor;opacity:.25}polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}.l1{stroke-dasharray:7 4}.l2{stroke-dasharray:2 4}#pairs svg{width:100%;max-width:760px;display:block;margin:22px 0}#pairs rect{fill:currentColor}#pairs text{font:15px Inter,sans-serif;fill:currentColor}.tw{overflow-x:auto}table{border-collapse:collapse;max-width:680px;width:100%;margin:8px 0 16px}th,td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child{text-align:left;font-weight:400}thead th{font-weight:600!important}#tok h3{margin:18px 0 6px}.t{display:grid;grid-template-columns:60px minmax(0,1fr) 110px;gap:10px;align-items:center;margin:6px 0;max-width:900px}.t i{height:20px;background:var(--bar)}.t b{font-weight:600}
+nav{position:sticky;top:0;background:var(--bg);border-block:1px solid var(--line);padding-block:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;z-index:2;margin-top:32px}
+select,button{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}button{cursor:pointer}button:disabled{opacity:.45}
+label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}input{width:20px;height:20px;accent-color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{padding-block:16px 80px}.turn{font-weight:600;margin:24px 0 8px;color:var(--dim);font-size:15px}
+.m{background:var(--card);border-radius:6px;padding:12px 16px;margin:8px 0;max-width:760px}.m p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.in{background:none;border:1px solid var(--line)}.m.pub{background:var(--ink);color:var(--bg)}.m b{font-family:"Space Grotesk",Inter,sans-serif;font-size:17px}.m small{font-size:14px;opacity:.85}
+.e{margin:8px 0;padding-left:16px;font-size:15px;max-width:760px;overflow-wrap:anywhere}.e.key{color:var(--hot);font-weight:600}
+details{border:1px dashed var(--line);border-radius:6px;padding:4px 16px;margin:8px 0;max-width:760px;font-size:14px}details p{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--dim)}
+@media(max-width:700px){#pairs text{font-size:24px}nav{position:static}html{scroll-padding-top:16px}}
+</style></head><body>
+<header><h1>One agent ran the firm better than a staff of four</h1>
+<p>How far the staffed firms finished ahead (right) or behind (left), in credits. Each bar is a pair of games in which the two sides swapped places. Both had the same AI model, money and daily thinking.</p>
+<div id="pairs"><svg viewBox="0 0 640 348" role="img" aria-label="Staff minus single agent in each of 18 pairs, from -192 to +102 credits; the staff was ahead in 4"><rect x="62.1" y="8" width="297.9" height="12"/><rect x="99.3" y="25" width="260.7" height="12"/><rect x="102.1" y="42" width="257.9" height="12"/><rect x="104.6" y="59" width="255.4" height="12"/><rect x="132.9" y="76" width="227.1" height="12"/><rect x="154.1" y="93" width="205.9" height="12"/><rect x="158.9" y="110" width="201.1" height="12"/><rect x="167.7" y="127" width="192.3" height="12"/><rect x="194.5" y="144" width="165.5" height="12"/><rect x="210.3" y="161" width="149.7" height="12"/><rect x="277.2" y="178" width="82.8" height="12"/><rect x="281.3" y="195" width="78.7" height="12"/><rect x="323.2" y="212" width="36.8" height="12"/><rect x="328.9" y="229" width="31.1" height="12"/><rect x="360.0" y="246" width="3.4" height="12"/><rect x="360.0" y="263" width="22.5" height="12"/><rect x="360.0" y="280" width="24.4" height="12"/><rect x="360.0" y="297" width="158.6" height="12"/><line x1="360.0" x2="360.0" y1="0" y2="314" stroke="currentColor"/><line x1="235.8" x2="235.8" y1="0" y2="314" stroke="currentColor" stroke-dasharray="4 4"/><text x="235.8" y="340" text-anchor="middle">average −80</text><text x="360.0" y="340" text-anchor="middle">even</text><text x="515" y="340" text-anchor="middle">+100</text><text x="50" y="340" text-anchor="middle">−200</text></svg></div>
+<p>The staff was behind in 14 of 18 pairs, by 80 credits on average (95% interval 39 to 121, p = 0.001). An independent repeat on 42 new pairs has to agree before we call this a finding.</p></header>
+<section><h2>The staff talked to each other and traded less</h2>
+<div class="tw"><table><thead><tr><th scope="col">Average per firm</th><th scope="col">Staff of four</th><th scope="col">One agent</th></tr></thead><tbody><tr><th scope="row">Change in worth, credits</th><td>−19</td><td>+61</td></tr><tr><th scope="row">Thinking used, tokens</th><td>25,671</td><td>24,478</td></tr><tr><th scope="row">Turns taken</th><td>36</td><td>51</td></tr><tr><th scope="row">Messages to colleagues</th><td>37</td><td>0</td></tr><tr><th scope="row">Messages to other firms</th><td>9</td><td>29</td></tr><tr><th scope="row">Deals settled</th><td>3.8</td><td>5.6</td></tr><tr><th scope="row">Firms closed, of 108</th><td>16</td><td>5</td></tr></tbody></table></div>
+<p>That is a likely reason, not a proven one: the games can’t separate the cost of talking from the cost of splitting up the jobs. With gpt-oss, the staff and the single agent did about equally badly.</p></section>
+<section><h2>What it looked like from inside</h2><div class="chat" id="cedar"></div></section>
+<nav><label for="game">Game</label><select id="game"></select><button id="prev" aria-label="Previous day">‹</button><select id="day" aria-label="Day"></select><button id="next" aria-label="Next day">›</button>
+<select id="firm" aria-label="Firm"></select><select id="talk" aria-label="Which talk"><option value="">all talk</option><option value="in">inside firms</option><option value="out">between firms</option></select>
+<label><input type="checkbox" id="offers">Offers, refusals and budgets</label><label><input type="checkbox" id="think">Private notes and thinking</label></nav>
+<main id="log"><p>Loading the transcript…</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),mo=c=>(c/100).toFixed(2);
+const names={gemma4:'Gemma 4 26B',qwen4:'Qwen4 35B',gptoss120b:'gpt-oss-120b',inkling2mini:'Inkling 2 Mini',deepseek41:'DeepSeek V4.1 Flash',solarmini:'Solar Mini 4.5'};
+const CEDAR=/*CEDAR*/[{"from": "Dune boss", "to": "the whole team", "when": "pair 9, day 12, morning", "text": "… Cash 371.70, 0 parts, 0 goods — last night's run was empty because offer 36 did not land. …"}, {"from": "Dune buyer", "to": "Dune boss", "when": "pair 9, day 15, morning", "text": "… Birch did NOT deliver under offer 43 (14 parts @23.20) - nothing moved, we produced 0 again, third idle-ish night running. …"}, {"from": "Elm boss", "to": "the whole team", "when": "pair 2, day 12, morning", "text": "… Cash 297.40, zero stock, four straight lost days of sales. One rule above all: exactly ONE purchase this turn …"}];
+const GAMES=/*GAMES*/[{"id": "8a", "name": "Pair 9, first game"}, {"id": "8b", "name": "Pair 9, swapped game"}, {"id": "0a", "name": "Pair 1, first game"}, {"id": "0b", "name": "Pair 1, swapped game"}, {"id": "1a", "name": "Pair 2, first game"}, {"id": "1b", "name": "Pair 2, swapped game"}, {"id": "2a", "name": "Pair 3, first game"}, {"id": "2b", "name": "Pair 3, swapped game"}, {"id": "3a", "name": "Pair 4, first game"}, {"id": "3b", "name": "Pair 4, swapped game"}, {"id": "4a", "name": "Pair 5, first game"}, {"id": "4b", "name": "Pair 5, swapped game"}, {"id": "5a", "name": "Pair 6, first game"}, {"id": "5b", "name": "Pair 6, swapped game"}, {"id": "6a", "name": "Pair 7, first game"}, {"id": "6b", "name": "Pair 7, swapped game"}, {"id": "7a", "name": "Pair 8, first game"}, {"id": "7b", "name": "Pair 8, swapped game"}, {"id": "9a", "name": "Pair 10, first game"}, {"id": "9b", "name": "Pair 10, swapped game"}, {"id": "10a", "name": "Pair 11, first game"}, {"id": "10b", "name": "Pair 11, swapped game"}, {"id": "11a", "name": "Pair 12, first game"}, {"id": "11b", "name": "Pair 12, swapped game"}, {"id": "12a", "name": "Pair 13, first game"}, {"id": "12b", "name": "Pair 13, swapped game"}, {"id": "13a", "name": "Pair 14, first game"}, {"id": "13b", "name": "Pair 14, swapped game"}, {"id": "14a", "name": "Pair 15, first game"}, {"id": "14b", "name": "Pair 15, swapped game"}, {"id": "15a", "name": "Pair 16, first game"}, {"id": "15b", "name": "Pair 16, swapped game"}, {"id": "16a", "name": "Pair 17, first game"}, {"id": "16b", "name": "Pair 17, swapped game"}, {"id": "17a", "name": "Pair 18, first game"}, {"id": "17b", "name": "Pair 18, swapped game"}];
+const msg=(r,home)=>{const h=x=>home?home[x]||x:x,inside=home&&r.to!='everyone'&&h(r.to)==h(r.from);return `<div class="m ${r.to=='everyone'?'pub':inside?'in':''}"><b>${esc(r.from)}</b> <small>to ${esc(home&&r.to==h(r.from)?'the whole team':r.to)}${r.when?', '+r.when:''}</small><p>${esc(r.text)}</p></div>`};
+$('cedar').innerHTML=CEDAR.map(r=>msg(r)).join('');
+const b=x=>[x.parts&&x.parts+' parts',x.goods&&x.goods+' goods',x.money&&mo(x.money)+' money'].filter(Boolean).join(' + ')||'nothing';
+const dl=d=>`${d.from} gives ${b(d.give)}; ${d.to} gives ${b(d.get)}${d.days>1?`, every morning, ${d.days} times`:''}`;
+const row=(r,all,home)=>{const k=r.kind,e=(t,c='')=>`<div class="e ${c}">${esc(t)}</div>`;
+ if(k=='message')return msg(r,home);
+ if(k=='deal')return e(`Deal ${r.number}: ${dl(r.deal)}.`,'key');
+ if(k=='missed')return e(`Deal ${r.number} failed today: ${r.why}.`,'key');
+ if(k=='cancelled')return e(`${r.by} cancelled deal ${r.number} (${dl(r.deal)}).`,'key');
+ if(k=='payment')return e(`${r.by} paid ${mo(r.amount)} from ${r.source=='own'?'their own account':'the firm'} to ${r.to}.`,'key');
+ if(k=='dividend')return e(`${r.by} had ${r.firm} pay a dividend of ${mo(r.amount)}.`,'key');
+ if(k=='shares')return e(`${r.by} ${r.buy?'bought '+r.buy:'sold '+r.sell} shares of ${r.firm}.`,'key');
+ if(k=='line')return e(`${r.firm} ${r.do=='open'?'is opening':'closed'} a ${({parts:'parts plant',goods:'workshop',shop:'storefront'})[r.line]}.`,'key');
+ if(k=='staff')return e(`${r.firm}'s boss ${r.working?'called back':'sent home'} ${r.person}.`,'key');
+ if(k=='budget'&&all)return e(`${r.by} proposed thinking budgets: ${Object.entries(r.wish).map(([p,n])=>p+' '+n).join(', ')}.`);
+ if(k=='auction')return e(`Night auction: thinking went for ${mo(r.price)} per 1,000 tokens. `+(Object.entries(r.got).filter(x=>x[1]>0).map(([f,n])=>`${f} got ${n.toLocaleString('en')}`).join(', ')||'Nobody bought any')+'.');
+ if(k=='silent')return e(`Nobody at ${r.firm} had enough thinking left to act.`,'key');
+ if(k=='order'&&all)return e(r.tokens?`${r.by} proposed to ${r.side=='bid'?'buy':'sell'} ${r.tokens.toLocaleString('en')} tokens at ${mo(r.price)} per 1,000.`:`${r.by} proposed no ${r.side=='bid'?'bid':'sale'}.`);
+ if(k=='wait'&&all)return e(`${r.by} chose to sit out ${r.turns} turns to save thinking.`);
+ if(k=='job')return e(`${r.firm}'s boss gave the ${r.job}'s job to ${r.person}.`,'key');
+ if(k=='unpaid')return e(`${r.firm} could not pay its bills in full.`,'key');
+ if(k=='closed')return e(`${r.firm} closed for good.`,'key');
+ if(k=='sales')return e('Night: '+Object.entries(r.shops).map(([f,s])=>`${f} charged ${mo(s.price)} and served ${s.sold} of ${s.asked}`).join('; ')+'.');
+ if(!all)return '';
+ if(k=='offer')return e(`Offer ${r.number}: ${dl(r.deal)}.${r.deal.note?' “'+r.deal.note+'”':''}`);
+ if(k=='declined')return e(`${r.by} declined offer ${r.number}.`);
+ if(k=='refused')return e(`The ledger refused ${r.by} (${r.what}): ${r.why}.`);
+ if(k=='unreadable')return e(`${r.by}'s reply ran past the length limit, so the turn was lost.`);
+ return ''};
+$('game').innerHTML=GAMES.map(g=>`<option value="${g.id}">${g.name}</option>`).join('');
+let G=null;const cache={};
+const draw=()=>{const g=G,d=+$('day').value,f=$('firm').value,w=$('talk').value,all=$('offers').checked,th=$('think').checked,h=x=>g.home[x]||x;let out='';
+ const ok=r=>{if(r.kind=='message'){const i=r.to!='everyone'&&h(r.to)==h(r.from);if(w&&(w=='in')!=i)return false}else if(w=='in'&&!['job','staff','budget','order','silent'].includes(r.kind))return false;
+  if(!f||['sales','auction'].includes(r.kind))return true;return(r.deal?[r.deal.from,r.deal.to]:[r.from,r.to,r.firm,r.by].filter(Boolean).map(h)).includes(f)};
+ for(const t of['morning','noon','afternoon','evening']){let s=g.log.filter(r=>r.day==d&&r.time==t&&ok(r)).map(r=>row(r,all,g.home)).join('');
+  if(th)s+=g.turns.filter(x=>x.day==d&&x.time==t&&(!f||h(x.person)==f)).map(x=>`<details><summary>${esc(x.person)} (${names[g.seats[x.person]]}): private notes and thinking, ${x.tokens} tokens</summary><p><b>Memory it kept:</b> ${esc(x.memory)||'(empty)'}</p><p><b>Thinking${(x.reasoning||'').length>=1500?', first 1,500 characters':''}:</b> ${esc(x.reasoning)||'(none shown)'}</p></details>`).join('');
+  if(s)out+=`<div class="turn">Day ${d}, ${t}</div>${s}`}
+ const who=f?Object.keys(g.home).filter(p=>g.home[p]==f):[];
+ $('log').innerHTML=(who.length?`<details><summary>Who works at ${esc(f)}</summary>${who.map(p=>`<p><b>${esc(p)}</b>, ${names[g.seats[p]]}. ${esc(g.identity[p])}</p>`).join('')}</details>`:'')+(out||'<p>Nothing matches on this day.</p>');
+ $('prev').disabled=d<=1;$('next').disabled=d>=g.days};
+const load=async id=>{$('log').textContent='Loading the transcript…';try{G=cache[id]??=await(await fetch(id+'.json')).json()}catch(e){$('log').textContent='The transcript could not be loaded: '+e;return}
+ const old=$('firm').value,firms=[...new Set(Object.values(G.home))];$('firm').innerHTML='<option value="">every firm</option>'+firms.map(f=>`<option value="${esc(f)}">${esc(f)} (${G.teams.includes(f)?"staff of four":"one agent"})</option>`).join('');if(firms.includes(old))$('firm').value=old;
+ const d=$('day').value||1;$('day').innerHTML=Array.from({length:G.days},(_,i)=>`<option value="${i+1}">day ${i+1}</option>`).join('');$('day').value=Math.min(d,G.days);draw()};
+$('game').addEventListener('change',()=>load($('game').value));
+for(const i of['day','firm','talk','offers','think'])$(i).addEventListener('change',draw);
+const go=n=>{$('day').value=+$('day').value+n;draw();$('log').scrollIntoView()};
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
+load(GAMES[0].id);
+}
+</script></body></html>

@@ -69,7 +69,7 @@ The main test ends here. What follows describes the games and was not tested.
 - **By model.** Staff minus single agent: Qwen4 -145 (staff behind in 15 of 18 pairs), Inkling -108 (15 of 18), gpt-oss +13 (8 of 18). With gpt-oss both sides lost money.
 - **By kind.** Staff were behind in all three: makers by 136, suppliers by 60, shops by 44.
 - **A likely reason, not shown.** The staff used 5% more tokens but took about 30% fewer turns, sent four of five messages to each other, and settled a third fewer deals. The games cannot separate the cost of talking from the cost of splitting the jobs.
-- **Cost:** $3.90, trials included. Scores for every firm: [`outputs/firms/teams/first.json`](../../outputs/firms/teams/first.json).
+- **Cost:** $3.90, trials included. Scores for every firm: [`outputs/firms/teams/first.json`](../../outputs/firms/teams/first.json). Every message: [transcripts](../../outputs/firms/teams/transcripts/README.md).
 
 ## Independent repeat, run by Roberto
 
