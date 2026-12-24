@@ -41,6 +41,19 @@ def test_credits_buy_context_and_time_for_the_whole_firm_until_it_stops_paying()
     assert w.ready() == []
 
 
+def test_opening_a_line_costs_150_and_customers_are_twice_as_many():
+    w = fresh()
+    w.act("Birch boss", {"lines": [{"line": "shop", "do": "open"}, {"line": "goods", "do": "open"}]})
+    f = w.firms["Birch"]
+    assert f.cash == 24000 - 15000 and set(f.lines) == {"parts", "shop"}
+    w.audit()
+    shops = [w.firms[n] for n in ("Elm", "Flint", "Heron")]
+    for s in shops:
+        s.goods = 200
+    asked, _ = w.shared(shops)
+    assert 25 <= sum(asked.values()) <= 65 and w.layers == 3 and "30 to 60 customers" in w.rules("Elm 1")
+
+
 def test_notebook_keeps_only_what_is_written_and_shows_only_the_desk():
     w = fresh()
     me = "Birch boss"

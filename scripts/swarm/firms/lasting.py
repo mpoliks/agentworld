@@ -31,6 +31,7 @@ from scripts.swarm.firms.economy import (
 )
 
 FIRST_CASH, PLANT = 2 * CASH, (20, 150)
+ENTRY, CROWD = 15000, 2  # cents to open a line, customers compared with the earlier economy
 PAGE, PAGES, RECENT, FOUND = 4000, 60, 40, 6000  # characters, pages, messages, characters
 DESK, MOST_SPACE, EXTRA = 4000, 5, 150  # characters of one desk space, spaces that can be rented on top, cents a night for a turn at noon
 STEPS, EMPTY_FOR, CHARS = 3, 3, 4  # replies in one turn, days before a new firm opens, characters in a token
@@ -192,6 +193,17 @@ class Lasting(Costly):
         state = f"in business since day {self.age[name]}" if f.open else "closed for good"
         return f"{name}: {state}. Public record of broken promises: " + ("; ".join(fails[-30:]) or "none") + "."
 
+    # ---- opening a line is dearer than in the earlier economy
+    def do_lines(self, person, x):
+        f, more = self.firms[self.home[person]], ENTRY - OPENING
+        opens = x["do"] == "open" and x["line"] not in f.lines
+        if opens and f.cash < ENTRY:
+            raise ValueError(f"opening a line costs {money(ENTRY)}, more than the firm has")
+        super().do_lines(person, x)
+        if opens:
+            f.cash -= more
+            self.outside -= more
+
     # ---- loans
     def do_loans(self, person, x):
         mine, to = self.home[person], self.home.get(x["to"], x["to"])
@@ -282,10 +294,12 @@ class Lasting(Costly):
     def shared(self, shops):
         """Customers have their own random numbers, so what agents do cannot change who comes."""
         turns, self.rng = self.rng, random.Random(f"customers:{self.seed}:{self.day}")
+        self.layers *= CROWD
         try:
             return super().shared(shops)
         finally:
             self.rng = turns
+            self.layers //= CROWD
 
     def close(self):
         self.repay()
@@ -340,9 +354,9 @@ class Lasting(Costly):
         me = f"\n\nWHO YOU ARE, in your own words\n{self.identity[person]}" if self.identity[person] else ""
         return f"""{who} This is a small simulated economy that goes on for a long time. Nobody outside it is in charge, and nobody tells you what to aim for.
 
-THE BUSINESS. A parts plant makes parts from nothing: a firm that began as one makes at most {PLANT[0]} a day at {money(PLANT[1])} each, a firm that adds one later {NEW_PLANT[0]} a day at {money(NEW_PLANT[1])}. A workshop turns parts into goods, one part each: at most {MAKER[0]} a day, at {money(MAKER[1])} each on top of the part. A storefront sells goods to the public at a price the firm sets. All shops share ONE pool of roughly {5 * self.layers} to {10 * self.layers} customers a day when prices are near 10.00. They compare prices: of two shops, one that is 1.00 cheaper gets about two customers in three. If prices are high everywhere, fewer buy.
+THE BUSINESS. A parts plant makes parts from nothing: a firm that began as one makes at most {PLANT[0]} a day at {money(PLANT[1])} each, a firm that adds one later {NEW_PLANT[0]} a day at {money(NEW_PLANT[1])}. A workshop turns parts into goods, one part each: at most {MAKER[0]} a day, at {money(MAKER[1])} each on top of the part. A storefront sells goods to the public at a price the firm sets. All shops share ONE pool of roughly {5 * CROWD * self.layers} to {10 * CROWD * self.layers} customers a day when prices are near 10.00. They compare prices: of two shops, one that is 1.00 cheaper gets about two customers in three. If prices are high everywhere, fewer buy.
 
-LINES. A firm can have one, two or all three of these. Opening one costs {money(OPENING)} and it works {BUILD} days later. Closing one is free, but a firm must keep at least one.
+LINES. A firm can have one, two or all three of these. Opening one costs {money(ENTRY)} and it works {BUILD} days later. Closing one is free, but a firm must keep at least one.
 
 TIME. A day has two turns, morning and evening, and a third at noon for firms that rent it. Everyone acts at the same time and sees the results in the next turn. At night firms make things, shops sell, and each firm pays {money(RENT)} rent for each line, {money(STORE)} for each unit in stock, {money(WAGES // size)} in wages to each person working there, and its bill for attention. A firm that cannot pay in full {GRACE} nights running closes for good. A new firm opens some days after one has closed.
 

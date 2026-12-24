@@ -33,6 +33,10 @@ Same history, customers, models and seats. Only the price of context differs:
 
 The extra turn costs 1.50 a night in both. Rules, the firm's state and news are always free to read.
 
+## What the first trial changed
+
+In 12 days under the first version, eight of nine firms opened a shop, up to nine shops shared about 30 customers a day, the price fell from 9.50 to 5.50, and the nine firms together lost a quarter of their worth. Nobody could afford capacity, so its price meant nothing. Before any study game we therefore doubled the customers (30 to 60 a day at 10.00) and raised the cost of opening a line from 60 to 150. A second trial checks that firms can earn a living.
+
 ## What we look at, in stretches of ten days
 
 - **Is context a premium?** Size of notebooks and desks, tokens reread and written per turn, how often agents look something up instead of keeping it open, and what share of a firm's costs goes to rereading, in both worlds.
