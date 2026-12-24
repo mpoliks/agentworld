@@ -49,3 +49,21 @@ Target ten paired histories per eligible model subject to a shared USD 10
 ceiling including screening. Two models would need up to 16,320 game calls
 plus 60 checks. Verify affordability before committing. No confirmatory
 claim or change to the staff protocol.
+
+## Exploratory preflight only · 24 December
+
+This addendum opens the comprehension screen only. No paid game, pilot
+or confirmation. Keep the existing bank and answers from f06cc2d.
+Roberto owns g1-screen-v1. IDs are model name plus item index 0–29
+in that namespace. They separate cache keys, not provider sampling seeds.
+Two independent streams, one sequential pass per model. Use hosted.Asker
+and CHEAP at 2127817, PrimeIntellect only, Qwen4 35B FP8 and Inkling 2
+Mini FP4, low effort, 2048 completion tokens including reasoning, no fallback.
+Use the hosted retry policy for transport faults only. No repeat of incorrect
+or truncated responses. Preserve raw evidence privately. Reserve at most USD 1
+of the shared USD 10 for this screen. Carry the ledger forward. Expect minutes.
+Stop at the report regardless of passes. Require a merged pilot plan before games.
+
+From the clean 2127817 checkout with the G1 tree on PYTHONPATH run
+`python -m scripts.astra.final_use.screen_run --screen-only --out "$PRIVATE_G1"`.
+Use a fresh private directory outside Git and reuse only for interruption.

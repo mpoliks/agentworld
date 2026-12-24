@@ -69,3 +69,25 @@ def test_corrupt():
     trace[0]["used"] = (42, 42)
     with pytest.raises(ValueError):
         score(trace)
+
+
+def test_access_gate():
+    from types import SimpleNamespace
+
+    from .screen_run import assess
+
+    def fake(payload):
+        return {
+            "content": '{"answer":"0"}',
+            "served": {"model": "fixture"},
+            "finish": "stop",
+            "tokens": 4,
+            "cost": 0.0,
+        }
+
+    fake.host = SimpleNamespace(model="fixture")
+    result = assess("fixture", fake)
+    assert result["tokens"] == 120 and not result["pass"]
+    fake.host.model = "other"
+    with pytest.raises(ValueError):
+        assess("fixture", fake)
