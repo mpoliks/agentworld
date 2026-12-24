@@ -51,4 +51,4 @@ export OPENROUTER_API_KEY=...          # or save it in ~/.config/agentworld-open
 - **Hosts are pinned.** The same model can behave very differently at another host, so each stays with one provider and never switches silently.
 - Replies are not reproducible: the same game run again gives different play.
 
-Transcripts are not in the repo. Scores are in `outputs/firms/`.
+Scores are in `outputs/firms/`. The staff test's [full transcripts](../../outputs/firms/teams/transcripts/README.md) are there too; those of the other games are not.

@@ -19,7 +19,7 @@ replaces the GPU handoff and the review rule in §1:
 
 - **Merge your own pull request** when its tests pass. Reviews are welcome and can come afterwards.
 - **Still required:** the plan is merged before the first paid study game, and is not changed after results are seen. Exploratory work is labelled so.
-- **Each run has one owner, its own block of histories, its own folder and its own spending stop.** Publish scores in `outputs/`, never keys. Transcripts stay out of the repo.
+- **Each run has one owner, its own block of histories, its own folder and its own spending stop.** Publish scores in `outputs/`, never keys. Transcripts may be published there too, once scanned for keys and private details.
 - **Finished modules are not edited while a study that uses them is running.** Add a new module instead.
 - **Ask first** only for renting a GPU, spending past a plan's stop, or changing a fixed plan.
 
