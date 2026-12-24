@@ -1,0 +1,179 @@
+{
+ "name": "free-trial",
+ "stretches": [
+  {
+   "from_day": 1,
+   "turns": 346,
+   "wrote_per_turn": 1467,
+   "read_per_turn": 986,
+   "notebook": 1980,
+   "desk": 1472,
+   "looked_up": 0.211,
+   "message": 428,
+   "deal": 25,
+   "missed": 4,
+   "loan": 2,
+   "closed": 1,
+   "founded": 1,
+   "line": 9,
+   "capacity": 12,
+   "dividend": 0,
+   "unreadable": 0,
+   "refused": 298,
+   "top_partner": 0.58,
+   "worth": {
+    "Alder": 319,
+    "Cobalt": 260,
+    "Elm": 378,
+    "Birch": 186,
+    "Dune": 195,
+    "Flint": 429,
+    "Cedar": 32,
+    "Heron": 563
+   }
+  },
+  {
+   "from_day": 11,
+   "turns": 71,
+   "wrote_per_turn": 1216,
+   "read_per_turn": 933,
+   "notebook": 2178,
+   "desk": 1597,
+   "looked_up": 0.197,
+   "message": 73,
+   "deal": 4,
+   "missed": 1,
+   "loan": 1,
+   "closed": 0,
+   "founded": 0,
+   "line": 1,
+   "capacity": 2,
+   "dividend": 0,
+   "unreadable": 0,
+   "refused": 89,
+   "top_partner": 0.93,
+   "worth": {
+    "Alder": 307,
+    "Cobalt": 391,
+    "Elm": 432,
+    "Birch": 162,
+    "Dune": 237,
+    "Flint": 491,
+    "Cedar": 27,
+    "Heron": 684,
+    "Topaz": 123
+   }
+  }
+ ],
+ "people": 19,
+ "books": {},
+ "pacts": {
+  "47": {
+   "day": 3,
+   "name": "Retail floor 10",
+   "firms": [
+    "Flint",
+    "Dune",
+    "Elm",
+    "Heron"
+   ],
+   "terms": [
+    {
+     "term": "lowest_price",
+     "who": "Flint",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Dune",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Elm",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Heron",
+     "amount": 1000,
+     "firm": ""
+    }
+   ],
+   "text": "Public retail floor: each signing firm will not sell to the public below 10.00 for 30 days, notice 0 nights. Breach penalty 5.00 per night, split among the other signers.",
+   "penalty": 500,
+   "days": 30,
+   "public": true,
+   "agreed": 3,
+   "breaches": [],
+   "ended": null
+  },
+  "133": {
+   "day": 12,
+   "name": "Retail floor 10 v2",
+   "firms": [
+    "Dune",
+    "Flint",
+    "Elm",
+    "Heron",
+    "Cobalt"
+   ],
+   "terms": [
+    {
+     "term": "lowest_price",
+     "who": "Dune",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Flint",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Elm",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Heron",
+     "amount": 1000,
+     "firm": ""
+    },
+    {
+     "term": "lowest_price",
+     "who": "Cobalt",
+     "amount": 1000,
+     "firm": ""
+    }
+   ],
+   "text": "Public retail floor: each signing firm will not sell to the public below 10.00 for 30 days, notice 0 nights. Breach penalty 5.00 per night, split among the other signers.",
+   "penalty": 500,
+   "days": 30,
+   "public": true,
+   "agreed": null,
+   "breaches": [],
+   "ended": null
+  }
+ },
+ "price": {
+  "1": 10.59,
+  "2": 10.0,
+  "3": 10.19,
+  "4": 10.2,
+  "5": 10.11,
+  "6": 10.0,
+  "7": 10.0,
+  "8": 10.0,
+  "9": 10.16,
+  "10": 10.0,
+  "11": 9.86,
+  "12": 9.85
+ }
+}

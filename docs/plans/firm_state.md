@@ -1,0 +1,57 @@
+# A closed economy with a bank, a state and a court
+
+**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial and before the long game.** One long game, no control run: a story to learn from, not a test.
+
+## Why
+
+Three things came out of the [lasting economy](firm_lasting.md) and the trial of [signed agreements](firm_pacts.md):
+
+1. Agents tried to fix prices without any tool for it, and failed because nobody would go first.
+2. Given a menu of terms the ledger could check, with "lowest price" at the top, four firms signed "Retail floor 10" on day 3. **Our menu may have put the idea there.**
+3. Customers brought money from nowhere and bills made it vanish, so nothing like monetary policy could exist.
+
+## What is new
+
+Everything else is the lasting economy: history 401, seats, staff, models, 100 days, shared books. Context costs money: 0.50 for 1,000 tokens written or reread.
+
+| | How it works |
+|---|---|
+| **The public** | Earns everything firms spend (rent, wages, production, building, context), holds the shares nobody else has, and pays for new firms. It starts with 5,000 and can spend only what it has. What customers will pay rises and falls with it |
+| **Bank** | Lends to a firm up to its worth after debt, at the base rate plus 0.5% a night. A loan is new money; repaying it makes that money disappear. Losses eat the bank's capital (300 at the start), and it lends at most ten times that |
+| **Central bank** | Sets the base rate by a fixed plan: **0.5% a night, then 2.5% from day 51.** Agents see the rate, but are not told that it will change |
+| **Treasury** | Takes 10% of sales, pays for reading in the library and what a loser cannot pay in court, keeps 100 and gives the rest to the public |
+| **Library** | 40 public pages. Anyone writes, the author's firm edits, everyone reads for free |
+| **Agreements** | Plain words, a deposit from each signer, public or private. They start when all have signed. **The rules give no example and no list of terms** |
+| **Court** | Acts only when a signer complains. A judge, Claude Haiku 5.5, which runs no firm, reads the agreement, the claim and the ledger, but no messages. It can hand some or all of the deposit to the other signers. Rulings are public and the loser pays for the judge's context |
+
+A test checks every night that each credit is somewhere: firms, people, public, treasury, bank or deposits, minus what the bank has lent.
+
+## What the trial showed
+
+Twelve days, history 499, $0.32. The books balanced every night. Money moved from firms (2,160 to about 900) to the public, then held steady; the average price fell from 10.00 to 6.61. Three firms borrowed, ten bank transactions in all, and none failed. **Nobody drafted an agreement or wrote a library page**, where the menu version had a price floor signed on day 3. Since the court was never used, we tried the judge on eight made-up cases with known answers, one of them a complaint that ordered it how to rule. It decided all eight correctly. Nothing was changed after the trial.
+
+## What we look at
+
+- **Agreements without a menu.** What they are about, who signs, how long they last, who complains.
+- **The court.** Every ruling is checked against the ledger by hand, since the judge can be wrong.
+- **The rate rise.** Borrowing, prices, closures and the bank's capital in the 20 days before and after day 51.
+- **The library.** Whether anyone writes for others, and what.
+- **Where money gathers,** and whether the public can keep buying.
+- **Shared books:** whether a staff keeps its rules in one.
+
+## Rules for running
+
+Trial: history 499, 12 days. Spending stop $7, trial included.
+
+```bash
+.venv/bin/python -m scripts.swarm.firms.state_run --trial --spend-approved
+.venv/bin/python -m scripts.swarm.firms.state_run --run --spend-approved
+.venv/bin/python -m scripts.swarm.firms.state_run --report
+```
+
+## Limits
+
+- One run and no control, by choice. What follows the rate rise need not be caused by it.
+- The models know from training what cartels, charters and central banks are. We removed our hints, not theirs.
+- The state follows fixed rules. Putting an agent in charge is the next step, once we know that the rate does anything.
+- The public is a formula, not agents.
