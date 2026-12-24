@@ -79,6 +79,16 @@ fixed seed. It is fixed here together with the first run, before either has resu
 - **Both agree:** both below 0.05 with the same sign. That is the only case we call a finding.
 - **One or neither:** we report both, with their intervals, and an average over all 60 pairs as a description.
 
+### Amendment before the repeat's first game, 24 December 2026
+
+Roberto audited the design without seeing any scores, and the first run was already complete. Design, measure, test and mark stay as they were.
+
+- **Backup host.** If DeepInfra cannot serve gpt-oss-120b to Roberto's account, the whole repeat uses Crusoe instead (`--gptoss-host crusoe`): same model, same bf16 precision. It is chosen before the first game and cannot change afterwards.
+- **Shared random numbers (found by Roberto).** Turn order and customer demand draw from one random stream, so two mirrored games can get different demand once agents skip a turn. Pairs share a history's seed, not every demand shock.
+  This adds noise and gives neither side an edge by design. Both blocks keep it; later studies should use separate streams.
+- **Equal grants, not exactly equal thinking (found by Roberto).** Someone's last turn can overdraw their balance, and a staff can overdraw four balances where a single agent overdraws one. Each side also makes one unmetered call per person to choose a name.
+  We therefore say "the same daily grant", and report the measured ratio of tokens used in games next to the result. Later studies should settle debts at the end.
+
 ## Limits
 
 - **Power.** Firms' gains varied by 120 to 280 credits (standard deviation) in earlier games. If pairs vary by about 100, eighteen pairs can reliably detect (80% power) only a difference of about 70 credits, on a start of about 280. The repeat below can detect about 45.
