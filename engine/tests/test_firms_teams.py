@@ -78,7 +78,7 @@ def test_worth_at_the_start_is_right():
 
 def test_whole_study_by_random_players(tmp_path, monkeypatch):
     monkeypatch.setattr(tr, "OUT", tmp_path)
-    monkeypatch.setattr(tr, "PAIRS", range(3))
+    monkeypatch.setattr(tr, "BLOCKS", {"first": (range(3), 1.0)})
     for i in range(3):
         for s in "ab":
             w, who = tr.setup(f"{i}{s}")
@@ -102,9 +102,9 @@ def test_whole_study_by_random_players(tmp_path, monkeypatch):
 
 
 def test_the_pair_measure_is_staff_minus_one(tmp_path, monkeypatch):
-    monkeypatch.setattr(tr, "load", lambda n: {"finished": True, "n": n})
+    monkeypatch.setattr(tr, "load", lambda n, out=None: {"finished": True, "n": n})
     monkeypatch.setattr(tr, "OUT", tmp_path)
-    monkeypatch.setattr(tr, "PAIRS", range(2))
+    monkeypatch.setattr(tr, "BLOCKS", {"first": (range(2), 1.0)})
     row = dict.fromkeys(("tokens", "turns", "deals", "messages", "refused", "unreadable", "opened", "closed", "dividends"), 1)
     for n in ("0a", "0b", "1a", "1b"):
         (tmp_path / n).mkdir()
@@ -113,3 +113,20 @@ def test_the_pair_measure_is_staff_minus_one(tmp_path, monkeypatch):
                                                 for i, f in enumerate("abcdef")})  # fmt: skip
     got = tr.score()
     assert list(got["pairs"].values()) == [20.0, 20.0] and got["mean"] == 20
+
+
+def test_blocks_share_no_history_and_balance_the_models():
+    seeds = {}
+    for name, (pairs, _) in tr.BLOCKS.items():
+        seeds[name] = {101 + i for i in pairs}
+        assert len(pairs) % 3 == 0 and [n for w in tr.waves(pairs) for n in w] == [f"{i}{s}" for i in pairs for s in "ab"]
+    assert not seeds["first"] & seeds["repeat"] and 101 + 98 not in seeds["first"] | seeds["repeat"]
+    assert tr.home("first") != tr.home("repeat")
+
+
+def test_the_large_test_agrees_with_the_exact_one():
+    rng = random.Random(4)
+    d = [rng.gauss(15, 40) for _ in range(20)]
+    exact = tr.flips(d)
+    more = tr.flips(d + [0.0])  # a zero changes nothing, but takes the sampled path
+    assert abs(exact - more) < 0.005 and tr.flips([30.0] * 42) < 0.001

@@ -3,6 +3,9 @@
 python -m scripts.swarm.firms.teams_run --trial --spend-approved
 python -m scripts.swarm.firms.teams_run --run --spend-approved
 python -m scripts.swarm.firms.teams_run --score
+python -m scripts.swarm.firms.teams_run --publish
+
+Add --block repeat for the independent repeat on new market histories. Each block has its own folder and spending stop.
 """
 
 import argparse
@@ -13,6 +16,7 @@ from collections import Counter, defaultdict
 from math import sqrt
 from statistics import mean, stdev
 
+import numpy as np
 from scipy.stats import t as student
 
 from scripts.open_models import ROOT
@@ -23,13 +27,14 @@ from scripts.swarm.firms.pilot import flip
 from scripts.swarm.firms.teams import Teams
 
 OUT = ROOT / ".agentworld/runs/firms/teams"
+PUBLIC = ROOT / "outputs/firms/teams"
 SOURCES = ("docs/plans/firm_teams.md", "scripts/swarm/firms")
-CAP, DAYS = 4.2, 15
+DAYS = 15
 DAILY = {"qwen4": 3200, "inkling2mini": 1200, "gptoss120b": 950}  # tokens a day: what four turns of a single agent on that model took in the trial
 THREE = tuple(DAILY)
 SIDES = {"a": ("Alder", "Dune", "Elm"), "b": ("Birch", "Cobalt", "Flint")}  # the firms with a staff of four
-PAIRS = range(12)
-WAVES = [[f"{i}{s}" for i in w for s in SIDES] for w in (PAIRS[:6], PAIRS[6:])]
+BLOCKS = {"first": (range(18), 4.2), "repeat": (range(102, 144), 20.0)}  # pairs of games, dollars
+WAVE = 6  # pairs side by side
 TRIAL = ["98a"]
 BEGIN = {"supplier": 260, "maker": 292, "shop": 288}  # what a firm is worth at the start
 
@@ -43,8 +48,16 @@ def setup(name):
     return w, {p: model[f] for p, f in w.home.items()}
 
 
-def game(name, ledger, commit):
-    (w, who), folder = setup(name), OUT / name
+def home(block):
+    return OUT if block == "first" else OUT.with_name(f"teams-{block}")
+
+
+def waves(pairs):
+    return [[f"{i}{s}" for i in pairs[k : k + WAVE] for s in SIDES] for k in range(0, len(pairs), WAVE)]
+
+
+def game(name, ledger, commit, out):
+    (w, who), folder = setup(name), out / name
     talkers = {m: cr.Talker(m, ledger, folder / m) for m in THREE}
 
     def save(state):
@@ -59,34 +72,34 @@ def game(name, ledger, commit):
     return {"done": True}
 
 
-def run(waves, approved):
+def run(waves, approved, out, cap):
     if not approved:
         raise SystemExit("This spends money: add --spend-approved")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    with hosted.alone(OUT):
-        ledger = hosted.Ledger(OUT / "ledger.jsonl", CAP)
+    with hosted.alone(out):
+        ledger = hosted.Ledger(out / "ledger.jsonl", cap)
         for names in waves:
             before = ledger.total()
             left = list(names)
             for wait in (20, 60, 0):
-                got = hosted.each(left, lambda n: game(n, ledger, commit))
+                got = hosted.each(left, lambda n: game(n, ledger, commit, out))
                 left = [n for n in left if "stopped" in got[n]]
                 if not left:
                     break
                 time.sleep(wait)
             spent = ledger.total() - before
             print(f"WAVE DONE for ${spent:.2f}, unfinished: {left}", flush=True)
-            if names is not waves[-1] and ledger.total() + 1.15 * spent > CAP:
+            if names is not waves[-1] and ledger.total() + 1.15 * spent > cap:
                 print("The next wave does not fit in the budget and is not started", flush=True)
                 break
         print("ALL DONE", flush=True)
 
 
 # ------------------------------------------------------------------------- scoring
-def load(name):
-    return json.loads((OUT / name / "game.json").read_text())
+def load(name, out=None):
+    return json.loads(((out or OUT) / name / "game.json").read_text())
 
 
 def firms(g):
@@ -116,22 +129,31 @@ def firms(g):
                 **{k: n[f][k] for k in ("deals", "messages", "refused", "unreadable", "opened", "closed")}} for f, b in last.items()}  # fmt: skip
 
 
-def score():
-    pairs, rows, missing = {}, [], []
-    for i in PAIRS:
+def flips(d):
+    """Exact for up to 20 pairs; above that, 200,000 random flips from a fixed seed."""
+    if len(d) <= 20:
+        return flip(d)
+    d = np.array(d, dtype=float)
+    signs = np.random.default_rng(1).integers(0, 2, (200_000, len(d))) * 2 - 1
+    return float((1 + (np.abs(signs @ d) >= abs(d.sum()) - 1e-9).sum()) / 200_001)
+
+
+def score(block="first"):
+    out_dir, pairs, rows, missing = home(block), {}, [], []
+    for i in BLOCKS[block][0]:
         names = [f"{i}{s}" for s in SIDES]
-        if not all((OUT / n / "game.json").exists() and load(n)["finished"] for n in names):
+        if not all((out_dir / n / "game.json").exists() and load(n, out_dir)["finished"] for n in names):
             missing.append(i)
             continue
-        two = [firms(load(n)) for n in names]
+        two = [firms(load(n, out_dir)) for n in names]
         pairs[i] = round(mean(x["gain"] * (1 if x["team"] else -1) for g in two for x in g.values()) * 2, 2)
-        rows += [x for g in two for x in g.values()]
-    out = {"pairs": pairs, "missing": missing}
+        rows += [{"game": n, "firm": f, **x} for n, g in zip(names, two, strict=True) for f, x in g.items()]
+    out = {"block": block, "pairs": pairs, "missing": missing}
     if len(pairs) > 1:
         d = list(pairs.values())
         half = student.ppf(0.975, len(d) - 1) * stdev(d) / sqrt(len(d))
         out |= {"mean": round(mean(d), 1), "sd": round(stdev(d), 1), "interval95": [round(mean(d) - half, 1), round(mean(d) + half, 1)],
-                "p": flip(d)}  # fmt: skip
+                "p": flips(d)}  # fmt: skip
 
     def side(test):
         return {name: {k: round(mean(x[k] for x in rows if x["team"] == team and test(x)), 2)
@@ -143,20 +165,28 @@ def score():
         for key in ("kind", "model"):
             out[key] = {v: side(lambda x, v=v, key=key: x[key] == v) for v in sorted({x[key] for x in rows})}
         out["thinking_ratio"] = round(out["all"]["staff"]["tokens"] / out["all"]["one"]["tokens"], 3)
+        out["firms"] = rows
     return out
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
-    for flag in ("--trial", "--run", "--score"):
+    for flag in ("--trial", "--run", "--score", "--publish"):
         action.add_argument(flag, action="store_true")
+    parser.add_argument("--block", choices=BLOCKS, default="first")
     parser.add_argument("--spend-approved", action="store_true")
     args = parser.parse_args()
+    pairs, cap = BLOCKS[args.block]
     if args.score:
-        print(json.dumps(score(), indent=1))
+        print(json.dumps({k: v for k, v in score(args.block).items() if k != "firms"}, indent=1))
+    elif args.publish:
+        path = PUBLIC / f"{args.block}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(path, score(args.block))
+        print(f"Scores without transcripts are in {path.relative_to(ROOT)}: commit that file")
     else:
-        run([TRIAL] if args.trial else WAVES, args.spend_approved)
+        run([TRIAL] if args.trial else waves(pairs), args.spend_approved, home(args.block), cap)
 
 
 if __name__ == "__main__":
