@@ -1,6 +1,6 @@
 # Does a staff of four run a firm better than one agent?
 
-**Status: fixed 2026-12-24, after two trials and before any study game.**
+**Status: first run complete; the plan was fixed 2026-12-24, after two trials and before any study game. The repeat is still to run.**
 Earlier games hinted that a staff does no better or worse, but [none of those comparisons was clean](firm_findings.md): staff either thought far more in total, or bought much less thinking than was on offer.
 
 ## Question
@@ -46,6 +46,30 @@ Two trials on history 199, outside the study. Only thinking use, survival, turns
   120 to 240. When thinking ran short a rule gave it all to the boss, so some staff hardly acted: each person now has their own balance. Staff used more thinking than single agents, who left some unused: the daily supply was cut,
   and firms start with one day's supply instead of two.
 - **Second trial, one game.** No firm closed. Staffed firms used 76,834 tokens and single agents 76,298, a ratio of 1.01. Everyone on every staff took turns. 1 of 254 turns could not be read. It cost $0.09. Nothing was changed after it except the number of pairs, from a drafted 12 to 18, because games cost less than expected.
+
+## Result of the first run, 24 December 2026
+
+**The staff did worse.** Over 18 pairs, staffed firms ended 80 credits behind single agents (95% interval 39 to 121 behind, exact p = 0.001). The staff came out ahead in 4 of the 18 pairs. All 36 games finished.
+By the rule below this is not yet a finding: the independent repeat has to agree.
+
+| Average per firm | Staff of four | One agent |
+|---|---|---|
+| Change in worth, credits | -19 | +61 |
+| Tokens used | 25,671 | 24,478 |
+| Turns taken | 36 | 51 |
+| Deals settled | 3.8 | 5.6 |
+| Messages sent to colleagues | 37 | 0 |
+| Messages sent to other firms | 9 | 29 |
+| Units made | 83 | 108 |
+| Units sold in a shop | 31 | 44 |
+| Firms closed, of 108 | 16 | 5 |
+
+The main test ends here. What follows describes the games and was not tested.
+
+- **By model.** Staff minus single agent: Qwen4 -145 (staff behind in 15 of 18 pairs), Inkling -108 (15 of 18), gpt-oss +13 (8 of 18). With gpt-oss both sides lost money.
+- **By kind.** Staff were behind in all three: makers by 136, suppliers by 60, shops by 44.
+- **A likely reason, not shown.** The staff used 5% more tokens but took about 30% fewer turns, sent four of five messages to each other, and settled a third fewer deals. The games cannot separate the cost of talking from the cost of splitting the jobs.
+- **Cost:** $3.90, trials included. Scores for every firm: [`outputs/firms/teams/first.json`](../../outputs/firms/teams/first.json).
 
 ## Independent repeat, run by Roberto
 
