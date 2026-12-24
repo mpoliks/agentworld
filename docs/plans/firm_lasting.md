@@ -14,8 +14,9 @@ Marek's question: **if agents live long, does context become a scarce good, as t
 
 | New | How it works |
 |---|---|
-| Long life | 100 days, two turns a day, the same agents throughout. Nobody is told when it ends |
-| Notebook | Up to 60 named pages of 4,000 characters each. The agent chooses which pages lie open on its desk every turn (12,000 characters at most) and how many old messages it sees again. Of other pages it sees only the names |
+| Long life | 100 days, two turns a day (three for firms that pay for it), the same agents throughout. Nobody is told when it ends |
+| Notebook | Up to 60 named pages of 4,000 characters each. The agent chooses which pages lie open on its desk every turn (4,000 characters, more if the firm rents space) and how many old messages it sees again. Of other pages it sees only the names |
+| Capacity for sale | A firm can rent up to five more desk spaces of 4,000 characters for each of its people, and a third turn a day at noon (1.50 a night). It can start and stop any night |
 | Steps | Up to three in a turn: look up a page, old messages, past deals, a firm's record or old prices, then act |
 | One purse | No token grants and no debts. The firm pays cash every night for what its people wrote (0.50 for 1,000 tokens) and, in one world, for what they reread |
 | Four without fixed jobs | A staff may divide the work as it likes, so we can see whether it does |
@@ -25,16 +26,17 @@ Marek's question: **if agents live long, does context become a scarce good, as t
 
 ## The two worlds
 
-Same history, customers, models and seats. Only one price differs:
+Same history, customers, models and seats. Only the price of context differs:
 
-- **free:** reading one's own records costs nothing.
-- **paid:** reading them costs 0.50 for 1,000 tokens, the same as writing. Hosts charge about a fifth of that ratio; we set it high on purpose, to see what gives.
+- **free:** rereading and extra desk space cost nothing.
+- **paid:** rereading costs 0.50 for 1,000 tokens, the same as writing, and each extra desk space 0.50 a night. Hosts charge about a fifth of that ratio; we set it high on purpose, to see what gives.
 
-Rules, the firm's state and news are always free to read.
+The extra turn costs 1.50 a night in both. Rules, the firm's state and news are always free to read.
 
 ## What we look at, in stretches of ten days
 
 - **Is context a premium?** Size of notebooks and desks, tokens reread and written per turn, how often agents look something up instead of keeping it open, and what share of a firm's costs goes to rereading, in both worlds.
+- **What do credits buy?** Marek's second question: can money be a reward because it buys more time or more context? We look at who rents space or the noon turn, whether they keep it, and whether rich firms buy more and then pull further ahead.
 - **What do agents keep?** We read the notebooks: customers, prices, promises, lessons, plans.
 - **Do they change with time?** Repeat partners, loans, broken promises, new lines, closures, and whether the first firms do better than later ones.
 - **Does a staff divide its work,** and does it stay that way?
@@ -55,3 +57,4 @@ History 401; trial 499, 12 days, paid world. Spending stop $9, trial included. T
 - One history and one run per world. Two runs of the same rules can differ a great deal.
 - A token is counted as four characters when read, and as the host counts it when written.
 - Three small models at low reasoning.
+- Buying capacity and doing well can go together without one causing the other: rich firms can afford more. Testing that needs capacity handed out by lot.

@@ -27,12 +27,12 @@ DAYS, WRITE = 100, 0.5
 MODELS = ("qwen4", "inkling2mini", "minimax31flash")
 MINIMAX = hosted.Host("minimax/minimax-m3.1-flash", "modelrun/fp4", "ModelRun", "fp4", 0.09, 0.45)
 STAFFED = ("Cedar", "Dune", "Elm")  # one of each kind, each on another model
-WORLDS = {"free": 0.0, "paid": 0.5}  # credits for reading 1,000 tokens of one's own records
+WORLDS = {"free": (0.0, 0.0), "paid": (0.5, 0.5)}  # credits for rereading 1,000 tokens, and for a desk space a night
 AGAIN = ("You looked things up:\n\n{found}\n\nStep {step} of {steps} of the same turn. {last}")
 
 
 def setup(name):
-    w = Lasting(499 if "-" in name else 401, STAFFED, WRITE, WORLDS[name.split("-")[0]])
+    w = Lasting(499 if "-" in name else 401, STAFFED, WRITE, *WORLDS[name.split("-")[0]])
     model = {f: MODELS[(i // 3 + 2 * (i % 3)) % 3] for i, f in enumerate(w.firms)}  # firms come in rounds of supplier, maker, shop
     return w, model
 
@@ -164,7 +164,7 @@ def report(g, span=10):
                 partners[r["deal"]["to"]][r["deal"]["from"]] += 1
         out.append({"from_day": a, "turns": len(turns), "wrote_per_turn": round(wrote / len(turns)), "read_per_turn": round(read / len(turns)),
                     "notebook": round(mean(size.get(p, 0) for p in here)), "desk": round(mean(desk.get(p, 0) for p in here)),
-                    "looked_up": round(mean(bool(t["looked"]) for t in turns), 3), **{k: n[k] for k in ("message", "deal", "missed", "loan", "closed", "founded", "line", "dividend", "unreadable", "refused")},
+                    "looked_up": round(mean(bool(t["looked"]) for t in turns), 3), **{k: n[k] for k in ("message", "deal", "missed", "loan", "closed", "founded", "line", "capacity", "dividend", "unreadable", "refused")},
                     "top_partner": round(mean(max(c.values()) / sum(c.values()) for c in partners.values()), 2) if partners else None,
                     "worth": {f: round((b["cash"] + 250 * b["parts"] + 400 * b["goods"]) / 100) for f, b in books[-1]["firms"].items() if b["open"]}})  # fmt: skip
     return {"name": g["name"], "stretches": out, "people": len(home)}

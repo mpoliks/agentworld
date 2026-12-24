@@ -4,6 +4,7 @@ Plan: docs/plans/firm_lasting.md. Extends costly.py, which stays as it is. New h
   - each agent keeps a notebook of named pages and chooses which of them lie open on its desk every turn
   - a turn has up to three steps: an agent can look things up before it acts
   - a firm pays cash for every token its people write, and for every token of their own records that they read
+  - a firm can rent more desk space for its people, and an extra turn a day
   - loans, a public record of broken promises, and new firms where old ones failed
 """
 
@@ -30,9 +31,10 @@ from scripts.swarm.firms.economy import (
 )
 
 FIRST_CASH, PLANT = 2 * CASH, (20, 150)
-PAGE, PAGES, DESK, RECENT, FOUND = 4000, 60, 12000, 40, 6000  # characters, pages, characters, messages, characters
+PAGE, PAGES, RECENT, FOUND = 4000, 60, 40, 6000  # characters, pages, messages, characters
+DESK, MOST_SPACE, EXTRA = 4000, 5, 150  # characters of one desk space, spaces that can be rented on top, cents a night for a turn at noon
 STEPS, EMPTY_FOR, CHARS = 3, 3, 4  # replies in one turn, days before a new firm opens, characters in a token
-MOST_LOAN_DAYS, LOAN_LIFE = 60, 4
+MOST_LOAN_DAYS, LOAN_LIFE = 60, 6
 MORE = {"supplier": ("Oak", "Pine", "Rowan", "Spruce", "Teak", "Willow", "Yew", "Aspen", "Beech", "Larch"),
         "maker": ("Topaz", "Quartz", "Slate", "Amber", "Basalt", "Coral", "Flax", "Opal", "Pearl", "Zinc"),
         "shop": ("Swift", "Wren", "Finch", "Crane", "Dove", "Egret", "Gull", "Ibis", "Owl", "Tern")}  # fmt: skip
@@ -40,12 +42,13 @@ LOOKS = ("page", "messages", "deals", "firm", "prices")
 
 
 class Lasting(Costly):
-    times, budgets = ("morning", "evening"), False
+    times, budgets = ("morning", "noon", "evening"), False
 
-    def __init__(self, seed, staffed, write=0.5, read=0.5, layers=3):
-        """staffed: names of the firms run by four people. write, read: credits for 1,000 tokens."""
+    def __init__(self, seed, staffed, write=0.5, read=0.5, space=0.5, layers=3):
+        """staffed: names of the firms run by four people. write, read: credits for 1,000 tokens. space: a night, for each rented desk space."""
         super().__init__(seed, layers, True, pool=True, change=True, rate=write)
-        self.read, self.with_staff = read, set(staffed)
+        self.read, self.space, self.with_staff = read, cents(space), set(staffed)
+        self.rented = {}  # firm: desk spaces and whether it has the turn at noon
         self.pages, self.desk, self.recent, self.age = {}, {}, {}, {}
         self.spent, self.seen, self.loans, self.asks = {}, Counter(), {}, {}
         self.broken, self.dead, self.last_turn = [], [], {}
@@ -64,6 +67,7 @@ class Lasting(Costly):
         f.jobs = dict.fromkeys(JOBS, f.people[0])
         f.shares = {p: HELD // len(f.people) + (i < HELD % len(f.people)) for i, p in enumerate(f.people)}
         self.meter[f.name], self.spent[f.name], self.age[f.name] = 0, [], self.day
+        self.rented[f.name] = {"space": 0, "noon": False}
         for p in f.people:
             self.home[p], self.own[p] = f.name, OWN // len(f.people)
             self.memory[p] = self.identity[p] = ""
@@ -83,7 +87,22 @@ class Lasting(Costly):
             f.jobs = jobs
 
     def ready(self):
-        return [p for p in self.people() if self.wait[p] <= 0]
+        noon = self.times[self.time] == "noon"
+        return [p for p in self.people() if self.wait[p] <= 0 and (not noon or self.rented[self.home[p]]["noon"])]
+
+    def room(self, person):
+        return DESK * (1 + self.rented[self.home[person]]["space"])
+
+    def do_capacity(self, person, x):
+        name, want = self.home[person], {"space": min(MOST_SPACE, units(x["extra_desk_spaces"])), "noon": bool(x["noon_turn"])}
+        if want != self.rented[name]:
+            self.rented[name] = want
+            self.note("capacity", firm=name, by=person, **want)
+            self.tell(name, f"From now on {name} rents {want['space']} extra desk spaces and {'a' if want['noon'] else 'no'} turn at noon.")
+
+    def rent(self, name):
+        has = self.rented[name]
+        return has["space"] * self.space + has["noon"] * EXTRA
 
     # ---- what attention costs
     def bill(self, tokens):
@@ -130,8 +149,8 @@ class Lasting(Costly):
         size, keep = 0, []
         for p in want:
             size += len(self.pages[person][p])
-            if size > DESK:
-                raise ValueError(f"those pages are longer than the {DESK} characters that fit on a desk")
+            if size > self.room(person):
+                raise ValueError(f"those pages are longer than the {self.room(person)} characters that fit on a desk")
             keep.append(p)
         self.desk[person], self.recent[person] = keep, max(0, min(RECENT, units(x["old_messages"])))
         self.note("desk", by=person, pages=keep, size=size, old_messages=self.recent[person])
@@ -232,7 +251,7 @@ class Lasting(Costly):
 
     def act_all(self, person, said):
         super().act(person, {k: v for k, v in said.items() if k not in ("memory", "wait_turns", "jobs", "staff")})
-        for key in ("loans", "loan_answers", "notebook"):
+        for key in ("loans", "loan_answers", "capacity", "notebook"):
             items = said.get(key)
             for item in items[:8] if isinstance(items, list) else []:
                 self.attempt(person, key, item, getattr(self, f"do_{key}"))
@@ -274,6 +293,7 @@ class Lasting(Costly):
             self.tell(self.asks.pop(n)["from"], f"Your loan offer {n} lapsed.")
         alive = {f.name for f in self.firms.values() if f.open}
         for f in alive:
+            self.meter[f] += self.rent(f)
             self.spent[f].append(round(self.meter[f]))
         super().close()
         for name in sorted(alive):
@@ -324,11 +344,13 @@ THE BUSINESS. A parts plant makes parts from nothing: a firm that began as one m
 
 LINES. A firm can have one, two or all three of these. Opening one costs {money(OPENING)} and it works {BUILD} days later. Closing one is free, but a firm must keep at least one.
 
-TIME. A day has two turns, morning and evening. Everyone acts at the same time and sees the results in the next turn. At night firms make things, shops sell, and each firm pays {money(RENT)} rent for each line, {money(STORE)} for each unit in stock, {money(WAGES // size)} in wages to each person working there, and its bill for attention. A firm that cannot pay in full {GRACE} nights running closes for good. A new firm opens some days after one has closed.
+TIME. A day has two turns, morning and evening, and a third at noon for firms that rent it. Everyone acts at the same time and sees the results in the next turn. At night firms make things, shops sell, and each firm pays {money(RENT)} rent for each line, {money(STORE)} for each unit in stock, {money(WAGES // size)} in wages to each person working there, and its bill for attention. A firm that cannot pay in full {GRACE} nights running closes for good. A new firm opens some days after one has closed.
 
 ATTENTION COSTS MONEY, paid by the firm every night. WRITING costs {self.rate:.2f} for every 1,000 tokens, private thinking included. {reading}A token is about {CHARS} characters. These rules, the state of your firm and news are free to read. "wait_turns" lets you sit out the next turns (0 to 20), which costs nothing.
 
-YOUR NOTEBOOK is all you keep between turns. It holds up to {PAGES} named pages of at most {PAGE} characters. "notebook" writes a page anew, adds to it, or deletes it. "desk" sets which pages lie open in front of you every turn, {DESK} characters at most, and how many old messages you see again (0 to {RECENT}); it stays that way until you change it. Of other pages you see only the names. Only you can read your notebook.
+YOUR NOTEBOOK is all you keep between turns, besides what the records hold. It holds up to {PAGES} named pages of at most {PAGE} characters. "notebook" writes a page anew, adds to it, or deletes it. "desk" sets which pages lie open in front of you every turn, as far as they fit, and how many old messages you see again (0 to {RECENT}); it stays that way until you change it. Of other pages you see only the names. Only you can read your notebook.
+
+CAPACITY. A firm can rent more of two things, by the night, starting and stopping whenever it likes with "capacity". DESK SPACE: each person has room for {DESK} characters of open pages; every extra space gives everyone in the firm {DESK} more, for {money(self.space)} a night, at most {MOST_SPACE}. TIME: a turn at noon, every day and for everyone in the firm, for {money(EXTRA)} a night. Both are added to the bill for attention. What you enter replaces what the firm had.
 
 A TURN has up to {STEPS} steps. If you put anything in "look", you get what you asked for and answer again in the same turn; nothing else in that reply counts, so leave the rest empty. When "look" is empty, your reply is carried out and your turn ends. You can look up a page of yours by name; old messages containing a word or name; your firm's past deals, all or with one firm; a firm's public record of broken promises; or all past shop prices.
 
@@ -352,7 +374,7 @@ Any list may be empty. All money is in credits.{me}"""
         new = [m for m in mine if m["turn"] >= since and m["from"] != person][-RECENT:]
         old = [m for m in mine if m["turn"] < since or m["from"] == person][-self.recent[person] :] if self.recent[person] else []
         desk = "\n\n".join(f"[{p}]\n{self.pages[person][p]}" for p in self.desk[person])
-        while len(desk) > DESK:  # pages can grow after they were put there
+        while len(desk) > self.room(person) + 70 * len(self.desk[person]):  # pages can grow, and rented space can end
             self.desk[person].pop()
             news.append("Your desk was too full, so its last page was put away.")
             desk = "\n\n".join(f"[{p}]\n{self.pages[person][p]}" for p in self.desk[person])
@@ -372,13 +394,14 @@ Any list may be empty. All money is in credits.{me}"""
         plan = [f"price to the public {money(n)}" if k == "shop" else f"set to make {n} {k} tonight" for k, n in f.plan.items()]
         held = [f"{x.shares[person]} of {x.name}, worth about {money(round(self.quote(x)))} each" for x in self.open_firms() if x.shares.get(person)]
         firms = "\n".join(f"- {x.name}, {'four people' if len(x.people) > 1 else 'one person'}: {self.lines_words(x)}" for x in self.open_firms())
+        has = self.rented[me]
         prices = [f"day {r['day']}: " + ", ".join(f"{n} {money(s['price'])} (sold {s['sold']})" for n, s in r["shops"].items()) for r in self.sales[-3:]]
         lent = [f"{n}. {d['from']} lent {d['to']} {money(d['lend'])}; {money(d['daily'])} a night, {d['left']} more nights" for n, d in self.loans.items() if me in (d["from"], d["to"])]
         asks = [f"{n}. {d['from']} would lend you {money(d['lend'])}; you repay {money(d['daily'])} a night, {d['days']} times" for n, d in self.asks.items() if d["to"] == me]
         bill = f"Last night's bill for attention: {money(self.spent[me][-1])}." if self.spent[me] else ""
         return f"""Day {self.day}, {self.times[self.time]}.
 
-{me} has {money(f.cash)} in cash, {f.parts} parts and {f.goods} goods. Lines: {self.lines_words(f)}; {"; ".join(plan)}. {bill} Your last turn wrote {self.last[person]} tokens.
+{me} has {money(f.cash)} in cash, {f.parts} parts and {f.goods} goods. Lines: {self.lines_words(f)}; {"; ".join(plan)}. {bill} Your last turn wrote {self.last[person]} tokens. Rented: {has["space"]} extra desk spaces, {"a" if has["noon"] else "no"} turn at noon. Your desk holds {self.room(person)} characters.
 Your own account: {money(self.own[person])}. Your shares: {"; ".join(held) or "none"}.
 
 FIRMS IN BUSINESS
@@ -430,5 +453,6 @@ It is your turn."""
 
         look = many(what={"type": "string", "enum": list(LOOKS)}, which=text)
         return thing(look=look, **out, loans=many(to=text, lend=number, repay_a_day=number, days=whole), loan_answers=many(loan=whole, accept=flag),
+                     capacity=many(extra_desk_spaces=whole, noon_turn=flag),
                      notebook=many(page=text, do={"type": "string", "enum": ["write", "add", "delete"]}, text=text),
                      desk=many(pages={"type": "array", "items": text}, old_messages=whole), wait_turns=whole)  # fmt: skip

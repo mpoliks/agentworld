@@ -12,7 +12,33 @@ STAFF = run.STAFFED
 
 
 def fresh(read=0.5):
-    return Lasting(7, STAFF, 0.5, read)
+    return Lasting(7, STAFF, 0.5, read, 0.5)
+
+
+def next_day(w):
+    day = w.day
+    while w.day == day:
+        w.step()
+
+
+def test_credits_buy_context_and_time_for_the_whole_firm_until_it_stops_paying():
+    w = fresh()
+    w.pages["Elm 2"] = {"a": "x" * 3000, "b": "y" * 3000}
+    both = {"desk": [{"pages": ["a", "b"], "old_messages": 0}]}
+    w.act("Elm 2", both)
+    assert w.desk["Elm 2"] == []
+    w.act("Elm 1", {"capacity": [{"extra_desk_spaces": 1, "noon_turn": True}]})
+    w.act("Elm 2", both)
+    assert w.desk["Elm 2"] == ["a", "b"] and "y" * 3000 in w.view("Elm 2")
+    w.step()
+    assert w.times[w.time] == "noon" and set(w.ready()) == set(w.firms["Elm"].people)
+    w.meter["Elm"] = 0
+    next_day(w)
+    assert w.spent["Elm"][-1] == 50 + 150 and w.spent["Birch"][-1] == 0
+    w.act("Elm 3", {"capacity": [{"extra_desk_spaces": 0, "noon_turn": False}]})
+    assert "y" * 3000 not in w.view("Elm 2") and w.desk["Elm 2"] == ["a"]
+    w.step()
+    assert w.ready() == []
 
 
 def test_notebook_keeps_only_what_is_written_and_shows_only_the_desk():
@@ -41,7 +67,7 @@ def test_firms_pay_for_what_they_write_and_reread():
         w.view(me)
         w.used(me, 2000)
         before = w.seen["Birch", "read"]
-        w.step(), w.step()
+        next_day(w)
         bills[read] = w.spent["Birch"][-1]
         assert before == pytest.approx(1000, abs=3) and any("attention" in x for x in w.news[me])
     assert bills[0.0] == 100 and bills[0.5] == pytest.approx(150, abs=1)
@@ -68,11 +94,11 @@ def test_loans_move_money_are_repaid_and_failures_are_public():
     assert n in w.asks
     w.act("Cobalt boss", {"loan_answers": [{"loan": n, "accept": True}]})
     assert (w.firms["Birch"].cash, w.firms["Cobalt"].cash) == (a - 5000, b + 5000)
-    w.step(), w.step()
+    next_day(w)
     assert w.loans[n]["left"] == 5 and "none" in w.record("Cobalt")
     w.outside -= w.firms["Cobalt"].cash - 300
     w.firms["Cobalt"].cash = 300
-    w.step(), w.step()
+    next_day(w)
     assert "repaid 3.00 of 10.00 due to Birch" in w.look("Elm 1", {"what": "firm", "which": "Cobalt"})
 
 
@@ -83,7 +109,7 @@ def test_a_failed_firm_is_replaced_by_new_people():
         w.firms[name].cash = 0
         w.firms[name].parts = w.firms[name].goods = 0
         w.firms[name].plan = dict.fromkeys(w.firms[name].plan, 0)
-    for _ in range(2 * 8):
+    for _ in range(3 * 8):
         w.step()
     new = [r for r in w.log if r["kind"] == "founded"]
     assert [(r["after"], len(r["people"])) for r in new] == [("Cedar", 4), ("Heron", 1)]
@@ -114,6 +140,7 @@ def scripted(seed):
         said["notebook"] = [{"page": rng.choice("abc"), "do": rng.choice(["write", "add", "add"]), "text": "note " * rng.randint(1, 60)}]
         said["desk"] = [{"pages": rng.sample("abc", 2), "old_messages": 5}]
         said["loans"] = [{"to": to, "lend": 5, "repay_a_day": 1, "days": 6}]
+        said["capacity"] = [{"extra_desk_spaces": rng.randint(0, 2), "noon_turn": rng.random() < 0.3}] if rng.random() < 0.05 else []
         said["loan_answers"] = [{"loan": n, "accept": True} for n in range(1, 40)]
         if rng.random() < 0.05:
             said["lines"] = [{"line": rng.choice(["parts", "goods", "shop"]), "do": "open"}]
