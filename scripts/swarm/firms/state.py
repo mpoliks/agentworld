@@ -57,6 +57,7 @@ class State(Pacts):
         super().__init__(seed, staffed, write, read, space, upkeep, layers)
         self.rates, self.extra = rates or RATES, PUBLIC  # what the public has, apart from what "outside" counts
         self.treasury, self.capital = TREASURY, CAPITAL
+        self.tax, self.multiple, self.reserve = TAX, LEVERAGE, RESERVE
         self.debt, self.escrow, self.library = Counter(), {}, {}
         self.cases, self.ruled, self.judge, self.taxed, self.state_read = [], set(), None, 0, 0
         self.first = self.everything()
@@ -98,10 +99,13 @@ class State(Pacts):
         return self.own[person] + round(sum(n * self.quote(f) for f in self.open_firms() if (n := f.shares.get(person))))
 
     # ---- the bank
+    def margin(self, name):
+        return MARGIN
+
     def room_to_borrow(self, name):
         f = self.firms[name]
         own = round(self.quote(f) * SHARES)
-        return max(0, min(own - self.debt[name], LEVERAGE * self.capital - sum(self.debt.values())))
+        return max(0, min(own - self.debt[name], round(self.multiple * self.capital) - sum(self.debt.values())))
 
     def do_bank(self, person, x):
         name, amount = self.home[person], cents(x["amount"])
@@ -124,7 +128,7 @@ class State(Pacts):
 
     def bank_night(self, f):
         """Interest on what a firm owes."""
-        due = round(self.debt[f.name] * (self.base() + MARGIN))
+        due = round(self.debt[f.name] * (self.base() + self.margin(f.name)))
         paid = min(due, f.cash)
         f.cash -= paid
         self.capital += due
@@ -138,7 +142,7 @@ class State(Pacts):
     def bills(self, f):
         """Sales tax and the bank come first, then the bills. Wages go to workers, who are part of the public."""
         shop = self.sales[-1]["shops"].get(f.name)
-        tax = min(f.cash, round(shop["sold"] * shop["price"] * TAX)) if shop else 0
+        tax = min(f.cash, round(shop["sold"] * shop["price"] * self.tax)) if shop else 0
         f.cash -= tax
         self.treasury += tax
         self.taxed += tax
@@ -158,7 +162,7 @@ class State(Pacts):
     def close(self):
         self.taxed = 0
         super().close()
-        spend = max(0, self.treasury - RESERVE)
+        spend = max(0, self.treasury - self.reserve)
         self.treasury -= spend
         self.extra += spend
         context = sum(r["thinking"] for r in self.log[self.day_began :] if r["kind"] == "bills")
@@ -425,9 +429,7 @@ LINES. A firm can have one, two or all three of these. Opening one costs {money(
 
 TIME. A day has two turns, morning and evening, and a third at noon for firms that rent it. Everyone acts at the same time and sees the results in the next turn. At night firms make things, shops sell, and each firm pays sales tax, interest, {money(RENT)} rent for each line, {money(STORE)} for each unit in stock, {money(WAGES)} in wages to its workers, and its context. A firm that cannot pay in full {GRACE} nights running closes for good. A new firm opens some days after one has closed.
 
-THE STATE. A central bank sets the base rate. A treasury takes {TAX:.0%} of what shops sell, pays for the court and the library, and gives the rest to the public.
-
-THE BANK lends to firms at the base rate plus {MARGIN:.1%} a night, up to what the firm is worth after its debts. What it lends is new money, and what is repaid is gone. "bank" borrows or repays, at any time. Interest that a firm cannot pay is added to its debt and goes on its public record.
+{self.state_words()}
 
 YOUR NOTEBOOK is all you keep between turns, besides what the records hold. It holds up to {PAGES} named pages of at most {PAGE} characters. "notebook" writes a page anew, adds to it, or deletes it. "desk" sets which pages lie open in front of you every turn, as far as they fit, and how many old messages you see again (0 to {RECENT}); it stays that way until you change it. Of other pages you see only the names. Only you can read your notebook.
 
@@ -455,6 +457,11 @@ YOUR OWN MONEY is yours personally. With it you can buy shares of any firm from 
 
 Any list may be empty. All money is in credits.{me}"""
 
+    def state_words(self):
+        return f"""THE STATE. A central bank sets the base rate. A treasury takes {TAX:.0%} of what shops sell, pays for the court and the library, and gives the rest to the public.
+
+THE BANK lends to firms at the base rate plus {MARGIN:.1%} a night, up to what the firm is worth after its debts. What it lends is new money, and what is repaid is gone. "bank" borrows or repays, at any time. Interest that a firm cannot pay is added to its debt and goes on its public record."""
+
     def pact_words(self, n, d, me=None):
         state = f"{d['left']} more nights" if "left" in d else f"{d['days']} nights once signed; signed by {', '.join(d['signed'])}"
         ending = f"; asking to end it: {', '.join(d['ending'])}" if d.get("ending") else ""
@@ -473,7 +480,7 @@ Any list may be empty. All money is in credits.{me}"""
                          f"they paid {money(r['context'])} for context; average price paid {money(r['price']) if r['price'] else 'none'}" for r in rows)  # fmt: skip
         pages = ", ".join(f"{p} (by {x['firm']}, {len(x['text'])} characters)" for p, x in self.library.items())
         more = f"""STATE AND BANK
-Base rate: {self.base():.1%} a night, so borrowing costs {self.base() + MARGIN:.1%}. {me} owes the bank {money(self.debt[me])} and can borrow {money(self.room_to_borrow(me))} more.
+Base rate: {self.base():.1%} a night, so borrowing costs {self.base() + self.margin(me):.1%}. {me} owes the bank {money(self.debt[me])} and can borrow {money(self.room_to_borrow(me))} more.
 {days or "(no figures yet)"}
 
 LIBRARY PAGES

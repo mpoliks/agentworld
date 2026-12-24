@@ -1,0 +1,170 @@
+"""An economy whose people make its laws, with scripted agents and a scripted clerk."""
+
+import json
+import random
+
+import pytest
+
+from engine.tests.test_firms_lasting import next_day
+from engine.tests.test_firms_state import meddling
+from scripts.swarm.firms import commons_run as run
+from scripts.swarm.firms import lasting_run as lr
+from scripts.swarm.firms import state_run as sr
+from scripts.swarm.firms.commons import Commons
+
+
+def fresh():
+    return Commons(7, lr.STAFFED)
+
+
+def act(do, law=1, **more):
+    return {"law": law, "do": do, "from": "", "to": "", "amount": 0, "what": "", "who": "", "value": 0, "text": "", "why": "so", **more}
+
+
+def propose(text="Save the bank.", title="Bank", repeals=0):
+    return {"proposals": [{"title": title, "text": text, "repeals": repeals}]}
+
+
+def vote(n, yes=True):
+    return {"votes": [{"proposal": n, "yes": yes}]}
+
+
+def pass_law(w, **more):
+    n = w.number
+    w.act("Birch boss", propose(**more))
+    for p in w.people():
+        w.act(p, vote(n))
+    next_day(w)
+    assert n in w.proposals  # everyone has until the end of the next day
+    next_day(w)
+    return n
+
+
+def test_a_law_needs_a_majority_of_votes_and_enough_of_them():
+    w = fresh()
+    w.act("Birch boss", propose())
+    next_day(w), next_day(w)
+    assert not w.laws and "did not pass: 1 for, 0 against, of 18 votes" in w.view("Dune 1")
+    w.act("Birch boss", propose())
+    for p in ("Dune 1", "Dune 2", "Dune 3", "Dune 4", "Flint boss"):
+        w.act(p, vote(2, p != "Flint boss"))
+    assert "5 for, 1 against; you voted for" in w.view("Dune 1")
+    next_day(w), next_day(w)
+    assert list(w.laws) == [2] and "Save the bank." in w.view("Heron boss")
+    w.set_to["votes_by_firm"] = 1
+    w.act("Birch boss", propose("Never mind."))
+    for p in ("Dune 1", "Dune 2", "Dune 3", "Dune 4", "Flint boss", "Heron boss"):
+        w.act(p, vote(3, p.startswith("Dune")))
+    next_day(w), next_day(w)
+    assert 3 not in w.laws  # two firms for, two against
+
+
+def test_a_law_can_be_repealed_or_replaced():
+    w = fresh()
+    first = pass_law(w)
+    w.act("Birch boss", propose("", repeals=99))
+    assert not w.proposals
+    second = pass_law(w, text="Another.", repeals=first)
+    assert list(w.laws) == [second]
+    pass_law(w, text="", repeals=second)
+    assert not w.laws
+
+
+def test_the_clerk_moves_money_between_any_accounts_and_the_books_balance():
+    w = fresh()
+    pass_law(w)
+    total, birch, bank = w.everything(), w.firms["Birch"].cash, w.capital
+    acts = [act("pay", **{"from": "treasury"}, to="bank", amount=40), act("pay", **{"from": "Birch"}, to="fund rescue", amount=10),
+            act("pay", **{"from": "mint"}, to="Flint", amount=50), act("pay", **{"from": "fund rescue"}, to="Dune 1", amount=25),
+            act("pay", **{"from": "public"}, to="mint", amount=20)]  # fmt: skip
+    w.carry_out({"acts": acts, "unable": [{"law": 1, "reason": "no such thing"}], "answers": [{"to": "Dune 1", "text": "done"}]}, 0)
+    w.audit()
+    assert w.capital == bank + 4000 and w.firms["Birch"].cash == birch - 1000 and w.funds["fund rescue"] == 0 and w.own["Dune 1"] == 250 + 1000
+    assert w.everything() == total + 5000 - 2000
+    seen = w.view("Heron boss")
+    assert "of 25.00 due" in seen and "the clerk cannot do this: no such thing" in seen and "The clerk answers you: done" in w.view("Dune 1")
+
+
+def test_only_laws_in_force_move_the_clerk_and_bad_acts_are_refused():
+    w = fresh()
+    pass_law(w)
+    before = w.everything(), w.treasury
+    w.carry_out({"acts": [act("pay", 9, **{"from": "treasury"}, to="Birch", amount=5), act("pay", **{"from": "moon"}, to="Birch", amount=5),
+                          act("set", what="base_rate", value=3), act("set", what="gravity", value=1), act("pay", **{"from": "public"}, to="Birch", amount=-5),
+                          {"law": 1}]}, 0)  # fmt: skip
+    assert (w.everything(), w.treasury) == before and w.base() == 0.005 and sum(r["kind"] == "act_refused" for r in w.log) == 6
+    w.audit()
+
+
+def test_laws_can_set_every_number_of_the_state_and_the_bank():
+    w = fresh()
+    pass_law(w)
+    w.act("Cobalt boss", {"bank": [{"do": "borrow", "amount": 100}]})
+    sets = [("base_rate", "", 0.02), ("bank_margin", "Cobalt", 0.03), ("sales_tax", "", 0.2), ("bank_multiple", "", 1), ("bank_lends", "Flint", 0),
+            ("treasury_keeps", "", 500), ("majority", "", 0.6), ("turnout", "", 0.1), ("votes_by_firm", "", 1)]  # fmt: skip
+    w.carry_out({"acts": [act("set", what=a, who=b, value=c) for a, b, c in sets]}, 0)
+    text, view = w.rules("Birch boss"), w.view("Cobalt boss")
+    assert "more than 60%" in text and "takes 20%" in text and "Each firm has one vote" in text and "Base rate: 2.0% a night, so borrowing costs 5.0%" in view
+    assert w.room_to_borrow("Flint") == 0 < w.room_to_borrow("Heron") <= w.capital and w.margin("Birch") == 0.005
+    capital = w.capital
+    w.firms["Heron"].goods = 200
+    next_day(w)
+    assert w.capital == capital + 500 and w.treasury > 10000
+
+
+def test_the_clerk_reads_laws_books_petitions_and_its_own_records():
+    w, files = fresh(), []
+    w.clerk = lambda world: (files.append(world.file_of_state()), ({"acts": [act("record", what="offices", text="Birch boss is governor")]}, 100))[1]
+    pass_law(w, text="Birch boss sets the rate.")
+    w.act("Birch boss", {"petitions": [{"text": "Set it to 1%."}]})
+    next_day(w)
+    assert "Birch boss sets the rate." in files[-1] and "Birch boss: Set it to 1%." in files[-1] and "[offices]\nBirch boss is governor" in files[-1]
+    assert "Birch boss is governor" in w.view("Dune 3") and not w.petitions
+    w.clerk = lambda world: None
+    next_day(w)
+    assert "could not be read" in w.view("Dune 3")
+
+
+def test_the_economy_is_presented_as_theirs_without_telling_them_what_to_change():
+    text = fresh().rules("Dune 1")
+    assert "THIS ECONOMY IS YOURS" in text and not any(x in text.lower() for x in ("bailout", "cartel", "for example", "insurance"))
+
+
+def lawmaking(seed):
+    base, rng = meddling(seed), random.Random(seed)
+    accounts = ["treasury", "bank", "public", "mint", "Birch", "Alder", "Dune 1", "fund a", "fund b", "Oak"]
+
+    def ask(payload):
+        got, props = base(payload), payload["json_schema"]["properties"]
+        if "acts" in props:
+            laws = [int(x.split(",")[0][4:]) for x in payload["messages"][-1]["content"].splitlines() if x.startswith("LAW ") and "," in x] or [1]
+            acts = [act("pay", rng.choice(laws), **{"from": rng.choice(accounts)}, to=rng.choice(accounts), amount=rng.randint(1, 80)) for _ in range(4)]
+            acts += [act("set", rng.choice(laws), what=rng.choice(list(run.SETS)), who=rng.choice(["", "Birch"]), value=rng.choice([0, 0.01, 0.5, 1]))]
+            return got | {"content": json.dumps({"acts": acts, "unable": [], "answers": []})}
+        try:
+            said = json.loads(got["content"])
+        except ValueError:
+            return got
+        if "votes" in props and not said.get("look"):
+            said["votes"] = [{"proposal": n, "yes": rng.random() < 0.7} for n in rng.sample(range(1, 90), 12)]
+            said |= propose("Law " * 3, repeals=0) if rng.random() < 0.1 else {}
+        return got | {"content": json.dumps(said)}
+
+    return ask
+
+
+@pytest.mark.parametrize("seed", [1, 2])
+def test_a_hundred_days_of_lawmaking_balance_and_are_reported(seed):
+    w, model = run.setup("long")
+    kept, ask, count = {}, lawmaking(seed), w.count
+
+    def helped():  # scripted voters rarely find the open proposals
+        for p in w.proposals.values():
+            p["votes"] |= dict.fromkeys(w.people(), True)
+        count()
+
+    w.count, w.judge, w.clerk = helped, sr.judge(ask), run.clerk(ask)
+    lr.play(w, model, 100, dict.fromkeys(lr.MODELS, ask), kept.update, workers=1)
+    w.audit()
+    r = run.report({"name": "long", "days": 100, **kept, "library": w.library, "laws": w.laws, "records": w.records, "funds": w.funds})
+    assert w.day == 101 and w.laws and len(r["act"]) > 100 and any(x["passed"] for x in r["counted"]) and json.dumps(r)

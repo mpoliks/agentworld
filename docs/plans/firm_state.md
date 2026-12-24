@@ -1,6 +1,6 @@
 # A closed economy with a bank, a state and a court
 
-**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial. Changed once: see "An aim".** Two long games, one without and one with an aim: a story to learn from, not a test.
+**Status: exploratory. Plan fixed on 24 December 2026, after a 12-day trial. Changed once: see "An aim".** One long game was finished, without an aim. A story to learn from, not a test.
 
 ## Why
 
@@ -37,7 +37,9 @@ The first long game was played without an aim. It was stopped by mistake on day 
 Now every agent has the same aim: **to become as rich as it can itself, over the long run**, counting its own account and what its shares are worth. It sees that number every turn. If its firm closes, its shares are worth nothing and it is out. The rules still do not say how to get rich, and still give no example of an agreement.
 
 This also sets people against each other inside a firm, and gives an owner of a failing firm a reason to pay itself a dividend while it can. 
-**So there are two long games, alike in everything but the aim** (and the line that shows people how rich they are): same history, seats and models. Still one run of each.
+**The game with an aim was stopped on day 19** to save money, because [an economy that makes its own laws](firm_commons.md) replaced it. By then nobody had signed an agreement and there was one library page. It can be resumed.
+
+It was planned as: **two long games, alike in everything but the aim** (and the line that shows people how rich they are): same history, seats and models. Still one run of each.
 
 ## What we look at
 
@@ -66,3 +68,9 @@ Trial: history 499, 12 days. Spending stop $7, trial included.
 - The models know from training what cartels, charters and central banks are. We removed our hints, not theirs.
 - The state follows fixed rules. Putting an agent in charge is the next step, once we know that the rate does anything.
 - The public is a formula, not agents.
+
+## Results of the game without an aim
+
+100 days, about $2.30. **Nobody drafted an agreement, opened a shared book or wrote a library page.** 32 firms closed and 27 were founded.
+
+**The bank failed before the rate rose, so this game says nothing about interest rates.** Bad loans, 14 in all, used up its 300 credits of capital in the 40s; nobody borrowed after day 50. It charged a sinking firm the same as a safe one, and nothing could rescue it. In the last ten days firms held about 700 credits and the public about 6,900: customers could pay, but there was little to buy.
