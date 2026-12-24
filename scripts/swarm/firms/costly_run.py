@@ -67,7 +67,7 @@ def play(w, days, asks, save=lambda _: None, workers=24):
         for p, (said, _) in everyone(lambda p: ask(p, w.rules(p), er.ASK_WHO, WHO), w.people()).items():
             if said:
                 w.identity[p] = f"{str(said['name'])[:60]}. {str(said['identity'])[:800]}"
-        for _ in range(days * len(TIMES)):
+        for _ in range(days * len(w.times)):
             views = {p: w.view(p) for p in w.ready()}
             got = everyone(lambda p, views=views: ask(p, w.rules(p), views[p], w.schema(p)), list(views))
             order = list(got)
@@ -80,7 +80,7 @@ def play(w, days, asks, save=lambda _: None, workers=24):
                     w.tell(p, "Your last reply could not be read, so nothing in it happened.")
                 elif p in w.people():  # the boss may have sent them home a moment ago
                     w.act(p, said)
-                turns.append({"day": w.day, "time": TIMES[w.time], "person": p, "memory": w.memory[p],
+                turns.append({"day": w.day, "time": w.times[w.time], "person": p, "memory": w.memory[p],
                               **{k: reply.get(k) for k in ("reasoning", "tokens", "prompt_tokens", "cost", "finish")}})  # fmt: skip
             w.step()
             save({"identity": w.identity, "log": w.log, "turns": turns})
