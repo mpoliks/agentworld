@@ -1,6 +1,6 @@
 # Can firms hold something in common? Shared books and signed agreements
 
-**Status: exploratory. Draft while a trial runs.** One game per world is a story to learn from, not a test.
+**Status: not run beyond its trial; replaced by [an economy with a state](firm_state.md) on 24 December 2026.** In the 12-day trial four firms signed "Retail floor 10" on day 3. The menu of terms below, with a lowest price first, may have suggested it.
 
 ## Why
 
