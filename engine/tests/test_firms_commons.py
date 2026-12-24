@@ -220,3 +220,17 @@ def test_a_hundred_days_of_lawmaking_balance_and_are_reported(seed):
     w.audit()
     r = run.report({"name": "long", "days": 100, **kept, "library": w.library, "laws": w.laws, "records": w.records, "funds": w.funds})
     assert w.day == 101 and w.laws and len(r["act"]) > 100 and any(x["passed"] for x in r["counted"]) and json.dumps(r)
+
+
+def test_a_game_can_go_on_from_a_saved_day(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "OUT", tmp_path)
+    ask, (w, model), kept = lawmaking(1), run.setup("long"), {}
+    w.judge, w.clerk = sr.judge(ask), run.clerk(ask)
+    lr.play(w, model, 4, dict.fromkeys(lr.MODELS, ask), lambda s: (kept.update(s), run.keep(w, model, tmp_path / "long")), workers=1)
+    assert w.clerk and "day 4:" in run.digest(kept)
+    again, model = run.begin("idea", "long:3")
+    assert again.day == 3 and again.clerk is None
+    again.judge, again.clerk = sr.judge(ask), run.clerk(ask)
+    lr.play(again, model, 6, dict.fromkeys(lr.MODELS, ask), workers=1)
+    again.audit()
+    assert again.day == 7

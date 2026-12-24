@@ -1,11 +1,14 @@
 """Runs the economy whose state belongs to its people. Plan: docs/plans/firm_commons.md
 
 python -m scripts.swarm.firms.commons_run --run --days 30 --spend-approved   # stop there; the same with 100 goes on from it
+python -m scripts.swarm.firms.commons_run --digest                            # what has happened so far, also while it runs
+python -m scripts.swarm.firms.commons_run --run --name idea --start long:12 --days 20 --spend-approved   # go on from a saved day under the code as it is now
 python -m scripts.swarm.firms.commons_run --report
 """
 
 import argparse
 import json
+import pickle
 import subprocess
 import time
 from collections import Counter
@@ -64,8 +67,51 @@ def setup(name):
     return w, {f: lr.MODELS[(i // 3 + 2 * (i % 3)) % 3] for i, f in enumerate(w.firms)}
 
 
-def game(name, ledger, commit, days):
-    (w, model), folder = setup(name), OUT / name
+def keep(w, model, folder):
+    """The whole world at the start of a day, to try something else from there."""
+    judge, clerk_, w.judge, w.clerk = w.judge, w.clerk, None, None
+    try:
+        (folder / "days").mkdir(parents=True, exist_ok=True)
+        (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps((w, model)))
+    finally:
+        w.judge, w.clerk = judge, clerk_
+
+
+def begin(name, start):
+    if not start:
+        return setup(name)
+    game_, day = start.split(":")
+    return pickle.loads((OUT / game_ / "days" / f"{int(day)}.pkl").read_bytes())  # our own files only
+
+
+def digest(g):
+    """The laws and what came of them, short enough to read at once."""
+    L, out, acts, unable = g["log"], [], Counter(), Counter()
+    fate = {r["number"]: r for r in L if r["kind"] == "counted"}
+    for r in L:
+        if r["kind"] == "proposal":
+            f = fate.get(r["number"])
+            said = f"{'PASSED' if f['passed'] else 'failed'} {f['yes']:g}-{f['no']:g}" if f else "open"
+            out.append(f"d{r['day']} law {r['number']} [{said}] {r['by']}: {r['title']}. {r['text'][:260]}")
+        elif r["kind"] == "act":
+            a = r["act"]
+            acts[r["law"], a["do"], a["what"] if a["do"] != "pay" else f"{a['from'] if a['from'] in ('mint', 'treasury', 'public', 'bank') else 'firm or person'} to "
+                 f"{a['to'] if a['to'] in ('mint', 'treasury', 'public', 'bank') else 'firm or person'}"] += 1  # fmt: skip
+        elif r["kind"] in ("unable", "act_refused"):
+            unable[(r["kind"], (r.get("reason") or r.get("why"))[:160])] += 1
+        elif r["kind"] in ("agreement", "ruling", "default"):
+            out.append(f"d{r['day']} {r['kind']} {json.dumps({k: v for k, v in r.items() if k not in ('day', 'time', 'kind')})[:200]}")
+    out.append("ACTS " + "; ".join(f"law {n} {do} {what} x{c}" for (n, do, what), c in acts.items()))
+    out += [f"{k} x{c}: {why}" for (k, why), c in unable.most_common(8)]
+    macro = [r for r in L if r["kind"] == "macro"]
+    for m in macro[:: max(1, len(macro) // 12)] + macro[-1:]:
+        out.append(f"day {m['day']}: public {m['public'] // 100}, firms {m['firms'] // 100}, bank {m['capital'] // 100}, debt {m['debt'] // 100}, treasury {m['treasury'] // 100}, "
+                   f"sold {m['sold']} at {(m['price'] or 0) / 100:.2f}, closed so far {sum(r['kind'] == 'closed' and r['day'] <= m['day'] for r in L)}")  # fmt: skip
+    return "\n".join(out)
+
+
+def game(name, ledger, commit, days, start=None):
+    (w, model), folder = begin(name, start), OUT / name
     folder.mkdir(parents=True, exist_ok=True)
     cr.er.CHEAP.setdefault("minimax31flash", lr.MINIMAX)
     cr.er.CHEAP.setdefault(sr.JUDGE, hosted.PANEL[sr.JUDGE])
@@ -74,8 +120,9 @@ def game(name, ledger, commit, days):
     w.judge, w.clerk = sr.judge(neutral), clerk(neutral)
 
     def save(state):
-        write_json(folder / "game.json", {"name": name, "commit": commit, "days": days, "finished": w.day > days, **state, "books": w.books, "pacts": w.pacts,
+        write_json(folder / "game.json", {"name": name, "commit": commit, "start": start, "days": days, "finished": w.day > days, **state, "books": w.books, "pacts": w.pacts,
                                           "drafts": w.drafts, "library": w.library, "laws": w.laws, "records": w.records, "funds": w.funds})  # fmt: skip
+        keep(w, model, folder)
         n, m = Counter(r["kind"] for r in state["log"]), next(r for r in reversed(state["log"]) if r["kind"] == "macro")
         print(f"{time.strftime('%T')} {name} day {w.day - 1} done: public {m['public'] // 100}, firms {m['firms'] // 100}, bank {w.capital // 100}, debt {m['debt'] // 100}, "
               f"rate {w.base():.1%}, price {(m['price'] or 0) / 100:.2f}; {n['proposal']} proposals, {n['vote']} votes, {len(w.laws)} laws, {n['act']} acts, {n['unable']} unable, "
@@ -86,7 +133,7 @@ def game(name, ledger, commit, days):
     return {"done": True}
 
 
-def run(name, days, approved):
+def run(names, days, approved, start=None):
     if not approved:
         raise SystemExit("This spends money: add --spend-approved")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
@@ -95,7 +142,7 @@ def run(name, days, approved):
     with hosted.alone(OUT):
         ledger = hosted.Ledger(OUT / "ledger.jsonl", CAP)
         for wait in (20, 60, 0):
-            if "stopped" not in hosted.each([name], lambda n: game(n, ledger, commit, days))[name]:
+            if not any("stopped" in r for r in hosted.each(names, lambda n: game(n, ledger, commit, days, start)).values()):
                 break
             time.sleep(wait)
         else:
@@ -111,15 +158,19 @@ def report(g):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     action = parser.add_mutually_exclusive_group(required=True)
-    for flag in ("--run", "--report"):
+    for flag in ("--run", "--report", "--digest"):
         action.add_argument(flag, action="store_true")
+    parser.add_argument("--name", default="long", help="one game, or several with commas between them, played at the same time")
+    parser.add_argument("--start", help="GAME:DAY, a saved day of another game")
     parser.add_argument("--days", type=int, default=DAYS)
     parser.add_argument("--spend-approved", action="store_true")
     args = parser.parse_args()
     if args.report:
-        print(json.dumps(report(json.loads((OUT / "long" / "game.json").read_text())), indent=1))
+        print(json.dumps(report(json.loads((OUT / args.name / "game.json").read_text())), indent=1))
+    elif args.digest:
+        print(digest(json.loads((OUT / args.name / "game.json").read_text())))
     else:
-        run("long", args.days, args.spend_approved)
+        run(args.name.split(","), args.days, args.spend_approved, args.start)
 
 
 if __name__ == "__main__":
