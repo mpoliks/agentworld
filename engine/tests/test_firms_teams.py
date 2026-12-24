@@ -3,6 +3,8 @@
 import json
 import random
 
+import pytest
+
 from scripts.swarm.firms import costly_run as cr
 from scripts.swarm.firms import teams_run as tr
 from scripts.swarm.firms.economy import Economy
@@ -130,3 +132,25 @@ def test_the_large_test_agrees_with_the_exact_one():
     exact = tr.flips(d)
     more = tr.flips(d + [0.0])  # a zero changes nothing, but takes the sampled path
     assert abs(exact - more) < 0.005 and tr.flips([30.0] * 42) < 0.001
+
+
+def test_a_block_keeps_one_gptoss_host(tmp_path, monkeypatch):
+    cheap = tr.cr.er.CHEAP
+    monkeypatch.setitem(cheap, "gptoss120b", cheap["gptoss120b"])
+    first = cheap["gptoss120b"]
+    a, b, c = tmp_path / "a", tmp_path / "b", tmp_path / "c"
+    for x in (a, b, c):
+        x.mkdir()
+    tr.route(a, "deepinfra")
+    assert cheap["gptoss120b"] == first
+    with pytest.raises(SystemExit):
+        tr.route(a, "crusoe")
+    (c / "102a/gptoss120b").mkdir(parents=True)
+    (c / "102a/gptoss120b/replies.jsonl").write_text("{}")
+    with pytest.raises(SystemExit):
+        tr.route(c, "crusoe")
+    tr.route(b, "crusoe")
+    tr.route(b, "crusoe")
+    assert cheap["gptoss120b"].provider == "Crusoe" and cheap["gptoss120b"].precision == first.precision
+    with pytest.raises(SystemExit):
+        tr.route(b, "deepinfra")

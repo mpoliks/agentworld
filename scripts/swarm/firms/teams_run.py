@@ -48,6 +48,17 @@ def setup(name):
     return w, {p: model[f] for p, f in w.home.items()}
 
 
+def route(out, host):
+    """Fix the gpt-oss host for a whole block: chosen before its first game, never changed after."""
+    path = out / "gptoss-host.txt"
+    used = path.read_text().strip() if path.exists() else "deepinfra" if any(out.glob("*/gptoss120b/replies.jsonl")) else None
+    if used and used != host:
+        raise SystemExit(f"This block already uses {used} for gpt-oss: keep it for every game")
+    if host != "deepinfra":
+        cr.er.CHEAP["gptoss120b"] = hosted.Host("openai/gpt-oss-120b", "crusoe/bf16", "Crusoe", "bf16", 0.05, 0.25)
+    path.write_text(host + "\n")
+
+
 def home(block):
     return OUT if block == "first" else OUT.with_name(f"teams-{block}")
 
@@ -175,6 +186,7 @@ def main():
     for flag in ("--trial", "--run", "--score", "--publish"):
         action.add_argument(flag, action="store_true")
     parser.add_argument("--block", choices=BLOCKS, default="first")
+    parser.add_argument("--gptoss-host", choices=("deepinfra", "crusoe"), default="deepinfra", help="crusoe only if deepinfra refuses your account")
     parser.add_argument("--spend-approved", action="store_true")
     args = parser.parse_args()
     pairs, cap = BLOCKS[args.block]
@@ -186,6 +198,9 @@ def main():
         write_json(path, score(args.block))
         print(f"Scores without transcripts are in {path.relative_to(ROOT)}: commit that file")
     else:
+        if args.spend_approved and not args.trial:
+            home(args.block).mkdir(parents=True, exist_ok=True)
+            route(home(args.block), args.gptoss_host)
         run([TRIAL] if args.trial else waves(pairs), args.spend_approved, home(args.block), cap)
 
 
