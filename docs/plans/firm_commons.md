@@ -98,6 +98,6 @@ On the second assembly day they reviewed the first: which laws the clerk had bee
 
 - *Carried out at once:* higher rent from the third line, half-price context and storage, a retail floor of 5.50 and then 6.00, a higher bank margin, a stop on lending to one firm short of cash.
 - *Passed but idle:* the surplus sale, consignment ("common shelf"), bonds. They need people to post, bid or lodge something, and nobody wrote to the clerk to do so. The clerk was also too timid: it said it could not hold bonds, which it could, and it filled the 12 records with dated copies.
-- *Votes follow interest.* Cedar, broke and with four votes, put forward three of the four motions for firms short of cash and backed them nearly as a bloc. The two weakest failed 7 to 10 and 8 to 9; a merged one passed 8 to 4. Cedar closed all the same.
+- *Votes follow interest.* Cedar, broke and with four votes, put forward all four motions for firms short of cash and backed them nearly as a bloc. Two failed, 7 to 10 and 8 to 9; two passed, 15 to 3 and 8 to 4. Cedar closed all the same.
 - *Wealth:* firms held 1,156 on day 17, against 1,112 with the weaker clerk and 948 without assembly days. One game each and large swings from day to day: no conclusion.
 
