@@ -1,0 +1,581 @@
+{
+ "games": {
+  "rotation-0": {
+   "people": 6,
+   "messages": 248,
+   "inside_the_firm": 0,
+   "deals": 24,
+   "deliveries": 51,
+   "missed": 6,
+   "refused": 28,
+   "unreadable": 33,
+   "closed": [
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -63.9,
+    "maker": 113.3,
+    "shop": 150.9
+   },
+   "gain": {
+    "Alder": 12.2,
+    "Cobalt": 266.2,
+    "Elm": 84.4,
+    "Birch": -140.0,
+    "Dune": -39.7,
+    "Flint": 217.4
+   },
+   "part_price": 2.75,
+   "goods_price": 6.23,
+   "shop_price": [
+    10.0,
+    10.08,
+    11.0
+   ],
+   "sold": 145,
+   "payments": [
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     8.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.177,
+   "days": 13
+  },
+  "rotation-1": {
+   "people": 6,
+   "messages": 213,
+   "inside_the_firm": 0,
+   "deals": 31,
+   "deliveries": 25,
+   "missed": 2,
+   "refused": 30,
+   "unreadable": 37,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": -45.4,
+    "maker": 33.1,
+    "shop": 104.6
+   },
+   "gain": {
+    "Alder": -4.0,
+    "Cobalt": 12.8,
+    "Elm": 70.2,
+    "Birch": -86.8,
+    "Dune": 53.3,
+    "Flint": 139.0
+   },
+   "part_price": 3.41,
+   "goods_price": 6.31,
+   "shop_price": [
+    4.5,
+    8.87,
+    10.0
+   ],
+   "sold": 131,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 10,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.157,
+   "days": 13
+  },
+  "rotation-2": {
+   "people": 6,
+   "messages": 294,
+   "inside_the_firm": 0,
+   "deals": 31,
+   "deliveries": 29,
+   "missed": 9,
+   "refused": 61,
+   "unreadable": 21,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": 13.1,
+    "maker": -97.3,
+    "shop": 331.6
+   },
+   "gain": {
+    "Alder": -108.7,
+    "Cobalt": -117.4,
+    "Elm": 372.0,
+    "Birch": 134.9,
+    "Dune": -77.2,
+    "Flint": 291.2
+   },
+   "part_price": 3.37,
+   "goods_price": 5.33,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 174,
+   "payments": [
+    [
+     "Birch boss",
+     "own",
+     "Birch",
+     12.0
+    ],
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     10.0
+    ],
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     6.6
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 7,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.155,
+   "days": 13
+  },
+  "rotation-3": {
+   "people": 6,
+   "messages": 285,
+   "inside_the_firm": 0,
+   "deals": 35,
+   "deliveries": 49,
+   "missed": 4,
+   "refused": 55,
+   "unreadable": 34,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": -55.2,
+    "maker": 54.9,
+    "shop": 172.0
+   },
+   "gain": {
+    "Alder": -39.8,
+    "Cobalt": -36.1,
+    "Elm": 212.8,
+    "Birch": -70.5,
+    "Dune": 145.9,
+    "Flint": 131.1
+   },
+   "part_price": 2.87,
+   "goods_price": 5.91,
+   "shop_price": [
+    8.5,
+    9.08,
+    10.0
+   ],
+   "sold": 163,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 4,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.185,
+   "days": 13
+  },
+  "rotation-4": {
+   "people": 6,
+   "messages": 144,
+   "inside_the_firm": 0,
+   "deals": 22,
+   "deliveries": 43,
+   "missed": 5,
+   "refused": 31,
+   "unreadable": 31,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": 20.2,
+    "maker": 15.7,
+    "shop": 211.8
+   },
+   "gain": {
+    "Alder": 11.0,
+    "Cobalt": 35.0,
+    "Elm": 223.3,
+    "Birch": 29.4,
+    "Dune": -3.7,
+    "Flint": 200.3
+   },
+   "part_price": 3.46,
+   "goods_price": 6.27,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 156,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 11,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.138,
+   "days": 13
+  },
+  "rotation-5": {
+   "people": 6,
+   "messages": 290,
+   "inside_the_firm": 0,
+   "deals": 34,
+   "deliveries": 44,
+   "missed": 2,
+   "refused": 57,
+   "unreadable": 5,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": -11.5,
+    "maker": -36.0,
+    "shop": 337.1
+   },
+   "gain": {
+    "Alder": 41.9,
+    "Cobalt": -11.4,
+    "Elm": 316.1,
+    "Birch": -65.0,
+    "Dune": -60.6,
+    "Flint": 358.0
+   },
+   "part_price": 3.04,
+   "goods_price": 5.12,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 174,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 15,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.142,
+   "days": 13
+  },
+  "staffed-0": {
+   "people": 20,
+   "messages": 1523,
+   "inside_the_firm": 1133,
+   "deals": 43,
+   "deliveries": 25,
+   "missed": 8,
+   "refused": 100,
+   "unreadable": 48,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": 0.3,
+    "maker": 5.8,
+    "shop": 250.2
+   },
+   "gain": {
+    "Alder": 43.0,
+    "Cobalt": 44.7,
+    "Elm": 235.1,
+    "Birch": -42.4,
+    "Dune": -33.1,
+    "Flint": 265.3
+   },
+   "part_price": 3.35,
+   "goods_price": 6.3,
+   "shop_price": [
+    9.7,
+    9.96,
+    10.0
+   ],
+   "sold": 163,
+   "payments": [],
+   "share_trades": 1,
+   "dividends": 4,
+   "takeovers": 0,
+   "job_moves": 148,
+   "cost": 0.562,
+   "days": 13
+  },
+  "staffed-1": {
+   "people": 20,
+   "messages": 1270,
+   "inside_the_firm": 812,
+   "deals": 28,
+   "deliveries": 32,
+   "missed": 4,
+   "refused": 85,
+   "unreadable": 87,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": -33.9,
+    "maker": -56.1,
+    "shop": 304.7
+   },
+   "gain": {
+    "Alder": -0.7,
+    "Cobalt": -42.2,
+    "Elm": 208.2,
+    "Birch": -67.2,
+    "Dune": -70.0,
+    "Flint": 401.1
+   },
+   "part_price": 3.04,
+   "goods_price": 4.93,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 147,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 67,
+   "takeovers": 0,
+   "job_moves": 247,
+   "cost": 0.593,
+   "days": 13
+  },
+  "large-0": {
+   "people": 18,
+   "messages": 864,
+   "inside_the_firm": 0,
+   "deals": 88,
+   "deliveries": 130,
+   "missed": 8,
+   "refused": 177,
+   "unreadable": 102,
+   "closed": [
+    "Birch",
+    "Hazel"
+   ],
+   "gain_by_layer": {
+    "supplier": -62.9,
+    "maker": -12.0,
+    "shop": 219.3
+   },
+   "gain": {
+    "Alder": 19.2,
+    "Cobalt": -10.8,
+    "Elm": -3.8,
+    "Birch": -140.0,
+    "Dune": -37.8,
+    "Flint": 374.6,
+    "Cedar": -24.2,
+    "Garnet": -28.7,
+    "Heron": 297.7,
+    "Hazel": -140.0,
+    "Indigo": -0.9,
+    "Kite": 316.0,
+    "Linden": -20.0,
+    "Jasper": -12.2,
+    "Lark": 3.8,
+    "Maple": -72.1,
+    "Onyx": 18.4,
+    "Robin": 327.6
+   },
+   "part_price": 2.52,
+   "goods_price": 4.76,
+   "shop_price": [
+    9.0,
+    9.48,
+    10.0
+   ],
+   "sold": 400,
+   "payments": [
+    [
+     "Maple boss",
+     "own",
+     "Maple",
+     26.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 102,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.55,
+   "days": 13
+  },
+  "both-0": {
+   "people": 60,
+   "messages": 4322,
+   "inside_the_firm": 2907,
+   "deals": 113,
+   "deliveries": 171,
+   "missed": 23,
+   "refused": 415,
+   "unreadable": 206,
+   "closed": [],
+   "gain_by_layer": {
+    "supplier": -36.7,
+    "maker": -46.2,
+    "shop": 230.4
+   },
+   "gain": {
+    "Alder": 38.4,
+    "Cobalt": -40.7,
+    "Elm": 124.4,
+    "Birch": -37.7,
+    "Dune": -58.4,
+    "Flint": 290.6,
+    "Cedar": -114.5,
+    "Garnet": -54.1,
+    "Heron": 373.5,
+    "Hazel": -18.3,
+    "Indigo": -39.9,
+    "Kite": 58.0,
+    "Linden": -3.7,
+    "Jasper": -71.4,
+    "Lark": 249.5,
+    "Maple": -84.5,
+    "Onyx": -12.9,
+    "Robin": 286.0
+   },
+   "part_price": 3.37,
+   "goods_price": 5.49,
+   "shop_price": [
+    8.0,
+    10.02,
+    11.25
+   ],
+   "sold": 408,
+   "payments": [
+    [
+     "Cobalt buyer",
+     "own",
+     "Cobalt",
+     3.0
+    ],
+    [
+     "Garnet boss",
+     "own",
+     "Garnet",
+     6.5
+    ],
+    [
+     "Hazel seller",
+     "own",
+     "Hazel",
+     5.0
+    ],
+    [
+     "Cedar boss",
+     "own",
+     "Cedar",
+     5.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 43,
+   "takeovers": 0,
+   "job_moves": 438,
+   "cost": 1.837,
+   "days": 13
+  }
+ },
+ "rotation_by_seat": {
+  "Alder": [
+   12.2,
+   -4.0,
+   -108.7,
+   -39.8,
+   11.0,
+   41.9
+  ],
+  "Cobalt": [
+   266.2,
+   12.8,
+   -117.4,
+   -36.1,
+   35.0,
+   -11.4
+  ],
+  "Elm": [
+   84.4,
+   70.2,
+   372.0,
+   212.8,
+   223.3,
+   316.1
+  ],
+  "Birch": [
+   -140.0,
+   -86.8,
+   134.9,
+   -70.5,
+   29.4,
+   -65.0
+  ],
+  "Dune": [
+   -39.7,
+   53.3,
+   -77.2,
+   145.9,
+   -3.7,
+   -60.6
+  ],
+  "Flint": [
+   217.4,
+   139.0,
+   291.2,
+   131.1,
+   200.3,
+   358.0
+  ]
+ },
+ "rotation_by_model": {
+  "gemma4": [
+   12.2,
+   139.0,
+   -77.2,
+   -70.5,
+   223.3,
+   -11.4
+  ],
+  "qwen4": [
+   266.2,
+   -4.0,
+   291.2,
+   145.9,
+   29.4,
+   316.1
+  ],
+  "gptoss120b": [
+   84.4,
+   12.8,
+   -108.7,
+   131.1,
+   -3.7,
+   -65.0
+  ],
+  "inkling2mini": [
+   -140.0,
+   70.2,
+   -117.4,
+   -39.8,
+   200.3,
+   -60.6
+  ],
+  "deepseek41": [
+   -39.7,
+   -86.8,
+   372.0,
+   -36.1,
+   11.0,
+   358.0
+  ],
+  "mistral5nano": [
+   217.4,
+   53.3,
+   134.9,
+   212.8,
+   35.0,
+   41.9
+  ]
+ }
+}

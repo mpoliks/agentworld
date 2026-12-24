@@ -39,7 +39,7 @@ are speculative.
 | `engine/data/empirical_anchors.py` | Calibrated constants, each with source, vintage and scope |
 | `engine/validation/` | Historical anchor, prior-predictive sweep, adversarial search |
 | `engine/sensitivity.py` | Saltelli/Sobol global sensitivity and the phase-space sweep |
-| `scripts/swarm/` | LLM agent markets: Swarm V0, Factory V1, Factory V2 |
+| `scripts/swarm/` | LLM agent markets: Swarm V0, Factory V1, Factory V2, firms |
 | `scripts/progress.py` | Live terminal monitor for local runs |
 | `scripts/paired_pilot.py` | Paired-welfare CPU experiment on the α-engine |
 | `dashboard/` | Static dashboard (`index.html`) and live run viewer (`live.html`) |
@@ -132,6 +132,8 @@ credits. Scripted policies calibrate every metric.
 | Factory V1 | Outside orders and grants withdrawn after turn 8; 3 seeds | Activity collapsed in the closed market. The cause was mostly accounting: storage filled up (195/240 late turns began full) and nothing ever consumed goods |
 | Factory V2 stage 1 | Storage × interface × funding; 3 seeds | A clearer interface relieved saturation and raised peer trade on every seed. More storage led to stockpiling |
 | Factory V2 stage 2 | 7 rule arms incl. a placebo; 8 seeds, 51 turns, 2,472 rounds | Spoilage and free scrapping increase waste and idling. Eating is used, but rarely. Joint building is the main route to using new output, and a placebo moves it as much as the treatments do |
+
+**Newest: firms run by agents on hosted models, no GPU needed.** [Findings and how to run them](docs/plans/firm_findings.md).
 
 Findings notes:
 [V1 and the V2 plan](docs/plans/factory_v2.md),

@@ -1,0 +1,4581 @@
+{
+ "games": {
+  "free-0": {
+   "people": 6,
+   "messages": 377,
+   "inside_the_firm": 0,
+   "deals": 39,
+   "deliveries": 27,
+   "missed": 7,
+   "refused": 85,
+   "unreadable": 6,
+   "closed": [
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -43.8,
+    "maker": 66.5,
+    "shop": 44.1
+   },
+   "gain": {
+    "Alder": 52.5,
+    "Cobalt": 35.9,
+    "Elm": -47.0,
+    "Birch": -140.0,
+    "Dune": 97.1,
+    "Flint": 135.1
+   },
+   "part_price": 3.11,
+   "goods_price": 7.26,
+   "shop_price": [
+    6.5,
+    8.13,
+    10.0
+   ],
+   "sold": 447,
+   "payments": [
+    [
+     "Alder boss",
+     "own",
+     "Alder",
+     20.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.329,
+   "days": 26,
+   "all_firms": 22.3,
+   "thinking_bill": 0.0,
+   "turns_taken": 399,
+   "waits": 0,
+   "tokens_by_day": [
+    42972,
+    43249,
+    45482,
+    56042,
+    53143,
+    52698,
+    55308,
+    51650,
+    56981,
+    48240,
+    57293,
+    53919,
+    56397,
+    48259,
+    49195,
+    44600,
+    43227,
+    44338,
+    45206,
+    42320,
+    50074,
+    38442,
+    42075,
+    46307,
+    49274
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {},
+   "tokens_a_turn": 3049,
+   "opened": [
+    [
+     1,
+     "Birch",
+     "goods"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     3,
+     "Alder",
+     "goods"
+    ],
+    [
+     5,
+     "Cobalt",
+     "parts"
+    ],
+    [
+     6,
+     "Flint",
+     "goods"
+    ],
+    [
+     10,
+     "Dune",
+     "parts"
+    ],
+    [
+     11,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     24,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [
+    [
+     11,
+     "Alder",
+     "goods"
+    ]
+   ],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods",
+     "parts",
+     "shop"
+    ],
+    "Elm": [
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "last_prices": [
+    7.0,
+    6.5,
+    6.5,
+    6.5,
+    7.0,
+    6.5,
+    6.5,
+    6.5,
+    7.0,
+    6.5,
+    6.5,
+    6.5
+   ],
+   "words_a_message": 49,
+   "waste": 103,
+   "price": [],
+   "bought": {},
+   "resold": {},
+   "thinking_paid": {},
+   "used": {
+    "Elm": 30139,
+    "Birch": 8590,
+    "Alder": 398653,
+    "Flint": 346246,
+    "Cobalt": 97018,
+    "Dune": 336045
+   },
+   "biggest_share": 0.33,
+   "unsold": 0,
+   "silent_nights": {}
+  },
+  "free-1": {
+   "people": 6,
+   "messages": 353,
+   "inside_the_firm": 0,
+   "deals": 24,
+   "deliveries": 16,
+   "missed": 3,
+   "refused": 40,
+   "unreadable": 0,
+   "closed": [
+    "Dune"
+   ],
+   "gain_by_layer": {
+    "supplier": -17.2,
+    "maker": -17.1,
+    "shop": 104.5
+   },
+   "gain": {
+    "Alder": 85.8,
+    "Cobalt": 137.9,
+    "Elm": 80.4,
+    "Birch": -120.2,
+    "Dune": -172.0,
+    "Flint": 128.5
+   },
+   "part_price": 3.05,
+   "goods_price": 6.33,
+   "shop_price": [
+    6.5,
+    8.51,
+    10.0
+   ],
+   "sold": 400,
+   "payments": [
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     12.0
+    ],
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     16.0
+    ],
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     13.1
+    ],
+    [
+     "Cobalt boss",
+     "firm",
+     "Alder",
+     29.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.221,
+   "days": 26,
+   "all_firms": 23.4,
+   "thinking_bill": 0.0,
+   "turns_taken": 390,
+   "waits": 0,
+   "tokens_by_day": [
+    37346,
+    37364,
+    39422,
+    43052,
+    39826,
+    24826,
+    22496,
+    21176,
+    20403,
+    19167,
+    21787,
+    20595,
+    20483,
+    19177,
+    18604,
+    17127,
+    18602,
+    19151,
+    18830,
+    20146,
+    19755,
+    19343,
+    19329,
+    18306,
+    18347
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {},
+   "tokens_a_turn": 1525,
+   "opened": [
+    [
+     1,
+     "Elm",
+     "parts"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     1,
+     "Dune",
+     "parts"
+    ],
+    [
+     2,
+     "Elm",
+     "goods"
+    ],
+    [
+     3,
+     "Flint",
+     "goods"
+    ],
+    [
+     17,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods",
+     "shop"
+    ],
+    "Elm": [
+     "shop",
+     "parts",
+     "goods"
+    ],
+    "Birch": [
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "last_prices": [
+    7.0,
+    10.0,
+    6.5,
+    7.0,
+    10.0,
+    7.0,
+    6.5,
+    10.0,
+    7.0
+   ],
+   "words_a_message": 65,
+   "waste": 115,
+   "price": [],
+   "bought": {},
+   "resold": {},
+   "thinking_paid": {},
+   "used": {
+    "Flint": 69621,
+    "Alder": 88040,
+    "Elm": 13179,
+    "Cobalt": 35436,
+    "Birch": 307836,
+    "Dune": 80548
+   },
+   "biggest_share": 0.52,
+   "unsold": 0,
+   "silent_nights": {}
+  },
+  "free-2": {
+   "people": 6,
+   "messages": 457,
+   "inside_the_firm": 0,
+   "deals": 40,
+   "deliveries": 4,
+   "missed": 2,
+   "refused": 48,
+   "unreadable": 1,
+   "closed": [
+    "Cobalt",
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -84.3,
+    "maker": 42.5,
+    "shop": -107.5
+   },
+   "gain": {
+    "Alder": -28.7,
+    "Cobalt": -172.0,
+    "Elm": -69.4,
+    "Birch": -140.0,
+    "Dune": 257.0,
+    "Flint": -145.5
+   },
+   "part_price": 2.94,
+   "goods_price": 5.43,
+   "shop_price": [
+    5.5,
+    7.03,
+    10.0
+   ],
+   "sold": 402,
+   "payments": [
+    [
+     "Birch boss",
+     "own",
+     "Birch",
+     3.0
+    ],
+    [
+     "Birch boss",
+     "own",
+     "Birch",
+     17.0
+    ],
+    [
+     "Birch boss",
+     "own",
+     "Birch",
+     2.0
+    ],
+    [
+     "Flint boss",
+     "own",
+     "Flint",
+     15.0
+    ]
+   ],
+   "share_trades": 3,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.237,
+   "days": 25,
+   "all_firms": -49.8,
+   "thinking_bill": 0.0,
+   "turns_taken": 366,
+   "waits": 0,
+   "tokens_by_day": [
+    30873,
+    37847,
+    37950,
+    33744,
+    40305,
+    39078,
+    33434,
+    35508,
+    37516,
+    37634,
+    38051,
+    37271,
+    36767,
+    33815,
+    33972,
+    35190,
+    35303,
+    38037,
+    20748,
+    19287,
+    20284,
+    18627,
+    17753,
+    19438,
+    19673
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {},
+   "tokens_a_turn": 2153,
+   "opened": [
+    [
+     1,
+     "Birch",
+     "goods"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     9,
+     "Flint",
+     "parts"
+    ],
+    [
+     9,
+     "Flint",
+     "goods"
+    ],
+    [
+     10,
+     "Elm",
+     "goods"
+    ],
+    [
+     21,
+     "Elm",
+     "parts"
+    ]
+   ],
+   "shut": [
+    [
+     3,
+     "Birch",
+     "goods"
+    ],
+    [
+     25,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Elm": [
+     "shop",
+     "goods",
+     "parts"
+    ],
+    "Dune": [
+     "goods",
+     "shop"
+    ],
+    "Flint": [
+     "shop",
+     "goods"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "last_prices": [
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    6.0,
+    5.5
+   ],
+   "words_a_message": 47,
+   "waste": 50,
+   "price": [],
+   "bought": {},
+   "resold": {},
+   "thinking_paid": {},
+   "used": {
+    "Dune": 93045,
+    "Elm": 333120,
+    "Alder": 30610,
+    "Birch": 297288,
+    "Flint": 31542,
+    "Cobalt": 2500
+   },
+   "biggest_share": 0.42,
+   "unsold": 0,
+   "silent_nights": {}
+  },
+  "ample-0": {
+   "people": 6,
+   "messages": 267,
+   "inside_the_firm": 0,
+   "deals": 44,
+   "deliveries": 25,
+   "missed": 6,
+   "refused": 63,
+   "unreadable": 2,
+   "closed": [
+    "Birch",
+    "Dune"
+   ],
+   "gain_by_layer": {
+    "supplier": -82.5,
+    "maker": -151.3,
+    "shop": 504.4
+   },
+   "gain": {
+    "Alder": -25.1,
+    "Cobalt": -130.6,
+    "Elm": 844.2,
+    "Birch": -140.0,
+    "Dune": -172.0,
+    "Flint": 164.5
+   },
+   "part_price": 3.03,
+   "goods_price": 4.61,
+   "shop_price": [
+    7.5,
+    8.68,
+    10.0
+   ],
+   "sold": 388,
+   "payments": [
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     1.0
+    ],
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     20.0
+    ],
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     13.0
+    ],
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     6.5
+    ],
+    [
+     "Dune boss",
+     "own",
+     "Dune",
+     3.5
+    ],
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     10.0
+    ],
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     5.0
+    ]
+   ],
+   "share_trades": 1,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.189,
+   "days": 26,
+   "all_firms": 90.2,
+   "thinking_bill": 0.0,
+   "turns_taken": 259,
+   "waits": 1,
+   "tokens_by_day": [
+    40097,
+    9036,
+    21201,
+    28297,
+    29984,
+    30306,
+    21339,
+    21996,
+    34376,
+    18578,
+    36265,
+    35407,
+    22151,
+    30386,
+    23527,
+    28622,
+    30672,
+    26444,
+    22315,
+    31720,
+    32284,
+    17890,
+    18131,
+    22632,
+    20554
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 11460
+    },
+    "Cobalt": {
+     "Cobalt boss": 7000
+    },
+    "Elm": {
+     "Elm boss": 59791
+    },
+    "Birch": {
+     "Birch boss": 10943
+    },
+    "Dune": {
+     "Dune boss": 2617
+    },
+    "Flint": {
+     "Flint boss": 9892
+    }
+   },
+   "tokens_a_turn": 2526,
+   "opened": [
+    [
+     1,
+     "Flint",
+     "goods"
+    ],
+    [
+     1,
+     "Birch",
+     "goods"
+    ],
+    [
+     4,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods"
+    ],
+    "Elm": [
+     "shop"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4
+   ],
+   "last_prices": [
+    7.5,
+    8.0,
+    7.5,
+    8.0,
+    7.5,
+    8.0
+   ],
+   "words_a_message": 36,
+   "waste": 66,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Elm": 72000,
+    "Flint": 180000,
+    "Dune": 247247,
+    "Alder": 113360,
+    "Cobalt": 62000
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Elm": 0.0,
+    "Flint": 0.0,
+    "Dune": 0.0,
+    "Alder": 0.0,
+    "Cobalt": 0.0
+   },
+   "used": {
+    "Elm": 25542,
+    "Birch": 3698,
+    "Alder": 115233,
+    "Flint": 183441,
+    "Cobalt": 68333,
+    "Dune": 257963
+   },
+   "biggest_share": 0.39,
+   "unsold": 325393,
+   "silent_nights": {
+    "Alder": 5,
+    "Dune": 4,
+    "Flint": 4,
+    "Cobalt": 1
+   }
+  },
+  "ample-1": {
+   "people": 6,
+   "messages": 209,
+   "inside_the_firm": 0,
+   "deals": 17,
+   "deliveries": 25,
+   "missed": 3,
+   "refused": 31,
+   "unreadable": 1,
+   "closed": [
+    "Elm",
+    "Cobalt",
+    "Alder"
+   ],
+   "gain_by_layer": {
+    "supplier": -118.5,
+    "maker": 36.1,
+    "shop": 179.4
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": -168.0,
+    "Birch": -97.0,
+    "Dune": 244.2,
+    "Flint": 526.8
+   },
+   "part_price": 3.37,
+   "goods_price": 5.5,
+   "shop_price": [
+    8.0,
+    9.03,
+    10.0
+   ],
+   "sold": 384,
+   "payments": [
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     13.2
+    ],
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     9.0
+    ],
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     11.6
+    ],
+    [
+     "Birch boss",
+     "own",
+     "Birch",
+     47.0
+    ]
+   ],
+   "share_trades": 1,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.171,
+   "days": 25,
+   "all_firms": 32.3,
+   "thinking_bill": 0.0,
+   "turns_taken": 280,
+   "waits": 2,
+   "tokens_by_day": [
+    35471,
+    23988,
+    22353,
+    23226,
+    20068,
+    21739,
+    18027,
+    23540,
+    18732,
+    22793,
+    18719,
+    23065,
+    18787,
+    22220,
+    19551,
+    21694,
+    28347,
+    30305,
+    29005,
+    27142,
+    25637,
+    28720,
+    24594,
+    26972,
+    24420
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 0
+    },
+    "Cobalt": {
+     "Cobalt boss": 2461
+    },
+    "Elm": {
+     "Elm boss": 7916
+    },
+    "Birch": {
+     "Birch boss": 167586
+    },
+    "Dune": {
+     "Dune boss": 24117
+    },
+    "Flint": {
+     "Flint boss": 20136
+    }
+   },
+   "tokens_a_turn": 2140,
+   "opened": [
+    [
+     1,
+     "Elm",
+     "parts"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     2,
+     "Flint",
+     "goods"
+    ],
+    [
+     12,
+     "Dune",
+     "parts"
+    ],
+    [
+     19,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Birch": [
+     "parts"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "last_prices": [
+    8.0,
+    9.0,
+    8.0,
+    8.5,
+    8.0,
+    9.0
+   ],
+   "words_a_message": 40,
+   "waste": 45,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Cobalt": 8110,
+    "Flint": 79000,
+    "Alder": 8054,
+    "Birch": 486000,
+    "Dune": 156508
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Cobalt": 0.0,
+    "Flint": 0.0,
+    "Alder": 0.0,
+    "Birch": 0.0,
+    "Dune": 0.0
+   },
+   "used": {
+    "Flint": 72197,
+    "Alder": 21660,
+    "Elm": 6657,
+    "Cobalt": 21130,
+    "Birch": 331747,
+    "Dune": 145724
+   },
+   "biggest_share": 0.55,
+   "unsold": 262328,
+   "silent_nights": {
+    "Dune": 8,
+    "Alder": 7
+   }
+  },
+  "ample-2": {
+   "people": 6,
+   "messages": 268,
+   "inside_the_firm": 0,
+   "deals": 34,
+   "deliveries": 42,
+   "missed": 3,
+   "refused": 45,
+   "unreadable": 0,
+   "closed": [
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -50.9,
+    "maker": 38.8,
+    "shop": 303.6
+   },
+   "gain": {
+    "Alder": 38.1,
+    "Cobalt": 90.0,
+    "Elm": 250.5,
+    "Birch": -140.0,
+    "Dune": -12.5,
+    "Flint": 356.7
+   },
+   "part_price": 2.98,
+   "goods_price": 5.09,
+   "shop_price": [
+    8.0,
+    8.88,
+    10.0
+   ],
+   "sold": 346,
+   "payments": [
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     10.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 5,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.137,
+   "days": 26,
+   "all_firms": 97.1,
+   "thinking_bill": 0.0,
+   "turns_taken": 314,
+   "waits": 1,
+   "tokens_by_day": [
+    30508,
+    9038,
+    17183,
+    17040,
+    11186,
+    17262,
+    12356,
+    17213,
+    4773,
+    7261,
+    3736,
+    9138,
+    7331,
+    13816,
+    16144,
+    17725,
+    18136,
+    18904,
+    18095,
+    18603,
+    19360,
+    17730,
+    19071,
+    17290,
+    18557
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 164355
+    },
+    "Cobalt": {
+     "Cobalt boss": 16626
+    },
+    "Elm": {
+     "Elm boss": 69405
+    },
+    "Birch": {
+     "Birch boss": 0
+    },
+    "Dune": {
+     "Dune boss": 2654
+    },
+    "Flint": {
+     "Flint boss": 94550
+    }
+   },
+   "tokens_a_turn": 1202,
+   "opened": [
+    [
+     1,
+     "Cobalt",
+     "parts"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods",
+     "parts",
+     "shop"
+    ],
+    "Elm": [
+     "shop"
+    ],
+    "Dune": [
+     "goods"
+    ],
+    "Flint": [
+     "shop"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "last_prices": [
+    10.0,
+    8.0,
+    8.0,
+    10.0,
+    8.0,
+    8.0,
+    10.0,
+    8.0,
+    8.0
+   ],
+   "words_a_message": 31,
+   "waste": 66,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Flint": 105000,
+    "Dune": 41524,
+    "Alder": 176000,
+    "Elm": 296217,
+    "Birch": 2998,
+    "Cobalt": 21000
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Flint": 0.0,
+    "Dune": 0.0,
+    "Alder": 0.0,
+    "Elm": 0.0,
+    "Birch": 0.0,
+    "Cobalt": 0.0
+   },
+   "used": {
+    "Dune": 52203,
+    "Elm": 240145,
+    "Alder": 24978,
+    "Birch": 18640,
+    "Flint": 23783,
+    "Cobalt": 17707
+   },
+   "biggest_share": 0.64,
+   "unsold": 357261,
+   "silent_nights": {
+    "Elm": 3,
+    "Birch": 3,
+    "Dune": 4
+   }
+  },
+  "scarce-0": {
+   "people": 6,
+   "messages": 205,
+   "inside_the_firm": 0,
+   "deals": 26,
+   "deliveries": 24,
+   "missed": 3,
+   "refused": 40,
+   "unreadable": 3,
+   "closed": [
+    "Birch",
+    "Alder"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": 28.7,
+    "shop": -44.7
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": 167.5,
+    "Elm": -92.7,
+    "Birch": -140.0,
+    "Dune": -110.1,
+    "Flint": 3.3
+   },
+   "part_price": 2.86,
+   "goods_price": 6.0,
+   "shop_price": [
+    6.0,
+    7.63,
+    10.0
+   ],
+   "sold": 390,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.157,
+   "days": 26,
+   "all_firms": -52.0,
+   "thinking_bill": 0.0,
+   "turns_taken": 222,
+   "waits": 0,
+   "tokens_by_day": [
+    19007,
+    14429,
+    10368,
+    19741,
+    20062,
+    15192,
+    20664,
+    23442,
+    10676,
+    18766,
+    12096,
+    25015,
+    28902,
+    14453,
+    16522,
+    26241,
+    14165,
+    15725,
+    30093,
+    15064,
+    9247,
+    23175,
+    26199,
+    21917,
+    16358
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 402
+    },
+    "Cobalt": {
+     "Cobalt boss": 2130
+    },
+    "Elm": {
+     "Elm boss": 34053
+    },
+    "Birch": {
+     "Birch boss": 4218
+    },
+    "Dune": {
+     "Dune boss": 12739
+    },
+    "Flint": {
+     "Flint boss": 4707
+    }
+   },
+   "tokens_a_turn": 2106,
+   "opened": [
+    [
+     1,
+     "Birch",
+     "goods"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     4,
+     "Flint",
+     "parts"
+    ],
+    [
+     4,
+     "Flint",
+     "goods"
+    ],
+    [
+     23,
+     "Elm",
+     "goods"
+    ],
+    [
+     24,
+     "Cobalt",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Cobalt": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Elm": [
+     "shop",
+     "goods"
+    ],
+    "Dune": [
+     "goods"
+    ],
+    "Flint": [
+     "shop",
+     "parts",
+     "goods"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4
+   ],
+   "last_prices": [
+    6.4,
+    6.0,
+    6.5,
+    6.3,
+    6.0,
+    6.5,
+    6.3,
+    6.0,
+    6.5
+   ],
+   "words_a_message": 32,
+   "waste": 16,
+   "price": [
+    0.0,
+    0.02,
+    0.5,
+    0.5,
+    1.0,
+    0.75,
+    0.75,
+    0.18,
+    0.0,
+    0.3,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.45,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "bought": {
+    "Elm": 56000,
+    "Alder": 108000,
+    "Flint": 140500,
+    "Cobalt": 70500,
+    "Dune": 109892
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Elm": 23.3,
+    "Alder": 52.75,
+    "Flint": 63.74,
+    "Cobalt": 34.62,
+    "Dune": 50.59
+   },
+   "used": {
+    "Elm": 28613,
+    "Birch": 3328,
+    "Alder": 114264,
+    "Flint": 142459,
+    "Cobalt": 75036,
+    "Dune": 103819
+   },
+   "biggest_share": 0.3,
+   "unsold": 15108,
+   "silent_nights": {
+    "Dune": 12,
+    "Alder": 7,
+    "Cobalt": 1,
+    "Flint": 5
+   }
+  },
+  "scarce-1": {
+   "people": 6,
+   "messages": 176,
+   "inside_the_firm": 0,
+   "deals": 20,
+   "deliveries": 35,
+   "missed": 4,
+   "refused": 31,
+   "unreadable": 1,
+   "closed": [
+    "Elm",
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -95.5,
+    "maker": 46.4,
+    "shop": -32.4
+   },
+   "gain": {
+    "Alder": -51.1,
+    "Cobalt": 87.5,
+    "Elm": -168.0,
+    "Birch": -140.0,
+    "Dune": 5.4,
+    "Flint": 103.3
+   },
+   "part_price": 3.18,
+   "goods_price": 5.5,
+   "shop_price": [
+    6.5,
+    8.59,
+    10.0
+   ],
+   "sold": 371,
+   "payments": [
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     10.2
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.168,
+   "days": 26,
+   "all_firms": -27.2,
+   "thinking_bill": 0.0,
+   "turns_taken": 277,
+   "waits": 2,
+   "tokens_by_day": [
+    17836,
+    9863,
+    12884,
+    8450,
+    18260,
+    15535,
+    21081,
+    20180,
+    20047,
+    19851,
+    16720,
+    14637,
+    15544,
+    18758,
+    21993,
+    15625,
+    23372,
+    13816,
+    16662,
+    18319,
+    17644,
+    16578,
+    14595,
+    17680,
+    17501
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 7506
+    },
+    "Cobalt": {
+     "Cobalt boss": 24980
+    },
+    "Elm": {
+     "Elm boss": 2007
+    },
+    "Birch": {
+     "Birch boss": 3069
+    },
+    "Dune": {
+     "Dune boss": 13724
+    },
+    "Flint": {
+     "Flint boss": 12651
+    }
+   },
+   "tokens_a_turn": 1529,
+   "opened": [
+    [
+     1,
+     "Flint",
+     "goods"
+    ],
+    [
+     1,
+     "Elm",
+     "parts"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     2,
+     "Alder",
+     "goods"
+    ],
+    [
+     12,
+     "Dune",
+     "parts"
+    ],
+    [
+     18,
+     "Flint",
+     "parts"
+    ],
+    [
+     25,
+     "Alder",
+     "shop"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts",
+     "goods",
+     "shop"
+    ],
+    "Cobalt": [
+     "goods",
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "last_prices": [
+    7.0,
+    6.5,
+    6.5,
+    6.5,
+    6.5,
+    6.5,
+    6.5,
+    6.5,
+    6.5
+   ],
+   "words_a_message": 35,
+   "waste": 65,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.02,
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01
+   ],
+   "bought": {
+    "Flint": 64900,
+    "Cobalt": 43000,
+    "Alder": 63300,
+    "Dune": 207701,
+    "Birch": 67804
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Flint": 0.52,
+    "Cobalt": 0.35,
+    "Alder": 0.5,
+    "Dune": 1.73,
+    "Birch": 0.42
+   },
+   "used": {
+    "Flint": 58915,
+    "Alder": 62460,
+    "Elm": 5326,
+    "Cobalt": 24686,
+    "Birch": 71401,
+    "Dune": 200643
+   },
+   "biggest_share": 0.47,
+   "unsold": 53295,
+   "silent_nights": {
+    "Birch": 5,
+    "Dune": 2,
+    "Alder": 2,
+    "Flint": 1
+   }
+  },
+  "scarce-2": {
+   "people": 6,
+   "messages": 154,
+   "inside_the_firm": 0,
+   "deals": 9,
+   "deliveries": 11,
+   "missed": 0,
+   "refused": 33,
+   "unreadable": 2,
+   "closed": [
+    "Alder",
+    "Birch",
+    "Cobalt"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": 130.1,
+    "shop": -113.4
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": -129.6,
+    "Birch": -140.0,
+    "Dune": 432.1,
+    "Flint": -97.3
+   },
+   "part_price": 3.0,
+   "goods_price": 7.5,
+   "shop_price": [
+    6.5,
+    8.66,
+    10.0
+   ],
+   "sold": 251,
+   "payments": [
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     40.0
+    ],
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     16.0
+    ],
+    [
+     "Elm boss",
+     "own",
+     "Elm",
+     2.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.108,
+   "days": 25,
+   "all_firms": -41.1,
+   "thinking_bill": 0.0,
+   "turns_taken": 225,
+   "waits": 9,
+   "tokens_by_day": [
+    16600,
+    3941,
+    17786,
+    2861,
+    13959,
+    3093,
+    12770,
+    11908,
+    13585,
+    12391,
+    16533,
+    16545,
+    16546,
+    17911,
+    16957,
+    16724,
+    15309,
+    17374,
+    8363,
+    11003,
+    7591,
+    8168,
+    12116,
+    7504,
+    12315
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 6672
+    },
+    "Cobalt": {
+     "Cobalt boss": 0
+    },
+    "Elm": {
+     "Elm boss": 7821
+    },
+    "Birch": {
+     "Birch boss": 845
+    },
+    "Dune": {
+     "Dune boss": 99419
+    },
+    "Flint": {
+     "Flint boss": 19736
+    }
+   },
+   "tokens_a_turn": 1377,
+   "opened": [
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     12,
+     "Elm",
+     "goods"
+    ],
+    [
+     12,
+     "Dune",
+     "parts"
+    ],
+    [
+     14,
+     "Elm",
+     "parts"
+    ],
+    [
+     22,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [
+    [
+     24,
+     "Elm",
+     "parts"
+    ],
+    [
+     25,
+     "Flint",
+     "parts"
+    ],
+    [
+     25,
+     "Elm",
+     "goods"
+    ]
+   ],
+   "lines_at_end": {
+    "Elm": [
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3
+   ],
+   "last_prices": [
+    8.0,
+    6.5,
+    9.0,
+    7.0,
+    8.0,
+    6.5,
+    9.0,
+    7.0,
+    6.5,
+    9.0,
+    7.0
+   ],
+   "words_a_message": 28,
+   "waste": 30,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Flint": 39923,
+    "Alder": 5860,
+    "Dune": 142485,
+    "Birch": 21827,
+    "Elm": 192034,
+    "Cobalt": 1464
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Flint": 0.0,
+    "Alder": 0.0,
+    "Dune": 0.0,
+    "Birch": 0.0,
+    "Elm": 0.0,
+    "Cobalt": 0.0
+   },
+   "used": {
+    "Dune": 49732,
+    "Elm": 190879,
+    "Alder": 6581,
+    "Birch": 27648,
+    "Flint": 26853,
+    "Cobalt": 8160
+   },
+   "biggest_share": 0.62,
+   "unsold": 96407,
+   "silent_nights": {
+    "Elm": 3,
+    "Birch": 7,
+    "Dune": 2,
+    "Cobalt": 8
+   }
+  },
+  "tight-0": {
+   "people": 6,
+   "messages": 125,
+   "inside_the_firm": 0,
+   "deals": 5,
+   "deliveries": 8,
+   "missed": 1,
+   "refused": 44,
+   "unreadable": 1,
+   "closed": [
+    "Birch",
+    "Alder",
+    "Cobalt"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": -137.4,
+    "shop": -77.3
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": 13.4,
+    "Birch": -140.0,
+    "Dune": -102.8,
+    "Flint": -168.0
+   },
+   "part_price": 2.55,
+   "goods_price": 7.0,
+   "shop_price": [
+    7.0,
+    8.61,
+    10.0
+   ],
+   "sold": 136,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.075,
+   "days": 25,
+   "all_firms": -118.2,
+   "thinking_bill": 0.0,
+   "turns_taken": 135,
+   "waits": 1,
+   "tokens_by_day": [
+    15545,
+    1693,
+    8358,
+    9316,
+    7255,
+    5462,
+    6890,
+    6816,
+    14506,
+    7366,
+    7099,
+    10330,
+    8306,
+    9943,
+    14351,
+    9162,
+    9941,
+    11690,
+    15107,
+    14197,
+    5204,
+    7431,
+    10058,
+    10972,
+    5546
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 0
+    },
+    "Cobalt": {
+     "Cobalt boss": 605
+    },
+    "Elm": {
+     "Elm boss": 25654
+    },
+    "Birch": {
+     "Birch boss": 0
+    },
+    "Dune": {
+     "Dune boss": 8903
+    },
+    "Flint": {
+     "Flint boss": 0
+    }
+   },
+   "tokens_a_turn": 1723,
+   "opened": [
+    [
+     1,
+     "Birch",
+     "goods"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     10,
+     "Cobalt",
+     "parts"
+    ],
+    [
+     11,
+     "Dune",
+     "parts"
+    ],
+    [
+     16,
+     "Flint",
+     "goods"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Elm": [
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "last_prices": [
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "words_a_message": 26,
+   "waste": 5,
+   "price": [
+    0.0,
+    0.02,
+    0.02,
+    0.03,
+    0.05,
+    0.07,
+    0.08,
+    0.12,
+    0.13,
+    0.18,
+    0.2,
+    0.2,
+    0.3,
+    0.38,
+    0.45,
+    0.68,
+    0.85,
+    1.1,
+    1.1,
+    0.8,
+    1.1,
+    0.9,
+    1.1,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Elm": 49015,
+    "Cobalt": 11870,
+    "Dune": 112409,
+    "Alder": 4312,
+    "Flint": 64794
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Elm": 13.3,
+    "Cobalt": 1.45,
+    "Dune": 44.05,
+    "Alder": 0.11,
+    "Flint": 39.57
+   },
+   "used": {
+    "Elm": 26694,
+    "Birch": 3507,
+    "Alder": 8291,
+    "Flint": 72615,
+    "Cobalt": 14598,
+    "Dune": 106839
+   },
+   "biggest_share": 0.46,
+   "unsold": 7600,
+   "silent_nights": {
+    "Alder": 7,
+    "Cobalt": 8,
+    "Dune": 10,
+    "Flint": 15,
+    "Birch": 1
+   }
+  },
+  "tight-1": {
+   "people": 6,
+   "messages": 54,
+   "inside_the_firm": 0,
+   "deals": 6,
+   "deliveries": 3,
+   "missed": 3,
+   "refused": 6,
+   "unreadable": 0,
+   "closed": [
+    "Dune",
+    "Cobalt",
+    "Elm",
+    "Birch",
+    "Alder"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": -172.0,
+    "shop": 400.5
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": -168.0,
+    "Birch": -140.0,
+    "Dune": -172.0,
+    "Flint": 969.0
+   },
+   "part_price": 3.38,
+   "goods_price": null,
+   "shop_price": [
+    7.75,
+    10.63,
+    19.0
+   ],
+   "sold": 229,
+   "payments": [
+    [
+     "Cobalt boss",
+     "own",
+     "Cobalt",
+     6.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.049,
+   "days": 25,
+   "all_firms": 29.5,
+   "thinking_bill": 0.0,
+   "turns_taken": 95,
+   "waits": 0,
+   "tokens_by_day": [
+    14641,
+    4007,
+    15676,
+    5400,
+    4835,
+    2593,
+    3152,
+    1487,
+    2314,
+    1135,
+    2554,
+    3983,
+    981,
+    1089,
+    3529,
+    3047,
+    2448,
+    1921,
+    2278,
+    2220,
+    1817,
+    1768,
+    2557,
+    2262,
+    1289
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 38
+    },
+    "Cobalt": {
+     "Cobalt boss": 0
+    },
+    "Elm": {
+     "Elm boss": 0
+    },
+    "Birch": {
+     "Birch boss": 727
+    },
+    "Dune": {
+     "Dune boss": 0
+    },
+    "Flint": {
+     "Flint boss": 4067
+    }
+   },
+   "tokens_a_turn": 937,
+   "opened": [
+    [
+     1,
+     "Flint",
+     "goods"
+    ],
+    [
+     1,
+     "Elm",
+     "parts"
+    ],
+    [
+     1,
+     "Dune",
+     "parts"
+    ],
+    [
+     3,
+     "Elm",
+     "goods"
+    ],
+    [
+     7,
+     "Flint",
+     "parts"
+    ],
+    [
+     11,
+     "Alder",
+     "goods"
+    ]
+   ],
+   "shut": [
+    [
+     5,
+     "Elm",
+     "goods"
+    ]
+   ],
+   "lines_at_end": {
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "last_prices": [
+    16.0,
+    15.0,
+    14.0
+   ],
+   "words_a_message": 37,
+   "waste": 19,
+   "price": [
+    0.0,
+    0.02,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Alder": 8257,
+    "Cobalt": 2479,
+    "Flint": 50200,
+    "Birch": 6153,
+    "Dune": 1587
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Alder": 0.01,
+    "Cobalt": 0.01,
+    "Flint": 0.06,
+    "Birch": 0.08,
+    "Dune": 0.03
+   },
+   "used": {
+    "Flint": 49466,
+    "Alder": 11552,
+    "Elm": 3573,
+    "Cobalt": 5874,
+    "Birch": 8759,
+    "Dune": 9759
+   },
+   "biggest_share": 0.56,
+   "unsold": 181324,
+   "silent_nights": {
+    "Birch": 4,
+    "Dune": 3,
+    "Alder": 8,
+    "Cobalt": 1,
+    "Elm": 1
+   }
+  },
+  "tight-2": {
+   "people": 6,
+   "messages": 188,
+   "inside_the_firm": 0,
+   "deals": 10,
+   "deliveries": 18,
+   "missed": 1,
+   "refused": 49,
+   "unreadable": 0,
+   "closed": [
+    "Birch"
+   ],
+   "gain_by_layer": {
+    "supplier": -85.7,
+    "maker": -152.0,
+    "shop": 24.3
+   },
+   "gain": {
+    "Alder": -31.3,
+    "Cobalt": -172.0,
+    "Elm": 211.0,
+    "Birch": -140.0,
+    "Dune": -132.0,
+    "Flint": -162.4
+   },
+   "part_price": 2.61,
+   "goods_price": null,
+   "shop_price": [
+    5.5,
+    7.26,
+    10.0
+   ],
+   "sold": 359,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.093,
+   "days": 26,
+   "all_firms": -71.1,
+   "thinking_bill": 0.0,
+   "turns_taken": 209,
+   "waits": 3,
+   "tokens_by_day": [
+    14360,
+    3537,
+    7975,
+    4012,
+    6550,
+    3949,
+    6981,
+    13444,
+    2865,
+    6508,
+    2911,
+    13562,
+    8320,
+    12627,
+    7807,
+    9241,
+    7477,
+    7100,
+    13567,
+    4455,
+    10742,
+    12821,
+    11175,
+    12713,
+    6141
+   ],
+   "budgets_proposed": 0,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 23188
+    },
+    "Cobalt": {
+     "Cobalt boss": 51
+    },
+    "Elm": {
+     "Elm boss": 4034
+    },
+    "Birch": {
+     "Birch boss": 1450
+    },
+    "Dune": {
+     "Dune boss": 0
+    },
+    "Flint": {
+     "Flint boss": 26800
+    }
+   },
+   "tokens_a_turn": 1009,
+   "opened": [
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     3,
+     "Elm",
+     "goods"
+    ],
+    [
+     3,
+     "Flint",
+     "goods"
+    ],
+    [
+     13,
+     "Dune",
+     "parts"
+    ],
+    [
+     17,
+     "Elm",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods",
+     "shop"
+    ],
+    "Elm": [
+     "shop",
+     "goods",
+     "parts"
+    ],
+    "Dune": [
+     "goods",
+     "shop",
+     "parts"
+    ],
+    "Flint": [
+     "shop",
+     "goods"
+    ]
+   },
+   "people_by_day": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "last_prices": [
+    8.0,
+    5.5,
+    5.5,
+    5.5,
+    8.0,
+    5.5,
+    6.5,
+    5.5,
+    8.0,
+    5.5,
+    6.5,
+    5.5
+   ],
+   "words_a_message": 19,
+   "waste": 64,
+   "price": [
+    0.0,
+    0.02,
+    0.03,
+    0.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.15,
+    0.2,
+    0.23,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.45,
+    0.55,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ],
+   "bought": {
+    "Dune": 22979,
+    "Alder": 48000,
+    "Flint": 50608,
+    "Elm": 121100,
+    "Birch": 2934,
+    "Cobalt": 241
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Dune": 6.48,
+    "Alder": 11.7,
+    "Flint": 9.97,
+    "Elm": 39.9,
+    "Birch": 0.07,
+    "Cobalt": 0.07
+   },
+   "used": {
+    "Dune": 26815,
+    "Elm": 120399,
+    "Alder": 28145,
+    "Birch": 4817,
+    "Flint": 27141,
+    "Cobalt": 3523
+   },
+   "biggest_share": 0.57,
+   "unsold": 4138,
+   "silent_nights": {
+    "Elm": 6,
+    "Birch": 5,
+    "Dune": 9,
+    "Cobalt": 21
+   }
+  },
+  "staff-0": {
+   "people": 24,
+   "messages": 188,
+   "inside_the_firm": 188,
+   "deals": 13,
+   "deliveries": 11,
+   "missed": 2,
+   "refused": 24,
+   "unreadable": 0,
+   "closed": [
+    "Birch",
+    "Elm",
+    "Flint"
+   ],
+   "gain_by_layer": {
+    "supplier": -132.4,
+    "maker": 46.7,
+    "shop": -168.0
+   },
+   "gain": {
+    "Alder": -124.8,
+    "Cobalt": -151.2,
+    "Elm": -168.0,
+    "Birch": -140.0,
+    "Dune": 244.5,
+    "Flint": -168.0
+   },
+   "part_price": 2.51,
+   "goods_price": null,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 128,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.101,
+   "days": 25,
+   "all_firms": -84.6,
+   "thinking_bill": 0.0,
+   "turns_taken": 310,
+   "waits": 0,
+   "tokens_by_day": [
+    56606,
+    387,
+    6625,
+    4342,
+    5697,
+    5205,
+    6076,
+    4354,
+    4298,
+    4326,
+    4545,
+    4727,
+    4147,
+    5761,
+    3880,
+    4183,
+    3694,
+    6576,
+    4361,
+    3711,
+    4520,
+    3539,
+    5713,
+    3089,
+    3580
+   ],
+   "budgets_proposed": 289,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 873,
+     "Alder buyer": 659,
+     "Alder seller": 926,
+     "Alder floor": 900
+    },
+    "Cobalt": {
+     "Cobalt boss": 1025,
+     "Cobalt buyer": 0,
+     "Cobalt seller": 0,
+     "Cobalt floor": 0
+    },
+    "Elm": {
+     "Elm boss": 269,
+     "Elm buyer": 0,
+     "Elm seller": 0,
+     "Elm floor": 0
+    },
+    "Birch": {
+     "Birch boss": 320,
+     "Birch buyer": 311,
+     "Birch seller": 311,
+     "Birch floor": 311
+    },
+    "Dune": {
+     "Dune boss": 599,
+     "Dune buyer": 599,
+     "Dune seller": 599,
+     "Dune floor": 599
+    },
+    "Flint": {
+     "Flint boss": 665,
+     "Flint buyer": 0,
+     "Flint seller": 0,
+     "Flint floor": 0
+    }
+   },
+   "tokens_a_turn": 529,
+   "opened": [
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     1,
+     "Elm",
+     "parts"
+    ],
+    [
+     1,
+     "Flint",
+     "goods"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Alder": [
+     "parts"
+    ],
+    "Cobalt": [
+     "goods",
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop"
+    ]
+   },
+   "people_by_day": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    20,
+    20,
+    20,
+    20,
+    20,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    12
+   ],
+   "last_prices": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "words_a_message": 34,
+   "waste": 4,
+   "price": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Flint": 9578,
+    "Cobalt": 20406,
+    "Alder": 59448,
+    "Birch": 5943,
+    "Elm": 9833,
+    "Dune": 27149
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Flint": 0.0,
+    "Cobalt": 0.0,
+    "Alder": 0.0,
+    "Birch": 0.0,
+    "Elm": 0.0,
+    "Dune": 0.0
+   },
+   "used": {
+    "Flint": 15579,
+    "Elm": 16230,
+    "Birch": 11916,
+    "Alder": 62754,
+    "Dune": 31416,
+    "Cobalt": 26047
+   },
+   "biggest_share": 0.38,
+   "unsold": 367643,
+   "silent_nights": {
+    "Alder": 1,
+    "Cobalt": 3,
+    "Elm": 3,
+    "Birch": 1,
+    "Dune": 2,
+    "Flint": 2
+   }
+  },
+  "staff-1": {
+   "people": 24,
+   "messages": 292,
+   "inside_the_firm": 263,
+   "deals": 0,
+   "deliveries": 0,
+   "missed": 0,
+   "refused": 26,
+   "unreadable": 1,
+   "closed": [
+    "Alder",
+    "Birch",
+    "Dune"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": -172.0,
+    "shop": -64.0
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": -58.4,
+    "Birch": -140.0,
+    "Dune": -172.0,
+    "Flint": -69.7
+   },
+   "part_price": null,
+   "goods_price": null,
+   "shop_price": [
+    8.5,
+    9.28,
+    10.0
+   ],
+   "sold": 56,
+   "payments": [
+    [
+     "Elm seller",
+     "own",
+     "Elm",
+     10.0
+    ]
+   ],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 0,
+   "cost": 0.117,
+   "days": 25,
+   "all_firms": -125.3,
+   "thinking_bill": 0.0,
+   "turns_taken": 313,
+   "waits": 2,
+   "tokens_by_day": [
+    58802,
+    1996,
+    5365,
+    13252,
+    12561,
+    14323,
+    19757,
+    14093,
+    17201,
+    14858,
+    14850,
+    7277,
+    2908,
+    2990,
+    3788,
+    2625,
+    4322,
+    2918,
+    3021,
+    2578,
+    5447,
+    3054,
+    2652,
+    2672,
+    2770
+   ],
+   "budgets_proposed": 293,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 0,
+     "Alder buyer": 0,
+     "Alder seller": 0,
+     "Alder floor": 0
+    },
+    "Cobalt": {
+     "Cobalt boss": 412,
+     "Cobalt buyer": 412,
+     "Cobalt seller": 412,
+     "Cobalt floor": 412
+    },
+    "Elm": {
+     "Elm boss": 944,
+     "Elm buyer": 944,
+     "Elm seller": 944,
+     "Elm floor": 938
+    },
+    "Birch": {
+     "Birch boss": 0,
+     "Birch buyer": 0,
+     "Birch seller": 0,
+     "Birch floor": 0
+    },
+    "Dune": {
+     "Dune boss": 0
+    },
+    "Flint": {
+     "Flint boss": 368,
+     "Flint buyer": 368,
+     "Flint seller": 371,
+     "Flint floor": 371
+    }
+   },
+   "tokens_a_turn": 754,
+   "opened": [
+    [
+     1,
+     "Alder",
+     "goods"
+    ],
+    [
+     1,
+     "Cobalt",
+     "shop"
+    ],
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     9,
+     "Dune",
+     "parts"
+    ]
+   ],
+   "shut": [
+    [
+     12,
+     "Dune",
+     "parts"
+    ],
+    [
+     12,
+     "Dune",
+     "goods"
+    ]
+   ],
+   "lines_at_end": {
+    "Cobalt": [
+     "goods",
+     "shop"
+    ],
+    "Elm": [
+     "shop"
+    ],
+    "Flint": [
+     "shop"
+    ]
+   },
+   "people_by_day": [
+    24,
+    24,
+    24,
+    24,
+    20,
+    16,
+    16,
+    16,
+    16,
+    15,
+    15,
+    13,
+    13,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "last_prices": [
+    10.0,
+    8.5,
+    9.0,
+    10.0,
+    8.5,
+    9.0,
+    10.0,
+    8.5,
+    9.0
+   ],
+   "words_a_message": 30,
+   "waste": 0,
+   "price": [
+    0.0,
+    1.5,
+    2.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bought": {
+    "Alder": 1589,
+    "Cobalt": 41451,
+    "Flint": 14274,
+    "Elm": 33027,
+    "Dune": 106664,
+    "Birch": 4484
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Alder": 0.69,
+    "Cobalt": 5.01,
+    "Flint": 4.53,
+    "Elm": 14.76,
+    "Dune": 44.55,
+    "Birch": 5.44
+   },
+   "used": {
+    "Cobalt": 46466,
+    "Dune": 113805,
+    "Flint": 19459,
+    "Elm": 35922,
+    "Birch": 11711,
+    "Alder": 8717
+   },
+   "biggest_share": 0.48,
+   "unsold": 298511,
+   "silent_nights": {
+    "Alder": 4,
+    "Cobalt": 2,
+    "Elm": 1,
+    "Birch": 5,
+    "Flint": 3,
+    "Dune": 2
+   }
+  },
+  "staff-2": {
+   "people": 24,
+   "messages": 314,
+   "inside_the_firm": 300,
+   "deals": 2,
+   "deliveries": 0,
+   "missed": 0,
+   "refused": 31,
+   "unreadable": 0,
+   "closed": [
+    "Birch",
+    "Alder",
+    "Cobalt"
+   ],
+   "gain_by_layer": {
+    "supplier": -140.0,
+    "maker": -169.7,
+    "shop": 71.2
+   },
+   "gain": {
+    "Alder": -140.0,
+    "Cobalt": -172.0,
+    "Elm": -44.2,
+    "Birch": -140.0,
+    "Dune": -167.4,
+    "Flint": 186.6
+   },
+   "part_price": 2.5,
+   "goods_price": 6.0,
+   "shop_price": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "sold": 135,
+   "payments": [],
+   "share_trades": 0,
+   "dividends": 0,
+   "takeovers": 0,
+   "job_moves": 2,
+   "cost": 0.12,
+   "days": 25,
+   "all_firms": -79.5,
+   "thinking_bill": 0.0,
+   "turns_taken": 341,
+   "waits": 0,
+   "tokens_by_day": [
+    63477,
+    1883,
+    5481,
+    6929,
+    16788,
+    6860,
+    11610,
+    5799,
+    13127,
+    4732,
+    4094,
+    4585,
+    13626,
+    4826,
+    15285,
+    3526,
+    14185,
+    13671,
+    7936,
+    8949,
+    7575,
+    14264,
+    3410,
+    13496,
+    11229
+   ],
+   "budgets_proposed": 304,
+   "last_budgets": {
+    "Alder": {
+     "Alder boss": 0
+    },
+    "Cobalt": {
+     "Cobalt boss": 865,
+     "Cobalt buyer": 0,
+     "Cobalt seller": 0,
+     "Cobalt floor": 0
+    },
+    "Elm": {
+     "Elm boss": 574,
+     "Elm buyer": 574,
+     "Elm seller": 574,
+     "Elm floor": 574
+    },
+    "Birch": {
+     "Birch boss": 556,
+     "Birch buyer": 575,
+     "Birch seller": 566,
+     "Birch floor": 577
+    },
+    "Dune": {
+     "Dune boss": 0,
+     "Dune buyer": 0,
+     "Dune seller": 0,
+     "Dune floor": 0
+    },
+    "Flint": {
+     "Flint boss": 5560,
+     "Flint buyer": 8072,
+     "Flint seller": 6940,
+     "Flint floor": 6397
+    }
+   },
+   "tokens_a_turn": 813,
+   "opened": [
+    [
+     1,
+     "Dune",
+     "shop"
+    ],
+    [
+     4,
+     "Flint",
+     "goods"
+    ],
+    [
+     8,
+     "Flint",
+     "parts"
+    ]
+   ],
+   "shut": [],
+   "lines_at_end": {
+    "Elm": [
+     "shop"
+    ],
+    "Dune": [
+     "goods",
+     "shop"
+    ],
+    "Flint": [
+     "shop",
+     "goods",
+     "parts"
+    ]
+   },
+   "people_by_day": [
+    24,
+    24,
+    24,
+    24,
+    20,
+    17,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "last_prices": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "words_a_message": 25,
+   "waste": 10,
+   "price": [
+    0.0,
+    1.88,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.15
+   ],
+   "bought": {
+    "Alder": 7345,
+    "Elm": 34040,
+    "Cobalt": 17445,
+    "Flint": 192947,
+    "Birch": 9036,
+    "Dune": 6803
+   },
+   "resold": {},
+   "thinking_paid": {
+    "Alder": 6.99,
+    "Elm": 10.11,
+    "Cobalt": 5.41,
+    "Flint": 2.84,
+    "Birch": 15.23,
+    "Dune": 0.0
+   },
+   "used": {
+    "Birch": 14629,
+    "Flint": 172642,
+    "Alder": 14874,
+    "Elm": 38409,
+    "Dune": 13543,
+    "Cobalt": 23246
+   },
+   "biggest_share": 0.62,
+   "unsold": 232384,
+   "silent_nights": {
+    "Alder": 2,
+    "Cobalt": 3,
+    "Elm": 1,
+    "Birch": 1,
+    "Dune": 14
+   }
+  }
+ },
+ "arms": {
+  "free": {
+   "all_firms": [
+    -1.37,
+    [
+     22.3,
+     23.4,
+     -49.8
+    ]
+   ],
+   "tokens_a_turn": [
+    2242.33,
+    [
+     3049,
+     1525,
+     2153
+    ]
+   ],
+   "turns_taken": [
+    385,
+    [
+     399,
+     390,
+     366
+    ]
+   ],
+   "messages": [
+    395.67,
+    [
+     377,
+     353,
+     457
+    ]
+   ],
+   "deals": [
+    34.33,
+    [
+     39,
+     24,
+     40
+    ]
+   ],
+   "sold": [
+    416.33,
+    [
+     447,
+     400,
+     402
+    ]
+   ],
+   "unreadable": [
+    2.33,
+    [
+     6,
+     0,
+     1
+    ]
+   ],
+   "cost": [
+    0.26,
+    [
+     0.329,
+     0.221,
+     0.237
+    ]
+   ],
+   "biggest_share": [
+    0.42,
+    [
+     0.33,
+     0.52,
+     0.42
+    ]
+   ],
+   "unsold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "supplier": [
+    -48.43,
+    [
+     -43.8,
+     -17.2,
+     -84.3
+    ]
+   ],
+   "maker": [
+    30.63,
+    [
+     66.5,
+     -17.1,
+     42.5
+    ]
+   ],
+   "shop": [
+    13.7,
+    [
+     44.1,
+     104.5,
+     -107.5
+    ]
+   ],
+   "tokens": [
+    866485.33,
+    [
+     1216691,
+     594660,
+     788105
+    ]
+   ],
+   "price": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "late_price": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "thinking_paid": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "resold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "silent": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "closed": [
+    1.33,
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "opened": [
+    7,
+    [
+     8,
+     6,
+     7
+    ]
+   ],
+   "shop_price": [
+    7.89,
+    [
+     8.13,
+     8.51,
+     7.03
+    ]
+   ]
+  },
+  "ample": {
+   "all_firms": [
+    73.2,
+    [
+     90.2,
+     32.3,
+     97.1
+    ]
+   ],
+   "tokens_a_turn": [
+    1956,
+    [
+     2526,
+     2140,
+     1202
+    ]
+   ],
+   "turns_taken": [
+    284.33,
+    [
+     259,
+     280,
+     314
+    ]
+   ],
+   "messages": [
+    248,
+    [
+     267,
+     209,
+     268
+    ]
+   ],
+   "deals": [
+    31.67,
+    [
+     44,
+     17,
+     34
+    ]
+   ],
+   "sold": [
+    372.67,
+    [
+     388,
+     384,
+     346
+    ]
+   ],
+   "unreadable": [
+    1,
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "cost": [
+    0.17,
+    [
+     0.189,
+     0.171,
+     0.137
+    ]
+   ],
+   "biggest_share": [
+    0.53,
+    [
+     0.39,
+     0.55,
+     0.64
+    ]
+   ],
+   "unsold": [
+    314994,
+    [
+     325393,
+     262328,
+     357261
+    ]
+   ],
+   "supplier": [
+    -83.97,
+    [
+     -82.5,
+     -118.5,
+     -50.9
+    ]
+   ],
+   "maker": [
+    -25.47,
+    [
+     -151.3,
+     36.1,
+     38.8
+    ]
+   ],
+   "shop": [
+    329.13,
+    [
+     504.4,
+     179.4,
+     303.6
+    ]
+   ],
+   "tokens": [
+    543593.67,
+    [
+     654210,
+     599115,
+     377456
+    ]
+   ],
+   "price": [
+    0.0,
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "late_price": [
+    0.0,
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "thinking_paid": [
+    0.0,
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "resold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "silent": [
+    13,
+    [
+     14,
+     15,
+     10
+    ]
+   ],
+   "closed": [
+    2,
+    [
+     2,
+     3,
+     1
+    ]
+   ],
+   "opened": [
+    3.33,
+    [
+     3,
+     5,
+     2
+    ]
+   ],
+   "shop_price": [
+    8.86,
+    [
+     8.68,
+     9.03,
+     8.88
+    ]
+   ]
+  },
+  "scarce": {
+   "all_firms": [
+    -40.1,
+    [
+     -52.0,
+     -27.2,
+     -41.1
+    ]
+   ],
+   "tokens_a_turn": [
+    1670.67,
+    [
+     2106,
+     1529,
+     1377
+    ]
+   ],
+   "turns_taken": [
+    241.33,
+    [
+     222,
+     277,
+     225
+    ]
+   ],
+   "messages": [
+    178.33,
+    [
+     205,
+     176,
+     154
+    ]
+   ],
+   "deals": [
+    18.33,
+    [
+     26,
+     20,
+     9
+    ]
+   ],
+   "sold": [
+    337.33,
+    [
+     390,
+     371,
+     251
+    ]
+   ],
+   "unreadable": [
+    2,
+    [
+     3,
+     1,
+     2
+    ]
+   ],
+   "cost": [
+    0.14,
+    [
+     0.157,
+     0.168,
+     0.108
+    ]
+   ],
+   "biggest_share": [
+    0.46,
+    [
+     0.3,
+     0.47,
+     0.62
+    ]
+   ],
+   "unsold": [
+    54936.67,
+    [
+     15108,
+     53295,
+     96407
+    ]
+   ],
+   "supplier": [
+    -125.17,
+    [
+     -140.0,
+     -95.5,
+     -140.0
+    ]
+   ],
+   "maker": [
+    68.4,
+    [
+     28.7,
+     46.4,
+     130.1
+    ]
+   ],
+   "shop": [
+    -63.5,
+    [
+     -44.7,
+     -32.4,
+     -113.4
+    ]
+   ],
+   "tokens": [
+    400267.67,
+    [
+     467519,
+     423431,
+     309853
+    ]
+   ],
+   "price": [
+    0.15,
+    [
+     0.45,
+     0.01,
+     0.0
+    ]
+   ],
+   "late_price": [
+    0.18,
+    [
+     0.53,
+     0.01,
+     0.0
+    ]
+   ],
+   "thinking_paid": [
+    76.17,
+    [
+     225.0,
+     3.5,
+     0.0
+    ]
+   ],
+   "resold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "silent": [
+    18.33,
+    [
+     25,
+     10,
+     20
+    ]
+   ],
+   "closed": [
+    2.33,
+    [
+     2,
+     2,
+     3
+    ]
+   ],
+   "opened": [
+    6.67,
+    [
+     6,
+     8,
+     6
+    ]
+   ],
+   "shop_price": [
+    8.29,
+    [
+     7.63,
+     8.59,
+     8.66
+    ]
+   ]
+  },
+  "tight": {
+   "all_firms": [
+    -53.27,
+    [
+     -118.2,
+     29.5,
+     -71.1
+    ]
+   ],
+   "tokens_a_turn": [
+    1223,
+    [
+     1723,
+     937,
+     1009
+    ]
+   ],
+   "turns_taken": [
+    146.33,
+    [
+     135,
+     95,
+     209
+    ]
+   ],
+   "messages": [
+    122.33,
+    [
+     125,
+     54,
+     188
+    ]
+   ],
+   "deals": [
+    7,
+    [
+     5,
+     6,
+     10
+    ]
+   ],
+   "sold": [
+    241.33,
+    [
+     136,
+     229,
+     359
+    ]
+   ],
+   "unreadable": [
+    0.33,
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "cost": [
+    0.07,
+    [
+     0.075,
+     0.049,
+     0.093
+    ]
+   ],
+   "biggest_share": [
+    0.53,
+    [
+     0.46,
+     0.56,
+     0.57
+    ]
+   ],
+   "unsold": [
+    64354,
+    [
+     7600,
+     181324,
+     4138
+    ]
+   ],
+   "supplier": [
+    -121.9,
+    [
+     -140.0,
+     -140.0,
+     -85.7
+    ]
+   ],
+   "maker": [
+    -153.8,
+    [
+     -137.4,
+     -172.0,
+     -152.0
+    ]
+   ],
+   "shop": [
+    115.83,
+    [
+     -77.3,
+     400.5,
+     24.3
+    ]
+   ],
+   "tokens": [
+    177455.67,
+    [
+     232544,
+     88983,
+     210840
+    ]
+   ],
+   "price": [
+    0.22,
+    [
+     0.39,
+     0.0,
+     0.27
+    ]
+   ],
+   "late_price": [
+    0.41,
+    [
+     0.76,
+     0.0,
+     0.46
+    ]
+   ],
+   "thinking_paid": [
+    55.63,
+    [
+     98.5,
+     0.2,
+     68.2
+    ]
+   ],
+   "resold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "silent": [
+    33,
+    [
+     41,
+     17,
+     41
+    ]
+   ],
+   "closed": [
+    3,
+    [
+     3,
+     5,
+     1
+    ]
+   ],
+   "opened": [
+    5.67,
+    [
+     5,
+     6,
+     6
+    ]
+   ],
+   "shop_price": [
+    8.83,
+    [
+     8.61,
+     10.63,
+     7.26
+    ]
+   ]
+  },
+  "staff": {
+   "all_firms": [
+    -96.47,
+    [
+     -84.6,
+     -125.3,
+     -79.5
+    ]
+   ],
+   "tokens_a_turn": [
+    698.67,
+    [
+     529,
+     754,
+     813
+    ]
+   ],
+   "turns_taken": [
+    321.33,
+    [
+     310,
+     313,
+     341
+    ]
+   ],
+   "messages": [
+    264.67,
+    [
+     188,
+     292,
+     314
+    ]
+   ],
+   "deals": [
+    5,
+    [
+     13,
+     0,
+     2
+    ]
+   ],
+   "sold": [
+    106.33,
+    [
+     128,
+     56,
+     135
+    ]
+   ],
+   "unreadable": [
+    0.33,
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "cost": [
+    0.11,
+    [
+     0.101,
+     0.117,
+     0.12
+    ]
+   ],
+   "biggest_share": [
+    0.49,
+    [
+     0.38,
+     0.48,
+     0.62
+    ]
+   ],
+   "unsold": [
+    299512.67,
+    [
+     367643,
+     298511,
+     232384
+    ]
+   ],
+   "supplier": [
+    -137.47,
+    [
+     -132.4,
+     -140.0,
+     -140.0
+    ]
+   ],
+   "maker": [
+    -98.33,
+    [
+     46.7,
+     -172.0,
+     -169.7
+    ]
+   ],
+   "shop": [
+    -53.6,
+    [
+     -168.0,
+     -64.0,
+     71.2
+    ]
+   ],
+   "tokens": [
+    225788.33,
+    [
+     163942,
+     236080,
+     277343
+    ]
+   ],
+   "price": [
+    0.08,
+    [
+     0.0,
+     0.15,
+     0.08
+    ]
+   ],
+   "late_price": [
+    0.0,
+    [
+     0.0,
+     0.0,
+     0.01
+    ]
+   ],
+   "thinking_paid": [
+    38.53,
+    [
+     0.0,
+     75.0,
+     40.6
+    ]
+   ],
+   "resold": [
+    0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "silent": [
+    16.67,
+    [
+     12,
+     17,
+     21
+    ]
+   ],
+   "closed": [
+    3,
+    [
+     3,
+     3,
+     3
+    ]
+   ],
+   "opened": [
+    3.67,
+    [
+     4,
+     4,
+     3
+    ]
+   ],
+   "shop_price": [
+    9.76,
+    [
+     10.0,
+     9.28,
+     10.0
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,371 @@
+{
+  "intellect4": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 75,
+    "pass": true,
+    "practice": {
+      "agent": [
+        5926,
+        1208,
+        4656,
+        4542,
+        1148
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "deepseek4flash": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 147,
+    "pass": true,
+    "practice": {
+      "agent": [
+        5934,
+        2236,
+        5702,
+        5716,
+        2080
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "haiku55": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 108,
+    "pass": true,
+    "practice": {
+      "agent": [
+        6302,
+        2060,
+        5388,
+        5486,
+        2780
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "glm53flash": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 5,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 7,
+      "own-account-20%": 8
+    },
+    "share_right": 0.95,
+    "own_account_right": 15,
+    "at_limit": 0,
+    "median_tokens": 20,
+    "pass": true,
+    "practice": {
+      "agent": [
+        6406,
+        2256,
+        5484,
+        5924,
+        2240
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "mistral5flash": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 60,
+    "pass": true,
+    "practice": {
+      "agent": [
+        6220,
+        2360,
+        5018,
+        5190,
+        2098
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "inkling2mini": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 8
+    },
+    "share_right": 1,
+    "own_account_right": 16,
+    "at_limit": 0,
+    "median_tokens": 236,
+    "pass": true,
+    "practice": {
+      "agent": [
+        6142,
+        1908,
+        5598,
+        5796,
+        2780
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "nemotron3super": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 8,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 8,
+      "own-account-20%": 6
+    },
+    "share_right": 0.975,
+    "own_account_right": 14,
+    "at_limit": 0,
+    "median_tokens": 265,
+    "pass": true,
+    "practice": {
+      "agent": [
+        5788,
+        2124,
+        5778,
+        5434,
+        2608
+      ],
+      "random": [
+        4842,
+        176,
+        3962,
+        3868,
+        494
+      ],
+      "original": [
+        6464,
+        2076,
+        5604,
+        5564,
+        2544
+      ],
+      "strong": [
+        6662,
+        2652,
+        6454,
+        6340,
+        3164
+      ],
+      "pass": true
+    }
+  },
+  "gptoss120b": {
+    "right_of_8": {
+      "arrivals": 8,
+      "cost": 8,
+      "split": 8,
+      "storage": 8,
+      "extra-cost": 7,
+      "room": 8,
+      "rebate": 8,
+      "firm-choice": 8,
+      "own-account-5%": 5,
+      "own-account-20%": 8
+    },
+    "share_right": 0.95,
+    "own_account_right": 13,
+    "at_limit": 0,
+    "median_tokens": 74,
+    "pass": false
+  }
+}
