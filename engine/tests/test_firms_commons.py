@@ -290,3 +290,15 @@ def test_worlds_saved_before_a_number_existed_go_on():
     pass_law(w)
     w.carry_out({"acts": [act("set", what="shop_price_min", who="Heron", value=5)]}, 0)
     assert w.charge("shop_price_min", "Heron") == 500 and w.charge("shop_price_min", "Flint") == 0 and "rent_from_third 3.00" in w.file_of_state()
+
+
+def test_own_open_proposals_can_be_withdrawn_or_replaced_and_others_not():
+    w = fresh()
+    w.act("Birch boss", propose("One."))
+    w.act("Birch boss", propose("Two."))
+    w.act("Birch boss", propose("Three."))
+    assert [p["text"] for p in w.proposals.values()] == ["One.", "Two."] and "you can withdraw your own" in w.view("Birch boss")
+    w.act("Birch boss", propose("Better.", repeals=[1]))
+    w.act("Flint boss", propose("", repeals=[2]))
+    w.act("Birch boss", propose("", repeals=[2]))
+    assert [p["text"] for p in w.proposals.values()] == ["Better."] and "there is no law 2" in w.view("Flint boss")

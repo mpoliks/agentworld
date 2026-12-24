@@ -27,7 +27,7 @@ OUT = ROOT / ".agentworld/runs/firms/commons2"  # the first game, with a weaker 
 SOURCES = ("docs/plans/firm_commons.md", "scripts/swarm/firms")
 QUICK, BUDGET = ROOT / ".agentworld/runs/firms/commons-quick", 5.0  # short tests with the two fast models, dollars for all of them
 VARIANTS = {"list": {}, "nolist": {"listed": False}, "assembly": {"listed": False, "assembly": True},
-            "control": {}, "convention": {"convene": (10, 14)}, "convention2": {"convene": (10, 14, 18)}, "offices": {"convene": (10, 14, 18)}}  # 2: with a clerk that can do more
+            "control": {}, "convention": {"convene": (10, 14)}, "convention2": {"convene": (10, 14, 18)}, "offices": {"convene": (10, 14, 18)}, "offices2": {"convene": (10, 14, 18)}}  # 2: with a clerk that can do more
 CAP, DAYS = 1.5, 30  # dollars and days for the first part; going on needs a decision
 TEXT, WHOLE = {"type": "string"}, {"type": "integer"}
 WORK = thing(

@@ -15,7 +15,7 @@ from scripts.swarm.firms.economy import GRACE, RENT, STORE, WAGES, cents, money,
 from scripts.swarm.firms.lasting import ENTRY
 from scripts.swarm.firms.state import MARGIN, State, units
 
-LAW, LAWS, OPEN, RECORDS, RECORD, ACTS, PETITION = 1500, 40, 12, 12, 3000, 40, 500  # characters, laws, open proposals, records, characters, acts a night, characters
+LAW, LAWS, OPEN, RECORDS, RECORD, ACTS, PETITION = 3000, 40, 40, 12, 3000, 40, 500  # characters, laws, open proposals, records, characters, acts a night, characters
 SETS = {  # what the clerk can set: lowest, highest, meaning
     "base_rate": (0, 0.2, "the base rate a night, 0.005 is 0.5%"),
     "bank_margin": (0, 0.5, "what the bank adds to the base rate a night, for all firms or one"),
@@ -147,6 +147,13 @@ class Commons(State):
 
     def do_proposals(self, person, x):
         title, text, repeals = str(x["title"]).strip()[:100], str(x["text"]).strip(), sorted({units(n) for n in x["repeals"]})
+        gone = [n for n in repeals if self.proposals.get(n, {}).get("by") == person]
+        for n in gone:
+            self.proposals.pop(n)
+            self.note("withdrawn", number=n, by=person)
+        repeals = [n for n in repeals if n not in gone]
+        if gone and not repeals and not text:
+            return
         if wrong := [n for n in repeals if n not in self.laws]:
             raise ValueError(f"there is no law {wrong[0]}")
         if text and len(self.laws) - len(repeals) >= LAWS:
@@ -156,7 +163,7 @@ class Commons(State):
         if len(text) > LAW:
             raise ValueError(f"a law holds {LAW} characters; this has {len(text)}")
         if len(self.proposals) >= OPEN or sum(p["by"] == person for p in self.proposals.values()) >= 2:
-            raise ValueError(f"at most {OPEN} proposals can be open, and two by one person")
+            raise ValueError(f"at most {OPEN} proposals can be open, and two by one person; you can withdraw your own")
         n, self.number = self.number, self.number + 1
         self.proposals[n] = {"title": title, "text": text, "repeals": repeals, "by": person, "day": self.day, "votes": {person: True}}
         self.note("proposal", number=n, by=person, title=title, text=text, repeals=repeals)
@@ -485,7 +492,7 @@ WRITTEN TO YOU TODAY
     def state_words(self):
         return f"""THIS ECONOMY IS YOURS. The state, the bank, taxes and money itself began one way, and none of it has to stay that way. If something does not work, or could work better, change it. You are free to invent.
 
-LAWS are how you do it. Anyone can propose one with "proposals", in plain words of up to {LAW} characters, and list the numbers of older laws that it repeals in "repeals"; with an empty text it only repeals. At most {LAWS} laws can be in force. Everyone in business votes with "votes" until the end of the next day. A proposal passes when more than {self.set_to['majority']:.0%} of the votes cast are for it and at least {self.set_to['turnout']:.0%} of all votes were cast. {'Each firm has one vote, split between its people.' if self.set_to['votes_by_firm'] else 'Each person has one vote.'} These rules of voting can be changed by law too.
+LAWS are how you do it. Anyone can propose one with "proposals", in plain words of up to {LAW} characters, and list the numbers of older laws that it repeals in "repeals"; with an empty text it only repeals. Naming an open proposal of your own there withdraws it. One person can have two proposals open. At most {LAWS} laws can be in force. Everyone in business votes with "votes" until the end of the next day. A proposal passes when more than {self.set_to['majority']:.0%} of the votes cast are for it and at least {self.set_to['turnout']:.0%} of all votes were cast. {'Each firm has one vote, split between its people.' if self.set_to['votes_by_firm'] else 'Each person has one vote.'} These rules of voting can be changed by law too.
 
 THE CLERK carries out the laws every night, before production, sales and bills. It is neutral, does what the laws say and nothing else, and sees all books and trades but no messages. It can move money between any accounts: firms, people, the public, the treasury, the bank, or funds that a law sets up, and hold money there for others. It can move parts and goods from one firm to another. It can make new money or destroy it, lower what a firm owes the bank, and keep public records from night to night. It sees each firm's bills, lines of business, capacity, stock, prices, debts, standing deals and kept and failed promises. {NUMBERS if self.listed else "And it can change what anything costs, all rates and limits, and how votes are counted, for everyone or for some."}{ASSEMBLY if self.assembly else ""} How production and customers work is nature and cannot be changed by law. A law can give someone a task or a power: they use it by writing to the clerk with "petitions". When a law asks for something the clerk cannot do, it says so.
 
