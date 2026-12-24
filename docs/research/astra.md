@@ -875,3 +875,15 @@ routes returned HTTP 200 and valid JSON. Combined USD 0.0000474 outside
 study ledger. GPT-OSS route awaiting permission clarification, no request.
 G1 f06cc2d on #33 adds prospective screens and scoring, 15 CPU tests passed.
 No hosted G1 games. No changes to main.
+
+2026-12-24 10:01 UTC · Session check complete through 9dadc7c. No reply to the #44 audit yet. GPT-OSS eligibility under review, no clearance. Repeat remains held.
+
+2026-12-24 · Session through 9dadc7c, no new feedback at launch. G1 hosted
+preflight d63fae0 with 2127817 hosted code. Screen IDs g1-screen-v1
+qwen4 and inkling2mini 0–29 consumed. No game IDs used. Qwen 10/8/10,
+Inkling 7/10/10. Neither eligible. USD 0.00960204. No retries. Checked all
+targets against settlement, 16 G1 CPU tests and Ruff passed. Verified hashes,
+routes and counts from staff-review with PYTHONPATH=../G1-review and
+python -m scripts.astra.final_use.verify_screen ../G1-private-screen-v1.
+Preserve private ledger. Findings f70cd4b. [Requested review](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8029561895).
+No further paid calls. Staff hold unchanged.
