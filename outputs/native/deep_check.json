@@ -1,0 +1,776 @@
+{
+ "days": 100,
+ "people": 40,
+ "rows": [
+  {
+   "seed": 1,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    37,
+    35,
+    29,
+    22
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5771,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 2,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    38,
+    37,
+    36,
+    34,
+    34,
+    27,
+    25
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 14,
+   "energy_from": {
+    "springs": 5726,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 3,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    38,
+    37,
+    26,
+    20
+   ],
+   "median_days": 99.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5529,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 4,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    39,
+    39,
+    38,
+    32,
+    25
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5927,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 5,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    39,
+    38,
+    30,
+    22
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5806,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 6,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    39,
+    35,
+    35,
+    29,
+    22
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5531,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 7,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    39,
+    36,
+    36,
+    33,
+    28
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 5920,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 8,
+   "way": "live from springs",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    39,
+    37,
+    31,
+    27
+   ],
+   "median_days": 100.0,
+   "opened": {},
+   "stuffs": 30,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 6161,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 1,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 22,
+    "3": 46
+   },
+   "stuffs": 2555,
+   "best_hard": 53,
+   "energy_from": {
+    "springs": 4120,
+    "under the ground": 7676
+   }
+  },
+  {
+   "seed": 2,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 4,
+    "2": 8,
+    "3": 33
+   },
+   "stuffs": 2353,
+   "best_hard": 57,
+   "energy_from": {
+    "springs": 3305,
+    "under the ground": 11880
+   }
+  },
+  {
+   "seed": 3,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 9,
+    "3": 23
+   },
+   "stuffs": 2552,
+   "best_hard": 60,
+   "energy_from": {
+    "springs": 2808,
+    "under the ground": 17994
+   }
+  },
+  {
+   "seed": 4,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 4,
+    "2": 6,
+    "3": 64
+   },
+   "stuffs": 2815,
+   "best_hard": 76,
+   "energy_from": {
+    "springs": 4232,
+    "under the ground": 6930
+   }
+  },
+  {
+   "seed": 5,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    39
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 18,
+    "3": 60
+   },
+   "stuffs": 2836,
+   "best_hard": 54,
+   "energy_from": {
+    "springs": 3667,
+    "under the ground": 10860
+   }
+  },
+  {
+   "seed": 6,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    35,
+    21,
+    20,
+    9,
+    7
+   ],
+   "median_days": 79.0,
+   "opened": {
+    "1": 20
+   },
+   "stuffs": 2456,
+   "best_hard": 32,
+   "energy_from": {
+    "springs": 4602,
+    "under the ground": 65
+   }
+  },
+  {
+   "seed": 7,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 7,
+    "3": 14,
+    "4": 55
+   },
+   "stuffs": 2632,
+   "best_hard": 73,
+   "energy_from": {
+    "springs": 2946,
+    "under the ground": 19018
+   }
+  },
+  {
+   "seed": 8,
+   "way": "tinker alone",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 16
+   },
+   "stuffs": 3291,
+   "best_hard": 42,
+   "energy_from": {
+    "springs": 3820,
+    "under the ground": 9803
+   }
+  },
+  {
+   "seed": 1,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 4,
+    "2": 10,
+    "3": 19
+   },
+   "stuffs": 1735,
+   "best_hard": 51,
+   "energy_from": {
+    "springs": 3522,
+    "under the ground": 13013
+   }
+  },
+  {
+   "seed": 2,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 11,
+    "3": 26
+   },
+   "stuffs": 2222,
+   "best_hard": 54,
+   "energy_from": {
+    "springs": 2512,
+    "under the ground": 19412
+   }
+  },
+  {
+   "seed": 3,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 12,
+    "3": 14,
+    "4": 31
+   },
+   "stuffs": 2101,
+   "best_hard": 67,
+   "energy_from": {
+    "springs": 2439,
+    "under the ground": 21509
+   }
+  },
+  {
+   "seed": 4,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 4,
+    "2": 5,
+    "3": 10
+   },
+   "stuffs": 2305,
+   "best_hard": 50,
+   "energy_from": {
+    "springs": 3932,
+    "under the ground": 12964
+   }
+  },
+  {
+   "seed": 5,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 11,
+    "3": 19,
+    "4": 44
+   },
+   "stuffs": 2655,
+   "best_hard": 68,
+   "energy_from": {
+    "springs": 2132,
+    "under the ground": 26041
+   }
+  },
+  {
+   "seed": 6,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    19,
+    17,
+    17,
+    13
+   ],
+   "median_days": 70.5,
+   "opened": {},
+   "stuffs": 2253,
+   "best_hard": 19,
+   "energy_from": {
+    "springs": 4812,
+    "under the ground": 0
+   }
+  },
+  {
+   "seed": 7,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 4,
+    "2": 6,
+    "3": 14,
+    "4": 27,
+    "5": 38
+   },
+   "stuffs": 2304,
+   "best_hard": 91,
+   "energy_from": {
+    "springs": 1889,
+    "under the ground": 33506
+   }
+  },
+  {
+   "seed": 8,
+   "way": "tinker and share",
+   "alive": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "median_days": 100.0,
+   "opened": {
+    "1": 5,
+    "2": 12
+   },
+   "stuffs": 2984,
+   "best_hard": 48,
+   "energy_from": {
+    "springs": 2749,
+    "under the ground": 14350
+   }
+  }
+ ],
+ "anyhow": {
+  "tries": 1500,
+  "kinds": [
+   [
+    "nothing by itself",
+    750
+   ],
+   [
+    "gives + opens and shuts + takes from a spring",
+    133
+   ],
+   [
+    "cuts a being + gives + takes from a spring",
+    105
+   ],
+   [
+    "gives + takes from a spring",
+    96
+   ],
+   [
+    "cuts a being + gives + opens and shuts + takes from a spring",
+    90
+   ],
+   [
+    "gives + pushes a being + takes from a spring + walks",
+    76
+   ],
+   [
+    "cuts a being + gives + pushes a being + takes from a spring + walks",
+    66
+   ],
+   [
+    "gives + opens and shuts + pushes a being + takes from a spring + walks",
+    56
+   ],
+   [
+    "cuts a being + gives + opens and shuts + pushes a being + takes from a spring + walks",
+    40
+   ],
+   [
+    "gives + takes from a spring + walks",
+    10
+   ],
+   [
+    "gives",
+    9
+   ],
+   [
+    "cuts a being",
+    8
+   ],
+   [
+    "cuts a being + cuts the ground + gives + opens and shuts + takes from a spring",
+    6
+   ],
+   [
+    "gives + opens and shuts + takes from a spring + walks",
+    6
+   ],
+   [
+    "cuts a being + cuts the ground + gives + takes from a spring",
+    6
+   ],
+   [
+    "cuts a being + gives + takes from a spring + walks",
+    5
+   ],
+   [
+    "pushes a being + walks",
+    5
+   ],
+   [
+    "cuts a being + cuts the ground + gives + opens and shuts + pushes a being + takes from a spring + walks",
+    4
+   ],
+   [
+    "opens and shuts",
+    4
+   ],
+   [
+    "cuts a being + opens and shuts",
+    4
+   ],
+   [
+    "cuts a being + pushes a being + walks",
+    3
+   ],
+   [
+    "cuts a being + gives",
+    3
+   ],
+   [
+    "gives + opens and shuts",
+    3
+   ],
+   [
+    "walks",
+    2
+   ],
+   [
+    "cuts a being + gives + opens and shuts",
+    2
+   ],
+   [
+    "cuts a being + gives + opens and shuts + takes from a spring + walks",
+    2
+   ],
+   [
+    "cuts a being + cuts the ground + gives + pushes a being + takes from a spring + walks",
+    1
+   ],
+   [
+    "cuts a being + cuts the ground",
+    1
+   ],
+   [
+    "cuts a being + cuts the ground + opens and shuts",
+    1
+   ],
+   [
+    "cuts a being + cuts the ground + gives + opens and shuts + takes from a spring + walks",
+    1
+   ],
+   [
+    "opens and shuts + walks",
+    1
+   ],
+   [
+    "opens and shuts + pushes a being + walks",
+    1
+   ]
+  ]
+ }
+}

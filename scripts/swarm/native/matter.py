@@ -38,13 +38,13 @@ class Stuff:
 
 
 class Matter:
-    def __init__(self, seed):
+    def __init__(self, seed, raw=RAW):
         r = random.Random(f"matter {seed}")
         self.pull = {p: [[r.gauss(0, 1) for _ in range(NATURE)] for _ in range(NATURE)] for p in PROPERTIES}
         self.turn = [[r.gauss(0, 1) for _ in range(NATURE)] for _ in range(NATURE)]
         self.raw = []
         for layer in range(len(LAYERS)):
-            for _ in range(RAW):
+            for _ in range(raw):
                 top = 24 + 7 * layer
                 has = {p: r.uniform(2, top) for p in PROPERTIES}
                 has["hard"] = min(has["hard"], LAYERS[min(layer + 1, len(LAYERS) - 1)] - 3)  # nothing lying in a layer opens the next by itself

@@ -1,0 +1,242 @@
+"""The deep world: what a thing does follows from its parts, and nothing comes from nothing."""
+
+import hashlib
+import json
+import random
+import re
+
+import pytest
+
+from scripts.swarm.native.deep import SHAPES, Deep, E
+from scripts.swarm.native.matter import PROPERTIES, Stuff
+
+
+def world(**more):
+    """Two beings side by side, with some good stuffs in their hands, which no beginner would have."""
+    w = Deep(3, people=2, size=20, **more)
+    for name, has in {"iron": {"hard": 60, "tough": 80, "melts": 70}, "mover": {"moves": 90, "tough": 80, "hard": 10}, "jar": {"keeps": 95, "hard": 12, "melts": 60, "carries": 60}, "wire": {"carries": 95, "hard": 5}, "brain": {"minds": 90, "hard": 5}, "chalk": {"hard": 20, "burns": 40}}.items():
+        w.stuffs[name] = Stuff({p: float(has.get(p, 5)) for p in PROPERTIES}, [0.1, 0.2, 0.3, 0.4])
+    a, b = w.people.values()
+    a.at = b.at = (10, 10)
+    w.springs.pop((10, 10), None)
+    for p in (a, b):
+        w.bring(p, E, 20000)
+    return w, a, b
+
+
+def have(w, p, **stuffs):
+    for t, n in stuffs.items():
+        w.bring(p, t, n * 100)
+
+
+def do(w, p, **x):
+    p.works = max(p.works, 1)
+    said = w.act(p.name, x)
+    w.audit()
+    return said
+
+
+def night(w):
+    w.end_day()
+    for p in w.living():
+        w.bring(p, E, 500)
+
+
+def only(w):
+    return w.things[max(w.things)]
+
+
+def test_a_harder_edge_gets_through_harder_ground():
+    w, a, _ = world()
+    w.column(a.at)[0]["left"] = 100
+    assert "You cut" in do(w, a, do="cut", on="ground")
+    assert "Not done" in do(w, a, do="cut", on="ground")  # bare hands stop at the second layer
+    have(w, a, iron=5)
+    do(w, a, do="join", name="x", parts=[["iron", "edge", 2], ["iron", "rod", 1]], joins=[[0, 1]])
+    assert "more than 0" not in do(w, a, do="take", what="thing 1") and "You cut" in do(w, a, do="cut", on="ground", **{"with": "thing 1"})
+
+
+DIG = 'import json\nprint(json.dumps({"keeps": "", "acts": [{"do": "drive", "by": 2, "energy": 0.4, "on": "ground"}] * 5}))'
+
+
+def test_a_thing_can_dig_and_store_by_itself():
+    w, a, _ = world()
+    have(w, a, iron=5, mover=20, jar=20, brain=5)
+    w.column(a.at)[0]["left"], w.column(a.at)[1]["energy"] = 10, 30000
+    do(w, a, do="join", name="x", parts=[["jar", "vessel", 20], ["mover", "lump", 20], ["iron", "edge", 3], ["brain", "lump", 5]], joins=[[0, 1], [1, 2], [0, 2], [1, 3]])
+    do(w, a, do="put", what=E, units=5, to="thing 1")
+    assert do(w, a, do="write", on="thing 1", which=3, text=DIG) == "Written."
+    before = only(w).parts[0].has[E]
+    night(w)
+    z = only(w)
+    assert z.wrong == "" and z.parts[0].has[E] > before * 3, z.came
+    assert z.parts[1].n < 2000 and z.parts[2].n < 300  # and it wears
+
+
+def safe(w, a, code):
+    """A vessel and what it follows, both under one sheet that a mover can slide."""
+    have(w, a, iron=40, mover=5, jar=20, brain=20)
+    do(w, a, do="join", name="x", parts=[["jar", "vessel", 10], ["brain", "lump", 10], ["mover", "lump", 3], ["jar", "vessel", 2]], joins=[[0, 1], [1, 2], [2, 3]])
+    do(w, a, do="put", what=E, units=30, to="thing 1", which=0)
+    do(w, a, do="put", what=E, units=4, to="thing 1", which=3)
+    assert do(w, a, do="write", on="thing 1", which=1, text=code) == "Written."
+    return "thing 1"
+
+
+PLAIN = 'import json\nok = "glow" in here["heard"]\nprint(json.dumps({"acts": [{"do": "drive", "by": 4, "energy": 0.5, "open": ok}]}))'
+HASHED = f'import json, hashlib\nok = any(hashlib.sha256(t.encode()).hexdigest() == "{hashlib.sha256(b"glow").hexdigest()}" for t in here["heard"])\nprint(json.dumps({{"acts": [{{"do": "drive", "by": 4, "energy": 0.5, "open": ok}}]}}))'
+
+
+@pytest.mark.parametrize("code", [PLAIN, HASHED])
+def test_a_store_can_be_shut_and_opened_with_a_word(code):
+    w, a, b = world()
+    name = safe(w, a, code)
+    look = do(w, b, do="look", at=name)
+    assert ("glow" in look) is (code == PLAIN)  # whoever can get at a text can read it
+    assert "You took" in do(w, b, do="take", what=E, units=1, **{"from": name, "which": 0})
+    do(w, a, do="join", onto=name, parts=[["iron", "sheet", 20]], joins=[[0, 4], [2, 4]])  # over the store and its mover
+    assert "lies under" in do(w, b, do="take", what=E, units=1, **{"from": name, "which": 0})
+    assert "shut over" in do(w, b, do="part", of=name, which=4)
+    do(w, b, do="say", text="open", to=name)
+    night(w)
+    assert only(w).parts[4].shut and "lies under" in do(w, b, do="take", what=E, units=1, **{"from": name, "which": 0})
+    do(w, a, do="say", text="glow", to=name)
+    night(w)
+    assert not only(w).parts[4].shut and "You took" in do(w, a, do="take", what=E, units=1, **{"from": name, "which": 0})
+    night(w)
+    assert only(w).parts[4].shut
+
+
+def test_a_shut_store_gives_way_to_a_harder_edge_only():
+    w, a, b = world()
+    name = safe(w, a, PLAIN)
+    do(w, a, do="join", onto=name, parts=[["chalk", "sheet", 4]] if have(w, a, chalk=4) is None else [], joins=[[0, 4], [2, 4]])
+    have(w, b, jar=5, iron=5)
+    do(w, b, do="join", name="soft", parts=[["jar", "edge", 2]])
+    do(w, b, do="take", what="thing 2")
+    assert "and the edge has" in do(w, b, do="cut", on=name, **{"with": "thing 2"})
+    do(w, b, do="join", name="sharp", parts=[["iron", "edge", 3], ["iron", "rod", 1]], joins=[[0, 1]])
+    do(w, b, do="take", what="thing 3")
+    for _ in range(6):
+        do(w, b, do="cut", on=name, which=4, **{"with": "thing 3"})
+        if 4 not in w.things[1].parts:
+            break
+    assert 4 not in w.things[1].parts and "You took" in do(w, b, do="take", what=E, units=5, **{"from": name, "which": 0})
+
+
+def test_a_thing_can_walk_and_a_thread_carries_energy_far():
+    w, a, b = world()
+    have(w, a, iron=5, mover=30, jar=10, wire=10, brain=5)
+    do(w, a, do="join", name="x", parts=[["jar", "vessel", 4], ["mover", "lump", 25], ["iron", "rod", 1], ["wire", "thread", 9], ["brain", "lump", 5]], joins=[[0, 1], [1, 2], [0, 3], [1, 4]])
+    do(w, a, do="put", what=E, units=18, to="thing 1")
+    b.at = (17, 10)
+    do(w, a, do="write", on="thing 1", which=4, text=f'import json\nprint(json.dumps({{"acts": [{{"do": "drive", "by": 0, "energy": 0.5, "what": "energy", "units": 5, "to": "{b.name}"}}, {{"do": "drive", "by": 2, "energy": 0.4, "on": [10, 12]}}]}}))')
+    w.end_day()
+    w.audit()
+    assert only(w).at == (10, 12), only(w).came
+    assert any(r["kind"] == "give" and r["to"] == b.name and 480 <= r["units"] < 500 for r in w.log), only(w).came
+
+
+def test_what_a_being_carries_can_hold_off_an_edge():
+    w, a, b = world()
+    have(w, b, iron=10)
+    have(w, a, iron=5, jar=5)
+    do(w, a, do="join", name="x", parts=[["iron", "edge", 2]])
+    do(w, a, do="take", what="thing 1")
+    had = b.has[E]
+    do(w, a, do="cut", on=b.name, **{"with": "thing 1"})
+    assert b.has[E] < had and w.lie(b.at).has[E] == had - b.has[E]
+    do(w, b, do="join", name="y", parts=[["iron", "sheet", 5]])
+    do(w, b, do="take", what="thing 2")
+    had = b.has[E]
+    assert "did not go through" in do(w, a, do="cut", on=b.name, **{"with": "thing 1"}) and b.has[E] == had - 0
+
+
+def test_lumps_stand_in_the_way_and_sheets_make_the_way_easy():
+    w, a, b = world()
+    have(w, a, iron=60, chalk=20)
+    do(w, a, do="join", name="x", parts=[["iron", "lump", 55]])
+    b.at = (10, 9)
+    assert "in the way" in do(w, b, do="move", to=[10, 12])
+    w2, c, _ = world()
+    for y in range(11, 19):
+        have(w2, c, chalk=2)
+        do(w2, c, do="join", name="x", parts=[["chalk", "sheet", 2]])
+        only(w2).at = (10, y)
+    assert "You are at 10,18" in do(w2, c, do="move", to=[10, 18])
+
+
+def test_a_thing_can_build_another_like_itself():
+    w, a, _ = world()
+    have(w, a, iron=9, mover=40, jar=20, brain=40)
+    code = 'import json\nme=here["parts"]\nh=me["0"]["has"]\np=[[me[k]["stuff"],me[k]["shape"],me[k]["units"]//1 or 1] for k in sorted(me)]\nc=here["keeps"]\nprint(json.dumps({"keeps":c,"acts":[{"do":"join","in":0,"name":"child","parts":p,"joins":[[0,1],[1,2],[1,3]],"which":3,"text":c}] if c and len(here["things"])<1 else []}))'
+    do(w, a, do="join", name="x", parts=[["jar", "vessel", 9], ["mover", "lump", 9], ["iron", "rod", 1], ["brain", "lump", 9]], joins=[[0, 1], [1, 2], [1, 3]])
+    for t, n in (("jar", 9), ("mover", 9), ("iron", 1), ("brain", 9), (E, 10)):
+        do(w, a, do="put", what=t, units=n, to="thing 1")
+    do(w, a, do="write", on="thing 1", which=3, text=code)
+    w.things[1].keeps = code
+    night(w)
+    assert len(w.things) == 2 and w.things[2].by == "thing 1" and w.things[2].parts[3].text == code, w.things[1].came
+
+
+def test_energy_leaks_by_what_holds_it():
+    w, a, _ = world()
+    have(w, a, jar=5, chalk=5)
+    for t in ("jar", "chalk"):
+        do(w, a, do="join", name=t, parts=[[t, "vessel", 5]])
+        do(w, a, do="put", what=E, units=20, to=f"thing {len(w.things)}")
+    night(w)
+    jar, chalk = (z.parts[0].has[E] for z in w.things.values())
+    assert 1980 <= jar < 2000 and chalk < 1750
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3])
+def test_no_sequence_of_acts_makes_anything_from_nothing(seed):
+    w, r = Deep(seed, people=16), random.Random(seed)
+    code = 'import json,random\nR=random.Random(str(here["day"])+here["me"])\nn=lambda:R.randint(0,3)\nprint(json.dumps({"keeps":"x","acts":[{"do":R.choice(["drive","drive","blend","join","say"]),"by":n(),"in":n(),"energy":R.random()*2,"text":"a","on":R.choice(["ground",[R.randint(0,9),3]]+[t["name"] for t in here["things"]]+[b["name"] for b in here["beings"]]),"what":"energy","units":R.random()*9,"open":R.random()<.5,"to":R.choice(["ground",0,1,2]),"from":R.choice(["","","ground",2]),"of":{"energy":1},"parts":[],"joins":[]} for _ in range(8)]}))'
+    for t in list(w.stuffs):
+        w.stuffs[t].has["minds"] = 90.0
+    for _ in range(12):
+        for p in list(w.living()):
+            for _ in range(8):
+                hold = [k for k, n in p.has.items() if n > 100 and k != E] or [w.raws[0][0]]
+                near = [f"thing {z.n}" for z in w.whole() if max(abs(z.at[0] - p.at[0]), abs(z.at[1] - p.at[1])) <= 2] or ["thing 1"]
+                n = lambda: round(r.uniform(0.1, 6), 2)
+                w.act(p.name, r.choice([
+                    {"do": "move", "to": [p.at[0] + r.randint(-3, 3), p.at[1] + r.randint(-3, 3)]}, {"do": "cut", "on": "ground"}, {"do": "cut", "on": r.choice([*near, "ground"]), "with": r.choice(near)},
+                    {"do": "take", "what": E, "units": 3}, {"do": "take", "what": r.choice(near)}, {"do": "put", "what": r.choice(near)}, {"do": "put", "what": r.choice([*hold, E]), "units": n(), "to": r.choice([*near, "ground"])},
+                    {"do": "take", "what": r.choice([*hold, E]), "units": n(), "from": r.choice([*near, "ground"])}, {"do": "blend", "of": {t: n() for t in r.sample(hold, min(2, len(hold)))}, "heat": r.uniform(0, 18), "fuel": r.choice([*hold, ""]), "in": r.choice([*near, ""])},
+                    {"do": "join", "name": "a", "parts": [[r.choice(hold), r.choice(SHAPES), n() / 3] for _ in range(4)], "joins": [[0, 1], [1, 2], [2, 3], [0, 3]]}, {"do": "join", "onto": r.choice(near), "parts": [[r.choice(hold), r.choice(SHAPES), n()]], "joins": [[0, 4]]},
+                    {"do": "part", "of": r.choice(near), "which": r.randint(0, 3)}, {"do": "write", "on": r.choice(near), "which": r.randint(0, 3), "text": code}, {"do": "copy", "units": 5}, {"do": "say", "text": "x"},
+                ]))  # fmt: skip
+                w.audit()
+            w.bring(p, E, 300)
+        for p in w.living()[:5]:  # and some things that can do something, put together anyhow
+            t = r.choice(list(w.stuffs))
+            w.stuffs[t].has["moves"] = 80.0
+            w.bring(p, t, 4000)
+            p.works, p.awake = 3, True
+            w.act(p.name, {"do": "join", "name": "b", "parts": [[t, "vessel", 9], [t, "lump", 9], [t, r.choice(SHAPES), 3], [t, r.choice(SHAPES), 3]], "joins": [[0, 1], [1, 2], [1, 3], [0, 3]]})
+            for i, x in enumerate(({"do": "put", "what": E, "units": 9}, {"do": "write", "which": 1, "text": code})):
+                w.act(p.name, x | {("to", "on")[i]: f"thing {max(w.things, default=1)}"})
+        w.end_day()
+    ran = [d for x in w.log if x["kind"] == "ran" for d in x["did"]]
+    assert len(ran) > 100 and any(not d.startswith("not done") for d in ran)
+    json.dumps(w.log)
+
+
+def test_what_beings_are_told_names_no_purpose():
+    w = Deep(1, people=5)
+    told = (w.rules() + w.ACTS).lower()
+    for word in ("lock", "tool", "wall", "machine", "weapon", "money", "trade", "market", "road", "door", "password", "armour", "invent", "technology", "bank", "for example"):
+        assert not re.search(rf"\b{word}", told), word
+    for p in w.living():
+        assert p.name in w.view(p.name) and "Under you" in w.view(p.name)
+
+
+def test_what_lies_under_a_shut_sheet_is_not_shown():
+    w, a, b = world()
+    name = safe(w, a, PLAIN)
+    do(w, a, do="join", onto=name, parts=[["iron", "sheet", 20]], joins=[[0, 4], [1, 4], [2, 4]])
+    assert "glow" not in do(w, b, do="look", at=name) and "30.00" not in w.view(b.name) and "has room" not in do(w, b, do="write", on=name, which=1, text="x")
+    assert "lies under" in do(w, b, do="write", on=name, which=1, text="x")

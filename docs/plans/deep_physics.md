@@ -1,6 +1,6 @@
 # Deep physics: laws and stuff, and everything else is theirs
 
-A design. Only its first piece, `scripts/swarm/native/matter.py`, is built. It follows from what the sandbox (`sandbox.md`) got wrong, and from Marek: the machines should be the agents' own inventions, the lock too, and the tree of skills should be written by those who climb it.
+Built up to the free checks: the stuff (`scripts/swarm/native/matter.py`), the world (`deep.py`) and scripted peoples (`deep_check.py`). No model has played it yet. It follows from what the sandbox (`sandbox.md`) got wrong, and from Marek: the machines should be the agents' own inventions, the lock too, and the tree of skills should be written by those who climb it.
 
 ## What was wrong
 
@@ -58,6 +58,33 @@ Larger, with many more beings, and with regions that differ in stuff. The ground
 
 This shows that the law can carry a deep tree. It does not show that language models can climb it.
 
+## Second check, without models: can things be made of parts?
+
+Yes. Each of these was put together by hand in `engine/tests/test_native_deep.py`, out of good stuffs no beginner would have, and works by its parts alone. Agents are told none of it.
+
+- a digger that cuts the ground each night and stores the energy, and wears out
+- a store under a sheet, which a program slides open when it hears a word. If the word stands plainly in the program, whoever stands beside it can read it. If only its hash does, they cannot. A harder edge cuts through either way
+- a thing that walks, a thread that carries energy seven tiles with a loss, a sheet that holds off an edge, lumps nobody can pass, sheets that make a way easy
+- a thing that builds another like itself, with its program
+
+Of 1,500 things put together at random, half do nothing by themselves, and the rest fall into 31 different sets of abilities. Random acts by beings and things never created energy or matter in any of the runs.
+
+## Third check, without models: can peoples live on the map?
+
+Eight worlds, 40 beings each, 100 days, scripts that know the acts and not the hidden law. Shown is how many are alive at the end, world by world.
+
+| | alive of 40 | worlds that dug into layer 1, 2, 3, 4, 5 |
+|---|---|---|
+| only live from springs | 22, 25, 20, 25, 22, 22, 28, 27 | 0, 0, 0, 0, 0 |
+| tinker, each alone | 40, 40, 40, 40, 39, 7, 40, 40 | 8, 7, 6, 1, 0 |
+| tinker and share what they learn | 40, 40, 40, 40, 40, 13, 40, 40 | 7, 7, 6, 3, 1 |
+
+- Those who only live from springs dwindle from about day 60, as the springs do.
+- Learning to work stuff pays, and sharing it opens deeper layers in more worlds. In the first world those who shared got 13,013 energy out of the ground and those who did not 7,676.
+- One world of eight is hard: there, tinkerers did worse than those who left it alone. It stays in.
+- **Changed after seeing results.** In the first runs scripts forgot their holes and nothing paid. We let them remember, gave them fuel and fire pots, made the layers thinner (8 to 18 units and not 12 to 30), the deeper ones quicker to cut, and energy in them likelier (one in two and not two in five). The numbers above come from after that, on the same eight worlds, so they show that the world can be lived in, not how it would do on others.
+- Scripts pay nothing for thinking and make no mistakes of form. Models will do worse.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.
@@ -76,9 +103,9 @@ Cheap models may not experiment: they may try a few mixes, give up and beg. If s
 ## Order of work
 
 1. Stuff. Built, checked above.
-2. Things out of parts. Free. Must show: many different designs dig, store, carry and shut; a store can be closed and can be broken; no sequence of acts makes energy or matter.
-3. The map with regions and layers, with scripted peoples who live and die on it. Free.
-4. A workshop with a dozen model-driven agents. Do they try, learn, build on each other's work? Go on only if they do.
+2. Things out of parts. Built, checked above.
+3. The map with regions and layers, with scripted peoples who live and die on it. Built, checked above.
+4. Next: a workshop with a dozen model-driven agents. Do they try, learn, build on each other's work? Go on only if they do.
 5. The large world.
 
 The 200-agent sandbox world runs to its end as the comparison.
