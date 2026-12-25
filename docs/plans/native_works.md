@@ -51,3 +51,17 @@ models changed first.
 The other two did not mostly write bad programs: 70 of their 80 replies ran into the limit of 10,000 tokens before an answer came. So this says little about how good they are, and a lot about their use here, where each thought has to be paid for.
 By the rule above, the models are changed first: the same test, with the same rule for each model, on gpt-oss-120b, DeepSeek V4.1 Flash, Nemotron 3.5 Lightning and Mistral 5 Nano (`--out works_probe_2`, again at most $0.50).
 We go on to games when, with Inkling, at least two models have passed.
+
+### The second four
+
+**Passed, with gpt-oss-120b as the second model.** `outputs/native/works_probe_2.json`.
+
+| Model | caps (256) | lines (41) | gaps (20) | steps (32) | Programs that held | Tokens a call |
+|---|---|---|---|---|---|---|
+| gpt-oss-120b | **265** | **47** | **21** | **38** | 16 of 40 | 456 |
+| Nemotron 3.5 Lightning | none | **47** | none | none | 1 of 40 | 9,633 |
+| Mistral 5 Nano | none | none | none | none | 0 of 40 | 10,000 |
+| DeepSeek V4.1 Flash | not asked: its host refused every call | | | | | |
+
+Nemotron and Mistral nearly always ran out of room before they answered. The games will be played by Inkling 2 Mini and gpt-oss-120b. But this world stands on the world with homes, where swarms use up what they live on within days
+(`native_offers.md`), so that has to be mended first.
