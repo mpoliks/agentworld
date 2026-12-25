@@ -34,3 +34,17 @@ Then the logs are read for prices, standing deals, credit, anything used as mone
 
 A game that is cut off goes on from its last saved morning. An unreadable reply is a day on which that member does nothing, and is counted. No map is dropped or replaced for how it came
 out; if money ends the study early, it is scored only when the rest has been played. Expected $11 to $15; the runner stops before $18.
+
+## Changed after a false start, before any other game
+
+The games were started on 25 December with 16.00 of each raw thing, about four days of living, and stopped after a few minutes and $0.53: in all nine games begun, swarms were falling asleep by day 3 or 4, before
+trade could matter. On day 1 most members of Qwen4 and MiniMax had the same idea without knowing of each other, joined raw things, and together used up nearly all the amber or blue of
+their swarm, which they needed to wake and think. No swap was seen where we looked. **A swarm of members who think alike and act at once can starve itself in a morning**; that is a lead worth a study of its own.
+
+So that the question about trade can be asked at all:
+
+- **30.00 of each raw thing** to start. Nothing else in the world or the rules is changed; the members are not warned. By script on 16 practice maps, with homes, alone 0.92 (2 sites) and 0.96 (8), trading 0.99 and 1.00, better on 15 and 14 maps;
+  free, alone and trading all 1.00, trading better on 3 and 0. The gain from trade is smaller, so days awake will say less than swaps do.
+- **New maps, 311 to 316.** Maps 301 to 303 are spent and count for nothing.
+- **A pilot first**: map 202, near-2 and free-2, 8 days. The 24 games start only if at least half of the first members are awake on day 8 in each. The pilot's swaps are not used to decide.
+- The tests stay as they were.

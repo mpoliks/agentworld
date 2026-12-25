@@ -1,5 +1,6 @@
 """Models in the world with homes. Plan: docs/plans/native_homes_games.md
 
+python -m scripts.swarm.native.homes_run --pilot --spend-approved  # two short games on a practice map
 python -m scripts.swarm.native.homes_run --go --spend-approved     # all games, map after map; the same line again goes on
 python -m scripts.swarm.native.homes_run --score
 python -m scripts.swarm.native.homes_run --digest homes-near-2-s301
@@ -26,8 +27,8 @@ from scripts.swarm.native.things import coin
 SOURCES = ("docs/plans/native_homes_games.md", "scripts/swarm/native", "scripts/swarm/firms")
 MODELS = {"qwen4": 1966, "minimax31flash": 514, "inkling2mini": 433}  # usual tokens a turn, from the first look
 WORLDS = {f"{name}-{spots}": {"reach": reach, "spots": spots} for name, reach in (("near", 3), ("free", 10)) for spots in (2, 8)}
-SEEDS, DAYS, CAP, WIDE = range(301, 307), 20, 18.0, 2  # dollars over all games; maps side by side
-SMALL = {"swarms": 4, "members": 12, "shifts": 16, "start": 1600}
+SEEDS, DAYS, CAP, WIDE = range(311, 317), 20, 18.0, 2  # dollars over all games; maps side by side
+SMALL = {"swarms": 4, "members": 12, "shifts": 16, "start": 3000}
 
 
 class Watched(Homes):
@@ -69,21 +70,21 @@ def name_of(world, seed):
     return f"homes-{world}-s{seed}"
 
 
-def game(name, world, seed, ledger):
+def game(name, world, seed, ledger, days):
     folder, last = hr.OUT / name, hr.last_morning(hr.OUT / name)
     w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Watched(seed, **SMALL, **WORLDS[world])  # our own files only
     (folder / "days").mkdir(parents=True, exist_ok=True)
     asks = {m: hr.cr.Talker(m, ledger, folder / m) for m in MODELS}
 
     def save():
-        write_json(folder / "game.json", {"name": name, "days": DAYS, "world": world, "model": MODELS, "homes": w.homes, **hr.state(w)})
+        write_json(folder / "game.json", {"name": name, "days": days, "world": world, "model": MODELS, "homes": w.homes, **hr.state(w)})
         (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
         n = Counter(r["kind"] for r in w.log)
         bodies = ", ".join(f"{s.name} {sum(p.awake for p in w.body(s))}/{len(w.body(s))} with {coin(round(w.power(s)))}" for s in w.alive()[:6])
         print(f"{time.strftime('%T')} {name} day {w.day - 1}: {bodies}; {n['offer']} offers, {n['trade']} swaps, {n['gift']} gifts, {n['talk']} said, {n['slip']} slips, {n['mark']} marks, "
               f"{n['guard']} guard, {n['force']} force, {n['left']} left, {n['born']} born, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
 
-    play(w, asks, DAYS, save)
+    play(w, asks, days, save)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
@@ -98,7 +99,8 @@ def left():
         return None
 
 
-def go():
+def go(seeds=None, worlds=tuple(WORLDS), days=None):
+    seeds, days = SEEDS if seeds is None else seeds, days or DAYS
     hr.cr.er.CHEAP.setdefault("minimax31flash", lr.MINIMAX)
     folder = hr.OUT / "homes-games"
     with hosted.alone(folder):
@@ -107,8 +109,8 @@ def go():
 
         def one_map(seed):
             for wait in (30, 120, 300, 0):
-                todo = {name_of(v, seed): v for v in WORLDS if not hr.over(name_of(v, seed), DAYS)}
-                got = hosted.each(list(todo), lambda n, todo=todo: game(n, todo[n], seed, ledger))
+                todo = {name_of(v, seed): v for v in worlds if not hr.over(name_of(v, seed), days)}
+                got = hosted.each(list(todo), lambda n, todo=todo: game(n, todo[n], seed, ledger, days))
                 bad = [x["stopped"] for x in got.values() if "done" not in x]
                 if not bad or any("OverBudget" in x or "402" in x for x in bad):
                     break
@@ -116,7 +118,7 @@ def go():
             return bad
 
         with ThreadPoolExecutor(WIDE) as pool:
-            bad = [x for b in pool.map(one_map, SEEDS) for x in b]
+            bad = [x for b in pool.map(one_map, seeds) for x in b]
     print(f"ENDED WITH GAPS: {bad[0]}" if bad else "ALL GAMES DONE", flush=True)
 
 
@@ -157,6 +159,7 @@ def score():
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--go", action="store_true")
+    parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--score", action="store_true")
     parser.add_argument("--digest")
     parser.add_argument("--spend-approved", action="store_true")
@@ -165,12 +168,12 @@ def main():
         print(digest(json.loads((hr.OUT / a.digest / "game.json").read_text()), hr.KINDS))
     elif a.score:
         print(json.dumps({k: v for k, v in score().items() if k != "games"}, indent=1))
-    elif a.go:
+    elif a.go or a.pilot:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        go()
+        go(*((202,), ("near-2", "free-2"), 8) if a.pilot else ())
 
 
 if __name__ == "__main__":
