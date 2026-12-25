@@ -36,7 +36,7 @@ One JSON object. Leave what you do not use empty: "", 0 or []. Things happen in 
 - "thoughts": a few words to yourself. Nobody sees them and you will not remember them.
 - "talk": "to" is a name, "all" (everyone who can hear you), "board" (the board of the site where you stand, for whoever comes by) or "machine 3".
 - "compose": joins "units" of "a" with as many of "b". "name" is what the new thing shall be called if nobody made it before. "work": how many shifts to do at the site where you stand. Together at most {HANDS} pieces of work a day.
-- "open": names of things to take 1.00 of apart. "save": all names of things not to be used up.
+- "open": names of things to take 1.00 of apart. "save": names of things not to be used up from now until your next turn; whatever you leave out is free again.
 - Lists of things are like [{{"what": "amber", "units": 2.5}}, {{"what": "slip 4", "units": 10}}, {{"what": "cell", "units": 1}}].
 - "offers": what you give and what you want. "times" is how often it can be taken. "answers": the numbers of offers you take.
 - "give": hands things over for nothing in return.

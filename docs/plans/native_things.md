@@ -39,6 +39,10 @@ can be lived in, and dealing with others pays, but the script pools by decree: w
 4. Do any of the outcomes in the table of `native_world.md` show, by the same tests? Lift is now: units promised in slips and
    offers exceed all strength held and keep growing while what is made does not.
 
+**Restarted once.** The first start was stopped after 3 days: "save" only ever added to the saved list, while the
+instructions said it sets it, so five people had locked up all they held and could not speak or walk. It now sets the
+whole list each turn, and the rules say what saving everything does. Kept in the records as `things`; the run is `things2`.
+
 Broken or unclear rules are fixed and the run starts again, and this page says so. A dull outcome is not a reason.
 
 ## Limits

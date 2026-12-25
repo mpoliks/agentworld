@@ -74,9 +74,10 @@ def test_needs_use_the_right_nature_first_and_leave_saved_things():
     w.act(a.name, {"save": ["dun"], "talk": [{"to": "all", "text": "x" * 500}]})
     assert a.has["dun"] == START and sum(START - a.has[r] for r in RAW) == 250  # 0.50 at a fifth
     w.act(a.name, {"save": [], "talk": [{"to": "all", "text": "x" * 500}]})
-    assert a.save == [] and a.has["dun"] == START  # letting go counts from the next turn
-    w.act(a.name, {"talk": [{"to": "all", "text": "x" * 500}]})
-    assert a.has["dun"] == START - 50
+    assert a.save == [] and a.has["dun"] == START - 50
+    w.act(a.name, {"save": ["amber", "chalk"]})
+    w.act(a.name, {"save": ["chalk", "not made yet"]})
+    assert a.save == ["chalk", "not made yet"]
 
 
 def test_a_recipe_is_seen_only_by_taking_apart():

@@ -45,7 +45,7 @@ class Device(Machine):
 
 
 class Things(World):
-    ORDER = ("heir", "save", "read_first", "memory", "slips", "talk", "answers", "give", "offers", "withdraw", "machines", "links", "guard", "force",
+    ORDER = ("heir", "read_first", "memory", "slips", "talk", "answers", "give", "offers", "withdraw", "machines", "links", "guard", "force",
              "make_cells", "copy", "become", "open", "compose", "work", "move")  # fmt: skip
 
     def __init__(self, seed, people=12, size=7, sites=14, most=24):
@@ -120,7 +120,7 @@ class Things(World):
                 rows.append((t in p.save, not fits, k["strength"], t, k["strength"] * (1 if fits else OFF)))
         rows.sort()
         if not partial and sum(p.has[r[3]] * r[4] for r in rows) < need:
-            raise No(f"{what} takes {coin(need)}{f' of what serves to {use}' if right else ' of strength'}, and you do not hold enough that is not saved")
+            raise No(f"{what} takes {coin(need)}{f' of what serves to {use}' if right else ' of strength'}, and you do not hold enough that is free: what you name in \"save\" cannot be used for it")
         used = {}
         for *_, t, rate in rows:
             if need <= 0:
@@ -183,6 +183,8 @@ class Things(World):
         """turns: how long they thought, where 1 is what is usual for their mind."""
         p = self.people[name]
         p.hands = HANDS
+        if isinstance(said.get("save"), list):  # the whole list, each turn anew; names of things not yet made are fine
+            p.save = [" ".join(str(x).lower().split()) for x in said["save"]][:12]
         used, _ = self.burn(p, round(THINK * turns), "think", "thinking", partial=True)
         self.note("turn", by=name, turns=round(turns, 2), used=used)
         for what in self.ORDER:
@@ -198,12 +200,6 @@ class Things(World):
                 except (KeyError, TypeError, ValueError, AttributeError) as e:
                     self.note("refused", by=name, what=what, item=x, why=f"unclear: {type(e).__name__}")
                     self.tell(p, f"Not done ({what}): it was unclear.")
-        if isinstance(said.get("save"), list) and not said["save"]:
-            p.save = []
-
-    def do_save(self, p, x):
-        t = self.key(x)
-        p.save = [t] + [s for s in p.save if s != t][:7]
 
     def do_memory(self, p, x):
         page, text = str(x["page"])[:40] or "notes", str(x["text"])[:PAGE]
@@ -639,7 +635,7 @@ WHAT YOU LIVE ON
 - Think: a turn takes about {coin(THINK)}, more if you think longer than is usual for you, less if shorter.
 - Keep: you forget everything each night except the pages of your memory. A memory cell holds {CELL} characters, and each one in use takes {coin(KEEP)} a day. Pages you cannot keep are lost. Making a cell takes {coin(CELL_COST)}.
 - Reach: {coin(TALK)} for each 100 characters spoken or written, {coin(STEP)} for each tile you go (at most {FAR} a day), {coin(HAUL)} for each tile you send or fetch things.
-- What you need is used up by itself, the weakest thing of the right nature first. Things you name in "save" are never used up, except to stay awake when nothing else is left.
+- What you need is used up by itself, the weakest thing of the right nature first. Things you name in "save" are not used up, except to stay awake when nothing else is left; so with everything saved you can neither speak nor go.
 
 THINGS
 - Sites give raw things: amber, blue, chalk or dun, each of strength 1 a unit. In each quarter of the world the ground holds only one of them.
