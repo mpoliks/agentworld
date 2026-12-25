@@ -18,7 +18,7 @@ from scripts.open_models import ROOT
 from scripts.paired_pilot import write_json
 from scripts.swarm.native.harsh import WORN
 from scripts.swarm.native.hive import WAKE, Hive
-from scripts.swarm.native.things import RAW, SEE, USE, No, coin, dist
+from scripts.swarm.native.things import RAW, ROT, SEE, USE, No, coin, dist, whole
 
 REACH, EACH, USUAL_SLOTS = 4, 30, 5  # tiles from home; hundredths of each of the four natures, a member and day; a site's usual shifts
 
@@ -26,7 +26,8 @@ REACH, EACH, USUAL_SLOTS = 4, 30, 5  # tiles from home; hundredths of each of th
 class Homes(Hive):
     think = EACH
 
-    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000, shifts=32):
+    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000, shifts=32, hold=False):
+        self.hold = hold  # whether what is offered is set aside until somebody takes it
         self.reach, self.each, self.homes, self.think, self.start = reach, each, {}, each, start
         super().__init__(seed, swarms=swarms, members=members, size=size, sites=32)
         self.lay_ground(spots, shifts)
@@ -78,6 +79,60 @@ class Homes(Hive):
         self.pay(p, self.each, "a piece of work")
         super().do_compose(p, x)
 
+    # ------------------------------------------------------------------ offers whose goods are set aside
+    def do_offers(self, p, x):
+        if not self.hold:
+            return super().do_offers(p, x)
+        times = max(1, min(20, whole(x["times"])))
+        b = Counter({k: v * times for k, v in self.bundle(x["give"]).items() if not k.startswith("work ")})  # a work is not used up
+        if not self.holds_all(p, b):
+            raise No(f"your swarm does not hold {self.says(b)} to set aside")
+        super().do_offers(p, x)
+        p.has.subtract(b)
+        self.offers[len(self.offers)]["held"] = b
+
+    def do_answers(self, p, x):
+        o = self.open_to(p).get(whole(x))
+        if not o or "held" not in o:
+            return super().do_answers(p, x)
+        q = self.people[o["by"]]
+        part = {k: v for k, v in o["give"].items() if k in o["held"]}
+        q.has.update(part)
+        try:
+            super().do_answers(p, x)
+        except No:
+            q.has.subtract(part)
+            raise
+        o["held"].subtract(part)
+
+    def do_withdraw(self, p, x):
+        super().do_withdraw(p, x)
+        self.hand_back()
+
+    def hand_back(self):
+        """What is set aside for offers that are over goes back to the store."""
+        for o in self.offers.values():
+            if o.get("held") and (not o["left"] or self.people[o["by"]].gone):
+                self.people[o["by"]].has.update(o.pop("held"))
+
+    def spoil(self):
+        """What is set aside loses as much as what is not, and the offer gives that much less."""
+        for o in self.offers.values():
+            for t in [t for t in o.get("held") or () if t in self.types]:
+                n = math.ceil(o["held"][t] * ROT / (1 + self.types[t]["level"]))
+                self.total[t] -= n
+                o["held"][t] -= n
+                o["give"][t] = o["held"][t] // max(1, o["left"])
+            if o.get("held") and not any(o["give"].values()):
+                o["left"] = 0
+
+    def audit(self):
+        held = Counter()
+        for h in [s.has for s in self.swarms.values()] + [o["held"] for o in self.offers.values() if o.get("held")]:
+            assert all(v >= 0 for v in h.values()), h
+            held.update(h)
+        assert {k: v for k, v in held.items() if v} == {k: v for k, v in self.total.items() if v}
+
     def act(self, name, said, turns=0.0):
         p = self.people[name]
         if self.able(p.swarm, USE["think"]) < round(self.think * turns):
@@ -87,6 +142,8 @@ class Homes(Hive):
         super().act(name, said, turns)
 
     def dawn(self):
+        self.spoil()
+        self.hand_back()
         for s in self.alive():
             s.last, s.did = s.did, Counter()
             body = self.body(s)
@@ -132,6 +189,10 @@ class Homes(Hive):
         ):  # fmt: skip
             assert text.count(a) == 1, a
             text = text.replace(a, b)
+        if self.hold:
+            a = "- An offer to another swarm changes hands both ways at once when somebody takes it, or not at all."
+            assert text.count(a) == 1
+            text = text.replace(a, a + " What it gives is set aside from the store when the offer is made, for all its times, and goes back when it is withdrawn or after 4 days.")
         return text
 
 

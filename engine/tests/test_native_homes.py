@@ -109,3 +109,36 @@ def test_games_with_models_stop_resume_and_score(tmp_path, monkeypatch):
     assert sum(calls.values()) == n and len({calls[m] > 0 for m in run.MODELS}) == 1
     got = run.score()
     assert got["means"]["near-2"]["offers"] == 144 and got["means"]["near-8"]["awake"] == 1.0
+
+
+def test_what_is_offered_can_be_set_aside():
+    w = Homes(4, reach=10, hold=True)
+    a, b = w.alive()[:2]
+    p, q = w.body(a)[0], w.body(b)[0]
+    q.at = p.at
+    offer = {"to": "anyone", "give": [{"what": "amber", "units": 5}], "want": [{"what": "dun", "units": 1}], "times": 2, "note": ""}
+    w.act(p.name, {"offers": [offer, offer | {"times": 20}]}, 1.0)
+    assert a.has["amber"] == 2000 and len(w.offers) == 1 and "set aside" in w.log[-1]["why"]  # the second was more than it holds
+    w.end_day()
+    w.audit()
+    give = w.offers[1]["give"]["amber"]
+    assert 460 < give < 500  # it loses as much as the store does
+    a.has["amber"], gone = 0, a.has["amber"]
+    w.total["amber"] -= gone
+    amber, dun = b.has["amber"], a.has["dun"]
+    w.act(q.name, {"answers": [1]}, 1.0)
+    assert b.has["amber"] == amber + give and a.has["dun"] == dun + 100 and a.has["amber"] == 0
+    w.audit()
+    real, w.freight = w.freight, lambda x, y: 10**9
+    w.act(q.name, {"answers": [1]}, 1.0)
+    assert b.has["amber"] == amber + give and a.has["amber"] == 0 and w.offers[1]["left"] == 1
+    w.freight = real
+    w.act(p.name, {"withdraw": [1]}, 1.0)
+    assert a.has["amber"] > 0 and "held" not in w.offers[1]
+    w.audit()
+    w.act(p.name, {"offers": [offer | {"give": [{"what": "chalk", "units": 5}]}]}, 1.0)
+    assert w.offers[2]["held"]["chalk"] == 1000
+    for _ in range(6):
+        w.end_day()
+    assert "held" not in w.offers[2]
+    assert "set aside" in w.rules() and "set aside" not in Homes(4).rules()

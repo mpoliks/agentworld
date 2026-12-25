@@ -24,11 +24,15 @@ from scripts.swarm.native.homes import Homes, stock, worth
 from scripts.swarm.native.run import ROOT, digest
 from scripts.swarm.native.things import coin
 
-SOURCES = ("docs/plans/native_homes_games.md", "scripts/swarm/native", "scripts/swarm/firms")
+SOURCES = ("docs/plans/native_homes_games.md", "docs/plans/native_offers.md", "scripts/swarm/native", "scripts/swarm/firms")
 MODELS = {"qwen4": 1966, "minimax31flash": 514, "inkling2mini": 433}  # usual tokens a turn, from the first look
 WORLDS = {f"{name}-{spots}": {"reach": reach, "spots": spots} for name, reach in (("near", 3), ("free", 10)) for spots in (2, 8)}
 SEEDS, DAYS, CAP, WIDE = range(311, 317), 20, 18.0, 2  # dollars over all games; maps side by side
+OFFERS = {"seeds": range(321, 327), "worlds": ("near-2", "kept-2"), "days": 10}  # docs/plans/native_offers.md
 SMALL = {"swarms": 4, "members": 12, "shifts": 16, "start": 3000}
+
+
+WORLDS_ALL = {**WORLDS, "kept-2": {"reach": 3, "spots": 2, "hold": True}}
 
 
 class Watched(Homes):
@@ -72,7 +76,7 @@ def name_of(world, seed):
 
 def game(name, world, seed, ledger, days):
     folder, last = hr.OUT / name, hr.last_morning(hr.OUT / name)
-    w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Watched(seed, **SMALL, **WORLDS[world])  # our own files only
+    w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Watched(seed, **SMALL, **WORLDS_ALL[world])  # our own files only
     (folder / "days").mkdir(parents=True, exist_ok=True)
     asks = {m: hr.cr.Talker(m, ledger, folder / m) for m in MODELS}
 
@@ -122,7 +126,8 @@ def go(seeds=None, worlds=tuple(WORLDS), days=None):
     print(f"ENDED WITH GAPS: {bad[0]}" if bad else "ALL GAMES DONE", flush=True)
 
 
-def measure(name):
+def measure(name, length=None):
+    length = length or DAYS
     g = json.loads((hr.OUT / name / "game.json").read_text())
     log = g["log"]
     n = Counter(r["kind"] for r in log)
@@ -132,9 +137,9 @@ def measure(name):
     model = {i: list(MODELS)[(i - 1) % 3] for i in range(1, 400)}
     by = {k: dict(Counter(model[int(r[who].rpartition("-")[2])] for r in log if r["kind"] == k)) for k, who in (("offer", "by"), ("trade", "to"))}
     return {"swaps": n["trade"], "offers": n["offer"], "swaps_helping_both": sum(r["taker"] > 0 and r["giver"] > 0 for r in judged),
-            "awake": round(sum(up for r in days for p, (_, _, up) in r["people"].items() if p in first) / (len(first) * DAYS), 3),
-            "awake_last_day": sum(up for p, (_, _, up) in days[-1]["people"].items() if p in first) if len(days) == DAYS else 0,
-            "shifts": n["shift"], **{k: n[k] for k in ("gift", "slip", "talk", "mark", "guard", "force", "left", "born", "dull", "broken", "unreadable")},
+            "awake": round(sum(up for r in days for p, (_, _, up) in r["people"].items() if p in first) / (len(first) * length), 3),
+            "awake_last_day": sum(up for p, (_, _, up) in days[-1]["people"].items() if p in first) if len(days) == length else 0,
+            "takes_tried": n["trade"] + sum(r["kind"] == "refused" and r["what"] == "answers" for r in log), "shifts": n["shift"], **{k: n[k] for k in ("gift", "slip", "talk", "mark", "guard", "force", "left", "born", "dull", "broken", "unreadable")},
             "offers_by": by["offer"], "swaps_taken_by": by["trade"]}  # fmt: skip
 
 
@@ -156,10 +161,26 @@ def score():
     return out
 
 
+def score_offers():
+    seeds, worlds, days = OFFERS["seeds"], OFFERS["worlds"], OFFERS["days"]
+    missing = [name_of(v, s) for s in seeds for v in worlds if not hr.over(name_of(v, s), days)]
+    if missing:
+        return {"unfinished": missing}
+    rows = {v: {s: measure(name_of(v, s), days) for s in seeds} for v in worlds}
+    out = {}
+    for what in ("swaps", "awake", "awake_last_day", "offers", "takes_tried"):
+        d = [rows["kept-2"][s][what] - rows["near-2"][s][what] for s in seeds]
+        out[f"{what}, set aside minus not"] = {"difference": [round(x, 3) for x in d], "mean": round(mean(d), 3), "p": hr.flips(d)}
+    out |= {"means": {v: {k: round(mean(r[k] for r in rs.values()), 3) for k in next(iter(rs.values())) if not k.endswith("_by")} for v, rs in rows.items()}, "games": rows}
+    write_json(ROOT / "outputs/native/offers.json", out)
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--go", action="store_true")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--offers", action="store_true", help="the study of offers set aside; with --score, its result")
     parser.add_argument("--score", action="store_true")
     parser.add_argument("--digest")
     parser.add_argument("--spend-approved", action="store_true")
@@ -167,13 +188,13 @@ def main():
     if a.digest:
         print(digest(json.loads((hr.OUT / a.digest / "game.json").read_text()), hr.KINDS))
     elif a.score:
-        print(json.dumps({k: v for k, v in score().items() if k != "games"}, indent=1))
-    elif a.go or a.pilot:
+        print(json.dumps({k: v for k, v in (score_offers() if a.offers else score()).items() if k != "games"}, indent=1))
+    elif a.go or a.pilot or a.offers:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        go(*((202,), ("near-2", "free-2"), 8) if a.pilot else ())
+        go(**OFFERS) if a.offers else go(*((202,), ("near-2", "free-2"), 8) if a.pilot else ())
 
 
 if __name__ == "__main__":
