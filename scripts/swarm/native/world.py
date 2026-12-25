@@ -18,10 +18,7 @@ SHIFTS, DIALS, KINDS = 3, 3, ("amber", "blue", "chalk", "dun")
 COPY, MACHINE, RUN = 1000, 500, 50
 LOST = 5  # days asleep until things pass to the heir
 SLIP, TEXT, PAGE, WORDS = 500, 700, 1600, 800
-NAMES = ("Abri Boro Ceth Dalo Enki Fara Goss Hemi Ildo Juna Kesh Lumo Mavi Nero Ossa Pell Quin Rudo Sabe Tarn Ulmo Veda Wick Xani Yaro Zeld "
-         "Anso Brim Cavo Drue Elko Fenn Gale Hode Isko Jarl Kova Lorn Mirt Nask Orla Pram Rook Silt Tove Urda Vint Wold Yest Zorn "
-         "Aldo Bask Crue Dorn Esme Flax Gord Hale Imre Jost Kern Lisk Mond Nive Orrin Plum Rand Sorn Thal Ugo Vash Wren Yule Zane "
-         "Arlo Bent Cobb Dace Eir Frey Gild Hask Inge Jute Knop Lode Marl Noor Opal Pike Rime Stev Toll Usk Vole Wisp Yarn Zinc").split()
+NAMES = ["Abri", "Boro", "Ceth", "Dalo", "Enki", "Fara", "Goss", "Hemi", "Ildo", "Juna", "Kesh", "Lumo", "Mavi", "Nero", "Ossa", "Pell", "Quin", "Rudo", "Sabe", "Tarn", "Ulmo", "Veda", "Wick", "Xani", "Yaro", "Zeld", "Anso", "Brim", "Cavo", "Drue", "Elko", "Fenn", "Gale", "Hode", "Isko", "Jarl", "Kova", "Lorn", "Mirt", "Nask", "Orla", "Pram", "Rook", "Silt", "Tove", "Urda", "Vint", "Wold", "Yest", "Zorn", "Aldo", "Bask", "Crue", "Dorn", "Esme", "Flax", "Gord", "Hale", "Imre", "Jost", "Kern", "Lisk", "Mond", "Nive", "Orrin", "Plum", "Rand", "Sorn", "Thal", "Ugo", "Vash", "Wren", "Yule", "Zane", "Arlo", "Bent", "Cobb", "Dace", "Eir", "Frey", "Gild", "Hask", "Inge", "Jute", "Knop", "Lode", "Marl", "Noor", "Opal", "Pike", "Rime", "Stev", "Toll", "Usk", "Vole", "Wisp", "Yarn", "Zinc"]
 
 
 def dist(a, b):
