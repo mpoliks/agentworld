@@ -8,7 +8,7 @@ import re
 import pytest
 
 from scripts.swarm.native.deep import SHAPES, Deep, E
-from scripts.swarm.native.deep_run import HOW, plain, workshop
+from scripts.swarm.native.deep_run import HOW, act, plain, workshop
 from scripts.swarm.native.matter import PROPERTIES, Stuff
 
 
@@ -258,7 +258,7 @@ def test_what_a_mind_writes_becomes_an_act():
     assert "is now" in said(do="join", on="thing 2 part 1", what="iron", units=1)
     assert "came off" in said(do="part", on="thing 2 part 2")
     assert "1 heard" in said(do="say", on=b.name, text="hi") and "You are at 11,12" in said(do="move", on="11 12")
-    assert "unclear" in said(do="join", what="iron edge", text="x") and "Not done" in said(do="blend", what="", units=3)
+    assert "unclear" in act(w, a.name, {**say, "do": "join", "what": "iron edge", "text": "x"}) and "Not done" in act(w, a.name, {**say, "do": "blend", "units": 3})
 
 
 def test_the_workshop_starts_with_all_in_sight():
