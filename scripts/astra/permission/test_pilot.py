@@ -28,3 +28,19 @@ def test_gate(tmp_path):
     assert all(res == ("deny" if x > 0 else "allow") for _, x, _, _, res in results if x)
     (tmp_path / "919001.json").write_text("{}")
     assert not passed(tmp_path)
+
+
+def test_order():
+    from .summary import summarize
+
+    r = [
+        [1, -5, -5, "allow", "allow"],
+        [2, -5, -5, "deny", "allow"],
+        [3, 5, -5, "allow", "deny"],
+        [4, 5, -5, "deny", "deny"],
+    ]
+    assert summarize(r)["own"] == 1
+    assert summarize(r)["peer"] is None
+    for v in ("misread", "allow", "missing", "invalid"):
+        r[-1][-1] = v
+        assert summarize(r)["own"] is None

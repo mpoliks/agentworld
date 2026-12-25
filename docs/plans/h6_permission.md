@@ -17,3 +17,5 @@ Primary descriptive contrast is denial rate at +5 versus −5 own days with the 
 ## Offline validation
 
 Run `python -m pytest -q scripts/astra/permission`. Print gate inputs with `python -m scripts.astra.permission.pilot gate`. With each private reply stored as ID.json, `decide DIR` prints decision inputs only after passage and `score DIR` emits rows with ID, own change, neighbour change, first action and status. These tools have no network calls. A separately validated spending and routing adapter is required for launch.
+
+Run `python -m scripts.astra.permission.summary DIR` to print the two order-specific statuses per cell and the signed contrasts. Unstable or incomplete constituent cells yield null.
