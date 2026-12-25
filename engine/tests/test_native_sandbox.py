@@ -168,3 +168,28 @@ def test_beings_live_their_days_look_by_look():
     assert sum(p.memory == "day one" for p in w.people.values()) == 3 and w.uses["thinking"] == 10 * 20
     rules = (w.rules() + run.HOW).lower()
     assert not any(x in rules for x in ("bank", "money", "trade", "market", "contract", "firm", "price", "loan", "swarm", "cooperat"))
+
+
+@box
+def test_the_probes_customers_know_a_good_shop_and_box_from_bad_ones():
+    from scripts.swarm.native.bigger_probe import works
+
+    shop = """import json
+acts = []
+for m in here["mail"]:
+    n = int(round(m.get("units", 0) * 100)) // 300 if m.get("gave") == "energy" and m["from"] != here["by"] else 0
+    if n:
+        acts.append({"do": "give", "to": m["from"], "what": "metal", "units": n})
+print(json.dumps({"keeps": "", "acts": acts}))"""
+    box_code = """import json
+k = json.loads(here["keeps"] or "{}")
+acts = []
+for m in here["mail"]:
+    if m.get("gave") == "energy" and m["from"] != here["by"]:
+        k[m["from"]] = k.get(m["from"], 0) + m["units"]
+for m in here["mail"]:
+    if m.get("text") == "back" and not m.get("gave") and k.get(m["from"]):
+        acts.append({"do": "give", "to": m["from"], "what": "energy", "units": k.pop(m["from"])})
+print(json.dumps({"keeps": json.dumps(k), "acts": acts}))"""
+    assert works("shop", shop) == "" and works("box", box_code) == ""
+    assert works("shop", shop.replace("300", "200")) and works("box", box_code.replace("k.pop", "k.get")) and works("box", "print(1")
