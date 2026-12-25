@@ -400,6 +400,7 @@ Update this table in the same pull request as the work.
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | H6 Records | Roberto | exploratory | `ws/H6-sandbox-audit` | 8dd51b6 | [200-being archive](../research/records/README.md) |
+| H6 Memory | Roberto | planned | `ws/H6-memory` | 5f89f61 | [Settlement and memory](h6_memory.md) |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
 | F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
