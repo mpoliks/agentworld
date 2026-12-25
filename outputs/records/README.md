@@ -20,9 +20,14 @@ To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
 | `native-homes-games` | Swarms with homes: the pilot, and 24 games on six maps, all at once or in turns, offered goods set aside or not | `docs/plans/native_offers.md`, `native_turns.md` |
 | `native-sandbox` | The sandbox: a first trial, 100 beings for 100 days, and the trial of machines (14 beings, 11 days). Costs were taken out | `docs/plans/sandbox.md` |
 | `native-sandbox-200` | The sandbox with machines: 200 beings, 84 days. Costs were taken out | `docs/plans/sandbox.md` |
+| `native-sandbox-replies` | Every reply in full for the four sandbox worlds, with its day, look, being and model: whole thoughts, every act as it was written, and every memory a being wrote for itself, which the event logs leave out | `docs/plans/sandbox.md` |
+| `native-deep` | The workshops of the deep world: event logs, and every reply in full as above | `docs/plans/deep_physics.md` |
+| `native-small-tests` | What models wrote in the tests before the games (trade, homes, joint works, the two model screens, bigger models), and the first homes trials that were stopped | `docs/plans/native_offers.md`, `sandbox.md` and others |
 
 Folders ending in `-first`, `-second`, `-trial` or `-stopped` are earlier or broken versions, kept for completeness and not
 part of any result. The names people have in these games were invented by the models. The model provider's request ids were
-taken out of the pilots; nothing else was changed. The raw reply caches are not here, as they repeat the same text.
+taken out of the pilots; nothing else was changed. In the event logs of the sandbox and deep worlds a thought is cut at 600
+characters, so the full replies are in archives of their own. In those, a reply without a day is a ruling on an invention, or
+belongs to a last day that was not finished. For the other games the raw reply caches are not here.
 
 Animated replays, to open in a browser: `outputs/native/replay.html` and `outputs/firms/commons/replay-ventures2.html`.
