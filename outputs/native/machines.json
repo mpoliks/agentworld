@@ -1,0 +1,258 @@
+{
+ "awake_living_by_day": {
+  "11": [
+   193,
+   200
+  ],
+  "21": [
+   161,
+   189
+  ],
+  "31": [
+   149,
+   175
+  ],
+  "41": [
+   136,
+   161
+  ],
+  "51": [
+   126,
+   154
+  ],
+  "61": [
+   110,
+   142
+  ],
+  "71": [
+   107,
+   121
+  ],
+  "81": [
+   97,
+   106
+  ],
+  "85": [
+   91,
+   105
+  ]
+ },
+ "energy_gini_by_day": {
+  "11": 0.34,
+  "21": 0.57,
+  "31": 0.65,
+  "41": 0.69,
+  "51": 0.74,
+  "61": 0.72,
+  "71": 0.72,
+  "81": 0.73,
+  "85": 0.74
+ },
+ "energy_in_programs_by_day": {
+  "11": 1068.7,
+  "21": 1780.1,
+  "31": 2231.0,
+  "41": 2612.6,
+  "51": 3277.6,
+  "61": 3407.2,
+  "71": 3046.4,
+  "81": 3198.1,
+  "85": 3353.7
+ },
+ "swaps": 72,
+ "gifts_not_answered": 3088,
+ "swaps_with_energy_on_one_side": 63,
+ "most_swapped": [
+  [
+   "energy",
+   63
+  ],
+  [
+   "metal",
+   22
+  ],
+  [
+   "clay",
+   17
+  ],
+  [
+   "stone",
+   16
+  ],
+  [
+   "fibre",
+   13
+  ],
+  [
+   "salt",
+   13
+  ]
+ ],
+ "things_invented": 47,
+ "things_made_by_others_than_their_inventor": 13,
+ "programs_placed": 234,
+ "programs_that_did_something": 120,
+ "programs_others_put_something_in_or_let_take": 128,
+ "copies": 0,
+ "merged": 0,
+ "force_used": 13,
+ "died": 95,
+ "machines_that_worked": 114,
+ "builders_of_each": [
+  15,
+  15,
+  13,
+  12,
+  11,
+  10,
+  10,
+  9,
+  9,
+  9,
+  8,
+  8,
+  8,
+  8,
+  8,
+  7,
+  7,
+  7,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  6,
+  5,
+  5,
+  5,
+  5,
+  5,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "makers_by_model": {
+  "deepseek41": 72,
+  "qwen4": 31,
+  "kimi31pro": 8,
+  "gptoss120b": 1,
+  "inkling2mini": 1,
+  "gemma4": 1
+ },
+ "energy_got": {
+  "by hand": 17540,
+  "by machines": 14796
+ },
+ "locked_ever": 54,
+ "opened": 391,
+ "wrong_words": 171,
+ "energy_taken_from_machines": {
+  "by their maker": 4753,
+  "by others": 7770
+ },
+ "carried_off_by_others": 47,
+ "rewritten_by_others": 34,
+ "taken_apart_by_others": 4,
+ "placed_by_programs": 0,
+ "questions_of_programs": 0,
+ "woken_by_others": 740,
+ "living_at_end_by_model": {
+  "inkling2mini": 31,
+  "gemma4": 8,
+  "qwen4": 31,
+  "deepseek41": 16,
+  "gptoss120b": 16,
+  "kimi31pro": 3
+ },
+ "began_by_model": {
+  "deepseek41": 30,
+  "inkling2mini": 60,
+  "gemma4": 16,
+  "qwen4": 45,
+  "gptoss120b": 45,
+  "kimi31pro": 4
+ }
+}

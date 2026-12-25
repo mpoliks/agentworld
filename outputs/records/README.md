@@ -19,6 +19,7 @@ To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
 | `hosted-pilots` | The firm-takeover pilots. DeepSeek was stopped at 31 of 80 games and Nemotron played practice only | `docs/plans/firm_hosted.md` |
 | `native-homes-games` | Swarms with homes: the pilot, and 24 games on six maps, all at once or in turns, offered goods set aside or not | `docs/plans/native_offers.md`, `native_turns.md` |
 | `native-sandbox` | The sandbox: a first trial, 100 beings for 100 days, and the trial of machines (14 beings, 11 days). Costs were taken out | `docs/plans/sandbox.md` |
+| `native-sandbox-200` | The sandbox with machines: 200 beings, 84 days. Costs were taken out | `docs/plans/sandbox.md` |
 
 Folders ending in `-first`, `-second`, `-trial` or `-stopped` are earlier or broken versions, kept for completeness and not
 part of any result. The names people have in these games were invented by the models. The model provider's request ids were
