@@ -174,6 +174,7 @@ evidence; **P2** extends it; **P3** is UX and presentation.
 | H3 | Diagnose `test_convergence_pinned[baroque_cathedral]` and the adversarial counter-example reproduction under NumPy 2.4 vs the pinned versions | Each is fixed, re-pinned with a documented reason, or marked `xfail` with an issue |
 | H4 | Archive stage 1 and 2 raw rounds off-repo with checksums | Hashes recorded in the findings notes |
 | H5 | CI: a GitHub Action running the targeted suite and ruff on changed files | Green badge on `main` |
+| H6 Machines | Astra | independent audit | `ws/H6-machines` | see branch history | [Three checks](h6_machines.md) |
 | H6 | `AGENTS.md` at the repo root (with `CLAUDE.md` pointing to it): invariants, seed blocks, batch naming, test command, handoff steps | A fresh agent session follows the rules without being told |
 
 ### F — Agent-market experiments (P1, GPU)
@@ -398,6 +399,7 @@ Update this table in the same pull request as the work.
 | H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |
 | H4 | Marek | partial | | | Archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: archive the 2026-12-22 model checks, and copy everything to shared storage |
 | H5 | Collaborator | not started | | | |
+| H6 Machines | Astra | independent audit | `ws/H6-machines` | see branch history | [Three checks](h6_machines.md) |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
