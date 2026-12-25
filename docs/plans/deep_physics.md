@@ -163,6 +163,32 @@ Decided after seeing how the second workshop ended, so it is a look at what foll
 4. **Does it feed them?** Energy out of the ground against energy from springs, energy held, and who falls asleep.
 5. **Does anything act by itself?** Any text written on a thing, and what it does.
 
+#### What came of it
+
+Played to the end of day 25: 306 replies, 94.4% readable. Nine of twelve alive, seven awake.
+
+1. **The find did not spread.** One other being made a stuff harder than 22: Rand on day 22, with 9 parts kox to 1 part kin (hardness 24). Nobody made an edge of it. The second layer was cut 13 times by four beings (Quin 6, Pike 3, Rand 2, Aldo 2), all with Aldo's one edge, the last time on day 15. Nobody got into the third.
+2. **One tool, passed round.** It went from Aldo to Quin, Rand, Pike, Quin and back to Aldo, who fell asleep holding it on day 18 and died. From day 15 nobody cut below the top. On day 23 Nive took it from where Aldo had lain.
+3. **Prices were named, and hardly anything was sold.** Up to 3 energy for a cut and 2 for one unit of kox were offered. One sale was carried out: 1 kox for 0.8 fauld. Nobody paid for the loan of the edge. Nobody kept a recipe back.
+4. **It did not feed them.** They took 230 energy from springs and none out of the ground. What they held fell from 143 to 44. Three died: Drue, Aldo and Wick.
+5. **Nothing acted by itself.** No text was written on anything.
+
+**How the recipe was lost.** On day 9 Aldo made hh35 from hp1 and hp2, two blends of their own, and told everybody so, correctly. On day 12 Aldo was asked again and answered: "1.0 tin + 1.0 fauld at heat 35 in a fauldin vessel". That gives hardness 10, not 31. The answer is almost word for word a *plan* in Aldo's memory, "Plan day6: blend 1 tin+1 fauld in avessel at heat35", which Aldo had last rewritten on day 5. The old plan seems to have been read as what had been done. Noor, Pike, Drue and Rand took it over. Nobody tried it. By day 21 the camp agreed that "blending only averages hardness", with the proof to the contrary lying two tiles from some of them. In the last days three were still asking how hh35 was made.
+
+**How close it was.** Under 7,11, in the second layer, lay 22.80 energy that could be seen from above, half of what all of them held at the end. The edge would have opened it. Nive saw this on day 23, fetched the edge, found that 7,11 was two tiles too far for one day, and fell asleep that night with the edge in hand. Another 97 lay in the layer below the next.
+
+**Names were read as numbers.** The edge is of hardness 31. Aldo had named the stuff hh35 after its heat, and the world shows an edge only as "0.35 hh35 edge". From day 10 on it was taken to be of hardness 35.
+
+**What we take from it.** The laws can be worked, and the beings try, lend and share. What fails is carrying knowledge from day to day. A being knows only the memory it last wrote, and writing it is one act among ten that is easily left out. From day 11 the memory they woke with was 4 or 5 days old in the middle case, and more than three days old in 57 of 100 mornings. One being never wrote any. In the 200-being world it was 4 days, and older than ten days in 26 of 100 mornings: DeepSeek, Gemma and Kimi mostly wrote daily, Inkling had a middle age of 10 days. So part of what we read there as character, such as forgotten debts and lost words, may be this rule of ours.
+
+**Three changes to make before any further run**, none of which says what to do or build:
+
+1. Each morning a being is shown what it did itself in the last days and what came of it, dated, as the world recorded it. Its own memory stays its own.
+2. The memory says on which day it was written.
+3. A thing in sight shows the hardness of its parts.
+
+This was one small world, seen after its first ten days had been scored, so these are leads and not findings.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.
