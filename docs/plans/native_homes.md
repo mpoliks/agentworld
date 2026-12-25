@@ -63,3 +63,10 @@ What this does not show: that models would find it out. The scripts know the law
 meeting place. Trade is worth it on the whole and over many days; nothing here says that a single swap feels worth it on the day. The trading script was
 also not tuned further, so it is no upper limit. One test of the code failed when the maps were played: it asked for a step of 4 tiles and was itself wrong. The world was not
 changed.
+
+## First look at models (written before any was asked)
+
+Exploratory, to choose what to build, not a test. `scripts/swarm/native/homes_probe.py`: on maps 201 to 206, all swarms live alone by script until day 3, 6 or 9.
+Then one member, who has somebody of another swarm in sight with whom a swap would help both by the scripts' reckoning, is shown its morning. Qwen4, MiniMax M3.1 Flash
+and Inkling 2 Mini each see all 18 mornings twice: as they are, and with one such offer by that neighbour already standing. The rules never say that trade
+helps. Counted: who offers, whether the offer would help both, and who takes the standing one. Stop: $0.45.

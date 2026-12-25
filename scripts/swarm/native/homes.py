@@ -17,8 +17,8 @@ import numpy as np
 from scripts.open_models import ROOT
 from scripts.paired_pilot import write_json
 from scripts.swarm.native.harsh import WORN
-from scripts.swarm.native.hive import Hive
-from scripts.swarm.native.things import RAW, USE, No, dist
+from scripts.swarm.native.hive import WAKE, Hive
+from scripts.swarm.native.things import RAW, SEE, USE, No, coin, dist
 
 REACH, EACH, USUAL_SLOTS = 4, 30, 5  # tiles from home; hundredths of each of the four natures, a member and day; a site's usual shifts
 
@@ -104,6 +104,35 @@ class Homes(Hive):
                 if not up and p.awake:
                     self.note("asleep", name=p.name)
                 p.awake, p.asleep = up, 0 if up else p.asleep + 1
+
+    # ------------------------------------------------------------------ what members read
+    def whole_view(self, s):
+        L = super().whole_view(s).split("\n")
+        i = next(i for i, x in enumerate(L) if x.startswith("Keeping all members awake takes"))
+        body, home = self.body(s), self.homes[s.name]
+        need = self.each * len(body)
+        cover = ", ".join(f"to {u} {self.able(s, r) / need:.0f} days" for u, r in USE.items())
+        L[i] = f"A day of all {len(body)} members, awake and working, takes about {coin(need)} for each of the four needs. If all of the store went to one need alone, that would last: {cover}."
+        L[0] = L[0].replace(". It holds:", f". Its home is at {home[0]},{home[1]}. It holds:")
+        return "\n".join(L)
+
+    def own_view(self, p):
+        others = [f"{n} at {x},{y}" for n, (x, y) in self.homes.items() if n != p.swarm.name and dist((x, y), p.at) <= SEE and self.body(self.swarms[n])]
+        return super().own_view(p) + (f"\nHomes of other swarms in sight: {', '.join(others)}." if others else "")
+
+    def rules(self, one_mind=False):
+        text, n = super().rules(one_mind), coin(self.each)
+        for a, b in (
+            ("chalk to keep memory, dun to reach (speaking, marking, going, sending)", "chalk to keep (a member itself, and memory), dun to reach (working, speaking, marking, going, sending)"),
+            (f"- Each member awake takes {coin(WAKE)} a day to wake and about {n} to think. When the store cannot wake all, some fall asleep, until it can.",
+             (f"- Each morning a member takes {n} to wake and {n} to keep itself. When the store cannot do both for all, some fall asleep, until it can. A member takes about {n} to think; when there is not enough, it does nothing that day. Each piece of work takes {n} to reach.\n"
+             f"- The store of a swarm lies in its home. No member can go further than {self.reach} tiles from home, because what it lives on reaches no further.")),
+            ("each shift leaves it a little poorer for some days.", "each shift leaves it a little poorer for some days, a small site more than a large one."),
+            ("to be a swarm of its own or to join another swarm within 1 tile.", "to be a swarm of its own, at home where it then stands, or to join another swarm within 1 tile."),
+        ):  # fmt: skip
+            assert text.count(a) == 1, a
+            text = text.replace(a, b)
+        return text
 
 
 # ------------------------------------------------------------------ swarms led by a script that knows the laws
