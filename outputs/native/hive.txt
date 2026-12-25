@@ -1,0 +1,32 @@
+hive-many: 30 days, member-days awake 2622 {'Marl': 900, 'Knop': 900, 'Stev': 822}
+  day 5: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 10: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 15: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 20: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 25: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 30: awake {'Marl': 30, 'Knop': 30}
+  Knop: different sites a day [1, 2, 2, 6, 6, 5, 5, 3, 5, 5, 7, 7, 7, 5, 7, 6, 7, 6, 5, 6, 5, 6, 6, 6, 6, 5, 5, 5, 5, 4]; {'gather dun': 56, 'gather amber': 531, 'join': 11, 'units joined': 100}
+  Marl: different sites a day [1, 2, 4, 5, 5, 5, 5, 5, 4, 4, 5, 4, 5, 4, 4, 5, 6, 6, 6, 5, 5, 7, 7, 8, 7, 8, 8, 7, 8, 8]; {'gather amber': 376, 'gather chalk': 115, 'join': 12, 'units joined': 72}
+  Stev: different sites a day [1, 1, 6, 6, 7, 8, 8, 11, 10, 7, 5, 4, 4, 3, 3, 3, 2, 2, 3, 3, 3, 3, 3, 4, 4, 3, 3, 3, 1, 0]; {'gather chalk': 147, 'gather blue': 22, 'gather amber': 147, 'join': 9, 'units joined': 71}
+  most members of one swarm on one tile, by day [30, 19, 18, 11, 13, 16, 11, 13, 13, 10, 13, 12, 10, 12, 14, 13, 13, 13, 13, 12, 14, 11, 20, 16, 17, 19, 14, 9, 9, 9]
+  shifts 1394, refused [('work', 21), ('marks', 18), ('move', 15), ('compose', 10), ('guard', 1), ('force', 1)]
+  counts {'memory': 1830, 'composed': 32, 'mark': 2251, 'cells': 4, 'site changed': 32, 'struck out': 39, 'forgot': 1587, 'refused': 66, 'guard': 60, 'ground fails': 1, 'force': 1, 'asleep': 30}
+  tokens written 980507 in 2622 calls
+  things ink=blue+chalk (blue 3.54); bluethought=amber+chalk (blue 3.94); dunblue=blue+dun (blue 4.03); ember=amber+blue (amber 3.23)
+  cost $1.11
+hive-one: 30 days, member-days awake 1726 {'Marl': 900, 'Knop': 353, 'Stev': 473}
+  day 5: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 10: awake {'Marl': 30, 'Knop': 30, 'Stev': 30}
+  day 15: awake {'Marl': 30, 'Knop': 2, 'Stev': 15}
+  day 20: awake {'Marl': 30, 'Stev': 5}
+  day 25: awake {'Marl': 30}
+  day 30: awake {'Marl': 30}
+  Knop: different sites a day [1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; {'gather dun': 172, 'join': 28, 'units joined': 140}
+  Marl: different sites a day [1, 2, 5, 5, 6, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]; {'gather amber': 507, 'gather dun': 148, 'gather chalk': 164}
+  Stev: different sites a day [1, 1, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 5, 4, 4, 4, 4, 4, 4, 3, 2, 1, 0, 0, 0, 0, 0, 0]; {'gather chalk': 370, 'gather blue': 49, 'join': 9, 'units joined': 42}
+  most members of one swarm on one tile, by day [30, 30, 15, 15, 15, 15, 15, 15, 15, 15, 14, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+  shifts 1410, refused [('compose', 78), ('move', 13)]
+  counts {'composed': 37, 'memory': 5, 'refused': 91, 'site changed': 18, 'ground fails': 4, 'asleep': 60, 'forgot': 8}
+  tokens written 65881 in 70 calls
+  things bd=blue+dun (blue 4.03); bluechalk=blue+chalk (blue 3.54); ac=amber+chalk (blue 3.94); amberdun=amber+dun (dun 3.64); thing5=bd+dun (blue 11.66); bluechalk2=bluechalk+chalk (blue 7.02)
+  cost $0.07

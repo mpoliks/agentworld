@@ -1,0 +1,46 @@
+d1 composed {"by": "Knop-9", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": true}
+d1 composed {"by": "Stev-12", "thing": "bluechalk", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": true}
+d1 composed {"by": "Knop-18", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": true}
+d1 composed {"by": "Knop-7", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Knop-24", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-8", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Knop-11", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Knop-21", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Stev-14", "thing": "bluechalk", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Knop-12", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Knop-20", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-25", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-26", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Stev-15", "thing": "amberdun", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": true}
+d1 composed {"by": "Knop-10", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Stev-13", "thing": "amberdun", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d1 composed {"by": "Knop-23", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-13", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Stev-10", "thing": "bluechalk", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Knop-17", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-19", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-14", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Knop-22", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 composed {"by": "Knop-15", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Stev-9", "thing": "amberdun", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d1 composed {"by": "Stev-8", "thing": "bluechalk", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Stev-11", "thing": "amberdun", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d1 composed {"by": "Knop-16", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Knop-9", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Knop-13", "thing": "ac", "parts": ["amber", "chalk"], "units": 400, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 composed {"by": "Knop-10", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Knop-12", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 composed {"by": "Knop-7", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 memory {"by": "Stev-1", "text": "Day2: spread workers across chalk/blue sites."}
+d2 composed {"by": "Knop-8", "thing": "bd", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Knop-11", "thing": "ac", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d3 composed {"by": "Knop-12", "thing": "thing5", "parts": ["bd", "dun"], "units": 637, "nature": "blue", "strength": 11.66, "level": 2, "new": true}
+d6 memory {"by": "Marl-1", "text": "Marl: gather amber/chalk/dun; guard sites lightly; avoid needless war."}
+d8 ground fails {"quarter": 2, "raw": "blue", "days": 7}
+d10 composed {"by": "Stev-1", "thing": "bluechalk2", "parts": ["bluechalk", "chalk"], "units": 295, "nature": "blue", "strength": 7.02, "level": 2, "new": true}
+d13 memory {"by": "Knop-12", "text": "Day13: dun-only swarm, 4 awake. East/south sites contested by Marl."}
+d16 memory {"by": "Knop-19", "text": "Day16: 1 awake, 0.35 dun. Marl contesting east sites."}
+d18 memory {"by": "Stev-3", "text": "Day18: 7 awake working chalk/blue sites; avoid Marl contests"}
+d18 ground fails {"quarter": 3, "raw": "dun", "days": 6}
+d22 ground fails {"quarter": 1, "raw": "amber", "days": 7}
+d25 ground fails {"quarter": 3, "raw": "dun", "days": 7}

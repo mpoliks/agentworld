@@ -47,3 +47,28 @@ the 90 are awake on day 20 in any seed, and in seven of the eight at least two o
 left in the account. It goes on from that saved morning with fewer calls at once; nothing in the world changed.
 
 Spending stop: $1.50 for both games. Expected: about $1.10.
+
+## Result
+
+One game each, 30 days, $1.18 together. Measures: `outputs/native/hive.txt`; events: `hive-many.txt`, `hive-one.txt`.
+
+| | Many minds | One mind |
+|---|---|---|
+| Member-days awake, of 2,700 | **2,622** | 1,726 |
+| Awake on day 30 | 60 of 90 (two swarms whole, one asleep to the last by day 30) | 30 of 90 (one swarm whole, the others wholly asleep by day 17 and day 25) |
+| Cost outside the world | $1.11, 2,600 calls | $0.07, 70 calls |
+
+1. **Many did better here**, on one map and with about 15 times the money. The scripted swarms, which know the laws, reach 2,700.
+2. **Division of work.** Both spread out, to as many as 11 sites a day for one swarm. The difference was in what they noticed. The planners gave orders
+   early and kept repeating them: one had tried to join a thing it no longer held dozens of times, and Knop's went on digging
+   almost only dun, which wakes nobody, until it slept. The members each saw that amber was short and walked to it.
+   But all of them did, so nobody looked after dun, blue or chalk, and by the end the two living swarms were running down too.
+   The best single swarm by stores on most days was one planner's, Marl, which kept three raw things coming in.
+3. **Marks and memory.** 2,251 marks, nearly all of the kind "Knop-7 D13 site26 amber": reports, not messages. The memory went
+   the same way. By day 3 such lines had pushed the known laws of joining out of all three memories, and after day 3
+   only one thing was joined again.
+4. **Between swarms: almost nothing.** They stood on the same tiles for weeks without a word, an offer or a gift. Nobody left a
+   swarm. There were some guards on sites, and one use of force, on day 26, by a member of the starving swarm against a site that
+   had no guard any more. It is the first use of force in any of these worlds.
+
+This is a lead, not a finding: one map, one model, one game each.

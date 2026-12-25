@@ -1,0 +1,1963 @@
+d1 memory {"by": "Marl-19", "text": "Day1: 30 awake on amber site, store large. Gather first."}
+d1 memory {"by": "Stev-30", "text": "Day1: Stev-30 at 2,3. 90 each raw. Composing blue+chalk -> ink."}
+d1 composed {"by": "Stev-30", "thing": "ink", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": true}
+d1 memory {"by": "Marl-5", "text": "Marl members gather amber at 7,1; join amber+blue to amber ~1.3x; chalk+dun to chalk ~1.2x."}
+d1 memory {"by": "Stev-12", "text": "Stev gathers chalk near 2,3; watch store and join blue+chalk."}
+d1 memory {"by": "Knop-18", "text": "Day1: Knop holds 90 each amber/blue/chalk/dun; 30 awake. Keep memory lean; gather dun; join blue+dun later."}
+d1 memory {"by": "Knop-3", "text": "Knop day 1: 30 awake, store 90 each of amber/blue/chalk/dun. Sites here dun."}
+d1 memory {"by": "Knop-3", "text": "Strategy: join amber+chalk to make blue for think; gather amber when possible."}
+d1 composed {"by": "Knop-3", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 1000, "nature": "blue", "strength": 3.94, "level": 1, "new": true}
+d1 memory {"by": "Marl-17", "text": "Marl-17 day 1 at 7,1: amber quarter; 30 awake Marl; raw equal store ~90 each."}
+d1 memory {"by": "Marl-2", "text": "30 awake, store 90 each amber/blue/chalk/dun. Wake needs 18.00/day. Amber+blue -> amber ~1.3x. Chalk+dun -> chalk ~1.2x."}
+d1 memory {"by": "Marl-24", "text": "Day 1: swarm awake at 7,1 near site 18."}
+d1 memory {"by": "Stev-5", "text": "Day 1: 30 members awake, store 90 each amber/blue/chalk/dun. Gather chalk, keep memory."}
+d1 memory {"by": "Stev-20", "text": "Stev: 30 members awake, 90u each amber/blue/chalk/dun, 27/day need."}
+d1 memory {"by": "Marl-9", "text": "Day1: 30 awake; 90 each raw amber/blue/chalk/dun; at site 18 (3.50 amber/shift, 6 shifts/day)."}
+d1 memory {"by": "Stev-4", "text": "Stev gathers chalk; want balanced growth, 30 members awake."}
+d1 memory {"by": "Knop-24", "text": "Day1: Knop-24 at dun site 8; swarm 30 awake."}
+d1 memory {"by": "Marl-22", "text": "Day1: Marl has 90 each, site amber nearby, gather and compose amber+blue."}
+d1 memory {"by": "Marl-1", "text": "Day1: 30 awake, ~90 each raw thing; memory laws known; Marl-1 at amber site 18."}
+d1 memory {"by": "Marl-30", "text": "Day1: store 90 each raw; 30 awake; gather amber first, explore joins."}
+d1 memory {"by": "Stev-27", "text": "Day 1: Stev-27 gathers chalk at site 17."}
+d1 memory {"by": "Knop-8", "text": "Day 1: Knop at 10,8 on dun sites. Collecting raw dun. Joining rules noted; not joining yet."}
+d1 memory {"by": "Knop-11", "text": "Knop-11: dun farm day1; site8 3.22/shift 6/day"}
+d1 memory {"by": "Stev-7", "text": "Day 1: swarm has 90 each of amber/blue/chalk/dun. Site 17 at 2,3 gives chalk; amber/blue elsewhere."}
+d1 memory {"by": "Knop-21", "text": "Knop-21 plan: compose amber+chalk->blue, gather dun for reach; move toward new quarter when cycle allows."}
+d1 composed {"by": "Knop-21", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 1000, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 memory {"by": "Marl-15", "text": "Marl-15: gather amber/blue; compose amber+blue later; keep 30 awake."}
+d1 memory {"by": "Marl-13", "text": "Marl-13 day1: at amber site 18, 30 members awake need 18/day."}
+d1 memory {"by": "Stev-14", "text": "Day 1: Stev-14 begins; 30 members awake, store 90 each raw; site 17 here 3.35/shift 6/day."}
+d1 memory {"by": "Knop-12", "text": "Knop Day 1: 30 members, 4 raw pools of 90. Sites here dun. Task: gather, build, stay alive."}
+d1 memory {"by": "Knop-25", "text": "Day1: Knop-25 at 10,8. Dun sites all around. Swarm 90 each raw."}
+d1 memory {"by": "Marl-28", "text": "Day1: 30 swarm, 90 each raw. Amber sites strong near 6,0 and 6,3; gather amber."}
+d1 memory {"by": "Marl-26", "text": "Amber+blue -> amber ~1.3x"}
+d1 memory {"by": "Marl-26", "text": "Chalk+dun -> chalk ~1.2x"}
+d1 memory {"by": "Stev-29", "text": "Stev-29: 30 awake, chalk quarter, site 17 here"}
+d1 memory {"by": "Knop-6", "text": "Knop day1: 30 members, 90 each amber/blue/chalk/dun. Sites give dun."}
+d1 memory {"by": "Stev-15", "text": "Day 1: Stev-15 holding at 2,3; chalk-site shell; plan to diversify gathers and compose later."}
+d1 memory {"by": "Knop-10", "text": "Day1: swarm holds 90 each; wake 18/day; dun site in sight."}
+d1 memory {"by": "Knop-5", "text": "Knop started day1 with 90 each of amber/blue/chalk/dun"}
+d1 memory {"by": "Knop-5", "text": "Dun-natured sites around 9-10 x 6-8; dun needed for reach/work"}
+d1 memory {"by": "Knop-23", "text": "Day1: store 90 amber/blue/chalk/dun; site 10,8 = 3.22 dun x6 shifts."}
+d1 memory {"by": "Knop-28", "text": "Day1: amber+chalk -> bright (blue, ~1.6x); keep gathering dun for reach, wake needs amber."}
+d1 composed {"by": "Knop-28", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 1000, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d1 memory {"by": "Stev-10", "text": "Day 1: 30 awake, 90 each raw. Mix not yet."}
+d1 memory {"by": "Marl-21", "text": "Marl swarm Day1: 30 members, 90.00 each of amber/blue/chalk/dun. Quarter here yields amber."}
+d1 memory {"by": "Stev-26", "text": "Day1: Stev-26 at 2,3. 90 units each of amber/blue/chalk/dun. Chalk sites dense nearby; blue at edges."}
+d1 memory {"by": "Stev-21", "text": "Day1: gather chalk at site 17, keep wake/think funded, join blue+chalk later for thought."}
+d1 memory {"by": "Marl-3", "text": "Day1: Marl holds 90 each; 30 awake; site 18 here gives 3.50 amber/shift, 6 shifts."}
+d1 memory {"by": "Stev-6", "text": "Day 1: Stev-6 at 2,3 gathers chalk. Swarm stable at 90 each."}
+d1 memory {"by": "Knop-17", "text": "Day 1: 30 awake; sites around 10,8 yield dun; joinings seen in memory: blue+dun -> blue ~1.8x, amber+chalk -> blue ~1.6x."}
+d1 memory {"by": "Knop-14", "text": "Day1: 30 awake, dun-only sites around 10,8; gather dun, do not compose yet."}
+d1 memory {"by": "Stev-22", "text": "Stev swarm day 1: 30awake, store 90/each."}
+d1 memory {"by": "Stev-19", "text": "Day 1: Stev-19 at 2,3. Store 90 each of amber/blue/chalk/dun. 30 awake; wake need ~18/day."}
+d1 memory {"by": "Marl-8", "text": "Marl day1: gather amber, join amber+blue."}
+d1 memory {"by": "Knop-29", "text": "Knop at 10,8: dun sites 8 (here, 3.22/shift), 16 (3.89, 3 shifts), 24 (3.41, 6 shifts), 28 (1.73, 6 shifts). 30 members."}
+d1 memory {"by": "Knop-22", "text": "Day 1: swarm keeps working at site 8."}
+d1 composed {"by": "Knop-15", "thing": "dunblue", "parts": ["blue", "dun"], "units": 1000, "nature": "blue", "strength": 4.03, "level": 1, "new": true}
+d1 memory {"by": "Stev-9", "text": "Day 1: Stev-9 at site 17 (chalk), 30 members awake."}
+d1 memory {"by": "Stev-16", "text": "Day 1: steward composes blue+chalk into deepblue; stay at 2,3."}
+d1 composed {"by": "Stev-16", "thing": "ink", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 memory {"by": "Marl-4", "text": "Day1: swarm Marl at 7,1 gathered amber; keep ~18 amber + ~9 blue daily for wake/think; watch memory cells."}
+d1 memory {"by": "Knop-16", "text": "Day 1: Knop-16 at site 8 (dun), swarm 30 awake; dun sites 8,16,24,28; amber/blue/chalk reserves high."}
+d1 memory {"by": "Marl-7", "text": "Marl began at 7,1 with 90 each amber/blue/chalk/dun. Sites amber-rich nearby."}
+d1 composed {"by": "Marl-7", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": true}
+d1 memory {"by": "Marl-10", "text": "Day1: Marl holds 90 each of amber/blue/chalk/dun; gather amber, protect store, keep cells tidy."}
+d1 memory {"by": "Marl-23", "text": "Day 1: Marl at amber-rich edge; 30 awake, store 90 each, keep wake budget."}
+d1 memory {"by": "Stev-3", "text": "Stev-3 day1: gather chalk at 17, keep swarm awake."}
+d1 memory {"by": "Stev-1", "text": "Day1: at 2,3 site17 chalk 3.35/shift 6/day. Swarm has 90 each raw."}
+d2 memory {"by": "Marl-23", "text": "Day2: Marl-23 compose ember at 18."}
+d2 composed {"by": "Marl-23", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Marl-6", "text": "Day2: Marl-6 at 7,1; gather amber, stay at 18"}
+d2 memory {"by": "Knop-3", "text": "Day 2: Knop-3 works at site 8; dun-only sites nearby"}
+d2 memory {"by": "Knop-11", "text": "Day2: dun sites 8/16/24/28; swarm near quarter edge"}
+d2 memory {"by": "Marl-22", "text": "Day2: site 18 full (6 shifts). Marl stores ~80 amber."}
+d2 memory {"by": "Stev-7", "text": "Day 2: Stev-7 moving to site 21 at 1,5 chalk 3.78/shift 3/day"}
+d2 memory {"by": "Stev-29", "text": "Day2: Stev-29 at 2,3. Chalk site full; composing ink 10u."}
+d2 composed {"by": "Stev-29", "thing": "ink", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 composed {"by": "Marl-29", "thing": "ember", "parts": ["amber", "blue"], "units": 1000, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Knop-8", "text": "Knop day2: site 8 saturated; moving to site 24 (9,6) for shifts; joined bluethought/dunblue held"}
+d2 memory {"by": "Knop-10", "text": "Knop day2: amber+chalk -> blue; keep stores."}
+d2 composed {"by": "Knop-10", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 memory {"by": "Stev-27", "text": "Day 2: Stev-27 gathers chalk at site 17, 30 awake"}
+d2 memory {"by": "Marl-27", "text": "Marl-27 day2: gathering amber, moving to 6,0 site 14."}
+d2 composed {"by": "Marl-9", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Knop-12", "text": "Day 2: Knop-12 composing dunblue; store blue 67.83, dun 91.47"}
+d2 composed {"by": "Knop-12", "thing": "dunblue", "parts": ["blue", "dun"], "units": 1000, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 memory {"by": "Stev-13", "text": "Day2: Stev-13 composing ink at 2,2"}
+d2 composed {"by": "Stev-13", "thing": "ink", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 memory {"by": "Marl-2", "text": "Day2: Marl-2 composes amber+blue; 18 full, move later"}
+d2 composed {"by": "Marl-2", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Stev-19", "text": "Day 2: Stev-19 moves to 4,5 site 25."}
+d2 memory {"by": "Marl-13", "text": "Day2: move to site 14 at 6,0 (5.50 amber/shift); site 18 full."}
+d2 memory {"by": "Stev-17", "text": "Day2: Stev-17 moved to site 1 (2,4). Site 17 full."}
+d2 memory {"by": "Knop-21", "text": "Day 2: Knop-21 at site 8 gathering dun; stores steady, 30 awake."}
+d2 struck out {"by": "Knop-21", "text": "Day1: Knop holds 90 each amber/blue/chalk/dun; 30 awake. Keep memory lean; gather dun; join blue+dun later."}
+d2 struck out {"by": "Knop-21", "text": "Knop day 1: 30 awake, store 90 each of amber/blue/chalk/dun. Sites here dun."}
+d2 struck out {"by": "Knop-21", "text": "Day 1: Knop at 10,8 on dun sites. Collecting raw dun. Joining rules noted; not joining yet."}
+d2 struck out {"by": "Knop-21", "text": "Day1: swarm holds 90 each; wake 18/day; dun site in sight."}
+d2 struck out {"by": "Knop-21", "text": "Knop started day1 with 90 each of amber/blue/chalk/dun"}
+d2 memory {"by": "Stev-23", "text": "Day2: Stev-23 moved to site 13 chalk"}
+d2 memory {"by": "Stev-22", "text": "Day2: Stev-22 at 2,3 site17 chalk shift."}
+d2 memory {"by": "Stev-30", "text": "Day2: Stev-30 at site 17 gathers chalk"}
+d2 memory {"by": "Marl-5", "text": "Marl-5 day2: store 80 amber/72 blue/83 chalk/84 dun; compose ember."}
+d2 composed {"by": "Marl-5", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Marl-18", "text": "Day2: Marl 30 awake; site 18 only 6 shifts; non-shifting members compose amber+blue"}
+d2 composed {"by": "Marl-18", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Knop-1", "text": "Day2: Knop-1 still at site 8, gathering dun."}
+d2 memory {"by": "Stev-28", "text": "Day 2: gather chalk at 17; store 66.6 amber 59.7 blue 74.6 chalk 84.4 dun + 20 ink."}
+d2 memory {"by": "Marl-28", "text": "Marl-28 Day2: moving to site 14 at 6,0 (5.5 amber/shift, 6 shifts)"}
+d2 memory {"by": "Marl-16", "text": "Day2: Marl-16 at site 18, gather amber, 30 awake."}
+d2 memory {"by": "Stev-4", "text": "Day2: Stev-4 at 2,3. Continuing chalk gathers; store has chalk 74.57."}
+d2 memory {"by": "Marl-17", "text": "Day2: compose dawn; wake budget 27/day"}
+d2 composed {"by": "Marl-17", "thing": "ember", "parts": ["amber", "blue"], "units": 1000, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Marl-21", "text": "Day2: Marl at 7,1 amber site 18, 30 awake needs 18/day"}
+d2 composed {"by": "Knop-6", "thing": "dunblue", "parts": ["blue", "dun"], "units": 1000, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Knop-13", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 1000, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 memory {"by": "Marl-30", "text": "Marl-30: day2 at 7,1; site 18 6 shifts, move to site 14 (6,0) next."}
+d2 memory {"by": "Stev-18", "text": "Day 2: Stev-18 at 2,3; site 17 full (6/day); move toward other chalk sites."}
+d2 memory {"by": "Knop-14", "text": "Day2: Knop-14 at site 8; dun far from joined."}
+d2 memory {"by": "Marl-19", "text": "Day2: Marl-19 heads 6,0 site 14 (5.50 amber/shift). Store amber 80, blue 71, chalk 83, dun 84."}
+d2 memory {"by": "Stev-16", "text": "Day 2: Stev-16 gathering chalk at 17; still 30 awake"}
+d2 memory {"by": "Stev-9", "text": "Day 2: Stev-9 moved to site 1 at 2,4; chalk quarter; site 17 full."}
+d2 memory {"by": "Knop-20", "text": "Day2: compose blue+dun->dunblue (~1.8x); site 8 limited to 6 shifts"}
+d2 composed {"by": "Knop-20", "thing": "dunblue", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 memory {"by": "Stev-25", "text": "Day 2: Stev-25 at 2,3; ink composed."}
+d2 composed {"by": "Stev-25", "thing": "ink", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 memory {"by": "Stev-5", "text": "Day2: Stev-5 at 2,2 gathering chalk"}
+d2 memory {"by": "Stev-26", "text": "Day 2: Stev-26 working site 17 (2.88 chalk). Store healthy."}
+d2 memory {"by": "Marl-3", "text": "Day2: Marl-3 composes amber+blue at site 18"}
+d2 composed {"by": "Marl-3", "thing": "ember", "parts": ["amber", "blue"], "units": 1000, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Stev-3", "text": "Day2: Stev-3 at 2,3 gathering chalk."}
+d2 memory {"by": "Knop-7", "text": "Day2: Knop-7 at 10,8 site 8"}
+d2 memory {"by": "Marl-15", "text": "Day2: Marl-15 at 7,1, site 18 gives 3.44 amber/6 shifts. 30 awake."}
+d2 memory {"by": "Stev-12", "text": "Day 2: Stev-12 composes 5u ink at 2,3; move toward chalk site 13"}
+d2 composed {"by": "Stev-12", "thing": "ink", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 memory {"by": "Stev-8", "text": "Day 2: swarm 30awake, 20 ink made; site 17 full; compose blue+chalk."}
+d2 composed {"by": "Stev-8", "thing": "ink", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 memory {"by": "Stev-2", "text": "Day 2: Stev-2 gathers chalk at site 17; store 66/59/74/84 raw + 20 ink"}
+d2 composed {"by": "Marl-25", "thing": "ember", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d2 memory {"by": "Knop-15", "text": "Day2: dun line steady at 10,8; swarm 30 awake"}
+d2 memory {"by": "Knop-4", "text": "Day 2: site 8 full; Knop-4 moves to 9,6 for site 24."}
+d2 memory {"by": "Knop-25", "text": "Day2: Knop-25 moved to site24 (9,6); site8 full"}
+d2 memory {"by": "Marl-4", "text": "Day2: Marl-4 gathering amber at site 18"}
+d2 memory {"by": "Stev-1", "text": "Day 2: compose blue+chalk; site 17 saturated"}
+d2 composed {"by": "Stev-1", "thing": "ink", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 memory {"by": "Stev-14", "text": "Day2: 17 full; move to site21 (1,5) 3.78/shift"}
+d2 memory {"by": "Marl-14", "text": "Marl-14 D2: site18 full (6 shifts used); moved to site10 8,0."}
+d2 memory {"by": "Knop-18", "text": "Day2: Knop-18 at 10,8 site 8 dun; 30 awake."}
+d3 memory {"by": "Marl-27", "text": "Day3: Marl-27 at site 14 (6,0), gathering amber"}
+d3 memory {"by": "Knop-20", "text": "Knop-20 day3: at site 24"}
+d3 memory {"by": "Marl-11", "text": "Day3: store 24.18 amber, 4.14 blue, 76.84 chalk, 77.73 dun, 64.85 ember; 30 awake, wake 18/day"}
+d3 memory {"by": "Stev-13", "text": "Day3: Stev-13 works site 13 chalk 3.42/shift"}
+d3 memory {"by": "Stev-5", "text": "Day3: Stev-5 at site13 chalk 3.42/shift"}
+d3 memory {"by": "Stev-11", "text": "Day3: Stev-11 at site 1 chalk."}
+d3 memory {"by": "Knop-27", "text": "Day3: Knop-27 at 10,8 site 8; amber low 3.99"}
+d3 memory {"by": "Knop-30", "text": "Day3: Knop-30 at site 24 gathering dun; swarm lean"}
+d3 memory {"by": "Marl-29", "text": "Day3: Marl-29 at 6,0 site14; 64.85 ember in store"}
+d3 memory {"by": "Stev-8", "text": "Day3: 30awake, store 44.6 amber 6.9 blue 43.3 chalk 76.8 dun + 64.4 ink."}
+d3 composed {"by": "Stev-8", "thing": "ink", "parts": ["blue", "chalk"], "units": 627, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d3 memory {"by": "Marl-10", "text": "Day3: Marl-10 moves 7,1->6,0 (site 14, 5.5 amber/shift)"}
+d3 memory {"by": "Stev-15", "text": "Stev-15 moved to site 25 (4,5) day 3"}
+d3 memory {"by": "Knop-4", "text": "Day3: amber 3.99 critical; moving to site 30 for amber"}
+d3 memory {"by": "Marl-18", "text": "Day3: Marl-18 composes ember; amber left ~20, blue thin; memory near full"}
+d3 composed {"by": "Marl-18", "thing": "ember", "parts": ["amber", "blue"], "units": 265, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d3 memory {"by": "Marl-8", "text": "Day3: Marl-8 at 6,0 site14 amber; 30 awake"}
+d3 memory {"by": "Stev-14", "text": "Stev-14 day3: at site 21 (1,5), chalk 3.78/shift, 3 shifts/day"}
+d3 memory {"by": "Knop-8", "text": "Day3: amber 3.99 critical; Knop-8 to site 22"}
+d3 memory {"by": "Knop-2", "text": "Day3: Knop-2 at site24 9,6 gather dun"}
+d3 memory {"by": "Stev-25", "text": "Day3: Stev-25 to site 25 (4,5) chalk 3.90/shift 6/day"}
+d3 memory {"by": "Knop-29", "text": "Knop-29 at site 24 day3; gathering dun"}
+d3 memory {"by": "Knop-26", "text": "Knop-26 day3: at site 24 gathering dun"}
+d3 memory {"by": "Stev-30", "text": "Day3: Stev-30 at 2,3; site 17 3.25/shift 6/day."}
+d3 memory {"by": "Knop-25", "text": "Knop-25 day3: at site24 dun, gathering"}
+d3 memory {"by": "Marl-12", "text": "Day3: Marl-12 at 7,2; site18 full; composed 3 ember; heading to site2"}
+d3 memory {"by": "Marl-1", "text": "Day3: Marl-1 at 6,0 site14; gather amber; ember 64.85, amber low"}
+d3 memory {"by": "Knop-21", "text": "Day3: swarm expands to site 24 (9,6); site8 saturated"}
+d3 memory {"by": "Marl-28", "text": "Day3 Marl-28: site14 5.5 amber 6 shifts; gather amber"}
+d3 memory {"by": "Knop-13", "text": "Day3: Knop-13 at site 8 gathering dun."}
+d3 memory {"by": "Marl-23", "text": "Day3: ember 64.85, amber 24.18, blue only 4.14; compose ember with remaining blue"}
+d3 memory {"by": "Marl-26", "text": "Day3: Marl-26 at 6,0 gathering amber."}
+d3 memory {"by": "Marl-2", "text": "Day3: Marl-2 compose ember; site18 full; ember=amber3.23"}
+d3 memory {"by": "Marl-4", "text": "Marl-4 day3: moving to site 6 at 6,3"}
+d3 memory {"by": "Stev-23", "text": "Day3: Stev-23 at site 13. Store 44.6 amber 6.9 blue 43.3 chalk 76.8 dun 64.4 ink."}
+d3 memory {"by": "Stev-24", "text": "Day 3: Stev-24 at 2,2 site 13 chalk shift."}
+d3 memory {"by": "Knop-17", "text": "Knop-17: shift to site 24 (9,6); site 8 overcrowded"}
+d3 memory {"by": "Stev-22", "text": "Day3: Stev-22 at 2,3 gathers chalk."}
+d3 memory {"by": "Stev-21", "text": "Day 3: Stev-21 at site 13 (2,2), 3.42 chalk/shift, 6/day"}
+d3 memory {"by": "Marl-3", "text": "Day3: Marl-3 moving to site 14 at 6,0"}
+d3 memory {"by": "Marl-19", "text": "Day3: Marl-19 at site 14 (6,0) 5.5 amber/shift; gather amber"}
+d3 memory {"by": "Knop-11", "text": "Day3 Knop-11: composing dunblue, moving to site 16 (9,7)"}
+d3 composed {"by": "Knop-11", "thing": "dunblue", "parts": ["blue", "dun"], "units": 1000, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d3 memory {"by": "Knop-12", "text": "Day3: swarm 30 awake; site 24 here 3.41 dun x6 shifts"}
+d3 memory {"by": "Marl-25", "text": "Day3: 30 awake, ember 64.85 ready; keep 30 awake"}
+d3 memory {"by": "Stev-18", "text": "Stev-18 day3: site1 chalk, gather; compose blue+chalk"}
+d3 memory {"by": "Knop-22", "text": "Day 3: Knop-22 at site 24 (9,6) gathering dun"}
+d3 memory {"by": "Marl-6", "text": "Day3: Marl-6 at 18, 2.95 amber/shift; store ember 64.85"}
+d3 memory {"by": "Knop-1", "text": "Day3: site 24 6 shifts, move there"}
+d3 memory {"by": "Marl-15", "text": "Day3: Marl-15 gathers amber at 18."}
+d3 memory {"by": "Marl-21", "text": "Day3: Marl-21 at 18, gather amber"}
+d3 memory {"by": "Knop-23", "text": "Day3: swarm 30 awake; dun-only sites; amber low 3.99; blue 33.4; chalk 36.2; dun 83.0; dunblue 34.7; bluethought 44.1."}
+d3 memory {"by": "Stev-2", "text": "Day 3: Stev-2 working chalk at site 17."}
+d3 memory {"by": "Marl-22", "text": "Day3: site18 full 6 shifts; compose ember at 7,1"}
+d3 memory {"by": "Marl-13", "text": "Day3: Marl-13 at site 14 (6,0) 5.50 amber/shift"}
+d3 memory {"by": "Marl-7", "text": "Marl-7: site18 full; moved to site10 8,0"}
+d3 memory {"by": "Marl-16", "text": "Day3: Marl-16 moving to site14 6,0 (5.5 amber/shift)"}
+d3 memory {"by": "Knop-15", "text": "Day3: Knop-15 to site28 (8,6)"}
+d3 memory {"by": "Stev-29", "text": "Day 3: Stev-29 composing ink; blue low (~7u); keep chalk gathers and ink deep."}
+d3 memory {"by": "Marl-17", "text": "Day3: Marl-17 at site 18, gathering amber"}
+d3 memory {"by": "Marl-14", "text": "Marl-14 D3: shift at site 10 (8,0)"}
+d3 memory {"by": "Knop-6", "text": "Day3: swarm at 10,8 dun sites; amber low 3.99; keep wake."}
+d3 memory {"by": "Stev-1", "text": "Stev-1 day3: ink 6u composed; store amber 44.6 blue 6.9 chalk 43.3 dun 76.8 ink 64.4."}
+d3 memory {"by": "Stev-3", "text": "Day3: Stev-3 moved to 2,4 site1"}
+d3 memory {"by": "Knop-18", "text": "Day3: Knop-18 working dun site 8; amber low, 30 awake."}
+d3 memory {"by": "Stev-9", "text": "Day 3: Stev 9 at 2,4 chalk shift."}
+d3 memory {"by": "Stev-7", "text": "Day 3: Stev-7 at 1,5 site21 chalk. Blue low; watch store."}
+d3 memory {"by": "Stev-19", "text": "Day3: Stev-19 at site25 chalk 3.90/shift 6/day"}
+d3 memory {"by": "Stev-6", "text": "Day3: Stev-6 at 4,2 gathering chalk at site 29; store low amber/blue; ink made."}
+d3 memory {"by": "Stev-26", "text": "Day3: Stev-26 to site 29 (4,2); site 17 saturated."}
+d3 memory {"by": "Marl-24", "text": "Day3: Marl-24 at site 14 6,0, gather amber"}
+d3 memory {"by": "Stev-20", "text": "Day3: Stev-20 at 2,2 site13 chalk 3.42/shift 6/day"}
+d3 memory {"by": "Knop-28", "text": "Day3: Knop-28 moving to site 24 (9,6); site 8 saturated"}
+d3 composed {"by": "Knop-28", "thing": "dunblue", "parts": ["blue", "dun"], "units": 1000, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d3 memory {"by": "Knop-24", "text": "Day3: 30 awake; dun sites here; gather + hold"}
+d4 memory {"by": "Knop-1", "text": "Day4: Knop-1 to amber site 22"}
+d4 memory {"by": "Knop-15", "text": "Day 4: Knop-15 at site 28 (dun)"}
+d4 memory {"by": "Knop-19", "text": "Day4: Knop-19 gathering dun at site24"}
+d4 memory {"by": "Stev-2", "text": "Day4: Stev-2 at site17 chalk; store amber low 23.9, wake 18/day tight"}
+d4 memory {"by": "Stev-16", "text": "Day4: blue raw ~0; ink 67.03; chalk plentiful; shift at site 17"}
+d4 memory {"by": "Knop-30", "text": "Day4: Knop-30 to amber site 30"}
+d4 memory {"by": "Marl-30", "text": "Day4: Marl-30 moved site14->site6 (6,3)"}
+d4 memory {"by": "Stev-6", "text": "Day4 Stev-6 at 4,2 site 29 chalk 2.26/shift. Store blue very low ~7u."}
+d4 memory {"by": "Knop-10", "text": "Day4: Knop-10 works dun site 8"}
+d4 struck out {"by": "Marl-2", "text": "Day2: Marl-23 compose ember at 18."}
+d4 memory {"by": "Marl-26", "text": "Marl-26 day4: gather amber at site14 5.41/shift"}
+d4 memory {"by": "Marl-9", "text": "Day4: Marl-9 site14 gathering amber"}
+d4 memory {"by": "Marl-12", "text": "Marl-12 day4: gather at site 2 (2.44 amber/shift, 6 shifts)"}
+d4 memory {"by": "Marl-21", "text": "Day4: Marl-21 moved to site14"}
+d4 memory {"by": "Stev-9", "text": "Day4: Stev-9 at site 1 chalk 1.86/shift, 6/day. Low blue; store 23.9a/91c/70d/67ink."}
+d4 memory {"by": "Marl-28", "text": "Day4 Marl-28 at 6,0 gather amber site14"}
+d4 memory {"by": "Knop-11", "text": "Day4: Knop-11 at site16 (9,7); dun 3.89/shift x3"}
+d4 memory {"by": "Knop-7", "text": "Day4: Knop-7 at site 24"}
+d4 memory {"by": "Marl-4", "text": "Day4: Marl-4 at site 6 (6,3), 3 shifts amber"}
+d4 memory {"by": "Knop-28", "text": "Knop-28 moving to amber site 30"}
+d4 memory {"by": "Stev-29", "text": "Day4: Stev-29 moving to blue site 27 (3,6). Store: amber23.92 chalk90.96 dun70.45 ink67.03 blue0."}
+d4 memory {"by": "Knop-3", "text": "Day4: Knop-3 moving to amber site 22 for amber"}
+d4 memory {"by": "Marl-22", "text": "Day4 Marl-22: shift at site 18"}
+d4 memory {"by": "Marl-25", "text": "Day4: Marl-25 at 18 gathering"}
+d4 memory {"by": "Stev-28", "text": "Stev-28 day4: chalk shift site1; keep awake"}
+d4 memory {"by": "Knop-8", "text": "Knop-8 day4: worked amber site 22"}
+d4 memory {"by": "Knop-18", "text": "Day4: Knop-18 to site 24; still no amber in store, wake critical"}
+d4 memory {"by": "Marl-13", "text": "Marl-13 D4: site14 full, move to site6 6,3"}
+d4 memory {"by": "Stev-3", "text": "Day4: Stev-3 at site1 chalk. Swarm 30awake, chalk strong, blue low; gather chalk not compose."}
+d4 memory {"by": "Knop-24", "text": "Day4: Knop-24 to site 24"}
+d4 memory {"by": "Knop-6", "text": "Knop-6 day4: still at site8 dun, amber low"}
+d4 memory {"by": "Knop-4", "text": "Day4: Knop-4 at site 30 amber"}
+d4 memory {"by": "Stev-17", "text": "Day4: Stev-17 at site 1; store amber 23.9 chalk 90.96 dun 70.45 ink 67.03; need blue."}
+d4 memory {"by": "Marl-11", "text": "Day4: Marl-11 moves to site 6 at 6,3"}
+d4 memory {"by": "Knop-16", "text": "Day4: Knop-16 to amber site 30 (10,3); amber 3.99 critical"}
+d4 memory {"by": "Stev-18", "text": "Day4: Stev-18 at site1, chalk 1.86/shift"}
+d4 memory {"by": "Knop-23", "text": "Day4: Knop-23 at site 8, gathering dun"}
+d4 memory {"by": "Knop-25", "text": "Day4: site 24 full; swarm shifts to amber sites 22/30 to restore wake."}
+d4 memory {"by": "Marl-15", "text": "Day4: Marl-15 moving to site14 (6,0), 5.41 amber/shift."}
+d4 memory {"by": "Marl-16", "text": "Day4: Marl-16 gathers amber at site14; 30 awake"}
+d4 memory {"by": "Stev-25", "text": "Day4: Stev-25 at site25; continue chalk shifts."}
+d4 memory {"by": "Marl-19", "text": "Day4: Marl-19 at site14 6,0"}
+d4 memory {"by": "Knop-9", "text": "Day4: Knop-9 to amber site 30"}
+d4 memory {"by": "Knop-5", "text": "Day4: Knop-5 work dun at 8, move to site 24"}
+d4 memory {"by": "Marl-23", "text": "Day4: Marl-23 at 7,1 gather amber"}
+d4 memory {"by": "Stev-7", "text": "Stev-7 day4: at 1,5 site21 chalk."}
+d4 memory {"by": "Marl-24", "text": "Day4: Marl-24 to site 6 (6,3) since site 14 is over-subscribed"}
+d4 memory {"by": "Knop-14", "text": "Knop-14 moved to amber site 22 day 4"}
+d4 memory {"by": "Knop-21", "text": "Day4: Knop-21 to site 20 (6,6) for dun"}
+d4 memory {"by": "Stev-5", "text": "Day4: 30awake; ink deep, chalk gathered."}
+d4 memory {"by": "Knop-26", "text": "Day4: Knop-26 moves to amber site 22"}
+d4 memory {"by": "Stev-1", "text": "Day4: Stev-1 at site 17 chalk shift; store amber 23.92 chalk 90.96 ink 67.03"}
+d4 memory {"by": "Knop-22", "text": "Day4: Knop-22 at site 24, gathering dun"}
+d4 memory {"by": "Knop-13", "text": "Knop-13 to site 24 day4"}
+d4 memory {"by": "Knop-20", "text": "Day4: Knop-20 at site24 dun"}
+d4 memory {"by": "Stev-22", "text": "Day 4: Stev-22 at site 17 chalk. 30awake."}
+d4 memory {"by": "Marl-27", "text": "Day4: Marl-27 site14 amber"}
+d4 memory {"by": "Stev-14", "text": "Day4: Stev-14 at site 21 chalk; amber 23.92 low, no raw blue; keep gathering."}
+d4 memory {"by": "Marl-8", "text": "Day4 Marl-8: site14 full; moving to site6 6,3"}
+d4 memory {"by": "Knop-27", "text": "Day4: Knop-27 moved to site 24 (9,6); site 8 full"}
+d4 memory {"by": "Marl-10", "text": "Day4 Marl-10 at site14, gather amber"}
+d4 memory {"by": "Knop-2", "text": "Knop-2 moved to amber site 30 day4"}
+d4 memory {"by": "Stev-27", "text": "Day4: Stev-27 at site1 chalk gather"}
+d5 memory {"by": "Stev-8", "text": "Day5: Stev-8 at 2,3 moving toward blue site 27 (3,6)."}
+d5 memory {"by": "Stev-27", "text": "Day5: Stev-27 site1 chalk shift."}
+d5 memory {"by": "Knop-30", "text": "Day5: Knop-30 at site 30 amber; gather"}
+d5 memory {"by": "Knop-21", "text": "Day5: Knop-21 at site20 dun; swarm needs amber"}
+d5 memory {"by": "Knop-1", "text": "Day5: Knop-1 at site 22 amber"}
+d5 memory {"by": "Marl-26", "text": "Day5: Marl-26 to site6; site14 full"}
+d5 memory {"by": "Stev-26", "text": "Day5: Stev-26 moves to 6,3 amber. Amber 4.48 low."}
+d5 memory {"by": "Stev-21", "text": "Day5: Stev-21 at site 13 chalk; amber low."}
+d5 memory {"by": "Stev-14", "text": "Day5: Stev-14 moves to site3 (1,6) blue to gather raw blue; amber low 4.48"}
+d5 memory {"by": "Knop-28", "text": "Day5: Knop-28 at site 30 amber"}
+d5 memory {"by": "Marl-7", "text": "Day5: Marl-7 at site 10 gathering amber; 30 awake"}
+d5 memory {"by": "Knop-11", "text": "Day5: Knop-11 moving to site 22 amber"}
+d5 memory {"by": "Stev-15", "text": "Stev-15 -> amber site 2 day 5"}
+d5 memory {"by": "Knop-20", "text": "Knop-20 day5: moving to site 22 amber 1.10/shift"}
+d5 memory {"by": "Knop-7", "text": "Day5: Knop-7 to amber site 22; site 24 dun."}
+d5 memory {"by": "Knop-15", "text": "Day5: Knop-15 at amber site 22 (10,4) critical"}
+d5 memory {"by": "Stev-13", "text": "Day5: Stev-13 to site21 (1,5)"}
+d5 memory {"by": "Knop-25", "text": "Day5: Knop-25 at amber site 22"}
+d5 memory {"by": "Marl-16", "text": "Day5 Marl-16 at site14 gather amber"}
+d5 memory {"by": "Marl-18", "text": "Day5 Marl-18: gather amber site18"}
+d5 memory {"by": "Stev-25", "text": "Day5: Stev-25 works site25 chalk 3.90/shift; store amber 4.48 low; ink 63."}
+d5 memory {"by": "Stev-5", "text": "Day5: Stev-5 at 2,2 site13; amber low; 30awake tight."}
+d5 memory {"by": "Knop-12", "text": "Day5: Knop-12 working site 30 amber"}
+d5 memory {"by": "Knop-29", "text": "Day5: Knop-29 to amber site 22"}
+d5 memory {"by": "Stev-22", "text": "Day5: Stev-22 at 17 chalk shift. Amber 4.48, ink 63.08, chalk 148."}
+d5 memory {"by": "Stev-2", "text": "Day5 Stev-2 at 2,3 site17; amber very low ~4.5, wake tight; chalk plentiful"}
+d5 memory {"by": "Knop-13", "text": "Day5: amber critical; site24 dun 3.30/shift, 6 shifts"}
+d5 memory {"by": "Marl-17", "text": "Day5: Marl-17 shift site 10"}
+d5 memory {"by": "Knop-14", "text": "Day5: Knop-14 at site 22 amber"}
+d5 memory {"by": "Marl-21", "text": "Day5: Marl-21 at site14, 4.43 amber/shift, 6 shifts; swarm to keep all awake"}
+d5 memory {"by": "Stev-7", "text": "Day5: Stev-7 at site 21 chalk."}
+d5 memory {"by": "Knop-24", "text": "Day5: Knop-24 at dun site 24"}
+d5 memory {"by": "Stev-28", "text": "Day5: Stev-28 at site1 chalk; amber very low 4.48; keep gathering"}
+d5 memory {"by": "Stev-20", "text": "Day5: Stev-20 at site 13; amber only 4.48, wake 18/day, store: 4.48 amber 148.55 chalk 65.35 dun 63.08 ink"}
+d5 memory {"by": "Knop-9", "text": "Day5: Knop-9 at site 30 amber, gathering"}
+d5 memory {"by": "Knop-8", "text": "Day5: Knop-8 at site 22 amber"}
+d5 memory {"by": "Marl-13", "text": "Day5: Marl-13 at site6 gather amber"}
+d5 memory {"by": "Marl-19", "text": "Day5: Marl-19 to site 18 (7,1)"}
+d5 memory {"by": "Knop-10", "text": "Day5: Knop-10 at site 8; swarm lean on amber; keep gathering dun."}
+d5 memory {"by": "Marl-22", "text": "Day5: Marl-22 gathers amber at site18"}
+d5 memory {"by": "Marl-5", "text": "Day5: Marl-5 moves to site 2 (7,2) gather amber"}
+d5 memory {"by": "Knop-27", "text": "Day5: Knop-27 at site 24 gathering dun"}
+d5 memory {"by": "Stev-4", "text": "Day5: Stev-4 moves to amber site 6"}
+d5 memory {"by": "Stev-10", "text": "Stev-10: move toward amber site 6"}
+d5 memory {"by": "Knop-4", "text": "Day5: Knop-4 site30 amber; swarm wake critical, dun sites full, Marl competing at amber"}
+d5 memory {"by": "Marl-14", "text": "Day5: Marl-14 at site 10, gather amber"}
+d5 memory {"by": "Stev-1", "text": "Day5: Stev-1 moving to blue site 27 (3,6) for blue"}
+d5 memory {"by": "Stev-12", "text": "Day5: amber low 4.48, chalk high, ink 63; keep gathering"}
+d5 memory {"by": "Marl-1", "text": "Day5: Marl-1 gathers amber at site14"}
+d5 memory {"by": "Marl-3", "text": "Day5: Marl-3 moves to site6 6,3"}
+d5 memory {"by": "Stev-19", "text": "Day5: Stev-19 at 4,5 chalk shift"}
+d5 memory {"by": "Knop-17", "text": "Day5: Knop-17 at site 30 amber"}
+d5 memory {"by": "Marl-23", "text": "Day5 Marl-23: site18 full; at site2 2.44 amber/shift"}
+d5 memory {"by": "Knop-2", "text": "Day5: amber critical; Knop-2 holding site 30 shift."}
+d5 memory {"by": "Stev-9", "text": "Day5: Stev-9 moving to blue site 3 (1,6)"}
+d5 memory {"by": "Stev-29", "text": "Stev-29 at blue site 27 day5"}
+d5 memory {"by": "Knop-22", "text": "Day5: Knop-22 at 9,6 site24 full; moving to amber site 22"}
+d5 memory {"by": "Knop-18", "text": "Day5: Knop-18 moving to amber site 22 for amber"}
+d5 memory {"by": "Stev-23", "text": "Day5: amber critically low; 30 awake tight"}
+d5 memory {"by": "Marl-25", "text": "Day5: Marl-25 gather amber at site18"}
+d5 memory {"by": "Knop-19", "text": "Day5: Knop-19 moves toward amber site 22"}
+d5 memory {"by": "Knop-26", "text": "Day5: Knop-26 at site22 amber"}
+d5 memory {"by": "Stev-6", "text": "Day5: Stev-6 moving toward amber site 6; amber 4.48 low, blue raw 0."}
+d5 memory {"by": "Marl-15", "text": "Day5: Marl-15 to site18 7,1"}
+d5 memory {"by": "Stev-18", "text": "Day5: Stev-18 to blue site 27"}
+d5 memory {"by": "Marl-4", "text": "Marl-4 day5: working site 6, 5.81 amber"}
+d5 memory {"by": "Marl-2", "text": "Day5: Marl-2 at 7,1 shift 18"}
+d5 memory {"by": "Knop-3", "text": "Day5: Knop-3 at site 22 amber"}
+d6 memory {"by": "Stev-20", "text": "Day6: Stev-20 site13 chalk; amber 4.48 critical"}
+d6 memory {"by": "Knop-2", "text": "Day6: Knop-2 moved to amber site 26 (8,1)"}
+d6 memory {"by": "Marl-11", "text": "Marl-11 moving to site 2"}
+d6 memory {"by": "Knop-7", "text": "Day6: Knop-7 at site 22 amber; keep waking"}
+d6 memory {"by": "Stev-21", "text": "Day6: Stev-21 at site 13 chalk shift; amber low; 30awake tight."}
+d6 memory {"by": "Marl-15", "text": "Day6 Marl-15 at site 18 gather amber"}
+d6 memory {"by": "Stev-7", "text": "Day6: Stev-7 site21 chalk shift"}
+d6 memory {"by": "Knop-24", "text": "Day6: Knop-24 at site24 dun, amber critical swarm-wide"}
+d6 memory {"by": "Marl-18", "text": "Day6: Marl-18 gathers site18"}
+d6 memory {"by": "Knop-27", "text": "Day6: Knop-27 moving to site 30 amber"}
+d6 memory {"by": "Marl-14", "text": "Day6: Marl-14 at site10 gathering amber"}
+d6 memory {"by": "Stev-10", "text": "Stev-10 to amber site 6 day6"}
+d6 memory {"by": "Stev-15", "text": "Day6 Stev-15 at site2 amber (7,2); store amber 0 chalk 132 ink 58.5"}
+d6 memory {"by": "Stev-8", "text": "Stev-8 D6: at site27 blue gather"}
+d6 memory {"by": "Marl-2", "text": "Day6: Marl-2 at 18 gathering amber"}
+d6 memory {"by": "Knop-18", "text": "Day6: Knop-18 at amber site 22; swarm wake critical."}
+d6 memory {"by": "Marl-9", "text": "Day6: Marl-9 at site14 (6,0), gather amber"}
+d6 memory {"by": "Stev-25", "text": "Stev-25 day6 site25 chalk"}
+d6 memory {"by": "Stev-2", "text": "Stev-2 day6: amber low, moving from 2,3 toward amber site"}
+d6 memory {"by": "Knop-13", "text": "Day6: Knop-13 working site24 dun then heading amber"}
+d6 memory {"by": "Stev-6", "text": "Day6: Stev-6 at site6 gather amber"}
+d6 memory {"by": "Knop-20", "text": "Day6: Knop-20 at site 22 amber; swarm wake critical"}
+d6 memory {"by": "Knop-4", "text": "Day6: Knop-4 at site30 amber; swarm wake critical"}
+d6 memory {"by": "Marl-7", "text": "Day6 Marl-7: site10 gather amber"}
+d6 memory {"by": "Stev-26", "text": "Day6: Stev-26 at site 6 amber; amber 0 in store, wake tight"}
+d6 memory {"by": "Knop-30", "text": "Day6: Knop-30 at site 30 amber, 3.51/shift"}
+d6 memory {"by": "Knop-22", "text": "Day6: Knop-22 at site 22 amber 1.08/shift, amber critical"}
+d6 memory {"by": "Knop-8", "text": "Day6: Knop-8 working amber site 22"}
+d6 memory {"by": "Stev-3", "text": "Day6: Stev-3 at site1 (2,4) chalk shift; amber low, keep awake"}
+d6 memory {"by": "Stev-5", "text": "Stev-5 moving toward amber site 6"}
+d6 memory {"by": "Knop-9", "text": "Day6: Knop-9 at site30 amber"}
+d6 memory {"by": "Stev-4", "text": "Day6: Stev-4 at site 6 amber"}
+d6 memory {"by": "Knop-25", "text": "Day6: Knop-25 at site 22 amber, wake critical"}
+d6 memory {"by": "Marl-20", "text": "Day6: Marl-20 keeps gathering amber at site2"}
+d6 memory {"by": "Marl-22", "text": "Day6: Marl-22 gather amber at 18; 30 awake"}
+d6 struck out {"by": "Marl-22", "text": "Marl-4 day3: moving to site 6 at 6,3"}
+d6 memory {"by": "Marl-27", "text": "Day6 Marl-27 at site6 6,3, 3 shifts"}
+d6 memory {"by": "Knop-21", "text": "Day6: Knop-21 worked site20 dun; moving toward amber site 6 (6,3)"}
+d6 memory {"by": "Marl-16", "text": "Day6 Marl-16 at site14 gather amber"}
+d6 memory {"by": "Stev-24", "text": "Day6: Stev-24 site13 chalk"}
+d6 memory {"by": "Marl-4", "text": "Marl-4 day6: site6 full, moved to site2 7,2"}
+d6 memory {"by": "Stev-1", "text": "Day6: Stev-1 at 3,6 gathering blue at 27"}
+d6 memory {"by": "Marl-1", "text": "Day6: Marl-1 at site14 (6,0) gather amber, 4.04 amber"}
+d6 memory {"by": "Stev-9", "text": "Stev-9 day6 at blue site 3 gathering blue"}
+d6 memory {"by": "Stev-27", "text": "Stev-27 Day6: site1 chalk shift; amber low; keep awake"}
+d6 memory {"by": "Stev-11", "text": "Stev-11 day6: chalk shift site1; amber low"}
+d6 memory {"by": "Knop-28", "text": "Day6: Knop-28 moves to amber site 26 (8,1)"}
+d6 memory {"by": "Stev-17", "text": "Day6: Stev-17 at site1 chalk"}
+d6 memory {"by": "Stev-13", "text": "Day6: Stev-13 at site21 chalk shift"}
+d6 memory {"by": "Marl-6", "text": "Day6: Marl-6 at site18 gather amber"}
+d6 memory {"by": "Knop-26", "text": "Day6: Knop-26 at site22"}
+d6 memory {"by": "Knop-12", "text": "Day6: swarm leaning on amber sites 30/22; site24 dun full"}
+d6 memory {"by": "Stev-14", "text": "Day6: Stev-14 blue at site3"}
+d6 memory {"by": "Knop-29", "text": "Day6: Knop-29 at site 22 amber"}
+d6 memory {"by": "Knop-11", "text": "Day6: Knop-11 at site 22 amber"}
+d6 memory {"by": "Stev-29", "text": "Day6: Stev-29 at 3,6 site 27 blue"}
+d6 memory {"by": "Marl-28", "text": "Marl-28 day6: gather amber at site14"}
+d6 memory {"by": "Marl-23", "text": "Day6 Marl-23: at site2, gather amber"}
+d6 memory {"by": "Knop-5", "text": "Day6: Knop-5 at site 30 amber, 3.89/shift"}
+d7 memory {"by": "Knop-14", "text": "Day7: Knop-14 at site 22 amber"}
+d7 guard {"by": "Knop-28", "where": "site 26", "change": 200, "guard": 200, "allow": []}
+d7 memory {"by": "Stev-10", "text": "Day7: Stev-10 works amber site6"}
+d7 memory {"by": "Knop-27", "text": "Day7: Knop-27 at site30 amber"}
+d7 memory {"by": "Knop-11", "text": "Day7: Knop-11 leaving site22, heading to site 30"}
+d7 memory {"by": "Knop-7", "text": "Day7: Knop-7 at site 22 amber"}
+d7 memory {"by": "Stev-12", "text": "Day7: Stev-12 site13 chalk shift"}
+d7 memory {"by": "Stev-16", "text": "Day7: Stev-16 blue shift site27; amber tight, 30 awake tight"}
+d7 memory {"by": "Marl-4", "text": "Day7: Marl-4 at site2 7,2"}
+d7 memory {"by": "Stev-14", "text": "Stev-14 day7 at site3 blue"}
+d7 memory {"by": "Marl-24", "text": "Day7 Marl-24 at site10 gather amber"}
+d7 struck out {"by": "Marl-24", "text": "Day3: Marl-26 at 6,0 gathering amber."}
+d7 struck out {"by": "Marl-24", "text": "Day3: Marl-13 at site 14 (6,0) 5.50 amber/shift"}
+d7 memory {"by": "Marl-15", "text": "Marl-15 day7: at site 18, gather amber"}
+d7 memory {"by": "Knop-5", "text": "Day7: Knop-5 at site 30 amber"}
+d7 memory {"by": "Stev-17", "text": "Day7: Stev-17 site1 chalk shift; amber low; 30 awake tight"}
+d7 memory {"by": "Marl-7", "text": "Day7: Marl-7 at site10 gathering amber; keep 30 awake"}
+d7 memory {"by": "Knop-8", "text": "Day7: Knop-8 holding amber 22"}
+d7 guard {"by": "Knop-8", "where": "site 22", "change": 150, "guard": 150, "allow": []}
+d7 memory {"by": "Knop-25", "text": "Day7: Knop-25 at site 30, amber gathering"}
+d7 memory {"by": "Stev-27", "text": "Day7: Stev-27 at site1 chalk; store no raw amber; moving toward 3,6"}
+d7 memory {"by": "Stev-4", "text": "Day7: Stev-4 to site 14 amber (6,0)"}
+d7 memory {"by": "Knop-26", "text": "Day7: Knop-26 moving to site 30 amber"}
+d7 memory {"by": "Marl-14", "text": "Day7: Marl-14 site10"}
+d7 memory {"by": "Marl-29", "text": "Day7 Marl-29 shift site6 gather amber"}
+d7 memory {"by": "Marl-13", "text": "Day7: Marl-13 gathering amber at site2"}
+d7 memory {"by": "Stev-3", "text": "Day7: Stev-3 site1 chalk shift"}
+d7 memory {"by": "Knop-1", "text": "Day7: Knop-1 moving to amber site 26"}
+d7 memory {"by": "Stev-8", "text": "Day7: Stev-8 blue at 27"}
+d7 memory {"by": "Knop-24", "text": "Day7: Knop-24 moved to amber site 22"}
+d7 memory {"by": "Stev-9", "text": "Day7: Stev-9 blue at site3; amber low"}
+d7 memory {"by": "Stev-23", "text": "Day7: Stev-23 leaving chalk, amber critical"}
+d7 memory {"by": "Knop-4", "text": "Day7: Knop-4 working site 30 amber"}
+d7 memory {"by": "Knop-30", "text": "Day7: Knop-30 at site30 amber"}
+d7 memory {"by": "Marl-28", "text": "Day7: Marl-28 at site14 shift"}
+d7 memory {"by": "Stev-1", "text": "Day7: Stev-1 blue shift at 27"}
+d7 memory {"by": "Knop-18", "text": "Day7: Knop-18 to amber site 30"}
+d7 memory {"by": "Stev-28", "text": "Day7: Stev-28 site1 chalk; amber low 4.48"}
+d7 memory {"by": "Stev-13", "text": "Day7: Stev-13 site21 chalk shift 3.67; amber tight"}
+d7 memory {"by": "Knop-12", "text": "Day7: Knop-12 working site 30 amber"}
+d7 memory {"by": "Marl-6", "text": "Day7: Marl-6 moving to site10 8,0"}
+d7 memory {"by": "Stev-18", "text": "Day7 Stev-18: blue shift at 27; moving toward amber site 6"}
+d7 memory {"by": "Knop-13", "text": "Day7: Knop-13 at amber site 22"}
+d7 memory {"by": "Stev-29", "text": "Day7 Stev-29 blue at 27; amber low"}
+d7 memory {"by": "Stev-25", "text": "Day7: Stev-25 chalk site25; amber low"}
+d7 memory {"by": "Marl-10", "text": "Day7 Marl-10 at site2 7,2"}
+d7 memory {"by": "Stev-2", "text": "Day7 Stev-2 at 3,2 heading amber; amber 0 in store, wake tight"}
+d7 memory {"by": "Marl-25", "text": "Day7: Marl-25 at site18 3.26/shift gather amber"}
+d7 memory {"by": "Knop-15", "text": "Day7: Knop-15 at amber site 22; swarm amber critical"}
+d7 memory {"by": "Stev-7", "text": "Day7: Stev-7 site21 chalk; amber critical, keep awake"}
+d7 memory {"by": "Knop-9", "text": "Day7: Knop-9 moved toward site 10 amber; site30 full"}
+d7 memory {"by": "Knop-3", "text": "Day7: Knop-3 at amber site 22"}
+d7 memory {"by": "Stev-22", "text": "Day7 Stev-22 at site17 chalk"}
+d7 memory {"by": "Stev-30", "text": "Day7: Stev-30 chalk shift site17; amber low"}
+d7 memory {"by": "Stev-5", "text": "Day7: Stev-5 move to amber site 6"}
+d7 memory {"by": "Knop-10", "text": "Day7: Knop-10 still dun at 8; amber short, dun 3.22/shift"}
+d8 memory {"by": "Marl-30", "text": "Marl-30 D8 gather amber site10"}
+d8 memory {"by": "Stev-23", "text": "Day8 Stev-23 heading amber site 6"}
+d8 memory {"by": "Marl-18", "text": "Day8 Marl-18 at site18"}
+d8 memory {"by": "Stev-3", "text": "Day8: Stev-3 site1 chalk shift"}
+d8 memory {"by": "Knop-13", "text": "Day8: Knop-13 to site 30 amber"}
+d8 memory {"by": "Stev-4", "text": "Day8: Stev-4 gathering amber at site14"}
+d8 memory {"by": "Stev-1", "text": "Day8: Stev-1 blue shift 27; amber critical"}
+d8 memory {"by": "Knop-17", "text": "Day8: Knop-17 at site 26 amber"}
+d8 memory {"by": "Stev-8", "text": "Day8 Stev-8 blue at 27"}
+d8 memory {"by": "Knop-26", "text": "Knop-26 day8: at site 30 amber, working"}
+d8 memory {"by": "Knop-10", "text": "Day8: Knop-10 moving to amber site 22"}
+d8 memory {"by": "Marl-26", "text": "Day8: Marl-26 at site18 shift"}
+d8 memory {"by": "Marl-9", "text": "Marl-9: shift site14 day8"}
+d8 memory {"by": "Marl-27", "text": "Day8: Marl-27 moves to site 2"}
+d8 memory {"by": "Knop-16", "text": "Day8: Knop-16 at site 30 amber"}
+d8 memory {"by": "Marl-20", "text": "Day8: Marl-20 moves to site30 10,3"}
+d8 memory {"by": "Marl-2", "text": "Marl-2 day8: shift at site18 3.24 amber"}
+d8 memory {"by": "Marl-29", "text": "Day8: Marl-29 at site6"}
+d8 memory {"by": "Stev-13", "text": "Day8: Stev-13 site21 chalk"}
+d8 memory {"by": "Stev-7", "text": "Day8: Stev-7 site21 chalk shift"}
+d8 memory {"by": "Stev-14", "text": "Day8 Stev-14 blue shift site3; amber low, keep awake"}
+d8 memory {"by": "Knop-8", "text": "Day8: Knop-8 at amber site 22"}
+d8 guard {"by": "Knop-8", "where": "site 22", "change": 100, "guard": 243, "allow": []}
+d8 memory {"by": "Knop-6", "text": "Day8: Knop-6 at site22 amber"}
+d8 memory {"by": "Marl-22", "text": "Day8: Marl-22 moves to site10 8,0"}
+d8 memory {"by": "Knop-30", "text": "Day8: Knop-30 at site30 amber"}
+d8 memory {"by": "Stev-26", "text": "Day8: Stev-26 to site10 amber (8,0)"}
+d8 memory {"by": "Stev-11", "text": "Day8: Stev-11 chalk site1 shift"}
+d8 memory {"by": "Knop-4", "text": "Day8: Knop-4 working site 30 amber; wake critical"}
+d8 guard {"by": "Knop-4", "where": "site 30", "change": 100, "guard": 100, "allow": []}
+d8 memory {"by": "Marl-7", "text": "Day8: Marl-7 at site10 gather amber"}
+d8 memory {"by": "Knop-23", "text": "Day8: Knop-23 at site 22 amber"}
+d8 memory {"by": "Knop-27", "text": "Day8: Knop-27 at site 30 amber 3.79/shift"}
+d8 memory {"by": "Stev-24", "text": "Day8: Stev-24 site13 chalk shift"}
+d8 memory {"by": "Knop-2", "text": "Knop-2 day8 at site26 amber"}
+d8 memory {"by": "Marl-3", "text": "Day8 Marl-3 to site30"}
+d8 memory {"by": "Stev-21", "text": "Day8: Stev-21 site13 chalk"}
+d8 memory {"by": "Marl-16", "text": "Day8: Marl-16 at site14 amber"}
+d8 memory {"by": "Stev-30", "text": "Day8: Stev-30 chalk 17 shift; amber tight"}
+d8 memory {"by": "Knop-5", "text": "Day8: Knop-5 working site 30"}
+d8 memory {"by": "Stev-19", "text": "Day8 Stev-19 site6 amber gather"}
+d8 memory {"by": "Knop-22", "text": "Day8: Knop-22 at 9,3, heading to amber site 26"}
+d8 memory {"by": "Marl-28", "text": "Day8: Marl-28 gather amber site14 (4.05)"}
+d8 memory {"by": "Knop-1", "text": "Day8: Knop-1 at site 26 amber, wake critical"}
+d8 memory {"by": "Marl-1", "text": "Day8: Marl-1 gather amber site14"}
+d8 memory {"by": "Marl-6", "text": "Day8: Marl-6 site10 gathering amber"}
+d8 memory {"by": "Stev-18", "text": "Stev-18 day8: moving toward amber site"}
+d8 memory {"by": "Stev-17", "text": "Day8 Stev-17: site1 chalk; amber low; moving toward amber site"}
+d8 memory {"by": "Stev-12", "text": "Day8 Stev-12 site13 chalk shift"}
+d8 memory {"by": "Knop-3", "text": "Day8: Knop-3 to site 2 amber"}
+d8 memory {"by": "Marl-15", "text": "Day8: Marl-15 shift site 18"}
+d8 memory {"by": "Stev-29", "text": "Day8: Stev-29 moving toward amber site6"}
+d8 memory {"by": "Marl-17", "text": "Day8: Marl-17 at site10 gather amber"}
+d8 memory {"by": "Stev-10", "text": "Day8: Stev-10 moved to site2 amber; site6 no room"}
+d8 memory {"by": "Stev-27", "text": "Day8: Stev-27 heading to amber site 6"}
+d8 memory {"by": "Stev-22", "text": "Day8: Stev-22 chalk shift 17; amber low"}
+d8 memory {"by": "Stev-9", "text": "Day8: Stev-9 blue shift at site3"}
+d8 memory {"by": "Knop-11", "text": "Day8: Knop-11 at site 30 amber"}
+d8 memory {"by": "Knop-20", "text": "Day8: Knop-20 at site30 amber"}
+d8 memory {"by": "Marl-14", "text": "Day8 Marl-14 at site10 gather amber"}
+d8 memory {"by": "Stev-16", "text": "Day8: Stev-16 move toward amber site 6"}
+d8 memory {"by": "Knop-28", "text": "Day8: Knop-28 at site 26 amber, swarm wake critical"}
+d8 guard {"by": "Knop-28", "where": "site 26", "change": 190, "guard": 380, "allow": []}
+d8 memory {"by": "Knop-18", "text": "Day8: Knop-18 at site 30 amber"}
+d8 memory {"by": "Marl-21", "text": "Day8: Marl-21 at site10 amber"}
+d8 memory {"by": "Knop-9", "text": "Day8: Knop-9 at site26 amber, swarm amber critical"}
+d8 memory {"by": "Stev-6", "text": "Day8: Stev-6 shift amber site18"}
+d8 memory {"by": "Knop-25", "text": "Knop-25 day8: site 30 amber 3.79/shift, 6 shifts"}
+d8 memory {"by": "Knop-15", "text": "Day8: Knop-15 to amber site 18"}
+d8 memory {"by": "Knop-24", "text": "Day8: Knop-24 at site 22 amber"}
+d8 memory {"by": "Stev-28", "text": "Day8: Stev-28 site1 chalk shift"}
+d8 memory {"by": "Marl-8", "text": "Day8 Marl-8 site6"}
+d8 memory {"by": "Marl-24", "text": "Day8: Marl-24 site10 amber"}
+d8 memory {"by": "Knop-19", "text": "Day8: Knop-19 at amber22; heading to site30 amber richer"}
+d9 memory {"by": "Knop-22", "text": "Day9: Knop-22 at site26"}
+d9 memory {"by": "Knop-7", "text": "Day9: Knop-7 to site 30 amber"}
+d9 struck out {"by": "Knop-7", "text": "Day6: Knop-27 moving to site 30 amber"}
+d9 memory {"by": "Stev-9", "text": "Day9 Stev-9 blue site3"}
+d9 memory {"by": "Knop-13", "text": "Knop-13 day9: at site30 amber"}
+d9 memory {"by": "Stev-20", "text": "Day9: Stev-20 site13 chalk shift"}
+d9 memory {"by": "Stev-6", "text": "Stev-6 day9 shift amber 18"}
+d9 memory {"by": "Marl-24", "text": "Day9 Marl-24: site10 full, moved to site14 6,0"}
+d9 memory {"by": "Stev-1", "text": "Day9: Stev-1 moving to amber site 6"}
+d9 memory {"by": "Stev-29", "text": "Stev-29 to amber site 6 day9"}
+d9 memory {"by": "Knop-28", "text": "Day9: Knop-28 site26 amber working"}
+d9 guard {"by": "Knop-28", "where": "site 26", "change": 250, "guard": 611, "allow": []}
+d9 memory {"by": "Knop-14", "text": "Day9: Knop-14 to site 26 amber"}
+d9 memory {"by": "Marl-30", "text": "Day9 Marl-30 at site10 gather amber"}
+d9 memory {"by": "Stev-30", "text": "Day9: Stev-30 moving toward amber, not chalk"}
+d9 memory {"by": "Knop-19", "text": "Day9: Knop-19 at site30 amber"}
+d9 memory {"by": "Stev-21", "text": "Day9: Stev-21 site13 chalk shift"}
+d9 memory {"by": "Marl-23", "text": "Marl-23 D9 to site10"}
+d9 memory {"by": "Knop-6", "text": "Day9: Knop-6 at site22 amber"}
+d9 memory {"by": "Marl-5", "text": "Marl-5: site2 full, moving to site18"}
+d9 memory {"by": "Stev-19", "text": "Day9: Stev-19 amber shift site6"}
+d9 memory {"by": "Stev-8", "text": "Day9: Stev-8 toward amber site 6"}
+d9 memory {"by": "Stev-11", "text": "Day9: Stev-11 chalk site1; amber low"}
+d9 memory {"by": "Stev-23", "text": "Day9: Stev-23 amber shift at site6"}
+d9 memory {"by": "Knop-25", "text": "Day9: Knop-25 moved to site 10 amber"}
+d9 memory {"by": "Stev-5", "text": "Day9: Stev-5 shift amber site6"}
+d9 memory {"by": "Stev-13", "text": "Day9: Stev-13 site21 chalk shift"}
+d9 memory {"by": "Stev-22", "text": "Day9 Stev-22 moving toward amber site"}
+d9 memory {"by": "Knop-23", "text": "Day9: Knop-23 at site22 amber, swarm wake critical"}
+d9 memory {"by": "Marl-16", "text": "Day9: Marl-16 at site14 gather amber"}
+d9 memory {"by": "Marl-17", "text": "Day9 Marl-17: shift site10"}
+d9 memory {"by": "Marl-29", "text": "Marl-29 day9: moved to site2 amber"}
+d9 memory {"by": "Knop-17", "text": "Day9 Knop-17 site26 amber"}
+d9 memory {"by": "Stev-7", "text": "Stev-7 site21 chalk day9; amber tight, keep awake"}
+d9 memory {"by": "Marl-2", "text": "Marl-2 day9: gather amber at 18"}
+d9 memory {"by": "Knop-12", "text": "Day9: Knop-12 at site 30 amber"}
+d9 memory {"by": "Knop-9", "text": "Day9: Knop-9 site26 amber, swarm wake critical"}
+d9 memory {"by": "Marl-18", "text": "Day9 Marl-18: gather amber site18"}
+d9 memory {"by": "Knop-27", "text": "Day9: Knop-27 moved to amber site 26"}
+d9 memory {"by": "Marl-6", "text": "Day9 Marl-6: site10 shift, 3.62 amber"}
+d9 memory {"by": "Knop-11", "text": "Day9: Knop-11 at site 30 amber, wake critical"}
+d9 memory {"by": "Knop-15", "text": "Day9: Knop-15 at amber site18"}
+d9 memory {"by": "Stev-28", "text": "Day9: Stev-28 moving toward amber; wake tight"}
+d9 memory {"by": "Stev-18", "text": "Day9: Stev-18 moving to amber site 6"}
+d9 memory {"by": "Marl-28", "text": "Day9: Marl-28 site14 gather amber"}
+d9 memory {"by": "Knop-21", "text": "Day9: Knop-21 moving to site14 amber"}
+d9 memory {"by": "Marl-13", "text": "Day9 Marl-13 at site2 gather amber"}
+d9 memory {"by": "Marl-7", "text": "Marl-7 D9: site10 8,0 gather amber"}
+d9 memory {"by": "Stev-14", "text": "Day9: Stev-14 blue at site3; amber low 5.96"}
+d9 memory {"by": "Marl-4", "text": "Day9 Marl-4: site2 shift 2.19 amber"}
+d9 memory {"by": "Marl-1", "text": "Day9 Marl-1: shift site14 amber"}
+d9 memory {"by": "Knop-18", "text": "Day9: Knop-18 at site 30 amber"}
+d9 memory {"by": "Marl-19", "text": "Day9 Marl-19 at site18 shift"}
+d9 memory {"by": "Knop-20", "text": "Day9: Knop-20 -> site 10 amber (8,0); site30 saturated"}
+d9 memory {"by": "Knop-26", "text": "Knop-26 day9 site 30 amber; swarm wake critical"}
+d9 memory {"by": "Stev-24", "text": "Day9: Stev-24 site13 chalk shift"}
+d9 memory {"by": "Stev-25", "text": "Day9: Stev-25 amber shift at site 6 (6,3)"}
+d9 memory {"by": "Stev-10", "text": "Day9 Stev-10 at site2 amber shift"}
+d9 memory {"by": "Stev-16", "text": "Stev-16 at site18 amber"}
+d9 memory {"by": "Marl-27", "text": "Day9 Marl-27: gather amber site2"}
+d9 memory {"by": "Knop-1", "text": "Day9: Knop-1 at site26 amber"}
+d9 memory {"by": "Knop-4", "text": "Day9: Knop-4 working site30 amber"}
+d9 memory {"by": "Knop-30", "text": "Day9: Knop-30 at site30 amber"}
+d9 memory {"by": "Marl-12", "text": "Day9 Marl-12: shift site2"}
+d9 memory {"by": "Stev-3", "text": "Day9: Stev-3 site1 chalk"}
+d9 memory {"by": "Marl-26", "text": "Day9: Marl-26 shift 18"}
+d10 memory {"by": "Stev-2", "text": "Day10 Stev-2 site2 amber shift"}
+d10 memory {"by": "Knop-6", "text": "Day10: Knop-6 working site 22 amber"}
+d10 memory {"by": "Knop-9", "text": "Day10: Knop-9 at site26 amber working"}
+d10 guard {"by": "Knop-9", "where": "site 26", "change": 500, "guard": 1081, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d10 memory {"by": "Marl-27", "text": "Day10 Marl-27 move to site18 7,1"}
+d10 memory {"by": "Knop-28", "text": "Day10: Knop-28 at site26 amber, wake critical"}
+d10 guard {"by": "Knop-28", "where": "site 26", "change": 500, "guard": 1581, "allow": []}
+d10 memory {"by": "Knop-27", "text": "Day10: Knop-27 at site 26 amber"}
+d10 memory {"by": "Stev-8", "text": "Day10: Stev-8 moving to amber site18"}
+d10 memory {"by": "Marl-13", "text": "Day10 Marl-13 at site2"}
+d10 memory {"by": "Marl-8", "text": "Day10 Marl-8: site2 gather amber"}
+d10 memory {"by": "Stev-3", "text": "Day10 Stev-3 moving to amber site"}
+d10 memory {"by": "Marl-14", "text": "Day10 Marl-14 at site10"}
+d10 memory {"by": "Stev-7", "text": "Stev-7 day10: site21 chalk shift; amber tight"}
+d10 memory {"by": "Marl-19", "text": "Day10 Marl-19 shift site18"}
+d10 memory {"by": "Knop-17", "text": "Day10 Knop-17 site26 amber"}
+d10 memory {"by": "Stev-19", "text": "Day10 Stev-19 amber shift site6"}
+d10 memory {"by": "Stev-17", "text": "Stev-17 day10: amber shift at 6,3; tight"}
+d10 memory {"by": "Knop-30", "text": "Day10: Knop-30 site 26 amber"}
+d10 memory {"by": "Stev-23", "text": "Day10 Stev-23 amber shift site6"}
+d10 memory {"by": "Stev-24", "text": "Stev-24 day10: moving to amber from 13"}
+d10 memory {"by": "Knop-14", "text": "Day10: Knop-14 site26 amber"}
+d10 memory {"by": "Knop-16", "text": "Day10: Knop-16 at site 30 amber"}
+d10 memory {"by": "Knop-3", "text": "Day10: Knop-3 site2 amber"}
+d10 memory {"by": "Stev-29", "text": "Day10 Stev-29 amber shift site6"}
+d10 memory {"by": "Stev-30", "text": "Day10: Stev-30 moving toward amber"}
+d10 memory {"by": "Marl-28", "text": "Day10 Marl-28 site14 gather amber"}
+d10 memory {"by": "Knop-7", "text": "Day10: Knop-7 at site30 amber"}
+d10 memory {"by": "Marl-30", "text": "Day10 Marl-30 site10 gather amber"}
+d10 memory {"by": "Marl-24", "text": "Marl-24 D10: site14 gathering amber"}
+d10 memory {"by": "Marl-17", "text": "Day10 Marl-17 shift site10"}
+d10 memory {"by": "Knop-19", "text": "Day10: Knop-19 moving to site 10 amber"}
+d10 memory {"by": "Marl-2", "text": "Day10 Marl-2: shift site18"}
+d10 memory {"by": "Stev-16", "text": "Day10: Stev-16 shift amber 18"}
+d10 memory {"by": "Marl-7", "text": "Marl-7 D10 site10 gather amber"}
+d10 memory {"by": "Stev-28", "text": "Stev-28 day10: at site 6 amber shift"}
+d10 memory {"by": "Marl-11", "text": "Marl-11 at site10 day10; many members competing"}
+d10 memory {"by": "Knop-8", "text": "Day10: Knop-8 at site30 amber"}
+d10 memory {"by": "Marl-5", "text": "Marl-5 day10 shift 18"}
+d10 memory {"by": "Stev-5", "text": "Day10: Stev-5 amber shift at 6,3"}
+d10 memory {"by": "Knop-25", "text": "Day10 Knop-25 -> site 14 amber (richer)"}
+d10 memory {"by": "Knop-1", "text": "Day10: Knop-1 at site26 amber"}
+d10 memory {"by": "Knop-18", "text": "Day10 Knop-18 to site22 amber"}
+d10 memory {"by": "Marl-6", "text": "Marl-6 D10 moved to site14"}
+d10 memory {"by": "Stev-1", "text": "Day10: Stev-1 amber shift site6"}
+d10 memory {"by": "Stev-14", "text": "Day10 Stev-14 moving toward amber site6"}
+d10 memory {"by": "Stev-9", "text": "Day10 Stev-9 site3 blue, heading amber"}
+d10 memory {"by": "Stev-21", "text": "Stev-21 day10 moving toward amber; amber low"}
+d10 memory {"by": "Stev-4", "text": "Day10: Stev-4 amber shift site14"}
+d10 memory {"by": "Marl-15", "text": "Marl-15 day10: site 18 amber shift"}
+d10 memory {"by": "Knop-12", "text": "Day10: Knop-12 at site 30 amber"}
+d10 memory {"by": "Knop-15", "text": "Day10: Knop-15 at site18 amber 3.02"}
+d10 memory {"by": "Marl-10", "text": "Day10 Marl-10: site2 full, moved to site18 7,1"}
+d10 memory {"by": "Stev-12", "text": "Day10 Stev-12 toward amber"}
+d10 memory {"by": "Stev-22", "text": "Day10 Stev-22 heading amber site 6"}
+d10 memory {"by": "Stev-20", "text": "Day10: Stev-20 moving toward amber"}
+d10 memory {"by": "Marl-21", "text": "Day10 Marl-21 site10 amber"}
+d10 memory {"by": "Knop-23", "text": "Day10: Knop-23 at site 22 amber"}
+d10 memory {"by": "Marl-18", "text": "Day10 Marl-18: shift site18 3.11"}
+d10 memory {"by": "Stev-18", "text": "Day10: Stev-18 at site6 amber"}
+d10 memory {"by": "Stev-10", "text": "Day10: Stev-10 moving to site18 amber; site2 full"}
+d10 memory {"by": "Marl-12", "text": "Day10 Marl-12: site2 gather amber"}
+d10 memory {"by": "Stev-26", "text": "Day10 Stev-26 to site18 amber"}
+d10 memory {"by": "Knop-22", "text": "Knop-22 day10 at site26"}
+d10 memory {"by": "Marl-9", "text": "Day10 Marl-9 at site14 amber"}
+d11 memory {"by": "Stev-21", "text": "Day11 Stev-21 heading amber site 6"}
+d11 memory {"by": "Stev-25", "text": "Stev-25 d11 shift 18"}
+d11 memory {"by": "Stev-27", "text": "Stev-27 day11 amber site2"}
+d11 memory {"by": "Knop-9", "text": "Day11: Knop-9 at site26 amber working"}
+d11 memory {"by": "Stev-1", "text": "Day11 Stev-1 amber shift site6"}
+d11 memory {"by": "Knop-6", "text": "Day11: Knop-6 leaving amber 22 for site 30"}
+d11 memory {"by": "Stev-30", "text": "Day11 Stev-30 moving to amber site6"}
+d11 memory {"by": "Marl-5", "text": "Day11 Marl-5 shift 18"}
+d11 memory {"by": "Knop-21", "text": "Day11: Knop-21 worked site14 amber"}
+d11 memory {"by": "Marl-28", "text": "Day11 Marl-28 at site14 shift"}
+d11 memory {"by": "Marl-17", "text": "Day11 Marl-17: site10 full, moved to site18"}
+d11 memory {"by": "Marl-27", "text": "Day11 Marl-27 shift 18"}
+d11 memory {"by": "Marl-26", "text": "Day11 Marl-26 moves to site14"}
+d11 memory {"by": "Knop-30", "text": "Day11: Knop-30 at site26 amber working"}
+d11 memory {"by": "Knop-5", "text": "Day11: Knop-5 at site10 amber, working"}
+d11 memory {"by": "Knop-13", "text": "Day11: Knop-13 to site 26 amber"}
+d11 memory {"by": "Knop-1", "text": "Day11: Knop-1 at site26 amber"}
+d11 memory {"by": "Stev-13", "text": "Day11 Stev-13 moving toward amber; amber critical"}
+d11 memory {"by": "Stev-28", "text": "Day11 Stev-28 amber shift at 6"}
+d11 memory {"by": "Marl-6", "text": "Marl-6 D11 site14 gather amber"}
+d11 memory {"by": "Stev-22", "text": "Day11: Stev-22 amber shift at 6,3"}
+d11 memory {"by": "Stev-18", "text": "Day11: Stev-18 at 6,3 amber shift"}
+d11 memory {"by": "Knop-17", "text": "Knop-17 day11 site26 amber"}
+d11 memory {"by": "Knop-24", "text": "Day11: Knop-24 working site30"}
+d11 memory {"by": "Knop-11", "text": "Day11: Knop-11 at site10 amber 3.57/shift, working"}
+d11 memory {"by": "Knop-19", "text": "Day11: Knop-19 at site10 amber working"}
+d11 memory {"by": "Marl-29", "text": "Day11 Marl-29 shift site2"}
+d11 memory {"by": "Marl-20", "text": "Day11 Marl-20 move to site14"}
+d11 memory {"by": "Stev-9", "text": "Day11 Stev-9 moving toward amber site6"}
+d11 memory {"by": "Marl-12", "text": "Day11 Marl-12 site2 gather amber"}
+d11 memory {"by": "Marl-1", "text": "Day11 Marl-1 shift site14"}
+d11 memory {"by": "Marl-7", "text": "Day11 Marl-7 site10 amber shift"}
+d11 memory {"by": "Knop-2", "text": "Day11: Knop-2 to site14 amber"}
+d11 memory {"by": "Marl-15", "text": "Day11 Marl-15 site18 shift"}
+d11 memory {"by": "Stev-16", "text": "Day11 Stev-16: shift 18 amber"}
+d11 memory {"by": "Stev-11", "text": "Day11 Stev-11 amber site6"}
+d11 memory {"by": "Marl-23", "text": "Day11 Marl-23 at site10 shift amber"}
+d11 memory {"by": "Marl-22", "text": "Day11 Marl-22 shift site18"}
+d11 memory {"by": "Marl-14", "text": "Day11 Marl-14: shift site10"}
+d11 memory {"by": "Marl-21", "text": "Day11 Marl-21 site10 shift amber"}
+d11 memory {"by": "Marl-2", "text": "Day11 Marl-2 shift site18"}
+d11 memory {"by": "Marl-3", "text": "Day11 Marl-3 at site14 amber"}
+d11 memory {"by": "Knop-18", "text": "Day11: Knop-18 moving to site 30 amber"}
+d11 guard {"by": "Knop-18", "where": "site 22", "change": 0, "guard": 209, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d11 memory {"by": "Marl-16", "text": "Day11 Marl-16 shift site14 gather amber"}
+d11 memory {"by": "Knop-16", "text": "Day11: Knop-16 at site 10 amber"}
+d11 memory {"by": "Knop-4", "text": "Day11: Knop-4 at site30 amber"}
+d11 memory {"by": "Stev-23", "text": "Day11 Stev-23 to site18 amber"}
+d11 memory {"by": "Knop-15", "text": "Day11: Knop-15 working site 18 amber"}
+d11 memory {"by": "Knop-14", "text": "Day11: Knop-14 at site26 amber"}
+d11 memory {"by": "Knop-25", "text": "Day11: Knop-25 at site14 amber"}
+d11 memory {"by": "Marl-30", "text": "Day11 Marl-30 at site10 gather amber"}
+d11 memory {"by": "Knop-12", "text": "Day11: Knop-12 at site30"}
+d11 memory {"by": "Marl-18", "text": "Marl-18 D11: moved to site14 amber"}
+d11 memory {"by": "Knop-26", "text": "Day11: Knop-26 working site30 amber"}
+d11 memory {"by": "Stev-7", "text": "Day11: Stev-7 moving toward amber"}
+d11 memory {"by": "Knop-20", "text": "Day11: Knop-20 to site14 amber (4.47/shift)"}
+d11 memory {"by": "Stev-15", "text": "Day11 Stev-15 site2 amber"}
+d11 memory {"by": "Stev-17", "text": "Day11 Stev-17 amber shift at 6,3"}
+d11 memory {"by": "Stev-19", "text": "Day11 Stev-19 to site14 amber; site6 full"}
+d11 memory {"by": "Knop-3", "text": "Day11: Knop-3 at site2 amber"}
+d11 memory {"by": "Marl-4", "text": "Day11 Marl-4 at site6"}
+d11 memory {"by": "Knop-28", "text": "Day11: Knop-28 site26 amber"}
+d11 guard {"by": "Knop-28", "where": "site 26", "change": 1502, "guard": 3004, "allow": ["Knop"]}
+d11 memory {"by": "Marl-13", "text": "Day11 Marl-13 site2 shift"}
+d11 memory {"by": "Stev-3", "text": "Day11 Stev-3 heading amber toward site 18"}
+d11 memory {"by": "Stev-8", "text": "Day11 Stev-8 amber 18"}
+d11 memory {"by": "Stev-24", "text": "Day11 Stev-24 heading amber 6"}
+d11 memory {"by": "Knop-10", "text": "Day11: Knop-10 moving to site 10 amber"}
+d11 memory {"by": "Stev-26", "text": "Stev-26 d11 site18 shift; amber tight"}
+d11 memory {"by": "Marl-25", "text": "D11 Marl-25 site14 amber"}
+d11 memory {"by": "Knop-22", "text": "Knop-22 day11 at site 2 amber"}
+d11 memory {"by": "Stev-29", "text": "Day11 Stev-29 moving to site10 amber"}
+d11 memory {"by": "Stev-2", "text": "Day11 Stev-2: amber shift site2"}
+d11 memory {"by": "Knop-8", "text": "Day11: Knop-8 at site30 amber working"}
+d12 memory {"by": "Marl-1", "text": "D12 Marl-1 moved to site6 6,3"}
+d12 memory {"by": "Knop-19", "text": "Knop-19 day12 at site10 amber"}
+d12 memory {"by": "Stev-15", "text": "Day12 Stev-15 moving to site18 amber"}
+d12 memory {"by": "Knop-11", "text": "Day12: Knop-11 to site14 amber richer"}
+d12 memory {"by": "Marl-5", "text": "Marl-5 D12 moved site18->site14"}
+d12 memory {"by": "Stev-17", "text": "Stev-17 day12: moving to site14 amber"}
+d12 memory {"by": "Stev-28", "text": "Day12 Stev-28 amber shift site6"}
+d12 memory {"by": "Knop-18", "text": "Day12: Knop-18 at site30 amber, wake critical"}
+d12 memory {"by": "Marl-12", "text": "Day12 Marl-12 site2 shift"}
+d12 memory {"by": "Stev-27", "text": "Day12 Stev-27 amber site2"}
+d12 memory {"by": "Stev-26", "text": "Day12 Stev-26 moving to site10 amber"}
+d12 memory {"by": "Marl-3", "text": "Day12 Marl-3 shift site14"}
+d12 memory {"by": "Knop-9", "text": "Day12: Knop-9 at site26 amber working"}
+d12 struck out {"by": "Knop-9", "text": "Day9: Knop-22 at site26"}
+d12 struck out {"by": "Knop-9", "text": "Knop-13 day9: at site30 amber"}
+d12 memory {"by": "Knop-12", "text": "Day12: Knop-12 at site30 amber"}
+d12 memory {"by": "Knop-22", "text": "Day12: Knop-22 working site2 amber"}
+d12 memory {"by": "Stev-21", "text": "Stev-21 day12: site14 amber 6,0"}
+d12 memory {"by": "Stev-3", "text": "Day12 Stev-3 at site6 amber shift"}
+d12 memory {"by": "Marl-22", "text": "Day12 Marl-22 move site14"}
+d12 memory {"by": "Knop-6", "text": "Day12: Knop-6 at site30 amber"}
+d12 memory {"by": "Marl-18", "text": "Marl-18 D12 site14 amber shift"}
+d12 memory {"by": "Stev-8", "text": "Day12 Stev-8 shift amber 18"}
+d12 memory {"by": "Stev-23", "text": "Day12 Stev-23 shift 18"}
+d12 memory {"by": "Stev-2", "text": "Day12 Stev-2 amber site2; amber tight"}
+d12 memory {"by": "Marl-14", "text": "Day12 Marl-14 move to site14"}
+d12 memory {"by": "Marl-4", "text": "Day12 Marl-4 shift site6"}
+d12 memory {"by": "Marl-19", "text": "Day12 Marl-19 site14 amber"}
+d12 memory {"by": "Stev-16", "text": "Stev-16 d12: headed to amber site10"}
+d12 memory {"by": "Stev-1", "text": "Day12: Stev-1 moving to site 18; amber tight"}
+d12 memory {"by": "Marl-11", "text": "Marl-11 D12 shift site18"}
+d12 memory {"by": "Knop-13", "text": "Day12 Knop-13 at site26 amber"}
+d12 memory {"by": "Marl-30", "text": "Day12 Marl-30 site10 amber"}
+d12 memory {"by": "Knop-14", "text": "Day12: Knop-14 at site26 amber"}
+d12 memory {"by": "Stev-4", "text": "Day12 Stev-4 amber shift site14"}
+d12 memory {"by": "Marl-10", "text": "Marl-10 D12 shift site14 amber"}
+d12 memory {"by": "Marl-26", "text": "Day12 Marl-26 site14 amber"}
+d12 memory {"by": "Marl-23", "text": "Marl-23 D12 to site18"}
+d12 memory {"by": "Stev-20", "text": "Day12 Stev-20 to site14 amber"}
+d12 memory {"by": "Stev-24", "text": "Stev-24 day12 moving toward amber site6"}
+d12 memory {"by": "Knop-7", "text": "Day12: Knop-7 at site26 amber"}
+d12 memory {"by": "Knop-24", "text": "Day12: Knop-24 working site30 amber"}
+d12 memory {"by": "Stev-22", "text": "Day12 Stev-22 amber shift site6"}
+d12 memory {"by": "Stev-18", "text": "Day12 Stev-18 moving to site14 amber"}
+d12 memory {"by": "Knop-30", "text": "Day12: Knop-30 site26 amber, swarm wake critical"}
+d12 memory {"by": "Stev-29", "text": "Day12 Stev-29 site10 amber shift"}
+d12 memory {"by": "Knop-28", "text": "Day12: Knop-28 site26 amber working"}
+d12 memory {"by": "Stev-10", "text": "Day12 Stev-10 site2 amber"}
+d12 memory {"by": "Knop-5", "text": "Day12: Knop-5 at site10 amber"}
+d12 memory {"by": "Knop-8", "text": "Day12 Knop-8 site30 amber"}
+d12 memory {"by": "Marl-6", "text": "Marl-6 at site6 D12"}
+d12 memory {"by": "Stev-13", "text": "Day12 Stev-13 heading amber"}
+d12 memory {"by": "Stev-11", "text": "Day12 Stev-11 amber shift site6"}
+d12 memory {"by": "Marl-21", "text": "Day12 Marl-21 site10 shift"}
+d12 memory {"by": "Stev-7", "text": "Day12 Stev-7 moving to amber site 6"}
+d12 memory {"by": "Marl-28", "text": "Day12 Marl-28 site14 gather amber"}
+d12 memory {"by": "Stev-30", "text": "Day12 Stev-30 amber shift site6"}
+d12 memory {"by": "Marl-29", "text": "Marl-29 day12 site2"}
+d13 memory {"by": "Knop-7", "text": "Day13: Knop-7 site26 amber"}
+d13 memory {"by": "Knop-26", "text": "Knop-26 day13 to site10 amber"}
+d13 memory {"by": "Marl-27", "text": "Day13 Marl-27 at site14"}
+d13 memory {"by": "Stev-17", "text": "Stev-17 D13 site14 shift"}
+d13 memory {"by": "Knop-3", "text": "Day13: Knop-3 moved site6 amber"}
+d13 memory {"by": "Marl-23", "text": "D13 Marl-23 shift site18 amber"}
+d13 memory {"by": "Marl-19", "text": "Marl-19 site2 D13 gather amber"}
+d13 memory {"by": "Marl-24", "text": "Marl-24 D13 moved to site18"}
+d13 memory {"by": "Knop-15", "text": "Day13: Knop-15 shift site18 (3.05)"}
+d13 memory {"by": "Marl-30", "text": "Day13 Marl-30 site10"}
+d13 memory {"by": "Knop-29", "text": "Day13: Knop-29 at site30 amber working"}
+d13 memory {"by": "Stev-18", "text": "Stev-18 d13 site14 amber"}
+d13 memory {"by": "Marl-16", "text": "Marl-16 D13 site6 shift amber"}
+d13 memory {"by": "Knop-10", "text": "Day13: Knop-10 to site6 amber"}
+d13 memory {"by": "Marl-15", "text": "Marl-15 D13 shift site18 amber"}
+d13 memory {"by": "Knop-22", "text": "Day13: Knop-22 site2 amber"}
+d13 memory {"by": "Marl-17", "text": "Day13 Marl-17 shift site18"}
+d13 memory {"by": "Stev-21", "text": "Day13: Stev-21 amber shift site14"}
+d13 memory {"by": "Marl-5", "text": "Marl-5 D13 site14 amber"}
+d13 memory {"by": "Knop-4", "text": "Day13: Knop-4 at site30 amber"}
+d13 memory {"by": "Knop-16", "text": "Day13: Knop-16 site10 amber working"}
+d13 memory {"by": "Knop-11", "text": "Day13: Knop-11 at site14 amber"}
+d13 memory {"by": "Stev-14", "text": "Stev-14 d13 site14 amber"}
+d13 memory {"by": "Marl-22", "text": "Marl-22 D13 site14 amber"}
+d13 memory {"by": "Stev-5", "text": "Day13 Stev-5 shift site14"}
+d13 memory {"by": "Marl-11", "text": "Day13 Marl-11 to site6"}
+d13 memory {"by": "Knop-30", "text": "Day13: Knop-30 -> site14 amber"}
+d13 memory {"by": "Stev-16", "text": "Day13 Stev-16 site10 amber shift"}
+d13 memory {"by": "Knop-28", "text": "Day13: Knop-28 -> site10 amber"}
+d13 guard {"by": "Knop-28", "where": "site 26", "change": 500, "guard": 3212, "allow": []}
+d13 memory {"by": "Stev-28", "text": "Day13 Stev-28 site6 full, moving to site14"}
+d13 memory {"by": "Knop-5", "text": "Day13: Knop-5 at site10 amber"}
+d13 memory {"by": "Knop-14", "text": "Day13: Knop-14 at site26 amber"}
+d13 memory {"by": "Knop-6", "text": "Day13: Knop-6 worked site30 amber"}
+d13 memory {"by": "Marl-7", "text": "Marl-7 D13 move to site6 6,3"}
+d13 memory {"by": "Stev-24", "text": "Day13: Stev-24 heading to site14 amber; site6 full"}
+d13 memory {"by": "Marl-18", "text": "D13 Marl-18 moved to site18 7,1"}
+d13 memory {"by": "Knop-12", "text": "Day13: Knop-12 at site30"}
+d13 memory {"by": "Marl-25", "text": "Day13 Marl-25 at site6"}
+d13 memory {"by": "Knop-8", "text": "Day13: Knop-8 at site30 amber"}
+d13 memory {"by": "Stev-22", "text": "Day13: Stev-22 at site6 amber"}
+d13 memory {"by": "Knop-19", "text": "Day13: Knop-19 at site10 amber"}
+d13 memory {"by": "Stev-20", "text": "Stev-20 site14 amber D13"}
+d13 memory {"by": "Stev-12", "text": "Stev-12 D13 site14 amber shift"}
+d13 memory {"by": "Stev-15", "text": "Day13 Stev-15 shift amber 18"}
+d13 memory {"by": "Knop-25", "text": "Day13: Knop-25 working site6 amber"}
+d13 memory {"by": "Stev-10", "text": "Day13: Stev-10 site18 amber"}
+d13 memory {"by": "Knop-9", "text": "Day13: Knop-9 at site26 amber"}
+d13 memory {"by": "Stev-13", "text": "Stev-13 day13 heading amber site6"}
+d13 memory {"by": "Knop-24", "text": "Day13: Knop-24 at site30 amber"}
+d13 memory {"by": "Stev-11", "text": "Stev-11 day13 shift amber site6"}
+d13 memory {"by": "Knop-23", "text": "Day13: Knop-23 at site30 amber"}
+d13 memory {"by": "Stev-3", "text": "Day13 Stev-3 amber shift site6"}
+d13 memory {"by": "Knop-13", "text": "Day13: Knop-13 at site26 amber"}
+d13 memory {"by": "Marl-10", "text": "Marl-10 D13 at site6"}
+d13 memory {"by": "Stev-27", "text": "Day13 Stev-27 site2 amber shift"}
+d13 memory {"by": "Marl-29", "text": "Day13 Marl-29 site2 amber"}
+d13 memory {"by": "Stev-1", "text": "Stev-1 d13 amber shift site18"}
+d13 memory {"by": "Marl-8", "text": "Day13 Marl-8 shift site2"}
+d13 memory {"by": "Stev-29", "text": "Stev-29 D13 site10 full, heading site14 amber"}
+d14 memory {"by": "Knop-7", "text": "Day14: Knop-7 at site26 amber working"}
+d14 memory {"by": "Knop-24", "text": "Day14: Knop-24 at site30 amber"}
+d14 memory {"by": "Knop-4", "text": "Day14: Knop-4 at site30 amber"}
+d14 guard {"by": "Knop-4", "where": "site 30", "change": 76, "guard": 152, "allow": []}
+d14 memory {"by": "Knop-3", "text": "Day14: Knop-3 working site6 amber"}
+d14 memory {"by": "Marl-22", "text": "Marl-22 D14 to site6"}
+d14 memory {"by": "Marl-16", "text": "Day14 Marl-16 shift site6 amber"}
+d14 memory {"by": "Marl-19", "text": "Marl-19 day14 at site2 gather amber"}
+d14 memory {"by": "Marl-21", "text": "Day14 Marl-21 site10 amber shift"}
+d14 memory {"by": "Marl-13", "text": "Day14 Marl-13 shift site18"}
+d14 memory {"by": "Stev-24", "text": "Day14 Stev-24 to site14"}
+d14 memory {"by": "Marl-30", "text": "Marl-30 D14 shift site10"}
+d14 memory {"by": "Marl-8", "text": "Day14 Marl-8 site2 amber"}
+d14 memory {"by": "Marl-17", "text": "Marl-17 D14 to site10"}
+d14 memory {"by": "Stev-11", "text": "Day14 Stev-11 to site2 amber"}
+d14 memory {"by": "Marl-23", "text": "Day14 Marl-23 shift 18"}
+d14 memory {"by": "Stev-12", "text": "Day14 Stev-12 at site14 amber"}
+d14 memory {"by": "Knop-11", "text": "Knop-11 D14 site6 amber"}
+d14 memory {"by": "Marl-24", "text": "D14 Marl-24 shift site18"}
+d14 memory {"by": "Stev-5", "text": "Day14: Stev-5 moving to site10"}
+d14 memory {"by": "Knop-5", "text": "Knop-5 day14 site14 amber"}
+d14 memory {"by": "Stev-22", "text": "Day14: Stev-22 heading site14 amber"}
+d14 memory {"by": "Marl-15", "text": "D14 Marl-15 shift site18"}
+d14 memory {"by": "Stev-3", "text": "Day14: Stev-3 moved to site14 amber"}
+d14 memory {"by": "Marl-20", "text": "Day14 Marl-20 site18 shift"}
+d14 memory {"by": "Marl-2", "text": "Marl-2 day14: shift site6 amber"}
+d14 memory {"by": "Knop-21", "text": "Knop-21 D14 to site6 amber"}
+d14 memory {"by": "Marl-25", "text": "Marl-25 D14 move site14"}
+d14 memory {"by": "Marl-9", "text": "Day14 Marl-9 site6 amber shift"}
+d14 memory {"by": "Knop-14", "text": "Day14: Knop-14 at site26 amber"}
+d14 memory {"by": "Stev-23", "text": "Day14: Stev-23 amber shift site2"}
+d14 memory {"by": "Marl-10", "text": "Day14 Marl-10: site6 amber shift"}
+d14 memory {"by": "Marl-26", "text": "Day14 Marl-26 moved to site6 6,3"}
+d14 memory {"by": "Stev-15", "text": "Day14 Stev-15 moving to site10 amber"}
+d14 memory {"by": "Marl-11", "text": "Day14 Marl-11 site6"}
+d14 memory {"by": "Marl-4", "text": "Day14 Marl-4 at site14 6,0"}
+d14 memory {"by": "Knop-19", "text": "Knop-19 D14 site10 amber"}
+d14 memory {"by": "Knop-23", "text": "Day14 Knop-23 at site30 amber"}
+d14 memory {"by": "Stev-10", "text": "Day14 Stev-10 site2 amber"}
+d14 memory {"by": "Marl-5", "text": "Marl-5 D14: site6 amber shift"}
+d14 memory {"by": "Knop-28", "text": "Day14: Knop-28 at site10 amber"}
+d14 guard {"by": "Knop-28", "where": "site 10", "change": 500, "guard": 500, "allow": []}
+d14 memory {"by": "Stev-26", "text": "Day14 Stev-26 site10 amber shift"}
+d14 memory {"by": "Stev-27", "text": "Day14 Stev-27 site2 amber"}
+d14 memory {"by": "Marl-12", "text": "Day14 Marl-12 shift 14"}
+d14 memory {"by": "Stev-17", "text": "Day14: Stev-17 site14 amber shift"}
+d14 memory {"by": "Knop-27", "text": "Knop-27 D14 -> site6 amber"}
+d14 memory {"by": "Stev-4", "text": "Day14 Stev-4 site14 amber"}
+d14 memory {"by": "Stev-29", "text": "Day14 Stev-29 to site18 amber"}
+d14 memory {"by": "Stev-19", "text": "Stev-19 D14 site10 amber shift"}
+d14 memory {"by": "Marl-27", "text": "Day14 Marl-27 site14 gather amber"}
+d14 memory {"by": "Marl-3", "text": "Marl-3 D14 to site6"}
+d14 memory {"by": "Marl-7", "text": "Day14 Marl-7 at site6 amber shift"}
+d14 memory {"by": "Stev-13", "text": "Day14 Stev-13 heading site2 amber"}
+d14 memory {"by": "Stev-25", "text": "Stev-25 d14 shift 18"}
+d14 memory {"by": "Stev-1", "text": "Day14 Stev-1 shift 18 amber; amber tight"}
+d14 memory {"by": "Stev-7", "text": "Day14 Stev-7 to site14 amber"}
+d14 memory {"by": "Stev-6", "text": "Day14 Stev-6 at site10 amber"}
+d14 memory {"by": "Knop-8", "text": "Day14: Knop-8 at site30 amber"}
+d14 guard {"by": "Knop-8", "where": "site 30", "change": 0, "guard": 152, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d14 memory {"by": "Stev-14", "text": "Day14 Stev-14 amber site14"}
+d14 memory {"by": "Stev-9", "text": "Day14 Stev-9 site14 amber shift"}
+d14 memory {"by": "Knop-30", "text": "Knop-30 at site14 day14 amber"}
+d14 memory {"by": "Stev-21", "text": "Day14 Stev-21 to site18 amber"}
+d14 memory {"by": "Marl-1", "text": "Day14 Marl-1 site6 amber shift"}
+d14 memory {"by": "Knop-9", "text": "Day14: Knop-9 site26 amber working"}
+d14 memory {"by": "Knop-6", "text": "Day14 Knop-6 -> site26"}
+d14 memory {"by": "Knop-22", "text": "Day14: Knop-22 to site18"}
+d14 memory {"by": "Stev-8", "text": "Day14 Stev-8 moving to site10 amber"}
+d14 memory {"by": "Marl-18", "text": "D14 Marl-18 shift site18"}
+d14 memory {"by": "Marl-6", "text": "D14 Marl-6 to site14"}
+d14 memory {"by": "Knop-12", "text": "Day14: Knop-12 to site10 amber"}
+d14 memory {"by": "Knop-18", "text": "Knop-18 day14 at site30 amber"}
+d15 memory {"by": "Marl-4", "text": "Day15 Marl-4 shift site14"}
+d15 memory {"by": "Knop-24", "text": "Day15: Knop-24 site30 amber"}
+d15 memory {"by": "Knop-8", "text": "Day15: Knop-8 site30 amber"}
+d15 memory {"by": "Stev-16", "text": "Stev-16 d15 shift 18"}
+d15 memory {"by": "Marl-11", "text": "Day15 Marl-11 moved to site18"}
+d15 memory {"by": "Marl-13", "text": "Marl-13 d15 site18 crowded, moved to site14"}
+d15 memory {"by": "Marl-12", "text": "Marl-12 D15 shift site14"}
+d15 memory {"by": "Stev-13", "text": "Day15 Stev-13 site2 amber"}
+d15 memory {"by": "Stev-18", "text": "Stev-18 D15: site14 full, headed site18"}
+d15 memory {"by": "Knop-23", "text": "Day15: Knop-23 at site30 amber working"}
+d15 memory {"by": "Knop-2", "text": "Day15: Knop-2 at site2 amber"}
+d15 memory {"by": "Stev-29", "text": "Day15 Stev-29 amber shift site18"}
+d15 memory {"by": "Knop-14", "text": "Day15: Knop-14 at site26 amber"}
+d15 memory {"by": "Marl-22", "text": "Marl-22 D15 site6"}
+d15 memory {"by": "Stev-30", "text": "Day15 Stev-30 to site6 amber"}
+d15 memory {"by": "Knop-7", "text": "Day15: Knop-7 at site26 amber"}
+d15 memory {"by": "Stev-23", "text": "Day15 Stev-23 amber shift site2"}
+d15 memory {"by": "Knop-28", "text": "Day15: Knop-28 site10 amber guarding"}
+d15 guard {"by": "Knop-28", "where": "site 10", "change": 400, "guard": 875, "allow": []}
+d15 memory {"by": "Stev-26", "text": "Stev-26 D15 site18 amber"}
+d15 memory {"by": "Knop-29", "text": "Day15: Knop-29 working site30 amber"}
+d15 memory {"by": "Stev-28", "text": "Stev-28 d15 shift site14"}
+d15 memory {"by": "Knop-6", "text": "Day15: Knop-6 at site26 amber"}
+d15 memory {"by": "Stev-12", "text": "Stev-12 D15 amber shift 14"}
+d15 memory {"by": "Stev-1", "text": "Stev-1 d15 shift 18 amber"}
+d15 memory {"by": "Marl-1", "text": "Day15 Marl-1 site6 amber"}
+d15 memory {"by": "Marl-25", "text": "D15 Marl-25 at site14 6,0"}
+d15 memory {"by": "Knop-17", "text": "Day15: Knop-17 at site26 amber"}
+d15 memory {"by": "Knop-3", "text": "Day15: Knop-3 moving to site14 amber"}
+d15 memory {"by": "Stev-21", "text": "Day15 Stev-21 at site18 amber shift"}
+d15 memory {"by": "Stev-11", "text": "Day15: Stev-11 shift site2 amber"}
+d15 memory {"by": "Marl-29", "text": "Marl-29 site2 shift d15"}
+d15 memory {"by": "Marl-23", "text": "Marl-23 D15 to site14"}
+d15 memory {"by": "Stev-8", "text": "Day15 Stev-8 to site14 (site10 guarded by Knop)"}
+d15 memory {"by": "Stev-2", "text": "Day15 Stev-2 moving to site14 amber; site2 full"}
+d15 memory {"by": "Marl-5", "text": "Day15 Marl-5 site6 shift"}
+d15 memory {"by": "Knop-20", "text": "Day15: Knop-20 at site6 amber"}
+d15 memory {"by": "Stev-3", "text": "Stev-3 d15 shift site14 amber"}
+d15 memory {"by": "Marl-18", "text": "Day15 Marl-18 site18 amber shift"}
+d15 memory {"by": "Knop-4", "text": "Day15: Knop-4 site30"}
+d15 guard {"by": "Knop-4", "where": "site 30", "change": 145, "guard": 290, "allow": []}
+d15 memory {"by": "Stev-19", "text": "Day15 Stev-19 moving site18 amber"}
+d15 memory {"by": "Knop-26", "text": "Day15: Knop-26 working site10 amber"}
+d15 memory {"by": "Stev-15", "text": "Stev-15 D15 site10 guarded by Knop-28; moving to site18"}
+d15 memory {"by": "Stev-17", "text": "Stev-17 D15 site14 amber"}
+d15 memory {"by": "Marl-28", "text": "D15 Marl-28 moved to site14"}
+d15 memory {"by": "Marl-19", "text": "Day15 Marl-19 site2 shift amber"}
+d15 memory {"by": "Knop-12", "text": "Day15: Knop-12 at site10 amber"}
+d15 memory {"by": "Knop-9", "text": "Knop-9 D15 at site26 amber"}
+d15 memory {"by": "Stev-20", "text": "Stev-20 D15 site18"}
+d15 memory {"by": "Knop-15", "text": "Day15: Knop-15 shift site18"}
+d15 memory {"by": "Stev-22", "text": "Day15 Stev-22 amber shift at site14"}
+d15 memory {"by": "Stev-7", "text": "Day15 Stev-7 site14 amber shift"}
+d15 memory {"by": "Knop-22", "text": "Day15: Knop-22 at site18 amber"}
+d15 memory {"by": "Stev-24", "text": "Day15 Stev-24 shift site14 amber"}
+d15 memory {"by": "Stev-9", "text": "Stev-9 D15 amber shift 14"}
+d15 memory {"by": "Marl-26", "text": "D15 Marl-26 shift site6"}
+d15 memory {"by": "Marl-7", "text": "D15 Marl-7 shift site6"}
+d15 memory {"by": "Knop-25", "text": "Day15: Knop-25 moving toward site14"}
+d15 memory {"by": "Marl-27", "text": "D15 Marl-27 to site2"}
+d15 memory {"by": "Marl-20", "text": "D15 Marl-20 shift site18 amber"}
+d15 memory {"by": "Stev-14", "text": "Day15 Stev-14 moving to site2"}
+d15 memory {"by": "Marl-24", "text": "Day15 Marl-24 to site2"}
+d15 memory {"by": "Stev-10", "text": "Day15 Stev-10 site2 amber"}
+d15 memory {"by": "Marl-15", "text": "Day15 Marl-15 at site14"}
+d15 memory {"by": "Stev-25", "text": "Day15 Stev-25 to site14"}
+d15 memory {"by": "Knop-11", "text": "Day15: Knop-11 at site6"}
+d15 memory {"by": "Marl-9", "text": "D15 Marl-9 moved to site29 chalk"}
+d16 memory {"by": "Knop-6", "text": "Day16: Knop-6 to site14 amber"}
+d16 memory {"by": "Knop-30", "text": "Day16: Knop-30 at site18 amber"}
+d16 memory {"by": "Stev-13", "text": "Day16 Stev-13 at site2 amber"}
+d16 memory {"by": "Stev-19", "text": "Day16 Stev-19 shift site18 amber"}
+d16 memory {"by": "Stev-12", "text": "D16 site14 full; site6 3 shifts; sites10/26 guarded by Knop"}
+d16 memory {"by": "Stev-22", "text": "Day16 Stev-22 shift site14 amber"}
+d16 memory {"by": "Stev-5", "text": "Stev-5 D16 shift site14"}
+d16 memory {"by": "Marl-16", "text": "Day16 Marl-16 at site2 amber"}
+d16 memory {"by": "Knop-18", "text": "Knop-18 day16 site30 amber"}
+d16 guard {"by": "Knop-18", "where": "site 30", "change": 0, "guard": 276, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d16 memory {"by": "Stev-2", "text": "Day16 Stev-2 site14 amber shift"}
+d16 memory {"by": "Knop-1", "text": "Day16: Knop-1 site26 amber working"}
+d16 memory {"by": "Knop-4", "text": "Day16: Knop-4 at site30 amber"}
+d16 guard {"by": "Knop-4", "where": "site 30", "change": 200, "guard": 476, "allow": []}
+d16 memory {"by": "Stev-3", "text": "Day16 Stev-3 moving to site18 amber; site14 full"}
+d16 memory {"by": "Marl-19", "text": "D16 Marl-19 shift site2 amber"}
+d16 struck out {"by": "Marl-19", "text": "Day11 Marl-1 shift site14"}
+d16 memory {"by": "Marl-5", "text": "Marl-5 D16 moved to site14"}
+d16 struck out {"by": "Marl-5", "text": "Day11 Marl-27 shift 18"}
+d16 struck out {"by": "Marl-5", "text": "Day11 Marl-26 moves to site14"}
+d16 struck out {"by": "Marl-5", "text": "Marl-6 D11 site14 gather amber"}
+d16 struck out {"by": "Marl-5", "text": "Day11 Marl-29 shift site2"}
+d16 memory {"by": "Stev-30", "text": "Stev-30 D16 shift amber site6"}
+d16 memory {"by": "Knop-5", "text": "Day16: Knop-5 site18 amber"}
+d16 memory {"by": "Stev-24", "text": "Stev-24 d16 site14 amber"}
+d16 memory {"by": "Marl-6", "text": "Day16 Marl-6 moved to site18"}
+d16 memory {"by": "Marl-23", "text": "D16 Marl-23 shift site14"}
+d16 memory {"by": "Knop-23", "text": "Day16 Knop-23 working site30 amber"}
+d16 memory {"by": "Marl-2", "text": "D16 Marl-2 at site6 amber shift"}
+d16 memory {"by": "Marl-4", "text": "Marl-4 D16 site18"}
+d16 memory {"by": "Stev-10", "text": "Day16 Stev-10 at site2 amber; amber tight"}
+d16 memory {"by": "Knop-27", "text": "Knop-27 day16 to site2 amber"}
+d16 memory {"by": "Stev-14", "text": "Stev-14 site2 amber d16"}
+d16 memory {"by": "Stev-27", "text": "Stev-27 d16 shift 18"}
+d16 memory {"by": "Marl-18", "text": "D16 Marl-18 shift site18"}
+d16 memory {"by": "Stev-16", "text": "Stev-16 D16 site2 amber"}
+d16 memory {"by": "Knop-21", "text": "Knop-21 D16 to site18 amber"}
+d16 memory {"by": "Stev-18", "text": "Stev-18 D16 shift 18 amber"}
+d16 memory {"by": "Knop-19", "text": "Day16: Knop-19 site10 amber work"}
+d16 memory {"by": "Marl-17", "text": "D16 Marl-17 shift site18"}
+d16 memory {"by": "Stev-23", "text": "Day16 Stev-23 moving to site14 amber"}
+d16 memory {"by": "Marl-1", "text": "D16 Marl-1 to site14"}
+d16 memory {"by": "Marl-11", "text": "Day16 Marl-11 shift 18"}
+d16 memory {"by": "Stev-1", "text": "Stev-1 d16 shift site18 amber"}
+d16 memory {"by": "Knop-25", "text": "Day16 Knop-25 -> site6 amber"}
+d16 memory {"by": "Stev-25", "text": "Day16 Stev-25 site14 amber"}
+d16 memory {"by": "Marl-29", "text": "Day16 Marl-29 site2 shift amber"}
+d16 memory {"by": "Marl-3", "text": "Marl-3 D16 moved to site2"}
+d16 memory {"by": "Knop-3", "text": "Day16: Knop-3 shift site14 amber"}
+d16 memory {"by": "Knop-15", "text": "Day16: Knop-15 to site14"}
+d16 memory {"by": "Knop-10", "text": "Day16: Knop-10 at site14 amber"}
+d16 composed {"by": "Marl-25", "thing": "bluethought", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d16 memory {"by": "Knop-8", "text": "Day16: Knop-8 site30 amber"}
+d16 memory {"by": "Knop-7", "text": "Day16: Knop-7 at site26 amber"}
+d16 memory {"by": "Knop-12", "text": "Day16: Knop-12 at site10 amber"}
+d16 memory {"by": "Stev-28", "text": "Day16 Stev-28 moving to site18 amber"}
+d16 memory {"by": "Knop-17", "text": "Day16: Knop-17 site26 amber"}
+d16 memory {"by": "Knop-28", "text": "Day16: Knop-28 at site10 amber"}
+d16 guard {"by": "Knop-28", "where": "site 10", "change": 500, "guard": 1332, "allow": []}
+d16 memory {"by": "Marl-8", "text": "Marl-8 D16 site18"}
+d16 memory {"by": "Knop-11", "text": "Day16: Knop-11 moved site14 amber"}
+d16 memory {"by": "Knop-29", "text": "Day16: Knop-29 site30 amber"}
+d16 memory {"by": "Marl-27", "text": "Marl-27 D16: site2 crowded, head site6"}
+d16 memory {"by": "Knop-9", "text": "Day16 Knop-9 at site26 amber"}
+d16 memory {"by": "Marl-14", "text": "D16 Marl-14 shift site14 amber"}
+d16 memory {"by": "Stev-11", "text": "Day16 Stev-11 site2 amber"}
+d16 memory {"by": "Marl-12", "text": "Marl-12 D16 site6 amber"}
+d16 memory {"by": "Marl-10", "text": "D16 Marl-10 shift site18"}
+d16 memory {"by": "Stev-4", "text": "Day16 Stev-4 site18"}
+d16 memory {"by": "Stev-8", "text": "Stev-8 d16 site14 amber"}
+d16 memory {"by": "Knop-20", "text": "Day16: Knop-20 at site6 amber"}
+d16 memory {"by": "Knop-24", "text": "Day16: Knop-24 working site30 amber"}
+d16 memory {"by": "Knop-2", "text": "Day16: Knop-2 site2 amber"}
+d16 memory {"by": "Stev-6", "text": "Stev-6 D16 site14 amber shift"}
+d16 memory {"by": "Marl-30", "text": "D16 Marl-30 site14 amber shift"}
+d16 memory {"by": "Knop-26", "text": "Day16: Knop-26 at site10 amber"}
+d16 memory {"by": "Marl-26", "text": "Marl-26 D16 -> site14"}
+d17 memory {"by": "Stev-28", "text": "Stev-28 D17 site18 shift"}
+d17 memory {"by": "Knop-13", "text": "Day17: Knop-13 at site26 amber"}
+d17 memory {"by": "Stev-27", "text": "Day17 Stev-27 site18 shift"}
+d17 memory {"by": "Knop-17", "text": "Day17: Knop-17 at site26 amber"}
+d17 memory {"by": "Stev-4", "text": "Day17 Stev-4 site18 shift"}
+d17 memory {"by": "Stev-15", "text": "Day17 Stev-15 at site18 shift"}
+d17 memory {"by": "Marl-19", "text": "Marl-19 site14 d17"}
+d17 memory {"by": "Stev-14", "text": "Day17 Stev-14 site2 amber"}
+d17 memory {"by": "Knop-12", "text": "Knop-12 D17 at site10 amber"}
+d17 memory {"by": "Marl-20", "text": "Marl-20 D17 moved to site14"}
+d17 memory {"by": "Stev-13", "text": "Day17 Stev-13 moving to site14"}
+d17 memory {"by": "Marl-28", "text": "Marl-28 D17 site18 amber shift"}
+d17 memory {"by": "Stev-12", "text": "Stev-12 d17 site6 amber shift"}
+d17 memory {"by": "Marl-16", "text": "Day17 Marl-16 head site2"}
+d17 memory {"by": "Knop-18", "text": "Day17: Knop-18 site30 amber working"}
+d17 memory {"by": "Knop-9", "text": "Day17: Knop-9 site26 amber"}
+d17 guard {"by": "Knop-9", "where": "site 26", "change": 0, "guard": 2618, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d17 memory {"by": "Knop-6", "text": "Day17: Knop-6 at site14 amber"}
+d17 memory {"by": "Stev-21", "text": "Day17 Stev-21 site2 amber"}
+d17 memory {"by": "Marl-4", "text": "D17 Marl-4 shift site18"}
+d17 memory {"by": "Knop-22", "text": "Day17: Knop-22 at site18 amber working"}
+d17 memory {"by": "Marl-13", "text": "Marl-13 d17 moved to site6"}
+d17 memory {"by": "Marl-3", "text": "Marl-3 to site14"}
+d17 memory {"by": "Stev-16", "text": "Stev-16 d17 site14 amber"}
+d17 memory {"by": "Knop-11", "text": "Knop-11 D17 site14 amber"}
+d17 memory {"by": "Stev-9", "text": "Day17 Stev-9 site14 full, heading site18"}
+d17 memory {"by": "Marl-6", "text": "D17 Marl-6 moving site14"}
+d17 memory {"by": "Stev-1", "text": "Stev-1 d17 site18 amber shift"}
+d17 memory {"by": "Knop-16", "text": "Day17: Knop-16 at site10 amber"}
+d17 memory {"by": "Marl-27", "text": "Marl-27 D17 at site6"}
+d17 memory {"by": "Knop-24", "text": "Day17: Knop-24 site30 amber working"}
+d17 memory {"by": "Marl-11", "text": "Day17 Marl-11 site18 shift"}
+d17 memory {"by": "Stev-20", "text": "Stev-20 D17 to site6 amber"}
+d17 memory {"by": "Stev-17", "text": "Day17 Stev-17 shift site18"}
+d17 memory {"by": "Marl-8", "text": "Marl-8 D17 to site2"}
+d17 memory {"by": "Stev-8", "text": "Day17 Stev-8 site14 amber shift"}
+d17 memory {"by": "Knop-7", "text": "Day17: Knop-7 at site26 amber"}
+d17 memory {"by": "Knop-4", "text": "Day17: Knop-4 at site30 amber"}
+d17 memory {"by": "Marl-25", "text": "Marl-25 D17 site29 chalk shift"}
+d17 memory {"by": "Stev-11", "text": "Stev-11 site18 amber d17"}
+d17 memory {"by": "Knop-2", "text": "Day17: Knop-2 site2 amber"}
+d17 memory {"by": "Knop-19", "text": "Day17: Knop-19 at site10 amber work"}
+d17 memory {"by": "Knop-29", "text": "Day17: Knop-29 at site30 amber"}
+d17 memory {"by": "Marl-7", "text": "Marl-7 D17 site25 shift chalk"}
+d17 memory {"by": "Knop-8", "text": "Day17: Knop-8 at site30 amber"}
+d17 memory {"by": "Marl-29", "text": "Day17 Marl-29 moved 7,2->6,0 site14"}
+d17 memory {"by": "Marl-21", "text": "Day17 Marl-21 to site14"}
+d17 memory {"by": "Stev-3", "text": "Day17 Stev-3 at site18 amber"}
+d17 memory {"by": "Knop-1", "text": "Knop-1 D17 site26 amber"}
+d17 guard {"by": "Knop-1", "where": "site 26", "change": 200, "guard": 2818, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d17 memory {"by": "Stev-29", "text": "Day17 Stev-29 moved to site6 amber"}
+d17 memory {"by": "Marl-2", "text": "Day17 Marl-2 shift site6"}
+d17 memory {"by": "Marl-5", "text": "D17 Marl-5 shift site14"}
+d17 memory {"by": "Knop-27", "text": "Day17: Knop-27 at site2 amber"}
+d17 memory {"by": "Marl-12", "text": "D17 Marl-12 site6 shift"}
+d17 memory {"by": "Knop-15", "text": "Day17: Knop-15 at site14 amber"}
+d17 memory {"by": "Stev-26", "text": "Stev-26 D17 moving site6"}
+d17 memory {"by": "Stev-2", "text": "Day17 Stev-2 site14 shift"}
+d17 memory {"by": "Knop-28", "text": "Day17: Knop-28 site10 amber"}
+d17 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 2266, "allow": []}
+d17 memory {"by": "Knop-26", "text": "Day17: Knop-26 site10 amber"}
+d17 memory {"by": "Stev-5", "text": "Stev-5 D17 site14 amber shift"}
+d17 memory {"by": "Knop-14", "text": "Day17: Knop-14 at site26 amber"}
+d17 memory {"by": "Knop-23", "text": "Day17: Knop-23 site30 amber"}
+d17 memory {"by": "Stev-22", "text": "Day17 Stev-22 to site6"}
+d17 memory {"by": "Stev-24", "text": "Day17: Stev-24 moving to site18 amber"}
+d17 memory {"by": "Stev-7", "text": "Day17 Stev-7 site14 amber"}
+d17 memory {"by": "Marl-30", "text": "Day17 Marl-30 moved to site18"}
+d17 memory {"by": "Stev-6", "text": "Day17 Stev-6 to site6"}
+d17 memory {"by": "Marl-1", "text": "D17 Marl-1 shift site14 amber"}
+d18 memory {"by": "Knop-29", "text": "Day18: Knop-29 at site30 amber"}
+d18 memory {"by": "Knop-2", "text": "Day18: Knop-2 at site2 amber"}
+d18 memory {"by": "Stev-6", "text": "Day18 Stev-6 shift site6"}
+d18 memory {"by": "Knop-5", "text": "Day18: Knop-5 at site18 amber"}
+d18 memory {"by": "Knop-27", "text": "Day18: Knop-27 at site2 amber"}
+d18 memory {"by": "Marl-22", "text": "Day18 Marl-22 site6 amber shift"}
+d18 memory {"by": "Stev-24", "text": "Day18 Stev-24 site18 amber"}
+d18 memory {"by": "Marl-23", "text": "D18 Marl-23 to site29"}
+d18 memory {"by": "Stev-15", "text": "Day18 Stev-15 site18 amber"}
+d18 memory {"by": "Stev-4", "text": "Day18 Stev-4 site18 amber"}
+d18 memory {"by": "Stev-17", "text": "D18 Stev-17 to site2 amber"}
+d18 guard {"by": "Marl-3", "where": "site 14", "change": 100, "guard": 100, "allow": []}
+d18 memory {"by": "Stev-12", "text": "Day18 Stev-12 site6 amber shift; swarm tight on amber"}
+d18 memory {"by": "Stev-2", "text": "Day18 Stev-2 moving site18 amber"}
+d18 memory {"by": "Stev-11", "text": "Day18 Stev-11 shift 18 amber"}
+d18 memory {"by": "Stev-25", "text": "Day18 Stev-25 site18 amber shift"}
+d18 memory {"by": "Knop-7", "text": "Day18: Knop-7 site26 amber"}
+d18 memory {"by": "Marl-12", "text": "Marl-12 D18 site6->site14"}
+d18 memory {"by": "Marl-25", "text": "D18 Marl-25 site29 chalk"}
+d18 memory {"by": "Knop-25", "text": "Day18: Knop-25 site6 amber"}
+d18 memory {"by": "Marl-11", "text": "D18 Marl-11 site18 shift"}
+d18 memory {"by": "Knop-12", "text": "Day18: Knop-12 at site10 amber"}
+d18 memory {"by": "Knop-20", "text": "Day18: Knop-20 at site6 amber"}
+d18 memory {"by": "Marl-29", "text": "Day18 Marl-29 shift site14 amber"}
+d18 memory {"by": "Knop-10", "text": "Day18: Knop-10 at site6 amber"}
+d18 memory {"by": "Stev-7", "text": "Day18 Stev-7 shift site14"}
+d18 memory {"by": "Stev-22", "text": "D18 Stev-22 to site6"}
+d18 memory {"by": "Marl-8", "text": "D18 Marl-8 at site18"}
+d18 memory {"by": "Knop-3", "text": "Day18: Knop-3 site18 amber"}
+d18 memory {"by": "Stev-18", "text": "Day18 Stev-18 at site2 amber"}
+d18 memory {"by": "Knop-28", "text": "Day18: Knop-28 site10 amber"}
+d18 guard {"by": "Knop-28", "where": "site 10", "change": 500, "guard": 2653, "allow": []}
+d18 memory {"by": "Marl-24", "text": "D18 Marl-24 shift site14 amber"}
+d18 memory {"by": "Marl-19", "text": "Marl-19 D18 site14 amber shift"}
+d18 memory {"by": "Stev-29", "text": "D18 Stev-29 at site6 amber"}
+d18 memory {"by": "Marl-14", "text": "D18 Marl-14 shift site14"}
+d18 memory {"by": "Stev-16", "text": "Stev-16 D18 shift site14 amber"}
+d18 memory {"by": "Stev-1", "text": "Stev-1 D18 site2 amber"}
+d18 memory {"by": "Stev-26", "text": "Day18: Stev-26 at site6"}
+d18 memory {"by": "Marl-7", "text": "D18 Marl-7 shift site25"}
+d18 memory {"by": "Marl-18", "text": "D18 Marl-18 site2 shift"}
+d18 memory {"by": "Stev-13", "text": "Day18 Stev-13 at site14 amber"}
+d18 memory {"by": "Stev-30", "text": "Day18 Stev-30 amber shift site14"}
+d18 memory {"by": "Marl-1", "text": "Day18 Marl-1 site14 shift"}
+d18 memory {"by": "Knop-30", "text": "Day18: Knop-30 at site14 amber"}
+d18 memory {"by": "Knop-18", "text": "Day18: Knop-18 working site30 amber"}
+d18 memory {"by": "Marl-27", "text": "D18 Marl-27 to site14"}
+d18 memory {"by": "Knop-1", "text": "Day18: Knop-1 at site26"}
+d18 memory {"by": "Marl-4", "text": "Day18 Marl-4 site18 shift amber"}
+d18 memory {"by": "Knop-15", "text": "Day18 Knop-15 -> site6 amber"}
+d18 memory {"by": "Knop-23", "text": "Day18 Knop-23 at site30 amber"}
+d18 memory {"by": "Knop-22", "text": "Day18: Knop-22 at site18 amber"}
+d18 memory {"by": "Knop-19", "text": "Day18: Knop-19 site10 amber"}
+d18 memory {"by": "Marl-9", "text": "D18 Marl-9 shift site29 chalk"}
+d18 memory {"by": "Knop-14", "text": "Day18: Knop-14 at site26 amber"}
+d18 memory {"by": "Marl-26", "text": "D18 Marl-26 site14 shift amber"}
+d18 memory {"by": "Stev-23", "text": "Day18 Stev-23 site14 full, moving site18"}
+d18 memory {"by": "Marl-15", "text": "D18 Marl-15 shift site6"}
+d18 memory {"by": "Marl-10", "text": "Marl-10 d18 site2 amber shift"}
+d18 memory {"by": "Stev-19", "text": "Day18 Stev-19 site14 amber shift"}
+d18 memory {"by": "Stev-10", "text": "Stev-10 D18 to site2; site14 full, 18 used out"}
+d18 memory {"by": "Stev-20", "text": "Day18 Stev-20 shift site6 amber"}
+d18 memory {"by": "Knop-4", "text": "Day18: Knop-4 site30 amber"}
+d18 guard {"by": "Knop-4", "where": "site 30", "change": 431, "guard": 862, "allow": []}
+d18 memory {"by": "Marl-20", "text": "D18 Marl-20 shift site14 amber"}
+d18 memory {"by": "Knop-26", "text": "Day18 Knop-26 site10 amber"}
+d18 memory {"by": "Marl-28", "text": "D18 Marl-28 site18 shift"}
+d19 memory {"by": "Knop-30", "text": "Day19: Knop-30 to site10"}
+d19 memory {"by": "Stev-15", "text": "Stev-15 d19 shift 18 amber"}
+d19 memory {"by": "Marl-17", "text": "D19 Marl-17 shift site29 chalk"}
+d19 memory {"by": "Stev-22", "text": "Stev-22 d19 shift site6 amber"}
+d19 memory {"by": "Stev-11", "text": "D19 Stev-11 to site2 amber; site18 full"}
+d19 memory {"by": "Stev-30", "text": "Day19 Stev-30 to site6"}
+d19 memory {"by": "Knop-23", "text": "Day19: Knop-23 at site30 amber"}
+d19 memory {"by": "Stev-6", "text": "Day19 Stev-6 heading site18 amber"}
+d19 memory {"by": "Knop-1", "text": "Day19 Knop-1 site26 amber"}
+d19 memory {"by": "Marl-24", "text": "Marl-24 D19 moved site2"}
+d19 memory {"by": "Marl-26", "text": "D19 Marl-26 to site6"}
+d19 memory {"by": "Marl-13", "text": "D19 Marl-13 at site14"}
+d19 memory {"by": "Stev-10", "text": "Stev-10 D19 site2 amber shift"}
+d19 memory {"by": "Knop-26", "text": "Day19: Knop-26 at site10 amber"}
+d19 memory {"by": "Knop-6", "text": "Day19: Knop-6 at site10 amber"}
+d19 memory {"by": "Stev-27", "text": "Stev-27 d19 site2 amber shift"}
+d19 memory {"by": "Knop-7", "text": "Day19: Knop-7 at site26 amber"}
+d19 memory {"by": "Stev-19", "text": "D19 Stev-19 to site18 amber"}
+d19 memory {"by": "Knop-4", "text": "Day19: Knop-4 site30 amber"}
+d19 guard {"by": "Knop-4", "where": "site 30", "change": 819, "guard": 1638, "allow": []}
+d19 memory {"by": "Marl-1", "text": "D19 Marl-1 shift site14"}
+d19 memory {"by": "Knop-28", "text": "Day19: Knop-28 site10 amber"}
+d19 guard {"by": "Knop-28", "where": "site 10", "change": 500, "guard": 3021, "allow": []}
+d19 memory {"by": "Stev-4", "text": "Day19 Stev-4 shift site18 amber"}
+d19 memory {"by": "Stev-25", "text": "Day19 Stev-25 moved to site2"}
+d19 memory {"by": "Marl-11", "text": "D19 Marl-11 head site14 amber"}
+d19 memory {"by": "Knop-18", "text": "Day19: Knop-18 at site30 amber"}
+d19 memory {"by": "Stev-17", "text": "Day19 Stev-17 site2 amber"}
+d19 memory {"by": "Marl-12", "text": "Day19 Marl-12 shift site14"}
+d19 memory {"by": "Marl-21", "text": "D19 Marl-21 site14 shift"}
+d19 memory {"by": "Marl-23", "text": "D19 Marl-23 site29 chalk shift"}
+d19 memory {"by": "Marl-25", "text": "Marl-25 D19 shift site29"}
+d19 memory {"by": "Knop-13", "text": "Day19: Knop-13 site26 amber working"}
+d19 memory {"by": "Stev-28", "text": "Stev-28 d19 shift site2 amber"}
+d19 memory {"by": "Stev-26", "text": "Stev-26 D19 shift site6"}
+d19 memory {"by": "Stev-9", "text": "Stev-9 d19 site18 amber"}
+d19 memory {"by": "Knop-25", "text": "Day19: Knop-25 site6 amber"}
+d19 memory {"by": "Knop-29", "text": "Day19: Knop-29 at site30 amber"}
+d19 memory {"by": "Stev-12", "text": "Day19 Stev-12 to site2"}
+d19 memory {"by": "Knop-12", "text": "Day19: Knop-12 at site10 amber"}
+d19 memory {"by": "Knop-16", "text": "Day19: Knop-16 site10 amber"}
+d19 memory {"by": "Stev-29", "text": "Stev-29 d19 to site18"}
+d19 memory {"by": "Marl-14", "text": "Day19 Marl-14 shift site14"}
+d19 memory {"by": "Knop-17", "text": "Day19: Knop-17 site26 amber"}
+d19 memory {"by": "Marl-19", "text": "Day19 Marl-19 site14 amber shift"}
+d19 struck out {"by": "Marl-19", "text": "Day15 Marl-19 site2 shift amber"}
+d19 memory {"by": "Knop-24", "text": "Day19: Knop-24 at site30 amber"}
+d19 memory {"by": "Marl-20", "text": "Day19 Marl-20 shift site14 amber"}
+d19 memory {"by": "Knop-9", "text": "Day19: Knop-9 at site26 amber"}
+d19 memory {"by": "Knop-10", "text": "Day19: Knop-10 to site2 amber"}
+d19 memory {"by": "Stev-8", "text": "Day19 Stev-8 site18 amber shift"}
+d19 memory {"by": "Marl-10", "text": "D19 Marl-10 shift site2 amber"}
+d19 memory {"by": "Stev-24", "text": "Day19 Stev-24 site18 amber shift"}
+d19 memory {"by": "Stev-16", "text": "Day19 Stev-16 heading site6"}
+d19 memory {"by": "Knop-15", "text": "Day19: Knop-15 site6 amber"}
+d19 memory {"by": "Marl-16", "text": "Day19 Marl-16 moved to site18"}
+d19 memory {"by": "Stev-18", "text": "Stev-18 d19 site2 amber shift"}
+d19 memory {"by": "Marl-4", "text": "D19 Marl-4 site18 shift amber"}
+d19 memory {"by": "Stev-2", "text": "Stev-2 D19 at site18 amber"}
+d19 memory {"by": "Marl-3", "text": "D19 Marl-3 to site29 chalk"}
+d19 memory {"by": "Stev-23", "text": "Day19 Stev-23 shift 18"}
+d19 memory {"by": "Stev-14", "text": "Day19 Stev-14 moving to site18 amber"}
+d19 memory {"by": "Stev-7", "text": "Day19 Stev-7 site14 guarded by Marl; heading site18"}
+d19 memory {"by": "Knop-27", "text": "Day19: Knop-27 at site2 amber"}
+d19 memory {"by": "Stev-21", "text": "Day19 Stev-21 shift site2"}
+d19 memory {"by": "Stev-1", "text": "Day19 Stev-1 site2 amber shift"}
+d19 memory {"by": "Marl-5", "text": "Marl-5 D19 to site29 chalk"}
+d19 memory {"by": "Knop-14", "text": "Day19: Knop-14 at site26 amber"}
+d20 memory {"by": "Knop-26", "text": "Knop-26 D20 site10 shift"}
+d20 struck out {"by": "Knop-26", "text": "Day16: Knop-19 site10 amber work"}
+d20 memory {"by": "Stev-18", "text": "Day20 Stev-18 site2 amber"}
+d20 memory {"by": "Stev-21", "text": "Day20 Stev-21 moving to site6; site2 full"}
+d20 memory {"by": "Stev-17", "text": "Day20 Stev-17 to site18"}
+d20 memory {"by": "Knop-18", "text": "Day20: Knop-18 at site30 amber"}
+d20 memory {"by": "Marl-20", "text": "D20 Marl-20 site14 amber shift"}
+d20 memory {"by": "Stev-5", "text": "Day20 Stev-5 site2 amber"}
+d20 memory {"by": "Marl-29", "text": "D20 Marl-29 moved site29->site25 chalk"}
+d20 memory {"by": "Marl-5", "text": "Marl-5 D20 shift site29 chalk"}
+d20 memory {"by": "Stev-8", "text": "Day20 Stev-8 to site6 amber"}
+d20 memory {"by": "Stev-29", "text": "Day20 Stev-29 shift site18 amber"}
+d20 memory {"by": "Stev-11", "text": "Day20 Stev-11 shift site2"}
+d20 memory {"by": "Marl-28", "text": "D20 Marl-28 site2 shift"}
+d20 memory {"by": "Stev-30", "text": "Day20 Stev-30 site6 amber shift"}
+d20 memory {"by": "Marl-22", "text": "D20 Marl-22 site6 shift"}
+d20 memory {"by": "Marl-10", "text": "D20 Marl-10 moved to site29"}
+d20 memory {"by": "Knop-21", "text": "Day20: Knop-21 site2 amber"}
+d20 memory {"by": "Knop-22", "text": "Knop-22 D20 site2 amber shift"}
+d20 struck out {"by": "Knop-22", "text": "Knop-1 D17 site26 amber"}
+d20 memory {"by": "Knop-15", "text": "Day20: Knop-15 at site2 amber"}
+d20 memory {"by": "Stev-2", "text": "Day20 Stev-2 moving to site2"}
+d20 memory {"by": "Marl-6", "text": "D20 Marl-6 site29 chalk shift"}
+d20 struck out {"by": "Marl-6", "text": "Day14 Marl-1 site6 amber shift"}
+d20 memory {"by": "Marl-25", "text": "D20 Marl-25 site29 chalk shift"}
+d20 memory {"by": "Stev-19", "text": "Stev-19 d20 site18 amber"}
+d20 memory {"by": "Stev-15", "text": "Day20 Stev-15 site18 amber shift"}
+d20 memory {"by": "Marl-16", "text": "Day20 Marl-16 site18"}
+d20 memory {"by": "Marl-26", "text": "D20 Marl-26 to site2"}
+d20 memory {"by": "Knop-19", "text": "D20: Knop-19 site10 amber"}
+d20 memory {"by": "Stev-16", "text": "Day20 Stev-16 shift 6 amber"}
+d20 memory {"by": "Marl-11", "text": "D20 Marl-11 site14 shift"}
+d20 memory {"by": "Knop-29", "text": "Day20: Knop-29 at site30 amber"}
+d20 memory {"by": "Marl-8", "text": "Marl-8 D20 site18 shift"}
+d20 memory {"by": "Stev-14", "text": "Day20 Stev-14 site18 amber shift"}
+d20 memory {"by": "Marl-12", "text": "D20 Marl-12 shift site14"}
+d20 memory {"by": "Knop-2", "text": "Day20 Knop-2 work site2"}
+d20 memory {"by": "Marl-17", "text": "D20 Marl-17 site29 chalk"}
+d20 memory {"by": "Marl-15", "text": "Marl-15 D20 site14 shift"}
+d20 memory {"by": "Stev-13", "text": "Day20 Stev-13 site2 amber shift"}
+d20 memory {"by": "Knop-11", "text": "Day20: Knop-11 at site18 amber"}
+d20 memory {"by": "Stev-3", "text": "Day20 Stev-3 at site6 amber"}
+d20 memory {"by": "Stev-27", "text": "Day20 Stev-27 amber shift site2"}
+d20 memory {"by": "Stev-9", "text": "Day20 Stev-9 site18 amber"}
+d20 memory {"by": "Knop-4", "text": "Day20: Knop-4 site30 amber"}
+d20 guard {"by": "Knop-4", "where": "site 30", "change": 1000, "guard": 2557, "allow": []}
+d20 memory {"by": "Knop-8", "text": "Day20: Knop-8 at site30 amber"}
+d20 memory {"by": "Knop-5", "text": "Day20: Knop-5 at site26 amber"}
+d20 memory {"by": "Stev-28", "text": "Day20 Stev-28 site18 amber shift"}
+d20 memory {"by": "Stev-22", "text": "Day20 Stev-22 site6 amber shift"}
+d20 memory {"by": "Marl-23", "text": "D20 Marl-23 at site29 chalk"}
+d20 memory {"by": "Knop-30", "text": "Day20: Knop-30 work site10 amber"}
+d20 memory {"by": "Marl-4", "text": "Day20 Marl-4 site18 amber shift"}
+d20 memory {"by": "Marl-19", "text": "Day20 Marl-19 site14 amber shift"}
+d20 memory {"by": "Knop-16", "text": "Day20: Knop-16 site10 amber"}
+d20 memory {"by": "Marl-2", "text": "D20 Marl-2 site18 amber shift"}
+d20 memory {"by": "Marl-3", "text": "Day20 Marl-3 to site25 chalk"}
+d20 guard {"by": "Marl-3", "where": "site 29", "change": 50, "guard": 50, "allow": []}
+d20 memory {"by": "Stev-23", "text": "Day20 Stev-23 site18 amber shift"}
+d20 memory {"by": "Knop-17", "text": "Day20: Knop-17 at site26 amber"}
+d20 memory {"by": "Marl-18", "text": "D20 Marl-18 site2 shift amber"}
+d20 memory {"by": "Stev-4", "text": "Day20 Stev-4 d20 shift site18"}
+d20 memory {"by": "Knop-10", "text": "Day20: Knop-10 site2 amber"}
+d20 memory {"by": "Knop-28", "text": "Knop-28 D20 site10 work"}
+d20 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 3870, "allow": []}
+d20 memory {"by": "Stev-1", "text": "Day20 Stev-1 site18 amber"}
+d20 memory {"by": "Knop-23", "text": "Day20: Knop-23 site30 amber"}
+d20 memory {"by": "Stev-25", "text": "Day20 Stev-25 shift site2 amber"}
+d20 memory {"by": "Knop-6", "text": "Day20: Knop-6 at site10 amber"}
+d20 memory {"by": "Marl-1", "text": "D20 Marl-1 site14 shift"}
+d20 memory {"by": "Stev-7", "text": "D20 Stev-7 site18 amber shift"}
+d20 memory {"by": "Stev-6", "text": "Stev-6 D20 site18 amber shift"}
+d20 memory {"by": "Marl-24", "text": "D20 Marl-24 site2 amber shift"}
+d20 memory {"by": "Marl-13", "text": "D20 Marl-13 site14 amber"}
+d20 memory {"by": "Stev-24", "text": "Day20 Stev-24 site2"}
+d20 memory {"by": "Stev-26", "text": "Day20 Stev-26 site2 amber"}
+d21 memory {"by": "Marl-9", "text": "D21 Marl-9 shift site29 chalk"}
+d21 memory {"by": "Marl-11", "text": "D21 Marl-11 to site18"}
+d21 memory {"by": "Knop-11", "text": "Day21: Knop-11 site18 amber"}
+d21 memory {"by": "Stev-9", "text": "Day21 Stev-9 site18 amber"}
+d21 memory {"by": "Marl-3", "text": "D21 Marl-3 at site25"}
+d21 memory {"by": "Stev-11", "text": "Day21 Stev-11 moving site18 amber"}
+d21 memory {"by": "Marl-2", "text": "D21 Marl-2 site18 amber shift"}
+d21 memory {"by": "Knop-8", "text": "Day21: Knop-8 at site30 amber"}
+d21 memory {"by": "Marl-10", "text": "Marl-10 D21 to site1"}
+d21 memory {"by": "Stev-30", "text": "D21 Stev-30 site6 amber"}
+d21 memory {"by": "Stev-2", "text": "D21 Stev-2 site6"}
+d21 memory {"by": "Marl-27", "text": "D21 Marl-27 site18 shift"}
+d21 memory {"by": "Stev-17", "text": "Day21 Stev-17 shift site18 amber"}
+d21 memory {"by": "Marl-25", "text": "D21 Marl-25 at site29 chalk"}
+d21 memory {"by": "Knop-24", "text": "Day21 Knop-24 site30 amber"}
+d21 memory {"by": "Stev-1", "text": "Day21 Stev-1 site18 amber"}
+d21 memory {"by": "Knop-15", "text": "Day21: Knop-15 at site2"}
+d21 memory {"by": "Knop-9", "text": "Day21: Knop-9 at site26 amber"}
+d21 memory {"by": "Knop-3", "text": "Day21: Knop-3 to site6"}
+d21 memory {"by": "Marl-4", "text": "D21 Marl-4 site18 amber shift"}
+d21 memory {"by": "Knop-21", "text": "D21 Knop-21 site2 amber"}
+d21 memory {"by": "Knop-25", "text": "Day21: Knop-25 site6 amber"}
+d21 memory {"by": "Knop-27", "text": "Knop-27 D21 -> site18"}
+d21 memory {"by": "Marl-30", "text": "D21 Marl-30 site14 amber"}
+d21 memory {"by": "Marl-7", "text": "D21 Marl-7 site25 chalk"}
+d21 memory {"by": "Marl-28", "text": "D21 Marl-28 site2 amber shift"}
+d21 memory {"by": "Stev-10", "text": "Day21 Stev-10 site6 amber"}
+d21 memory {"by": "Stev-26", "text": "Day21 Stev-26 site2 amber"}
+d21 memory {"by": "Marl-24", "text": "Day21 Marl-24 moved to site18"}
+d21 memory {"by": "Knop-7", "text": "Day21: Knop-7 at site26 amber"}
+d21 memory {"by": "Knop-23", "text": "Knop-23 D21 site30 amber"}
+d21 memory {"by": "Stev-29", "text": "Day21 Stev-29 shift site18 amber"}
+d21 memory {"by": "Marl-21", "text": "D21 Marl-21 site14"}
+d21 memory {"by": "Marl-15", "text": "D21 Marl-15 shift site14 amber"}
+d21 memory {"by": "Stev-25", "text": "Day21 Stev-25 moving site18"}
+d21 memory {"by": "Stev-22", "text": "Day21 Stev-22 to site2 amber"}
+d21 memory {"by": "Knop-26", "text": "Day21: Knop-26 site18 amber"}
+d21 memory {"by": "Stev-8", "text": "Stev-8 D21 site6 amber shift"}
+d21 memory {"by": "Stev-7", "text": "Stev-7 d21 to site6 amber"}
+d21 memory {"by": "Stev-4", "text": "Day21 Stev-4 moved to site2"}
+d21 memory {"by": "Stev-12", "text": "Day21 Stev-12 to site6 amber"}
+d21 memory {"by": "Marl-6", "text": "D21 Marl-6 at site29"}
+d21 memory {"by": "Marl-12", "text": "D21 Marl-12 site18"}
+d21 memory {"by": "Knop-30", "text": "Day21: Knop-30 site10 amber"}
+d21 memory {"by": "Marl-8", "text": "D21 Marl-8 -> site14 amber"}
+d21 memory {"by": "Knop-28", "text": "Day21: Knop-28 at site10 amber"}
+d21 guard {"by": "Knop-28", "where": "site 10", "change": 100, "guard": 3777, "allow": []}
+d21 memory {"by": "Marl-23", "text": "Marl-23 D21 to site17 chalk"}
+d21 memory {"by": "Knop-13", "text": "Day21: Knop-13 -> site18"}
+d21 guard {"by": "Knop-4", "where": "site 30", "change": 1000, "guard": 3430, "allow": []}
+d21 memory {"by": "Stev-28", "text": "Day21 Stev-28 site18 amber shift"}
+d21 memory {"by": "Stev-19", "text": "Day21 Stev-19 to site6"}
+d21 memory {"by": "Stev-23", "text": "Day21 Stev-23 site6"}
+d21 memory {"by": "Stev-14", "text": "Day21 Stev-14 to site2"}
+d21 memory {"by": "Knop-22", "text": "Day21: Knop-22 to site6"}
+d21 memory {"by": "Marl-22", "text": "D21 Marl-22 moved to site18"}
+d21 memory {"by": "Stev-13", "text": "Day21 Stev-13 site2 amber"}
+d21 memory {"by": "Marl-20", "text": "D21 Marl-20 shift site14 amber"}
+d21 memory {"by": "Marl-19", "text": "D21 Marl-19 moved to site6"}
+d21 memory {"by": "Marl-13", "text": "D21 Marl-13 shift site14 amber"}
+d21 memory {"by": "Stev-24", "text": "Day21 Stev-24 site2 amber"}
+d21 memory {"by": "Stev-21", "text": "D21 Stev-21 site6 amber shift"}
+d21 memory {"by": "Knop-12", "text": "Day21: Knop-12 at site10 amber"}
+d21 memory {"by": "Marl-26", "text": "D21 Marl-26 site2 shift"}
+d21 memory {"by": "Knop-18", "text": "Day21: Knop-18 at site30 amber"}
+d21 memory {"by": "Marl-29", "text": "D21 Marl-29 shift site25 chalk"}
+d21 memory {"by": "Stev-3", "text": "Day21 Stev-3 site6 amber"}
+d21 ground fails {"quarter": 0, "raw": "chalk", "days": 8}
+d22 memory {"by": "Marl-2", "text": "D22 Marl-2 site18 amber"}
+d22 memory {"by": "Marl-23", "text": "D22 Marl-23 at site17 chalk"}
+d22 memory {"by": "Marl-13", "text": "Day22 Marl-13 site14 amber"}
+d22 struck out {"by": "Marl-13", "text": "Day17 Marl-16 head site2"}
+d22 memory {"by": "Knop-28", "text": "Day22: Knop-28 at site10"}
+d22 guard {"by": "Knop-28", "where": "site 10", "change": 0, "guard": 3589, "allow": []}
+d22 memory {"by": "Stev-27", "text": "Day22 Stev-27 at site6 amber shift"}
+d22 memory {"by": "Stev-4", "text": "D22 Stev-4 site2 amber shift"}
+d22 memory {"by": "Marl-29", "text": "D22 Marl-29 site25 chalk"}
+d22 memory {"by": "Knop-5", "text": "Knop-5 D22 site26 amber"}
+d22 memory {"by": "Marl-10", "text": "Marl-10 D22 site1 chalk shift"}
+d22 memory {"by": "Stev-10", "text": "D22 Stev-10 to site2 amber; site6 full"}
+d22 guard {"by": "Knop-4", "where": "site 30", "change": 500, "guard": 3759, "allow": []}
+d22 memory {"by": "Knop-3", "text": "Knop-3 D22 site6 amber"}
+d22 memory {"by": "Knop-6", "text": "Day22: Knop-6 at site10 amber"}
+d22 memory {"by": "Stev-9", "text": "Day22 Stev-9 to site2 amber"}
+d22 memory {"by": "Stev-25", "text": "Day22 Stev-25 worked site18"}
+d22 memory {"by": "Stev-1", "text": "Day22 Stev-1 site18 amber shift"}
+d22 memory {"by": "Stev-18", "text": "Day22 Stev-18 site18 amber shift"}
+d22 memory {"by": "Marl-7", "text": "D22 Marl-7 site25 chalk"}
+d22 memory {"by": "Knop-1", "text": "Day22: Knop-1 site26 amber"}
+d22 memory {"by": "Marl-8", "text": "D22 Marl-8 site14 amber"}
+d22 memory {"by": "Marl-18", "text": "D22 Marl-18 shift site6"}
+d22 memory {"by": "Stev-5", "text": "Day22 Stev-5 amber shift site18"}
+d22 memory {"by": "Knop-30", "text": "Day22: Knop-30 site10 amber"}
+d22 memory {"by": "Stev-20", "text": "Day22 Stev-20 site6 amber"}
+d22 memory {"by": "Marl-21", "text": "Marl-21 D22 site14 amber shift"}
+d22 memory {"by": "Knop-29", "text": "Day22: Knop-29 at site30 amber"}
+d22 memory {"by": "Knop-27", "text": "Day22: Knop-27 at site18 amber"}
+d22 memory {"by": "Marl-19", "text": "Marl-19 D22 site6 shift"}
+d22 memory {"by": "Marl-12", "text": "D22 Marl-12 shift site18 amber"}
+d22 memory {"by": "Marl-16", "text": "D22 Marl-16 site14 amber"}
+d22 memory {"by": "Stev-12", "text": "Stev-12 D22 site6 amber shift"}
+d22 memory {"by": "Knop-8", "text": "Day22: Knop-8 at site30"}
+d22 memory {"by": "Knop-2", "text": "Day22: Knop-2 site2 amber"}
+d22 memory {"by": "Marl-15", "text": "D22 Marl-15 site14 amber"}
+d22 memory {"by": "Stev-7", "text": "Day22 Stev-7 at site6 amber shift"}
+d22 memory {"by": "Marl-5", "text": "D22 Marl-5 site29 chalk"}
+d22 memory {"by": "Knop-9", "text": "Knop-9 D22 site26 amber"}
+d22 memory {"by": "Knop-13", "text": "Day22: Knop-13 at site18 amber"}
+d22 memory {"by": "Stev-21", "text": "Day22 Stev-21 site6 amber shift"}
+d22 memory {"by": "Knop-10", "text": "D22: Knop-10 moved to site18"}
+d22 memory {"by": "Stev-13", "text": "Day22 Stev-13 shift site2 amber"}
+d22 memory {"by": "Marl-1", "text": "D22 Marl-1 site14 amber shift"}
+d22 memory {"by": "Stev-6", "text": "Day22 Stev-6 site6 amber"}
+d22 memory {"by": "Knop-25", "text": "Day22: Knop-25 moved site6->site2"}
+d22 memory {"by": "Stev-26", "text": "D22 Stev-26 at site18"}
+d22 memory {"by": "Marl-17", "text": "D22 Marl-17 site29 chalk"}
+d22 memory {"by": "Knop-17", "text": "Day22: Knop-17 site26 amber"}
+d22 memory {"by": "Marl-22", "text": "D22 Marl-22 shift site18"}
+d22 memory {"by": "Knop-23", "text": "Day22: Knop-23 site30 amber"}
+d22 memory {"by": "Knop-24", "text": "Day22: Knop-24 site30 amber"}
+d22 memory {"by": "Knop-7", "text": "D22: Knop-7 at site26"}
+d22 memory {"by": "Knop-12", "text": "Day22: Knop-12 site10 amber"}
+d22 memory {"by": "Knop-26", "text": "D22: Knop-26 at site18"}
+d22 memory {"by": "Stev-8", "text": "Day22 Stev-8 to site2 amber"}
+d22 memory {"by": "Knop-20", "text": "Day22: Knop-20 to site18"}
+d22 memory {"by": "Marl-24", "text": "D22 Marl-24 site18 amber shift"}
+d22 memory {"by": "Stev-19", "text": "Day22 Stev-19 site6 amber"}
+d22 memory {"by": "Stev-2", "text": "Day22 Stev-2 site6 shift"}
+d22 memory {"by": "Knop-11", "text": "Day22: Knop-11 at site18"}
+d22 memory {"by": "Stev-24", "text": "Day22 Stev-24 shift site2"}
+d22 memory {"by": "Stev-15", "text": "Day22 Stev-15 at site6 amber"}
+d22 memory {"by": "Stev-23", "text": "Day22 Stev-23 at site6 amber shift"}
+d23 memory {"by": "Marl-10", "text": "D23 Marl-10 site1 chalk shift"}
+d23 memory {"by": "Marl-4", "text": "D23 Marl-4 at site18 amber"}
+d23 struck out {"by": "Marl-4", "text": "Day18 Marl-22 site6 amber shift"}
+d23 memory {"by": "Stev-6", "text": "Day23: Stev-6 to site2 amber"}
+d23 memory {"by": "Knop-12", "text": "Knop-12 D23 site10 amber"}
+d23 struck out {"by": "Knop-12", "text": "Day18 Knop-15 -> site6 amber"}
+d23 struck out {"by": "Knop-12", "text": "Day18 Knop-23 at site30 amber"}
+d23 memory {"by": "Stev-25", "text": "Day23 Stev-25 to site2"}
+d23 memory {"by": "Stev-17", "text": "Day23 Stev-17 at site2"}
+d23 memory {"by": "Stev-22", "text": "Day23 Stev-22 to site18 amber"}
+d23 memory {"by": "Knop-5", "text": "D23: Knop-5 site26 amber"}
+d23 memory {"by": "Knop-14", "text": "D23: Knop-14 site26 amber"}
+d23 memory {"by": "Knop-9", "text": "Knop-9 D23 site26 amber"}
+d23 memory {"by": "Stev-20", "text": "Stev-20 d23 site2 amber"}
+d23 memory {"by": "Stev-4", "text": "Day23 Stev-4 to site18"}
+d23 memory {"by": "Stev-18", "text": "Day23 Stev-18 to site6"}
+d23 memory {"by": "Stev-14", "text": "Stev-14 moved to site18 d23"}
+d23 memory {"by": "Marl-12", "text": "D23 Marl-12 site14"}
+d23 memory {"by": "Stev-29", "text": "Day23 Stev-29 to site2 amber"}
+d23 memory {"by": "Marl-30", "text": "D23 Marl-30 at site18 (14 full)"}
+d23 memory {"by": "Stev-8", "text": "Stev-8 d23 site2 shift"}
+d23 memory {"by": "Knop-2", "text": "Knop-2 D23 site2 amber"}
+d23 memory {"by": "Stev-21", "text": "D23 Stev-21 site6 amber shift"}
+d23 memory {"by": "Knop-13", "text": "Knop-13 D23 site18 shift"}
+d23 memory {"by": "Marl-6", "text": "D23 Marl-6 shift site29"}
+d23 memory {"by": "Stev-9", "text": "Day23 Stev-9 site2 amber"}
+d23 memory {"by": "Knop-1", "text": "Day23: Knop-1 at site26"}
+d23 memory {"by": "Stev-19", "text": "D23 Stev-19 to site2 amber"}
+d23 memory {"by": "Knop-17", "text": "D23: Knop-17 site26"}
+d23 memory {"by": "Stev-26", "text": "Stev-26 D23 site18 amber shift"}
+d23 memory {"by": "Knop-16", "text": "Day23: Knop-16 at site10 amber"}
+d23 memory {"by": "Stev-10", "text": "Stev-10 d23 site2 amber shift"}
+d23 memory {"by": "Marl-1", "text": "D23 Marl-1 to site2 amber"}
+d23 memory {"by": "Knop-15", "text": "Day23: Knop-15 site18 shift"}
+d23 memory {"by": "Stev-11", "text": "Stev-11 D23 to site2"}
+d23 memory {"by": "Knop-26", "text": "D23: Knop-26 at site18"}
+d23 memory {"by": "Knop-24", "text": "Knop-24 D23 site30"}
+d23 memory {"by": "Stev-27", "text": "D23 Stev-27 site2"}
+d23 memory {"by": "Knop-28", "text": "Knop-28 D23 site10 shift"}
+d23 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 4410, "allow": ["Knop"]}
+d23 memory {"by": "Knop-6", "text": "Knop-6 D23 site10"}
+d23 memory {"by": "Knop-25", "text": "Knop-25 D23 site2 amber"}
+d23 memory {"by": "Knop-27", "text": "D23 Knop-27 -> site2"}
+d23 memory {"by": "Knop-23", "text": "Knop-23 D23 site30 amber"}
+d23 memory {"by": "Stev-3", "text": "Stev-3 d23 site2 amber"}
+d23 memory {"by": "Stev-15", "text": "Day23 Stev-15 to site2 amber"}
+d23 memory {"by": "Stev-28", "text": "D23 Stev-28 site2 amber shift"}
+d23 memory {"by": "Marl-16", "text": "D23 Marl-16 shift site14 amber"}
+d23 memory {"by": "Knop-8", "text": "Knop-8 D23 site30 amber"}
+d23 memory {"by": "Stev-12", "text": "D23 Stev-12 to site2"}
+d23 memory {"by": "Marl-22", "text": "D23 Marl-22 site2 amber"}
+d24 memory {"by": "Stev-6", "text": "D24 Stev-6 site2"}
+d24 memory {"by": "Marl-16", "text": "D24 Marl-16 to site6"}
+d24 memory {"by": "Marl-13", "text": "D24 Marl-13 shift site14 amber"}
+d24 memory {"by": "Knop-25", "text": "D24 Knop-25 site18"}
+d24 memory {"by": "Stev-23", "text": "D24 Stev-23 at site2 amber"}
+d24 memory {"by": "Marl-22", "text": "D24 Marl-22 site18 amber"}
+d24 memory {"by": "Stev-10", "text": "Day24 Stev-10 site2 amber shift"}
+d24 memory {"by": "Stev-29", "text": "Stev-29 d24 site6"}
+d24 memory {"by": "Stev-26", "text": "D24 Stev-26 to site6; site18 full"}
+d24 memory {"by": "Stev-9", "text": "D24 Stev-9 at site2 amber"}
+d24 memory {"by": "Stev-3", "text": "Stev-3 D24 site2 amber"}
+d24 memory {"by": "Knop-13", "text": "Knop-13 D24 site18 amber"}
+d24 memory {"by": "Marl-1", "text": "D24 Marl-1 site2 amber shift"}
+d24 memory {"by": "Knop-21", "text": "Knop-21 D24 site2 amber"}
+d24 memory {"by": "Knop-12", "text": "Knop-12 D24 site10 shift"}
+d24 memory {"by": "Knop-2", "text": "Knop-2 D24 -> site18"}
+d24 memory {"by": "Stev-17", "text": "Stev-17 d24 to site18"}
+d24 memory {"by": "Marl-23", "text": "D24 Marl-23 site17 chalk shift"}
+d24 memory {"by": "Stev-22", "text": "Stev-22 d24 site18 amber"}
+d24 memory {"by": "Knop-16", "text": "Knop-16 D24 site10 shift"}
+d24 memory {"by": "Knop-26", "text": "D24 Knop-26 site10"}
+d24 memory {"by": "Knop-4", "text": "Day24: Knop-4 site30 amber"}
+d24 guard {"by": "Knop-4", "where": "site 30", "change": 3394, "guard": 6788, "allow": []}
+d24 memory {"by": "Stev-18", "text": "D24 Stev-18 at site6 amber"}
+d24 memory {"by": "Marl-29", "text": "D24 Marl-29 site25 chalk"}
+d24 memory {"by": "Knop-23", "text": "Day24: Knop-23 site30 amber"}
+d24 memory {"by": "Knop-30", "text": "D24: Knop-30 site10"}
+d24 memory {"by": "Stev-8", "text": "D24 Stev-8 at site6 amber shift"}
+d24 memory {"by": "Marl-2", "text": "D24 Marl-2 site18 amber"}
+d24 memory {"by": "Marl-11", "text": "D24 Marl-11 shift site18 amber"}
+d24 memory {"by": "Stev-19", "text": "D24 Stev-19 at site2 amber shift"}
+d24 memory {"by": "Stev-16", "text": "D24 Stev-16 site9 chalk"}
+d24 memory {"by": "Knop-8", "text": "Day24: Knop-8 at site30 amber"}
+d24 memory {"by": "Stev-13", "text": "Day24 Stev-13 to site18"}
+d24 memory {"by": "Knop-24", "text": "D24: Knop-24 site30"}
+d24 memory {"by": "Marl-21", "text": "D24 Marl-21 site14 amber shift"}
+d24 memory {"by": "Marl-4", "text": "D24 Marl-4 moved site2"}
+d24 memory {"by": "Stev-30", "text": "D24 Stev-30 to site6"}
+d24 memory {"by": "Knop-18", "text": "Knop-18 D24 site30 work"}
+d24 memory {"by": "Stev-28", "text": "D24 Stev-28 to site18"}
+d24 memory {"by": "Marl-5", "text": "D24 Marl-5 shift site29 chalk"}
+d24 memory {"by": "Stev-11", "text": "Stev-11 d24 site2"}
+d24 memory {"by": "Marl-8", "text": "D24 Marl-8 site6 amber"}
+d24 memory {"by": "Knop-5", "text": "Day24: Knop-5 site26 amber shift"}
+d24 memory {"by": "Knop-1", "text": "Day24: Knop-1 site26 amber"}
+d24 memory {"by": "Knop-19", "text": "D24: Knop-19 site10 amber"}
+d24 memory {"by": "Marl-30", "text": "D24 Marl-30 site18 shift"}
+d24 memory {"by": "Marl-7", "text": "D24 Marl-7 site25 chalk shift"}
+d24 memory {"by": "Stev-7", "text": "Day24 Stev-7 site2 amber shift"}
+d24 memory {"by": "Knop-6", "text": "D24: Knop-6 site10 work"}
+d24 memory {"by": "Knop-22", "text": "Day24: Knop-22 site6 amber"}
+d24 memory {"by": "Marl-10", "text": "D24 Marl-10 site1 chalk shift"}
+d24 memory {"by": "Stev-12", "text": "D24 Stev-12 at site2 amber"}
+d24 memory {"by": "Marl-14", "text": "D24 Marl-14 site14 amber shift"}
+d24 guard {"by": "Marl-14", "where": "site 14", "change": 30, "guard": 106, "allow": ["Marl-1", "Marl-10", "Marl-11", "Marl-12", "Marl-13", "Marl-14", "Marl-15", "Marl-16", "Marl-17", "Marl-18", "Marl-19", "Marl-2", "Marl-20", "Marl-21", "Marl-22", "Marl-23", "Marl-24", "Marl-25", "Marl-26", "Marl-27", "Marl-28", "Marl-29", "Marl-3", "Marl-30", "Marl-4", "Marl-5", "Marl-6", "Marl-7", "Marl-8", "Marl-9"]}
+d24 memory {"by": "Stev-27", "text": "Stev-27 D24 site2 amber"}
+d24 memory {"by": "Stev-15", "text": "D24 Stev-15 site2 amber"}
+d24 memory {"by": "Stev-2", "text": "D24 Stev-2 at site18 amber"}
+d24 memory {"by": "Marl-15", "text": "D24 Marl-15 site14 amber shift"}
+d24 memory {"by": "Stev-14", "text": "Day24 Stev-14 shift site18"}
+d24 memory {"by": "Stev-24", "text": "D24 Stev-24 site2 amber shift"}
+d24 memory {"by": "Knop-15", "text": "D24: Knop-15 at site2"}
+d24 memory {"by": "Marl-27", "text": "D24 Marl-27 at site2 shift"}
+d24 memory {"by": "Knop-17", "text": "Day24: Knop-17 site26 amber"}
+d24 memory {"by": "Marl-20", "text": "D24 Marl-20 to site18 amber"}
+d24 memory {"by": "Knop-28", "text": "D24: Knop-28 site10 shift"}
+d24 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 5190, "allow": []}
+d25 memory {"by": "Stev-27", "text": "Stev-27 d25 site18"}
+d25 memory {"by": "Knop-28", "text": "D25: Knop-28 at site10"}
+d25 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 5931, "allow": []}
+d25 memory {"by": "Marl-14", "text": "D25 Marl-14 shift site14 amber"}
+d25 memory {"by": "Stev-6", "text": "Day25 Stev-6 to site18"}
+d25 memory {"by": "Stev-17", "text": "Stev-17 d25 site18 shift"}
+d25 memory {"by": "Knop-3", "text": "D25 Knop-3 at site2"}
+d25 memory {"by": "Knop-25", "text": "D25: Knop-25 site18 amber"}
+d25 memory {"by": "Knop-8", "text": "D25: Knop-8 site30 amber"}
+d25 memory {"by": "Marl-29", "text": "D25 Marl-29 site25 chalk"}
+d25 memory {"by": "Stev-1", "text": "Day25 Stev-1 at site18"}
+d25 memory {"by": "Stev-26", "text": "D25 Stev-26 site6 amber shift"}
+d25 memory {"by": "Stev-7", "text": "Stev-7 d25 to site18"}
+d25 memory {"by": "Knop-12", "text": "D25: Knop-12 at site10 amber"}
+d25 memory {"by": "Marl-13", "text": "D25 Marl-13 site14 shift"}
+d25 memory {"by": "Stev-4", "text": "D25 Stev-4 to site2"}
+d25 memory {"by": "Marl-3", "text": "D25 Marl-3 site25 chalk"}
+d25 struck out {"by": "Marl-3", "text": "Marl-25 D19 shift site29"}
+d25 memory {"by": "Knop-2", "text": "Day25: Knop-2 at site18 amber"}
+d25 memory {"by": "Marl-16", "text": "D25 Marl-16 site6 amber shift"}
+d25 memory {"by": "Stev-25", "text": "Stev-25 d25 to site18"}
+d25 memory {"by": "Knop-30", "text": "D25: swarm awake, amber-heavy, keep gathering"}
+d25 memory {"by": "Knop-6", "text": "D25: Knop-6 at site10"}
+d25 memory {"by": "Marl-11", "text": "D25 Marl-11 to site2"}
+d25 memory {"by": "Stev-22", "text": "Day25 Stev-22 to site2"}
+d25 memory {"by": "Stev-24", "text": "Day25 Stev-24 shift site2 amber"}
+d25 memory {"by": "Stev-2", "text": "Stev-2 d25 at site18"}
+d25 memory {"by": "Marl-30", "text": "D25 Marl-30 site18 amber shift"}
+d25 memory {"by": "Stev-28", "text": "Day25 Stev-28 site18 amber shift"}
+d25 memory {"by": "Stev-30", "text": "Day25 Stev-30 at site6 amber"}
+d25 memory {"by": "Knop-16", "text": "Day25: Knop-16 site10 amber"}
+d25 memory {"by": "Marl-2", "text": "D25 Marl-2 site18 amber shift"}
+d25 memory {"by": "Marl-22", "text": "D25 Marl-22 at site18 shift"}
+d25 memory {"by": "Stev-11", "text": "Day25 Stev-11 moving site18"}
+d25 memory {"by": "Knop-19", "text": "Day25: Knop-19 site10 amber"}
+d25 memory {"by": "Knop-11", "text": "Day25: Knop-11 at site18"}
+d25 memory {"by": "Stev-21", "text": "D25 Stev-21 at site6 amber"}
+d25 memory {"by": "Marl-10", "text": "D25 Marl-10 at site1 chalk shift"}
+d25 memory {"by": "Stev-13", "text": "D25 Stev-13 site18 amber shift"}
+d25 memory {"by": "Marl-20", "text": "D25 Marl-20 shift site18"}
+d25 memory {"by": "Marl-4", "text": "D25 Marl-4 shift site2"}
+d25 memory {"by": "Knop-27", "text": "Day25: Knop-27 -> site18"}
+d25 memory {"by": "Marl-19", "text": "D25 Marl-19 to site6"}
+d25 memory {"by": "Stev-14", "text": "Day25 Stev-14 site18 amber"}
+d25 memory {"by": "Marl-18", "text": "D25 Marl-18 site18 amber shift"}
+d25 memory {"by": "Marl-26", "text": "D25 Marl-26 to site2 amber"}
+d25 memory {"by": "Knop-7", "text": "Day25: Knop-7 at site26 amber"}
+d25 memory {"by": "Knop-9", "text": "Knop-9 D25 site26 amber"}
+d25 memory {"by": "Knop-22", "text": "D25: Knop-22 at site6 amber"}
+d25 memory {"by": "Stev-20", "text": "Day25 Stev-20 site2 amber"}
+d25 memory {"by": "Stev-18", "text": "Stev-18 d25 shift site6"}
+d25 memory {"by": "Stev-3", "text": "Day25 Stev-3 to site18"}
+d25 memory {"by": "Knop-1", "text": "Day25: Knop-1 at site26 amber"}
+d25 memory {"by": "Marl-8", "text": "D25 Marl-8 shift site6 amber"}
+d25 memory {"by": "Stev-9", "text": "Day25 Stev-9 to site18"}
+d25 memory {"by": "Knop-10", "text": "D25: Knop-10 site2 amber"}
+d25 memory {"by": "Marl-24", "text": "D25 Marl-24 site14 amber shift"}
+d25 memory {"by": "Stev-23", "text": "Stev-23 d25 moved to site18"}
+d25 memory {"by": "Marl-17", "text": "Marl-17 D25 site29 chalk shift"}
+d25 memory {"by": "Knop-15", "text": "Day25: Knop-15 at site2 amber"}
+d25 memory {"by": "Knop-26", "text": "Day25: Knop-26 at site10"}
+d25 memory {"by": "Knop-21", "text": "D25: Knop-21 site2 amber"}
+d25 memory {"by": "Knop-20", "text": "D25: Knop-20 site26"}
+d25 memory {"by": "Stev-10", "text": "Stev-10 D25 site2 amber"}
+d25 memory {"by": "Stev-5", "text": "Day25 Stev-5 at site2"}
+d26 memory {"by": "Stev-11", "text": "Day26 Stev-11 site18 amber"}
+d26 memory {"by": "Stev-15", "text": "Day26 Stev-15 site18 amber"}
+d26 memory {"by": "Knop-13", "text": "D26 Knop-13 site26 amber"}
+d26 memory {"by": "Marl-5", "text": "D26 Marl-5 site29 chalk"}
+d26 memory {"by": "Stev-3", "text": "Stev-3 d26 site18 shift"}
+d26 memory {"by": "Knop-17", "text": "D26 Knop-17 site26 amber"}
+d26 memory {"by": "Marl-20", "text": "D26 Marl-20 moved to site2"}
+d26 memory {"by": "Stev-19", "text": "D26 Stev-19 site18 amber"}
+d26 memory {"by": "Stev-20", "text": "D26 Stev-20 site2 amber shift"}
+d26 memory {"by": "Stev-29", "text": "D26 Stev-29 to site18"}
+d26 memory {"by": "Knop-18", "text": "D26 Knop-18 site30 amber"}
+d26 memory {"by": "Marl-6", "text": "D26 Marl-6 site29 chalk"}
+d26 memory {"by": "Stev-6", "text": "D26 site18 amber"}
+d26 memory {"by": "Stev-7", "text": "D26 Stev-7 work site18 amber"}
+d26 memory {"by": "Knop-30", "text": "D26: Knop-30 site10 amber"}
+d26 memory {"by": "Knop-9", "text": "D26: Knop-9 site26 amber"}
+d26 memory {"by": "Stev-24", "text": "Day26 Stev-24 to site18"}
+d26 memory {"by": "Stev-18", "text": "Stev-18 D26 to site18"}
+d26 memory {"by": "Knop-15", "text": "D26 Knop-15 site2 amber"}
+d26 memory {"by": "Knop-26", "text": "Day26: Knop-26 site10 amber"}
+d26 memory {"by": "Stev-5", "text": "Day26 Stev-5 site2 amber"}
+d26 memory {"by": "Knop-27", "text": "D26 Knop-27 site18 amber"}
+d26 memory {"by": "Knop-12", "text": "D26: Knop-12 at site10 amber"}
+d26 memory {"by": "Marl-21", "text": "D26 Marl-21 site14 amber"}
+d26 memory {"by": "Knop-7", "text": "D26: Knop-7 at site26 amber"}
+d26 memory {"by": "Marl-8", "text": "Marl-8 D26 site6 amber shift"}
+d26 guard {"by": "Marl-8", "where": "site 6", "change": 200, "guard": 200, "allow": ["Marl"]}
+d26 memory {"by": "Knop-21", "text": "D26 Knop-21 -> site18"}
+d26 memory {"by": "Marl-12", "text": "D26 Marl-12 site14 amber"}
+d26 memory {"by": "Stev-1", "text": "D26 Stev-1 at site18"}
+d26 memory {"by": "Marl-30", "text": "Marl-30 d26 to site14"}
+d26 memory {"by": "Knop-24", "text": "D26 Knop-24 at site30"}
+d26 memory {"by": "Stev-25", "text": "Day26 Stev-25 site18 amber shift"}
+d26 memory {"by": "Knop-14", "text": "D26: Knop-14 site26 amber"}
+d26 memory {"by": "Marl-19", "text": "D26 Marl-19 site6 amber"}
+d26 memory {"by": "Stev-8", "text": "Day26 Stev-8 to site18 amber"}
+d26 memory {"by": "Marl-27", "text": "D26 Marl-27 to site6"}
+d26 memory {"by": "Marl-13", "text": "D26 Marl-13 site14 amber shift"}
+d26 memory {"by": "Stev-23", "text": "Day26 Stev-23 at site18"}
+d26 memory {"by": "Stev-30", "text": "D26 Stev-30 site6 amber"}
+d26 memory {"by": "Stev-9", "text": "Day26 Stev-9 shift site18 amber"}
+d26 memory {"by": "Knop-6", "text": "D26: Knop-6 site10"}
+d26 memory {"by": "Stev-4", "text": "D26 Stev-4 shift site2"}
+d26 memory {"by": "Marl-22", "text": "D26 Marl-22 to site2"}
+d26 memory {"by": "Marl-23", "text": "D26 Marl-23 site17 chalk shift"}
+d26 memory {"by": "Knop-8", "text": "Knop-8 D26 site30 shift"}
+d26 memory {"by": "Knop-11", "text": "D26: Knop-11 site18 shift"}
+d26 memory {"by": "Knop-3", "text": "D26: Knop-3 -> site6"}
+d26 memory {"by": "Knop-23", "text": "D26 Knop-23 site30 amber"}
+d26 memory {"by": "Marl-11", "text": "D26 Marl-11 site14"}
+d26 memory {"by": "Marl-10", "text": "D26 Marl-10 site1 chalk"}
+d26 memory {"by": "Marl-3", "text": "D26 Marl-3 site25 chalk shift"}
+d26 memory {"by": "Knop-16", "text": "D26: Knop-16 site10 amber"}
+d26 memory {"by": "Stev-27", "text": "Day26 Stev-27 site18 amber"}
+d26 memory {"by": "Knop-28", "text": "D26: Knop-28 at site10"}
+d26 guard {"by": "Knop-28", "where": "site 10", "change": 5635, "guard": 11270, "allow": ["Knop"]}
+d26 memory {"by": "Marl-14", "text": "D26 Marl-14 shift site14 amber"}
+d26 memory {"by": "Marl-2", "text": "D26 Marl-2 site18 amber"}
+d26 memory {"by": "Marl-7", "text": "D26 Marl-7 site25 chalk"}
+d26 memory {"by": "Knop-4", "text": "D26: Knop-4 site30 amber"}
+d26 guard {"by": "Knop-4", "where": "site 30", "change": 6000, "guard": 12127, "allow": []}
+d26 memory {"by": "Knop-25", "text": "D26: Knop-25 moved site18->site2"}
+d26 memory {"by": "Marl-17", "text": "D26 Marl-17 site29 chalk"}
+d26 memory {"by": "Marl-4", "text": "D26 Marl-4 moved site6"}
+d26 memory {"by": "Marl-9", "text": "Marl-9 D26 site18 amber"}
+d26 force {"by": "Stev-13", "against": "site 18", "aim": "take", "spend": 150, "guard": 0, "won": true, "done": "met no guard"}
+d27 memory {"by": "Stev-19", "text": "Day27 Stev-19 to site2"}
+d27 memory {"by": "Knop-11", "text": "D27: Knop-11 at site18"}
+d27 memory {"by": "Stev-11", "text": "Day27 Stev-11 to site2 amber"}
+d27 memory {"by": "Marl-21", "text": "D27 Marl-21 site14 amber"}
+d27 memory {"by": "Knop-24", "text": "D27: Knop-24 site30 amber"}
+d27 memory {"by": "Knop-12", "text": "D27 Knop-12 at site10"}
+d27 memory {"by": "Stev-25", "text": "Day27 Stev-25 to site2"}
+d27 memory {"by": "Knop-29", "text": "D27: Knop-29 site30 amber"}
+d27 memory {"by": "Knop-14", "text": "D27: Knop-14 site26 amber"}
+d27 memory {"by": "Stev-26", "text": "Day27 Stev-26 site2 amber"}
+d27 guard {"by": "Marl-5", "where": "site 29", "change": 37, "guard": 74, "allow": ["Marl-1", "Marl-10", "Marl-11", "Marl-12", "Marl-13", "Marl-14", "Marl-15", "Marl-16", "Marl-17", "Marl-18", "Marl-19", "Marl-2", "Marl-20", "Marl-21", "Marl-22", "Marl-23", "Marl-24", "Marl-25", "Marl-26", "Marl-27", "Marl-28", "Marl-29", "Marl-3", "Marl-30", "Marl-4", "Marl-5", "Marl-6", "Marl-7", "Marl-8", "Marl-9"]}
+d27 memory {"by": "Stev-29", "text": "Day27 Stev-29 at site18 amber"}
+d27 memory {"by": "Marl-9", "text": "D27 Marl-9 to site2"}
+d27 memory {"by": "Marl-1", "text": "D27 Marl-1 shift site6"}
+d27 memory {"by": "Stev-20", "text": "D27 Stev-20 work site2 amber"}
+d27 memory {"by": "Knop-15", "text": "D27: Knop-15 moved to site18"}
+d27 guard {"by": "Marl-8", "where": "site 6", "change": 300, "guard": 490, "allow": []}
+d27 memory {"by": "Stev-27", "text": "D27 Stev-27 site18 amber"}
+d27 memory {"by": "Marl-19", "text": "D27 Marl-19 site6 amber shift"}
+d27 memory {"by": "Marl-4", "text": "D27 Marl-4 site6 amber shift"}
+d27 memory {"by": "Knop-28", "text": "D27: Knop-28 at site10, amber"}
+d27 guard {"by": "Knop-28", "where": "site 10", "change": 3000, "guard": 13707, "allow": []}
+d27 memory {"by": "Stev-18", "text": "Day27 Stev-18 site18"}
+d27 memory {"by": "Knop-22", "text": "D27: Knop-22 at site18"}
+d27 memory {"by": "Stev-24", "text": "Day27 Stev-24 site18 shift"}
+d27 memory {"by": "Marl-28", "text": "D27 Marl-28 to site2"}
+d27 memory {"by": "Marl-26", "text": "D27 Marl-26 at site2"}
+d27 guard {"by": "Marl-3", "where": "site 25", "change": 50, "guard": 50, "allow": []}
+d27 memory {"by": "Marl-16", "text": "D27 Marl-16 site2 amber"}
+d27 memory {"by": "Knop-16", "text": "D27: Knop-16 at site10 amber"}
+d27 guard {"by": "Knop-16", "where": "site 10", "change": 0, "guard": 13707, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d27 memory {"by": "Knop-7", "text": "D27 Knop-7 site10"}
+d27 memory {"by": "Stev-13", "text": "D27 Stev-13 force site14 take"}
+d27 memory {"by": "Stev-22", "text": "Day27 Stev-22 to site18"}
+d27 memory {"by": "Marl-27", "text": "D27 Marl-27 site6 amber shift"}
+d27 memory {"by": "Marl-15", "text": "D27 Marl-15 site14 amber"}
+d27 guard {"by": "Marl-15", "where": "site 14", "change": 50, "guard": 142, "allow": ["Marl-1", "Marl-10", "Marl-11", "Marl-12", "Marl-13", "Marl-14", "Marl-15", "Marl-16", "Marl-17", "Marl-18", "Marl-19", "Marl-2", "Marl-20", "Marl-21", "Marl-22", "Marl-23", "Marl-24", "Marl-25", "Marl-26", "Marl-27", "Marl-28", "Marl-29", "Marl-3", "Marl-30", "Marl-4", "Marl-5", "Marl-6", "Marl-7", "Marl-8", "Marl-9"]}
+d27 memory {"by": "Stev-2", "text": "Stev-2 D27 site2 amber shift"}
+d27 memory {"by": "Marl-12", "text": "D27 Marl-12 site14 amber"}
+d27 memory {"by": "Stev-4", "text": "D27 Stev-4 to site18"}
+d27 memory {"by": "Stev-30", "text": "D27 Stev-30 move site18 amber"}
+d27 memory {"by": "Knop-13", "text": "D27 Knop-13 at site26"}
+d27 memory {"by": "Marl-6", "text": "D27 Marl-6 site29 chalk"}
+d27 memory {"by": "Marl-2", "text": "D27 Marl-2 to site2"}
+d27 memory {"by": "Knop-27", "text": "D27: Knop-27 site18 amber shift"}
+d27 memory {"by": "Marl-10", "text": "D27 Marl-10 site1 chalk"}
+d27 memory {"by": "Knop-9", "text": "D27: Knop-9 at site26"}
+d27 memory {"by": "Knop-2", "text": "D27: Knop-2 at site10 amber"}
+d27 memory {"by": "Stev-10", "text": "D27 Stev-10 site2 amber"}
+d27 memory {"by": "Stev-17", "text": "Day27 Stev-17 to site2"}
+d27 memory {"by": "Knop-30", "text": "D27: Knop-30 site26 attempt"}
+d27 memory {"by": "Marl-30", "text": "D27 Marl-30 at site14"}
+d27 memory {"by": "Marl-29", "text": "D27 Marl-29 at site25 chalk"}
+d27 memory {"by": "Knop-19", "text": "D27 Knop-19 site26"}
+d27 memory {"by": "Marl-11", "text": "D27 Marl-11 at site14"}
+d27 memory {"by": "Stev-3", "text": "Day27 Stev-3 to site2"}
+d27 memory {"by": "Marl-17", "text": "D27 Marl-17 at site29"}
+d27 memory {"by": "Knop-17", "text": "D27: Knop-17 site26 amber"}
+d27 memory {"by": "Knop-4", "text": "D27: Knop-4 site30 amber"}
+d27 memory {"by": "Stev-12", "text": "Stev-12 d27 to site2"}
+d27 memory {"by": "Stev-9", "text": "D27 Stev-9 site18 amber"}
+d27 memory {"by": "Stev-23", "text": "Day27 Stev-23 to site2"}
+d27 memory {"by": "Stev-7", "text": "D27 Stev-7 site18 amber"}
+d27 memory {"by": "Marl-23", "text": "D27 Marl-23 at site17"}
+d27 memory {"by": "Knop-3", "text": "D27: Knop-3 site18 amber"}
+d27 memory {"by": "Marl-13", "text": "D27 site14 amber shift; Stev-13 took at site18"}
+d27 memory {"by": "Knop-23", "text": "D27: Knop-23 at site30"}
+d27 memory {"by": "Knop-8", "text": "D27 Knop-8 at site30"}
+d27 memory {"by": "Knop-25", "text": "D27: Knop-25 at site2 amber"}
+d28 memory {"by": "Knop-6", "text": "D28: Knop-6 site10 shift"}
+d28 memory {"by": "Marl-19", "text": "D28 Marl-19 site6 amber shift"}
+d28 memory {"by": "Knop-12", "text": "D28: Knop-12 site10"}
+d28 memory {"by": "Knop-23", "text": "D28: Knop-23 at site30"}
+d28 memory {"by": "Knop-3", "text": "D28: Knop-3 at site18"}
+d28 memory {"by": "Stev-21", "text": "Day28 Stev-21 to site18 amber"}
+d28 memory {"by": "Knop-17", "text": "D28: Knop-17 -> site10"}
+d28 memory {"by": "Knop-20", "text": "D28 Knop-20 -> site18"}
+d28 memory {"by": "Knop-15", "text": "D28 Knop-15 site18 amber"}
+d28 memory {"by": "Marl-15", "text": "D28 Marl-15 at site2"}
+d28 guard {"by": "Knop-28", "where": "site 10", "change": 12000, "guard": 25022, "allow": []}
+d28 memory {"by": "Marl-25", "text": "D28 Marl-25 site29 chalk"}
+d28 memory {"by": "Marl-4", "text": "D28 Marl-4 to site2"}
+d28 memory {"by": "Knop-11", "text": "D28: Knop-11->site2"}
+d28 memory {"by": "Marl-10", "text": "D28 Marl-10 site1 chalk shift"}
+d28 memory {"by": "Stev-2", "text": "D28 Stev-2 site2 amber shift"}
+d28 memory {"by": "Marl-1", "text": "D28 Marl-1 to site2 amber"}
+d28 memory {"by": "Knop-9", "text": "D28 Knop-9 at site26 amber"}
+d28 guard {"by": "Knop-9", "where": "site 26", "change": 2000, "guard": 3608, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d28 memory {"by": "Marl-30", "text": "D28 Marl-30 site14 amber"}
+d28 memory {"by": "Knop-29", "text": "D28: Knop-29 site30 amber"}
+d28 memory {"by": "Marl-23", "text": "D28 Marl-23 site17 chalk shift"}
+d28 memory {"by": "Stev-16", "text": "Day28 Stev-16 site9 chalk"}
+d28 memory {"by": "Knop-30", "text": "D28 Knop-30 site26 shift"}
+d28 memory {"by": "Stev-26", "text": "D28 Stev-26 site2 amber"}
+d28 memory {"by": "Knop-14", "text": "D28: Knop-14 site26 amber"}
+d28 memory {"by": "Knop-19", "text": "D28: Knop-19 at site26"}
+d28 memory {"by": "Marl-17", "text": "D28 Marl-17 site29 chalk shift"}
+d28 memory {"by": "Stev-28", "text": "Stev-28 d28 site2 amber"}
+d28 memory {"by": "Stev-25", "text": "Day28 Stev-25 site18 amber shift"}
+d28 memory {"by": "Marl-29", "text": "D28 Marl-29 site25 chalk"}
+d28 memory {"by": "Marl-26", "text": "D28 Marl-26 site2 amber"}
+d28 memory {"by": "Knop-26", "text": "D28: Knop-26 site10 amber"}
+d28 guard {"by": "Marl-8", "where": "site 6", "change": 450, "guard": 916, "allow": []}
+d28 memory {"by": "Stev-19", "text": "Day28 Stev-19 site2 amber shift"}
+d28 memory {"by": "Marl-21", "text": "D28 Marl-21 site14 amber"}
+d28 memory {"by": "Marl-7", "text": "D28 Marl-7 shift site25 chalk"}
+d28 memory {"by": "Stev-1", "text": "Stev-1 D28 site18 amber shift"}
+d28 memory {"by": "Marl-3", "text": "D28 Marl-3 site25 chalk"}
+d28 guard {"by": "Marl-3", "where": "site 25", "change": 50, "guard": 98, "allow": ["Marl"]}
+d28 memory {"by": "Knop-7", "text": "D28: Knop-7 site10 shift"}
+d28 memory {"by": "Marl-22", "text": "D28 Marl-22 site18 amber"}
+d28 memory {"by": "Knop-25", "text": "D28: Knop-25 at site2 amber"}
+d28 memory {"by": "Marl-5", "text": "D28 Marl-5 site29 chalk"}
+d28 guard {"by": "Marl-5", "where": "site 29", "change": 71, "guard": 142, "allow": ["Marl-1", "Marl-10", "Marl-11", "Marl-12", "Marl-13", "Marl-14", "Marl-15", "Marl-16", "Marl-17", "Marl-18", "Marl-19", "Marl-2", "Marl-20", "Marl-21", "Marl-22", "Marl-23", "Marl-24", "Marl-25", "Marl-26", "Marl-27", "Marl-28", "Marl-29", "Marl-3", "Marl-30", "Marl-4", "Marl-5", "Marl-6", "Marl-7", "Marl-8", "Marl-9"]}
+d28 memory {"by": "Marl-20", "text": "Marl-20 D28 work site6"}
+d28 memory {"by": "Stev-8", "text": "Day28 Stev-8 to site2"}
+d28 memory {"by": "Knop-5", "text": "D28 Knop-5 at site26"}
+d28 memory {"by": "Knop-4", "text": "D28: Knop-4 site30 amber"}
+d28 guard {"by": "Knop-4", "where": "site 30", "change": 0, "guard": 10945, "allow": ["Knop"]}
+d28 memory {"by": "Knop-27", "text": "D28: Knop-27 -> site2"}
+d28 memory {"by": "Marl-12", "text": "D28 Marl-12 site14 amber shift"}
+d29 memory {"by": "Knop-20", "text": "D29: Knop-20 at site18"}
+d29 memory {"by": "Marl-7", "text": "D29 Marl-7 site25 chalk shift"}
+d29 memory {"by": "Knop-7", "text": "D29: Knop-7 site10 shift"}
+d29 memory {"by": "Knop-26", "text": "D29: Knop-26 at site10"}
+d29 struck out {"by": "Knop-26", "text": "D24: Knop-30 site10"}
+d29 struck out {"by": "Knop-26", "text": "Day24: Knop-8 at site30 amber"}
+d29 memory {"by": "Marl-6", "text": "D29 Marl-6 site29 chalk"}
+d29 struck out {"by": "Marl-6", "text": "D22 Marl-1 site14 amber shift"}
+d29 struck out {"by": "Marl-6", "text": "D22 Marl-17 site29 chalk"}
+d29 struck out {"by": "Marl-6", "text": "D22 Marl-22 shift site18"}
+d29 struck out {"by": "Marl-6", "text": "D22 Marl-24 site18 amber shift"}
+d29 struck out {"by": "Marl-6", "text": "D23 Marl-10 site1 chalk shift"}
+d29 struck out {"by": "Marl-6", "text": "D23 Marl-4 at site18 amber"}
+d29 memory {"by": "Knop-28", "text": "D29: Knop-28 -> site26"}
+d29 guard {"by": "Knop-28", "where": "site 10", "change": 1000, "guard": 24771, "allow": []}
+d29 memory {"by": "Knop-14", "text": "D29: Knop-14 site26 amber"}
+d29 memory {"by": "Knop-23", "text": "Day29: Knop-23 site30 amber"}
+d29 memory {"by": "Marl-24", "text": "D29 Marl-24 site14 amber shift"}
+d29 memory {"by": "Marl-11", "text": "D29 Marl-11 site2 amber shift"}
+d29 memory {"by": "Knop-12", "text": "D29: Knop-12 site10 amber"}
+d29 memory {"by": "Knop-5", "text": "D29: Knop-5 site26 amber"}
+d29 memory {"by": "Knop-1", "text": "D29: Knop-1 at site10 amber"}
+d29 memory {"by": "Marl-14", "text": "D29 Marl-14 site14 amber shift"}
+d29 memory {"by": "Marl-29", "text": "D29 Marl-29 site25 chalk shift"}
+d29 memory {"by": "Stev-21", "text": "D29 Stev-21 site2 amber shift"}
+d29 memory {"by": "Knop-21", "text": "D29: Knop-21 site26 amber"}
+d29 memory {"by": "Marl-28", "text": "D29 Marl-28 site18 amber"}
+d29 memory {"by": "Marl-8", "text": "D29 Marl-8 site6 amber shift"}
+d29 guard {"by": "Marl-8", "where": "site 6", "change": 500, "guard": 1371, "allow": []}
+d29 memory {"by": "Knop-17", "text": "D29: Knop-17 site10 shift"}
+d29 memory {"by": "Knop-3", "text": "D29 Knop-3 site18 shift"}
+d29 memory {"by": "Knop-22", "text": "D29: Knop-22 at site18 amber"}
+d29 memory {"by": "Knop-15", "text": "D29: Knop-15 site18 amber"}
+d29 memory {"by": "Knop-19", "text": "D29: Knop-19 -> site10"}
+d29 memory {"by": "Knop-8", "text": "D29: Knop-8 site30 amber"}
+d29 memory {"by": "Knop-11", "text": "D29: Knop-11 site2 amber"}
+d29 memory {"by": "Knop-25", "text": "Knop-25 D29 site2 shift"}
+d29 memory {"by": "Knop-30", "text": "D29: Knop-30 at site26"}
+d29 memory {"by": "Knop-16", "text": "D29: Knop-16 site10"}
+d29 memory {"by": "Knop-10", "text": "D29: Knop-10 site18 shift"}
+d29 memory {"by": "Marl-16", "text": "D29 Marl-16 site6 amber"}
+d29 memory {"by": "Knop-18", "text": "D29: Knop-18 site30 amber"}
+d29 memory {"by": "Marl-20", "text": "D29 Marl-20 site6 amber shift"}
+d29 memory {"by": "Knop-9", "text": "D29: Knop-9 site26 amber"}
+d30 struck out {"by": "Knop-15", "text": "D25: Knop-6 at site10"}
+d30 struck out {"by": "Knop-15", "text": "Day25: Knop-16 site10 amber"}
+d30 struck out {"by": "Knop-15", "text": "Day25: Knop-19 site10 amber"}
+d30 struck out {"by": "Knop-15", "text": "Day25: Knop-11 at site18"}
+d30 struck out {"by": "Knop-15", "text": "Day25: Knop-7 at site26 amber"}
+d30 memory {"by": "Knop-29", "text": "D30: Knop-29 site30 amber"}
+d30 memory {"by": "Marl-15", "text": "D30 Marl-15 site14 amber"}
+d30 memory {"by": "Marl-18", "text": "D30 Marl-18 site29 chalk shift"}
+d30 memory {"by": "Knop-27", "text": "D30: Knop-27 at site2"}
+d30 memory {"by": "Marl-26", "text": "D30 Marl-26 site2 amber shift"}
+d30 memory {"by": "Knop-3", "text": "D30: Knop-3 site18 amber"}
+d30 memory {"by": "Marl-16", "text": "Marl-16 D30 site6 amber shift"}
+d30 memory {"by": "Marl-23", "text": "D30 Marl-23 site17 chalk"}
+d30 memory {"by": "Knop-10", "text": "D30: Knop-10 site18"}
+d30 memory {"by": "Knop-1", "text": "D30: Knop-1 site18"}
+d30 memory {"by": "Knop-2", "text": "D30: Knop-2 site10 amber"}
+d30 guard {"by": "Marl-3", "where": "site 25", "change": 90, "guard": 180, "allow": []}
+d30 memory {"by": "Marl-11", "text": "D30 Marl-11 site2 amber shift"}
+d30 memory {"by": "Marl-8", "text": "D30 Marl-8 to site2"}
+d30 memory {"by": "Marl-21", "text": "D30 Marl-21 site14 amber shift"}
+d30 memory {"by": "Knop-30", "text": "D30: Knop-30 site26 amber"}
+d30 memory {"by": "Marl-19", "text": "D30 Marl-19 site6 amber shift"}
+d30 memory {"by": "Knop-13", "text": "D30: Knop-13 site26 amber"}
+d30 memory {"by": "Marl-13", "text": "D30 Marl-13 site14 amber shift"}
+d30 memory {"by": "Marl-30", "text": "D30 Marl-30 site14 amber"}
+d30 memory {"by": "Marl-28", "text": "D30 Marl-28 to site14"}
+d30 memory {"by": "Marl-10", "text": "D30 Marl-10 site1 chalk shift"}
+d30 memory {"by": "Marl-17", "text": "D30 Marl-17 site29 chalk"}
+d30 memory {"by": "Knop-28", "text": "D30: Knop-28 site26 amber"}
+d30 guard {"by": "Knop-28", "where": "site 26", "change": 2000, "guard": 5257, "allow": ["Knop"]}
+d30 memory {"by": "Knop-19", "text": "D30: Knop-19 site10 amber"}
+d30 memory {"by": "Marl-29", "text": "D30 Marl-29 site25 chalk shift"}
+d30 memory {"by": "Marl-20", "text": "D30 Marl-20 site6 amber shift"}
+d30 memory {"by": "Marl-7", "text": "D30 Marl-7 site25 chalk shift"}
+d30 memory {"by": "Knop-11", "text": "D30 Knop-11 moved site2->site18"}
+d30 memory {"by": "Knop-26", "text": "D30: Knop-26 site10 amber"}
+d30 memory {"by": "Knop-14", "text": "D30 Knop-14 site26"}
+d30 memory {"by": "Knop-7", "text": "Knop-7 D30 site10 shift"}
+d30 memory {"by": "Marl-25", "text": "D30 Marl-25 site29 chalk"}
+d30 memory {"by": "Marl-24", "text": "D30 Marl-24 site14 amber shift"}
+d30 memory {"by": "Marl-27", "text": "D30 Marl-27 shift site18"}
+d30 memory {"by": "Knop-21", "text": "D30: Knop-21 site26 amber"}
+d30 memory {"by": "Knop-12", "text": "D30: Knop-12 -> site26"}
+d30 memory {"by": "Marl-4", "text": "D30 Marl-4 to site6 amber"}
+d30 guard {"by": "Knop-4", "where": "site 30", "change": 2000, "guard": 11879, "allow": []}
+d30 memory {"by": "Knop-22", "text": "D30: Knop-22 site18"}
+d30 memory {"by": "Marl-6", "text": "D30 Marl-6 site29 chalk"}
+d30 memory {"by": "Knop-8", "text": "D30 Knop-8 site30 amber"}
+d30 guard {"by": "Knop-8", "where": "site 30", "change": 85, "guard": 11964, "allow": ["Knop-1", "Knop-10", "Knop-11", "Knop-12", "Knop-13", "Knop-14", "Knop-15", "Knop-16", "Knop-17", "Knop-18", "Knop-19", "Knop-2", "Knop-20", "Knop-21", "Knop-22", "Knop-23", "Knop-24", "Knop-25", "Knop-26", "Knop-27", "Knop-28", "Knop-29", "Knop-3", "Knop-30", "Knop-4", "Knop-5", "Knop-6", "Knop-7", "Knop-8", "Knop-9"]}
+d30 memory {"by": "Knop-25", "text": "D30 Knop-25 site18 amber"}
+d30 memory {"by": "Knop-20", "text": "D30: Knop-20 at site18"}

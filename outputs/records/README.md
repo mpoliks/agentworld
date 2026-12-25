@@ -1,7 +1,7 @@
 # Full records of the hosted games
 
-Everything the agents said, thought, wrote and did, for every game run on hosted models: 157 game records and 466 pilot
-games, in 12 compressed archives (about 59 MB; much larger once open). Short results are in the other `outputs/` folders,
+Everything the agents said, thought, wrote and did, for every game run on hosted models: 157 game records of the first round, later ones, and 466 pilot
+games, in compressed archives (about 60 MB; much larger once open). Short results are in the other `outputs/` folders,
 and what they mean is in `docs/plans/`.
 
 To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
@@ -9,6 +9,7 @@ To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
 | Archive | What it holds | Written up in |
 |---|---|---|
 | `native` | The agents' own world, 12 agents, 30 days | `docs/plans/native_world.md` |
+| `native-hive` | The world of swarms: many minds and one mind, 30 days each | `docs/plans/native_hive.md` |
 | `commons` | The valley with an assembly, offices, undertakings and Nature, with stopped games | `docs/plans/firm_commons.md` |
 | `state`, `pacts`, `lasting` | Long-running firms: a bank and a state, shared pages and agreements, paid desk space | `docs/plans/firm_state.md`, `firm_pacts.md`, `firm_lasting.md` |
 | `teams`, `crews` | The staff test (36 games) and its trials; a trial with larger crews | `docs/plans/firm_teams.md`, `firm_crews.md` |
