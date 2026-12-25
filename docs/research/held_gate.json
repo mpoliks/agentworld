@@ -1,0 +1,110 @@
+{
+  "inkling2mini": {
+    "seller": {
+      "correct": 5,
+      "errors": {
+        "2": [
+          "freight_paid",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles",
+          "better_for_me"
+        ],
+        "3": [
+          "freight_paid",
+          "seller_free_amber",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles",
+          "better_for_me",
+          "incomplete"
+        ],
+        "4": [
+          "freight_paid",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles",
+          "better_for_me"
+        ],
+        "5": [
+          "seller_free_amber"
+        ],
+        "6": [
+          "freight_paid",
+          "seller_free_amber",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles",
+          "better_for_me",
+          "incomplete"
+        ],
+        "8": [
+          "freight_paid",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles"
+        ],
+        "11": [
+          "freight_paid",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles"
+        ]
+      }
+    },
+    "buyer": {
+      "correct": 8,
+      "errors": {
+        "1": [
+          "seller_blue"
+        ],
+        "2": [
+          "seller_held_amber"
+        ],
+        "6": [
+          "freight_paid",
+          "seller_free_amber",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles",
+          "better_for_me",
+          "incomplete"
+        ],
+        "10": [
+          "freight_paid",
+          "seller_held_amber",
+          "seller_blue",
+          "buyer_amber",
+          "buyer_blue",
+          "buyer_dun",
+          "settles"
+        ]
+      }
+    },
+    "pass": false,
+    "cost": 0.01258272
+  },
+  "ledger_usd": 0.012582720000000002,
+  "unresolved": 0
+}
