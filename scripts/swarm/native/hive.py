@@ -264,6 +264,9 @@ class Hive(Harsh):
         for o in self.offers.values():
             if self.day - o["day"] > 4:
                 o["left"] = 0
+        self.dawn()
+
+    def dawn(self):
         for s in self.alive():
             s.last, s.did = s.did, Counter()
             body = self.body(s)
