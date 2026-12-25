@@ -65,7 +65,7 @@ def tinker(w, p, know, r):
     if p.has[E] < 700:
         eat(w, p)
     hard, tool = best_of(w, p, "hard")
-    for _ in range(p.works):
+    for _ in range(int(p.works)):
         mine = {t: n for t, n in p.has.items() if t != E and n >= 60}
         now = {k: best_of(w, p, k) for k in WANT}
         hard, tool = now["hard"]

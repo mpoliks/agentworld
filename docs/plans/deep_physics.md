@@ -76,13 +76,14 @@ Eight worlds, 40 beings each, 100 days, scripts that know the acts and not the h
 | | alive of 40 | worlds that dug into layer 1, 2, 3, 4, 5 |
 |---|---|---|
 | only live from springs | 22, 25, 20, 25, 22, 22, 28, 27 | 0, 0, 0, 0, 0 |
-| tinker, each alone | 40, 40, 40, 40, 39, 7, 40, 40 | 8, 7, 6, 1, 0 |
-| tinker and share what they learn | 40, 40, 40, 40, 40, 13, 40, 40 | 7, 7, 6, 3, 1 |
+| tinker, each alone | 40, 40, 40, 40, 40, 13, 40, 40 | 7, 7, 4, 0, 0 |
+| tinker and share what they learn | 40, 40, 40, 40, 40, 5, 40, 40 | 8, 8, 7, 1, 0 |
 
 - Those who only live from springs dwindle from about day 60, as the springs do.
-- Learning to work stuff pays, and sharing it opens deeper layers in more worlds. In the first world those who shared got 13,013 energy out of the ground and those who did not 7,676.
+- Learning to work stuff pays, and sharing it opens deeper layers in more worlds. In the first world those who shared got 11,980 energy out of the ground and those who did not 7,361.
 - One world of eight is hard: there, tinkerers did worse than those who left it alone. It stays in.
 - **Changed after seeing results.** In the first runs scripts forgot their holes and nothing paid. We let them remember, gave them fuel and fire pots, made the layers thinner (8 to 18 units and not 12 to 30), the deeper ones quicker to cut, and energy in them likelier (one in two and not two in five). The numbers above come from after that, on the same eight worlds, so they show that the world can be lived in, not how it would do on others.
+- The numbers are from the laws as they are since the second workshop was prepared, when small blends became little work. Before, they were much the same (alive at the end alone 40, 40, 40, 40, 39, 7, 40, 40 and sharing 40, 40, 40, 40, 40, 13, 40, 40).
 - Scripts pay nothing for thinking and make no mistakes of form. Models will do worse.
 
 ### Result of the workshop
@@ -113,6 +114,21 @@ That was reasonable from what they had, and wrong. No single blend of two of the
 One small world, so this shows what can happen and not how often. Nine of the 15 blends were by one being, and all 15 by the same model.
 
 **What we would change, before a second workshop.** Laws and wording only, no recipe: work in proportion to the weight, so that a small sample is cheap to try; say plainly how hot a fire gets; say what is loose and what must be cut; and choose the seed by a rule, with the free tinkerer, and not blindly. The four questions stay as they are. We do not correct what they believe, and we do not label their tests for them.
+
+### The second workshop
+
+Fixed before any model saw it. The first is kept as it was played, at commit `05a410a`.
+
+What is different:
+
+- **Work.** A blend of 1.00 or more takes a piece of work, and a smaller one that much less of a piece, down to 0.10 of stuff for a tenth of a piece. The fuel is a tenth of the weight at any size, as the rules always said and the engine did not do for small blends.
+- **Wording.** How hot a fire gets, with an example in numbers. What each act costs. What is loose and what has to be cut out. That what is cut is in the hands already. How far one can still go today. To look at a being or the ground now gives an answer and not a refusal. Nothing is said of which heats, shares or stuffs are worth trying.
+- **The world.** Seed 911. For 21 seeds a blind tinkerer with the stuffs on top around the start needed 6 to more than 400 tries for an edge that opens the second layer, and we take the middle one, where it needs 19. By the same measure one world in seven cannot be opened from near the start in 400 tries, which matters for the large world.
+- **The models.** A sixth DeepSeek V4.1 in place of the one Kimi K3.1 Pro, which blended nothing and used most of the first budget.
+
+The four questions and their numbers stay. The first, 40 blends, is easier to pass now that a sample is cheap, so the second and the count of those who take part tell more. The hardest raw stuff on top has hardness 11 here, and the second layer 22 as everywhere. Scripts from the same start made 63 and 74 blends, all twelve taking part, 71 and 59 in 100 of them with something made before, and reached hardness 67 alone and 35 sharing. Both cut the second layer (25 and 29 times).
+
+With so much changed at once, a better result cannot be put down to any one change. It would only show that the world can now be played.
 
 ## What others found
 

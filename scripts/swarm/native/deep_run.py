@@ -1,8 +1,8 @@
 """Hosted models living in the deep world. Design: docs/plans/deep_physics.md
 
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
-python -m scripts.swarm.native.deep_run --workshop --spend-approved
-python -m scripts.swarm.native.deep_run --score workshop
+python -m scripts.swarm.native.deep_run --second --spend-approved
+python -m scripts.swarm.native.deep_run --score workshop-2
 """
 
 import argparse
@@ -13,12 +13,14 @@ import re
 import subprocess
 import time
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from statistics import median
 
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
 from scripts.swarm.native import hive_run as hr
-from scripts.swarm.native.deep import Deep, E
+from scripts.swarm.native.deep import SEE, Deep, E
+from scripts.swarm.native.matter import LAYERS, OPEN_FIRE
 from scripts.swarm.native.run import ROOT, N, T, many, thing
 from scripts.swarm.native.sandbox_run import STEPS, THINK, Minds
 
@@ -48,6 +50,7 @@ def plain(a):
     where, which = on, None
     if m := re.fullmatch(r"(thing \d+),? part (\d+)", on, re.IGNORECASE):
         where, which = m[1], int(m[2])
+    by = re.sub(r"^(thing \d+),? part \d+$", r"\1", by, flags=re.IGNORECASE)
     x = {"do": do}
     if do == "move":
         x["to"] = [int(v) for v in re.findall(r"-?\d+", on)]
@@ -142,7 +145,7 @@ def one_day(w, minds, pool):
             news, p.news = p.news[-12:], []
             talk[n] += [{"role": "assistant", "content": reply["content"]},
                         {"role": "user", "content": "WHAT CAME OF IT\n" + ("\n".join(came) or "You did nothing.") + ("\n\nMEANWHILE\n" + "\n".join(f"- {t}" for t in news) if news else "")
-                         + f"\n\nYou are at {p.at[0]},{p.at[1]} and hold {p.has[E] / 100:.2f} energy" + "".join(f", {k / 100:.2f} {t}" for t, k in p.has.items() if k and t != E) + f". Pieces of work left: {p.works}. Look {look + 1} of {STEPS} today."}]  # fmt: skip
+                         + f"\n\nYou are at {p.at[0]},{p.at[1]} and hold {p.has[E] / 100:.2f} energy" + "".join(f", {k / 100:.2f} {t}" for t, k in p.has.items() if k and t != E) + f". Pieces of work left: {p.works:g}. Look {look + 1} of {STEPS} today."}]  # fmt: skip
         if not talk:
             break
     w.end_day()
@@ -189,6 +192,22 @@ def score(log, stuffs):
     }  # fmt: skip
 
 
+def tries(seed, lives=101, most=400):
+    """How many blends a blind tinkerer needs, from the stuffs on top around the start, for an edge that opens the next layer."""
+    w = workshop(seed, 12)
+    mid, got = w.size // 2, []
+    near = {w.column((x, y))[0]["stuff"] for x in range(mid - SEE, mid + SEE + 1) for y in range(mid - SEE, mid + SEE + 1)}
+    r = random.Random(f"tries {seed}")
+    for _ in range(lives):
+        pool, n = [w.stuffs[t] for t in sorted(near)], 0
+        while n < most and pool[-1].has["hard"] <= LAYERS[1]:
+            n += 1
+            hot = OPEN_FIRE + min(max(s.has["burns"] for s in pool), max(s.has["melts"] for s in pool))
+            pool.append(w.law.work([(s, r.choice((20, 33, 50, 67, 80))) for s in r.sample(pool, min(len(pool), r.choice((2, 2, 3))))], r.randint(0, int(hot))))
+        got.append(n)
+    return median(got), seed
+
+
 def script(seed, people, days, way):
     from scripts.swarm.native import deep_check as dc
 
@@ -202,29 +221,37 @@ def script(seed, people, days, way):
     return score(w.log, {k: {"has": {a: round(b) for a, b in s.has.items()}, "steps": s.depth, "layer": s.layer} for k, s in w.stuffs.items()})
 
 
+SEEDS = range(901, 922)  # the second workshop is held in the middle one of these, by tries()
+# the first workshop is kept as it was played, at commit 05a410a, under the laws of then
 # a mind: (how hard it thinks, how many beings, tokens of a usual look)
 WORKSHOP = {"days": 10, "people": 12, "seed": 803, "cap": 0.5, "panel": {"kimi31pro": ("low", 1, 410), "deepseek41": ("low", 5, 1290), "inkling2mini": ("low", 3, 175), "gptoss120b": ("low", 2, 430), "qwen4": ("none", 1, 275)}}
+SECOND = {**WORKSHOP, "seed": 911, "cap": 0.26, "panel": {"deepseek41": ("low", 6, 1290), "inkling2mini": ("low", 3, 175), "gptoss120b": ("low", 2, 430), "qwen4": ("none", 1, 275)}}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
-    parser.add_argument("--workshop", action="store_true")
+    parser.add_argument("--second", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
-    if a.script:
+    if a.pick:
+        with ProcessPoolExecutor(3) as pool:
+            rows = sorted(pool.map(tries, SEEDS))
+        print("tries a blind tinkerer needs, world by world:", rows, "\nthe middle one:", rows[len(rows) // 2])
+    elif a.script:
         for way in ("tinker alone", "tinker and share"):
-            print(way, json.dumps(script(WORKSHOP["seed"], WORKSHOP["people"], WORKSHOP["days"], way)))
+            print(way, json.dumps(script(SECOND["seed"], SECOND["people"], SECOND["days"], way)))
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score(g["log"], g["stuffs"]), indent=1))
-    elif a.workshop:
+    elif a.second:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("workshop", **WORKSHOP)
+        play("workshop-2", **SECOND)
 
 
 if __name__ == "__main__":

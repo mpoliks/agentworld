@@ -232,7 +232,7 @@ def test_what_beings_are_told_names_no_purpose():
     for word in ("lock", "tool", "wall", "machine", "weapon", "money", "trade", "market", "road", "door", "password", "armour", "invent", "technology", "bank", "for example"):
         assert not re.search(rf"\b{word}", told), word
     for p in w.living():
-        assert p.name in w.view(p.name) and "Under you" in w.view(p.name)
+        assert p.name in w.view(p.name) and "The ground under you" in w.view(p.name)
 
 
 def test_what_lies_under_a_shut_sheet_is_not_shown():
@@ -264,3 +264,36 @@ def test_what_a_mind_writes_becomes_an_act():
 def test_the_workshop_starts_with_all_in_sight():
     w = workshop(803, 12)
     assert len({p.at for p in w.living()}) > 1 and all(max(abs(p.at[0] - q.at[0]), abs(p.at[1] - q.at[1])) <= 5 for p in w.living() for q in w.living())
+
+
+def test_a_small_sample_is_little_work():
+    w, a, _ = world()
+    have(w, a, iron=2, jar=2)
+    a.works, before = 3, a.has[E]
+    for i in range(1, 11):
+        assert "It became 0.10" in do(w, a, do="blend", of={"iron": i / 100, "jar": (10 - i) / 100} if i < 10 else {"iron": 0.1}, heat=i)
+    assert a.works == 2 and before - a.has[E] == 20
+    assert "Not done" in do(w, a, do="blend", of={"iron": 0.09}, heat=1) and a.works == 2
+    assert "It became 1.50" in do(w, a, do="blend", of={"iron": 1.0, "jar": 0.5}, heat=1) and a.works == 1
+
+
+def test_what_the_rules_say_of_fire_is_so():
+    w, a, _ = world()
+    have(w, a, iron=5, jar=9, chalk=5)
+    jar, chalk = w.stuffs["jar"].has, w.stuffs["chalk"].has
+    do(w, a, do="join", parts=[["jar", "vessel", 2]], name="pot")
+    for most, x in ((18, {}), (18 + min(10, chalk["burns"]), {"fuel": "chalk"}), (18 + min(jar["melts"], chalk["burns"]), {"fuel": "chalk", "in": "thing 1"})):
+        a.works = 3
+        assert "It became" in do(w, a, do="blend", of={"iron": 0.1}, heat=int(most), **x)
+        assert "is as hot as that fire gets" in do(w, a, do="blend", of={"iron": 0.1}, heat=most + 2, **x)
+
+
+def test_the_view_tells_loose_from_what_is_to_be_cut():
+    w, a, _ = world()
+    assert "to be cut out" in w.view(a.name) and "Loose on it, to be taken: nothing" in w.view(a.name)
+    said = do(w, a, do="cut", on="ground")
+    assert "and hold it now" in said
+    t = next(k for k, n in a.has.items() if n and k != E)
+    do(w, a, do="put", what=t, units=1, to="ground")
+    assert f"to be taken: 1.00 {t}" in w.view(a.name) and f"to be taken: 1.00 {t}" in do(w, a, do="look", at="ground")
+    assert "You took 1.00" in do(w, a, do="take", what=t, units=1)

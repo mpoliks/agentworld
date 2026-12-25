@@ -20,6 +20,7 @@ from scripts.swarm.native.world import NAMES
 SHAPES = ("lump", "edge", "rod", "thread", "sheet", "vessel")
 SEE, HEAR, REACH, FAR = 5, 5, 2, 6  # tiles
 LIVE, EFFORT, STEP, TALK, RUN = 100, 20, 8, 5, 15  # energy, in hundredths
+LEAST = 10  # the smallest blend
 WORKS, PUSH = 3, 100  # pieces of work a day, and how hard one of them pushes
 KEEPS, HOLDS, LIFT = 1500, 5, 8000  # energy a body keeps without loss; what a vessel holds, in times its own amount; the most a being carries
 PARTS, CODE, TEXT, STATE = 12, 4000, 400, 1500
@@ -254,13 +255,14 @@ class Deep:
             self.note("refused", by=name, what=do, why="unclear")
             return "Not done: it was unclear."
 
-    def work(self, p):
+    def work(self, p, much=1.0):
+        """A piece of work, or part of one."""
         if p.kind == "thing":
             return
-        if p.works <= 0:
-            raise No(f"{WORKS} pieces of work a day are the most")
-        self.spend(p, EFFORT, "a piece of work")
-        p.works -= 1
+        if p.works < much - 1e-6:
+            raise No(f"that takes {much:g} of a piece of work, and you have {p.works:g} left today")
+        self.spend(p, max(1, round(EFFORT * much)), "work")
+        p.works = round(p.works - much, 2)
 
     def way(self, a, z):
         """The tiles from one place to another, as straight as can be."""
@@ -285,7 +287,7 @@ class Deep:
             flat = any(q.shape == "sheet" and q.n >= 200 for q in lies.get(at, []))
             far, cost = far + (0.4 if flat else 1), cost + (each * 0.4 if flat else each)
         if p.walked + far > FAR + 1e-6:
-            raise No(f"{FAR} tiles a day are the most, and you have gone {p.walked:.0f}")
+            raise No(f"{to[0]},{to[1]} is {far:g} tiles from here, and you can go {FAR - p.walked:g} more today")
         self.spend(p, math.ceil(cost), "moving")
         p.walked, p.at = p.walked + far, to
         for z in self.held_by(p):
@@ -357,7 +359,7 @@ class Deep:
             left = self.catch(into, who.at, {stuff: n, E: e})
             self.note("cut ground", by=who.name, layer=k, stuff=stuff, got=n, energy=e)
             now = self.top(who.at)
-            return f"You cut {coin(n)} {stuff}" + (f" and {coin(e)} energy came with it" if e else "") + (f"; {left} of it fell to the ground" if left else "") + ("" if now == k else "; that layer is dug out here, and " + (f"{self.column(who.at)[now]['stuff']} of hardness {LAYERS[now]} lies open" if now is not None else "there is nothing under it"))
+            return f"You cut {coin(n)} {stuff}" + (f" and {coin(e)} energy came with it" if e else "") + (", and hold it now" if who is into else "") + (f"; {left} of it fell to the ground" if left else "") + ("" if now == k else "; that layer is dug out here, and " + (f"{self.column(who.at)[now]['stuff']} of hardness {LAYERS[now]} lies open" if now is not None else "there is nothing under it"))
         if z is who:
             raise No("that is you")
         if z.kind == "being":
@@ -498,8 +500,8 @@ class Deep:
         if not math.isfinite(heat) or heat < 0:
             raise No("that is no heat")
         whole = sum(of.values())
-        if whole < 100:
-            raise No("a blend takes 1.00 of stuff in all, or more")
+        if whole < LEAST:
+            raise No(f"a blend takes {coin(LEAST)} of stuff in all, or more")
         for t, n in of.items():
             if store.has[t] < n:
                 raise No(f"there is only {coin(store.has[t])} {t}")
@@ -508,18 +510,19 @@ class Deep:
             fuel = self.what(fuel)
             if fuel == E:
                 raise No("energy does not burn")
-            burnt = max(20, whole // 10)
+            burnt = max(1, round(whole / 10))
             if store.has[fuel] < burnt + of.get(fuel, 0):
                 raise No(f"the fire takes {coin(burnt)} {fuel} besides")
             stands = self.stuffs[pot[0].parts[pot[1]].stuff].has["melts"] if pot and pot[1] is not None else 10
             most = OPEN_FIRE + min(self.stuffs[fuel].has["burns"], stands)
         if heat > most + 0.5:
             raise No(f"{most:.0f} is as hot as that fire gets" + ("" if fuel else "; fuel makes it hotter") + (", held in that" if pot else ""))
-        self.work(p)
+        much = min(1, whole / 100)  # a small sample is little work
+        self.work(p, much)
         if burnt:
             self.lose(store, fuel, burnt, "burning")
             if pot and pot[1] is not None:
-                self.rub(*pot, 100, 40)
+                self.rub(*pot, 100 * much, 40)
         shares = {t: max(1, round(100 * n / whole)) for t, n in of.items()}
         key = (tuple(sorted(shares.items())), round(heat))
         new = key not in self.recipes
@@ -638,8 +641,10 @@ class Deep:
                 raise No(f"there is no {t} in reach")
             return f"{t}: {self.about(t)}."
         z = self.find(p, t)
-        if z.kind != "thing":
-            raise No("that is seen as it is")
+        if z.kind == "being":
+            return f"{z.name} is at {z.at[0]},{z.at[1]}, " + ("awake." if z.awake else f"asleep for {z.asleep} days.")
+        if z.kind == "ground":
+            return self.under(p.at)
         return f"{z.name} ({z.called}), by {z.by}: {self.show(z, True)}"
 
     def show(self, z, near=False):
@@ -1013,15 +1018,15 @@ You want to go on. Energy is what keeps you here: without it you fall asleep, an
 
 ENERGY
 - It springs up at some places, where hands can take up to 3.00 with one piece of work. Springs fill a little each day, less and less as the days go by. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days. There is also energy in the ground, and more of it further down; it comes up with what is cut there, and does not grow back.
-- Each morning you use {coin(LIVE)} to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory. Thinking takes more the longer you think. When it is not enough, you sleep. You have {WORKS} pieces of work a day, and each takes {coin(EFFORT)}.
+- Each morning you use {coin(LIVE)} to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory. Thinking takes more the longer you think. When it is not enough, you sleep. You have {WORKS} pieces of work a day, and each takes {coin(EFFORT)}. To cut, to join, to take a part off and to take from a spring is one piece each.
 - Asleep, you lose a fifth of your memory each day, and after {round(1 / FADE)} days you are gone, and what you held lies on the ground. Anybody can give you energy while you sleep; if it is enough, you wake the next morning.
 - Energy leaks out of whatever holds it. You keep {coin(KEEPS)} without loss, and a tenth of what is over that gets out each night. A fifth of what lies loose gets out. Out of a vessel up to 15 in 100 gets out, the less the better its stuff keeps.
 
 STUFF
 - Everything is made of stuff, the ground too. Every stuff has eight numbers from 0 to 100. hard: it cuts what is softer. tough: how little it wears. melts: the heat it stands. burns: the heat it gives. carries: how much of the energy that runs through it arrives. keeps: how little energy leaks out of it. moves: how much of the energy put into it becomes motion. minds: how long a text it can follow.
 - The ground lies in layers, each harder than the one over it: {", ".join(str(n) for n in LAYERS)}. Bare hands cut the first. A layer lies open where those over it are dug out. Other regions have other stuffs.
-- Up to four stuffs can be blended, {coin(100)} in all or more. What comes of it depends on which they are, on their shares and on the heat, always in the same way. It is a stuff like any other, and can be blended again.
-- With nothing to burn, heat goes up to {OPEN_FIRE}. A tenth of the blend's weight in fuel makes it hotter by as much as the fuel burns, but by no more than what the vessel it burns in stands (10 without one).
+- Up to four stuffs can be blended, {coin(LEAST)} in all or more. It takes a piece of work for 1.00 or more, and for less that much less of one. What comes of it depends on which they are, on their shares and on the heat, always in the same way. It is a stuff like any other, and can be blended again.
+- Any heat can be chosen, from 0 up to what the fire gives. With nothing to burn that is {OPEN_FIRE}. Fuel, a tenth of the blend's weight, adds to the {OPEN_FIRE} as much as its "burns", but no more than the "melts" of the vessel it burns in, or 10 with no vessel. So fuel that burns 40, in a vessel that melts at 30, gives up to {OPEN_FIRE + 30}.
 
 THINGS
 - A thing is 1 to {PARTS} parts, joined together. A part is some stuff in one of six shapes. What a thing does comes from its parts and from nothing else. Use wears them.
@@ -1045,25 +1050,36 @@ OTHERS
 - You see {SEE} tiles far and hear {HEAR}. Hands reach {REACH} tiles. The world does nothing about any promise.
 - A copy of you starts with your memory and what you give it, and is then its own being. Two who both choose it can become one."""
 
+    def under(self, at):
+        """What lies open at a place, and what lies loose there."""
+        k, g = self.top(at), self.loose.get(at)
+        loose = ", ".join(f"{coin(n)} {t}" for t, n in g.has.items() if n) if g else ""
+        if k is None:
+            return f"The ground under you is dug out to the bottom. Loose on it, to be taken: {loose or 'nothing'}."
+        x = self.columns[at][k]
+        return (f"The ground under you, layer {k}, is {x['stuff']} of hardness {LAYERS[k]}: {coin(x['left'])} of it" + (f", with {coin(x['energy'])} energy inside" if x["energy"] else "") + f", to be cut out. {x['stuff']}: {self.about(x['stuff'])}. Loose on it, to be taken: {loose or 'nothing'}.")
+
     def view(self, name):
         p = self.people[name]
-        k, mine = self.top(p.at), self.held_by(p)
+        mine = self.held_by(p)
         L = [f"DAY {self.day}. You are {name}, at {p.at[0]},{p.at[1]} in a world of {self.size} by {self.size} tiles." + (f" You come from {p.parent}." if p.parent else "")]
-        L.append(f"You hold {coin(p.has[E])} energy. Pieces of work left today: {p.works}.")
-        L += [f"You hold {coin(n)} {t}: {self.about(t)}" for t, n in p.has.items() if n and t != E]
+        L.append(f"You hold {coin(p.has[E])} energy. Pieces of work left today: {p.works:g}. You can go {FAR - p.walked:g} tiles today.")
+        hold = sorted(((n, t) for t, n in p.has.items() if n and t != E), reverse=True)
+        L += [f"You hold {coin(n)} {t}: {self.about(t)}" for n, t in hold[:30]]
+        if hold[30:]:
+            L.append("You also hold " + ", ".join(f"{coin(n)} {t}" for n, t in hold[30:]) + ".")
         if mine:
             L.append("You carry: " + " | ".join(f"{z.name} ({z.called}): {self.show(z)}" for z in mine[:6]))
         L.append(f"\nYOUR MEMORY ({len(p.memory)} characters)\n{p.memory or '(empty)'}")
         got, p.news = p.news[-20:], []
         L.append("\nSINCE YOU LAST LOOKED\n" + ("\n".join(f"- {t}" for t in got) or "Nothing reached you."))
         L.append("\nIN SIGHT")
-        x = self.columns[p.at][k] if k is not None else None
-        L.append("Under you: " + (f"{coin(x['left'])} {x['stuff']} of hardness {LAYERS[k]}, with {coin(x['energy'])} energy in it, {k} layers down; {x['stuff']}: {self.about(x['stuff'])}" if x else "nothing more") + ".")
+        L.append(self.under(p.at))
         near = sorted((a for a in self.springs if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
         L.append("Springs: " + ("; ".join(f"{coin(self.springs[a]['left'])} at {a[0]},{a[1]}" for a in near[:10]) or "none") + ".")
         holes = sorted((a for a, c in self.columns.items() if a != p.at and dist(a, p.at) <= SEE and not c[0]["left"]), key=lambda a: dist(a, p.at))
         if holes:
-            L.append("Holes: " + "; ".join(f"at {a[0]},{a[1]} " + (f"{c['stuff']}, {j} layers down, {coin(c['energy'])} energy" if (j := self.top(a)) is not None and (c := self.columns[a][j]) else "to the bottom") for a in holes[:8]) + ".")
+            L.append("Holes: " + "; ".join(f"at {a[0]},{a[1]} " + (f"down to layer {j}, {c['stuff']} of hardness {LAYERS[j]}" + (f", {coin(c['energy'])} energy inside it" if c["energy"] else "") if (j := self.top(a)) is not None and (c := self.columns[a][j]) else "to the bottom") for a in holes[:8]) + ".")
         others = sorted((q for q in self.living() if q is not p and dist(q.at, p.at) <= SEE), key=lambda q: dist(q.at, p.at))
         L.append("Beings: " + ("; ".join(f"{q.name} at {q.at[0]},{q.at[1]}" + (f", asleep for {q.asleep} days" if not q.awake else "") + (f", carries {', '.join(z.called for z in self.held_by(q)[:3])}" if self.held_by(q) else "") for q in others[:20]) or "none") + (f"; and {len(others) - 20} more" if len(others) > 20 else "") + ".")
         things = sorted((z for z in self.whole() if not z.carrier and dist(z.at, p.at) <= SEE), key=lambda z: (z.by != name, dist(z.at, p.at)))
@@ -1071,7 +1087,7 @@ OTHERS
             L.append(f"{z.name} ({z.called}) at {z.at[0]},{z.at[1]}, by {z.by}: {self.show(z)}" + (f' Last night: {(z.wrong or " / ".join(z.came))[:300]}' if (z.wrong or z.came) and z.by == name else ""))
         if len(things) > 10:
             L.append(f"And {len(things) - 10} more things.")
-        lies = [f"{', '.join(f'{coin(n)} {t}' for t, n in g.has.items() if n)} at {a[0]},{a[1]}" for a, g in self.loose.items() if dist(a, p.at) <= REACH and any(g.has.values())]
+        lies = [f"{', '.join(f'{coin(n)} {t}' for t, n in g.has.items() if n)} at {a[0]},{a[1]}" for a, g in self.loose.items() if 0 < dist(a, p.at) <= SEE and any(g.has.values())]
         if lies:
-            L.append("Loose on the ground: " + "; ".join(lies[:8]) + ".")
+            L.append("Loose elsewhere, to be taken by who stands there: " + "; ".join(lies[:8]) + ".")
         return "\n".join(L)

@@ -212,14 +212,14 @@
    "median_days": 100.0,
    "opened": {
     "1": 5,
-    "2": 22,
-    "3": 46
+    "2": 13,
+    "3": 60
    },
-   "stuffs": 2555,
-   "best_hard": 53,
+   "stuffs": 2483,
+   "best_hard": 51,
    "energy_from": {
-    "springs": 4120,
-    "under the ground": 7676
+    "springs": 4328,
+    "under the ground": 7361
    }
   },
   {
@@ -240,14 +240,13 @@
    "median_days": 100.0,
    "opened": {
     "1": 4,
-    "2": 8,
-    "3": 33
+    "2": 8
    },
-   "stuffs": 2353,
-   "best_hard": 57,
+   "stuffs": 2449,
+   "best_hard": 49,
    "energy_from": {
-    "springs": 3305,
-    "under the ground": 11880
+    "springs": 3155,
+    "under the ground": 12448
    }
   },
   {
@@ -269,13 +268,13 @@
    "opened": {
     "1": 5,
     "2": 9,
-    "3": 23
+    "3": 19
    },
-   "stuffs": 2552,
-   "best_hard": 60,
+   "stuffs": 2591,
+   "best_hard": 62,
    "energy_from": {
-    "springs": 2808,
-    "under the ground": 17994
+    "springs": 2484,
+    "under the ground": 15536
    }
   },
   {
@@ -296,14 +295,13 @@
    "median_days": 100.0,
    "opened": {
     "1": 4,
-    "2": 6,
-    "3": 64
+    "2": 6
    },
-   "stuffs": 2815,
-   "best_hard": 76,
+   "stuffs": 2755,
+   "best_hard": 49,
    "energy_from": {
-    "springs": 4232,
-    "under the ground": 6930
+    "springs": 4334,
+    "under the ground": 7342
    }
   },
   {
@@ -319,19 +317,19 @@
     40,
     40,
     40,
-    39
+    40
    ],
    "median_days": 100.0,
    "opened": {
     "1": 5,
     "2": 18,
-    "3": 60
+    "3": 33
    },
-   "stuffs": 2836,
-   "best_hard": 54,
+   "stuffs": 2878,
+   "best_hard": 60,
    "energy_from": {
-    "springs": 3667,
-    "under the ground": 10860
+    "springs": 3642,
+    "under the ground": 10038
    }
   },
   {
@@ -343,21 +341,19 @@
     40,
     40,
     40,
-    35,
-    21,
-    20,
-    9,
-    7
+    34,
+    23,
+    17,
+    13,
+    13
    ],
-   "median_days": 79.0,
-   "opened": {
-    "1": 20
-   },
-   "stuffs": 2456,
-   "best_hard": 32,
+   "median_days": 72.5,
+   "opened": {},
+   "stuffs": 2457,
+   "best_hard": 19,
    "energy_from": {
-    "springs": 4602,
-    "under the ground": 65
+    "springs": 4785,
+    "under the ground": 0
    }
   },
   {
@@ -379,14 +375,13 @@
    "opened": {
     "1": 5,
     "2": 7,
-    "3": 14,
-    "4": 55
+    "3": 14
    },
-   "stuffs": 2632,
-   "best_hard": 73,
+   "stuffs": 2681,
+   "best_hard": 77,
    "energy_from": {
-    "springs": 2946,
-    "under the ground": 19018
+    "springs": 3419,
+    "under the ground": 17434
    }
   },
   {
@@ -407,13 +402,13 @@
    "median_days": 100.0,
    "opened": {
     "1": 5,
-    "2": 16
+    "2": 19
    },
-   "stuffs": 3291,
-   "best_hard": 42,
+   "stuffs": 3278,
+   "best_hard": 47,
    "energy_from": {
-    "springs": 3820,
-    "under the ground": 9803
+    "springs": 3846,
+    "under the ground": 10355
    }
   },
   {
@@ -435,13 +430,13 @@
    "opened": {
     "1": 4,
     "2": 10,
-    "3": 19
+    "3": 23
    },
-   "stuffs": 1735,
+   "stuffs": 1812,
    "best_hard": 51,
    "energy_from": {
-    "springs": 3522,
-    "under the ground": 13013
+    "springs": 3688,
+    "under the ground": 11980
    }
   },
   {
@@ -461,15 +456,15 @@
    ],
    "median_days": 100.0,
    "opened": {
-    "1": 5,
+    "1": 6,
     "2": 11,
-    "3": 26
+    "3": 19
    },
-   "stuffs": 2222,
-   "best_hard": 54,
+   "stuffs": 2159,
+   "best_hard": 59,
    "energy_from": {
-    "springs": 2512,
-    "under the ground": 19412
+    "springs": 2204,
+    "under the ground": 19450
    }
   },
   {
@@ -491,14 +486,13 @@
    "opened": {
     "1": 5,
     "2": 12,
-    "3": 14,
-    "4": 31
+    "3": 14
    },
-   "stuffs": 2101,
-   "best_hard": 67,
+   "stuffs": 2079,
+   "best_hard": 59,
    "energy_from": {
-    "springs": 2439,
-    "under the ground": 21509
+    "springs": 2637,
+    "under the ground": 22085
    }
   },
   {
@@ -522,11 +516,11 @@
     "2": 5,
     "3": 10
    },
-   "stuffs": 2305,
-   "best_hard": 50,
+   "stuffs": 2411,
+   "best_hard": 62,
    "energy_from": {
-    "springs": 3932,
-    "under the ground": 12964
+    "springs": 3847,
+    "under the ground": 12575
    }
   },
   {
@@ -547,15 +541,14 @@
    "median_days": 100.0,
    "opened": {
     "1": 5,
-    "2": 11,
-    "3": 19,
-    "4": 44
+    "2": 9,
+    "3": 20
    },
-   "stuffs": 2655,
-   "best_hard": 68,
+   "stuffs": 2216,
+   "best_hard": 55,
    "energy_from": {
-    "springs": 2132,
-    "under the ground": 26041
+    "springs": 2512,
+    "under the ground": 20381
    }
   },
   {
@@ -567,19 +560,22 @@
     40,
     40,
     40,
-    40,
-    19,
-    17,
-    17,
-    13
+    32,
+    30,
+    27,
+    7,
+    5
    ],
-   "median_days": 70.5,
-   "opened": {},
-   "stuffs": 2253,
-   "best_hard": 19,
+   "median_days": 85.0,
+   "opened": {
+    "1": 14,
+    "2": 98
+   },
+   "stuffs": 2437,
+   "best_hard": 37,
    "energy_from": {
-    "springs": 4812,
-    "under the ground": 0
+    "springs": 4523,
+    "under the ground": 2257
    }
   },
   {
@@ -602,14 +598,13 @@
     "1": 4,
     "2": 6,
     "3": 14,
-    "4": 27,
-    "5": 38
+    "4": 45
    },
-   "stuffs": 2304,
-   "best_hard": 91,
+   "stuffs": 2439,
+   "best_hard": 73,
    "energy_from": {
-    "springs": 1889,
-    "under the ground": 33506
+    "springs": 1943,
+    "under the ground": 31677
    }
   },
   {
@@ -630,13 +625,14 @@
    "median_days": 100.0,
    "opened": {
     "1": 5,
-    "2": 12
+    "2": 12,
+    "3": 44
    },
-   "stuffs": 2984,
-   "best_hard": 48,
+   "stuffs": 2928,
+   "best_hard": 53,
    "energy_from": {
-    "springs": 2749,
-    "under the ground": 14350
+    "springs": 1959,
+    "under the ground": 17706
    }
   }
  ],
