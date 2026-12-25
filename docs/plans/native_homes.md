@@ -81,3 +81,8 @@ helps. Counted: who offers, whether the offer would help both, and who takes the
 
 7 of 108 replies are missing, 7 of them refused for lack of credit. In the old world Qwen4 offered on 3 of 17 mornings and nobody else did. The mornings here were chosen because a swap would help, those were not, so
 the two cannot be set side by side as a test. One Qwen4 member wrote to itself: "All local sites are chalk. Amber/blue must come by trade." The next step is `native_homes_games.md`.
+
+
+## Known faults, not repaired
+
+Found by Roberto. A composition that turns out invalid can still cost 0.30 dun, and joining a neighbour can leave a member 4 tiles from its new home. Homes is set aside for the sandbox (`sandbox.md`), so both stay as they were in every game played, and are to be repaired before any new Homes game.
