@@ -63,8 +63,9 @@ inherited from after sleeping. In the scripted check a group that pools everythi
    through several hands: at most 3 units of amber were passed on.
 3. **Different work?** Only loosely. People moved between sites according to what they lacked; nobody lived by joining for others.
 4. **Outcomes.** No lift, although slips in units came to exceed all strength held: they were notes and rate lists and promised
-   nothing. A little of Hayek: Fara wrote on day 7 that "3 dun = 4 amber = 4 chalk", Fara fell asleep the next day, and Orla
-   was still quoting that rate on day 24. No force, no machines, and two small guards.
+   nothing. A little of Hayek: on day 4 Orla
+   posted a rate, "3 dun = 4 amber = 4 chalk"; Fara took it over by day 7, and Orla still quoted it on day 24, though hardly
+   anybody dealt at it. No force, no machines, and two small guards.
 
 On 115 sleeper-days, somebody awake within three tiles held 20 or more in strength, enough to wake them many times over. Plum,
 the last one awake, was there on 92 of them.
