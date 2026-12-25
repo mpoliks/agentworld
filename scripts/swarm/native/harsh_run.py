@@ -8,7 +8,7 @@ from scripts.swarm.native import things_run as tr
 from scripts.swarm.native.harsh import AIMS, Harsh
 from scripts.swarm.native.run import N, T, many, thing
 
-CAP = 2.0  # dollars over everything in the folder of native runs
+CAP = 1.8  # dollars over everything in the folder of native runs, so at most about 1 for this one
 
 
 def put(text, old, new):
