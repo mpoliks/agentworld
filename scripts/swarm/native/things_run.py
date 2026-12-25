@@ -61,17 +61,20 @@ Leave unused fields "" or []. Never give more than the machine holds. If nothing
 ACTS = thing(acts=many(thing(machine=I, do={"type": "string", "enum": ["give", "draw", "join", "write", "say", "admit", "remember"]}, to=T, things=STUFF, text=T, why=T)))
 
 
+KIT = {"Things": (Things, SAY, HOW, ACTS, RUNS)}  # a later version of the world adds its own
+
+
 def keeper(ask):
     def run(w, on):
-        rows = []
+        rows, (_, _, _, acts, runs) = [], KIT[type(w).__name__]
         for m in on.values():
             s = w.site_at(m.at)
             shifts = [f"{r['by']} got {coin(r['got'])} {r['what']}" for r in w.log if r["kind"] == "shift" and r["day"] == w.day and s and r["site"] == s.n]
             rows.append(f"MACHINE {m.n}, built by {m.by}, stands at {m.at[0]},{m.at[1]}{f' on site {s.n}' if s else ''}\nTEXT: {m.text}\nHOLDS: {w.holds(m)}\nMEMORY: {m.state or '(empty)'}\n"
                         f"LINKS: {', '.join(f'{k} up to {coin(v)} {t} today' for (k, t), v in m.links.items()) or 'none'}\nTOLD TODAY: " + ("; ".join(f"{x['from']}: {x['text']}" for x in m.mail) or "nothing")
                         + f"\nWORK AT ITS SITE TODAY: {'; '.join(shifts) or 'none'}\nPEOPLE WITHIN 3 TILES: {', '.join(p.name for p in w.living() if dist(p.at, m.at) <= 3)}")  # fmt: skip
-        got = ask({"json_schema": ACTS, "seed": f"{w.seed}:machines:{w.day}", "messages": [
-            {"role": "system", "content": RUNS}, {"role": "user", "content": f"Night of day {w.day}.\n\n" + "\n\n".join(rows)}]})  # fmt: skip
+        got = ask({"json_schema": acts, "seed": f"{w.seed}:machines:{w.day}", "messages": [
+            {"role": "system", "content": runs}, {"role": "user", "content": f"Night of day {w.day}.\n\n" + "\n\n".join(rows)}]})  # fmt: skip
         try:
             return [x for x in json.loads(got["content"])["acts"] if isinstance(x, dict)][:40]
         except (ValueError, KeyError, TypeError):
@@ -82,13 +85,14 @@ def keeper(ask):
 
 
 def play(w, model, days, asks, save=lambda: None, workers=48):
+    _, say, how, _, _ = KIT[type(w).__name__]
     while w.day <= days and w.awake():
         for p in w.people.values():
             model.setdefault(p.name, model.get(p.parent))  # copies think with the same model
         views = {p.name: w.view(p.name) for p in w.awake()}
 
         def turn(n, views=views):
-            return asks[model[n]]({"json_schema": SAY, "seed": f"{w.seed}:{w.day}:{n}", "messages": [{"role": "system", "content": w.rules() + HOW}, {"role": "user", "content": views[n]}]})
+            return asks[model[n]]({"json_schema": say, "seed": f"{w.seed}:{w.day}:{n}", "messages": [{"role": "system", "content": w.rules() + how}, {"role": "user", "content": views[n]}]})
 
         with ThreadPoolExecutor(workers) as pool:
             got = dict(zip(views, pool.map(turn, views), strict=True))
@@ -112,12 +116,12 @@ def state(w, model):
             "law": [[*k, *v] for k, v in w.law.items()], "parents": {p.name: p.parent for p in w.people.values()}, "pages": {p.name: p.pages for p in w.people.values()}}  # fmt: skip
 
 
-def game(name, ledger, days, seed, start):
+def game(name, ledger, days, seed, start, world="Things"):
     folder = OUT / name
     if start:
         w, model = pickle.loads((OUT / start.split(":")[0] / "days" / f"{start.split(':')[1]}.pkl").read_bytes())  # our own files only
     else:
-        w = Things(seed)
+        w = KIT[world][0](seed)
         model = {n: MODELS[i % len(MODELS)] for i, n in enumerate(w.people)}
     (folder / "days").mkdir(parents=True, exist_ok=True)
     cr.er.CHEAP.setdefault("minimax31flash", MINIMAX)
@@ -132,18 +136,18 @@ def game(name, ledger, days, seed, start):
         w.keeper = was
         n = Counter(r["kind"] for r in w.log)
         print(f"{time.strftime('%T')} {name} day {w.day - 1}: {len(w.awake())} awake of {len(w.living())}, strength {coin(round(sum(w.power(p) for p in w.living())))}, {n['talk']} said, {n['trade']} trades, {n['gift']} gifts, "
-              f"{len(w.types) - 4} things known, deepest {max(k['level'] for k in w.types.values())}, {len(w.slips)} slips, {len(w.machines)} machines, {n['force']} force, {n['born']} born, {n['refused']} refused, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
+              f"{len(w.types) - 4} things known, deepest {max(k['level'] for k in w.types.values())}, {len(w.slips)} slips, {len(w.machines)} machines, {n['force']} force, {n['ended']} ended, {n['born']} born, {n['refused']} refused, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
 
     play(w, model, days, asks, save)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
 
-KINDS = ("slip", "offer", "trade", "broken", "gift", "composed", "opened", "machine", "machine did", "link", "force", "guard", "born", "joined", "join asked", "heir", "asleep", "woke", "inherited", "board")
+KINDS = ("slip", "offer", "trade", "broken", "gift", "composed", "opened", "machine", "machine did", "link", "force", "ended", "held", "freed", "wrecked", "torn", "taken", "guard", "born", "joined", "join asked", "heir", "asleep", "woke", "inherited", "board")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(world="Things", sources=SOURCES, cap=CAP, about=__doc__):
+    parser = argparse.ArgumentParser(description=about, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--digest", action="store_true")
     parser.add_argument("--name", default="things")
@@ -157,11 +161,11 @@ def main():
     elif a.run:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
-        if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
+        if subprocess.check_output(["git", "status", "--porcelain", "--", *sources], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
         with hosted.alone(OUT):
-            ledger = hosted.Ledger(OUT / "ledger.jsonl", CAP)
-            print(hosted.each([a.name], lambda n: game(n, ledger, a.days, a.seed, a.start)), flush=True)
+            ledger = hosted.Ledger(OUT / "ledger.jsonl", cap)
+            print(hosted.each([a.name], lambda n: game(n, ledger, a.days, a.seed, a.start, world)), flush=True)
 
 
 if __name__ == "__main__":

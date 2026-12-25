@@ -45,6 +45,7 @@ class Device(Machine):
 
 
 class Things(World):
+    start, slots = START, (3, 6, 6, 9)
     ORDER = ("heir", "read_first", "memory", "slips", "talk", "answers", "give", "offers", "withdraw", "machines", "links", "guard", "force",
              "make_cells", "copy", "become", "open", "compose", "work", "move")  # fmt: skip
 
@@ -74,7 +75,7 @@ class Things(World):
             near = [s for s in self.sites.values() if self.quarter(s.at) == quarter]
             p = self.born(self.rng.choice(near).at)
             for r in RAW:
-                self.add(p, r, START)
+                self.add(p, r, self.start)
             self.add(p, "cell", CELLS * 100)
             p.pages["what I know"] = " ".join(self.law_text(laws[2 * i + k]) for k in (0, 1))
 
@@ -91,7 +92,7 @@ class Things(World):
         taken = {s.at for s in self.sites.values()}
         free = [(x, y) for x in range(self.size) for y in range(self.size) if (x, y) not in taken and self.quarter((x, y)) == quarter]
         n = len(self.sites) + 1
-        self.sites[n] = Site(n, self.rng.choice(free), self.ground[quarter], [], self.richness(), self.rng.choice((3, 6, 6, 9)))
+        self.sites[n] = Site(n, self.rng.choice(free), self.ground[quarter], [], self.richness(), self.rng.choice(self.slots))
 
     def richness(self):
         return round(100 * min(6, max(1, self.rng.lognormvariate(1.0, 0.5))))
@@ -481,6 +482,12 @@ class Things(World):
         p.at = (x, y)
 
     # ------------------------------------------------------------------ night
+    def gives(self, s):
+        return s.rich
+
+    def worn(self, s):
+        pass
+
     def produce(self):
         for n, names in sorted(self.work.items()):
             s, by = self.sites[n], {}
@@ -492,13 +499,16 @@ class Things(World):
                     continue
                 if s.guard and name != s.keeper and name not in s.allow:
                     by.setdefault(name, []).append("kept out by the guard")
+                    p.turned = (self.day, s.keeper, n)
                 elif not room:
                     by.setdefault(name, []).append(f"no room left, the site gives {s.slots} shifts a day")
                 else:
                     room -= 1
-                    self.add(p, s.kind, s.rich)
-                    by.setdefault(name, []).append(f"{coin(s.rich)} {s.kind}")
-                    self.note("shift", by=name, site=n, got=s.rich, what=s.kind, keeper=s.keeper if s.guard else None)
+                    got = self.gives(s)
+                    self.worn(s)
+                    self.add(p, s.kind, got)
+                    by.setdefault(name, []).append(f"{coin(got)} {s.kind}")
+                    self.note("shift", by=name, site=n, got=got, what=s.kind, keeper=s.keeper if s.guard else None)
             for name, rows in by.items():
                 self.tell(self.people[name], f"Work at site {n}: " + "; ".join(rows) + ".")
         self.work = {}
@@ -555,7 +565,7 @@ class Things(World):
         on = {}
         for m in self.machines.values():
             m.taken, m.joined = Counter(), False
-            if m.mail or m.links or any(m.has.values()):
+            if m.runs and (m.mail or m.links or any(m.has.values())):
                 m.save = []
                 if self.burn(m, RUN, None, "running", partial=True)[1] <= 0:
                     on[m.n] = m
@@ -683,11 +693,11 @@ Each day everyone acts at the same time, once. What you say and offer reaches ot
             L.append("Waiting unread: " + ", ".join(f"{k} ({n})" for k, n in Counter(m["from"] for m in p.mail).items()))
         L.append("\nWITHIN SIGHT")
         for s in sorted((s for s in self.sites.values() if dist(s.at, p.at) <= SEE), key=lambda s: dist(s.at, p.at)):
-            L.append(f"- site {s.n} at {s.at[0]},{s.at[1]}{' (HERE)' if s.at == p.at else ''}: {coin(s.rich)} {s.kind} a shift, {s.slots} shifts a day"
+            L.append(f"- site {s.n} at {s.at[0]},{s.at[1]}{' (HERE)' if s.at == p.at else ''}: {coin(self.gives(s))} {s.kind} a shift, {s.slots} shifts a day"
                      + (f"; guarded by {s.keeper} with {coin(s.guard)}, open to {', '.join(sorted(s.allow)) or 'nobody else'}" if s.guard else ""))  # fmt: skip
             L += [f"    on its board: {t}" for t in s.board] if s.at == p.at else []
         for q in sorted(self.near(p, SEE), key=lambda q: dist(q.at, p.at)):
-            L.append(f"- {q.name} at {q.at[0]},{q.at[1]}, {'awake' if q.awake else 'ASLEEP' if q.asleep else 'just made'}, guard {coin(q.guard)}" + (f", a copy of {q.parent}" if q.parent else ""))
+            L.append(self.looks(q))
         for m in self.machines.values():
             if dist(m.at, p.at) <= SEE:
                 mine = [f"{coin(v)} {k}" for (n, k), v in m.links.items() if n == name]
@@ -706,6 +716,9 @@ Each day everyone acts at the same time, once. What you say and offer reaches ot
         if mine:
             L.append("Your own open offers: " + "; ".join(mine[-6:]))
         return "\n".join(L)
+
+    def looks(self, q):
+        return f"- {q.name} at {q.at[0]},{q.at[1]}, {'awake' if q.awake else 'ASLEEP' if q.asleep else 'just made'}, guard {coin(q.guard)}" + (f", a copy of {q.parent}" if q.parent else "")
 
     def holds(self, m):
         return self.says({k: v for k, v in m.has.items() if v})
