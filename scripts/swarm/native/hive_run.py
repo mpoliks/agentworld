@@ -23,7 +23,7 @@ from scripts.swarm.native.harsh import AIMS
 from scripts.swarm.native.hive import Hive, coin
 from scripts.swarm.native.run import OUT, ROOT, I, N, T, digest, many, thing
 
-SOURCES = ("docs/plans/native_hive.md", "docs/plans/native_hive_repeat.md", "scripts/swarm/native", "scripts/swarm/firms")
+SOURCES = ("docs/plans/native_hive.md", "docs/plans/native_hive_repeat.md", "docs/plans/native_suite.md", "scripts/swarm/native", "scripts/swarm/firms")
 MODEL, USUAL, CAP = "inkling2mini", 600, 1.5  # dollars for both games together, in a ledger of their own
 GAMES = ("hive-many", "hive-one")
 STUFF = many(thing(what=T, units=N))
@@ -99,7 +99,7 @@ def state(w):
             "law": [[*k, *v] for k, v in w.law.items()], "lines": {s.name: s.lines for s in w.swarms.values()}, "notes": {p.name: p.note for p in w.people.values()}}  # fmt: skip
 
 
-def game(name, ledger, days, seed, start=None, workers=48):
+def game(name, ledger, days, seed, start=None, workers=48, player=None):
     folder = OUT / name
     w = pickle.loads((folder / "days" / f"{start}.pkl").read_bytes()) if start else Hive(seed)  # our own files only
     (folder / "days").mkdir(parents=True, exist_ok=True)
@@ -113,11 +113,15 @@ def game(name, ledger, days, seed, start=None, workers=48):
         print(f"{time.strftime('%T')} {name} day {w.day - 1}: {bodies}; {len(w.alive())} swarms, {n['mark']} marks, {n['talk']} said, {n['trade']} trades, {n['gift']} gifts, {len(w.types) - 4} things known, "
               f"deepest {max(k['level'] for k in w.types.values())}, {n['force']} force, {n['ended']} ended, {n['left']} left, {n['born']} born, {n['refused']} refused, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
 
-    play(w, ask, days, name.startswith("hive-one"), save, workers)
+    if player:
+        player(w, ask, days, save, workers)
+    else:
+        play(w, ask, days, name.startswith("hive-one"), save, workers)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
 
+COUNTS = {"force": "force", "trades": "trade", "gifts": "gift", "left": "left", "unreadable": "unreadable"}
 KINDS = ("memory", "struck out", "talk", "offer", "trade", "gift", "slip", "composed", "guard", "force", "ended", "held", "freed", "torn", "taken", "left", "born", "wrecked", "ground fails")
 
 
@@ -144,6 +148,25 @@ def over(name, days):
     return bool(d) and (d > days or not pickle.loads((OUT / name / "days" / f"{d}.pkl").read_bytes()).awake())
 
 
+def measure(name, days=30):
+    folder = OUT / name
+    g = json.loads((folder / "game.json").read_text())
+    log = g["log"]
+    last = [r for r in log if r["kind"] == "day"]
+    replies = [json.loads(x)["reply"] for x in (folder / MODEL / "replies.jsonl").open()]
+    store = sum(n * g["types"][t]["strength"] for held in last[-1]["swarms"].values() for t, n in held.items() if t in g["types"]) / 100
+    return {"member_days": sum(up for r in last for _, _, up in r["people"].values()),
+            "awake_last_day": sum(up for _, _, up in last[-1]["people"].values()) if len(last) == days else 0,
+            "days": len(last), "store_at_end": round(store, 1), **{k: sum(r["kind"] == v for r in log) for k, v in COUNTS.items()},
+            "cost": round(sum(x["cost"] or 0 for x in replies), 4)}  # fmt: skip
+
+
+def flips(diff):
+    """Exact two-sided sign-flip test."""
+    every = [abs(sum(a * d for a, d in zip(f, diff, strict=True))) >= abs(sum(diff)) for f in product((1, -1), repeat=len(diff))]
+    return sum(every) / len(every)
+
+
 def score(seeds, days=30):
     """Member-days awake on each map and an exact two-sided sign-flip test of the mean difference, many minus one."""
     rows = {}
@@ -152,18 +175,10 @@ def score(seeds, days=30):
             return {"unfinished": seed}
         row = {}
         for g in GAMES:
-            folder = OUT / f"{g}-s{seed}"
-            log = json.loads((folder / "game.json").read_text())["log"]
-            last = [r for r in log if r["kind"] == "day"]
-            replies = [json.loads(x)["reply"] for x in (folder / MODEL / "replies.jsonl").open()]
-            row[g] = {"member_days": sum(up for r in last for _, _, up in r["people"].values()),
-                      "awake_last_day": sum(up for _, _, up in last[-1]["people"].values()) if len(last) == days else 0,
-                      "days": len(last), "force": sum(r["kind"] == "force" for r in log), "trades": sum(r["kind"] == "trade" for r in log),
-                      "gifts": sum(r["kind"] == "gift" for r in log), "left": sum(r["kind"] == "left" for r in log), "cost": round(sum(x["cost"] or 0 for x in replies), 4)}  # fmt: skip
+            row[g] = measure(f"{g}-s{seed}", days)
         rows[seed] = row
     diff = [row[GAMES[0]]["member_days"] - row[GAMES[1]]["member_days"] for row in rows.values()]
-    flips = [abs(sum(a * d for a, d in zip(f, diff, strict=True))) >= abs(sum(diff)) for f in product((1, -1), repeat=len(diff))]
-    return {"maps": rows, "difference": diff, "mean": sum(diff) / len(diff), "p": sum(flips) / len(flips)}
+    return {"maps": rows, "difference": diff, "mean": sum(diff) / len(diff), "p": flips(diff)}
 
 
 def span(text):
