@@ -58,3 +58,13 @@ def test_replay_and_cash():
             assert min(cash) >= 0 and len(inside + guests) <= c
             assert set(group).isdisjoint(guests)
             assert not guests or t > 0
+
+
+def test_mobility():
+    from scripts.astra.finance.mobility import retention
+
+    alternating = {
+        "days": [[d, list(range(4)) if d % 2 else list(range(4, 8))] for d in range(100)]
+    }
+    assert retention(alternating, 1) == 0
+    assert retention(alternating, 20) == 1
