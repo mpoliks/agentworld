@@ -1,0 +1,224 @@
+{
+  "maps": {
+    "2": {
+      "hive-many": {
+        "member_days": 2319,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 1035.8,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.9275
+      },
+      "hive-one": {
+        "member_days": 2051,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 372.0,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0659
+      }
+    },
+    "3": {
+      "hive-many": {
+        "member_days": 2321,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 348.2,
+        "force": 4,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.9322
+      },
+      "hive-one": {
+        "member_days": 2052,
+        "awake_last_day": 52,
+        "days": 30,
+        "store_at_end": 135.5,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0854
+      }
+    },
+    "4": {
+      "hive-many": {
+        "member_days": 1701,
+        "awake_last_day": 30,
+        "days": 30,
+        "store_at_end": 327.2,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.6809
+      },
+      "hive-one": {
+        "member_days": 1920,
+        "awake_last_day": 30,
+        "days": 30,
+        "store_at_end": 237.3,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.077
+      }
+    },
+    "5": {
+      "hive-many": {
+        "member_days": 1802,
+        "awake_last_day": 30,
+        "days": 30,
+        "store_at_end": 833.5,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.7307
+      },
+      "hive-one": {
+        "member_days": 1614,
+        "awake_last_day": 30,
+        "days": 30,
+        "store_at_end": 514.8,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0697
+      }
+    },
+    "6": {
+      "hive-many": {
+        "member_days": 1944,
+        "awake_last_day": 30,
+        "days": 30,
+        "store_at_end": 224.1,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.7922
+      },
+      "hive-one": {
+        "member_days": 2097,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 1253.2,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0706
+      }
+    },
+    "7": {
+      "hive-many": {
+        "member_days": 2630,
+        "awake_last_day": 91,
+        "days": 30,
+        "store_at_end": 219.1,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 1.0837
+      },
+      "hive-one": {
+        "member_days": 2430,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 1055.9,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0879
+      }
+    },
+    "8": {
+      "hive-many": {
+        "member_days": 2588,
+        "awake_last_day": 60,
+        "days": 30,
+        "store_at_end": 813.6,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 1.0387
+      },
+      "hive-one": {
+        "member_days": 2599,
+        "awake_last_day": 63,
+        "days": 30,
+        "store_at_end": 1092.6,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0924
+      }
+    },
+    "9": {
+      "hive-many": {
+        "member_days": 2390,
+        "awake_last_day": 9,
+        "days": 30,
+        "store_at_end": 2.1,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.9852
+      },
+      "hive-one": {
+        "member_days": 2598,
+        "awake_last_day": 87,
+        "days": 30,
+        "store_at_end": 612.5,
+        "force": 0,
+        "trades": 0,
+        "gifts": 0,
+        "left": 0,
+        "unreadable": 0,
+        "cost": 0.0861
+      }
+    }
+  },
+  "difference": [
+    268,
+    269,
+    -219,
+    188,
+    -153,
+    200,
+    -11,
+    -208
+  ],
+  "mean": 41.75,
+  "p": 0.546875
+}
