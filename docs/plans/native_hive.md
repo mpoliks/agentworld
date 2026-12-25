@@ -43,4 +43,7 @@ the 90 are awake on day 20 in any seed, and in seven of the eight at least two o
 - All members of a swarm are the same model and start in one place, so they may all think the same at once.
 - This is a new world, larger and with other numbers. Results cannot be set beside those of the single agents.
 
+**Interrupted once.** `hive-many` stopped on the morning of day 29, when its calls in flight reserved more than the credit
+left in the account. It goes on from that saved morning with fewer calls at once; nothing in the world changed.
+
 Spending stop: $1.50 for both games. Expected: about $1.10.

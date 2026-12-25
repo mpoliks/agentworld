@@ -96,8 +96,9 @@ def state(w):
             "law": [[*k, *v] for k, v in w.law.items()], "lines": {s.name: s.lines for s in w.swarms.values()}, "notes": {p.name: p.note for p in w.people.values()}}  # fmt: skip
 
 
-def game(name, ledger, days, seed):
-    folder, w = OUT / name, Hive(seed)
+def game(name, ledger, days, seed, start=None, workers=48):
+    folder = OUT / name
+    w = pickle.loads((folder / "days" / f"{start}.pkl").read_bytes()) if start else Hive(seed)  # our own files only
     (folder / "days").mkdir(parents=True, exist_ok=True)
     ask = cr.Talker(MODEL, ledger, folder / MODEL)
 
@@ -109,7 +110,7 @@ def game(name, ledger, days, seed):
         print(f"{time.strftime('%T')} {name} day {w.day - 1}: {bodies}; {len(w.alive())} swarms, {n['mark']} marks, {n['talk']} said, {n['trade']} trades, {n['gift']} gifts, {len(w.types) - 4} things known, "
               f"deepest {max(k['level'] for k in w.types.values())}, {n['force']} force, {n['ended']} ended, {n['left']} left, {n['born']} born, {n['refused']} refused, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
 
-    play(w, ask, days, name.startswith("hive-one"), save)
+    play(w, ask, days, name.startswith("hive-one"), save, workers)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
@@ -124,6 +125,8 @@ def main():
     parser.add_argument("--only", choices=GAMES)
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--start", type=int, help="with --only: go on from the saved morning of this day")
+    parser.add_argument("--workers", type=int, default=48, help="calls at once; each reserves credit until it is answered")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
     if a.digest:
@@ -135,7 +138,7 @@ def main():
             raise SystemExit("Commit the plan and code first")
         with hosted.alone(OUT / "hive"):
             ledger = hosted.Ledger(OUT / "hive" / "ledger.jsonl", CAP)
-            print(hosted.each([a.only] if a.only else list(GAMES), lambda n: game(n, ledger, a.days, a.seed)), flush=True)
+            print(hosted.each([a.only] if a.only else list(GAMES), lambda n: game(n, ledger, a.days, a.seed, a.start if a.only else None, a.workers)), flush=True)
 
 
 if __name__ == "__main__":
