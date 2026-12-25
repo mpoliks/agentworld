@@ -1,0 +1,23 @@
+# Full records of the hosted games
+
+Everything the agents said, thought, wrote and did, for every game run on hosted models: 157 game records and 466 pilot
+games, in 12 compressed archives (about 59 MB; much larger once open). Short results are in the other `outputs/` folders,
+and what they mean is in `docs/plans/`.
+
+To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
+
+| Archive | What it holds | Written up in |
+|---|---|---|
+| `native` | The agents' own world, 12 agents, 30 days | `docs/plans/native_world.md` |
+| `commons` | The valley with an assembly, offices, undertakings and Nature, with stopped games | `docs/plans/firm_commons.md` |
+| `state`, `pacts`, `lasting` | Long-running firms: a bank and a state, shared pages and agreements, paid desk space | the plans of the same names |
+| `teams`, `crews` | The staff test (36 games) and its trials; a trial with larger crews | `docs/plans/firm_teams.md` |
+| `bidding`, `costly` | Paid thinking, by bidding and at a set price, with earlier versions that were replaced | `docs/plans/firm_thinking.md` |
+| `economy`, `economy-both`, `society` | The first firm economies, up to 60 agents | `docs/plans/firm_scale.md`, `firm_society.md` |
+| `hosted-pilots` | The firm-takeover pilots. DeepSeek was stopped at 31 of 80 games and Nemotron played practice only | `docs/plans/firm_hosted.md` |
+
+Folders ending in `-first`, `-second`, `-trial` or `-stopped` are earlier or broken versions, kept for completeness and not
+part of any result. The names people have in these games were invented by the models. The model provider's request ids were
+taken out of the pilots; nothing else was changed. The raw reply caches are not here, as they repeat the same text.
+
+Animated replays, to open in a browser: `outputs/native/replay.html` and `outputs/firms/commons/replay-ventures2.html`.

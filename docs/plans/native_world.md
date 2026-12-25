@@ -81,3 +81,9 @@ again because the outcome is dull is not allowed; that would be a new version wi
 
 Why so little: knowledge costs almost nothing to share, and one good site covers all that a person needs. Nobody had to
 rely on a stranger. This is one small run.
+
+**The sleeper.** Ceth slept from day 8 to the end. Yarn, Zinc, Eir and Wisp wrote "Ceth asleep" in their private notes, some
+of them until the last week, and Eir listed Ceth among its allies. Nobody said it to anyone, on a board or in a message, and
+nobody sent Ceth charge. `scripts/swarm/native/replay.py` checks this against the log.
+
+Watch it: `outputs/native/replay.html`. Full record: `outputs/records/native.tar.xz`.
