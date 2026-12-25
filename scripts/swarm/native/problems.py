@@ -24,11 +24,11 @@ exec prlimit --as=536870912 --cpu=LAST --nproc=16 --fsize=0 --nofile=32 --core=0
 LEAD = f"import resource as _r; _r.setrlimit(_r.RLIMIT_CPU, ({CPU}, {CPU + 1})); del _r\n"
 
 
-def run(code):
+def run(code, most=CODE):
     """What a program printed, and what went wrong, if anything."""
     code = code.strip()
-    if len(code) > CODE:
-        return "", f"it is {len(code)} characters long, and {CODE} is the most"
+    if len(code) > most:
+        return "", f"it is {len(code)} characters long, and {most} is the most"
     if "\0" in code:
         return "", "it holds a character that cannot be run"
     p = subprocess.Popen(["unshare", "-n", "-m", "-p", "-i", "-u", "--fork", "--kill-child", "sh", "-c", BOX, "sh", LEAD + code],

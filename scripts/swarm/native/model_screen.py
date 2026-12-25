@@ -34,10 +34,13 @@ HOSTS = {  # name: (model, endpoint)
     "minimax31flash": ("minimax/minimax-m3.1-flash", "modelrun/fp4"),
 }
 
+NONE = {"deepseek41": HOSTS["deepseek41"], "qwen4": HOSTS["qwen4"], "nemotron35": HOSTS["nemotron35"], "inkling2mini": HOSTS["inkling2mini"], "solarmini": HOSTS["solarmini"], "hy41flash": ("tencent/hy4.1-flash", "deepinfra/fp4"),
+        "gemma4": ("google/gemma-4-26b-a4b-it", "inworld/us"), "particle1": ("particle-ai/particle-1", "particle-ai/fp8"), "ling31flash": ("inclusionai/ling-3.1-flash", "antdigital/fp8")}  # fmt: skip
+
 
 def host(name):
     """The host as it is listed today."""
-    model, tag = HOSTS[name]
+    model, tag = (HOSTS | NONE)[name]
     with urllib.request.urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=30) as f:
         e = next(e for e in json.load(f)["data"]["endpoints"] if e["tag"] == tag)
     p = e["pricing"]
@@ -47,25 +50,29 @@ def host(name):
 class Brief(hr.cr.Talker):
     """A Talker whose model is told to think little."""
 
-    def __init__(self, name, where, ledger, folder):
+    def __init__(self, name, where, ledger, folder, effort="low"):
+        self.effort = effort
         hr.cr.er.CHEAP[name] = where
         super().__init__(name, ledger, folder)
 
     def body(self, payload):
         got = super().body(payload)
-        return {**got, "reasoning": {"effort": "low"}, "max_tokens": 6000} if "nemotron" not in self.host.model else {**got, "max_tokens": 6000}
+        return {**got, "reasoning": {"enabled": False} if self.effort == "none" else {"effort": self.effort}, "max_tokens": 6000}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spend-approved", action="store_true")
-    if not parser.parse_args().spend_approved:
+    parser.add_argument("--none", action="store_true", help="thinking switched off, for those that allow it")
+    a = parser.parse_args()
+    hosts, tail = (NONE, "-none") if a.none else (HOSTS, "")
+    if not a.spend_approved:
         raise SystemExit("This may spend money: add --spend-approved")
-    folder = hr.OUT / "model-screen"
+    folder = hr.OUT / f"model-screen{tail}"
     folder.mkdir(parents=True, exist_ok=True)
-    ledger = hosted.Ledger(folder / "ledger.jsonl", 0.60)
-    where = {m: host(m) for m in HOSTS}
-    talk = {m: Brief(m, where[m], ledger, folder / m) for m in HOSTS}
+    ledger = hosted.Ledger(folder / "ledger.jsonl", 0.30 if a.none else 0.60)
+    where = {m: host(m) for m in hosts}
+    talk = {m: Brief(m, where[m], ledger, folder / m, "none" if a.none else "low") for m in hosts}
 
     def chain(job):
         m, k, c = job
@@ -90,11 +97,11 @@ def main():
                 best, code = n, x["code"]
         return {"model": m, "problem": k, "chain": c, "best": best, "rounds": rows}
 
-    jobs = [(m, k, c) for c in range(CHAINS) for k in problems.PROBLEMS for m in HOSTS]
+    jobs = [(m, k, c) for c in range(CHAINS) for k in problems.PROBLEMS for m in hosts]
     with ThreadPoolExecutor(24) as pool:
         out = list(pool.map(chain, jobs))
     table = []
-    for m in HOSTS:
+    for m in hosts:
         mine = [x for x in out if x["model"] == m]
         rs = [r for x in mine for r in x["rounds"] if "found" in r]
         way = [max(0, x["best"] - problems.PROBLEMS[x["problem"]]["low"]) / (problems.PROBLEMS[x["problem"]]["high"] - problems.PROBLEMS[x["problem"]]["low"]) for x in mine]
@@ -102,7 +109,7 @@ def main():
                       "calls": len(rs), "held": sum(r["found"] > 0 for r in rs), "unread": sum(r["wrong"] == "your reply could not be read" for r in rs), "tokens": round(mean(r["tokens"] for r in rs)) if rs else None,
                       "dollars_per_1000_calls": round(1000 * mean(r["cost"] or 0 for r in rs), 3) if rs else None, "seconds": median(r["seconds"] for r in rs) if rs else None, "stopped": next((r["stopped"] for x in mine for r in x["rounds"] if "stopped" in r), None)})  # fmt: skip
     table.sort(key=lambda t: -t["way_to_best_known"])
-    write_json(hr.ROOT / "outputs/native/model_screen.json", {"table": table, "chains": out})
+    write_json(hr.ROOT / f"outputs/native/model_screen{tail.replace('-', '_')}.json", {"table": table, "chains": out})
     for t in table:
         print(*t.values(), sep=" | ")
 

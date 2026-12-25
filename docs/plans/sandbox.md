@@ -1,6 +1,6 @@
 # The sandbox: physics, the need to survive, and nothing else
 
-A design, not yet built. It follows from a round of questions with Marek on 25 December 2026. The research games of `native_works.md` are set aside; their box for running programs is used here.
+A design, built on the same day. It follows from a round of questions with Marek on 25 December 2026. The research games of `native_works.md` are set aside; their box for running programs is used here.
 
 ## What changes
 
@@ -55,3 +55,18 @@ One long run is one history. It can show that something is possible, not that it
 2. Free checks with scripts: loners last a while, cooperation lasts longer, nobody lives forever by standing still.
 3. **Trial, about $1:** 12 agents for about 10 days. Go on only if most are awake on day 10, replies are read, and at least a few programs or inventions are made and work. If not, mend it first.
 4. Fix the counts above in code, commit, and play **one long history for at most $10**.
+
+## As built, before any model played
+
+`scripts/swarm/native/sandbox.py` (physics), `sandbox_run.py` (models), `sandbox_check.py` (free checks). What was decided on the way:
+
+- **100 agents, not 35** (Marek, 25 December). `model_screen.md` shows how that can be paid for.
+- **No offers and no swaps in the physics.** Things can be given, or handled by a program. Whoever wants a safe exchange has to build one or trust.
+- **A made thing can help a place grow back faster** while it lies there. Without this, tools only emptied the same places sooner and building did not pay.
+- **What a made thing can do is a closed list** (gathering, moving, remembering, guarding, force, living, growing), and by at most half more for each step of making. This is the largest limit on "they make the rules": new physics cannot be invented, only new things, and new rules by programs.
+- Each day of the three looks a being sees what its acts did before it goes on.
+
+Free checks, median days lived of at most 120, 100 beings on 8 maps: standing still 21, a good loner 84, a loner who makes tools 89, one who helps places grow 116, a group that divides the making and feeds its members 92. So building beats foraging. The rule that cooperation should carry past 100 days is **not** met by our simple group; it
+is met by those who invest. We go on, as scripts of ours are no measure of the best that can be done, and say so.
+
+**Trial:** 12 beings, seed 501, 10 days, six models of six makers, at most $1. Go on if at least 7 are awake on day 10, at least 90% of replies are read, and at least 3 programs or inventions work (a program that did something, a thing that helps).
