@@ -70,3 +70,15 @@ Free checks, median days lived of at most 120, 100 beings on 8 maps: standing st
 is met by those who invest. We go on, as scripts of ours are no measure of the best that can be done, and say so.
 
 **Trial:** 12 beings, seed 501, 10 days, six models of six makers, at most $1. Go on if at least 7 are awake on day 10, at least 90% of replies are read, and at least 3 programs or inventions work (a program that did something, a thing that helps).
+
+## Result of the trial: go on
+
+12 of 12 awake on day 10, every reply read, five inventions that help (all for gathering matter). Nobody was told to trade, and they did from day 3: fibre for clay, metal for energy at a going rate of 3 for 1. **Weak spots:** two programs were placed, both have a fault in their code and neither was ever given energy to run, so institutions made of programs
+are not shown to be within reach of these models. No force, no copies, no deaths: ten days are comfortable.
+
+## The long history, fixed before it begins
+
+100 beings, 100 days, seed 601, the same six models, 16 or 17 beings each, stopped by the budget if that comes first. One history: a story, not proof of anything about worlds in general.
+
+Counted (`--counts`): awake and living, how unequal energy is, energy held by programs, gifts answered within 3 days by something else ("swaps") and what is swapped most, things made by others than their inventor, programs that did something and those others used, copies, mergers, force, deaths, the woken, and who lives at the end by model. Everything
+else (money, credit, firms, law, claims beyond what exists) is looked for by reading, and quoted with day and name.

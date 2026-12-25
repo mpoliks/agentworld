@@ -130,6 +130,7 @@ def play(name, days, people, seed, panel, judge, cap):
 # the models are chosen in docs/plans/model_screen.md
 PANEL = {"inkling2mini": "low", "deepseek41": "none", "gemma4": "none", "gptoss120b": "low", "particle1": "none", "qwen4": "none"}
 TRIAL = {"days": 10, "people": 12, "seed": 501, "cap": 1.0}
+LONG = {"days": 100, "people": 100, "seed": 601, "cap": 6.0}
 WORDS = ("invent", "program", "make", "say", "give", "born", "merged", "force", "blow", "died", "asleep", "woke", "drought", "ran", "removed", "let", "test", "broken")
 
 
@@ -144,10 +145,50 @@ def passed(name):
             "dollars": round(sum(r["cost"] for r in looks), 3), "looks_a_day": round(len(looks) / max(1, sum(r["look"] == 1 for r in looks)), 2)}  # fmt: skip
 
 
+def counts(name):
+    """What is counted in a long history, fixed before it began. The rest is for reading."""
+    g = json.loads((hr.OUT / f"sandbox-{name}" / "game.json").read_text())
+    log, minds = g["log"], g["minds"]
+    days = [r for r in log if r["kind"] == "day"]
+    gives = [r for r in log if r["kind"] == "give" and r["to"] in minds]
+    swaps, used = [], set()  # a gift answered within 3 days by a gift of something else, each counted once
+    for i, a in enumerate(gives):
+        for j in range(i + 1, len(gives)):
+            b = gives[j]
+            if b["day"] > a["day"] + 3:
+                break
+            if i not in used and j not in used and (b["by"], b["to"]) == (a["to"], a["by"]) and b["what"] != a["what"]:
+                used |= {i, j}
+                swaps.append((a, b))
+    born = {r["name"]: r["by"] for r in log if r["kind"] == "born"}
+    makers = {r["thing"]: r["by"] for r in log if r["kind"] == "invent"}
+    owner = {f"program {r['number']}": r["by"] for r in log if r["kind"] == "program"}
+    worked = Counter(r["number"] for r in log if r["kind"] == "ran" and any(not d.startswith("not done") for d in r["did"]))
+
+    def gini(v):
+        v = sorted(v)
+        return round(sum((2 * i - len(v) + 1) * x for i, x in enumerate(v)) / (len(v) * sum(v)), 2) if sum(v) else 0
+
+    marks = [d for d in days if d["day"] % 10 == 1 or d is days[-1]]
+    return {
+        "awake_living_by_day": {d["day"]: [sum(v[1] for v in d["people"].values()), len(d["people"])] for d in marks},
+        "energy_gini_by_day": {d["day"]: gini([v[2] for v in d["people"].values()]) for d in marks},
+        "energy_in_programs_by_day": {d["day"]: round(sum(h.get(E, 0) for _, h in d["programs"].values()) / 100, 1) for d in marks},
+        "swaps": len(swaps), "gifts_not_answered": len(gives) - 2 * len(swaps), "swaps_with_energy_on_one_side": sum(E in (a["what"], b["what"]) for a, b in swaps),
+        "most_swapped": Counter(x["what"] for ab in swaps for x in ab).most_common(6),
+        "things_invented": len(makers), "things_made_by_others_than_their_inventor": len({r["thing"] for r in log if r["kind"] == "make" and r["by"] != makers.get(r["thing"])}),
+        "programs_placed": len(owner), "programs_that_did_something": len(worked), "programs_others_put_something_in_or_let_take": len({r["to"] for r in log if r["kind"] == "give" and r["to"] in owner and r["by"] != owner[r["to"]]} | {f"program {r['program']}" for r in log if r["kind"] == "let" and r["by"] != owner[f"program {r['program']}"]}),
+        "copies": len(born), "merged": sum(r["kind"] == "merged" for r in log), "force_used": sum(r["kind"] == "force" for r in log), "died": sum(r["kind"] == "died" for r in log),
+        "woken_by_others": sum(r["kind"] == "woke" for r in log), "living_at_end_by_model": Counter(minds[n] for n in days[-1]["people"]), "began_by_model": Counter(m for n, m in minds.items() if n not in born),
+    }  # fmt: skip
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--trial", action="store_true")
+    parser.add_argument("--long", action="store_true")
     parser.add_argument("--digest")
+    parser.add_argument("--counts")
     parser.add_argument("--score")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
@@ -155,12 +196,14 @@ def main():
         print(digest(json.loads((hr.OUT / f"sandbox-{a.digest}" / "game.json").read_text()), WORDS))
     elif a.score:
         print(json.dumps(passed(a.score), indent=1))
-    elif a.trial:
+    elif a.counts:
+        print(json.dumps(counts(a.counts), indent=1))
+    elif a.trial or a.long:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("trial", panel=PANEL, judge="gptoss120b", **TRIAL)
+        play("long" if a.long else "trial", panel=PANEL, judge="gptoss120b", **(LONG if a.long else TRIAL))
 
 
 if __name__ == "__main__":
