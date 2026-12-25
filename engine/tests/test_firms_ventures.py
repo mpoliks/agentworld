@@ -137,3 +137,24 @@ def test_fifty_days_of_attempts_balance(seed):
     w.audit()
     states = {a["state"] for a in w.attempts.values()}
     assert w.day == 51 and {"worked", "failed", "impossible"} <= states and "outcome" in run.digest(kept)
+
+
+def test_nature_answers_only_the_firm_that_asked_and_remembers_it():
+    w = fresh()
+    assert "questions" not in w.schema("Dune 2")["properties"] and "QUESTIONS" not in w.rules("Dune 2")
+    w.curious, seen = True, []
+
+    def oracle(w, asked):
+        seen.append(w.file_of_nature({}, asked))
+        return [{"question": n, "answer": f"Answer {n}."} for n in range(1, len(asked) + 1) if n < 3], 10
+
+    w.oracle = oracle
+    w.act("Dune 2", {"questions": [{"text": f"Can we do {i}?"} for i in range(4)]})
+    w.act("Birch boss", {"questions": [{"text": "What if?"}, {"text": "x" * 601}]})
+    assert len(w.questions) == 3 and "ask nature anything" in w.rules("Dune 2")
+    next_day(w)
+    assert "QUESTION 3, by Birch boss of Birch:\nWhat if?" in seen[0] and "NEW ATTEMPTS" not in seen[0]
+    assert "Can we do 1? ANSWER: Answer 2." in w.view("Dune 4") and "Answer 1." not in w.view("Birch boss") + w.file_of_state()
+    assert [q["text"] for q in w.questions] == ["What if?"]  # unanswered, so it is read again
+    next_day(w)
+    assert "What if? ANSWER: Answer 1." in w.view("Birch boss") and "Stay consistent" in seen[1] and "Answer 2." in w.file_of_nature({2: w.attempts[1]})

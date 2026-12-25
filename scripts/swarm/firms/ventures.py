@@ -17,6 +17,7 @@ from scripts.swarm.firms.offices import MAY, Offices
 from scripts.swarm.firms.state import PUBLIC
 
 TEXT, WAITS, OPEN_EACH = 2000, 10, 2  # characters of an attempt, days it can look for money, open ones by one person
+QUESTION, QUESTIONS, KEPT = 600, 2, 10  # characters, questions by one person a day, answers a firm still sees
 CHANGES = {
     "customers": "how many customers come to the market in a day, for all shops together",
     "customers_pay": "the most that customers are willing to pay",
@@ -26,17 +27,23 @@ CHANGES = {
     "parts_cost": "what it costs to make one part",
     "parts_limit": "how many parts a plant can make a day",
 }
+ASKING = f"""QUESTIONS. You can also ask nature anything with "questions": how something works, whether something can be done and what it would take, what would happen if. Up to {QUESTIONS} a day each, free. Nature answers overnight, as well as anyone could know, not the clerk. Only your firm sees the answer; whom you tell is up to you.
+
+"""
 MARKET = ("customers", "customers_pay")  # these are the same for everybody
 LEAST, MOST = 0.4, 3.0  # however many attempts work, a number stays within this many times what it was
 
 
 class Ventures(Offices):
+    curious = False  # whether people can put questions to nature
+
     def __init__(self, seed, staffed, **more):
         super().__init__(seed, staffed, **more)
         self.start_attempts()
 
     def start_attempts(self):
         self.attempts, self.changed, self.facts, self.nature = {}, [], [], None
+        self.questions, self.answered, self.oracle = [], [], None
 
     @classmethod
     def take_over(cls, w):
@@ -45,6 +52,8 @@ class Ventures(Offices):
         w.offices = offices
         if not hasattr(w, "attempts"):
             w.start_attempts()
+        if not hasattr(w, "questions"):
+            w.questions, w.answered, w.oracle = [], [], None
         return w
 
     # ---- nature, as attempts have left it
@@ -177,6 +186,35 @@ class Ventures(Offices):
             self.note("weighed", number=x["attempt"], **{k: a.get(k) for k in ("state", "answer", "needs", "nights", "chance", "changes", "fact")})
             self.tell(a["firm"], f"Your firm's attempt {x['attempt']}, {a['title']}: {a['answer']}")
 
+    def do_questions(self, person, x):
+        text = str(x["text"]).strip()
+        if not text or len(text) > QUESTION:
+            raise ValueError(f"a question holds 1 to {QUESTION} characters; this has {len(text)}")
+        if sum(q["by"] == person and q["day"] == self.day for q in self.questions) >= QUESTIONS:
+            raise ValueError(f"one person can ask {QUESTIONS} questions a day")
+        self.questions.append({"by": person, "firm": self.home[person], "day": self.day, "text": text})
+        self.note("question", by=person, text=text)
+
+    def answer(self):
+        """Nature answers what was asked. Only the firm that asked hears it."""
+        if not self.questions:
+            return
+        got = self.oracle(self, self.questions) if self.oracle else None
+        if not got:
+            self.note("no_nature")  # they are read again tomorrow
+            return
+        self.spent["nature"] = self.spent.get("nature", 0) + got[1]
+        said = {x["question"]: str(x["answer"])[:900] for x in got[0]}
+        for n, q in enumerate(self.questions, 1):
+            if n in said:
+                self.answered.append({**q, "answer": said[n]})
+                self.note("answered", by=q["by"], text=q["text"], answer=said[n])
+        self.questions = [q for n, q in enumerate(self.questions, 1) if n not in said and self.day - q["day"] < 3]
+
+    def answer_words(self, firm=None):
+        rows = [q for q in self.answered if firm in (None, q["firm"])][-KEPT if firm else -30 :]
+        return [f"day {q['day']}, {q['by']} asked: {q['text']} ANSWER: {q['answer']}" for q in rows]
+
     def work_on(self):
         for n, a in self.attempts.items():
             if a["state"] == "open" and self.funds.get(self.pot(n), 0) >= a["needs"]:
@@ -201,14 +239,15 @@ class Ventures(Offices):
                 self.tell_all(f"Attempt {n}, {a['title']}, {'worked: ' + a['fact'] if works else 'failed. The money is spent.'}")
 
     def close(self):
+        self.answer()
         self.weigh()
         self.work_on()
         super().close()
 
     # ---- a turn
     def act_all(self, person, said):
-        super().act_all(person, {k: v for k, v in said.items() if k not in ("attempts", "backing")})
-        for key in ("attempts", "backing"):
+        super().act_all(person, {k: v for k, v in said.items() if k not in ("attempts", "backing", "questions")})
+        for key in ("attempts", "backing", *(["questions"] if self.curious else [])):
             items = said.get(key)
             for item in items[:4] if isinstance(items, list) else []:
                 self.attempt(person, key, item, getattr(self, f"do_{key}"))
@@ -248,7 +287,7 @@ class Ventures(Offices):
         a = a.replace(old, "How production and customers work cannot be changed by law, only by attempts that work.")
         return a + """ATTEMPTS. You can attempt anything, also what these rules never mention. Describe it with "attempts" in your own words: what is to be done, by whom, and whose the result will be. Overnight you learn whether it is possible, what it needs, how long it takes, how likely it is to work and what to expect; that depends on what is described, not on what is hoped. Asking costs nothing. Everyone sees it. Anyone can then put money in with "backing", from "firm" or "own", and take it out again (a negative amount) until there is enough. Then the work begins and the money is spent, whether it works or not. What works really changes the world: how things are made, what they cost, who comes to buy, or something nobody had thought of. What backers get in return is for you to agree among yourselves.
 
-""" + mark + b  # fmt: skip
+""" + (ASKING if self.curious else "") + mark + b  # fmt: skip
 
     def view_state(self, person):
         a, mark, b = super().view_state(person).partition("PUBLIC OFFICES\n")
@@ -256,17 +295,21 @@ class Ventures(Offices):
         def listed(rows):
             return "\n".join(f"- {r}" for r in rows) or "(none)"
 
-        return f"{a}ATTEMPTS\n{listed(self.attempt_words())}\n\nWHAT ATTEMPTS HAVE CHANGED\n{listed(self.change_words() + self.facts[-12:])}\n\n{mark}{b}"
+        known = f"WHAT NATURE ANSWERED YOUR FIRM (nobody else has seen it)\n{listed(self.answer_words(self.home[person]))}\n\n" if self.curious else ""
+        return f"{a}{known}ATTEMPTS\n{listed(self.attempt_words())}\n\nWHAT ATTEMPTS HAVE CHANGED\n{listed(self.change_words() + self.facts[-12:])}\n\n{mark}{b}"
 
     def file_of_state(self):
         a, mark, b = super().file_of_state().partition("PUBLIC OFFICES\n")
         rows = "\n".join(self.attempt_words() + self.change_words() + self.facts) or "(none)"
         return f'{a}ATTEMPTS, and what they changed. A law can put money into one that is looking for it: pay to "fund attempt N"\n{rows}\n\n{mark}{b}'
 
-    def file_of_nature(self, new):
+    def file_of_nature(self, new, asked=()):
         lines = "\n".join(f"{f.name}: {self.kind_of(f)}; {len(f.people)} people; " + ", ".join(
             [f"makes at most {self.most(f, k)} {k} a day at {money(self.cost(f, k))} each" for k in ("parts", "goods") if k in f.lines]) for f in self.open_firms() if f.name not in self.offices)  # fmt: skip
-        asked = "\n\n".join(f"ATTEMPT {n}, by {a['by']} of {a['firm']}, \"{a['title']}\":\n{a['text']}" for n, a in new.items())
+        questions = "\n\n".join(f"QUESTION {n}, by {q['by']} of {q['firm']}:\n{q['text']}" for n, q in enumerate(asked, 1))
+        told = "\n".join(self.answer_words())
+        sales = "\n".join(f"day {r['day']}: " + ", ".join(f"{n}: {s['asked']} came, {s['sold']} served at {money(s['price'])}" for n, s in r["shops"].items()) for r in self.sales[-3:]) if asked else ""
+        texts = "\n\n".join(f"ATTEMPT {n}, by {a['by']} of {a['firm']}, \"{a['title']}\":\n{a['text']}" for n, a in new.items())
         past = "\n".join(self.attempt_words(whole=True, but=new)[-20:]) or "(none)"
         return f"""{self.state_of_things()}
 
@@ -281,9 +324,8 @@ WHAT ATTEMPTS HAVE CHANGED
 {chr(10).join(self.change_words() + self.facts) or '(nothing)'}
 
 LAWS IN FORCE: {'; '.join(x['title'] for x in self.laws.values()) or 'none'}
-
-NEW ATTEMPTS TO READ
-{asked}"""
+{f"{chr(10)}WHAT YOU ANSWERED BEFORE, in private. Stay consistent with it{chr(10)}{told}{chr(10)}" if told else ""}
+{f"SHOPS, LAST DAYS (a customer who finds a shop sold out may go to another){chr(10)}{sales}{chr(10)}{chr(10)}QUESTIONS TO ANSWER{chr(10)}{questions}" if asked else f"NEW ATTEMPTS TO READ{chr(10)}{texts}"}"""
 
     def schema(self, person):
         out = dict(super().schema(person)["properties"])
@@ -291,6 +333,8 @@ NEW ATTEMPTS TO READ
         wait = out.pop("wait_turns")
         more = {"attempts": {"type": "array", "items": thing(title=text, text=text)},
                 "backing": {"type": "array", "items": thing(attempt=whole, amount=number, from_account={"type": "string", "enum": ["firm", "own"]})}}  # fmt: skip
+        if self.curious:
+            more["questions"] = {"type": "array", "items": thing(text=text)}
         return thing(**out, **more, wait_turns=wait)
 
 
