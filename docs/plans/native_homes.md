@@ -37,3 +37,29 @@ gets the best of its five settings, chosen afterwards.
 - The same is shown, not tested, for 2 and 16 sites, for scripts that never join things, and for a world without the limit of 3 tiles,
   in which trade should add little.
 - Also shown: what happens to one swarm that keeps to itself while the other three trade.
+
+## Result
+
+**Passed**, 25 December 2026, on maps 101 to 132. Numbers: `outputs/native/homes_check.json`. Share of all member-days that were awake:
+
+| World | Living alone, best setting for each swarm in hindsight | Trading | Swarms as well off or better |
+|---|---|---|---|
+| **8 sites a quarter (the test)** | 62% | **92%** | 95% of 128 |
+| 2 sites, crowded | 48% | 90% | 97% |
+| 16 sites, spread out | 69% | 95% | 95% |
+| 8 sites, nothing is ever joined | 35% | 73% | 99% |
+| 8 sites, no limit of 3 tiles | 100% | 94% | 90% |
+
+Trading was better on 31 of 32 maps, p < 0.001. There were about 73 swaps a game.
+
+- **It is the homes that make trade pay.** Without the limit, swarms can live alone, and trading adds nothing. (Compared at the same setting of 4 days, that
+  is 96% alone and 94% trading; the 100% is the best of five in hindsight.)
+- **Crowding makes neighbours matter more.** From 16 sites to 2, living alone falls from 69% to 48%, trading only from 95% to 90%.
+- **Keeping apart costs both sides.** One swarm that never deals while the others do is awake for 55% of its member-days, against 90% when it
+  trades. The other three fall to 84%.
+- **It does not hang on knowing the laws of joining.** Without any joining, trading still doubles the days awake.
+
+What this does not show: that models would find it out. The scripts know the laws, add up their stores without fault, and always send somebody to the same
+meeting place. Trade is worth it on the whole and over many days; nothing here says that a single swap feels worth it on the day. The trading script was
+also not tuned further, so it is no upper limit. One test of the code failed when the maps were played: it asked for a step of 4 tiles and was itself wrong. The world was not
+changed.

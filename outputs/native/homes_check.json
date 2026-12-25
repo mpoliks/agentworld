@@ -1,0 +1,83 @@
+{
+  "8 sites": {
+    "alone": 0.623,
+    "trade": 0.924,
+    "alone_by_setting": {
+      "1.0": 0.51,
+      "2.0": 0.525,
+      "4.0": 0.538,
+      "8.0": 0.547,
+      "15.0": 0.526
+    },
+    "swarms_as_well_or_better": 0.945,
+    "maps_better": 31,
+    "p": 4.999750012499375e-05,
+    "swaps": 73.2
+  },
+  "2 sites": {
+    "alone": 0.484,
+    "trade": 0.899,
+    "alone_by_setting": {
+      "1.0": 0.372,
+      "2.0": 0.389,
+      "4.0": 0.41,
+      "8.0": 0.402,
+      "15.0": 0.424
+    },
+    "swarms_as_well_or_better": 0.969,
+    "maps_better": 32,
+    "p": 4.999750012499375e-05,
+    "swaps": 69.9
+  },
+  "16 sites": {
+    "alone": 0.694,
+    "trade": 0.948,
+    "alone_by_setting": {
+      "1.0": 0.588,
+      "2.0": 0.593,
+      "4.0": 0.616,
+      "8.0": 0.629,
+      "15.0": 0.587
+    },
+    "swarms_as_well_or_better": 0.953,
+    "maps_better": 30,
+    "p": 4.999750012499375e-05,
+    "swaps": 77.2
+  },
+  "8 sites, nothing is ever joined": {
+    "alone": 0.347,
+    "trade": 0.727,
+    "alone_by_setting": {
+      "1.0": 0.317,
+      "2.0": 0.31,
+      "4.0": 0.313,
+      "8.0": 0.316,
+      "15.0": 0.325
+    },
+    "swarms_as_well_or_better": 0.992,
+    "maps_better": 31,
+    "p": 4.999750012499375e-05,
+    "swaps": 53.5
+  },
+  "8 sites, no limit of 3 tiles": {
+    "alone": 1.0,
+    "trade": 0.943,
+    "alone_by_setting": {
+      "1.0": 0.993,
+      "2.0": 0.97,
+      "4.0": 0.962,
+      "8.0": 0.935,
+      "15.0": 0.929
+    },
+    "swarms_as_well_or_better": 0.898,
+    "maps_better": 0,
+    "p": 0.004849757512124394,
+    "swaps": 37.2
+  },
+  "one apart": {
+    "the one": 0.554,
+    "the same swarm when it trades": 0.903,
+    "the three": 0.839
+  },
+  "passed": true
+}

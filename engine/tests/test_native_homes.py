@@ -1,7 +1,6 @@
 from collections import Counter
 
 from scripts.swarm.native.homes import Homes, scripted
-from scripts.swarm.native.things import dist
 
 
 def first(w, swarm=0):
@@ -34,12 +33,14 @@ def test_no_member_goes_far_from_home_until_it_lives_alone():
     w = Homes(5, reach=3)
     p = first(w)[0]
     home = w.homes[p.swarm.name]
-    far = next((x, home[1]) for x in range(w.size) if dist((x, home[1]), home) == 4)
+    step = 1 if home[0] < w.size // 2 else -1
+    near, far = (home[0] + 3 * step, home[1]), (home[0] + 4 * step, home[1])
     w.act(p.name, {"move": f"{far[0]} {far[1]}"}, 1.0)
     assert p.at == home and "tiles from home" in w.log[-1]["why"]
+    w.act(p.name, {"move": f"{near[0]} {near[1]}"}, 1.0)
     w.act(p.name, {"leave": "alone"}, 1.0)
     w.act(p.name, {"move": f"{far[0]} {far[1]}"}, 1.0)
-    assert p.at == far and w.homes[p.swarm.name] == home
+    assert p.at == far and w.homes[p.swarm.name] == near
 
 
 def test_work_takes_dun_and_nobody_acts_without_thinking():
