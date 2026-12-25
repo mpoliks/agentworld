@@ -393,6 +393,7 @@ Update this table in the same pull request as the work.
 
 | ID | Owner | Status | Branch / batch | Plan commit | Notes |
 | --- | --- | --- | --- | --- | --- |
+| H6 Homes | Astra | screened | `ws/H6-homes-screen` | e88f5b0 | [Role gate and separate scripted sensitivity](../research/homes_screen_report.md) |
 | H1 | Marek (export), Collaborator (analysis from summaries) | done 2026-12-16 | `outputs/factory/` | | `export.py`; `analyze2` reads the export |
 | H2 | Marek | done 2026-12-16 | `pyproject.toml` `[tensorbook]` | | full suite: 319 passed, 2 known numerical failures (H3) |
 | H3 | Collaborator | investigating on Roberto's branch | `ws/H3-replay`, `ws/H3-exposure` | | [Comparator and exposure][brief]; thresholds unchanged |

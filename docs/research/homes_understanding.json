@@ -1,0 +1,114 @@
+{
+  "qwen4": {
+    "seller": {
+      "correct": 11,
+      "errors": {
+        "1": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me",
+          "incomplete"
+        ]
+      }
+    },
+    "buyer": {
+      "correct": 9,
+      "errors": {
+        "1": [
+          "better_for_me"
+        ],
+        "9": [
+          "seller_blue_after"
+        ],
+        "10": [
+          "seller_blue_after"
+        ]
+      }
+    },
+    "pass": false,
+    "cost": 0.00445644
+  },
+  "minimax31flash": {
+    "seller": {
+      "correct": 9,
+      "errors": {
+        "2": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me"
+        ],
+        "3": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me"
+        ],
+        "7": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me"
+        ]
+      }
+    },
+    "buyer": {
+      "correct": 10,
+      "errors": {
+        "2": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me"
+        ],
+        "3": [
+          "settles",
+          "freight_paid",
+          "seller_amber_after",
+          "seller_blue_after",
+          "buyer_amber_after",
+          "buyer_blue_after",
+          "buyer_dun_after",
+          "better_for_me"
+        ]
+      }
+    },
+    "pass": false,
+    "cost": 0.00273294
+  },
+  "inkling2mini": {
+    "seller": {
+      "correct": 12,
+      "errors": {}
+    },
+    "buyer": {
+      "correct": 12,
+      "errors": {}
+    },
+    "pass": true,
+    "cost": 0.00581136
+  },
+  "ledger_usd": 0.01300074,
+  "unresolved": 0
+}
