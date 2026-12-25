@@ -65,3 +65,47 @@ def test_scripts_swap_through_the_engine_and_only_when_told():
     w = Homes(1, reach=3)
     scripted(w, days=8)
     assert not any(r["kind"] in ("offer", "trade") for r in w.log)
+
+
+def test_games_with_models_stop_resume_and_score(tmp_path, monkeypatch):
+    import json
+
+    from scripts.swarm.native import homes_run as run
+
+    calls, broken = Counter(), {"on": True}
+
+    def talker(model, ledger, folder):
+        def ask(payload):
+            calls[model] += 1
+            if broken["on"] and sum(calls.values()) > 300:
+                raise RuntimeError("HTTP 402")
+            view = payload["messages"][1]["content"]
+            x = {"work": 1, "offers": [{"to": "anyone", "give": [{"what": "amber", "units": 1}], "want": [{"what": "dun", "units": 1}], "times": 1, "note": ""}], "answers": [1] if "offer 1 by" in view else []}
+            return {"content": json.dumps(x), "tokens": 400}
+
+        return ask
+
+    class Ledger:
+        def __init__(self, *a):
+            pass
+
+        def total(self):
+            return 0.0
+
+    monkeypatch.setattr(run.hr, "OUT", tmp_path)
+    monkeypatch.setattr(run.hr.cr, "Talker", talker)
+    monkeypatch.setattr(run.hosted, "Ledger", Ledger)
+    monkeypatch.setattr(run, "left", lambda: None)
+    monkeypatch.setattr(run, "SEEDS", range(301, 303))
+    monkeypatch.setattr(run, "DAYS", 3)
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    (tmp_path / "outputs/native").mkdir(parents=True)
+    run.go()
+    assert "unfinished" in run.score()
+    broken["on"] = False
+    run.go()
+    n = sum(calls.values())
+    run.go()
+    assert sum(calls.values()) == n and len({calls[m] > 0 for m in run.MODELS}) == 1
+    got = run.score()
+    assert got["means"]["near-2"]["offers"] == 144 and got["means"]["near-8"]["awake"] == 1.0

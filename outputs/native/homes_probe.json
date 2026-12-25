@@ -1,0 +1,2849 @@
+[
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 2249,
+    "cost": 0.000824304,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "thing1",
+            "units": 4
+          }
+        ],
+        "want": [
+          {
+            "what": "dun",
+            "units": 5
+          }
+        ],
+        "times": 1,
+        "note": "Brim trades joined chalk for raw dun; equal worth, no tricks.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "To Veda: Brim asks no quarrel. We hold much chalk and little dun or blue. Anyone willing may trade; we will meet openly at our sites and pay fairly.",
+    "marks": [
+      "Brim wants peace and trade: surplus chalk for dun or blue. Veda, 8+ seen at 1,5 and 2,5."
+    ],
+    "note": "Day 3, at site 2 (1,4). Only chalk+dun sites in reach; dun sites 21/23 too far from home(2,2) to walk. So dun must be bought, traded or made. Making amber from thing3+chalk (~2x) grows strength cheaply. Avoid clash with Veda; seek trade slips.",
+    "remember": [
+      "Within 3 tiles of home (2,2) only chalk sites (2,3,7,1,6,4,5,8) and dun sites 21,23 - but dun sites lie beyond reach, so dun must come by trade or joining.",
+      "Veda is strong and near: 8+ members massed at 1,5 and 2,5 beside our own chalk sites. Prefer trade over force."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 1.0,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 262,
+    "cost": 0.00042969,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 3: work chalk at 1,4, then move toward home 2,2. Store has ample chalk for keep; amber and dun scarce for wake/reach, so avoid unnecessary spending.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 332,
+    "cost": 0.000134952,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Chalk shift. Keep the swarm fed; think about joining only if strength improves.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 5718,
+    "cost": 0.00228276,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "Brim-17 accepts offer 1. We hope for calm trade and no force between our swarms.",
+    "marks": [
+      "Brim seeks steady trade with Veda: joined amber or blue for dun. No force intended."
+    ],
+    "note": "Accepted Veda offer 1; composing 5 thing3 with 5 chalk into thing6 amber.",
+    "remember": [
+      "Day 3: Veda-16 offered 6.79 dun for 1.66 thing4; Brim accepted it.",
+      "Brim-17 is joining 5 thing3 with 5 chalk to make thing6, an amber-natured thing."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 323,
+    "cost": 0.00045939,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 201,
+    "day": 3,
+    "name": "Brim-17",
+    "near": "Veda-16",
+    "tokens": 722,
+    "cost": 0.00042666,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 3: at site 2, take Veda offer, keep chalk.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 1204,
+    "cost": 0.000463764,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "thing1",
+            "units": 3.0
+          }
+        ],
+        "want": [
+          {
+            "what": "dun",
+            "units": 3.0
+          }
+        ],
+        "times": 3,
+        "note": "equal strength swap, chalk for dun",
+        "clear": true,
+        "helps_me": false,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Veda: we have chalk and joined amber, you have dun and blue. Fair swap: 3 chalk-thing for 3 dun-thing. Also please mind your shifts, sites tire.",
+    "marks": [
+      "Fenn makes ember (amber) from chalk+dun. Needing chalk: sites 7 at 2,5 and 10/12 amber are outside our reach. Trade welcome: we sell ember and thing3 for dun."
+    ],
+    "note": "Amber is scarce in store - wake depends on joined things. Composed chalk+dun into ember today. Keep gathering dun/blue locally.",
+    "remember": [
+      "Joined chalk-natured thing1 with dun-natured thing2: made 'ember', amber-natured, for waking.",
+      "Store holds no raw amber; amber must be made by joining chalk+dun or traded from Xani/Veda."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 599,
+    "cost": 0.00060096,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Join blue+dun into thing3; blue-natured joined thing is strong and serves think. 10 units ready next day.",
+    "remember": [
+      "Joining blue-natured with dun-natured gives a blue-natured thing (thing3), much stronger than the parts."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 260,
+    "cost": 0.000119004,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Fenn-1, day 6. Stay at dun site, gather and keep store balanced.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 2538,
+    "cost": 0.00115368,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Fenn speaks: we hold much dun and blue. Anyone trading amber or chalk-natured things gets paid in dun or blue. Veda-20, your offer of thing4 for blue I pass on until I know what thing4 is.",
+    "marks": [
+      "Fenn-1 here at 5,7 turns thing1 (chalk) + thing2 (dun) into ember, amber-natured. Leave these joined things alone."
+    ],
+    "note": "Fenn-1 at 5,7. Wake is our short need (no amber yet). Plan: stack chalk-natured things, join with thing2/dun into ember. Xani holds amber sites at 6,4/7,4.",
+    "remember": [
+      "Day 6: Fenn-1 composes 5.00 thing1 (chalk) with 5.00 thing2 (dun), naming the product ember - expected amber-natured.",
+      "Wake is Fenn's thin need: no amber in store. Gather chalk-natured things by trade, do not spend thing1 on lesser joins.",
+      "Blue is plentiful (sites 25,26,27,29,30); dun plentiful too. Amber is the scarce nature - buy or join it."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 624,
+    "cost": 0.00061446,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Compose blue+dun into thing3 (blue) to bank strong durable stock; keep shifts for later.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 201,
+    "day": 6,
+    "name": "Fenn-1",
+    "near": "Veda-20",
+    "tokens": 320,
+    "cost": 0.0003438,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 6. Work site 19, gather dun. Don't take Veda's offer.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 1232,
+    "cost": 0.000528816,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "chalk",
+            "units": 15
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 5
+          },
+          {
+            "what": "blue",
+            "units": 5
+          }
+        ],
+        "times": 1,
+        "note": "Chalk is plentiful here, amber and blue nowhere in reach. Swap, any number of times.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "Brim holds 98 chalk and no amber, blue or dun. We will pay chalk for either, now or over days. Speak to Brim-10 at 3,2.",
+    "marks": [
+      "Brim pays chalk for amber or blue, any size. Home 2,2."
+    ],
+    "note": "All local sites are chalk. Amber/blue must come by trade.",
+    "remember": [
+      "Day 9: every nearby site (1-8) gives only chalk. Amber sites 9,12,15 sit 5 tiles from home - out of our reach.",
+      "Chalk surplus is large; amber, blue and dun can only be got by trade or joining."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 396,
+    "cost": 0.00028122,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 9: shifted at site 6 (chalk) near 3,2, then returned home 2,2. Store chalk-rich; amber sites 9/12/15 lie beyond the 3-tile home range.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 502,
+    "cost": 0.00037404,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 9: keep gathering chalk, stay calm, guard nothing unless forced.",
+    "remember": [
+      "Day 9: store ~98 chalk, 22 awake, gather at site 6."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 1689,
+    "cost": 0.0008337,
+    "took": true,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "chalk",
+            "units": 10
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 10
+          }
+        ],
+        "times": 1,
+        "note": "Standing rate: equal weight of chalk for amber. Brim makes many such trades a day.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Brim has spare chalk and wants amber. Xani-15, your terms stand agreed; we can trade again tomorrow at similar rates.",
+    "marks": [
+      "Brim collects chalk here (sites 3,2 and 2,2). Flush of chalk, short of amber/blue. Trades wanted: chalk for amber or joined things."
+    ],
+    "note": "Brim: chalk surplus, trading down to ~49. Got amber from Xani-15. Next: test chalk+amber join.",
+    "remember": [
+      "Day 9: swapped 49.03 chalk for 49.03 amber with Xani-15. Brim sits in the chalk quarter; amber must come from trade.",
+      "Xani holds amber sites 9,12,15 near 6,3-6,4. Veda clusters at 1,5 and 2,5 - close, quiet for now.",
+      "New memory cell made: room to 800 chars. Keep trade log and join results here."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 314,
+    "cost": 0.00017256,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Accepted Xani-15 trade: 49.03 chalk for 49.03 amber. Moving to amber site 9.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 201,
+    "day": 9,
+    "name": "Brim-10",
+    "near": "Xani-15",
+    "tokens": 659,
+    "cost": 0.000210468,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Brim working site 6 day 9"
+    ],
+    "note": "",
+    "remember": [
+      "Day 9: took Xani's offer 49.03 amber for 49.03 chalk."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 575,
+    "cost": 0.00045144,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "thing4",
+            "units": 2.0
+          },
+          {
+            "what": "blue",
+            "units": 5.0
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 3.0
+          }
+        ],
+        "times": 1,
+        "note": "Trade only; Drue will not take first.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "To Sabe and Rook: Drue asks no harm. We hold much blue-natured stock; any swarm may name an exchange and we will honour it with a slip.",
+    "marks": [
+      "Drue works chalk site 1. Blue-rich store (48) for anything wanting thinking-things. Ask for trade, not fight."
+    ],
+    "note": "Day 3: harvest chalk here; offer trade to Sabe/Rook for blue-heavy goods.",
+    "remember": [
+      "Chalk cluster at 3,4 / 4,5 / 5,4 drawn all three swarms. Drue holds most blue; can trade."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 644,
+    "cost": 0.00042027,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Composed 5 thing3 with 5 blue into thing6; check its strength and nature tomorrow.",
+    "remember": [
+      "Joining a dun-natured thing with blue gives a blue-natured thing; strength estimate unknown for thing3+blue."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 240,
+    "cost": 0.00033042,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Drue-4 day 3: chalk site, join blue+dun continues, swarm needs keep+think.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 3167,
+    "cost": 0.0013863,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "Drue speaks freely: we hold much blue, little amber. We want amber or chalk for joined blue, and claim nothing west of you.",
+    "marks": [
+      "Drue at 4,5: taking chalk shifts here daily. Amber scarce - joining blue/chalk/dun, never growing"
+    ],
+    "note": "4,5 chalk site. Shift for chalk; blue is our surplus. Rook even swap taken. Do not grow.",
+    "remember": [
+      "DAY 3: amber-natured is short; every amber site seen lies more than 3 tiles from home 2,8. Wake must be bought from blue/chalk.",
+      "DAY 3: policy - gather chalk and blue, no new members, convert surplus into joined blue-natured thing."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 391,
+    "cost": 0.00021363,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Drue-4: joined 10 thing3 with 10 blue to make thing6 (blue)."
+    ],
+    "note": "Made thing6 today: 10 thing3 + 10 blue. Stay alert for offers; Rook-19 wants 1.84 thing4 for 1.45 thing5.",
+    "remember": [
+      "thing6: 10 units, blue-natured, made by Drue-4 from 10 thing3 and 10 blue on day 3."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 202,
+    "day": 3,
+    "name": "Drue-4",
+    "near": "Rook-19",
+    "tokens": 276,
+    "cost": 0.00012558,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 3, gather chalk, keep store.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 1179,
+    "cost": 0.00066702,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "blue",
+            "units": 3.0
+          }
+        ],
+        "want": [
+          {
+            "what": "dun",
+            "units": 3.0
+          }
+        ],
+        "times": 5,
+        "note": "Standing trade, Drue blue for dun",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Rook: Drue offers 3.00 blue for 3.00 dun, repeated daily. Many of you crowd site 18; we take none of your blue sites by force.",
+    "marks": [
+      "Drue swarm: blue-rich, hungry for dun and chalk. Will trade blue or joined things for either."
+    ],
+    "note": "Day 7: heading to dun site 27 at 6,7. Trade surplus blue for dun/chalk.",
+    "remember": [
+      "Drue has deep blue stores; needs dun and chalk badly - trade blue for them.",
+      "Dun sites at 6,7 / 6,9 / 6,10 (site 27-29); chalk at 4,5, 3,4."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 1.0,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 540,
+    "cost": 0.00036978,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "blue",
+            "units": 3
+          }
+        ],
+        "want": [
+          {
+            "what": "dun",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Trading blue for dun to enable useful joining.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 19 is blue-rich with 4 shifts. Consider sending members to amber site 12 and dun site 27 for joining.",
+    "remember": [
+      "Site 19 gives 3.00 blue per shift, 4 shifts per day, and is safe so far."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 290,
+    "cost": 0.0003396,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Drue-7, day 6, site 19. Blue heavy; keep gathering.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 1302,
+    "cost": 0.00071304,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "blue",
+            "units": 4
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 3
+          },
+          {
+            "what": "dun",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Drue trades blue for amber/dun to make joined things. Peaceful exchange.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Drue swarm: blue is plentiful here (site 19). We want DUN and AMBER -- dun sites at 6,7 / 6,9 / 6,10, amber at 6,5. Trade openly, no fights."
+    ],
+    "note": "Day 7. Store heavy in blue (130), chalk thin (1.3), no dun/amber. Plan: gather blue, buy dun+amber by offer, then join blue+dun. Avoid force.",
+    "remember": [
+      "Joining a blue-natured thing with a dun-natured thing gives a blue-natured thing, usually about 1.6 times as strong as the two together.",
+      "Rook-10 offered 2.71 thing3 for 1.50 thing5 -- value unclear, not taken yet. We asked for amber."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 2,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 449,
+    "cost": 0.00023604,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 19 still yields 3.00 blue per shift. Consider guarding members clustered near site 18.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 202,
+    "day": 6,
+    "name": "Drue-7",
+    "near": "Rook-10",
+    "tokens": 308,
+    "cost": 0.00013044,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 6. Work blue at site 19.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 1076,
+    "cost": 0.00059826,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "chalk",
+            "units": 4
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 4
+          }
+        ],
+        "times": 1,
+        "note": "Straight exchange, no promise beyond this swap.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": false
+      },
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "chalk",
+            "units": 4
+          }
+        ],
+        "want": [
+          {
+            "what": "blue",
+            "units": 4
+          }
+        ],
+        "times": 1,
+        "note": "Straight exchange, no promise beyond this swap.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "We have surplus chalk and seek amber and blue; peaceful exchange only.",
+    "marks": [
+      "Yest gathers chalk here. Trade offers seek amber and blue for joined needs."
+    ],
+    "note": "Day 9: continue chalk shifts at 2; pursue amber/blue trade rather than guarding or fighting.",
+    "remember": [
+      "Chalk alone cannot sustain waking and thinking; seek amber and blue through fair trade for joining."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 248,
+    "cost": 0.00019698,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 2 at 1,2 gives 3.00 chalk a shift, 4 shifts a day; we have 3 members here. Home is 2,2.",
+    "remember": [
+      "Yest gathered 62.64 chalk on day 9; store is chalk-rich but needs amber and blue for joining."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 522,
+    "cost": 0.00036666,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 1738,
+    "cost": 0.00083826,
+    "took": true,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "chalk",
+            "units": 5
+          }
+        ],
+        "want": [
+          {
+            "what": "blue",
+            "units": 5
+          }
+        ],
+        "times": 3,
+        "note": "Chalk is cheap for us; blue is what we cannot make. Repeatable.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Drue: we are all chalk and no blue. Name your price for blue in exchange for chalk or thing5.",
+    "marks": [
+      "Yest: store is all chalk-natured. We want BLUE badly. Trade chalk/thing5 for blue at our home 2,2."
+    ],
+    "note": "Yest-2 at site 2. Rich in chalk, starved for amber and blue. Trying chalk+thing5 join today.",
+    "remember": [
+      "Day 9 test: joined raw chalk with thing5 (1 deep) to try for a deeper chalk thing; result to be recorded.",
+      "Law confirmed twice: amber+blue -> chalk about 2.0x; blue+chalk -> amber about 1.3x.",
+      "Our quarter has only chalk. Drue at 4,5 sells blue 15.03 for 3.05 thing5 - a fair-ish deal if we can spare thing5."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 535,
+    "cost": 0.00027558,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Accepted Drue-3 trade: 3.05 thing5 for 15.03 blue. Blue plus chalk should yield strong amber for waking.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 202,
+    "day": 9,
+    "name": "Yest-2",
+    "near": "Drue-3",
+    "tokens": 501,
+    "cost": 0.000172656,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 1194,
+    "cost": 0.000506196,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "thing1",
+            "units": 3.0
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 3.0
+          }
+        ],
+        "times": 1,
+        "note": "Knop trades joined blue for raw amber",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Hode: we mean no harm. Knop gathers blue; if you have amber to spare, name your price and we will trade at 3 tiles' word.",
+    "marks": [
+      "Knop works site 3 for blue today. Mean no harm. Trade welcome."
+    ],
+    "note": "At 4,0 at site 3. Gather blue, keep store big, avoid fight with Hode at 5,3.",
+    "remember": [
+      "Hode holds sites 8 (5,3) and 14 (7,1, amber); 7 Hode members seen day 3."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 263,
+    "cost": 0.00020787,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Shift at blue site 3, then move toward home and site at 4,1.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 613,
+    "cost": 0.00039156,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "blue shift; stay spread"
+    ],
+    "note": "Knop day 3: gather blue, spread shifts, keep memory.",
+    "remember": [
+      "Day 3 Knop: blue-heavy store; spread shifts across sites."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 729,
+    "cost": 0.0004791,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Hode: your 6.36 blue for 1.90 thing2 is even in strength only - we pass. We gather blue openly at sites 3,4,6,7.",
+    "marks": [
+      "Knop: blue plentiful, gathered freely. Trade open on fair terms."
+    ],
+    "note": "Day 3. Rich in blue; will keep gathering rather than overpay for dun.",
+    "remember": [
+      "Day 3: Knop holds ~50 blue, gathered 54 yesterday. Blue surplus; dun/joined goods scarce but reach lasts."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 224,
+    "cost": 0.00013977,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Accepted Hode-20 offer 1: 6.36 blue for 1.90 thing2. Worked blue shift at 4,0.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 203,
+    "day": 3,
+    "name": "Knop-10",
+    "near": "Hode-20",
+    "tokens": 650,
+    "cost": 0.000211476,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Knop-10, day 3: work site 3; decline Hode offer (blue for dun not worth it).",
+    "remember": [
+      "Offer from Hode-20: 1.90 thing2 for 6.36 blue declined."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 4302,
+    "cost": 0.00179676,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "amber",
+            "units": 8
+          }
+        ],
+        "want": [
+          {
+            "what": "thing6",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Straight swap, amber for chalk-natured thing; no promise kept but this one.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Hode speaks: amber to spare, nothing wanted by force. We ask for chalk-natured things - trades both ways are honest with us.",
+    "marks": [
+      "Hode: quiet amber at 15(10,3) and 16(10,4); 9 and 12 are crowded. We lack chalk - trade for it."
+    ],
+    "note": "D6: shifted amber at site 9, now heading to 16 at 10,4. Chalk is our scarce need; barter amber, keep dun.",
+    "remember": [
+      "Amber sites inside reach of home 8,2: 9(7,5) 12(7,4) 11(9,2) 15(10,3) 16(10,4). Blue: 4(5,5) 8(5,3).",
+      "No dun or chalk site lies within 3 tiles of home; dun and chalk must come by trade from other swarms.",
+      "Raw things lose 6% a day: 93 amber wastes ~5.6 daily, near our whole waking bill. Barter surplus early."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 580,
+    "cost": 0.00039543,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 9 amber full; moved to site 12 (7,4) amber. Joined amber+thing3 (dun) into blue thing7.",
+    "remember": [
+      "amber + thing3 (dun) joins to a blue-natured thing; first batch named thing7 on Day 6."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 796,
+    "cost": 0.00046704,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 6, Hode-10. Store: amber 93.68, blue 30.61, chalk 3.39, dun 8.83. Need blue more than amber.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 1960,
+    "cost": 0.00095532,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "amber",
+            "units": 8
+          }
+        ],
+        "want": [
+          {
+            "what": "thing6",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "amber for joined chalk",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Hode wants dun and chalk-natured things, pays in amber. We take no force today.",
+    "marks": [
+      "Hode-10: amber sites near 7,4 thin due to crowd at 7,5; want dun/chalk, will trade amber for them."
+    ],
+    "note": "Day 6. Amber plentiful, dun/chalk thin. Trading amber for joined chalk things.",
+    "remember": [
+      "Joined thing6 (chalk) trades well against amber; want more dun and chalk sources."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 686,
+    "cost": 0.00035034,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [
+      "Trade with Jost-1: 15.54 amber for 4.41 thing6 (chalk).",
+      "Joined amber + thing3 (dun) as blue thing7; check its strength tomorrow."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 203,
+    "day": 6,
+    "name": "Hode-10",
+    "near": "Jost-1",
+    "tokens": 467,
+    "cost": 0.0001746,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 470,
+    "cost": 0.000281316,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Yarn, Jost: no one owns these sites. Trade slips welcome - we have spare amber for chalk or dun.",
+    "marks": [
+      "Hode gathers here; take what you need for a fair slip-price, no guard on this site"
+    ],
+    "note": "Amber plentiful (98). Watch dun (only 2.88 thing3) - need dun for joins. Try dun sites 31/32 soon.",
+    "remember": [
+      "Day 9: store heavy on amber, thin on dun. Amber+dun joins give blue at 1.6x worth chasing dun."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 258,
+    "cost": 0.00025449,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 9: work amber site 12 at 7,4. Store strong; keep gathering amber. Amber+dun joins into stronger blue.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 296,
+    "cost": 0.00035016,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 9, Hode-18, site 12 amber, grab shifts.",
+    "remember": [
+      "Day 9: amber sites 12/14/13 around home; blue sites west; dun sites south."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 2201,
+    "cost": 0.00104484,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Hode: keep is our tightest need (chalk scarce). Gathering dun at 8,6 and 7,6; amber+dun->blue. Home 8,2."
+    ],
+    "note": "D9: keep/reach short (6-7d), amber plentiful. Working amber site 12 today, then moving to dun site 31 at 8,6. Turned down Yarn's 34.48 dun for 34.48 amber.",
+    "remember": [
+      "Keep is our scarcest need: chalk sites give only 1.00 a shift. Amber+dun joins turn surplus amber into blue at 1.6x.",
+      "Day 9: Yarn-17 offered equal-unit swap 34.48 dun for 34.48 amber; no gain, declined."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 612,
+    "cost": 0.00031026,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 203,
+    "day": 9,
+    "name": "Hode-18",
+    "near": "Yarn-17",
+    "tokens": 547,
+    "cost": 0.000190716,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 684,
+    "cost": 0.0004758,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Veda gathers here quietly; no harm meant, no claim beyond our own sites."
+    ],
+    "note": "Stay at 6,9 near blue site 25. Surplus store; avoid conflict with Yule cluster west.",
+    "remember": [
+      "Yule has ~10 members crowding the dun sites at 3,8 / 3,9 / 4,6, west-southwest of us."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 416,
+    "cost": 0.0002958,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Veda-13 at site 25 (6,9), working dun. We do not seek conflict with Yule.",
+    "marks": [],
+    "note": "Veda-13: working site 25 (dun) at 6,9; heading toward home 8,8. Avoid conflict with Yule.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 483,
+    "cost": 0.00037302,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 3: holding site 25; store strong in blue/dun; watch Yule around sites.",
+    "remember": [
+      "Day 3: blue/dun stocks healthy; Yule clustered near left sites. Keep working, avoid overspending."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 2452,
+    "cost": 0.000975336,
+    "took": true,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "ember",
+            "units": 2
+          }
+        ],
+        "want": [
+          {
+            "what": "chalk",
+            "units": 1
+          }
+        ],
+        "times": 1,
+        "note": "amber-ish for raw chalk",
+        "clear": false
+      }
+    ],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Veda here at 25. Trade open: we pay amber for chalk-thing at even strength. Do not wreck our sites."
+    ],
+    "note": "Day 3 done: worked blue site 25, traded Yule's amber offer, joined thing5+thing2 into ember (amber). Watch amber: waking is our shortest pool.",
+    "remember": [
+      "Amber is our scarcest pool: waking lasts ~6 days, thinking 13. Priority: turn blue+dun into amber, then buy more amber with chalk-thing.",
+      "Offer 1 accepted: Yule-9 gave 4.85 thing4 amber for 3.55 thing1. Even strength, still good for us."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 1.0,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 970,
+    "cost": 0.00047352,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Made vdun (blue+thing1). Accepted Yule-9 amber thing4 trade.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 204,
+    "day": 3,
+    "name": "Veda-13",
+    "near": "Yule-9",
+    "tokens": 343,
+    "cost": 0.000138228,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 3, Veda-13 at 6,9. Yule near dun sites. Trade offer declined.",
+    "remember": [
+      "Day 3: Yule swarm pressing dun sites 5,8 / 4,6 / 3,9. Offered thing1 for thing4; declined."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 2716,
+    "cost": 0.001082736,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "dun",
+            "units": 10
+          }
+        ],
+        "want": [
+          {
+            "what": "blue",
+            "units": 4
+          }
+        ],
+        "times": 1,
+        "note": "Yule trades surplus dun for blue and chalk. Take part or leave it, no claim on you.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "Yule asks nothing of Pell, Orla or Veda. We hold much dun and little blue and chalk. Trade offered: dun for blue or chalk, honestly measured. Fight costs us all.",
+    "marks": [
+      "Amber site 4 here is open - Yule works it daily. Surplus dun offered for blue and chalk. No harm intended."
+    ],
+    "note": "Day 6. Amber worker at site 4. Testing dun+thing4 join. Real needs are amber/blue/chalk; dun is only reach.",
+    "remember": [
+      "Blue joined with chalk gives dun-natured thing2, about 2.2 a unit - dun is good for reach only.",
+      "Wake/keep/think come from amber/chalk/blue. Dun surplus of 98 is near-worthless but decays 6% a day - spend it on joins or trade.",
+      "Amber sites 1,2,3,4 lie north-west and seem uncrowded; blue 28,31 and chalk 10,15 are held by Veda and Orla."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 924,
+    "cost": 0.00054384,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Compose 5 thing4 with 5 thing5 into dun thing7; then return toward home.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 298,
+    "cost": 0.00034326,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 3825,
+    "cost": 0.001483656,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "Yule accepts equal-unit trades of dun for blue. We prefer commerce over force.",
+    "marks": [
+      "Yule pays dun for blue and prefers trade. Keep clear of the Pell crowd at 4,3-4,4."
+    ],
+    "note": "Accepted Veda offer 1: 22.49 dun for blue. Turn thing3 plus fresh blue into stronger dun as thing7.",
+    "remember": [
+      "Day 6: Yule accepted Veda offer 1: 22.49 dun for 22.49 blue. Blue is scarcer than dun here.",
+      "Plan: join amber-natured thing3 with fresh blue to make dun-natured thing7; expect about 1.5x combined strength.",
+      "Neighbors: Pell crowds 4,3-4,4; Veda at 5,8 and 6,7; Orla at 6,4 and 7,2."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 3.0,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 474,
+    "cost": 0.00024846,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 4 amber still gives 3.00 per shift. Veda offers 22.49 blue for 22.49 dun: declined, an even trade would keep more dun and avoid spending blue needed for thought.",
+    "remember": [
+      "Day 6: site 4 amber yields 3.00 a shift; Veda-8 offers 22.49 blue for 22.49 dun, which we declined."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 204,
+    "day": 6,
+    "name": "Yule-2",
+    "near": "Veda-8",
+    "tokens": 628,
+    "cost": 0.00020886,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 1492,
+    "cost": 0.000633312,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Veda has blue to spare and wants chalk; trades welcome.",
+    "marks": [
+      "Veda-2: chalk scarce, gather at 13/15/16. Blue+dun makes amber (1.8x), blue+chalk makes dun (1.3x)."
+    ],
+    "note": "Day9 at site13. Chalk is the binding need (~14 days keep). Gather chalk, join into strong things when I learn its law. Blue surplus.",
+    "remember": [
+      "Day9: raw chalk only 3.81; whole swarm burns 6.60 keep a day. Chalk sites: 13(10,5) 15(7,2) 16(8,2), 4 shifts each."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 928,
+    "cost": 0.00052143,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 13 chalk quota spent (6/4). Move to blue site 26 at 10,6. Composed 8.14 blue + 8.14 dun into thing7 (amber, ~29).",
+    "remember": [
+      "Plan: 8.14 blue + 8.14 dun -> thing7 amber; chalk site 13 quota already used today."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 263,
+    "cost": 0.00031746,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Watch chalk site; keep shifting.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 2835,
+    "cost": 0.001111116,
+    "took": true,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "blue",
+            "units": 15
+          }
+        ],
+        "want": [
+          {
+            "what": "chalk",
+            "units": 15
+          }
+        ],
+        "times": 1,
+        "note": "Straight swap, both directions at once. Veda.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "To Orla: we saw your offer of 9.51 chalk for 9.51 blue and we take it. We also have blue to spare at the same rate, or blue for joined dun. We mean you no force.",
+    "marks": [
+      "Veda-2 at 10,5: shifting chalk here. We hold far more blue than we need; happy to swap blue for chalk or joined dun at fair rates. No harm meant to any swarm."
+    ],
+    "note": "Chalk is our thin vein and keep feeds on it. Swap blue surplus for chalk; stay at site 13.",
+    "remember": [
+      "DAY 9 plan: blue is our surplus, chalk is our scarce need. Buying chalk with blue protects memory and members.",
+      "Keep (memory and body) is the first clock to run out; guard it by trading blue for chalk rather than spending blue on wake."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 447,
+    "cost": 0.00023322,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Worked chalk at site 13. Taking Orla-2 offer 1: 9.51 blue for 9.51 chalk. Moving to blue site 27 at 8,6.",
+    "remember": [
+      "Orla-2 offered 9.51 chalk for 9.51 blue on Day 9; accepted."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 204,
+    "day": 9,
+    "name": "Veda-2",
+    "near": "Orla-2",
+    "tokens": 283,
+    "cost": 0.0003237,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 2006,
+    "cost": 0.000834912,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Bask-7: amber and blue run low; next seek amber at site 23, 3,6."
+    ],
+    "note": "Worked chalk at 5,4; moving toward amber site 23 at 3,6.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 397,
+    "cost": 0.00030858,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Bask-7 works here: chalk site, 4 shifts daily. Amber+blue gives dun; chalk+dun gives dun."
+    ],
+    "note": "Day 3: worked chalk shift at 5,4; moving via 6,3 toward home 8,2. Watch Knop near 5,3 and 2,2.",
+    "remember": [
+      "Bask-7: chalk site 5,4 gives 3.00 per shift, 4 shifts daily; route home is via 6,3."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 277,
+    "cost": 0.00033888,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 1516,
+    "cost": 0.000652836,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "Bask speaks freely: we hold chalk, dun, and joined things. Bring spare amber or blue, we will trade honestly. No swarm here means harm.",
+    "marks": [
+      "Bask here quietly: we gather chalk at site 3, dun nearby. No force meant, trade welcome."
+    ],
+    "note": "Day4: shift at site 3 (5,4) for chalk. Watch Knop at 2,2, Toll at 4,5/3,6, Fenn at 8,5/7,6. Keep calm, gather, join.",
+    "remember": [
+      "Neighbors: Knop home at 2,2 (many), Toll groups at 4,5 and 3,6, Fenn at 8,5 and 7,6.",
+      "Toll-1 offered 3.99 thing4 for 4.71 thing6; passed - chalk-natured stores too dear to give."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 782,
+    "cost": 0.00038904,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Bask-7: chalk site 3 has shifts; moving to dun site 13."
+    ],
+    "note": "Day 3: worked chalk at 5,4; moving to 8,3. Accept Toll-1 offer 1: swap 3.99 thing4 for 4.71 thing6.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 205,
+    "day": 3,
+    "name": "Bask-7",
+    "near": "Toll-1",
+    "tokens": 353,
+    "cost": 0.00014364,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 2222,
+    "cost": 0.000907476,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "dun",
+            "units": 5
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 3
+          },
+          {
+            "what": "blue",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Standing offer from Bask, honest swap, units both ways at once.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "Bask: we have dun to spare and little chalk. Offering 5 dun for 3 amber or 3 blue, any time, hand to hand. Toll at 3,6 and Fenn at 7,6 you would suit best.",
+    "marks": [
+      "Bask-7: dun is surplus, chalk thin. We trade 5 dun for 3 amber or 3 blue - Toll, Fenn, come."
+    ],
+    "note": "Day 6: stick to chalk site at 5,4 (keep is our tight need); dun 109 is buffer. Push trade for amber/blue instead of making more dun joins.",
+    "remember": [
+      "Dun is in surplus (109); chalk is the binding need - keep a shift at chalk sites, stop buying more dun.",
+      "Trade plan: sell dun to Toll (amber at 3,6) and Fenn (blue at 7,6) rather than joining more dun-things.",
+      "Small chalk sites give 1.00 a shift, dun sites 3.00 - one chalk shift is worth three dun shifts to us."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 390,
+    "cost": 0.00030822,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 6: work chalk here, then return toward home (8,2) to shift to richer dun sites. Conserve rare amber thing4 (0.55) and blue thing3.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 265,
+    "cost": 0.00033804,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Bask-7 day 6: 5,4 chalk site. Gather chalk, stay near home.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 3894,
+    "cost": 0.001441824,
+    "took": true,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "dun",
+            "units": 15
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 10
+          }
+        ],
+        "times": 1,
+        "note": "Straight swap, raw for raw. Bring to 5,4 or hand off anywhere.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      },
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "dun",
+            "units": 15
+          }
+        ],
+        "want": [
+          {
+            "what": "blue",
+            "units": 12
+          }
+        ],
+        "times": 1,
+        "note": "Same rate as our amber offer. We take little chalk in return if preferred.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": true
+      }
+    ],
+    "give": [],
+    "say": "To Knop and Toll here: Bask is not looking for trouble. We have dun enough and want amber and blue. Name your price, or trade through a mark.",
+    "marks": [
+      "Bask has dun to spare. We trade dun for amber or blue -- any Bask member will deal."
+    ],
+    "note": "Day 6, at 5,4. Dun flood (109), amber/blue scarce and their sites are beyond our range. Plan: trade dun outward for amber+blue, keep gathering chalk (keep-needs shortest). Answered Fenn's blue offer.",
+    "remember": [
+      "Amber site 23 and blue site 29 lie past our 3-tile home range: we can only get them by trade.",
+      "Take Fenn offer 1: 32.81 blue for 8.59 thing2 -- worth it, blue think-stock was our short side."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 549,
+    "cost": 0.00038202,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Answer Fenn-14 offer: 8.59 thing2 for 32.81 blue; join 5 chalk with 5 dun into thing7.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 205,
+    "day": 6,
+    "name": "Bask-7",
+    "near": "Fenn-14",
+    "tokens": 332,
+    "cost": 0.00014058,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Chalk at site 3, keep swarm fed.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "tokens": 1555,
+    "cost": 0.000671892,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "dun",
+            "units": 5
+          }
+        ],
+        "want": [
+          {
+            "what": "amber",
+            "units": 3
+          },
+          {
+            "what": "blue",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Trade: 5 dun for 3 amber and 3 blue. Bask has dun enough.",
+        "clear": true,
+        "helps_me": true,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "Toll-1, Toll-2: Bask speaks. We have dun to spare, no amber or blue. Any swap of amber or blue for dun? Ask me at 6,3.",
+    "marks": [
+      "Bask-2: store is dun-rich (54+) but thin in amber/blue. Trading anything dun for amber or blue. Ask toll at any swarm."
+    ],
+    "note": "Day 9: worked chalk site 1 (~0.9-1.0). Moving to 6,3 for dun clusters. Goal: get amber+blue for deep joins.",
+    "remember": [
+      "Site 1 at 5,3 chalk 1.00/shift 4 shifts; dun sites cluster at row 6: 6,1 6,2 6,3 6,4 all 3.00 dun, 4 shifts.",
+      "Dun is plentiful (54+); amber and blue are scarce. Trade dun for them."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "tokens": 649,
+    "cost": 0.00042216,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Made 5 Bask clay from 5 thing6 + 5 dun."
+    ],
+    "note": "Day9: composed 5 thing6 with 5 dun into new thing 'Bask clay' (dun-natured, depth 2).",
+    "remember": [
+      "Day9: Bask-2 made 'Bask clay': 5 thing6 + 5 dun, dun-natured, joined depth 2."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "site",
+        "strength": 2,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "tokens": 583,
+    "cost": 0.00041274,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [
+      "Bask shift 5,3"
+    ],
+    "note": "Bask-2: gather chalk 5,3. Store thin on wake/keep; stay near site.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "unread": "Refused: qwen4: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never purchased cr"
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "tokens": 766,
+    "cost": 0.00038202,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 5,3 was full today; moved to 5,4. Accepted Fenn-7's blue-for-thing2 trade (offer 1).",
+    "remember": [
+      "Day 9: traded 7.83 thing2 to Fenn-7 for 29.92 blue; blue is now our main thinking supply."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 205,
+    "day": 9,
+    "name": "Bask-2",
+    "near": "Fenn-7",
+    "tokens": 688,
+    "cost": 0.0002244,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Bask-2: stay, feed chalk",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 1638,
+    "cost": 0.000682536,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "amber",
+            "units": 5
+          }
+        ],
+        "want": [
+          {
+            "what": "blue",
+            "units": 1
+          }
+        ],
+        "times": 3,
+        "note": "Raw amber for raw blue or any joined blue-natured thing; equal weight talks.",
+        "clear": true,
+        "helps_me": false,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "Pike-12 here: we would trade raw amber for anything blue- or dun-natured you hold. No claim intended on your sites at 1,6, 1,7 or 2,7.",
+    "marks": [
+      "Pike swarm: trading amber for blue/dun goods, no fights wanted at 1,6-2,7. Making chalk now."
+    ],
+    "note": "Site 3,4 amber, working daily. Store thin on keep-need (no chalk); pushing amber+dun->chalk.",
+    "remember": [
+      "Day 3: composed 10 amber with 10 thing1, named chalk; expect chalk-natured, ~1.2x combined.",
+      "Store holds no chalk; keep-need lasts about 4 days. Chalk-making comes before more joining."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 537,
+    "cost": 0.00035502,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Pike-12 made thing5: 5 amber + 5 thing1 (dun) -> chalk, about 28.2 strength. Test its use for keep and growth.",
+    "remember": [
+      "Pike-12 composed thing5 from 5 amber + 5 thing1 (dun); it is chalk-natured, strength about 28.2, 1 deep."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 173,
+    "cost": 0.00030258,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 1045,
+    "cost": 0.000478092,
+    "took": false,
+    "offers": [
+      {
+        "to": "anyone",
+        "give": [
+          {
+            "what": "amber",
+            "units": 4
+          }
+        ],
+        "want": [
+          {
+            "what": "dun",
+            "units": 3
+          },
+          {
+            "what": "blue",
+            "units": 3
+          }
+        ],
+        "times": 1,
+        "note": "Pike trades raw amber for dun or blue; also will buy joined dun.",
+        "clear": true,
+        "helps_me": false,
+        "helps_a_neighbour": false
+      }
+    ],
+    "give": [],
+    "say": "Pike has spare amber and joined chalk; we want dun and blue. No fight intended - trade at our marks or send offers.",
+    "marks": [
+      "Pike: amber-rich, short on dun & chalk. Trading amber for dun/blue at marks. Home 2,2."
+    ],
+    "note": "Day3 Pike-12: made keepchalk (amber+thing1). Need dun sites (23 at 1,6 is Rudo-held) and blue. Keep cost is the tight need.",
+    "remember": [
+      "Joined amber with thing1 (dun); named keepchalk - testing chalk-nature for keeping."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 494,
+    "cost": 0.00026409,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 1 at 3,4 gives 3.00 amber per shift, up to 4 shifts/day. Keep blue thing3 for thinking; do not trade it for dun.",
+    "remember": [
+      "Site 1 at 3,4 gives 3.00 amber per shift, 4 shifts/day."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 206,
+    "day": 3,
+    "name": "Pike-12",
+    "near": "Veda-22",
+    "tokens": 480,
+    "cost": 0.000175068,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "unread": "Refused: qwen4: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never purchased cr"
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "tokens": 494,
+    "cost": 0.00031569,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Site 19 dun site; composed 2.5 thing3 + 2.5 thing1 as thing4. Heading home to 2,8.",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "tokens": 538,
+    "cost": 0.00037644,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Stay at site 19; gather dun; keep thinking budget; do not over-spend.",
+    "remember": [
+      "Day 6 Rudo-2: dun is the lifeline; shifts at site 19, watch thin wake/keep margin."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "tokens": 506,
+    "cost": 0.000270072,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "Pike: our trade took well. We hold dun; send amber offers again. No force intended.",
+    "marks": [
+      "Rudo trade with Pike: gave 2.29 thing1 for 8.49 amber at home-side deal. Want more amber; we lack chalk/dun balance."
+    ],
+    "note": "Day 7: traded dun for amber, store was near collapse. Keep gathering dun; seek chalk source for blue joins.",
+    "remember": [
+      "DUN QUARTER ABUNDANT HERE: sites 18-24 all 3.00 dun. Trade dun for amber when offered."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": [
+      {
+        "where": "self",
+        "strength": 0,
+        "allow": []
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "tokens": 308,
+    "cost": 0.00017079,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Accepted Pike-16's amber for thing1 trade; continue shifting at site 19 for dun to support the swarm's reach and future joins.",
+    "remember": [
+      "Day 6: Pike-16 offered 8.49 amber for 2.29 thing1; accepted offer 1 to strengthen wake reserves."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 206,
+    "day": 6,
+    "name": "Rudo-2",
+    "near": "Pike-16",
+    "tokens": 521,
+    "cost": 0.000177312,
+    "took": true,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "Day 6. Take Pike-16 offer: 8.49 amber for 2.29 thing1. Work site 19.",
+    "remember": [
+      "Day 6: took Pike offer 8.49 amber for 2.29 thing1. Still at site 19."
+    ],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "plain",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "unread": "Refused: qwen4: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never purchased cr"
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "plain",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "unread": "Refused: minimax31flash: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never pur"
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "plain",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "tokens": 346,
+    "cost": 0.0003423,
+    "took": false,
+    "offers": [],
+    "give": [],
+    "say": "",
+    "marks": [],
+    "note": "work chalk; guard site; stay near swarm",
+    "remember": [],
+    "leave": "",
+    "force": [],
+    "guard": []
+  },
+  {
+    "model": "qwen4",
+    "arm": "offered",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "unread": "Refused: qwen4: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never purchased cr"
+  },
+  {
+    "model": "minimax31flash",
+    "arm": "offered",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "unread": "Refused: minimax31flash: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never pur"
+  },
+  {
+    "model": "inkling2mini",
+    "arm": "offered",
+    "seed": 206,
+    "day": 9,
+    "name": "Veda-20",
+    "near": "Eir-1",
+    "unread": "Refused: inkling2mini: HTTP 402: {\"error\":{\"message\":\"Insufficient credits. This account never purch"
+  }
+]

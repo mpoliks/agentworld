@@ -26,10 +26,10 @@ REACH, EACH, USUAL_SLOTS = 4, 30, 5  # tiles from home; hundredths of each of th
 class Homes(Hive):
     think = EACH
 
-    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000):
+    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000, shifts=32):
         self.reach, self.each, self.homes, self.think, self.start = reach, each, {}, each, start
         super().__init__(seed, swarms=swarms, members=members, size=size, sites=32)
-        self.lay_ground(spots)
+        self.lay_ground(spots, shifts)
         for s in self.swarms.values():
             q = self.quarter(self.body(s)[0].at)
             far = size - 1 - size // 4  # homes lie in the middle of their quarters
@@ -38,7 +38,7 @@ class Homes(Hive):
             for p in self.body(s):
                 p.at = home
 
-    def lay_ground(self, spots, shifts=32):
+    def lay_ground(self, spots, shifts):
         """The same number of shifts and the same richness for every quarter, spread over many sites or packed into few."""
         rng, self.sites = self.rng, {}
         for q in range(4):

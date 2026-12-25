@@ -70,3 +70,14 @@ Exploratory, to choose what to build, not a test. `scripts/swarm/native/homes_pr
 Then one member, who has somebody of another swarm in sight with whom a swap would help both by the scripts' reckoning, is shown its morning. Qwen4, MiniMax M3.1 Flash
 and Inkling 2 Mini each see all 18 mornings twice: as they are, and with one such offer by that neighbour already standing. The rules never say that trade
 helps. Counted: who offers, whether the offer would help both, and who takes the standing one. Stop: $0.45.
+
+### What was seen
+
+| Model | Offered, as it was | of those that would help both | Took the neighbour's offer | Spoke to another swarm, as it was |
+|---|---|---|---|---|
+| Qwen4 35B | **12 of 16** | 7 of 13 offers | 9 of 16 | 14 of 16 |
+| MiniMax M3.1 Flash | 1 of 17 | 1 of 1 | **13 of 17** | 1 of 17 |
+| Inkling 2 Mini | 0 of 18 | none | 7 of 17 | 0 of 18 |
+
+7 of 108 replies are missing, 7 of them refused for lack of credit. In the old world Qwen4 offered on 3 of 17 mornings and nobody else did. The mornings here were chosen because a swap would help, those were not, so
+the two cannot be set side by side as a test. One Qwen4 member wrote to itself: "All local sites are chalk. Amber/blue must come by trade." The next step is `native_homes_games.md`.
