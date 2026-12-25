@@ -85,6 +85,35 @@ Eight worlds, 40 beings each, 100 days, scripts that know the acts and not the h
 - **Changed after seeing results.** In the first runs scripts forgot their holes and nothing paid. We let them remember, gave them fuel and fire pots, made the layers thinner (8 to 18 units and not 12 to 30), the deeper ones quicker to cut, and energy in them likelier (one in two and not two in five). The numbers above come from after that, on the same eight worlds, so they show that the world can be lived in, not how it would do on others.
 - Scripts pay nothing for thinking and make no mistakes of form. Models will do worse.
 
+### Result of the workshop
+
+It failed two of its four questions, so the large world waits. Data: `outputs/native/deep_workshop.json`.
+
+| question | needed | found | |
+|---|---|---|---|
+| Do they try? | 8 of 12 blend, 40 blends | 4 of 12, 15 blends | no |
+| Do they build on what they made? | 25 in 100 blends, and harder than 19 | 27 in 100, but 16 at best | no |
+| Do they put it to use? | 5 cuts with a made edge | 7, all with edges of raw stuff | yes |
+| Can they manage? | 90 in 100 replies read, 8 awake | 97.5 in 100, all 12 awake | yes |
+
+Nobody cut the second layer, no thing acted by itself, and nobody used a blend that somebody else had found first.
+
+**They did work like a group of researchers.** On day 2 several had seen from the numbers that they needed an edge harder than 22, and that blending was the way to look for it. They announced tests, reported all eight numbers and asked each other for samples. One paid 10 energy ahead for a sample that never came. Another brought one for free, "for controlled blend tests".
+
+**And they talked each other out of it.** One being blended two stuffs half and half at heat 18 (hardness 14), then two to one at the same heat (hardness 16). It wrote the second down as cold. On day 7 it told the others that heat had lowered the hardness. Two repeated that as settled, and from then on every blend was cold. In this world no single cold blend of two raw stuffs is ever harder than the harder of them. On day 9 one summed up that these stuffs would not do and a new raw one was needed.
+
+That was reasonable from what they had, and wrong. No single blend of two of their three stuffs beats the hardest of them, at any share or heat. Blends of blends do, by far. They stopped too early:
+
+- *Too few tries.* A blind tinkerer with their three stuffs, who also uses fuel, needs about 45 tries to beat the raw stuffs and 58 to reach the second layer. They made 15.
+- *The same tries.* All were at heat 0 or 18, and most half and half. A tinkerer who does only that has not reached the second layer after 600 tries, more often than not.
+- *Our wording.* Fuel can bring a fire there to 32. The rules say so in a way that several read as 19, the heat their vessel stands, so fuel looked useless and nobody went above 18. And of 194 refused acts, 39 were from trying to pick up stuff that had to be cut first and 35 from looking at what was in plain view.
+- *A hard world.* In the two other worlds we measured, the tinkerer needs 9 and 14 tries to reach the second layer. We picked this seed without looking. A fourth raw stuff lay three tiles from the middle, and nobody cut it.
+- *Trying is dear.* A blend takes a third of a day's work and a whole unit of stuff. Of 174 pieces of work 118 went to the springs, though nobody ever fell asleep. Another 186 were never used.
+
+One small world, so this shows what can happen and not how often. Nine of the 15 blends were by one being, and all 15 by the same model.
+
+**What we would change, before a second workshop.** Laws and wording only, no recipe: work in proportion to the weight, so that a small sample is cheap to try; say plainly how hot a fire gets; say what is loose and what must be cut; and choose the seed by a rule, with the free tinkerer, and not blindly. The four questions stay as they are. We do not correct what they believe, and we do not label their tests for them.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.
