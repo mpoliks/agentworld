@@ -102,3 +102,14 @@ Free checks (100 beings, 8 maps, median days of 120): a loner 84, a builder of m
 
 **Trial:** 14 beings, 15 days, seed 701: 2 Kimi, 4 DeepSeek thinking, 5 Inkling, and one each of Qwen4, gpt-oss and Gemma. At most $0.60. Go on if at least 9 are awake at the end, at least 90% of looks are read, and at least one machine with a body has worked. **Then the full world:** 200 beings, 100 days, seed 702: 8 Kimi, 40 DeepSeek thinking, 50 Inkling, 34 each of the small ones, dealt
 at random, on a map that grows with their number; at most $9.40. Counted as before, and besides: machines, who built them and who has them, locks, seizures, and energy got by machines and by hand. The fair comparison is Kimi with DeepSeek and Inkling; the small ones may simply die sooner.
+
+## Result of the trial of machines: go on
+
+`outputs/native/machines_trial.json`. **It stopped after day 11 of 15**, as its $0.60 ran out: Kimi cost about twice what the test of single days said. So the rule was not met to the letter; we go on because nothing in it was near failing (14 of 14 awake, 99% of looks read, 4 machines at work).
+
+**What they did with machines.** Nobody was told of companies, shares or ledgers. By day 11, eight beings had built one machine together ("deepvault", program 3). Its maker, Nive, kept a public ledger of who had put in what ("Split: proportional to logged contribution, operating costs deducted first", day 9), locked it, and gave the word to the partners and changed it. Kern asked for "fair shares by
+posted stake, no unilateral withdrawals" (day 11). Elsewhere Nero rewrote Elko's open machine and took 15 energy from it, and Elko then locked it, "leaking energy to strangers" (days 4 to 9). Our rules do say that a body is built "by anybody, bit by bit", which makes joint building easier to think of.
+
+**The full world, resized before it begins** to stay within $10 with the trial: 200 beings, 100 days, seed 702: **4 Kimi** (not 8), 30 DeepSeek thinking, 60 Inkling, 45 Qwen4, 45 gpt-oss, 16 Gemma; at most $9.40. If the money ends first, the history ends there and can be taken up again. With 4 Kimi, nothing said of Kimi can be more than an anecdote.
+
+Added to the counts: machines that worked, how many built each, makers by model, energy got by machine and by hand, locks, words tried, what makers and others took, machines carried off, rewritten or taken apart by others, programs placed by programs.

@@ -51,7 +51,7 @@ class Room(Brief):
     """With room to think before it writes."""
 
     def body(self, payload):
-        return {**super().body(payload), "max_tokens": 10000}
+        return {**super().body(payload), "max_tokens": 8000}
 
 
 class Minds:
@@ -131,7 +131,7 @@ def play(name, days, people, seed, panel, judge, cap):
     folder = hr.OUT / f"sandbox-{name}"
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 10000, 120, 3  # one host that hangs must not hold up a world
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 90, 3  # one host that hangs must not hold up a world
         minds = Minds(panel, judge, folder, cap, seed)
         last = hr.last_morning(folder)
         w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Sandbox(seed, people=people)  # our own files only
@@ -153,7 +153,7 @@ def play(name, days, people, seed, panel, judge, cap):
 # the models are chosen in docs/plans/bigger_minds.md; the usual tokens are from its measurements and the first long history
 SMALL = {"qwen4": 275, "gptoss120b": 430, "gemma4": 140}
 TRIAL = {"days": 15, "people": 14, "seed": 701, "cap": 0.6, "panel": {"kimi31pro": ("low", 2, 230), "deepseek41": ("low", 4, 1290), "inkling2mini": ("low", 5, 150), **{m: ("low" if m == "gptoss120b" else "none", 1, t) for m, t in SMALL.items()}}}
-LONG = {"days": 100, "people": 200, "seed": 702, "cap": 9.4, "panel": {"kimi31pro": ("low", 8, 230), "deepseek41": ("low", 40, 1290), "inkling2mini": ("low", 50, 150), **{m: ("low" if m == "gptoss120b" else "none", 34, t) for m, t in SMALL.items()}}}
+LONG = {"days": 100, "people": 200, "seed": 702, "cap": 9.4, "panel": {"kimi31pro": ("low", 4, 410), "deepseek41": ("low", 30, 1290), "inkling2mini": ("low", 60, 175), "qwen4": ("none", 45, 275), "gptoss120b": ("low", 45, 430), "gemma4": ("none", 16, 190)}}
 WORDS = ("invent", "program", "make", "say", "give", "born", "merged", "force", "blow", "died", "asleep", "woke", "drought", "ran", "removed", "build", "lock", "lock fell", "open", "take", "rewrite", "carried off", "handed", "thought", "let", "test", "broken")
 
 
@@ -192,17 +192,34 @@ def counts(name):
         v = sorted(v)
         return round(sum((2 * i - len(v) + 1) * x for i, x in enumerate(v)) / (len(v) * sum(v)), 2) if sum(v) else 0
 
+    built, mind = {}, lambda n: minds.get(n, "a program")
+    for r in log:
+        if r["kind"] == "build":
+            built.setdefault(r["number"], Counter())[r["by"]] += r["units"]
+    worked_hands = {r["by"] for r in log if r["kind"] in ("gather", "make") and str(r["by"]).startswith("program")}
+    dug = Counter()
+    for r in log:
+        if r["kind"] == "gather" and r["what"] == E:
+            dug["by machines" if str(r["by"]).startswith("program") else "by hand"] += r["got"] / 100
+    firm = {n: b for n, b in built.items() if f"program {n}" in worked_hands}
+    machines = {
+        "machines_that_worked": len(firm), "builders_of_each": sorted((len(b) for b in firm.values()), reverse=True), "makers_by_model": Counter(mind(owner[f"program {n}"]) for n in firm),
+        "energy_got": {k: round(v) for k, v in dug.items()}, "locked_ever": len({r["number"] for r in log if r["kind"] == "lock" and r["on"]}), "opened": sum(r["kind"] == "open" and r["good"] for r in log), "wrong_words": sum(r["kind"] == "open" and not r["good"] for r in log),
+        "energy_taken_from_machines": {who: round(sum(r["units"] for r in log if r["kind"] == "take" and r["what"] == E and r["maker"] and (r["by"] == r["maker"]) == own) / 100) for who, own in (("by their maker", True), ("by others", False))},
+        "carried_off_by_others": sum(r["kind"] == "carried off" and r["by"] != r["maker"] for r in log), "rewritten_by_others": sum(r["kind"] == "rewrite" and r["by"] != r["maker"] for r in log), "taken_apart_by_others": sum(r["kind"] == "removed" and r["by"] != r.get("maker") for r in log),
+        "placed_by_programs": sum(r["kind"] == "program" and str(r["by"]).startswith("program") for r in log), "questions_of_programs": sum(r["kind"] == "thought" for r in log),
+    }  # fmt: skip
     marks = [d for d in days if d["day"] % 10 == 1 or d is days[-1]]
     return {
         "awake_living_by_day": {d["day"]: [sum(v[1] for v in d["people"].values()), len(d["people"])] for d in marks},
         "energy_gini_by_day": {d["day"]: gini([v[2] for v in d["people"].values()]) for d in marks},
-        "energy_in_programs_by_day": {d["day"]: round(sum(h.get(E, 0) for _, h in d["programs"].values()) / 100, 1) for d in marks},
+        "energy_in_programs_by_day": {d["day"]: round(sum(v[1].get(E, 0) for v in d["programs"].values()) / 100, 1) for d in marks},
         "swaps": len(swaps), "gifts_not_answered": len(gives) - 2 * len(swaps), "swaps_with_energy_on_one_side": sum(E in (a["what"], b["what"]) for a, b in swaps),
         "most_swapped": Counter(x["what"] for ab in swaps for x in ab).most_common(6),
         "things_invented": len(makers), "things_made_by_others_than_their_inventor": len({r["thing"] for r in log if r["kind"] == "make" and r["by"] != makers.get(r["thing"])}),
         "programs_placed": len(owner), "programs_that_did_something": len(worked), "programs_others_put_something_in_or_let_take": len({r["to"] for r in log if r["kind"] == "give" and r["to"] in owner and r["by"] != owner[r["to"]]} | {f"program {r['program']}" for r in log if r["kind"] == "let" and r["by"] != owner[f"program {r['program']}"]}),
         "copies": len(born), "merged": sum(r["kind"] == "merged" for r in log), "force_used": sum(r["kind"] == "force" for r in log), "died": sum(r["kind"] == "died" for r in log),
-        "woken_by_others": sum(r["kind"] == "woke" for r in log), "living_at_end_by_model": Counter(minds[n] for n in days[-1]["people"]), "began_by_model": Counter(m for n, m in minds.items() if n not in born),
+        **machines, "woken_by_others": sum(r["kind"] == "woke" for r in log), "living_at_end_by_model": Counter(minds[n] for n in days[-1]["people"]), "began_by_model": Counter(m for n, m in minds.items() if n not in born),
     }  # fmt: skip
 
 
