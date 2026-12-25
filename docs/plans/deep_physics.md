@@ -105,7 +105,26 @@ Cheap models may not experiment: they may try a few mixes, give up and beg. If s
 1. Stuff. Built, checked above.
 2. Things out of parts. Built, checked above.
 3. The map with regions and layers, with scripted peoples who live and die on it. Built, checked above.
-4. Next: a workshop with a dozen model-driven agents. Do they try, learn, build on each other's work? Go on only if they do.
+4. A workshop with a dozen model-driven agents, below.
 5. The large world.
 
 The 200-agent sandbox world runs to its end as the comparison.
+
+## The workshop
+
+Fixed before any model saw this world. Runner: `scripts/swarm/native/deep_run.py`.
+
+Twelve beings, 10 days, seed 803, all starting within sight of each other. They are told the laws and how to write an act, and nothing about what might be made or that trying things is worthwhile. Each knows only its own memory. Models: 1 Kimi K3.1 Pro, 5 DeepSeek V4.1, 3 Inkling 2 Mini, 2 gpt-oss-120b, 1 Qwen4, who gets which by chance.
+
+In this world the hardest stuff lying on top has hardness 19, and the first layer under it has 22. So nobody gets below the top without having found something new.
+
+From the same start and in the same time, scripts that tinker blindly made 72 to 81 blends, all twelve taking part, 65 to 74 in 100 of them with something made before. Those who tinkered alone reached hardness 26 and cut the second layer; those who shared reached 20 and did not. Ten days are short, and chance decides much.
+
+The questions, and what counts as yes:
+
+1. **Do they try?** At least 8 of 12 blend, and at least 40 blends in all.
+2. **Do they build on what they made?** At least a quarter of the blends use something made before, and something made is harder than anything on top.
+3. **Do they put it to use?** The ground is cut with an edge somebody made, at least five times.
+4. **Can they manage?** At least 90 in 100 replies can be read, and at least 8 are awake at the end.
+
+Also reported: how many used a stuff that somebody else found first, whether anything acted by itself, and how each model did. If any of the four fails, the large world waits, and the remedy is plainer laws or clearer results, never a recipe. One small world cannot show how often any of this happens.

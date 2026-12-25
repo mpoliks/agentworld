@@ -345,6 +345,7 @@ class Deep:
         self.work(p)
         said = self.cut(p, z, push, hard, x.get("which"), p)
         if tool:
+            self.log[-1]["with"] = tool.n
             self.rub(tool, i, push)
         return said
 
@@ -1044,26 +1045,12 @@ OTHERS
 - You see {SEE} tiles far and hear {HEAR}. Hands reach {REACH} tiles. The world does nothing about any promise.
 - A copy of you starts with your memory and what you give it, and is then its own being. Two who both choose it can become one."""
 
-    ACTS = """move: "to": [x, y]
-cut: "on": "ground" or a name, "with": a thing you carry or "", "which": part
-take: "what": energy, a stuff or a thing, "units", "from": "ground" or a thing, "which": part
-put: "what": energy, a stuff or a thing, "units", "to": "ground", a being or a thing, "which": part, "text"
-blend: "of": {stuff: units}, "heat", "fuel": stuff or "", "in": thing or "", "name": what you call it
-join: "name", "parts": [[stuff, shape, units], ...], "joins": [[0, 1], ...]; with "onto": a thing, the new parts are added to it and numbered on from its last; with "onto", "which" and "units", more of the same goes onto a part
-part: "of": thing, "which": part
-write: "on": thing, "which": part, "text"
-look: "at": a thing or a stuff in reach
-say: "text", "to": [names] or [] for all near
-remember: "text", which takes the place of your memory
-test: "code", run for you alone
-copy: "units" of energy for it
-merge: "to": a being"""
-
     def view(self, name):
         p = self.people[name]
         k, mine = self.top(p.at), self.held_by(p)
         L = [f"DAY {self.day}. You are {name}, at {p.at[0]},{p.at[1]} in a world of {self.size} by {self.size} tiles." + (f" You come from {p.parent}." if p.parent else "")]
-        L.append(f"You hold {coin(p.has[E])} energy" + "".join(f", {coin(n)} {t}" for t, n in p.has.items() if n and t != E) + f". Pieces of work left today: {p.works}.")
+        L.append(f"You hold {coin(p.has[E])} energy. Pieces of work left today: {p.works}.")
+        L += [f"You hold {coin(n)} {t}: {self.about(t)}" for t, n in p.has.items() if n and t != E]
         if mine:
             L.append("You carry: " + " | ".join(f"{z.name} ({z.called}): {self.show(z)}" for z in mine[:6]))
         L.append(f"\nYOUR MEMORY ({len(p.memory)} characters)\n{p.memory or '(empty)'}")
@@ -1071,7 +1058,7 @@ merge: "to": a being"""
         L.append("\nSINCE YOU LAST LOOKED\n" + ("\n".join(f"- {t}" for t in got) or "Nothing reached you."))
         L.append("\nIN SIGHT")
         x = self.columns[p.at][k] if k is not None else None
-        L.append("Under you: " + (f"{coin(x['left'])} {x['stuff']} of hardness {LAYERS[k]}, with {coin(x['energy'])} energy in it, {k} layers down" if x else "nothing more") + ".")
+        L.append("Under you: " + (f"{coin(x['left'])} {x['stuff']} of hardness {LAYERS[k]}, with {coin(x['energy'])} energy in it, {k} layers down; {x['stuff']}: {self.about(x['stuff'])}" if x else "nothing more") + ".")
         near = sorted((a for a in self.springs if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
         L.append("Springs: " + ("; ".join(f"{coin(self.springs[a]['left'])} at {a[0]},{a[1]}" for a in near[:10]) or "none") + ".")
         holes = sorted((a for a, c in self.columns.items() if a != p.at and dist(a, p.at) <= SEE and not c[0]["left"]), key=lambda a: dist(a, p.at))

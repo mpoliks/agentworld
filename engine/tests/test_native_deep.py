@@ -8,6 +8,7 @@ import re
 import pytest
 
 from scripts.swarm.native.deep import SHAPES, Deep, E
+from scripts.swarm.native.deep_run import HOW, plain, workshop
 from scripts.swarm.native.matter import PROPERTIES, Stuff
 
 
@@ -227,7 +228,7 @@ def test_no_sequence_of_acts_makes_anything_from_nothing(seed):
 
 def test_what_beings_are_told_names_no_purpose():
     w = Deep(1, people=5)
-    told = (w.rules() + w.ACTS).lower()
+    told = (w.rules() + HOW).lower()
     for word in ("lock", "tool", "wall", "machine", "weapon", "money", "trade", "market", "road", "door", "password", "armour", "invent", "technology", "bank", "for example"):
         assert not re.search(rf"\b{word}", told), word
     for p in w.living():
@@ -240,3 +241,26 @@ def test_what_lies_under_a_shut_sheet_is_not_shown():
     do(w, a, do="join", onto=name, parts=[["iron", "sheet", 20]], joins=[[0, 4], [1, 4], [2, 4]])
     assert "glow" not in do(w, b, do="look", at=name) and "30.00" not in w.view(b.name) and "has room" not in do(w, b, do="write", on=name, which=1, text="x")
     assert "lies under" in do(w, b, do="write", on=name, which=1, text="x")
+
+
+def test_what_a_mind_writes_becomes_an_act():
+    w, a, b = world()
+    have(w, a, iron=9, jar=9, chalk=9)
+    say = {"on": "", "what": "", "units": 0, "with": "", "text": ""}
+    said = lambda **x: do(w, a, **plain({**say, **x}))
+    assert "is there" in said(do="join", what="iron edge 2; iron rod 1", text="x", **{"with": "0-1"})
+    assert "You carry" in said(do="take", what="thing 1")
+    assert "You cut" in said(do="cut", on="ground", **{"with": "thing 1"})
+    assert "is there" in said(do="join", what="jar vessel 4", text="pot") and "went to" in said(do="put", what="energy", units=3, on="thing 2 part 0")
+    assert "You took 1.00" in said(do="take", what="energy", units=1, on="thing 2")
+    assert "It became 3.00" in said(do="blend", what="2 iron, 1 jar", units=30, on="thing 2", text="new", **{"with": "chalk"})
+    assert "2: 1.00 iron rod" in said(do="join", on="thing 2", what="iron sheet 1; iron rod 1", **{"with": "0-1, 0-2"}) and len(w.things[2].parts) == 3
+    assert "is now" in said(do="join", on="thing 2 part 1", what="iron", units=1)
+    assert "came off" in said(do="part", on="thing 2 part 2")
+    assert "1 heard" in said(do="say", on=b.name, text="hi") and "You are at 11,12" in said(do="move", on="11 12")
+    assert "unclear" in said(do="join", what="iron edge", text="x") and "Not done" in said(do="blend", what="", units=3)
+
+
+def test_the_workshop_starts_with_all_in_sight():
+    w = workshop(803, 12)
+    assert len({p.at for p in w.living()}) > 1 and all(max(abs(p.at[0] - q.at[0]), abs(p.at[1] - q.at[1])) <= 5 for p in w.living() for q in w.living())
