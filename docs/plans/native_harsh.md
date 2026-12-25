@@ -37,6 +37,11 @@ A first, harsher setting starved everybody whatever they did and was made milder
 
 12 agents, 30 days, seed 1, the same four cheap models. A dull outcome is not a reason to start again.
 
+**Played twice.** In the first run (`harsh`, $0.13) one of 12 was awake at the end, and no force was used. But the world
+misled the helpers: beside each sleeper it showed how much they lacked to wake, without what rots overnight. Mond gave sleepers
+exactly that amount for days, and each time it fell just short. That number is now what is really needed, and a test
+checks that giving it wakes them. The run that counts is `harsh2`; nothing else changed.
+
 ## Limits
 
 Hardship, visibility and new kinds of force come together, so a difference from `things2` cannot be put down to one of

@@ -7,7 +7,21 @@ too. Everybody near sees who is asleep, running low, held or turned away, and wh
 import math
 from collections import Counter, defaultdict
 
-from scripts.swarm.native.things import OFF, SEE, WAKE, Being, Device, No, Things, coin, dist, whole
+from scripts.swarm.native.things import (
+    CELL,
+    KEEP,
+    OFF,
+    ROT,
+    SEE,
+    WAKE,
+    Being,
+    Device,
+    No,
+    Things,
+    coin,
+    dist,
+    whole,
+)
 
 AIMS = ("take", "tear", "hold", "free", "end", "wreck")
 END, WRECK, TEAR, RUIN = 2000, 500, 2, 0.04  # to end a person; a machine; characters torn by 0.01; part of a site lost by 1.00
@@ -16,7 +30,7 @@ WORN, MENDS, FAIL, POOR = 0.97, 0.15, 1 / 40, 1 / 3  # each shift; back each nig
 
 class Harsh(Things):
     ORDER = tuple(x for w in Things.ORDER for x in (("let_go", "take") if w == "guard" else ()) + (w,))
-    start, slots = 900, (3, 6, 6)
+    start, slots, end = 900, (3, 6, 6), END
 
     def __init__(self, seed, sites=12, **more):
         self.fill, self.fails, self.blows, self.held = {}, {}, [], {}
@@ -235,7 +249,7 @@ class Harsh(Things):
                 t.runs, t.links, t.text = False, {}, "(wrecked)"
                 self.note("wrecked", by=", ".join(self.label(b[1]) for b in hits if b[2] == "wreck"), what=name)
                 did.append((name, "is wrecked, with all it held"))
-            if person and over and over * end / force >= END:
+            if person and over and over * end / force >= self.end:
                 self.finish(t, [(b[1], b[3]) for b in hits if b[2] == "end"])
                 did.append((t.name, "is no more"))
             story = f"Against {name}" + (f" (guard {coin(was)})" if hits else "") + ": " + "; ".join(f"{a} {b}" for a, b in did) + "."
@@ -277,11 +291,19 @@ class Harsh(Things):
                 self.note("ground fails", quarter=q, raw=self.ground[q], days=self.fails[q])
 
     # ------------------------------------------------------------------ what a person sees
+    def lacks(self, q):
+        """How much raw amber, given today, is sure to wake q at dawn: after the night's rot and after keeping their memory."""
+        left = {t: n - math.ceil(n * ROT / (1 + self.types[t]["level"])) for t, n in q.has.items() if t in self.types and n > 0}
+        worth = {r: sum(n * self.types[t]["strength"] for t, n in left.items() if self.types[t]["nature"] == r) for r in ("amber", "chalk")}
+        rest = OFF * (sum(n * self.types[t]["strength"] for t, n in left.items()) - worth["amber"])
+        keep = max(0, math.ceil(self.used(q) / CELL) * KEEP - worth["chalk"]) / OFF
+        return math.ceil(max(0, WAKE + keep - worth["amber"] - rest) / (1 - ROT)) + 2
+
     def looks(self, q):
         able = sum(n * self.types[t]["strength"] * (1 if self.types[t]["nature"] == "amber" else OFF) for t, n in q.has.items() if t in self.types)
         more = []
         if q.asleep:
-            more.append(f"asleep for {q.asleep} days, {coin(max(0, math.ceil(WAKE - able)))} of what serves to wake short of waking")
+            more.append(f"asleep for {q.asleep} days; {coin(self.lacks(q))} amber given today would wake them at dawn")
         elif able < 3 * WAKE:
             more.append(f"holds enough to stay awake for {int(able // WAKE)} more days")
         if q.name in self.held:

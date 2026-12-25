@@ -45,7 +45,7 @@ class Device(Machine):
 
 
 class Things(World):
-    start, slots = START, (3, 6, 6, 9)
+    start, slots, hands, think = START, (3, 6, 6, 9), HANDS, THINK
     ORDER = ("heir", "read_first", "memory", "slips", "talk", "answers", "give", "offers", "withdraw", "machines", "links", "guard", "force",
              "make_cells", "copy", "become", "open", "compose", "work", "move")  # fmt: skip
 
@@ -183,10 +183,10 @@ class Things(World):
     def act(self, name, said, turns=0.0):
         """turns: how long they thought, where 1 is what is usual for their mind."""
         p = self.people[name]
-        p.hands = HANDS
+        p.hands = self.hands
         if isinstance(said.get("save"), list):  # the whole list, each turn anew; names of things not yet made are fine
             p.save = [" ".join(str(x).lower().split()) for x in said["save"]][:12]
-        used, _ = self.burn(p, round(THINK * turns), "think", "thinking", partial=True)
+        used, _ = self.burn(p, round(self.think * turns), "think", "thinking", partial=True)
         self.note("turn", by=name, turns=round(turns, 2), used=used)
         for what in self.ORDER:
             got = said.get(what)
@@ -450,7 +450,7 @@ class Things(World):
 
     def hand(self, p):
         if p.hands <= 0:
-            raise No(f"you can do {HANDS} pieces of work a day")
+            raise No(f"you can do {self.hands} pieces of work a day")
         p.hands -= 1
 
     def do_compose(self, p, x):

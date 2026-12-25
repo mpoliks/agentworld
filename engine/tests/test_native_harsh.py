@@ -100,7 +100,12 @@ def test_neighbours_see_who_is_in_need():
         w.add(c, r, -c.has[r])
     w.end_day()
     w.end_day()
-    assert "asleep for 2 days, 2.00 of what serves to wake short" in w.view(a.name)
+    assert "asleep for 2 days; 2.15 amber given today would wake them" in w.view(a.name)
+    w.add(c, "blue", 130)
+    c.pages["x"] = "y" * 300
+    w.act(a.name, {"give": [{"to": c.name, "things": [{"what": "amber", "units": w.lacks(c) / 100}]}]})
+    w.end_day()
+    assert c.awake
     w.act(a.name, {"guard": [{"where": "site", "strength": 2, "allow": []}]})
     w.act(b.name, {"work": 1})
     w.end_day()
