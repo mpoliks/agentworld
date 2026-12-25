@@ -8,3 +8,7 @@ Fixed before the calls. Two questions for each of about 20 models:
 At most $1. Hosts and prices as listed on the day, half-price slow lanes where there are any. A model that is refused with this key is left out; we do not try other ways to it. Nothing of this reaches the beings of any history.
 
 Choice: by share of programs that work first, then cost of a day. Small numbers: 4 programs and 2 days a model; differences of one program mean little.
+
+## A second pass, added after seeing the first
+
+The first pass gave each reply 4,000 tokens, and many models that think before writing were cut off, so it said nothing about their code. The nine that remain candidates get the same four programs with 10,000 (`--room`, at most $0.60, and at most $1 with the first pass). We also saw that several shops did all that was asked but for paying their own maker a metal for its first energy. The task said "whoever else", so the strict mark stays; a second mark is given that forgives only this.

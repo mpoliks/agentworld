@@ -62,8 +62,8 @@ def place(name):
     return hosted.Host(model, tag, e["provider_name"], e.get("quantization") or "not stated", float(p["prompt"]) * 1e6, float(p["completion"]) * 1e6)
 
 
-def works(task, code):
-    """Runs the program against scripted customers."""
+def works(task, code, quiet=False):
+    """Runs the program against scripted customers. quiet: it is not told that its maker gave it energy, so that paying its own maker is no fault."""
     w = Sandbox(7, people=4, size=8)
     a, b, c, d = w.people.values()
     for p in (a, b, c, d):
@@ -75,7 +75,10 @@ def works(task, code):
     z = w.programs[1]
     give = lambda p, what, n: w.act(p.name, {"do": "give", "to": "program 1", "what": what, "units": n, "text": ""})
     say = lambda p, t: w.act(p.name, {"do": "say", "to": "program 1", "text": t})
-    give(a, E, 3)
+    if quiet:
+        w.bring(z, E, 300)
+    else:
+        give(a, E, 3)
 
     def night():
         before = {p.name: (p.has[E], p.has["metal"]) for p in (a, b, c, d)}
@@ -152,6 +155,32 @@ def one(name, ledger, folder, saved, beings):
     return out
 
 
+AGAIN = ("minimaxm4", "kimi31pro", "glm54", "hy4", "mimo26pro", "ember11", "deepseek41-low", "mistral5flash", "inkling2mini")
+
+
+def again(name, ledger, folder):
+    """The same programs, with room to think: the first pass cut many replies off."""
+    ask, rows = Asked(name, place(name), ledger, folder / f"{name}-room", MINDS[name][2]), []
+    rules = pickle.loads((folder / "morning.pkl").read_bytes()).rules()
+
+    def one_code(x):
+        task, i = x
+        r = ask({"json_schema": CODE, "seed": f"{task}:{i}", "messages": [{"role": "system", "content": rules}, {"role": "user", "content": TASKS[task]}]})
+        try:
+            code = json.loads(r["content"])["code"]
+        except (ValueError, KeyError, TypeError):
+            return {"task": task, "strict": False, "kind": False, "tokens": r["tokens"], "cost": r["cost"] or 0, "wrong": "reply not read", "code": ""}
+        wrong = works(task, code)
+        return {"task": task, "strict": not wrong, "kind": not works(task, code, True), "tokens": r["tokens"], "cost": r["cost"] or 0, "wrong": wrong, "code": code}
+
+    try:
+        with ThreadPoolExecutor(4) as pool:
+            rows = list(pool.map(one_code, [(t, i) for t in TASKS for i in range(2)]))
+    except Exception as e:  # noqa: BLE001
+        return name, [], f"{type(e).__name__}: {e}"[:200]
+    return name, rows, ""
+
+
 def table(got):
     rows = []
     for n, g in got.items():
@@ -170,12 +199,26 @@ def table(got):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spend-approved", action="store_true")
-    if not parser.parse_args().spend_approved:
+    parser.add_argument("--room", action="store_true", help="the second pass, with room to think")
+    a = parser.parse_args()
+    global MOST
+    MOST = 10000 if a.room else MOST
+    if not a.spend_approved:
         raise SystemExit("This spends money: add --spend-approved")
     if subprocess.check_output(["git", "status", "--porcelain", "--", "docs/plans/bigger_minds.md", "scripts/swarm/native", "scripts/swarm/firms"], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
     hosted.LIMIT = MOST  # what is held back for each call
     folder = hr.OUT / "bigger-probe"
+    if a.room:
+        with hosted.alone(folder / "room"):
+            ledger = hosted.Ledger(folder / "room" / "ledger.jsonl", 0.6)
+            with ThreadPoolExecutor(len(AGAIN)) as pool:
+                got = list(pool.map(lambda n: again(n, ledger, folder), AGAIN))
+            write_json(ROOT / "outputs/native/bigger_probe_room.json", {n: rows for n, rows, _ in got})
+            for n, rows, stopped in got:
+                print(n, f"works {sum(x['strict'] for x in rows)}, or but for paying its maker {sum(x['kind'] for x in rows)}, of {len(rows)}; tokens {[x['tokens'] for x in rows]}; ${sum(x['cost'] for x in rows):.4f}; {[x['wrong'][:60] for x in rows if not x['kind']]} {stopped}")
+            print(f"${ledger.total():.3f}")
+        return
     with hosted.alone(folder):
         ledger = hosted.Ledger(folder / "ledger.jsonl", 1.0)
         kept = folder / "morning.pkl"
