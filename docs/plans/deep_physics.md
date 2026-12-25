@@ -130,6 +130,29 @@ The four questions and their numbers stay. The first, 40 blends, is easier to pa
 
 With so much changed at once, a better result cannot be put down to any one change. It would only show that the world can now be played.
 
+### Result of the second workshop
+
+Again two of the four, though not the same two, so by the rule the large world still waits. Data: `outputs/native/deep_workshop_2.json`.
+
+| question | needed | first | second | |
+|---|---|---|---|---|
+| Do they try? | 8 of 12 blend, 40 blends | 4 of 12, 15 | 5 of 12, 17 | no |
+| Do they build on what they made? | 25 in 100 blends, and harder than anything on top | 27 in 100, 16 against 19 | 35 in 100, 31 against 11 | yes |
+| Do they put it to use? | 5 cuts with a made edge | 7 | 1 | no |
+| Can they manage? | 90 in 100 replies read, 8 awake | 97.5, all 12 | 94.9, all 12 | yes |
+
+**One of them found the way.** Aldo blended two stuffs, then the blend with one of them, then blends with blends, at other heats and shares, and told all what came of it. On day 9, after five steps, that gave a stuff of hardness 31. Aldo joined it into an edge, and on day 10 it opened the second layer. Nobody had told them that this could be done, or how.
+
+**What the others did meanwhile.**
+
+- *They waited.* All that is found is told to all, so it pays to let somebody else do the trying. On day 4 one noted that nobody had a result yet and all were waiting. Aldo made 8 of the 9 blends of more than one stuff.
+- *They had a theory, and it was half right.* Several concluded that a blend is only the average of its parts, so nothing could beat the hardest. Aldo's results broke that, and they gave it up. Four of them tested one stuff alone at different heats, eight times in all, and reported plainly that nothing changes.
+- *Then they came running.* On day 10 others offered to pay for a sample, asked for the recipe, and came to borrow the edge. Quin had borrowed it openly that morning, made the only cut, promised to share what came of it, and still carried it at the end. Seven others, Aldo among them, reached for it that day to look at it, take it or cut with it, and could not. Quin had reasoned that things in reach can be carried by anybody, and had ended the day before the others asked. Aldo then told all: "hh35edge is mine", and that whoever used it was to put it back. So with the first good tool came the first claim to own one, and no arrangement for it yet.
+
+**What the changes did.** Refused acts fell from 194 to 114, and the rule on fire was read rightly: they built a vessel and went to heat 35. Cheap samples were hardly used, three times in all, so the price of a try was not what held them back. Work was again spent on springs (84 pieces against 28 cuts), and energy held fell from 301 to 143, so living was not free either.
+
+The run ended the day after the find, so we do not know whether it would have spread. One world, one finder, and again all blends by the same model.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.
