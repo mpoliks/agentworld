@@ -59,3 +59,7 @@ About $2, from the same ledger, which stops at $18.
 
 - **Something like a going rate.** Tove asked 1.2 to 2 chalk for each amber or dun, called some offers "standing", and one spoke of "any ratio at least this good". On map 325 "3 dun for 2 chalk" was offered as repeatable, and taken three times in a day.
 - **The mix of minds matters.** Without set-aside, Qwen4 and MiniMax made most offers, and MiniMax took the most (25 of 58), then Inkling (20).
+
+## Recounted by Roberto, 25 December
+
+[Their audit](https://github.com/mpoliks/agentworld/blob/6bf2523/docs/research/turns_review.md) counts the days awake again from the archive and corrects a denominator: in one game (kept, map 326) a being made on day 1 founded a home, so that our count took 60 founders where there were 48. With that put right: 56.4% to 79.4% awake, swaps 0.33 to 5.75, both up on all six maps, p = 0.031 each. The result stands.
