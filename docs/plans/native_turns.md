@@ -26,3 +26,36 @@ If swarms still collapse although they see each other, the rule of one fifth is 
 we cannot say whether it is the order or the sight of the others that helps; both are what "acting as one" means here.
 
 About $2, from the same ledger, which stops at $18.
+
+## Result
+
+**Both tests passed**, 25 December 2026, `outputs/native/turns.json`. Means of six maps:
+
+| Per game | At once | Turns | At once, set aside | Turns, set aside |
+|---|---|---|---|---|
+| Member-days awake | 57% | **86%** | 55% | 73% |
+| Swaps | 0.33 | **9.7** | 0.33 | 1.8 |
+| of them, better free-stock coverage for both | 0.17 | 4.7 | not comparable | not comparable |
+| First members awake on day 10, of 48 | 2 | 25 | 5 | 18 |
+| Shifts | 125 | 253 | 101 | 156 |
+| Offers | 89 | 169 | 14 | 43 |
+
+1. **Main test, days awake:** +24 points for turns, better on 6 of 6 maps, p = 0.031, the smallest that six maps allow.
+2. **Second test, swaps:** +5.4 a game, more on 6 of 6 maps, p = 0.031.
+3. Described: with turns, setting offered goods aside went with fewer days awake, by 13 points, on 6 of 6 maps. A swarm short of something cannot spare what lies waiting in an offer.
+
+**The same members, in the same world, traded once they could see each other act.** Nothing in their rules says that trade helps.
+
+### Limits
+
+- **Half of the swaps come from one map.** Without set-aside, the six maps had 30, 9, 0, 2, 9 and 8 swaps. On map 321 the swarm Tove, rich in chalk, sold it nearly every day, first for amber and then for dun.
+- **The games at once came first**, and their results were known when this was planned. The maps are the same, but not new.
+- **They still wane.** Even with turns, about half of the first members are asleep by day 10, and 10 of 24 swarms are wholly asleep. Most offers still fail: 336 tries met goods that were gone.
+- **Our story of day 1 was too simple.** Members joined as much on day 1 with turns (112 units a game) as at once (116). By replay, day 2 then lost far less to needs it did not fit (37 units of strength a game, against 135). So what changed may be which things were joined, and that they spread over the
+  sites (twice the shifts), rather than how much they joined.
+- Turns give both an order and sight of the others. We cannot tell these apart.
+
+### Seen in the logs, leads only
+
+- **Something like a going rate.** Tove asked 1.2 to 2 chalk for each amber or dun, called some offers "standing", and one spoke of "any ratio at least this good". On map 325 "3 dun for 2 chalk" was offered as repeatable, and taken three times in a day.
+- **The mix of minds matters.** Without set-aside, Qwen4 and MiniMax made most offers, and MiniMax took the most (25 of 58), then Inkling (20).
