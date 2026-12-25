@@ -142,3 +142,30 @@ def test_what_is_offered_can_be_set_aside():
         w.end_day()
     assert "held" not in w.offers[2]
     assert "set aside" in w.rules() and "set aside" not in Homes(4).rules()
+
+
+def test_members_can_act_one_after_another(tmp_path):
+    import json
+
+    from scripts.swarm.native import homes_run as run
+
+    w = run.Watched(4, **run.SMALL, reach=3, spots=2, turns=True)
+    seen = {}
+
+    def ask(payload):
+        view = payload["messages"][1]["content"]
+        name = view.split("You are ")[1].split(",")[0]
+        if w.day == 1:
+            seen[name] = view
+        x = {"compose": [{"a": "amber", "b": "blue", "units": 2, "name": "x"}], "offers": [{"to": "anyone", "give": [{"what": "dun", "units": 1}], "want": [], "times": 1, "note": ""}]}
+        return {"content": json.dumps(x), "tokens": 400}
+
+    run.play_turns(w, dict.fromkeys(run.MODELS, ask), 2, lambda: None)
+    s = next(iter(w.swarms))
+    mine = sorted((v for n, v in seen.items() if n.startswith(s + "-")), key=lambda v: int(v.split("Of your swarm, ")[1].split()[0]))
+    assert [int(v.split("Of your swarm, ")[1].split()[0]) for v in mine] == list(range(12))
+    assert " 30.00 amber" in mine[0].replace("- ", " ") and "joined" not in mine[0].split("Of your swarm")[1]
+    last = mine[-1].split("Of your swarm")[1]
+    assert last.count("joined 2.00 amber") == 11 and last.count("offered 1.00 dun") == 11 and "- 8.00 amber" in mine[-1]
+    assert "one after another" in w.rules() and "at the same time" not in w.rules() and "one after another" not in Homes(4).rules() and "Of your swarm," not in Homes(4).view(next(iter(Homes(4).people)))
+    w.audit()

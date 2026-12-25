@@ -26,7 +26,8 @@ REACH, EACH, USUAL_SLOTS = 4, 30, 5  # tiles from home; hundredths of each of th
 class Homes(Hive):
     think = EACH
 
-    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000, shifts=32, hold=False):
+    def __init__(self, seed, reach=REACH, spots=8, swarms=4, members=22, size=11, each=EACH, start=3000, shifts=32, hold=False, turns=False):
+        self.turns = turns  # whether the members of a swarm act one after another in a day, or all at once
         self.hold = hold  # whether what is offered is set aside until somebody takes it
         self.reach, self.each, self.homes, self.think, self.start = reach, each, {}, each, start
         super().__init__(seed, swarms=swarms, members=members, size=size, sites=32)
@@ -173,9 +174,28 @@ class Homes(Hive):
         L[0] = L[0].replace(". It holds:", f". Its home is at {home[0]},{home[1]}. It holds:")
         return "\n".join(L)
 
+    def today(self, p):
+        """What the others of the swarm have done today, before p."""
+        L, at = [], {n: s for s, names in self.work.items() for n in names}
+        for r in reversed(self.log):
+            if r["day"] != self.day or r["kind"] == "day":
+                break
+            q = self.people.get(r.get("by"))
+            if q is None or q.swarm is not p.swarm:
+                continue
+            if r["kind"] == "composed":
+                L.append(f"{q.name} joined {coin(r['units'])} {r['parts'][0]} with as much {r['parts'][1]}")
+            elif r["kind"] == "offer":
+                L.append(f"{q.name} offered {r['give']} for {r['want']}")
+            elif r["kind"] == "turn":
+                L.append(f"{q.name} does a shift at site {at[q.name]}" if q.name in at else None)
+        L = [x for x in reversed(L) if x]
+        acted = len({r["by"] for r in self.log[-600:] if r["day"] == self.day and r["kind"] == "turn" and self.people[r["by"]].swarm is p.swarm})
+        return f"\nOf your swarm, {acted} acted today before you" + (": " + "; ".join(L) if L else "") + "."
+
     def own_view(self, p):
         others = [f"{n} at {x},{y}" for n, (x, y) in self.homes.items() if n != p.swarm.name and dist((x, y), p.at) <= SEE and self.body(self.swarms[n])]
-        return super().own_view(p) + (f"\nHomes of other swarms in sight: {', '.join(others)}." if others else "")
+        return super().own_view(p) + (f"\nHomes of other swarms in sight: {', '.join(others)}." if others else "") + (self.today(p) if self.turns else "")
 
     def rules(self, one_mind=False):
         text, n = super().rules(one_mind), coin(self.each)
@@ -189,6 +209,10 @@ class Homes(Hive):
         ):  # fmt: skip
             assert text.count(a) == 1, a
             text = text.replace(a, b)
+        if self.turns:
+            a = "Each day all members of all swarms act at the same time, once."
+            assert text.count(a) == 1
+            text = text.replace(a, "Each day every member acts once. The members of a swarm act one after another, in an order that changes, and each sees what those before it have done and left. The swarms act side by side.")
         if self.hold:
             a = "- An offer to another swarm changes hands both ways at once when somebody takes it, or not at all."
             assert text.count(a) == 1

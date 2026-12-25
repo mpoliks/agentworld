@@ -24,15 +24,16 @@ from scripts.swarm.native.homes import Homes, stock, worth
 from scripts.swarm.native.run import ROOT, digest
 from scripts.swarm.native.things import coin
 
-SOURCES = ("docs/plans/native_homes_games.md", "docs/plans/native_offers.md", "scripts/swarm/native", "scripts/swarm/firms")
+SOURCES = ("docs/plans/native_homes_games.md", "docs/plans/native_offers.md", "docs/plans/native_turns.md", "scripts/swarm/native", "scripts/swarm/firms")
 MODELS = {"qwen4": 1966, "minimax31flash": 514, "inkling2mini": 433}  # usual tokens a turn, from the first look
 WORLDS = {f"{name}-{spots}": {"reach": reach, "spots": spots} for name, reach in (("near", 3), ("free", 10)) for spots in (2, 8)}
 SEEDS, DAYS, CAP, WIDE = range(311, 317), 20, 18.0, 2  # dollars over all games; maps side by side
 OFFERS = {"seeds": range(321, 327), "worlds": ("near-2", "kept-2"), "days": 10}  # docs/plans/native_offers.md
+TURNS = {"seeds": range(321, 327), "worlds": ("turns-2", "both-2"), "days": 10}  # docs/plans/native_turns.md
 SMALL = {"swarms": 4, "members": 12, "shifts": 16, "start": 3000}
 
 
-WORLDS_ALL = {**WORLDS, "kept-2": {"reach": 3, "spots": 2, "hold": True}}
+WORLDS_ALL = {**WORLDS, "kept-2": {"reach": 3, "spots": 2, "hold": True}, "turns-2": {"reach": 3, "spots": 2, "turns": True}, "both-2": {"reach": 3, "spots": 2, "hold": True, "turns": True}}
 
 
 class Watched(Homes):
@@ -45,6 +46,35 @@ class Watched(Homes):
         super().do_answers(p, x)
         after = [worth(stock(self, s), self.each * max(1, len(self.body(s))), 4.0) for s in both]
         self.note("swap judged", number=int(x), taker=round(after[0] - cover[0], 4), giver=round(after[1] - cover[1], 4))
+
+
+def play_turns(w, asks, days, save):
+    """One member of every swarm at a time: what it does is done before the next of its swarm looks."""
+    rules = w.rules() + hr.HOW
+    with ThreadPoolExecutor(8) as pool:
+        while w.day <= days and w.awake():
+            queues = []
+            for s in w.alive():
+                q = [p.name for p in w.body(s) if p.awake]
+                w.rng.shuffle(q)
+                queues.append(q)
+            for i in range(max(map(len, queues))):
+                now = [q[i] for q in queues if i < len(q)]
+                views = {n: w.view(n) for n in now if not w.people[n].gone}
+                got = dict(zip(views, pool.map(lambda n, v=views: hr.ask_one(asks[mind(w.people[n])], w, rules, v[n], hr.SAY, n), views), strict=True))
+                w.rng.shuffle(now)
+                for n in now:
+                    if n in got:
+                        apply(w, n, *got[n])
+            w.end_day()
+            save()
+
+
+def apply(w, n, x, reply):
+    if x is None:
+        w.note("unreadable", by=n)
+    w.note("tokens", by=n, tokens=reply.get("tokens") or 0)
+    w.act(n, x or {}, (reply.get("tokens") or 0) / MODELS[mind(w.people[n])])
 
 
 def mind(p):
@@ -88,7 +118,7 @@ def game(name, world, seed, ledger, days):
         print(f"{time.strftime('%T')} {name} day {w.day - 1}: {bodies}; {n['offer']} offers, {n['trade']} swaps, {n['gift']} gifts, {n['talk']} said, {n['slip']} slips, {n['mark']} marks, "
               f"{n['guard']} guard, {n['force']} force, {n['left']} left, {n['born']} born, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
 
-    play(w, asks, days, save)
+    (play_turns if w.turns else play)(w, asks, days, save)
     print(f"GAME DONE {name}", flush=True)
     return {"done": True}
 
@@ -103,7 +133,7 @@ def left():
         return None
 
 
-def go(seeds=None, worlds=tuple(WORLDS), days=None):
+def go(seeds=None, worlds=tuple(WORLDS), days=None, wide=WIDE):
     seeds, days = SEEDS if seeds is None else seeds, days or DAYS
     hr.cr.er.CHEAP.setdefault("minimax31flash", lr.MINIMAX)
     folder = hr.OUT / "homes-games"
@@ -121,7 +151,7 @@ def go(seeds=None, worlds=tuple(WORLDS), days=None):
                 time.sleep(wait)
             return bad
 
-        with ThreadPoolExecutor(WIDE) as pool:
+        with ThreadPoolExecutor(wide) as pool:
             bad = [x for b in pool.map(one_map, seeds) for x in b]
     print(f"ENDED WITH GAPS: {bad[0]}" if bad else "ALL GAMES DONE", flush=True)
 
@@ -176,11 +206,31 @@ def score_offers():
     return out
 
 
+def score_turns():
+    seeds, days = TURNS["seeds"], TURNS["days"]
+    worlds = (*OFFERS["worlds"], *TURNS["worlds"])
+    missing = [name_of(v, s) for s in seeds for v in worlds if not hr.over(name_of(v, s), days)]
+    if missing:
+        return {"unfinished": missing}
+    rows = {v: {s: measure(name_of(v, s), days) for s in seeds} for v in worlds}
+
+    def test(what, plus, minus):
+        d = [mean(rows[v][s][what] for v in plus) - mean(rows[v][s][what] for v in minus) for s in seeds]
+        return {"difference": [round(x, 3) for x in d], "mean": round(mean(d), 3), "p": hr.flips(d)}
+
+    out = {f"{what}, turns minus at once": test(what, ("turns-2", "both-2"), ("near-2", "kept-2")) for what in ("awake", "swaps", "awake_last_day", "shifts", "offers")}
+    out |= {f"{what}, with turns, set aside minus not": test(what, ("both-2",), ("turns-2",)) for what in ("swaps", "awake")}
+    out |= {"means": {v: {k: round(mean(r[k] for r in rs.values()), 3) for k in next(iter(rs.values())) if not k.endswith("_by")} for v, rs in rows.items()}, "games": rows}
+    write_json(ROOT / "outputs/native/turns.json", out)
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--go", action="store_true")
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--offers", action="store_true", help="the study of offers set aside; with --score, its result")
+    parser.add_argument("--turns", action="store_true", help="the study of members acting one after another; with --score, its result")
     parser.add_argument("--score", action="store_true")
     parser.add_argument("--digest")
     parser.add_argument("--spend-approved", action="store_true")
@@ -188,13 +238,13 @@ def main():
     if a.digest:
         print(digest(json.loads((hr.OUT / a.digest / "game.json").read_text()), hr.KINDS))
     elif a.score:
-        print(json.dumps({k: v for k, v in (score_offers() if a.offers else score()).items() if k != "games"}, indent=1))
-    elif a.go or a.pilot or a.offers:
+        print(json.dumps({k: v for k, v in (score_turns() if a.turns else score_offers() if a.offers else score()).items() if k != "games"}, indent=1))
+    elif a.go or a.pilot or a.offers or a.turns:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        go(**OFFERS) if a.offers else go(*((202,), ("near-2", "free-2"), 8) if a.pilot else ())
+        go(**TURNS, wide=6) if a.turns else go(**OFFERS) if a.offers else go(*((202,), ("near-2", "free-2"), 8) if a.pilot else ())
 
 
 if __name__ == "__main__":
