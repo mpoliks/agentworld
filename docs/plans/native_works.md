@@ -37,3 +37,17 @@ closed, nothing is run. Only the printed list leaves it. Tested against endless 
 `works_probe.py`, exploratory. Can cheap models climb at all? Qwen4, MiniMax M3.1 Flash and Inkling 2 Mini each get every problem twice, five rounds each, and see their own best program
 and what the last one found. 120 calls, stop at $0.50. **To go on to games, at least two of the three models must beat the plain first try on at least three of the four problems** in either chain. If not, the problems are made easier or the
 models changed first.
+
+### Result of the first look
+
+**Not passed: one model of three.** `outputs/native/works_probe.json`. Best answer in either chain (in bold: beats the plain first try):
+
+| Model | caps (256) | lines (41) | gaps (20) | steps (32) | Programs that held | Tokens a call |
+|---|---|---|---|---|---|---|
+| Inkling 2 Mini | **274** | **53** | **21** | **38** | 31 of 40 | 2,703 |
+| Qwen4 35B | none | **51** | none | **40** | 2 of 40 | 9,684 |
+| MiniMax M3.1 Flash | none | **47** | 6 | none | 2 of 40 | 9,824 |
+
+The other two did not mostly write bad programs: 70 of their 80 replies ran into the limit of 10,000 tokens before an answer came. So this says little about how good they are, and a lot about their use here, where each thought has to be paid for.
+By the rule above, the models are changed first: the same test, with the same rule for each model, on gpt-oss-120b, DeepSeek V4.1 Flash, Nemotron 3.5 Lightning and Mistral 5 Nano (`--out works_probe_2`, again at most $0.50).
+We go on to games when, with Inkling, at least two models have passed.

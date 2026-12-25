@@ -1,0 +1,1154 @@
+[
+  {
+    "model": "qwen4",
+    "problem": "caps",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036171,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "caps",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00452742,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "caps",
+    "chain": 0,
+    "best": 274,
+    "rounds": [
+      {
+        "found": 267,
+        "wrong": "",
+        "tokens": 2319,
+        "cost": 0.00057378,
+        "code": "import random, time, json\nT0=time.time()\nN=8\nALL=[tuple((i//(3**j))%3 for j in range(N)) for i in range(3**N)]\ndef neg(x): return tuple((-v)%3 for v in x)\ndef add(a,b): return tuple((x+y)%3 for x,y in zip(a,b))\ndef greedy(seed):\n    random.seed(seed)\n    cand=ALL[:]; random.shuffle(cand)\n    S=[]; inS=set(); pairsum={}\n    for x in cand:\n        if x in inS: continue\n        k=neg(x)\n        if pairsum.get(k,0)==0:\n            S.append(x); inS.add(x)\n            for a in S[:-1]:\n                s=add(a,x); pairsum[s]=pairsum.get(s,0)+1\n    return S\nbest=[]\nseed=0\nwhile time.time()-T0<1.7:\n    S=greedy(seed); seed+=1\n    if len(S)>len(best): best=S\nprint(json.dumps([list(x) for x in best]))",
+        "note": "Greedy cap-set construction with random order; keep best restart within time limit."
+      },
+      {
+        "found": 271,
+        "wrong": "",
+        "tokens": 4862,
+        "cost": 0.00120582,
+        "code": "import random, time, json\nT0=time.time(); N=8\nALL=[tuple((i//(3**j))%3 for j in range(N)) for i in range(3**N)]\nMAXN=3**N\ndef neg(x): return tuple((-v)%3 for v in x)\ndef pairsum2(a,b): return tuple((a[j]+b[j])%3 for j in range(N))\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(MAXN)); rnd.shuffle(order)\n    S=[]; inS=set(); pairsum={}\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]; k=neg(x)\n        if pairsum.get(k,0): continue\n        S.append(idx); inS.add(idx)\n        for a in S[:-1]:\n            s=pairsum2(x,ALL[a])\n            pairsum[s]=pairsum.get(s,0)+1\n    return S\ndef rebuild(s):\n    ps={}\n    for i,a in enumerate(s):\n        A=ALL[a]\n        for b in s[i+1:]:\n            sres=pairsum2(A,ALL[b])\n            ps[sres]=ps.get(sres,0)+1\n    return ps\ndef hc(best, rnd):\n    s=best[:]\n    rem=min(len(s), rnd.randint(1,7))\n    for _ in range(rem):\n        if not s: break\n        s.pop(rnd.randrange(len(s)))\n    inS=set(s); pairsum=rebuild(s)\n    order=list(range(MAXN)); rnd.shuffle(order)\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]; k=neg(x)\n        if pairsum.get(k,0): continue\n        s.append(idx); inS.add(idx)\n        for a in s[:-1]:\n            r=pairsum2(x,ALL[a]); pairsum[r]=pairsum.get(r,0)+1\n    return s\nbest=[]; best_seed=0\nrnd=random.Random(12345)\nwhile time.time()-T0<1.75:\n    S=greedy(best_seed); best_seed+=1\n    if len(S)>len(best): best=S\n    for _ in range(3):\n        H=hc(best,rnd)\n        if len(H)>len(best): best=H\n        if time.time()-T0>1.78: break\nprint(json.dumps([list(ALL[i]) for i in best]))",
+        "note": "Randomized greedy plus removal/re-add local search over time budget; keeps best cap."
+      },
+      {
+        "found": 271,
+        "wrong": "",
+        "tokens": 3087,
+        "cost": 0.00080532,
+        "code": "import random, time, json\nT0=time.time(); N=8\nMAXN=6561\nALL=[tuple((i//(3**j))%3 for j in range(N)) for i in range(MAXN)]\ndef neg(x): return tuple((-v)%3 for v in x)\ndef psum(a,b): return tuple((a[j]+b[j])%3 for j in range(N))\ndef pairsum_of(s):\n    ps={}\n    for i,a in enumerate(s):\n        A=ALL[a]\n        for b in s[i+1:]:\n            r=psum(A,ALL[b]); ps[r]=ps.get(r,0)+1\n    return ps\ndef add_cost(x, inS, S, pairsum):\n    k=neg(x)\n    return pairsum.get(k,0)==0\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(MAXN)); rnd.shuffle(order)\n    S=[]; inS=set(); pairsum={}\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]; k=neg(x)\n        if pairsum.get(k,0): continue\n        S.append(idx); inS.add(idx)\n        for a in S[:-1]:\n            r=psum(x,ALL[a]); pairsum[r]=pairsum.get(r,0)+1\n    return S\ndef local(best, rnd):\n    s=best[:]\n    # remove random number of elements\n    r=rnd.randint(1,7)\n    for _ in range(r):\n        if len(s)<=1: break\n        s.pop(rnd.randrange(len(s)))\n    inS=set(s); pairsum=pairsum_of(s)\n    order=list(range(MAXN)); rnd.shuffle(order)\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]; k=neg(x)\n        if pairsum.get(k,0): continue\n        s.append(idx); inS.add(idx)\n        for a in s[:-1]:\n            r2=psum(x,ALL[a]); pairsum[r2]=pairsum.get(r2,0)+1\n    return s\n# baseline: all binary vectors\nbin0=[i for i in range(MAXN) if all(v<2 for v in ALL[i])]\nbest=bin0\nrnd=random.Random(777)\nseed=0\nwhile time.time()-T0<0.85:\n    S=greedy(seed); seed+=1\n    if len(S)>len(best): best=S\nwhile time.time()-T0<1.85:\n    H=local(best,rnd)\n    if len(H)>len(best): best=H\nprint(json.dumps([list(ALL[i]) for i in best]))",
+        "note": "Binary baseline (256) + greedy restarts + removal/re-add local search; time-boxed."
+      },
+      {
+        "found": 274,
+        "wrong": "",
+        "tokens": 2154,
+        "cost": 0.00058158,
+        "code": "import random,time,json\nT0=time.time(); N=8; M=3**N\nALL=[tuple((i//(3**j))%3 for j in range(N)) for i in range(M)]\nDENOM=[3**j for j in range(N)]\nNEG=[tuple((-v)%3 for v in x) for x in ALL]\ndef psum(a,b): return (a[0]+b[0]%3 if False else (a[0]+b[0])%3,) # placeholder\ndef pairsum(a,b):\n    r=[]\n    for j in range(N): r.append((a[j]+b[j])%3)\n    return tuple(r)\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(M)); rnd.shuffle(order)\n    S=[]; inS=set(); cnt={}\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]; nk=NEG[idx]\n        if cnt.get(nk,0): continue\n        S.append(idx); inS.add(idx)\n        for a in S[:-1]:\n            s=pairsum(x,ALL[a]); cnt[s]=cnt.get(s,0)+1\n    return S\ndef hc(best,rnd):\n    s=best[:]\n    inS=set(s)\n    cnt={}\n    for i,a in enumerate(s):\n        A=ALL[a]\n        for b in s[i+1:]:\n            r=pairsum(A,ALL[b]); cnt[r]=cnt.get(r,0)+1\n    # remove few\n    rem=rnd.randint(1,6)\n    for _ in range(rem):\n        if not s: break\n        pos=rnd.randrange(len(s)); x=s.pop(pos); inS.remove(x)\n        A=ALL[x]\n        for a in s:\n            r=pairsum(A,ALL[a]); cnt[r]-=1\n            if cnt[r]==0: del cnt[r]\n    order=list(range(M)); rnd.shuffle(order)\n    for idx in order:\n        if idx in inS: continue\n        nk=NEG[idx]\n        if cnt.get(nk,0): continue\n        s.append(idx); inS.add(idx)\n        x=ALL[idx]\n        for a in s[:-1]:\n            r=pairsum(x,ALL[a]); cnt[r]=cnt.get(r,0)+1\n    return s\nbest=[]\nrnd=random.Random(999)\nseed=0\nwhile time.time()-T0<1.65:\n    S=greedy(seed); seed+=1\n    if len(S)>len(best): best=S\n    for _ in range(4):\n        H=hc(best,rnd)\n        if len(H)>len(best): best=H; break\n    if time.time()-T0>1.72: break\nprint(json.dumps([list(ALL[i]) for i in best]))",
+        "note": "Incremental counts + perturbation local search; more restarts."
+      },
+      {
+        "found": 274,
+        "wrong": "",
+        "tokens": 2107,
+        "cost": 0.00057552,
+        "code": "import random,time,json\nT0=time.time(); N=8; M=3**N\nALL=[tuple((i//(3**j))%3 for j in range(N)) for i in range(M)]\nNEG=[tuple((-v)%3 for v in x) for x in ALL]\ndef pairsum(a,b):\n    return tuple((a[j]+b[j])%3 for j in range(N))\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(M)); rnd.shuffle(order)\n    S=[]; inS=set(); cnt={}\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]\n        if cnt.get(NEG[idx],0): continue\n        S.append(idx); inS.add(idx)\n        for a in S[:-1]:\n            r=pairsum(x,ALL[a]); cnt[r]=cnt.get(r,0)+1\n    return S\ndef hc(best,rnd):\n    s=best[:]; inS=set(s); cnt={}\n    for i,a in enumerate(s):\n        A=ALL[a]\n        for b in s[i+1:]:\n            r=pairsum(A,ALL[b]); cnt[r]=cnt.get(r,0)+1\n    rem=rnd.randint(2,7)\n    for _ in range(rem):\n        if not s: break\n        pos=rnd.randrange(len(s)); x=s.pop(pos); inS.remove(x)\n        A=ALL[x]\n        for a in s:\n            r=pairsum(A,ALL[a]); cnt[r]-=1\n            if cnt[r]==0: del cnt[r]\n    order=list(range(M)); rnd.shuffle(order)\n    for idx in order:\n        if idx in inS: continue\n        x=ALL[idx]\n        if cnt.get(NEG[idx],0): continue\n        s.append(idx); inS.add(idx)\n        for a in s[:-1]:\n            r=pairsum(x,ALL[a]); cnt[r]=cnt.get(r,0)+1\n    return s\nbest=[]\nrnd=random.Random(12345)\nseed=0\nwhile time.time()-T0<1.45:\n    S=greedy(seed); seed+=1\n    if len(S)>len(best): best=S\n    for _ in range(6):\n        H=hc(best,rnd)\n        if len(H)>len(best): best=H\n        else: break\nH=hc(best,rnd)\nif len(H)>len(best): best=H\nprint(json.dumps([list(ALL[i]) for i in best]))",
+        "note": "More restarts + stronger perturbation local search (2-7 removals) + final hc pass."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "lines",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361704,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361776,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361776,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361776,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361776,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "lines",
+    "chain": 0,
+    "best": 47,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00452742,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 47,
+        "wrong": "",
+        "tokens": 9947,
+        "cost": 0.00448344,
+        "code": "import json,math,random,time\nrandom.seed(12345)\nG=[(x,y) for x in range(30) for y in range(30)]\ndef cost(p,pts):\n x,y=p;d={}\n for a,b in pts:\n  dx=a-x;dy=b-y\n  if dx==0 and dy==0:continue\n  g=math.gcd(dx,dy);dx//=g;dy//=g\n  if dx<0 or(dx==0 and dy<0):dx=-dx;dy=-dy\n  k=(dx,dy);d[k]=d.get(k,0)+1\n return sum(v*(v-1)//2 for v in d.values())\ndef greedy():\n c=G[:];random.shuffle(c);pts=[]\n for p in c:\n  x,y=p;d={};ok=True\n  for a,b in pts:\n   dx=a-x;dy=b-y\n   g=math.gcd(dx,dy);dx//=g;dy//=g\n   if dx<0 or(dx==0 and dy<0):dx=-dx;dy=-dy\n   k=(dx,dy);d[k]=d.get(k,0)+1\n   if d[k]>1:ok=False;break\n  if ok:pts.append(p)\n return pts\ndef anneal(pts,k,iters):\n em=[p for p in G if p not in set(pts)]\n total=sum(cost(p,pts[:i]+pts[i+1:]) for i,p in enumerate(pts))//3\n T=1.5\n for it in range(iters):\n  i=random.randrange(k);old=pts[i];oth=pts[:i]+pts[i+1:]\n  j=random.randrange(len(em));new=em[j]\n  d=cost(new,oth)-cost(old,oth)\n  if d<=0 or random.random()<math.exp(-d/T):\n   pts[i]=new;em[j]=old;total+=d\n   if total==0:return pts\n  if T>0.02:T*=0.999\n return None\ndl=time.time()+1.85\nbest=[]\nfor _ in range(4):\n if time.time()>dl-0.9:break\n p=greedy()\n if len(p)>len(best):best=p\nm=len(best)\nfor k in range(m+1,63):\n rem=dl-time.time()\n if rem<=0:break\n budget=0.06 if k<57 else rem*0.45/max(1,61-k)\n end=time.time()+budget\n while time.time()<end:\n  pts=best[:]\n  while len(pts)<k:\n   cand=[random.choice(G) for _ in range(30)]\n   c=min((c for c in cand if c not in pts),key=lambda c:cost(c,pts),default=None)\n   if c is None:break\n   pts.append(c)\n  if len(pts)<k:break\n  r=anneal(pts,k,4000)\n  if r:best=r;break\nprint(json.dumps([[x,y] for x,y in best]))",
+        "note": "Greedy no-3 base, then level-by-level annealing on triple count; next round: tune time split, try 2-point swaps."
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00457137,
+        "code": "",
+        "note": "Greedy no-3 base, then level-by-level annealing on triple count; next round: tune time split, try 2-point swaps."
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "lines",
+    "chain": 0,
+    "best": 53,
+    "rounds": [
+      {
+        "found": 46,
+        "wrong": "",
+        "tokens": 2883,
+        "cost": 0.00070914,
+        "code": "import random, json, time\nN=30\nallpts=[(x,y) for x in range(N) for y in range(N)]\ndef ok(sel,p):\n    px,py=p\n    vecs=[(q[0]-px,q[1]-py) for q in sel]\n    m=len(vecs)\n    for i in range(m):\n        ax,ay=vecs[i]\n        for j in range(i+1,m):\n            bx,by=vecs[j]\n            if ax*by-ay*bx==0:\n                return False\n    return True\ndef greedy(seed,deadline):\n    rng=random.Random(seed)\n    sel=[allpts[rng.randrange(len(allpts))]]\n    selset=set(sel)\n    stalls=0\n    while time.time()<deadline and len(sel)<100:\n        cand=allpts[rng.randrange(len(allpts))]\n        if cand not in selset and ok(sel,cand):\n            sel.append(cand); selset.add(cand); stalls=0\n        else:\n            stalls+=1\n            if stalls>=1500:\n                for _ in range(rng.choice([1,1,2,3])):\n                    if not sel: break\n                    p=sel.pop(rng.randrange(len(sel))); selset.remove(p)\n                stalls=0\n    return sel\nstart=time.time(); end=start+1.75\nbest=[]\nseed=0\nwhile time.time()<end:\n    cur=greedy(seed,time.time()+0.22)\n    seed+=1\n    if len(cur)>len(best): best=cur\nbest.sort()\nprint(json.dumps(best))",
+        "note": "Randomized greedy with random removals, many timed restarts; targets the known ~60 cap set."
+      },
+      {
+        "found": 45,
+        "wrong": "",
+        "tokens": 4041,
+        "cost": 0.00101766,
+        "code": "import random, json, time\nfrom math import gcd\nN=30\nallpts=[(x,y) for x in range(N) for y in range(N)]\nt0=time.time(); END=t0+1.85\n\ndef dkey(p,q):\n    dx=q[0]-p[0]; dy=q[1]-p[1]\n    g=gcd(abs(dx),abs(dy))\n    if g==0: return (0,0)\n    dx//=g; dy//=g\n    if dx<0 or (dx==0 and dy<0): dx=-dx; dy=-dy\n    return (dx,dy)\n\ndef free_info(sel,p):\n    dirs={}\n    for q in sel:\n        d=dkey(p,q)\n        dirs.setdefault(d,[]).append(q)\n    k=0; removed=[]\n    for d,lst in dirs.items():\n        if len(lst)>=2:\n            k+=len(lst)-1\n            removed.extend(lst[1:])\n    return k, removed\n\ndef attempt(seed, deadline):\n    rng=random.Random(seed)\n    sel=[]; selset=set()\n    stalls=0\n    while time.time()<deadline:\n        order=allpts[:]; rng.shuffle(order)\n        added=None\n        for p in order:\n            if p in selset: continue\n            k,_=free_info(sel,p)\n            if k==0: added=p; break\n        if added is not None:\n            sel.append(added); selset.add(added); stalls=0\n            continue\n        # local search over all empty cells\n        best=None; bestgain=10**9; bestp=None\n        for p in allpts:\n            if p in selset: continue\n            k,rem=free_info(sel,p)\n            gain=1-k\n            if gain<bestgain:\n                bestgain=gain; best=rem; bestp=p\n        if bestgain<=0 and stalls>3:\n            # remove random point to escape\n            if sel and rng.random()<0.8:\n                i=rng.randrange(len(sel))\n                q=sel.pop(i); selset.remove(q)\n                stalls+=1\n                continue\n            break\n        if bestgain>=0:\n            for q in best: selset.remove(q); sel.remove(q)\n            sel.append(bestp); selset.add(bestp)\n            stalls=0\n        else:\n            if rng.random()<0.25:\n                for q in best: selset.remove(q); sel.remove(q)\n                sel.append(bestp); selset.add(bestp)\n                stalls+=1\n            else:\n                stalls+=1\n            if stalls>6: break\n    return sel[:]\n\nbest=[]\nseed=0\nwhile time.time()<END-0.05:\n    cur=attempt(seed, min(END, time.time()+0.30))\n    seed+=1\n    if len(cur)>len(best): best=cur\nbest.sort(key=lambda p:(p[0],p[1]))\nprint(json.dumps(best))",
+        "note": "Hill-climbing with exact removal-cost per candidate; free-add phase plus local search restarts within time budget."
+      },
+      {
+        "found": 50,
+        "wrong": "",
+        "tokens": 2128,
+        "cost": 0.00055872,
+        "code": "import random, json, time\nN=30\nALL=[(x,y) for x in range(N) for y in range(N)]\ndef ok(sel,p):\n    px,py=p\n    ax=[q[0]-px for q in sel]; ay=[q[1]-py for q in sel]\n    m=len(sel)\n    for i in range(m):\n        a_x=ax[i]; a_y=ay[i]\n        for j in range(i+1,m):\n            if a_x*ay[j]-a_y*ax[j]==0:\n                return False\n    return True\ndef greedy_scan(sel, selset, rng, deadline):\n    order=list(range(len(ALL)))\n    rng.shuffle(order)\n    for idx in order:\n        p=ALL[idx]\n        if p in selset: continue\n        if ok(sel,p):\n            sel.append(p); selset.add(p)\n        if time.time()>deadline: return\ndef fresh(rng, deadline):\n    sel=[ALL[rng.randrange(len(ALL))]]\n    selset=set(sel)\n    order=list(range(len(ALL))); rng.shuffle(order)\n    for idx in order:\n        p=ALL[idx]\n        if p in selset: continue\n        if ok(sel,p):\n            sel.append(p); selset.add(p)\n        if time.time()>deadline: break\n    return sel\nstart=time.time(); end=start+1.8\nrng=random.Random(12345)\nbest=None\nit=0\nwhile time.time()<end:\n    it+=1\n    budget=time.time()+0.35\n    if it%6==1 or best is None:\n        sel=fresh(rng, budget)\n    else:\n        sel=list(best)\n        selset=set(sel)\n        nrem=1+rng.randrange(3)\n        for _ in range(nrem):\n            if not sel: break\n            p=sel.pop(rng.randrange(len(sel)))\n            selset.discard(p)\n        greedy_scan(sel, selset, rng, budget)\n        if time.time()>end: break\n    if best is None or len(sel)>len(best):\n        best=list(sel)\n    # sometimes small shake of best\n    if it%6==0 and best is not None:\n        sel=list(best); selset=set(sel)\n        for _ in range(2):\n            if sel:\n                p=sel.pop(rng.randrange(len(sel))); selset.discard(p)\n        greedy_scan(sel, selset, rng, min(budget,end))\n        if len(sel)>len(best): best=list(sel)\nbest.sort()\nprint(json.dumps(best))",
+        "note": "Search: diversified greedy + removal/greedy local search on best, time-capped."
+      },
+      {
+        "found": 50,
+        "wrong": "",
+        "tokens": 2322,
+        "cost": 0.000610512,
+        "code": "import random, json, time, math\nN=30\nALL=[(x,y) for x in range(N) for y in range(N)]\ndef ok(sel,q):\n    px,py=q\n    seen=set()\n    for x,y in sel:\n        dx=x-px; dy=y-py\n        g=math.gcd(abs(dx),abs(dy))\n        dx//=g; dy//=g\n        if dx<0 or (dx==0 and dy<0): dx=-dx; dy=-dy\n        if (dx,dy) in seen: return False\n        seen.add((dx,dy))\n    return True\ndef greedy(sel, selset, order, deadline):\n    for q in order:\n        if q in selset: continue\n        if ok(sel,q):\n            sel.append(q); selset.add(q)\n        if time.time()>deadline: return\ndef fresh(rng, deadline):\n    sel=[ALL[rng.randrange(len(ALL))]]; selset=set(sel)\n    order=ALL[:]; rng.shuffle(order)\n    greedy(sel, selset, order, deadline)\n    return sel\ndef local_search(rng, deadline, best, iters_hint):\n    sel=list(best); selset=set(sel)\n    best_local=len(sel)\n    while time.time()<deadline:\n        # remove a few points\n        cur=list(sel); curset=set(cur)\n        k=1+rng.randrange(3)\n        for _ in range(k):\n            if not cur: break\n            p=cur.pop(rng.randrange(len(cur))); curset.discard(p)\n        order=ALL[:]; rng.shuffle(order)\n        greedy(cur, curset, order, deadline)\n        if len(cur)>best_local:\n            best_local=len(cur)\n            sel=cur; selset=curset\n        # occasional full restart kick from best_local\n        if time.time()>deadline: break\n    return sel\nstart=time.time(); end=start+1.9\nrng=random.Random(20250404)\nbest=None\nwhile time.time()<end:\n    it=rng.randrange(1,10)\n    budget=min(time.time()+0.25, end)\n    if best is None or rng.random()<0.35:\n        sel=fresh(rng, budget)\n    else:\n        sel=local_search(rng, budget, best, 1)\n    if best is None or len(sel)>len(best):\n        best=list(sel)\n    # also global local search pass on best occasionally\n    if time.time()<end-0.15 and rng.random()<0.4:\n        ls=local_search(rng, min(time.time()+0.35,end), best, 1)\n        if len(ls)>len(best): best=list(ls)\nbest.sort()\nprint(json.dumps([[x,y] for x,y in best]))",
+        "note": "Conflict via normalized directions O(m); greedy restarts + removal/re-add local search, time-capped."
+      },
+      {
+        "found": 53,
+        "wrong": "",
+        "tokens": 1358,
+        "cost": 0.000379512,
+        "code": "import random, json, time, math\nN=30\nALL=[(x,y) for x in range(N) for y in range(N)]\ndef norm_dir(dx,dy):\n    if dx==0 and dy==0: return None\n    g=math.gcd(abs(dx),abs(dy))\n    dx//=g; dy//=g\n    if dx<0 or (dx==0 and dy<0): dx=-dx; dy=-dy\n    return (dx,dy)\ndef ok(sel,p):\n    px,py=p\n    seen=set()\n    for q in sel:\n        d=norm_dir(q[0]-px,q[1]-py)\n        if d in seen: return False\n        seen.add(d)\n    return True\ndef greedy_scan(sel, stats, rng, deadline):\n    n=len(sel)\n    order=list(range(len(ALL)))\n    rng.shuffle(order)\n    selset=set(sel)\n    for idx in order:\n        if time.time()>deadline: break\n        p=ALL[idx]\n        if p in selset: continue\n        if ok(sel,p):\n            sel.append(p); selset.add(p)\n    return sel\ndef fresh(rng, deadline):\n    sel=[ALL[rng.randrange(len(ALL))]]\n    selset=set(sel)\n    order=list(range(len(ALL))); rng.shuffle(order)\n    for idx in order:\n        p=ALL[idx]\n        if p in selset: continue\n        if ok(sel,p):\n            sel.append(p); selset.add(p)\n        if time.time()>deadline: break\n    return sel\nstart=time.time(); end=start+1.9\nrng=random.Random(2024)\nbest=None\n# few greedy restarts\nfor it in range(3):\n    sel=fresh(rng, min(time.time()+0.25,end))\n    if best is None or len(sel)>len(best): best=list(sel)\nit=0\nwhile time.time()<end:\n    it+=1\n    budget=min(time.time()+0.4,end)\n    if it%4==1 or best is None:\n        sel=fresh(rng, budget)\n    else:\n        sel=list(best)\n        selset=set(sel)\n        nrem=1+rng.randrange(1 if it%2 else 3)\n        for _ in range(nrem):\n            if not sel: break\n            p=sel.pop(rng.randrange(len(sel))); selset.discard(p)\n        # re-add in shuffled order\n        order=list(selset)\n        greedy_scan(sel, None, rng, budget)\n    if best is None or len(sel)>len(best):\n        best=list(sel)\n    # occasional extra polish on best\n    if it%5==0 and best is not None and time.time()<end-0.2:\n        sel=list(best)\n        nrem=2+rng.randrange(3)\n        for _ in range(nrem):\n            if not sel: break\n            sel.pop(rng.randrange(len(sel)))\n        greedy_scan(sel, None, rng, min(time.time()+0.25,end))\n        if len(sel)>len(best): best=list(sel)\nbest.sort()\nprint(json.dumps(best))",
+        "note": "O(m) direction-set check; greedy restarts + removal/re-add local search within 1.9s."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "gaps",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036162,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361692,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "8 and 12 differ by as much as 4 and 8",
+        "tokens": 9287,
+        "cost": 0.00336024,
+        "code": "import random,time,json\nN=500\nrng=random.Random(20240607)\nend=time.time()+1.60\nmem=[];pos={};used=[0]*1100\ndef add(x):\n    if x in pos:return 0\n    for y in mem:\n        d=x-y\n        if d<0:d=-d\n        if used[d]:return 0\n    for y in mem:\n        d=x-y\n        if d<0:d=-d\n        used[d]=1\n    mem.append(x);pos[x]=len(mem)-1\n    return 1\ndef rem(i):\n    x=mem[i];l=mem.pop()\n    if i<len(mem):\n        mem[i]=l;pos[l]=i\n    del pos[x]\n    for y in mem:\n        d=y-x\n        if d<0:d=-d\n        used[d]=0\ndef reset():\n    del mem[:];pos.clear()\n    for i in range(1100):used[i]=0\nbest=[];bl=0\nfor r in range(18):\n    reset()\n    o=list(range(1,N+1));rng.shuffle(o)\n    for x in o:add(x)\n    if len(mem)>bl:\n        bl=len(mem);best=mem[:]\nreset()\nfor x in best:add(x)\nw=W=24\nt=0\nwhile time.time()<end:\n    t+=1\n    nr=1 if t%3 else 2\n    saved=[]\n    for _ in range(nr):\n        if not mem:break\n        i=rng.randrange(len(mem))\n        saved.append(mem[i]);rem(i)\n    for a in saved:\n        lo=a-W\n        if lo<1:lo=1\n        hi=a+W\n        if hi>N:hi=N\n        for x in range(lo,hi+1):\n            if x not in pos:add(x)\n    for _ in range(100):\n        add(rng.randint(1,N))\n    if t%3==0:\n        for x in range(1,N+1):\n            if x not in pos:add(x)\n    if len(mem)>bl:\n        bl=len(mem);best=mem[:]\nreset()\nfor x in best:add(x)\nprint(json.dumps(sorted(best)))",
+        "note": "Pure-Python LNS: random greedy seeds then ruin(remove 1-2)+refill(window\u00b124, 100 random draws, sweep every 3rd iter), keep best. Next: tune nr/W/attempt counts, accept-equal moves, maybe drop random d"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036213,
+        "code": "",
+        "note": "Pure-Python LNS: random greedy seeds then ruin(remove 1-2)+refill(window\u00b124, 100 random draws, sweep every 3rd iter), keep best. Next: tune nr/W/attempt counts, accept-equal moves, maybe drop random d"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036207,
+        "code": "",
+        "note": "Pure-Python LNS: random greedy seeds then ruin(remove 1-2)+refill(window\u00b124, 100 random draws, sweep every 3rd iter), keep best. Next: tune nr/W/attempt counts, accept-equal moves, maybe drop random d"
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "gaps",
+    "chain": 0,
+    "best": 6,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00452607,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450594,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 6,
+        "wrong": "",
+        "tokens": 6047,
+        "cost": 0.00272709,
+        "code": "import json,random,time\nrandom.seed(7)\nend=time.time()+1.85\nbest=[]\nwhile time.time()<end:\n M=[0];D=set();cnt=[0]\n def go():\n  global best\n  cnt[0]+=1\n  if cnt[0]>700 or time.time()>end: return False\n  if len(M)>len(best): best=M[:]\n  if len(M)==25: return True\n  last=M[-1]\n  B=[0]*500\n  for m in M:\n   for d in D:\n    y=m+d\n    if last<y<500: B[y]+=1\n  cand=[]\n  for x in range(last+1,500):\n   if any(x-m in D for m in M): continue\n   s=sum(B[x+1:])+sum(1 for y in range(x+1,500) if y-x in D)\n   cand.append((s,x))\n  if not cand: return False\n  cand.sort()\n  s,x=random.choice(cand[:min(6,len(cand))])\n  for m in M: D.add(x-m)\n  M.append(x)\n  if go(): return True\n  M.pop()\n  for m in M: D.discard(x-m)\n  return False\n go()\nprint(json.dumps(sorted(v+1 for v in best)))\n",
+        "note": "Randomized backtracking over Golomb rulers; every prefix is valid, so keep longest. Heuristic avoids future difference conflicts."
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00453492,
+        "code": "",
+        "note": "Randomized backtracking over Golomb rulers; every prefix is valid, so keep longest. Heuristic avoids future difference conflicts."
+      },
+      {
+        "found": 0,
+        "wrong": "KeyError: 3",
+        "tokens": 6955,
+        "cost": 0.00316485,
+        "code": "import json,random,time,math\nR=random.Random(17);end=time.time()+1.85;best=[]\ndef extract(a):\n while 1:\n  g={}\n  for i in range(len(a)):\n   for j in range(i):\n    d=abs(a[i]-a[j]);g.setdefault(d,[]).extend((i,j))\n  bad=[v for v in g.values() if len(v)>2]\n  if not bad:return a[:]\n  sc=[0]*len(a)\n  for v in bad:\n   for i in set(v):sc[i]+=len(v)//2\n  a.pop(max(range(len(a)),key=lambda i:sc[i]))\ndef anneal(n,tm):\n a=R.sample(range(500),n);C={}\n for i in range(n):\n  for j in range(i):\n   d=abs(a[i]-a[j]);C[d]=C.get(d,0)+1\n P=sum(v*(v-1)//2 for v in C.values());bp=P;bs=a[:];u=set(a);t0=time.time()\n for it in range(3000):\n  if time.time()>tm or time.time()>end:break\n  i=R.randrange(n);old={}\n  for j in range(n):\n   if j!=i:\n    d=abs(a[i]-a[j]);old[d]=old.get(d,0)+1\n  ds=[]\n  for z in range(6):\n   if z==0:y=a[i]+R.randint(-35,35)\n   else:y=R.randrange(500)\n   if y==a[i] or y in u:continue\n   new={}\n   for j in range(n):\n    if j!=i:\n     d=abs(y-a[j]);new[d]=new.get(d,0)+1\n   dd=0\n   for d in set(old)|set(new):\n    c=C[d];c2=c-old.get(d,0)+new.get(d,0)\n    dd+=c2*(c2-1)//2-c*(c-1)//2\n   ds.append((dd+R.random()*.15,y,new))\n  if not ds:continue\n  dd,y,new=min(ds)\n  T=1.8*(1-(time.time()-t0)/max(.001,tm-t0))+.03\n  if dd<=0 or R.random()<math.exp(-dd/T):\n   for d in set(old)|set(new):C[d]=C[d]-old.get(d,0)+new.get(d,0)\n   u.remove(a[i]);a[i]=y;u.add(y);P+=dd\n   if P<bp:bp=P;bs=a[:]\n   if P==0:return a[:]\n return bs\nwhile time.time()<end:\n n=R.choice((25,25,24,24,23,22))\n tm=min(end,time.time()+.28)\n x=extract(anneal(n,tm))\n if len(x)>len(best):best=x\n if len(best)>=25:break\nprint(json.dumps(sorted(v+1 for v in best)))",
+        "note": "Anneal marks to minimize repeated differences; extract a valid subset when imperfect. Multiple sizes and restarts."
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "gaps",
+    "chain": 0,
+    "best": 20,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "20 and 397 differ by as much as 9 and 386",
+        "tokens": 1656,
+        "cost": 0.00041376,
+        "code": "import random, time, json\nstart=time.time(); end=start+1.8\nN=500\ndef diffs(s):\n    d=set()\n    lst=sorted(s)\n    for i in range(len(lst)):\n        a=lst[i]\n        for j in range(i+1,len(lst)):\n            d.add(a-lst[j])\n    return d\nbest=[]\nbest_d=set()\nfor restart in range(200):\n    cur=set()\n    cur_d=set()\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        nd=set()\n        ok=True\n        for y in cur:\n            d=abs(x-y)\n            if d in cur_d or d in nd: ok=False; break\n            nd.add(d)\n        if ok:\n            cur.add(x); cur_d|=nd\n    if len(cur)>len(best): best=set(cur); best_d=set(cur_d)\n    # local hill climb on this greedy set\n    cur=set(cur); cur_d=diffs(cur)\n    while time.time()<end:\n        r=random.random()\n        if r<0.45 or not cur:\n            cand=random.randint(1,N)\n            if cand in cur: continue\n            nd=set(); ok=True\n            for y in cur:\n                d=abs(cand-y)\n                if d in cur_d or d in nd: ok=False; break\n                nd.add(d)\n            if ok:\n                cur.add(cand); cur_d|=nd\n                if len(cur)>len(best): best=set(cur); best_d=set(cur_d)\n        elif r<0.8:\n            x=random.choice(list(cur)); y=random.randint(1,N)\n            if y in cur: continue\n            new=set(cur); new.remove(x); new.add(y)\n            d=diffs(new)\n            if len(d)==len(new)*(len(new)-1)//2:\n                cur=new; cur_d=d\n                if len(cur)>len(best): best=set(cur); best_d=set(cur_d)\n        else:\n            x=random.choice(list(cur))\n            cur.remove(x); cur_d=diffs(cur)\n            if len(cur)>len(best): best=set(cur); best_d=set(cur_d)\nprint(json.dumps(sorted(best)))",
+        "note": "Greedy + random hill climbing; keeps best valid Sidon-ish set within 1.8s."
+      },
+      {
+        "found": 0,
+        "wrong": "175 and 340 differ by as much as 10 and 175",
+        "tokens": 2063,
+        "cost": 0.00051438,
+        "code": "import random, json\nrng = random.Random(12345)\nused = [0]*501\ndef greedy(rng):\n    S = set(); used = [0]*501\n    order = list(range(1,501)); rng.shuffle(order)\n    for x in order:\n        dd = [abs(x-y) for y in S]\n        if all(used[d]==0 for d in dd):\n            S.add(x)\n            for d in dd: used[d]+=1\n    return S\ndef improve(S, rounds):\n    S = set(S); used=[0]*501\n    for a in S:\n        for b in S:\n            if a<b: used[abs(a-b)]+=1\n    best=set(S)\n    for it in range(rounds):\n        cand=set(best)\n        if not cand: continue\n        rm = rng.choice(list(cand)); cand.remove(rm)\n        used=[0]*501\n        for a in cand:\n            for b in cand:\n                if a<b: used[abs(a-b)]+=1\n        # re-add greedily from random order\n        order=list(range(1,501)); rng.shuffle(order)\n        for x in order:\n            if x in cand: continue\n            dd=[abs(x-y) for y in cand]\n            if all(used[d]==0 for d in dd):\n                cand.add(x)\n                for d in dd: used[d]+=1\n        if len(cand)>len(best): best=set(cand)\n    return best\nbest=None\nfor i in range(60):\n    s=greedy(rng)\n    if best is None or len(s)>len(best): best=set(s)\nfor i in range(1400):\n    best=improve(best,1)\n# final cleanup: try to insert any element\nchanged=True\nwhile changed:\n    changed=False\n    used=[0]*501\n    for a in best:\n        for b in best:\n            if a<b: used[abs(a-b)]+=1\n    for x in range(1,501):\n        if x in best: continue\n        dd=[abs(x-y) for y in best]\n        if dd and all(used[d]==0 for d in dd):\n            best.add(x); changed=True; break\nprint(json.dumps(sorted(best)))",
+        "note": "Randomized greedy + remove/re-add hill climbing; fixed seed, validates by diff counts."
+      },
+      {
+        "found": 20,
+        "wrong": "",
+        "tokens": 2535,
+        "cost": 0.000615252,
+        "code": "import random,time,json\nrandom.seed(20240613)\nt0=time.time()\nN=26\nbest=[]\ndef try_once():\n    S={random.randint(1,500)}\n    diffs=set()\n    while len(S)<N:\n        cand=[]\n        for x in range(1,501):\n            if x in S: continue\n            ok=True\n            for y in S:\n                d=x-y\n                if d<0: d=-d\n                if d in diffs: ok=False; break\n            if ok: cand.append(x)\n        if not cand: return list(S)\n        x=cand[random.randrange(len(cand))]\n        for y in S:\n            diffs.add(abs(x-y))\n        S.add(x)\n    return sorted(S)\nwhile time.time()-t0<1.75:\n    S=try_once()\n    if len(S)>len(best): best=S\n    if len(best)>=N: break\nprint(json.dumps(best))",
+        "note": "Randomized growing greedy with diff-collision set; best-valid kept, 2s budget, fallback greedy result."
+      },
+      {
+        "found": 20,
+        "wrong": "",
+        "tokens": 2134,
+        "cost": 0.00054804,
+        "code": "import random,time,json\nt0=time.time()\nbest=[]\ndef diffs_of(S):\n    d=set()\n    L=list(S)\n    for i in range(len(L)):\n        for j in range(i+1,len(L)):\n            d.add(abs(L[i]-L[j]))\n    return d\ndef valid_count(S,diffs):\n    c=0\n    for x in range(1,501):\n        if x in S: continue\n        ok=True\n        for y in S:\n            if abs(x-y) in diffs: ok=False; break\n        if ok: c+=1\n    return c\ndef greedy():\n    S=set([random.randint(1,500)])\n    diffs=set()\n    while True:\n        cand=[]\n        for x in range(1,501):\n            if x in S: continue\n            ok=True\n            for y in S:\n                if abs(x-y) in diffs: ok=False; break\n            if ok: cand.append(x)\n        if not cand: break\n        x=cand[random.randrange(len(cand))]\n        for y in S: diffs.add(abs(x-y))\n        S.add(x)\n    return S\ndef local_search(S):\n    S=set(S)\n    for _ in range(6):\n        diffs=diffs_of(S)\n        cur=valid_count(S,diffs)\n        improved=False\n        members=list(S)\n        for x in members:\n            others=[y for y in members if y!=x]\n            trials=random.sample([y for y in range(1,501) if y not in S], min(60, len([y for y in range(1,501) if y not in S])))\n            for y in trials:\n                news=set(others); news.add(y)\n                nd=diffs_of(news)\n                n=len(news)\n                if len(nd)!=n*(n-1)//2: continue\n                if valid_count(news,nd)>cur:\n                    S=news; diffs=nd; cur=valid_count(S,diffs); improved=True\n                    break\n            if improved: break\n        if not improved: break\n    return S\nwhile time.time()-t0<1.75:\n    S=local_search(greedy())\n    if len(S)>len(best): best=sorted(S)\n    if len(best)>=30: break\nif not best:\n    best=sorted(greedy())\nprint(json.dumps(best))",
+        "note": "Greedy with randomized growth + swap local search (accept if more candidate slots remain), many restarts in 2s."
+      },
+      {
+        "found": 0,
+        "wrong": "245 and 403 differ by as much as 87 and 245",
+        "tokens": 3117,
+        "cost": 0.000771912,
+        "code": "import random,time,json\nrandom.seed(20240613)\nt0=time.time(); DEAD=t0+1.9\ndef pair_diffs(S):\n    ds=set()\n    L=sorted(S)\n    n=len(L)\n    for i in range(n):\n        for j in range(i+1,n):\n            ds.add(L[j]-L[i])\n    return ds\ndef add_candidates(S):\n    S=set(S); ds=pair_diffs(S)\n    return [x for x in range(1,501) if x not in S and all(abs(x-y) not in ds for y in S)]\ndef greedy():\n    S={random.randint(1,500)}\n    while len(S)<27:\n        cand=add_candidates(S)\n        if not cand: break\n        S.add(random.choice(cand))\n    return list(S)\ndef strengthen(S):\n    S=sorted(set(S))\n    improved=True\n    while improved and time.time()<DEAD:\n        improved=False\n        cand=add_candidates(S)\n        if cand:\n            S=sorted(S+[random.choice(cand)]); improved=True; continue\n        cur=set(S)\n        for a in list(S):\n            Tp=cur-{a}\n            cand=add_candidates(Tp)\n            if cand:\n                x=random.choice(cand)\n                S=sorted(Tp|{x}); improved=True; break\n    return sorted(S)\nbest=[]\nwhile time.time()<DEAD:\n    S=strengthen(greedy())\n    if len(S)>len(best): best=S\nprint(json.dumps(best))",
+        "note": "Restart greedy + immediate strengthening (add-or-swap hill climb), acceptance by size, 2s budget; best kept."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "steps",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361668,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036174,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036174,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036174,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "1, 2 and 3 are evenly spaced",
+        "tokens": 7116,
+        "cost": 0.00257916,
+        "code": "import random,time,json\nN=200\nDL=time.perf_counter()+1.72\nrnd=random.Random()\ndef grow(order,ch,fb,S):\n    ap=S.append\n    for x in order:\n        if fb[x]:\n            continue\n        for a in S:\n            m=x+a\n            if not m&1:\n                fb[m>>1]+=1\n        ch[x]=1\n        ap(x)\ndef rg(seed=None):\n    ch=[0]*(N+1)\n    fb=[0]*(N+1)\n    S=[]\n    if seed:\n        for x in seed:\n            if ch[x] or fb[x]:\n                continue\n            for a in S:\n                m=x+a\n                if not m&1:\n                    fb[m>>1]+=1\n            ch[x]=1\n            S.append(x)\n    o=list(range(1,N+1))\n    rnd.shuffle(o)\n    grow(o,ch,fb,S)\n    return S\ndef rr(cur,r):\n    L=len(cur)\n    if r>L:\n        r=L\n    idx=set(rnd.sample(range(L),r)) if r else set()\n    S=[x for i,x in enumerate(cur) if i not in idx]\n    ch=[0]*(N+1)\n    fb=[0]*(N+1)\n    for x in S:\n        ch[x]=1\n    for i in range(len(S)):\n        x=S[i]\n        for j in range(i+1,len(S)):\n            m=x+S[j]\n            if not m&1:\n                fb[m>>1]+=1\n    o=[x for x in range(1,N+1) if not ch[x]]\n    rnd.shuffle(o)\n    grow(o,ch,fb,S)\n    return S\ndef seed3():\n    out=[]\n    for v in range(1,N+1):\n        t=v\n        bad=0\n        while t:\n            if t%3==2:\n                bad=1\n                break\n            t//=3\n        if not bad:\n            out.append(v)\n    return out\nbest=rg()\nseeds=[seed3()]\np1=time.perf_counter()+0.6\ni=0\nwhile time.perf_counter()<p1:\n    s=seeds[i] if i<len(seeds) else None\n    S=rg(s)\n    if len(S)>len(best):\n        best=S\n    i+=1\ncur=best\ncsz=len(best)\nstag=0\nwhile time.perf_counter()<DL:\n    if stag>150:\n        cur=best[:]\n        csz=len(best)\n        stag=0\n    if stag<30:\n        r=1+rnd.randint(0,3)\n    elif stag<80:\n        r=rnd.randint(1,8)\n    else:\n        r=rnd.randint(1,20)\n    S=rr(cur,r)\n    n=len(S)\n    if n>csz:\n        csz=n\n        cur=S\n        best=S[:]\n        stag=0\n    else:\n        if n==csz:\n            cur=S\n        stag+=1\nprint(json.dumps(sorted(best)))",
+        "note": "Randomized-greedy multistart (0.6s) seeded partly with base-3 {0,1} digit set, then ruin&recreate hill-climb (accept equal) until deadline. Next: add SA/swaps, better ruin operators."
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "steps",
+    "chain": 0,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0045267,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "steps",
+    "chain": 0,
+    "best": 38,
+    "rounds": [
+      {
+        "found": 33,
+        "wrong": "",
+        "tokens": 4143,
+        "cost": 0.00101124,
+        "code": "import json, random, time\nN=200\nt0=time.time()\ndef ok(S,x):\n    for y in S:\n        if (x+y)%2==0:\n            z=(x+y)//2\n            if z!=x and z!=y and z in S: return False\n        z=2*x-y\n        if z!=x and z!=y and z in S: return False\n        z=2*y-x\n        if z!=x and z!=y and z in S: return False\n    return True\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(1,N+1)); rnd.shuffle(order)\n    S=set()\n    for x in order:\n        if ok(S,x): S.add(x)\n    return S\nbest=set()\nfor seed in range(60):\n    S=greedy(seed)\n    if len(S)>len(best): best=S\n    if time.time()-t0>0.9: break\nS=set(best)\nwhile time.time()-t0<1.85:\n    changed=True\n    while changed:\n        changed=False\n        for x in range(1,N+1):\n            if x not in S and ok(S,x):\n                S.add(x); changed=True\n    Slist=list(S); random.shuffle(Slist)\n    better=False\n    for y in Slist[:60]:\n        if time.time()-t0>1.85: break\n        S2=S-{y}\n        while True:\n            added=False\n            for x in range(1,N+1):\n                if x not in S2 and ok(S2,x):\n                    S2.add(x); added=True; break\n            if not added: break\n        if len(S2)>len(S):\n            S=S2; better=True; break\n    if not better: break\nprint(json.dumps(sorted(S)))",
+        "note": "Randomized greedy + add/remove local search; ternary construction is only ~31, search should reach ~40."
+      },
+      {
+        "found": 35,
+        "wrong": "",
+        "tokens": 3612,
+        "cost": 0.00091806,
+        "code": "import json, random, time\nt0=time.time()\nN=200\ndef ok(S,x):\n    for y in S:\n        if (x+y)%2==0 and (x+y)//2 in S: return False\n        z=2*x-y\n        if z!=y and 1<=z<=N and z in S: return False\n        z=2*y-x\n        if z!=y and 1<=z<=N and z in S: return False\n    return True\ndef greedy(order):\n    S=set()\n    for x in order:\n        if ok(S,x): S.add(x)\n    return S\ndef fill(S):\n    S=set(S); changed=True\n    while changed:\n        changed=False\n        for x in range(1,N+1):\n            if x not in S and ok(S,x): S.add(x); changed=True\n    return S\ntern=set()\nfor x in range(1,N+1):\n    m=x; good=True\n    while m:\n        if m%3==2: good=False; break\n        m//=3\n    if good: tern.add(x)\nbest=None\nfor seed in range(80):\n    rnd=random.Random(seed)\n    order=list(range(1,N+1)); rnd.shuffle(order)\n    S=greedy(order)\n    if best is None or len(S)>len(best): best=S\n    if time.time()-t0>0.55: break\nif len(tern)>len(best): best=tern\nbest=fill(best)\nS=best\nfor it in range(60):\n    if time.time()-t0>1.72: break\n    improved=False\n    for x in random.sample(range(1,N+1),N):\n        if x not in S and ok(S,x): S.add(x); improved=True\n    Slist=list(S); random.Random(it+1).shuffle(Slist)\n    for y in Slist:\n        if time.time()-t0>1.72: break\n        S2=set(S); S2.discard(y)\n        order2=list(range(1,N+1)); random.Random(1000+it*37+y).shuffle(order2)\n        for x in order2:\n            if x not in S2 and ok(S2,x): S2.add(x)\n        if len(S2)>len(S):\n            S=S2; improved=True; break\n    if not improved: break\nprint(json.dumps(sorted(S)))",
+        "note": "Randomized greedy + fill + remove-and-refill local search; ternary candidate as backup. Should reach ~40."
+      },
+      {
+        "found": 37,
+        "wrong": "",
+        "tokens": 1687,
+        "cost": 0.00046572,
+        "code": "import json, random, time\nt0=time.time(); N=200\ndef ok(S,x):\n    for y in S:\n        s=x+y\n        if s%2==0 and (s//2) in S: return False\n        z=2*x-y\n        if z!=y and 1<=z<=N and z in S: return False\n        z=2*y-x\n        if z!=y and 1<=z<=N and z in S: return False\n    return True\ndef greedy(order):\n    S=set()\n    for x in order:\n        if ok(S,x): S.add(x)\n    return S\ndef fill(S):\n    S=set(S); changed=True\n    while changed:\n        changed=False\n        for x in range(1,N+1):\n            if x not in S and ok(S,x): S.add(x); changed=True\n    return S\ndef refill(S,removed):\n    S=set(S)\n    order=list(range(1,N+1))\n    random.shuffle(order)\n    for x in order:\n        if x not in S and ok(S,x): S.add(x)\n    return S\nbest=None\nfor seed in range(40):\n    random.seed(seed)\n    order=list(range(1,N+1)); random.shuffle(order)\n    S=fill(greedy(order))\n    if best is None or len(S)>len(best): best=S\n    if time.time()-t0>0.9: break\nbest=fill(best)\nS=set(best)\nbest=set(S)\n# local search\nit=0\nwhile time.time()-t0<1.85:\n    it+=1\n    S=set(best)\n    # remove k random elements\n    k=random.randint(1,4)\n    for y in random.sample(sorted(S),min(k,len(S))): S.discard(y)\n    S=refill(S,None)\n    if len(S)>len(best): best=set(S); S=set(best)\n    elif len(S)==len(best):\n        pass\n    # occasional downhill to escape\n    if it%3==0:\n        S2=set(best)\n        if S2:\n            S2.discard(random.choice(sorted(S2)))\n            S2=refill(S2,None)\n            if len(S2)>=len(best): best=set(S2)\nprint(json.dumps(sorted(best)))",
+        "note": "More restarts + remove-refill local search; time-boxed."
+      },
+      {
+        "found": 37,
+        "wrong": "",
+        "tokens": 2367,
+        "cost": 0.00062736,
+        "code": "import json, random, time\nt0=time.time(); N=200\ndef ok(S,x):\n    for y in S:\n        sy=x+y\n        if (sy&1)==0 and (sy>>1) in S: return False\n        z=2*x-y\n        if z!=y and 1<=z<=N and z in S: return False\n        z=2*y-x\n        if z!=y and 1<=z<=N and z in S: return False\n    return True\ndef greedy(order):\n    S=set()\n    for x in order:\n        if ok(S,x): S.add(x)\n    return S\ndef fill(S, order=None):\n    S=set(S)\n    if order is None: order=list(range(1,N+1))\n    changed=True\n    while changed:\n        changed=False\n        for x in order:\n            if x not in S and ok(S,x): S.add(x); changed=True\n    return S\nbest=set()\nseed=0\nwhile time.time()-t0<0.85:\n    random.seed(seed); seed+=1\n    order=list(range(1,N+1)); random.shuffle(order)\n    S=fill(greedy(order))\n    if len(S)>len(best): best=set(S)\n    # extra tries\n    for _ in range(2):\n        order=list(range(1,N+1)); random.shuffle(order)\n        S=fill(greedy(order),order)\n        if len(S)>len(best): best=set(S)\ncur=set(best)\nT=1.8\nwhile time.time()-t0<1.92:\n    T=max(0.15, 1.8*(1-(time.time()-t0)/2.0))\n    k=random.randint(1,4)\n    S=set(cur)\n    for y in random.sample(sorted(S),min(k,len(S))): S.discard(y)\n    new=fill(S)\n    if len(new)>=len(cur):\n        cur=new\n    elif random.random()<pow(2.718281828,(len(new)-len(cur))/T):\n        cur=new\n    if len(cur)>len(best): best=set(cur); cur=set(best)\nbest=fill(best)\nprint(json.dumps(sorted(best)))",
+        "note": "Annealing over remove+refill with many restarts; time-boxed."
+      },
+      {
+        "found": 38,
+        "wrong": "",
+        "tokens": 1784,
+        "cost": 0.00048756,
+        "code": "import json, random, time\nt0=time.time(); N=200\ndef ok(S,x):\n    Sx=set(S)\n    for y in S:\n        s=x+y\n        if s%2==0 and (s//2) in Sx: return False\n        z=2*x-y\n        if z!=y and 1<=z<=N and z in Sx: return False\n        z=2*y-x\n        if z!=y and 1<=z<=N and z in Sx: return False\n    return True\ndef greedy(order):\n    S=set()\n    for x in order:\n        if ok(S,x): S.add(x)\n    return S\ndef fill(S,order=None):\n    S=set(S)\n    if order is None: order=list(range(1,N+1))\n    changed=True\n    while changed:\n        changed=False\n        for x in order:\n            if x not in S and ok(S,x): S.add(x); changed=True\n    return S\nbest=set()\nfor seed in range(300):\n    random.seed(seed)\n    order=list(range(1,N+1)); random.shuffle(order)\n    S=fill(greedy(order),order)\n    if len(S)>len(best): best=set(S)\n    if time.time()-t0>1.2: break\nbest=fill(best)\n# local search / annealing\nrandom.seed(12345)\nit=0\nwhile time.time()-t0<1.85:\n    it+=1\n    S=set(best)\n    k=random.randint(1,5)\n    for y in random.sample(sorted(S),min(k,len(S))): S.discard(y)\n    order=list(range(1,N+1)); random.shuffle(order)\n    S=fill(S,order)\n    if len(S)>len(best): best=set(S)\n    elif len(S)==len(best) and random.random()<0.35:\n        best=set(S)\nprint(json.dumps(sorted(best)))",
+        "note": "More restarts + annealing remove/refill; 1.85s budget."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "caps",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036171,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361782,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "caps",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0045063,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "caps",
+    "chain": 1,
+    "best": 256,
+    "rounds": [
+      {
+        "found": 256,
+        "wrong": "",
+        "tokens": 7174,
+        "cost": 0.00173898,
+        "code": "import random,json\n\ndef main():\n    random.seed(12345)\n    S={tuple((i>>j)&1 for j in range(8)) for i in range(256)}\n    arr=list(S)\n    counts={}\n    for i,a in enumerate(arr):\n        for b in arr[i+1:]:\n            s=tuple((a[k]+b[k])%3 for k in range(8))\n            counts[s]=counts.get(s,0)+1\n    cand=[tuple((i//(3**j))%3 for j in range(8)) for i in range(3**8)]\n    random.shuffle(cand)\n    for z in cand:\n        if len(S)>=512:\n            break\n        if z in S:\n            continue\n        T=tuple((-x)%3 for x in z)\n        if counts.get(T,0):\n            continue\n        old=list(S)\n        S.add(z)\n        for x in old:\n            s=tuple((z[k]+x[k])%3 for k in range(8))\n            counts[s]=counts.get(s,0)+1\n    print(json.dumps([list(v) for v in S]))\n\nif __name__=='__main__':\n    main()",
+        "note": "Greedy cap-set construction: start with all binary vectors, incrementally add vectors whose negative sum is not already a distinct-pair sum. Valid, aims for 512."
+      },
+      {
+        "found": 256,
+        "wrong": "",
+        "tokens": 3640,
+        "cost": 0.00091536,
+        "code": "import random,json,time\n\ndef vec_from_int(n):\n    v=[]\n    for j in range(8):\n        v.append(n%3); n//=3\n    return tuple(v)\n\ndef main():\n    t0=time.time()\n    binary=[tuple((i>>j)&1 for j in range(8)) for i in range(256)]\n    cand=[vec_from_int(i) for i in range(3**8)]\n    best=None; bestlen=0\n    seeds=[1,2,3,4,5,6,7,8,9,10]\n    for seed in seeds:\n        if time.time()-t0>1.6: break\n        random.seed(seed)\n        S=set(binary)\n        arr=list(S)\n        forb=set()\n        for i in range(len(arr)):\n            a=arr[i]\n            for j in range(i+1,len(arr)):\n                b=arr[j]\n                forb.add(tuple((-(a[k]+b[k]))%3 for k in range(8)))\n        order=cand[:]\n        random.shuffle(order)\n        for z in order:\n            if z in S or z in forb: continue\n            others=list(S)\n            S.add(z)\n            zz=[(-(z[k]))%3 for k in range(8)]\n            for x in others:\n                forb.add(tuple((zz[k]-x[k])%3 for k in range(8)))\n        if len(S)>bestlen:\n            bestlen=len(S); best=S\n    print(json.dumps([list(v) for v in best]))\n\nif __name__=='__main__':\n    main()",
+        "note": "Greedy with binary start, direct forbidden-set, multiple restarts keeping best."
+      },
+      {
+        "found": 256,
+        "wrong": "",
+        "tokens": 1448,
+        "cost": 0.0003882,
+        "code": "import random,json\n\ndef try_greedy(S_start, seed, time_limit, start_time):\n    rnd=random.Random(seed)\n    S=list(S_start)\n    sset=set(S)\n    # ordered candidate generation: shuffle all 3^8 points\n    cand=[tuple((i//(3**j))%3 for j in range(8)) for i in range(3**8)]\n    rnd.shuffle(cand)\n    for z in cand:\n        if z in sset: continue\n        ok=True\n        for a in S:\n            c=tuple((-(z[k]+a[k]))%3 for k in range(8))\n            if c in sset:\n                ok=False; break\n        if ok:\n            S.append(z); sset.add(z)\n    return S\n\ndef main():\n    import time\n    t0=time.time()\n    best=[]\n    # binary start\n    binary=[tuple((i>>j)&1 for j in range(8)) for i in range(256)]\n    best=binary[:]\n    best_set=set(best)\n    # seeded restarts on binary\n    seed=1\n    while time.time()-t0 < 1.8:\n        S=try_greedy(binary, seed, 0, t0)\n        if len(S)>len(best):\n            best=S; best_set=set(S)\n        seed+=1\n        if len(best)>=512: break\n    # empty-start random restarts\n    while time.time()-t0 < 1.9:\n        S=try_greedy([], seed+1000, 0, t0)\n        if len(S)>len(best):\n            best=S\n        seed+=1\n    print(json.dumps([list(v) for v in best]))\n\nif __name__=='__main__':\n    main()",
+        "note": "Greedy from binary start, many restarts, keep best; O(n) insertion check."
+      },
+      {
+        "found": 0,
+        "wrong": "unshare: sigprocmask unblock failed: Invalid argument",
+        "tokens": 2060,
+        "cost": 0.0005352,
+        "code": "import random,json\n\ndef main():\n    N=8\n    S=set()\n    # binary seed\n    for i in range(256):\n        S.add(tuple((i>>j)&1 for j in range(N)))\n    best=list(S)\n    def conflict(z,S):\n        neg=tuple((-z[i])%3 for i in range(N))\n        for a in S:\n            b=tuple((neg[i]-a[i])%3 for i in range(N))\n            if b in S and b!=a:\n                return True\n        return False\n    allpts=[tuple((i//(3**j))%3 for j in range(N)) for i in range(3**N)]\n    best_size=len(best)\n    random.seed(20240613)\n    restarts=0\n    for r in range(20):\n        cur=set(S)\n        cand=list(allpts)\n        random.shuffle(cand)\n        for z in cand:\n            if z in cur: continue\n            if conflict(z,cur): continue\n            cur.add(z)\n        if len(cur)>best_size:\n            best=list(cur); best_size=len(cur)\n            if best_size>=512:\n                break\n        restarts+=1\n        if r%5==0:\n            print(best_size, file=__import__('sys').stderr)\n    print(json.dumps([list(v) for v in best]))\n\nif __name__=='__main__':\n    main()",
+        "note": "Greedy binary seed + random candidate order, conflict check via determined third point, keep best; restart."
+      },
+      {
+        "found": 256,
+        "wrong": "",
+        "tokens": 2560,
+        "cost": 0.0006558,
+        "code": "import random,json\n\ndef main():\n    def vec(x): return tuple((x//(3**j))%3 for j in range(8))\n    best=()\n    for seed in range(14):\n        random.seed(seed*999+7)\n        S={tuple((i>>j)&1 for j in range(8)) for i in range(256)}\n        arr=list(S)\n        cnt={}\n        n=len(arr)\n        for i in range(n):\n            a=arr[i]\n            for j in range(i+1,n):\n                b=arr[j]\n                s=tuple((a[k]+b[k])%3 for k in range(8))\n                cnt[s]=cnt.get(s,0)+1\n        cand=[vec(i) for i in range(3**8)]\n        random.shuffle(cand)\n        for z in cand:\n            if z in S: continue\n            T=tuple((-x)%3 for x in z)\n            if cnt.get(T,0): continue\n            old=list(S)\n            for x in old:\n                s=tuple((z[k]+x[k])%3 for k in range(8))\n                cnt[s]=cnt.get(s,0)+1\n            S.add(z)\n        if len(S)>len(best): best=tuple(S)\n    print(json.dumps([list(v) for v in best]))\n\nif __name__=='__main__':\n    main()",
+        "note": "Randomized greedy from full binary cube; pair-sum conflict counters; keep best of 14 restarts."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "lines",
+    "chain": 1,
+    "best": 51,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "[18, 23], [24, 11] and [29, 1] lie on one line",
+        "tokens": 9523,
+        "cost": 0.00344532,
+        "code": "import json,random,time\nfrom math import gcd\nE=time.time()+1.7\nN=30;W=59\nNT=[0]*(W*W)\nfor i in range(W):\n\tfor j in range(W):\n\t\tdy=i-29;dx=j-29\n\t\tg=gcd(abs(dx),abs(dy)) or 1\n\t\ta=dx//g;b=dy//g\n\t\tif a<0 or(a==0 and b<0):a=-a;b=-b\n\t\tNT[i*W+j]=(b+29)*W+a+29\nCS=[(x,y) for y in range(N) for x in range(N)]\nR=random.Random(987654321)\ndef fill(P,S,rx,cx,n):\n\to=CS[:];R.shuffle(o)\n\tfor c in o:\n\t\tif n<=0:return\n\t\tif c in S:continue\n\t\tx,y=c\n\t\tif rx[x]>1 or cx[y]>1:continue\n\t\ts=set();b=(29-y)*W+29-x;ok=1\n\t\tfor q in P:\n\t\t\tk=NT[b+(q[1]-y)*W+q[0]-x]\n\t\t\tif k in s:\n\t\t\t\tok=0;break\n\t\t\ts.add(k)\n\t\tif not ok:continue\n\t\tP.append(c);S.add(c);rx[x]+=1;cx[y]+=1;n-=1\ndef fresh():\n\treturn [],set(),[0]*N,[0]*N\ncur,S,rx,cx=fresh()\nfill(cur,S,rx,cx,999)\nbest=cur[:];bs=set(cur);RX=[0]*N;CX=[0]*N\nfor p in best:RX[p[0]]+=1;CX[p[1]]+=1\nst=0\nwhile time.time()<E:\n\tst+=1\n\tif st>300*R.random():\n\t\tcur,S,rx,cx=fresh();fill(cur,S,rx,cx,999)\n\telse:\n\t\tfor _ in range(1+R.randrange(3)):\n\t\t\tif not cur:break\n\t\t\tp=cur.pop(R.randrange(len(cur)))\n\t\t\tS.discard(p);rx[p[0]]-=1;cx[p[1]]-=1\n\t\tif len(cur)+1<len(best) and R.random()<0.7:\n\t\t\tcur=best[:];S=set(bs);rx=RX[:];cx=CX[:]\n\t\tfill(cur,S,rx,cx,3)\n\tif len(cur)>len(best):\n\t\tbest=cur[:];bs=set(cur)\n\t\tRX=[0]*N;CX=[0]*N\n\t\tfor p in best:RX[p[0]]+=1;CX[p[1]]+=1\nprint(json.dumps(best))\n",
+        "note": "ILS: greedy fill + ruin&recreate, prunes >2/row,col. Next: tune kick size/acceptance, add penalty SA, try seeded structured perms (pairwise-distinct slopes) as starts."
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00362208,
+        "code": "",
+        "note": "ILS: greedy fill + ruin&recreate, prunes >2/row,col. Next: tune kick size/acceptance, add penalty SA, try seeded structured perms (pairwise-distinct slopes) as starts."
+      },
+      {
+        "found": 51,
+        "wrong": "",
+        "tokens": 4832,
+        "cost": 0.00176028,
+        "code": "import json,random,time\nfrom math import gcd\nT=time.time()+1.7\nC={}\ndef nm(dx,dy):\n k=(dx,dy)\n v=C.get(k)\n if v is None:\n  if dx<0 or(dx==0 and dy<0):dx=-dx;dy=-dy\n  g=gcd(dx,abs(dy)) or 1\n  v=C[k]=(dx//g,dy//g)\n return v\nP=[(x,y) for x in range(30) for y in range(30)]\ndef grow(L,S,D):\n for p in L:\n  ds=[(a,nm(p[0]-a[0],p[1]-a[1])) for a in S]\n  ok=True\n  for a,d in ds:\n   if d in D[a]:ok=False;break\n  if ok:\n   S.append(p)\n   dp=set()\n   for a,d in ds:\n    D[a].add(d);dp.add(d)\n   D[p]=dp\nrnd=random.Random(11)\nbest=[];bn=0\nwhile time.time()<T:\n lim=min(T,time.time()+0.3)\n Q=P[:];rnd.shuffle(Q)\n S=[];D={}\n grow(Q,S,D)\n while time.time()<lim:\n  R=rnd.sample(S,rnd.randint(1,25))\n  rs=set(R)\n  S2=[p for p in S if p not in rs]\n  D2={}\n  grow(S2,[],D2)\n  K=rnd.sample(P,300)\n  K.extend(R)\n  rnd.shuffle(K)\n  grow(K,S2,D2)\n  if len(S2)>=len(S):S=S2\n  elif rnd.random()<0.05:S=S2\n if len(S)>bn:bn=len(S);best=list(S)\nprint(json.dumps([list(p) for p in best]))",
+        "note": "LNS+greedy restarts each 0.3s, tie/worse-drift accepted, dir-sets memoized. Next: bigger candidate pool, k tuned, swap-improve phase, structured perm starts."
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00364668,
+        "code": "",
+        "note": "LNS+greedy restarts each 0.3s, tie/worse-drift accepted, dir-sets memoized. Next: bigger candidate pool, k tuned, swap-improve phase, structured perm starts."
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00364674,
+        "code": "",
+        "note": "LNS+greedy restarts each 0.3s, tie/worse-drift accepted, dir-sets memoized. Next: bigger candidate pool, k tuned, swap-improve phase, structured perm starts."
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "lines",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0045063,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450729,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "lines",
+    "chain": 1,
+    "best": 52,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "it is 2530 characters long, and 2500 is the most",
+        "tokens": 3123,
+        "cost": 0.00076674,
+        "code": "import random, math, json, time\nN=30\nCELLS=[(x,y) for y in range(N) for x in range(N)]\nID={c:i for i,c in enumerate(CELLS)}\ndef line_cells(a,b):\n    dx=b[0]-a[0]; dy=b[1]-a[1]\n    if dx==0 and dy==0: return [a]\n    g=math.gcd(abs(dx),abs(dy))\n    ux,uy=dx//g,dy//g\n    cells=[]\n    x,y=a\n    while 0<=x<N and 0<=y<N:\n        cells.append((x,y)); x-=ux; y-=uy\n    x,y=a\n    while True:\n        x+=ux; y+=uy\n        if not (0<=x<N and 0<=y<N): break\n        cells.append((x,y))\n    return cells\ndef greedy(seed, time_limit):\n    rnd=random.Random(seed)\n    exist=set(); forb=[False]*(N*N); pts=[]\n    while True:\n        valid=[]\n        for i,(x,y) in enumerate(CELLS):\n            if i not in exist and not forb[i]: valid.append(i)\n        if not valid: break\n        i=rnd.choice(valid)\n        p=CELLS[i]\n        for q in pts:\n            for c in line_cells(p,q):\n                forb[ID[c]]=True\n        exist.add(i); pts.append(p)\n        if len(pts)>=75: break\n    return pts\ndef valid(pts):\n    n=len(pts)\n    for a in range(n):\n        for b in range(a+1,n):\n            for c in range(b+1,n):\n                ax,ay=pts[a]; bx,by=pts[b]; cx,cy=pts[c]\n                if (bx-ax)*(cy-ay)==(by-ay)*(cx-ax): return False\n    return True\nbest=[]\nstart=time.time(); seed=1\nwhile time.time()-start<1.75:\n    pts=greedy(seed, 1.0); seed+=1\n    if len(pts)>len(best) and valid(pts): best=pts\n# local perturbations\nwhile time.time()-start<1.9:\n    pts=best[:]\n    rnd=random.Random(seed); seed+=1\n    # remove random subset\n    if len(pts)>=5 and rnd.random()<0.8:\n        k=rnd.randint(1,4)\n        for _ in range(k):\n            if pts: pts.pop(rnd.randrange(len(pts)))\n    # rebuild greedily from remaining\n    exist=set(ID[p] for p in pts); forb=[False]*(N*N)\n    for i,p in enumerate(pts):\n        for q in pts[i+1:]:\n            for c in line_cells(p,q): forb[ID[c]]=True\n        for q in pts[:i]:\n            pass\n    pts2=pts[:]\n    # re-mark existing lines properly\n    forb=[False]*(N*N)\n    for i in range(len(pts2)):\n        for j in range(i+1,len(pts2)):\n            for c in line_cells(pts2[i],pts2[j]): forb[ID[c]]=True\n    while True:\n        valid_ids=[i for i,c in enumerate(CELLS) if i not in {ID[p] for p in pts2} and not forb[i]]\n        if not valid_ids: break\n        i=rnd.choice(valid_ids); p=CELLS[i]\n        for q in pts2:\n            for c in line_cells(p,q): forb[ID[c]]=True\n        pts2.append(p)\n    if len(pts2)>len(best) and valid(pts2):\n        best=pts2\nprint(json.dumps([[x,y] for x,y in best]))",
+        "note": "Randomized greedy no-three-in-line with perturbation restarts; validates final set."
+      },
+      {
+        "found": 48,
+        "wrong": "",
+        "tokens": 3044,
+        "cost": 0.00075054,
+        "code": "import random,json\nfrom math import gcd\nN=30\ndef canon(p,q):\n    dx=q[0]-p[0]; dy=q[1]-p[1]\n    a=dy; b=-dx; c=a*p[0]+b*p[1]\n    g=gcd(abs(a),abs(b))\n    a//=g; b//=g; c//=g\n    if a<0 or (a==0 and b<0): a=-a; b=-b; c=-c\n    return (a,b,c)\ndef ok(p,pts,L):\n    for q in pts:\n        if canon(p,q) in L: return False\n    return True\ndef greedy(seed):\n    random.seed(seed)\n    pts=[]; L=set()\n    allpts=[(i,j) for i in range(N) for j in range(N)]\n    random.shuffle(allpts)\n    for p in allpts:\n        if ok(p,pts,L):\n            for q in pts: L.add(canon(p,q))\n            pts.append(p)\n    return pts\ndef check(pts):\n    s=set()\n    for i in range(len(pts)):\n        for j in range(i+1,len(pts)):\n            s.add(canon(pts[i],pts[j]))\n    return len(s)==len(pts)*(len(pts)-1)//2\nbest=[]\nfor seed in range(30):\n    p=greedy(seed)\n    if len(p)>len(best) and check(p): best=p\nprint(json.dumps(best))",
+        "note": "Randomized greedy with canonical line set and final distinct-line validation."
+      },
+      {
+        "found": 0,
+        "wrong": "it is 3179 characters long, and 2500 is the most",
+        "tokens": 2656,
+        "cost": 0.000670512,
+        "code": "import random,json\nfrom math import gcd\nN=30\ndef canon(p,q):\n    dx=q[0]-p[0]; dy=q[1]-p[1]\n    a=dy; b=-dx; c=a*p[0]+b*p[1]\n    g=gcd(abs(a),abs(b))\n    a//=g; b//=g; c//=g\n    if a<0 or (a==0 and b<0): a=-a; b=-b; c=-c\n    return (a,b,c)\ndef check(pts):\n    s=set()\n    for i in range(len(pts)):\n        for j in range(i+1,len(pts)):\n            s.add(canon(pts[i],pts[j]))\n    return len(s)==len(pts)*(len(pts)-1)//2\ndef greedy(seed):\n    random.seed(seed)\n    pts=[]; L=set()\n    allpts=[(i,j) for i in range(N) for j in range(N)]\n    random.shuffle(allpts)\n    for p in allpts:\n        ok=True\n        for q in pts:\n            if canon(p,q) in L: ok=False; break\n        if ok:\n            for q in pts: L.add(canon(p,q))\n            pts.append(p)\n    return pts\ndef build(pts):\n    cnt={}; lp={}\n    n=len(pts)\n    for i in range(n):\n        for j in range(i+1,n):\n            l=canon(pts[i],pts[j])\n            cnt[l]=cnt.get(l,0)+1  # not point count; need points count instead\n    # simpler: dict line->list pts\n    lp={}\n    n=len(pts)\n    for i in range(n):\n        for j in range(i+1,n):\n            l=canon(pts[i],pts[j])\n            lp.setdefault(l,[])\n            if pts[i] not in lp[l]: lp[l].append(pts[i])\n            if pts[j] not in lp[l]: lp[l].append(pts[j])\n    return lp\ndef hillclimb(pts):\n    pts=list(pts)\n    # rebuild lp from scratch each few iterations for speed\n    allpts=[(i,j) for i in range(N) for j in range(N)]\n    inset=set(pts)\n    for it in range(3000):\n        lp={}\n        n=len(pts)\n        for i in range(n):\n            for j in range(i+1,n):\n                l=canon(pts[i],pts[j])\n                a=lp.setdefault(l,[])\n                if pts[i] not in a: a.append(pts[i])\n                if pts[j] not in a: a.append(pts[j])\n        # pick random point\n        p=random.choice(allpts)\n        if p in inset: continue\n        # lines through p and each existing q\n        lines=set()\n        for q in pts:\n            lines.add(canon(p,q))\n        bad=[l for l in lines if len(lp.get(l,[]))>=2]\n        if not bad:\n            pts.append(p); inset.add(p); continue\n        # remove a point on a bad line, then insert p\n        l=random.choice(bad)\n        r=random.choice(lp[l])\n        if r==p: continue\n        pts.remove(r); inset.remove(r)\n        # verify insertion possible now\n        lines2=set(canon(p,q) for q in pts)\n        ok=True\n        lp2={}\n        m=len(pts)\n        for i in range(m):\n            for j in range(i+1,m):\n                ll=canon(pts[i],pts[j])\n                a=lp2.setdefault(ll,[])\n                if pts[i] not in a: a.append(pts[i])\n                if pts[j] not in a: a.append(pts[j])\n        for ll in lines2:\n            if len(lp2.get(ll,[]))>=2: ok=False; break\n        if ok:\n            pts.append(p); inset.add(p)\n        else:\n            pts.append(r); inset.add(r)\n    return pts\nbest=[]\nfor seed in range(40):\n    p=greedy(seed)\n    if len(p)>len(best) and check(p): best=p\nprint(\"greedy best\",len(best))\nfor seed in range(10):\n    random.seed(1000+seed)\n    p=hillclimb(best)\n    if len(p)>len(best) and check(p): best=p\nprint(\"after hillclimb\",len(best))\nprint(json.dumps(best))\n",
+        "note": "Randomized greedy + hillclimb that expels a point on a conflicting line then reinserts; keeps valid sets."
+      },
+      {
+        "found": 48,
+        "wrong": "",
+        "tokens": 4898,
+        "cost": 0.001209972,
+        "code": "import random,json\nfrom math import gcd\nN=30\nPTS=[(x,y) for x in range(N) for y in range(N)]\n\ndef canon(p,q):\n    dx=q[0]-p[0]; dy=q[1]-p[1]\n    a=dy; b=-dx; c=a*p[0]+b*p[1]\n    g=gcd(abs(a),abs(b))\n    a//=g; b//=g; c//=g\n    if a<0 or (a==0 and b<0): a=-a; b=-b; c=-c\n    return (a,b,c)\n\ndef valid(pts):\n    s=set()\n    n=len(pts)\n    for i in range(n):\n        for j in range(i+1,n):\n            l=canon(pts[i],pts[j])\n            if l in s: return False\n            s.add(l)\n    return True\n\ndef greedy(seed):\n    random.seed(seed)\n    pts=[]; lines=set()\n    order=PTS[:]; random.shuffle(order)\n    for p in order:\n        ok=True\n        for q in pts:\n            if canon(p,q) in lines: ok=False; break\n        if ok:\n            for q in pts: lines.add(canon(p,q))\n            pts.append(p)\n    return pts\n\ndef lines_of(pts):\n    s=set(); n=len(pts)\n    for i in range(n):\n        for j in range(i+1,n): s.add(canon(pts[i],pts[j]))\n    return s\n\ndef hillclimb(pts, iters, seed):\n    random.seed(seed)\n    best=pts\n    for it in range(iters):\n        cur=best[:]\n        r=random.randint(1,3)\n        for _ in range(r):\n            if cur: cur.pop(random.randrange(len(cur)))\n        cur_set=set(cur)\n        lines=lines_of(cur)\n        pool=[p for p in PTS if p not in cur_set]\n        random.shuffle(pool)\n        for p in pool[:350]:\n            ok=True\n            for q in cur:\n                if canon(p,q) in lines: ok=False; break\n            if ok:\n                for q in cur: lines.add(canon(p,q))\n                cur.append(p); cur_set.add(p)\n        if len(cur)>len(best): best=cur\n    return best\n\nbest=[]\nfor seed in range(30):\n    p=greedy(seed)\n    if len(p)>len(best) and valid(p): best=p\nbest=hillclimb(best,50,7)\nbest=hillclimb(best,50,8)\nif not valid(best):\n    for seed in range(30):\n        p=greedy(seed)\n        if valid(p) and len(p)>len(best): best=p\nprint(json.dumps([[x,y] for x,y in best]))\n",
+        "note": "Randomized greedy restarts + removal/reinsert hillclimb on a random candidate pool; validated before printing."
+      },
+      {
+        "found": 52,
+        "wrong": "",
+        "tokens": 1829,
+        "cost": 0.0004848,
+        "code": "import random,json\nfrom math import gcd\nN=30\nPTS=[(i,j) for i in range(N) for j in range(N)]\ndef canon(p,q):\n    dx=q[0]-p[0]; dy=q[1]-p[1]\n    a=dy; b=-dx; c=a*p[0]+b*p[1]\n    g=gcd(abs(a),abs(b))\n    a//=g; b//=g; c//=g\n    if a<0 or (a==0 and b<0): a=-a; b=-b; c=-c\n    return (a,b,c)\ndef lines(pts):\n    L=set()\n    for i in range(len(pts)):\n        for j in range(i+1,len(pts)): L.add(canon(pts[i],pts[j]))\n    return L\ndef ok_add(p,pts,L):\n    for q in pts:\n        if canon(p,q) in L: return False\n    return True\ndef greedy(seed,pts0=None):\n    random.seed(seed)\n    pts=list(pts0) if pts0 else []\n    L=lines(pts) if pts else set()\n    empt=[p for p in PTS if p not in set(pts)]\n    random.shuffle(empt)\n    for p in empt:\n        if ok_add(p,pts,L):\n            for q in pts: L.add(canon(p,q))\n            pts.append(p)\n    return pts,L\ndef improve(pts,iters,seed):\n    random.seed(seed)\n    best=list(pts); bestL=lines(best)\n    for it in range(iters):\n        pts=list(best)\n        k=random.choice([1,1,2,3])\n        rem=random.sample(pts,k)\n        rset=set(rem)\n        pts=[p for p in pts if p not in rset]\n        L=lines(pts)\n        empt=[p for p in PTS if p not in set(pts)]\n        random.shuffle(empt)\n        for p in empt:\n            if ok_add(p,pts,L):\n                for q in pts: L.add(canon(p,q))\n                pts.append(p)\n        if len(pts)>len(best):\n            best=pts; bestL=lines(pts)\n    return best\nbest=[]\nfor s in range(12):\n    p,_=greedy(s)\n    if len(p)>len(best): best=p\nbest=improve(best,120,1000)\nbest=improve(best,200,2000)\n# validation\ns=set()\nfor i in range(len(best)):\n    for j in range(i+1,len(best)): s.add(canon(best[i],best[j]))\nassert len(s)==len(best)*(len(best)-1)//2, len(s)\nprint(json.dumps(best))",
+        "note": "Greedy restarts + removal-reinsert hillclimb, validated."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "gaps",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "18 and 442 differ by as much as 1 and 425",
+        "tokens": 9439,
+        "cost": 0.00341424,
+        "code": "import json, random, time\n\ndef main():\n    N = 500\n    end = time.time() + 1.80\n    rng = random.Random(20240717)\n    rnd = rng.random\n    shuf = rng.shuffle\n    cand = list(range(1, N + 1))\n    pool = []\n\n    def grow(base, order):\n        S = list(base)\n        H = set(S)\n        D = set()\n        for i in range(len(S)):\n            a = S[i]\n            for j in range(i):\n                D.add(a - S[j])\n        ap = S.append\n        ah = D.add\n        for x in order:\n            if x in H:\n                continue\n            ok = True\n            for y in S:\n                d = x - y\n                if d < 0:\n                    d = -d\n                if d in D:\n                    ok = False\n                    break\n            if ok:\n                ap(x)\n                H.add(x)\n                for y in S[:-1]:\n                    d = x - y\n                    ah(d if d > 0 else -d)\n        return S\n\n    def remember(S):\n        pool.append(S)\n        if len(pool) > 12:\n            pool.sort(key=len, reverse=True)\n            del pool[10:]\n\n    for _ in range(40):\n        o = cand[:]\n        shuf(o)\n        remember(grow([], o))\n\n    it = 0\n    while time.time() < end:\n        it += 1\n        pool.sort(key=len, reverse=True)\n        i = 0 if rnd() < 0.6 else rng.randrange(len(pool))\n        P = pool[i]\n        S = list(P)\n        r = 1 + rng.randrange(1 + int(rnd() * 4))\n        for _ in range(r):\n            if S:\n                del S[rng.randrange(len(S))]\n        o = cand[:]\n        shuf(o)\n        T = grow(S, o)\n        if len(T) > len(P) or (len(T) == len(P) and rnd() < 0.4):\n            remember(T)\n    print(json.dumps(sorted(max(pool, key=len))))\n\nmain()\n",
+        "note": "Iterated ruin&recreate (random greedy + drop 1-4 + regrow) w/ small elite pool. Next: add exhaustive polish (drop-1 -> try ALL inserts, drop-2 sampled w/ gap-biased removals), faster validity test via"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00362136,
+        "code": "",
+        "note": "Iterated ruin&recreate (random greedy + drop 1-4 + regrow) w/ small elite pool. Next: add exhaustive polish (drop-1 -> try ALL inserts, drop-2 sampled w/ gap-biased removals), faster validity test via"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00362052,
+        "code": "",
+        "note": "Iterated ruin&recreate (random greedy + drop 1-4 + regrow) w/ small elite pool. Next: add exhaustive polish (drop-1 -> try ALL inserts, drop-2 sampled w/ gap-biased removals), faster validity test via"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00362052,
+        "code": "",
+        "note": "Iterated ruin&recreate (random greedy + drop 1-4 + regrow) w/ small elite pool. Next: add exhaustive polish (drop-1 -> try ALL inserts, drop-2 sampled w/ gap-biased removals), faster validity test via"
+      },
+      {
+        "found": 0,
+        "wrong": "IndexError: bytearray index out of range",
+        "tokens": 7557,
+        "cost": 0.00274104,
+        "code": "import json,random,time\ndef run():\n T=time.time()+1.40;N=500\n R=random.Random(20240607)\n def prep(S):\n  u=bytearray(N);m=bytearray(N)\n  for i in range(len(S)):\n   a=S[i];m[a]=1\n   for j in range(i+1,len(S)):\n    d=a-S[j];u[d if d>0 else -d]=1\n  return u,m\n def grow(S,u,m,o):\n  ap=S.append\n  for x in o:\n   ok=1\n   for y in S:\n    d=x-y\n    if u[d if d>0 else -d]:ok=0;break\n   if ok:\n    for y in S:\n     d=x-y;u[d if d>0 else -d]=1\n    ap(x);m[x]=1\n def regen(S):\n  u,m=prep(S)\n  o=[i for i in range(1,N+1) if not m[i]]\n  R.shuffle(o)\n  grow(S,u,m,o)\n  return S\n best=regen([])\n cur=list(best)\n while time.time()<T:\n  r=R.random()\n  if r<0.45:\n   base=list(cur);imp=1\n   while imp:\n    imp=0\n    for i in range(len(base)):\n     s=base[:i]+base[i+1:]\n     regen(s)\n     if len(s)>len(base):base=s;imp=1;break\n   cur=base\n  elif r<0.50:\n   cur=regen([])\n  else:\n   s=list(cur)\n   for _ in range(R.choice((1,1,2,2,3,3,4,5,6))):\n    if s:del s[R.randrange(len(s))]\n   regen(s)\n   if len(s)>=len(cur):cur=s\n  if len(cur)>len(best):best=list(cur)\n print(json.dumps(sorted(best)))\nrun()\n",
+        "note": "Reached plausible 24-26 w/ ruin&recreate + exhaustive drop-1 descent. Next: try pair-drop sweeps, candidate ordering biased to freed diffs, and Singer/Bose q=23 seed set."
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "gaps",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450495,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450594,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450594,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450594,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450594,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "gaps",
+    "chain": 1,
+    "best": 21,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "it did not end within 2 seconds",
+        "tokens": 3783,
+        "cost": 0.00092424,
+        "code": "import random, math, json\nrandom.seed(12345)\nN=500; TARGET=26\nall_nums=list(range(1,N+1))\ndef conf(S):\n    cnt={}\n    lst=list(S)\n    m=len(lst)\n    for i in range(m):\n        for j in range(i+1,m):\n            d=lst[i]-lst[j]\n            if d<0: d=-d\n            cnt[d]=cnt.get(d,0)+1\n    return sum(c-1 for c in cnt.values() if c>1)\n# greedy maximal Sidon set\nS=set(); used=set()\norder=all_nums[:]; random.shuffle(order)\nfor x in order:\n    if x in S: continue\n    prior=list(S)\n    ok=True\n    for y in prior:\n        if abs(x-y) in used:\n            ok=False; break\n    if ok:\n        for y in prior: used.add(abs(x-y))\n        S.add(x)\ngreedy=set(S)\ndef count_dict(S):\n    cnt={}\n    lst=list(S)\n    for i in range(len(lst)):\n        for j in range(i+1,len(lst)):\n            d=abs(lst[i]-lst[j]); cnt[d]=cnt.get(d,0)+1\n    return cnt\n# fill to TARGET with fewest conflicts\nwhile len(S)<TARGET:\n    cnt=count_dict(S)\n    bestX=None; bestInc=10**9\n    lst=list(S)\n    for x in all_nums:\n        if x in S: continue\n        inc=0\n        for y in lst:\n            if abs(x-y) in cnt: inc+=1\n        if inc<bestInc:\n            bestInc=inc; bestX=x\n    if bestX is None: break\n    S.add(bestX)\ncur=conf(S)\nbest=greedy.copy()\nT=150.0\nfor it in range(60000):\n    lst=list(S); i=random.randrange(len(lst)); old=lst[i]\n    x=random.randint(1,N)\n    if x in S: continue\n    new=set(S); new.remove(old); new.add(x)\n    c=conf(new)\n    delta=c-cur\n    if delta<=0 or random.random()<math.exp(-delta/T):\n        S=new; cur=c\n        if cur==0 and len(S)>len(best): best=set(S)\n    T=max(0.05, T*0.9987)\nif conf(best)==0 and len(best)>=len(greedy):\n    out=best\nelse:\n    out=greedy\n    if cur==0 and len(S)>len(out): out=set(S)\nprint(json.dumps(sorted(out)))",
+        "note": "Greedy + simulated annealing for max Sidon set in 1..500."
+      },
+      {
+        "found": 21,
+        "wrong": "",
+        "tokens": 2340,
+        "cost": 0.00058008,
+        "code": "import random, json, time\n\ndef diffs_of(S):\n    u=set()\n    lst=list(S)\n    for i in range(len(lst)):\n        for j in range(i+1,len(lst)):\n            d=abs(lst[i]-lst[j])\n            if d in u: return None\n            u.add(d)\n    return u\n\ndef valid_add(S,used,x):\n    new=set()\n    for y in S:\n        d=abs(x-y)\n        if d in used or d in new: return False\n        new.add(d)\n    return True\n\ndef greedy(seed):\n    rnd=random.Random(seed)\n    S=set(); used=set()\n    for x in rnd.sample(range(1,501),500):\n        if valid_add(S,used,x):\n            S.add(x); used.update(abs(x-y) for y in S if y!=x)\n    return S\n\nrandom.seed(12345)\nt0=time.time()\nbest=None; bestn=0\nfor i in range(400):\n    S=greedy(i)\n    if len(S)>bestn: bestn=len(S); best=S\n    if time.time()-t0>1.2: break\n\nS=set(best); used=diffs_of(S)\ncur=len(S)\nbest=set(S); bestn=cur\nt_temp=5.0\nwhile time.time()-t0<1.75:\n    # try additions\n    for _ in range(50):\n        x=random.randint(1,500)\n        if x not in S and valid_add(S,used,x):\n            S.add(x); used.update(abs(x-y) for y in S if y!=x)\n            cur=len(S)\n            if cur>bestn: bestn=cur; best=set(S)\n    r=random.choice(list(S))\n    c=random.randint(1,500)\n    if c in S: continue\n    S2=set(S); S2.remove(r); S2.add(c)\n    u2=diffs_of(S2)\n    if u2 is None: continue\n    delta=len(S2)-cur\n    if delta>0 or random.random()<min(1.0,0.15+0.1*delta):\n        S=S2; used=u2; cur=len(S)\n        if cur>bestn: bestn=cur; best=set(S)\n\nprint(json.dumps(sorted(best)))",
+        "note": "Random greedy restarts + random swap local search for max Sidon subset of 1..500."
+      },
+      {
+        "found": 0,
+        "wrong": "it is 2674 characters long, and 2500 is the most",
+        "tokens": 1736,
+        "cost": 0.00047604,
+        "code": "import random, json, time\n\nN=500\ndef diffs_of(S):\n    u=set(); lst=list(S)\n    for i in range(len(lst)):\n        for j in range(i+1,len(lst)):\n            d=abs(lst[i]-lst[j])\n            if d in u: return None\n            u.add(d)\n    return u\n\ndef valid_add(S,used,x):\n    new=set()\n    for y in S:\n        d=abs(x-y)\n        if d in used or d in new: return False\n        new.add(d)\n    return True\n\ndef add_point(S,used,x):\n    if valid_add(S,used,x):\n        S=set(S); S.add(x)\n        used=set(used); used.update(abs(x-y) for y in S if y!=x)\n        return S,used\n    return S,used\n\ndef greedy(seed):\n    rnd=random.Random(seed)\n    S=set(); used=set()\n    for x in rnd.sample(range(1,N+1),N):\n        if valid_add(S,used,x):\n            add_point(S,used,x) # wrong; do properly\n            # recompute properly below\n            break\n    # simpler greedy\n    S=set(); used=set()\n    for x in rnd.sample(range(1,N+1),N):\n        if valid_add(S,used,x):\n            S.add(x); used.update(abs(x-y) for y in S if y!=x)\n    return S,used\n\nt0=time.time()\nbest=None; bestn=0\n# restarts\nfor seed in range(60):\n    S,used=greedy(seed)\n    if len(S)>bestn: bestn=len(S); best=S\n    if time.time()-t0>0.5: break\n\nS=set(best); used=diffs_of(S); cur=len(S)\n# simulated annealing local search\ntemp=30.0\nwhile time.time()-t0<1.8:\n    r=random.choice(list(S))\n    c=random.randint(1,N)\n    if c in S: continue\n    S2=set(S); S2.remove(r); S2.add(c)\n    u2=diffs_of(S2)\n    delta=len(S2)-cur\n    if u2 is not None:\n        p=0.8 if delta>0 else min(1.0,0.5*math.exp(delta/temp)) if False else None\n    # compute acceptance manually\n    if u2 is None:\n        # try pure addition instead\n        if random.random()<0.5 and valid_add(S,used,c):\n            S=set(S); S.add(c); used=set(used); used.update(abs(c-y) for y in S if y!=c); cur=len(S)\n            if cur>bestn: bestn=cur; best=set(S)\n        temp*=0.999\n        continue\n    # evaluate\n    import math\n    if delta>0 or random.random()<min(1.0,math.exp(delta/max(temp,1e-3))):\n        S=S2; used=u2; cur=len(S)\n        if cur>bestn: bestn=cur; best=set(S)\n    # occasional pure addition\n    if random.random()<0.3:\n        x=random.randint(1,N)\n        if x not in S and valid_add(S,used,x):\n            S=set(S); S.add(x); used=set(used); used.update(abs(x-y) for y in S if y!=x); cur=len(S)\n            if cur>bestn: bestn=cur; best=set(S)\n    temp=max(2.0, temp*0.995)\n\n# final repair: greedy additions\ncur=len(best)\nused=diffs_of(best); S=set(best)\nfor x in random.sample(range(1,N+1),N):\n    if valid_add(S,used,x):\n        S.add(x); used=set(used); used.update(abs(x-y) for y in S if y!=x)\nprint(json.dumps(sorted(S)))",
+        "note": "Random restarts + annealing swaps; needs cleanup of stray code paths."
+      },
+      {
+        "found": 21,
+        "wrong": "",
+        "tokens": 1674,
+        "cost": 0.00046164,
+        "code": "import random, json, time\n\ndef diffs_of(S):\n    lst = sorted(S); u = set()\n    n = len(lst)\n    for i in range(n):\n        for j in range(i+1, n):\n            d = lst[j] - lst[i]\n            if d in u: return None\n            u.add(d)\n    return u\n\ndef valid_add(S, used, x):\n    new = set()\n    for y in S:\n        d = abs(x - y)\n        if d in used or d in new: return False\n        new.add(d)\n    return True\n\ndef greedy(seed):\n    rnd = random.Random(seed)\n    order = list(range(1, 501)); rnd.shuffle(order)\n    S = set(); used = set()\n    for x in order:\n        if valid_add(S, used, x):\n            S.add(x)\n            for y in S:\n                if y != x: used.add(abs(x - y))\n    return S\n\nt0 = time.time()\nbest = None; bestn = 0\nfor i in range(60):\n    S = greedy(i)\n    if len(S) > bestn: bestn = len(S); best = S\n\ncur = len(best)\nS = set(best); used = diffs_of(S)\nbest = set(S); bestn = cur\n\nwhile time.time() - t0 < 1.75:\n    # random addition attempt\n    for _ in range(30):\n        x = random.randint(1, 500)\n        if x not in S and valid_add(S, used, x):\n            S.add(x)\n            for y in S:\n                if y != x: used.add(abs(x - y))\n            cur = len(S)\n            if cur > bestn: bestn = cur; best = set(S)\n    # swap attempt\n    r = random.choice(list(S))\n    c = random.randint(1, 500)\n    if c in S: continue\n    S2 = set(S); S2.remove(r); S2.add(c)\n    u2 = diffs_of(S2)\n    if u2 is None: continue\n    if len(S2) >= cur or random.random() < 0.2:\n        S = S2; used = u2; cur = len(S)\n        if cur > bestn: bestn = cur; best = set(S)\n\nprint(json.dumps(sorted(best)))",
+        "note": "Cleaner greedy + annealing swaps; size-only acceptance with 20% sideways; 60 greedy restarts then ~1.75s local search."
+      },
+      {
+        "found": 0,
+        "wrong": "it is 2581 characters long, and 2500 is the most",
+        "tokens": 3162,
+        "cost": 0.00081912,
+        "code": "import random, json, time, math\n\ndef diffs_of(S):\n    vals=sorted(S)\n    u=set()\n    for i in range(len(vals)):\n        vi=vals[i]\n        for j in range(i+1,len(vals)):\n            d=vals[j]-vi\n            if d in u: return None\n            u.add(d)\n    return u\n\ndef valid_add(S,used,x):\n    for y in S:\n        d=abs(x-y)\n        if d in used: return False\n    return True\n\ndef greedy(seed):\n    rnd=random.Random(seed)\n    order=list(range(1,501))\n    rnd.shuffle(order)\n    S=set(); used=set()\n    for x in order:\n        ok=True\n        for y in S:\n            if abs(x-y) in used: ok=False; break\n        if ok:\n            S.add(x)\n            for y in S:\n                if y!=x: used.add(abs(x-y))\n    return S\n\nrandom.seed()\nt0=time.time()\nbest=None; bestn=0\nfor r in range(200):\n    S=greedy(random.randint(0,10**9))\n    if len(S)>bestn: bestn=len(S); best=S\n    if time.time()-t0>0.55: break\n\nS=set(best); used=diffs_of(S); cur=len(S)\nbestS=set(S); bestn=cur\nT0=8.0; elapsed0=t0\nlast_improve=time.time(); restart_count=0\nwhile time.time()-t0<1.85:\n    frac=(time.time()-t0)/1.85\n    T=max(0.7, T0*(1.0-frac)+0.7)\n    m=random.randint(0,4)\n    if m in (0,1): # add\n        x=random.randint(1,500)\n        if x not in S and valid_add(S,used,x):\n            S.add(x); used.update(abs(x-y) for y in S if y!=x)\n            cur=len(S)\n            if cur>bestn:\n                bestn=cur; bestS=set(S); last_improve=time.time()\n            continue\n        # otherwise fall through to swap\n    if m==2: # remove\n        if cur>2:\n            r=random.choice(list(S))\n            S2=set(S); S2.remove(r)\n            u2=diffs_of(S2)\n            if u2 is not None:\n                delta=-1\n                if random.random()<math.exp(delta/T):\n                    S,used,cur=S2,u2,len(S2)\n            continue\n        else:\n            m=3\n    # swap\n    r=random.choice(list(S))\n    c=random.randint(1,500)\n    if c in S: continue\n    S2=set(S); S2.remove(r); S2.add(c)\n    u2=diffs_of(S2)\n    if u2 is None: continue\n    delta=len(S2)-cur\n    if delta>0 or random.random()<math.exp(delta/T):\n        S,used,cur=S2,u2,len(S2)\n        if cur>bestn:\n            bestn=cur; bestS=set(S); last_improve=time.time()\n    if cur>bestn:\n        bestn=cur; bestS=set(S)\n    if time.time()-last_improve>0.35 and restart_count<30:\n        # restart greedy around current size\n        restart_count+=1\n        S0=greedy(random.randint(0,10**9))\n        if len(S0)>len(S):\n            S=set(S0); used=diffs_of(S); cur=len(S)\n        last_improve=time.time()\n\nprint(json.dumps(sorted(bestS)))",
+        "note": "Greedy restarts + annealing with add/remove/swap, decaying temperature, auto-restarts after plateau; 2s budget."
+      }
+    ]
+  },
+  {
+    "model": "qwen4",
+    "problem": "steps",
+    "chain": 1,
+    "best": 40,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00361668,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.0036174,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 40,
+        "wrong": "",
+        "tokens": 9590,
+        "cost": 0.0034698,
+        "code": "import json,random,time\nN=200\ndef grow(S,order):\n    sel=bytearray(N+1)\n    S=list(S)\n    for x in S: sel[x]=1\n    for x in order:\n        if sel[x]: continue\n        xx=x+x; ok=True\n        for y in S:\n            t=xx-y\n            if t!=y and 0<t<=N and sel[t]:\n                ok=False; break\n            t=y+y-x\n            if t!=y and 0<t<=N and sel[t]:\n                ok=False; break\n        if ok:\n            sel[x]=1; S.append(x)\n    return S\ndef main():\n    rnd=random.Random(987654321)\n    dl=time.time()+1.75\n    order=list(range(1,N+1))\n    cur=grow([],order)\n    best=cur; bn=len(cur)\n    stall=0\n    while time.time()<dl:\n        src=best if stall<30 else cur\n        S=list(src)\n        r=1+rnd.randrange(12)\n        for _ in range(r):\n            if S: del S[rnd.randrange(len(S))]\n        rnd.shuffle(order)\n        S=grow(S,order)\n        n=len(S)\n        cur=S\n        if n>bn:\n            bn=n; best=S; stall=0\n        elif n==bn:\n            best=S; stall+=1\n        else:\n            stall+=1\n        if stall>40:\n            stall=0\n            cur=grow([],order)\n            if len(cur)>bn:\n                bn=len(cur); best=cur\n    print(json.dumps(sorted(best)))\nmain()\n",
+        "note": "LNS: ruin (remove 1-12 elems) + random-greedy regrow; AP check covers midpoint AND endpoint cases (both formulas needed). Next round: systematic small-removal sweeps, tune r mix, maybe tabu/plateau wa"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00364446,
+        "code": "",
+        "note": "LNS: ruin (remove 1-12 elems) + random-greedy regrow; AP check covers midpoint AND endpoint cases (both formulas needed). Next round: systematic small-removal sweeps, tune r mix, maybe tabu/plateau wa"
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00364452,
+        "code": "",
+        "note": "LNS: ruin (remove 1-12 elems) + random-greedy regrow; AP check covers midpoint AND endpoint cases (both formulas needed). Next round: systematic small-removal sweeps, tune r mix, maybe tabu/plateau wa"
+      }
+    ]
+  },
+  {
+    "model": "minimax31flash",
+    "problem": "steps",
+    "chain": 1,
+    "best": 0,
+    "rounds": [
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450558,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      },
+      {
+        "found": 0,
+        "wrong": "your reply could not be read",
+        "tokens": 10000,
+        "cost": 0.00450657,
+        "code": "",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "model": "inkling2mini",
+    "problem": "steps",
+    "chain": 1,
+    "best": 37,
+    "rounds": [
+      {
+        "found": 37,
+        "wrong": "",
+        "tokens": 2669,
+        "cost": 0.00065748,
+        "code": "import json, random, time\nN=200\ndef valid(S,x):\n    for y in S:\n        z=2*x-y\n        if z in S: return False\n        z=2*y-x\n        if z in S: return False\n        if (x+y)%2==0:\n            z=(x+y)//2\n            if z in S: return False\n    return True\ndef greedy():\n    S=set()\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        if valid(S,x): S.add(x)\n    return S\nrandom.seed(12345)\nbest=greedy()\ndeadline=time.time()+1.6\nwhile time.time()<deadline:\n    cur=set(best); improved=False\n    for r in list(cur):\n        if time.time()>=deadline: break\n        S=cur-{r}\n        for x in random.sample(list(range(1,N+1)),N):\n            if x in S: continue\n            if valid(S,x): S.add(x)\n        if len(S)>len(best):\n            best=S; improved=True; break\n    if not improved:\n        b=greedy()\n        if len(b)>len(best): best=b\n        else:\n            # small noise restart of hill climbing\n            pass\nprint(json.dumps(sorted(best)))",
+        "note": "Randomized greedy + removal/insert local search; keeps best valid no-3AP set within 1.6s."
+      },
+      {
+        "found": 32,
+        "wrong": "",
+        "tokens": 1539,
+        "cost": 0.0004122,
+        "code": "import json, random, time, math\nN=200\ndef valid(S,x):\n    for y in S:\n        z=2*x-y\n        if z in S: return False\n        z=2*y-x\n        if z in S: return False\n        if (x+y)%2==0:\n            if (x+y)//2 in S: return False\n    return True\ndef greedy(seed=None):\n    if seed is not None: random.seed(seed)\n    S=set()\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        if valid(S,x): S.add(x)\n    return S\ndef check(S):\n    L=list(S)\n    for i in range(len(L)):\n        for j in range(i+1,len(L)):\n            for k in range(j+1,len(L)):\n                a,b,c=L[i],L[j],L[k]\n                if a+c==2*b or a+b==2*c or b+c==2*a: return False\n    return True\nbest=greedy(1)\nif not check(best): best=set()\ndeadline=time.time()+1.85\nbest_size=len(best)\nT0=6.0\nt_start=time.time()\nwhile time.time()<deadline:\n    S=set(best)\n    # simulated annealing from current best neighborhood\n    cur=set(S); k=len(cur)\n    it=0\n    while time.time()<deadline:\n        elapsed=time.time()-t_start\n        T=T0*math.exp(-elapsed/1.2)+0.05\n        r=random.random()\n        if r<0.55:\n            # try add\n            x=random.randint(1,N)\n            if x not in cur and valid(cur,x):\n                cur.add(x); k+=1\n                if k>best_size:\n                    best=set(cur); best_size=k\n                continue\n        elif r<0.85 and cur:\n            # remove\n            x=random.choice(list(cur))\n            cur.remove(x); k-=1\n            delta=-1\n            if random.random()<math.exp(delta/T):\n                pass\n            else:\n                cur.add(x); k+=1\n            continue\n        else:\n            # swap: remove one, try add another\n            if not cur: continue\n            x=random.choice(list(cur))\n            cur.remove(x)\n            y=random.randint(1,N)\n            ok=False\n            if y not in cur and valid(cur,y):\n                cur.add(y); ok=True\n            if not ok:\n                cur.add(x)\n            if len(cur)>best_size:\n                best=set(cur); best_size=len(cur)\n            continue\n        it+=1\n        if it>400 and best_size>=41:\n            break\n        if best_size==k and it>300:\n            # restart search with fresh greedy occasionally\n            g=greedy()\n            if len(g)>best_size and check(g):\n                best=set(g); best_size=len(g)\n                continue\n            break\nprint(json.dumps(sorted(best)))",
+        "note": "Simulated annealing + occasional greedy restarts; keeps best verified set under 1.85s."
+      },
+      {
+        "found": 34,
+        "wrong": "",
+        "tokens": 3630,
+        "cost": 0.00091386,
+        "code": "import json, random, time\nN=200\ndef valid(S,x):\n    for y in S:\n        if 2*x-y in S: return False\n        if 2*y-x in S: return False\n        s=x+y\n        if (s&1)==0 and (s>>1) in S: return False\n    return True\ndef greedy():\n    S=set()\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        if x not in S and valid(S,x): S.add(x)\n    return S\ndef improve(S,deadline):\n    S=set(S)\n    while time.time()<deadline:\n        improved=False\n        items=list(S); random.shuffle(items)\n        for r in items:\n            if time.time()>=deadline: return S\n            S2=set(S); S2.discard(r)\n            cand=list(range(1,N+1)); random.shuffle(cand)\n            for x in cand:\n                if x in S2: continue\n                if valid(S2,x): S2.add(x)\n            if len(S2)>len(S):\n                S=S2; improved=True\n        if not improved: break\n    return S\nrandom.seed(987654321)\nbest=greedy()\ndeadline=time.time()+1.75\nwhile time.time()<deadline:\n    S=greedy()\n    if len(S)>len(best): best=S\n    cur=improve(best, min(deadline, time.time()+0.35))\n    if len(cur)>len(best): best=cur\nprint(json.dumps(sorted(best)))",
+        "note": "Random-restart greedy + one-element-removal greedy regrow hill climbing over full budget; bitmask-free sets, 2s deadline."
+      },
+      {
+        "found": 33,
+        "wrong": "",
+        "tokens": 1425,
+        "cost": 0.00038514,
+        "code": "import json, random, time\nN=200\ndef valid(S,x):\n    for y in S:\n        z=2*x-y\n        if z in S: return False\n        z=2*y-x\n        if z in S: return False\n        if (x+y)%2==0 and ((x+y)//2) in S: return False\n    return True\ndef greedy(seed=None):\n    if seed is not None: random.seed(seed)\n    S=set()\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        if valid(S,x): S.add(x)\n    return S\ndeadline=time.time()+1.85\nbest=greedy(1)\nfor s in range(2,40):\n    if time.time()>=deadline: break\n    b=greedy(s)\n    if len(b)>len(best): best=b\nr=0\nwhile time.time()<deadline:\n    r+=1\n    cur=set(best); improved=False\n    elems=list(cur); random.shuffle(elems)\n    for rem in elems:\n        if time.time()>=deadline: break\n        S=cur-{rem}\n        order=list(range(1,N+1)); random.shuffle(order)\n        for x in order:\n            if x in S: continue\n            if valid(S,x): S.add(x)\n        if len(S)>len(best):\n            best=set(S); improved=True\n    if not improved:\n        b=greedy()\n        if len(b)>len(best): best=b; continue\n        break\n# final polish: add-only greedy to best\nfor _ in range(3):\n    S=set(best); changed=False\n    order=list(range(1,N+1)); random.shuffle(order)\n    for x in order:\n        if x in S: continue\n        if valid(S,x): S.add(x); changed=True\n    if changed and len(S)>len(best): best=S\nprint(json.dumps(sorted(best)))",
+        "note": "Round 4: random restarts + remove-and-regrow hill climbing + final greedy polish, 1.85s deadline."
+      },
+      {
+        "found": 37,
+        "wrong": "",
+        "tokens": 1378,
+        "cost": 0.000361512,
+        "code": "import json, random, time\nN=200\ndef valid(S,x):\n    for y in S:\n        if 2*x-y in S: return False\n        if 2*y-x in S: return False\n        if (x+y)%2==0 and (x+y)//2 in S: return False\n    return True\ndef greedy(seed):\n    rnd=random.Random(seed)\n    S=set()\n    order=list(range(1,N+1)); rnd.shuffle(order)\n    for x in order:\n        if valid(S,x): S.add(x)\n    return S\ndef polish(S):\n    S=set(S); changed=True\n    while changed:\n        changed=False\n        for x in list(range(1,N+1)):\n            if x not in S and valid(S,x):\n                S.add(x); changed=True\n    return S\ndef regrow(base,seed):\n    rnd=random.Random(seed)\n    S=set(base)\n    order=list(range(1,N+1)); rnd.shuffle(order)\n    for x in order:\n        if x in S: continue\n        if valid(S,x): S.add(x)\n    return S\nt0=time.time(); deadline=t0+1.85\nbest=polish(greedy(1))\n# initial restarts\nfor seed in range(2,60):\n    if time.time()>=deadline: break\n    S=polish(greedy(seed))\n    if len(S)>len(best): best=S\n# hill climbing\ntrial=0\nwhile time.time()<deadline:\n    trial+=1\n    rnd=random.Random(trial+999)\n    base=set(best)\n    # remove 1-2 random elements\n    rem=rnd.sample(list(base),min(2,len(base)))\n    for r in rem: base.discard(r)\n    S=regrow(base,trial*7+1)\n    if len(S)>len(best):\n        best=S\n    else:\n        # try removing a single element each\n        improved=False\n        for r in list(base)+rem:\n            if time.time()>=deadline: break\n            if r in base: continue\n            S2=set(best); S2.discard(r)\n            S2=regrow(S2,trial*13+r)\n            if len(S2)>len(best):\n                best=S2; improved=True; break\n        if not improved and trial%5==0:\n            S3=polish(greedy(trial*31+5))\n            if len(S3)>len(best): best=S3\nbest=polish(best)\nprint(json.dumps(sorted(best)))",
+        "note": "Round 5: randomized greedy + single/double removal regrow hill climbing + polish; 1.85s budget."
+      }
+    ]
+  }
+]

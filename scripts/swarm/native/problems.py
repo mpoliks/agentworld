@@ -55,7 +55,7 @@ def run(code):
     text = got[:MOST].decode("utf-8", "replace")
     if p.returncode == 97:
         raise RuntimeError("the box could not be closed")  # never run a program outside it
-    if timer_hit or text.startswith("unshare: ") or p.returncode in (-signal.SIGXCPU, 128 + signal.SIGXCPU, -signal.SIGKILL, 128 + signal.SIGKILL):
+    if timer_hit or "unshare: sigprocmask" in text or p.returncode in (-signal.SIGXCPU, 128 + signal.SIGXCPU, -signal.SIGKILL, 128 + signal.SIGKILL):
         return "", f"it did not end within {CPU} seconds" if len(got) <= MOST else "it printed too much"
     if p.returncode:
         return "", (text.strip().split("\n")[-1] or "it failed")[:200]

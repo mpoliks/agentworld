@@ -28,3 +28,27 @@ The unit is the map; exact two-sided sign-flip tests over six maps (smallest p 0
 If the main test passes and swarms still die, the next thing to mend is how members of one swarm act together (joining away on day 1 what all of them need).
 
 About $4; the ledger shared with the games before it stops at $18.
+
+## Result
+
+**The main test failed.** All 12 games were played, 25 December 2026. `outputs/native/offers.json`.
+
+| Per game | As it was | Set aside | Difference by map |
+|---|---|---|---|
+| Swaps | 0.33 | 0.33 | 0, 0, 0, -2, +2, 0 (p = 1.0) |
+| Offers that stood | 89 | 14 | fewer on all 6 maps (p = 0.031) |
+| Tries to take one | 28 | 4 | p = 0.09 |
+| Failed because the goods were gone | 24 | 0 | |
+| Member-days awake | 57% | 55% | not tested, as the main test failed; p would be 0.75 |
+
+Setting goods aside did what it should: no taker found the goods gone. But most offers were then never made, because they gave more than the swarm had, or the goods were already set aside for another. **The empty promises were a symptom.** The guess in
+"What was seen", that swarms do not trade because offers are not kept, is not borne out here.
+
+### What they died of (looked at afterwards, a lead)
+
+Nearly all swarms were asleep by day 6 to 10 in both worlds. We replayed all 12 games from saved replies, without new calls, and counted what was used up. **About three quarters of all strength was spent on the wrong
+need**, where a thing gives only a fifth of its worth: once a swarm has no amber, waking eats five times as much of something else. On day 1 the members, each on its own, join away the raw things all of them need; from day 2 on the
+store melts. Two rules of ours meet here: all members act at once, unseen by each other, and the fallback of one fifth, which turns a shortage into a collapse. The scripts never fall into it, so the free check did not
+show it.
+
+Before asking about trade again, a swarm has to be able to act as one: for example by members taking their turns one after another in the day, each seeing what is left.

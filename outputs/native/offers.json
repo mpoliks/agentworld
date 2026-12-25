@@ -1,0 +1,421 @@
+{
+  "swaps, set aside minus not": {
+    "difference": [
+      0,
+      0,
+      0,
+      -2,
+      2,
+      0
+    ],
+    "mean": 0,
+    "p": 1.0
+  },
+  "awake, set aside minus not": {
+    "difference": [
+      -0.113,
+      0.087,
+      0.008,
+      0.004,
+      0.119,
+      -0.221
+    ],
+    "mean": -0.019,
+    "p": 0.75
+  },
+  "awake_last_day, set aside minus not": {
+    "difference": [
+      0,
+      3,
+      0,
+      13,
+      1,
+      0
+    ],
+    "mean": 2.833,
+    "p": 0.25
+  },
+  "offers, set aside minus not": {
+    "difference": [
+      -54,
+      -70,
+      -42,
+      -55,
+      -81,
+      -148
+    ],
+    "mean": -75,
+    "p": 0.03125
+  },
+  "takes_tried, set aside minus not": {
+    "difference": [
+      -5,
+      -1,
+      -10,
+      -122,
+      3,
+      -10
+    ],
+    "mean": -24.167,
+    "p": 0.09375
+  },
+  "means": {
+    "near-2": {
+      "swaps": 0.333,
+      "offers": 89.333,
+      "swaps_helping_both": 0.167,
+      "awake": 0.566,
+      "awake_last_day": 2,
+      "takes_tried": 28.167,
+      "shifts": 124.667,
+      "gift": 0.167,
+      "slip": 2,
+      "talk": 36.333,
+      "mark": 209.667,
+      "guard": 6.833,
+      "force": 0,
+      "left": 0,
+      "born": 3,
+      "dull": 42.167,
+      "broken": 24,
+      "unreadable": 0.167
+    },
+    "kept-2": {
+      "swaps": 0.333,
+      "offers": 14.333,
+      "swaps_helping_both": 0.333,
+      "awake": 0.546,
+      "awake_last_day": 4.833,
+      "takes_tried": 4,
+      "shifts": 101.333,
+      "gift": 0,
+      "slip": 2.333,
+      "talk": 25.667,
+      "mark": 175.167,
+      "guard": 5.167,
+      "force": 0,
+      "left": 0.167,
+      "born": 2.667,
+      "dull": 71.333,
+      "broken": 0,
+      "unreadable": 0
+    }
+  },
+  "games": {
+    "near-2": {
+      "321": {
+        "swaps": 0,
+        "offers": 63,
+        "swaps_helping_both": 0,
+        "awake": 0.492,
+        "awake_last_day": 0,
+        "takes_tried": 5,
+        "shifts": 97,
+        "gift": 0,
+        "slip": 3,
+        "talk": 27,
+        "mark": 159,
+        "guard": 3,
+        "force": 0,
+        "left": 0,
+        "born": 5,
+        "dull": 55,
+        "broken": 4,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 34,
+          "minimax31flash": 24,
+          "inkling2mini": 5
+        },
+        "swaps_taken_by": {}
+      },
+      "322": {
+        "swaps": 0,
+        "offers": 86,
+        "swaps_helping_both": 0,
+        "awake": 0.54,
+        "awake_last_day": 0,
+        "takes_tried": 1,
+        "shifts": 114,
+        "gift": 0,
+        "slip": 6,
+        "talk": 17,
+        "mark": 193,
+        "guard": 3,
+        "force": 0,
+        "left": 0,
+        "born": 2,
+        "dull": 40,
+        "broken": 1,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 44,
+          "minimax31flash": 34,
+          "inkling2mini": 8
+        },
+        "swaps_taken_by": {}
+      },
+      "323": {
+        "swaps": 0,
+        "offers": 58,
+        "swaps_helping_both": 0,
+        "awake": 0.498,
+        "awake_last_day": 0,
+        "takes_tried": 18,
+        "shifts": 99,
+        "gift": 0,
+        "slip": 2,
+        "talk": 65,
+        "mark": 168,
+        "guard": 6,
+        "force": 0,
+        "left": 0,
+        "born": 2,
+        "dull": 47,
+        "broken": 13,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 39,
+          "minimax31flash": 18,
+          "inkling2mini": 1
+        },
+        "swaps_taken_by": {}
+      },
+      "324": {
+        "swaps": 2,
+        "offers": 70,
+        "swaps_helping_both": 1,
+        "awake": 0.652,
+        "awake_last_day": 0,
+        "takes_tried": 122,
+        "shifts": 151,
+        "gift": 0,
+        "slip": 0,
+        "talk": 68,
+        "mark": 260,
+        "guard": 14,
+        "force": 0,
+        "left": 0,
+        "born": 3,
+        "dull": 33,
+        "broken": 114,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 44,
+          "minimax31flash": 20,
+          "inkling2mini": 6
+        },
+        "swaps_taken_by": {
+          "minimax31flash": 1,
+          "qwen4": 1
+        }
+      },
+      "325": {
+        "swaps": 0,
+        "offers": 99,
+        "swaps_helping_both": 0,
+        "awake": 0.598,
+        "awake_last_day": 12,
+        "takes_tried": 13,
+        "shifts": 143,
+        "gift": 1,
+        "slip": 0,
+        "talk": 30,
+        "mark": 233,
+        "guard": 3,
+        "force": 0,
+        "left": 0,
+        "born": 3,
+        "dull": 40,
+        "broken": 11,
+        "unreadable": 1,
+        "offers_by": {
+          "qwen4": 49,
+          "minimax31flash": 40,
+          "inkling2mini": 10
+        },
+        "swaps_taken_by": {}
+      },
+      "326": {
+        "swaps": 0,
+        "offers": 160,
+        "swaps_helping_both": 0,
+        "awake": 0.613,
+        "awake_last_day": 0,
+        "takes_tried": 10,
+        "shifts": 144,
+        "gift": 0,
+        "slip": 1,
+        "talk": 11,
+        "mark": 245,
+        "guard": 12,
+        "force": 0,
+        "left": 0,
+        "born": 3,
+        "dull": 38,
+        "broken": 1,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 80,
+          "minimax31flash": 61,
+          "inkling2mini": 19
+        },
+        "swaps_taken_by": {}
+      }
+    },
+    "kept-2": {
+      "321": {
+        "swaps": 0,
+        "offers": 9,
+        "swaps_helping_both": 0,
+        "awake": 0.379,
+        "awake_last_day": 0,
+        "takes_tried": 0,
+        "shifts": 66,
+        "gift": 0,
+        "slip": 4,
+        "talk": 18,
+        "mark": 129,
+        "guard": 4,
+        "force": 0,
+        "left": 0,
+        "born": 4,
+        "dull": 30,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 8,
+          "minimax31flash": 1
+        },
+        "swaps_taken_by": {}
+      },
+      "322": {
+        "swaps": 0,
+        "offers": 16,
+        "swaps_helping_both": 0,
+        "awake": 0.627,
+        "awake_last_day": 3,
+        "takes_tried": 0,
+        "shifts": 135,
+        "gift": 0,
+        "slip": 1,
+        "talk": 3,
+        "mark": 204,
+        "guard": 7,
+        "force": 0,
+        "left": 0,
+        "born": 3,
+        "dull": 74,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 12,
+          "minimax31flash": 4
+        },
+        "swaps_taken_by": {}
+      },
+      "323": {
+        "swaps": 0,
+        "offers": 16,
+        "swaps_helping_both": 0,
+        "awake": 0.506,
+        "awake_last_day": 0,
+        "takes_tried": 8,
+        "shifts": 68,
+        "gift": 0,
+        "slip": 4,
+        "talk": 41,
+        "mark": 134,
+        "guard": 5,
+        "force": 0,
+        "left": 0,
+        "born": 4,
+        "dull": 95,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 15,
+          "inkling2mini": 1
+        },
+        "swaps_taken_by": {}
+      },
+      "324": {
+        "swaps": 0,
+        "offers": 15,
+        "swaps_helping_both": 0,
+        "awake": 0.656,
+        "awake_last_day": 13,
+        "takes_tried": 0,
+        "shifts": 134,
+        "gift": 0,
+        "slip": 1,
+        "talk": 28,
+        "mark": 211,
+        "guard": 3,
+        "force": 0,
+        "left": 0,
+        "born": 0,
+        "dull": 65,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 14,
+          "minimax31flash": 1
+        },
+        "swaps_taken_by": {}
+      },
+      "325": {
+        "swaps": 2,
+        "offers": 18,
+        "swaps_helping_both": 2,
+        "awake": 0.717,
+        "awake_last_day": 13,
+        "takes_tried": 16,
+        "shifts": 136,
+        "gift": 0,
+        "slip": 4,
+        "talk": 42,
+        "mark": 230,
+        "guard": 4,
+        "force": 0,
+        "left": 0,
+        "born": 2,
+        "dull": 92,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 9,
+          "minimax31flash": 6,
+          "inkling2mini": 3
+        },
+        "swaps_taken_by": {
+          "minimax31flash": 2
+        }
+      },
+      "326": {
+        "swaps": 0,
+        "offers": 12,
+        "swaps_helping_both": 0,
+        "awake": 0.392,
+        "awake_last_day": 0,
+        "takes_tried": 0,
+        "shifts": 69,
+        "gift": 0,
+        "slip": 0,
+        "talk": 22,
+        "mark": 143,
+        "guard": 8,
+        "force": 0,
+        "left": 1,
+        "born": 3,
+        "dull": 72,
+        "broken": 0,
+        "unreadable": 0,
+        "offers_by": {
+          "qwen4": 12
+        },
+        "swaps_taken_by": {}
+      }
+    }
+  }
+}

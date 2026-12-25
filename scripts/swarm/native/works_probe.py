@@ -14,7 +14,7 @@ from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native import problems
 from scripts.swarm.native.run import T, thing
 
-OUT, MODELS, CHAINS, ROUNDS = hr.OUT / "works-probe", ("qwen4", "minimax31flash", "inkling2mini"), 2, 5
+MODELS, CHAINS, ROUNDS = ("qwen4", "minimax31flash", "inkling2mini"), 2, 5
 SAY = thing(code=T, note=T)
 
 
@@ -34,12 +34,16 @@ Answer with one JSON object: "code" is the whole program, "note" up to 200 chara
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spend-approved", action="store_true")
-    if not parser.parse_args().spend_approved:
+    parser.add_argument("--models", default=",".join(MODELS))
+    parser.add_argument("--out", default="works_probe")
+    args = parser.parse_args()
+    models, folder = args.models.split(","), hr.OUT / args.out.replace("_", "-")
+    if not args.spend_approved:
         raise SystemExit("This may spend money: add --spend-approved")
     hr.cr.er.CHEAP.setdefault("minimax31flash", lr.MINIMAX)
-    OUT.mkdir(parents=True, exist_ok=True)
-    ledger = hosted.Ledger(OUT / "ledger.jsonl", 0.50)
-    talk = {m: hr.cr.Talker(m, ledger, OUT / m) for m in MODELS}
+    folder.mkdir(parents=True, exist_ok=True)
+    ledger = hosted.Ledger(folder / "ledger.jsonl", 0.50)
+    talk = {m: hr.cr.Talker(m, ledger, folder / m) for m in models}
 
     def chain(job):
         m, k, c = job
@@ -62,11 +66,11 @@ def main():
                 best, code = n, x["code"]
         return {"model": m, "problem": k, "chain": c, "best": best, "rounds": rows}
 
-    jobs = [(m, k, c) for c in range(CHAINS) for k in problems.PROBLEMS for m in MODELS]
-    with ThreadPoolExecutor(4) as pool:  # no more than there are processors, or programs would get less than their time
+    jobs = [(m, k, c) for c in range(CHAINS) for k in problems.PROBLEMS for m in models]
+    with ThreadPoolExecutor(8) as pool:  # they mostly wait for models; programs are held to seconds of computing, not of the clock
         out = list(pool.map(chain, jobs))
-    write_json(hr.ROOT / "outputs/native/works_probe.json", out)
-    for m in MODELS:
+    write_json(hr.ROOT / f"outputs/native/{args.out}.json", out)
+    for m in models:
         for k, p in problems.PROBLEMS.items():
             print(m, k, f"({p['low']} to {p['high']}):", *["/".join(str(r.get("found", "stopped")) for r in x["rounds"]) for x in out if (x["model"], x["problem"]) == (m, k)])
         rs = [r for x in out if x["model"] == m for r in x["rounds"] if "found" in r]
