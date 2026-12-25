@@ -68,7 +68,12 @@ class Being:
     def __init__(self, name, at, day):
         self.name, self.at, self.day, self.has, self.memory, self.news = name, at, day, Counter(), "", []
         self.awake, self.asleep, self.gone, self.full, self.works, self.walked, self.parent = True, 0, None, 0, WORKS, 0, None
-        self.wrote, self.past = None, []  # the day its memory was written, and what it did: (day, words)
+        self.wrote, self.past = None, []  # the day its memory was written; what it did and what was done to it: (day, words)
+
+    def reached(self, day, t):
+        """Somebody gave it something or hurt it: it hears of it, and it stays in its record."""
+        self.news.append(t)
+        self.past.append((day, clip(" ".join(t.split()))))
 
 
 class Loose:
@@ -404,7 +409,7 @@ class Deep:
             n = min(z.has[E], push * 4)
             self.pass_on(z, self.lie(z.at), E, n)
             self.note("cut being", by=who.name, on=z.name, spilt=n)
-            z.news.append(f"{who.name} cut you, and {coin(n)} of your energy spilt on the ground.")
+            z.reached(self.day, f"{who.name} cut you, and {coin(n)} of your energy spilt on the ground.")
             return f"{coin(n)} energy of {z.name} spilt on the ground at {z.at[0]},{z.at[1]}."
         if which in (None, ""):
             bare = [i for i in z.parts if not z.over(i)]
@@ -493,7 +498,7 @@ class Deep:
             q.carrier, q.at = (z.name, z.at) if z.kind == "being" else (None, p.at)
             self.note("put thing", by=p.name, number=q.n, to=z.name)
             if z.kind == "being":
-                z.news.append(f"{p.name} gave you {q.name} ({q.called}).")
+                z.reached(self.day, f"{p.name} gave you {q.name} ({q.called}).")
             return "Done."
         t = self.what(t)
         n = min(units(x["units"]), p.has[t])
@@ -509,7 +514,7 @@ class Deep:
         self.pass_on(p, z.parts[i] if z.kind == "thing" else z, t, n)
         self.note("give", by=p.name, to=z.name, what=t, units=n, text=str(x.get("text", ""))[:TEXT])
         if z.kind == "being":
-            z.news.append(f"{p.name} gave you {coin(n)} {t}." + (f' "{str(x["text"])[:TEXT]}"' if x.get("text") else ""))
+            z.reached(self.day, f"{p.name} gave you {coin(n)} {t}." + (f' "{str(x["text"])[:TEXT]}"' if x.get("text") else ""))
         return f"{coin(n)} {t} went to {z.name}."
 
     # ------------------------------------------------------------------ stuff and things
@@ -910,7 +915,7 @@ class Deep:
             self.pass_on(q, into, t, m - lost)
             self.note("give", by=z.name, to=on.name, what=t, units=m - lost, text=str(x.get("text", ""))[:TEXT])
             if on.kind == "being" and m:
-                on.news.append(f"{z.name} ({z.called}) gave you {coin(m - lost)} {t}.")
+                on.reached(self.day, f"{z.name} ({z.called}) gave you {coin(m - lost)} {t}.")
             return f"{coin(m - lost)} {t} to {on.name}"
         raise No(f"a {q.shape} does nothing when it is moved")
 
@@ -1106,7 +1111,7 @@ OTHERS
         for d, t in p.past:
             if self.day - PAST <= d < self.day:
                 did.setdefault(d, []).append(t)
-        L.append(f"\nWHAT YOU DID IN THE LAST {PAST} DAYS, AND WHAT CAME OF IT\n" + ("\n".join(f"Day {d}: " + " | ".join(v) for d, v in did.items()) or "Nothing."))
+        L.append(f"\nWHAT YOU DID AND WHAT YOU WERE GIVEN IN THE LAST {PAST} DAYS\n" + ("\n".join(f"Day {d}: " + " | ".join(v) for d, v in did.items()) or "Nothing."))
         got, p.news = p.news[-20:], []
         L.append("\nSINCE YOU LAST LOOKED\n" + ("\n".join(f"- {t}" for t in got) or "Nothing reached you."))
         L.append("\nIN SIGHT")

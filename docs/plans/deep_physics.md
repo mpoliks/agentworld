@@ -251,6 +251,23 @@ We take the changes to have helped with what they were made for if the first is 
 
 **Before a next run:** a being whose thinking runs out must still get its day, and the record should also show what others gave.
 
+### The fourth workshop: another world, and no day lost to long thinking
+
+Written before the run. Nothing about the physics changes: replaying the third workshop's replies through the new code gives the same 1,728 events.
+
+**Two changes.**
+
+1. **A being whose thinking runs out still answers.** One look has room for 6,000 tokens, down from 8,000. If a being has not answered by then, it is asked once more, with the end of its own thoughts, to answer without thinking further. It pays for both. Of DeepSeek's looks that ended well in the last two workshops, 9% were longer than 6,000 tokens and would now take this way too. We tried it on 8 mornings of the third workshop on which a being had lost its day: 8 of 8 gave a full day.
+2. **The record also shows what a being was given, and by whom,** and when somebody cut it.
+
+**The world** is number 902. We ranked 21 worlds by how many tries a blind tinkerer needs to make something harder than the top of the ground. The one used so far, 911, is the middle one with 19. 902 is the next harder, with 21. We chose it by that rule and looked at nothing else in it. Twelve beings, the same models in the same numbers, 25 days, and a hard stop at the approved sum.
+
+**The bar for the large world is the same:** the four questions on the first ten days, all four to be passed.
+
+**We also report, to day 25:** days lost; messages that tell a recipe truly and falsely; beings who made a stuff harder than anything on top, and edges of it; cuts below the top, and energy out of the ground; gifts, and pairs who gave each other different things within three days; any charge for time, claim passed on, or shared store; who lived, and how energy was spread.
+
+**What it can show.** If a market, a charge for waiting or a dispute over a thing comes again in another world, it is less likely to have been the luck of one map. Whether the mended days raise the number who try blends cannot be told apart from the change of map.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.

@@ -1,9 +1,7 @@
 """Hosted models living in the deep world. Design: docs/plans/deep_physics.md
 
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
-python -m scripts.swarm.native.deep_run --second --spend-approved
-python -m scripts.swarm.native.deep_run --more --spend-approved     # the same world, on to day 25
-python -m scripts.swarm.native.deep_run --third --spend-approved    # the same world anew to day 25, with the three changes
+python -m scripts.swarm.native.deep_run --fourth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
 python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
@@ -23,8 +21,9 @@ from scripts.swarm.firms import hosted
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.deep import PAST, SEE, Deep, E
 from scripts.swarm.native.matter import LAYERS, OPEN_FIRE
+from scripts.swarm.native.model_screen import Brief
 from scripts.swarm.native.run import ROOT, N, T, many, thing
-from scripts.swarm.native.sandbox_run import STEPS, THINK, Minds
+from scripts.swarm.native.sandbox_run import STEPS, THINK, Minds, Room, host
 
 SOURCES = ("docs/plans/deep_physics.md", "scripts/swarm/native", "scripts/swarm/firms")
 DOES = ("move", "cut", "take", "put", "blend", "join", "part", "write", "look", "say", "remember", "test", "copy", "merge")
@@ -40,7 +39,7 @@ You get up to {STEPS} looks a day. Answer each with one JSON object: "think" is 
 - join: "what" lists parts as stuff, shape and units, like "abc rod 1; xyz sheet 2.5"; "with" lists the joints by the numbers of the parts, from 0, like "0-1, 1-2"; "text" is what you call it. With "on" a thing, the new parts go onto it and are numbered on from its last. With "on" a part, "what" its stuff and "units", that part gets more of the same.
 - part: "on" is the part that is taken off. write: "on" is the part, "text" what is written on it.
 - look: "on" is a thing or a stuff in reach.
-- say: "on" is a name, or "all" for all near; "text". remember: "text" becomes your whole memory, so repeat in it what you want to keep. Of earlier days you know only what is in it and, from the last {PAST} days, what you did yourself, which you are shown each morning.
+- say: "on" is a name, or "all" for all near; "text". remember: "text" becomes your whole memory, so repeat in it what you want to keep. Of earlier days you know only what is in it and, from the last {PAST} days, what you did yourself and what you were given, which you are shown each morning.
 - test: "text" is code to run for yourself; you see what it prints.
 - copy: "units" of energy the copy starts with. merge: "on" is a being."""
 
@@ -113,13 +112,41 @@ def workshop(seed, people):
     return w
 
 
+ROOM = 6000  # tokens for one look, thinking and answer
+ENOUGH = "\n\nYou have thought about this for as long as one look allows. Your thoughts ended like this:\n(...) {}\n\nNow answer with the JSON object, from what you have thought."
+
+
+class Look(Room):
+    def body(self, payload):
+        return {**super().body(payload), "max_tokens": ROOM}
+
+
+class Thinkers(Minds):
+    """Minds that get to answer even when their thinking has run out of room."""
+
+    def __init__(self, panel, judge, folder, cap, seed=0):
+        super().__init__(panel, judge, folder, cap, seed)
+        self.ask = {m: Look(m, host(m), self.ledger, folder / m, v[0]) for m, v in panel.items()}
+        # gpt-oss cannot be told not to think
+        self.answer = {m: Brief(m, host(m), self.ledger, folder / f"{m}-answer", "low" if m.startswith("gptoss") else "none") for m in panel}
+
+    def look(self, m, payload):
+        got = self.ask[m](payload)
+        if got.get("finish") != "length":
+            return got
+        *before, last = payload["messages"]
+        last = {**last, "content": last["content"] + ENOUGH.format(" ".join((got.get("reasoning") or got.get("raw") or "").split())[-2500:])}
+        more = self.answer[m]({**payload, "seed": payload["seed"] + ":answer", "messages": [*before, last]})
+        return {**more, "tokens": got["tokens"] + more["tokens"], "cost": (got.get("cost") or 0) + (more.get("cost") or 0), "ran_out": True}
+
+
 def one_day(w, minds, pool):
     rules = w.rules() + HOW
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.living() if p.awake}
     for look in range(1, STEPS + 1):
         def ask(n, look=look):
             try:
-                return minds.ask[minds.of(w, n)]({"json_schema": SAY, "seed": f"deep:{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
+                return minds.look(minds.of(w, n), {"json_schema": SAY, "seed": f"deep:{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
             except hosted.Refused:
                 raise
             except RuntimeError as e:
@@ -138,7 +165,7 @@ def one_day(w, minds, pool):
             except (ValueError, KeyError, TypeError):
                 x, acts, more = {}, [], False
             tokens = reply.get("tokens") or 0
-            w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
+            w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"), ran_out=bool(reply.get("ran_out")))
             w.lose(p, E, min(p.has[E], round(THINK / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
             came = [f"{i}. {a.get('do')}: {act(w, n, a)}" for i, a in enumerate(acts, 1)]
             if not more or look == STEPS or p.gone:
@@ -157,8 +184,8 @@ def play(name, days, people, seed, panel, cap):
     folder = hr.OUT / f"deep-{name}"
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 90, 3
-        minds = Minds(panel, "gptoss120b", folder, cap, seed)
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = ROOM, 90, 3
+        minds = Thinkers(panel, "gptoss120b", folder, cap, seed)
         last = hr.last_morning(folder)
         w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else workshop(seed, people)  # our own files only
         with ThreadPoolExecutor(64) as pool:
@@ -230,16 +257,15 @@ WORKSHOP = {"days": 10, "people": 12, "seed": 803, "cap": 0.5, "panel": {"kimi31
 SECOND = {**WORKSHOP, "seed": 911, "cap": 0.26, "panel": {"deepseek41": ("low", 6, 1290), "inkling2mini": ("low", 3, 175), "gptoss120b": ("low", 2, 430), "qwen4": ("none", 1, 275)}}
 
 
-THIRD = {**SECOND, "days": 25, "cap": 0.25}  # the same world and minds, with what the plan calls the three changes
+THIRD = {**SECOND, "days": 25, "cap": 0.25}  # the same world and minds, with what the plan calls the three changes; played at commit d5c3414
+FOURTH = {**SECOND, "seed": 902, "days": 25, "cap": 0.25}  # the next harder world after the middle one, and nobody loses a day to long thinking
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
-    parser.add_argument("--second", action="store_true")
-    parser.add_argument("--more", action="store_true")
-    parser.add_argument("--third", action="store_true")
+    parser.add_argument("--fourth", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -254,15 +280,12 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.second or a.more or a.third:
+    elif a.fourth:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        if a.third:
-            play("workshop-3", **THIRD)
-        else:
-            play("workshop-2", **{**SECOND, "days": 25 if a.more else SECOND["days"]})  # goes on from the last morning
+        play("workshop-4", **FOURTH)
 
 
 if __name__ == "__main__":

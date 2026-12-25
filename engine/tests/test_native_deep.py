@@ -8,7 +8,7 @@ import re
 import pytest
 
 from scripts.swarm.native.deep import SHAPES, Deep, E
-from scripts.swarm.native.deep_run import HOW, act, plain, workshop
+from scripts.swarm.native.deep_run import HOW, Thinkers, act, one_day, plain, workshop
 from scripts.swarm.native.matter import PROPERTIES, Stuff
 
 
@@ -302,7 +302,7 @@ def test_the_view_tells_loose_from_what_is_to_be_cut():
 def test_a_being_is_shown_what_it_did_and_when_its_memory_was_written():
     w, a, b = world()
     have(w, a, iron=5, chalk=5)
-    assert "WHAT YOU DID IN THE LAST 7 DAYS, AND WHAT CAME OF IT\nNothing." in w.view(a.name) and "written on" not in w.view(a.name)
+    assert "WHAT YOU DID AND WHAT YOU WERE GIVEN IN THE LAST 7 DAYS\nNothing." in w.view(a.name) and "written on" not in w.view(a.name)
     do(w, a, do="remember", text="I will blend iron and chalk half and half")
     said = do(w, a, do="blend", of={"iron": 0.2, "chalk": 0.8}, heat=12, name="gob")
     do(w, a, do="say", to=[b.name], text="long " * 60 + "13")
@@ -332,3 +332,39 @@ def test_nonsense_is_told_and_does_not_stop_the_world():
         assert "Not done" in do(w, a, **x)
     night(w)
     assert w.view(a.name).count("Not done") == 6
+
+
+def test_what_a_being_was_given_stays_in_its_record():
+    w, a, b = world()
+    have(w, a, iron=3)
+    do(w, a, do="put", what="iron", units=2, to=b.name, text="for the edge")
+    do(w, a, do="join", name="x", parts=[["iron", "edge", 1]])
+    do(w, a, do="take", what="thing 1")
+    do(w, a, do="put", what="thing 1", to=b.name)
+    w.view(b.name)  # it has heard of it, and tomorrow the news are gone
+    night(w)
+    told = w.view(b.name).split("WHAT YOU WERE GIVEN")[1].split("SINCE YOU")[0]
+    assert f'{a.name} gave you 2.00 iron. "for the edge"' in told and f"{a.name} gave you thing 1 (x)" in told
+
+
+def test_a_being_whose_thinking_runs_out_still_gets_its_day():
+    from concurrent.futures import ThreadPoolExecutor
+
+    w, _, _ = world()
+    seen = []
+    acts = {"think": "so", "acts": [{"do": "say", "on": "all", "what": "", "units": 0, "with": "", "text": "hello"}], "more": False}
+
+    def long(payload):
+        return {"content": "", "raw": "", "reasoning": "first this, then that, so I will say hello", "finish": "length", "tokens": 6000, "cost": 0.5}
+
+    def short(payload):
+        seen.append(payload)
+        return {"content": json.dumps(acts), "finish": "stop", "tokens": 50, "cost": 0.1}
+
+    minds = Thinkers.__new__(Thinkers)
+    minds.ask, minds.answer, minds.usual, minds.panel = {"m": long}, {"m": short}, {"m": 1000}, ["m"]
+    with ThreadPoolExecutor(2) as pool:
+        one_day(w, minds, pool)
+    looks = [r for r in w.log if r["kind"] == "look"]
+    assert [(r["read"], r["ran_out"], r["tokens"], round(r["cost"], 2)) for r in looks] == [(True, True, 6050, 0.6)] * 2
+    assert sum(r["kind"] == "say" for r in w.log) == 2 and all("so I will say hello" in p["messages"][-1]["content"] and p["seed"].endswith(":answer") for p in seen)
