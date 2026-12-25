@@ -140,3 +140,17 @@ The game starts from day 9 of the assembly game and goes to day 20, with assembl
 *First start stopped after one day:* nature did not know the rules of its own market and guessed. When it answers questions it now has the true rules in front of it, including what agents are not told: how the number of customers swings, and what customers would pay at most (now at least 12.86, while goods sell at about 6.00). So there is something to find out. We look at whether anybody asks, and what they do with it.
 
 *Second start stopped after one day too:* with the rules in front of it, nature told Alder that nothing can raise a plant's limit, and refused Alder's second shift for that reason. It now treats limits and costs as today's, which work can move, names sums and odds, and gives a reason for every refusal. The two attempts it had refused were then possible, at 90 and 70 credits.
+
+**Result of test 6, days 9 to 25.** They asked 136 questions, and what they learned changed what they argued about. It did not make them richer in a way we can see.
+
+- **They learned what customers would pay, and did not act on it.** On day 9 nature mentioned to Elm that every customer would pay between 12.71 and 28.60. Elm told the whole assembly on day 10 and proposed that nobody sell below 6.50. It failed 9 to 9.
+- **One firm learned the best price and kept it.** On day 14 Garnet asked which price earns most; nature said about 14.57, when goods sold at 5.90. Garnet wrote that in its private notebook, decided to hold 6.00, and never told anybody. It tried 6.50 on some days and lost sales to cheaper shops.
+- **A true fact taught them the wrong lesson.** "The number of customers does not depend on prices" was repeated again and again on days 14 and 18. It means that they could all charge more and lose nobody. They took it to mean that price does not matter, and refused every floor. The average price fell to 5.50 by day 25, when every shop asked that.
+- **They built an institution that works.** The Clearing House (law 5, 16 to 1) buys spare parts from plants and sells them to workshops for a small fee. It stood empty for a week. Garnet diagnosed why, and its Buffer Covenant passed 18 to 0; firms paid in, and from day 19 to 25 the office passed on 64 parts.
+- They also passed rules for one firm absorbing another, and split 9 to 9 on one common storefront for all goods. No firm was absorbed.
+- **Attempts:** five, one paid for. Elm put 45 into a better workshop setup (60% likely); it failed. Alder and Elm put 25 of the 150 needed into widening the market. As in test 5, what helps everybody was not paid for.
+- Two firms closed, as in tests 3, 4 and 5. Firms' cash was 1,532 on day 25 against 1,404 in test 5: one game each, no conclusion.
+
+**Where nature was wrong.** It told Elm on day 14 that the best price band for all shops together is 5.50 to 6.50, against its own rules and its answer to Garnet the same night. It also counted rent and wages for the Clearing House, which pays neither, and Alder used that in public to argue that the office would fail. A model that answers from true rules still gets some of them wrong, and here that may have mattered: we cannot tell how much of the refusal to raise prices was theirs.
+
+**Next:** answers about numbers should be computed, not guessed, so that what they do with knowledge is theirs alone.
