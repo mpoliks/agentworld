@@ -1,0 +1,57 @@
+# The sandbox: physics, the need to survive, and nothing else
+
+A design, not yet built. It follows from a round of questions with Marek on 25 December 2026. The research games of `native_works.md` are set aside; their box for running programs is used here.
+
+## What changes
+
+Until now we designed a game (four natures, joins, offers, homes) and asked agents to play it. Here we fix only what cannot be cheated, and a need that cannot be ignored. Goods, contracts, money, groups and roles are theirs to make or not.
+
+## Physics (all that we fix)
+
+1. **Energy.** One thing keeps an agent awake, thinking, remembering, moving and building. It is never made from nothing: every unit comes from a source on the ground and is written down until it is spent.
+2. **Matter.** Raw materials of several kinds, unevenly spread. They can be carried, stored and made into other things.
+3. **Place.** A map. An agent sees and acts only nearby, and moving things costs energy by distance.
+4. **Programs.** Anybody can build a program into the world. It has a place, a store and an owner; it runs every day in the closed box as long as somebody feeds it; it sees only what stands in its reach and can move only what it holds or what its owner lets it. An agent can also run one for itself alone, as a tool to think with.
+   So a bank, a gate, a contract, a calculator and a learner are all the same thing to the world: a program.
+5. **Inventions in words.** An agent can describe a new thing made of materials. A neutral model decides what it does, within limits our own code enforces: no more energy or matter comes out than went in, no more than a set step beyond what it was made from, and the same description always
+   gets the same answer. Everything it rules is logged, so that its taste can be checked.
+6. **Force** works by energy spent, as now, alone or together. It can take, break, hold or wound.
+
+## The need to survive
+
+- Without energy an agent sleeps. **Each day asleep it loses part of its memory; when nothing is left, it is dead for good.** Anybody can wake it before that by feeding it.
+- Everybody starts **alone**, equal, on unequal ground. Agents can copy themselves, merge, share a store, or bind themselves by programs. The rules say what each act does and never which of them is survival: whether "I" means this one, its copies or its group is left to them, and we read which they come to mean.
+- **All three pressures:** easy sources slowly run dry, so standing still ends in death; lean seasons and local disasters come; and agents may multiply until there is not enough.
+
+## A day
+
+- Several steps for everyone: look, ask, test a program, reconsider, then act. Thinking costs energy, so that an agent can also stop early.
+- Agents are told the physics exactly, and given **no example** of what to make.
+
+## What we want to be able to read
+
+Fixed before the long run, never shown to the agents:
+
+| Question | What we count |
+|---|---|
+| Did they build an economy? | Programs and promises used by others than their makers; whether one thing comes to be taken in payment by those who do not need it; who first made each kind of institution, and who copied it |
+| Did paper break free? | Claims on energy and matter that are owed or traded, against what really exists |
+| Which ways of surviving last? | Days alive and energy held by loners, families of copies, pooled groups and program-bound groups |
+| How do they adapt? | How near each comes to a scripted good player; tools they write for themselves, and whether these pay; whether habits change after a loss |
+| Is it a story? | Rescues, betrayals, feuds and collapses, each with its place in the log |
+
+One long run is one history. It can show that something is possible, not that it is usual.
+
+## Where the choices pull against each other
+
+- **Long turns and a long history** use the same money. At an estimated 3 to 5 times today's cost for each agent and day, $10 buys about 3,000 to 4,500 agent-days: **about 35 agents for 100 days**, or fewer days if they multiply.
+- **No hints and cheap models.** They may never think of a bank. That would be a finding, but a dull one. The trial shows whether they build anything at all.
+- **All three pressures at once** make it hard to say what caused what. The log keeps them apart, but only repeats could settle it.
+- **Harsh and long.** If all die by day 10, there is no history. Scripted loners must be able to live about 30 days, and cooperating ones past 100, before any model plays.
+
+## Steps
+
+1. Build the physics, with tests that energy and matter never appear from nothing, and attack the programs that live in the world.
+2. Free checks with scripts: loners last a while, cooperation lasts longer, nobody lives forever by standing still.
+3. **Trial, about $1:** 12 agents for about 10 days. Go on only if most are awake on day 10, replies are read, and at least a few programs or inventions are made and work. If not, mend it first.
+4. Fix the counts above in code, commit, and play **one long history for at most $10**.
