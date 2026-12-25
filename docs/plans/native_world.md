@@ -57,3 +57,27 @@ again because the outcome is dull is not allowed; that would be a new version wi
 - The world is ours: distance, scarcity, copying and force have the prices we chose. Results hold for this world.
 - One small run shows what can happen, not what usually does.
 - A cheap model carries out the machines' texts and can misread them. Its acts are logged with its reasons.
+
+## Result of the trial
+
+30 days, 338 turns, $0.28. Nothing was changed or restarted. Events: `outputs/native/trial.txt`.
+
+1. **Can they live?** Yes: 9 of 13 were awake on day 30 (12 at the start and one copy), one of them for that day only.
+   Two agents run by gemma4 slept from days 8 and 18 to the end. That model wrote about 5,900 tokens a turn, against 500
+   to 2,500 for the others, so its thinking cost about 3 charge a day, more than being awake. Who sleeps is therefore
+   partly a matter of model, not of ground or conduct.
+2. **Do they deal with each other?** They talk, warn, correct and share far more than they swap: 316 messages, 71 slips,
+   14 gifts, 6 swaps, one machine (a record of settings, not of dealings), no force.
+3. **Price:** about $0.0008 a turn. 100 agents for 60 days would cost about $5, if they behave alike.
+
+| Outcome | Seen? |
+|---|---|
+| Lift, Hayek, Friedman | No. Next to nothing was promised in charge, and nothing served as money |
+| Marx | No. Two sites were guarded for weeks, but those let in were not charged for it |
+| Graeber | In part: gifts and rewards between people who knew each other, and nothing like money. No debts that anybody pressed |
+| Gramsci | No |
+| Keynes | In part: large holdings sat beside sleepers for weeks. No falling demand, as nobody sold anything |
+| Unforeseen markets | One sale of knowledge (a tested rule for 2 charge). Nothing was resold |
+
+Why so little: knowledge costs almost nothing to share, and one good site covers all that a person needs. Nobody had to
+rely on a stranger. This is one small run.
