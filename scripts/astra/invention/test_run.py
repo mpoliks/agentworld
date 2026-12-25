@@ -31,3 +31,59 @@ def test_schedule():
     score, v = play(pop, scene, "individual")
     assert np.allclose(score.sum(axis=1) / 50 / 48, v[:, 0])
     assert np.array_equal(pop, update(pop, score, mutations(streams), "frozen"))
+
+
+def test_scalar():
+    from .run import CUTS, LIMITS
+
+    rng = np.random.default_rng(923001)
+    pop = rng.integers(0, LIMITS, (1, 24, 5))
+    scene = tape([rng], 24)
+    people, turns, draws = [v[0] for v in scene]
+    for cut in CUTS:
+        earnings = np.zeros(24)
+        for group, order, draw in zip(people, turns, draws, strict=True):
+            cells = {}
+            produced = False
+            for actor, success in zip(order, draw, strict=True):
+                who = group[actor]
+                src, act, dst, out, enable = pop[0, who]
+                bit, by = cells.get(who + 10 if src == 1 else src, (0, None))
+                cells.pop(2, None)
+                if (
+                    cut == "all"
+                    or (cut == "foreign" and by != who)
+                    or (cut == "both" and src > 1)
+                    or (cut == "board" and src == 3)
+                    or (cut == "inbox" and src == 2)
+                ):
+                    bit = 0
+                if src:
+                    earnings[who] -= 1
+                delivered = int(success and (act & (1 << bit)) > 0)
+                if delivered:
+                    earnings[who] -= 50
+                    produced = True
+                index = 2 * bit + delivered
+                if dst and enable & (1 << index):
+                    cells[who + 10 if dst == 1 else dst] = (int(bool(out & (1 << index))), who)
+                    earnings[who] -= 1
+            if produced:
+                earnings[group] += 100
+        assert np.array_equal(play(pop, scene, "individual", cut)[0][0], earnings)
+
+
+def test_markers():
+    from itertools import product
+
+    from .trace import marker
+
+    for out, enable in product(range(16), repeat=2):
+
+        def step(old, delivered, out=out, enable=enable):
+            mask = 1 << (old * 2 + delivered)
+            return int(bool(out & mask)) if enable & mask else old
+
+        assert marker(np.array([3, 1, 3, out, enable])) == (
+            step(0, 0) == 0 and step(0, 1) == 1 and step(1, 0) == 1
+        )
