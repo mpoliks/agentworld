@@ -5,10 +5,9 @@ see only what is around them. Members do not speak to each other; they leave mar
 The same bodies can instead be steered by one mind (scripts/swarm/native/hive_run.py), as a comparison."""
 
 import math
-import random
 from collections import Counter, defaultdict
 
-from scripts.swarm.native.harsh import AIMS, Harsh  # noqa: F401
+from scripts.swarm.native.harsh import Harsh
 from scripts.swarm.native.things import (
     CELL,
     CELL_COST,
@@ -339,16 +338,21 @@ class Hive(Harsh):
         p = self.people[name]
         return self.whole_view(p.swarm) + "\n\n" + self.own_view(p)
 
-    def rules(self):
+    def rules(self, one_mind=False):
         base = Harsh.rules(self)
         a, b = base.index("- Force is strength"), base.index("- Everybody within")
         force = base[a:b].replace("against a person or machine at", "against somebody of another swarm at").replace("; a machine is destroyed with all it holds by 5.00 or more", "").replace(
             "tears 200 characters for each 1.00 out of a person's memory", "tears lines out of the memory of their swarm, about 200 characters for each 1.00").replace(
             "with 20.00 or more in one night beyond the guard, a person is no more, for good, and what they held passes to those who did it", f"with {coin(END)} or more in one night beyond the guard, a member is no more, for good").replace(
             "pass to you", "pass from their swarm to yours").replace("You can take what they hold.", "You can take from what their swarm holds.").replace("a person is in", "a member is in").replace("has on a person", "has on a member")  # fmt: skip
-        return f"""You are one small member of a swarm. The swarm is what lives: all its members share one store of things and one memory. There are other swarms in this world, as real as yours. Nobody runs this world and nobody will tell you what it is for.
+        who = """You are one small member of a swarm. The swarm is what lives: all its members share one store of things and one memory. There are other swarms in this world, as real as yours. Nobody runs this world and nobody will tell you what it is for.
 
-Your swarm wants to go on: to stay awake, to keep what it remembers, and to make of its life whatever it comes to value. No member leads and none has a set task, unless you all come to it yourselves. Nothing you can do within these facts is forbidden, and nothing is expected of you.
+Your swarm wants to go on: to stay awake, to keep what it remembers, and to make of its life whatever it comes to value. No member leads and none has a set task, unless you all come to it yourselves. Nothing you can do within these facts is forbidden, and nothing is expected of you."""
+        if one_mind:
+            who = """You are the one mind of a swarm. The swarm is what lives: it has many small members, one store of things and one memory. The members have no will of their own; you see through all of them and decide what each does. There are other swarms in this world, as real as yours. Nobody runs this world and nobody will tell you what it is for.
+
+You want to go on: to stay awake, to keep what you remember, and to make of your life whatever you come to value. Nothing you can do within these facts is forbidden, and nothing is expected of you."""
+        return f"""{who}
 
 WHAT A SWARM LIVES ON
 - Everything uses up things from the store. Each thing has a strength and one of four natures, and each nature serves one need: amber to wake, blue to think, chalk to keep memory, dun to reach (speaking, marking, going, sending). For the other three needs a thing gives only a fifth of its strength. The weakest thing of the right nature is used first.
@@ -408,4 +412,3 @@ if __name__ == "__main__":
                 if w.day in (11, 21, 31):
                     out.append(f"{plan} day {w.day - 1}: {[sum(p.awake for p in w.body(s)) for s in w.swarms.values()]}")
         print(seed, "; ".join(out))
-    random.seed()

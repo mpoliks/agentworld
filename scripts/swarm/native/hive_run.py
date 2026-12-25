@@ -1,0 +1,142 @@
+"""Runs the world of swarms on hosted models. Plan: docs/plans/native_hive.md
+
+python -m scripts.swarm.native.hive_run --run --spend-approved            # both games: "hive-many" and "hive-one"
+python -m scripts.swarm.native.hive_run --run --only hive-many --days 3 --spend-approved
+python -m scripts.swarm.native.hive_run --digest hive-many
+"""
+
+import argparse
+import json
+import pickle
+import subprocess
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+
+from scripts.paired_pilot import write_json
+from scripts.swarm.firms import costly_run as cr
+from scripts.swarm.firms import hosted
+from scripts.swarm.native.harsh import AIMS
+from scripts.swarm.native.hive import Hive, coin
+from scripts.swarm.native.run import OUT, ROOT, I, N, T, digest, many, thing
+
+SOURCES = ("docs/plans/native_hive.md", "scripts/swarm/native", "scripts/swarm/firms")
+MODEL, USUAL, CAP = "inkling2mini", 600, 1.5  # dollars for both games together, in a ledger of their own
+GAMES = ("hive-many", "hive-one")
+STUFF = many(thing(what=T, units=N))
+ACTS = {
+    "work": I, "move": T, "compose": many(thing(a=T, b=T, units=N, name=T)), "marks": many(T), "note": T, "remember": many(T), "strike_out": many(T), "say": T, "offers": many(thing(to=T, give=STUFF, want=STUFF, times=I, note=T)), "answers": many(I),
+    "give": many(thing(to=T, things=STUFF)), "slips": many(thing(text=T, units=N)), "guard": many(thing(where=T, strength=N, allow=many(T))), "force": many(thing(against=T, aim={"type": "string", "enum": list(AIMS)}, spend=N)),
+    "take": many(thing(**{"from": T, "things": STUFF})), "let_go": many(T), "open": many(T), "make_cells": I, "grow": I, "leave": T,
+}  # fmt: skip
+SAY = thing(**ACTS)
+ORDERS = thing(orders=many({"type": "object", "properties": {"member": T, **ACTS}, "required": ["member"], "additionalProperties": False}))
+HOW = """
+
+HOW YOU ANSWER
+One JSON object. Leave what you do not use empty: "", 0 or []. Things happen in this order: note, memory, slips, say, marks, answers, give, offers, letting go, taking, guard, force (what it does is settled at night), cells, growing, leaving, opening, compose, work, move.
+- "work": 1 for a shift at the site where you stand, else 0. "compose": joins "units" of "a" with as many of "b"; "name" is what the new thing shall be called if nobody made it before. One piece of work a day, either way.
+- "move": where to go after everything else, like "3 5".
+- "marks": what to leave written where you stand. "note": your note to yourself; "" keeps the old one.
+- "remember": lines to add to the swarm's memory, up to 160 characters each. "strike_out": lines to remove from it, word for word.
+- "say": to members of other swarms in earshot.
+- Lists of things are like [{"what": "amber", "units": 2.5}, {"what": "slip 4", "units": 10}].
+- "offers": "to" is "anyone" or a member of another swarm; "answers": the numbers of offers you take. "give": hands things over for nothing in return.
+- "guard": "where" is "self", "site" or a member's name; "allow" lists other swarms that may work the site.
+- "force": "against" is a name, "self" (only to free yourself) or "site"; "aim" is one of the words above. "take": from the swarm of somebody you hold. "let_go": names.
+- "open": names of things to take 1.00 of apart. "make_cells": 1 for a new cell. "grow": 1 for a new member.
+- "leave": "" to stay, "alone" to be a swarm of your own, or the name of the swarm to join."""
+HOW_ONE = HOW.replace('One JSON object. Leave what you do not use empty: "", 0 or [].', 'One JSON object with "orders": one entry for each member that shall do something, with its full name in "member" and only the fields you need. "You" below is that member.')
+
+
+def ask_one(ask, w, system, user, schema, who):
+    got = ask({"json_schema": schema, "seed": f"{w.seed}:{w.day}:{who}", "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+    try:
+        said = json.loads(got["content"])
+        return (said if isinstance(said, dict) else None), got
+    except ValueError:
+        return None, got
+
+
+def play(w, ask, days, one_mind, save=lambda: None, workers=48):
+    rules = w.rules(one_mind) + (HOW_ONE if one_mind else HOW)
+    while w.day <= days and w.awake():
+        said, used = {}, Counter()
+        if one_mind:
+            jobs = {s.name: [p for p in w.body(s) if p.awake] for s in w.alive()}
+            jobs = {n: b for n, b in jobs.items() if b}
+            views = {n: w.whole_view(w.swarms[n]) + f"\n\nWHAT YOUR {len(b)} MEMBERS THAT ARE AWAKE SEE\n\n" + "\n\n".join(w.own_view(p) for p in b) for n, b in jobs.items()}
+        else:
+            views = {p.name: w.view(p.name) for p in w.awake()}
+        with ThreadPoolExecutor(workers) as pool:
+            got = dict(zip(views, pool.map(lambda n, v=views, d=w.day: ask_one(ask, w, rules, v[n], ORDERS if one_mind else SAY, n), views), strict=True))
+        for n, (x, reply) in got.items():
+            tokens = reply.get("tokens") or 0
+            if x is None:
+                w.note("unreadable", by=n, finish=reply.get("finish"))
+            if one_mind:
+                rows = x.get("orders") if x else []
+                rows = {str(r.get("member")): r for r in rows if isinstance(r, dict)} if isinstance(rows, list) else {}
+                for p in jobs[n]:
+                    said[p.name] = {k: v for k, v in rows.get(p.name, {}).items() if k != "member"}
+            else:
+                said[n], used[n] = x or {}, tokens
+            w.note("tokens", by=n, tokens=tokens)
+        order = list(said)
+        w.rng.shuffle(order)
+        for n in order:
+            # one mind is charged as if each member thought as long as is usual, so that both pay alike in the world
+            w.act(n, said[n], 1.0 if one_mind else used[n] / USUAL)
+        w.end_day()
+        save()
+
+
+def state(w):
+    return {"seed": w.seed, "size": w.size, "day": w.day, "log": w.log, "slips": w.slips, "types": w.types, "sites": {s.n: [s.at, s.kind, s.rich, s.slots] for s in w.sites.values()},
+            "law": [[*k, *v] for k, v in w.law.items()], "lines": {s.name: s.lines for s in w.swarms.values()}, "notes": {p.name: p.note for p in w.people.values()}}  # fmt: skip
+
+
+def game(name, ledger, days, seed):
+    folder, w = OUT / name, Hive(seed)
+    (folder / "days").mkdir(parents=True, exist_ok=True)
+    ask = cr.Talker(MODEL, ledger, folder / MODEL)
+
+    def save():
+        write_json(folder / "game.json", {"name": name, "days": days, "model": MODEL, **state(w)})
+        (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
+        n = Counter(r["kind"] for r in w.log)
+        bodies = ", ".join(f"{s.name} {sum(p.awake for p in w.body(s))}/{len(w.body(s))} with {coin(round(w.power(s)))}" for s in w.alive()[:6])
+        print(f"{time.strftime('%T')} {name} day {w.day - 1}: {bodies}; {len(w.alive())} swarms, {n['mark']} marks, {n['talk']} said, {n['trade']} trades, {n['gift']} gifts, {len(w.types) - 4} things known, "
+              f"deepest {max(k['level'] for k in w.types.values())}, {n['force']} force, {n['ended']} ended, {n['left']} left, {n['born']} born, {n['refused']} refused, {n['unreadable']} unread; ${ledger.total():.2f}", flush=True)  # fmt: skip
+
+    play(w, ask, days, name.startswith("hive-one"), save)
+    print(f"GAME DONE {name}", flush=True)
+    return {"done": True}
+
+
+KINDS = ("memory", "struck out", "talk", "offer", "trade", "gift", "slip", "composed", "guard", "force", "ended", "held", "freed", "torn", "taken", "left", "born", "wrecked", "ground fails")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--digest")
+    parser.add_argument("--only", choices=GAMES)
+    parser.add_argument("--days", type=int, default=30)
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--spend-approved", action="store_true")
+    a = parser.parse_args()
+    if a.digest:
+        print(digest(json.loads((OUT / a.digest / "game.json").read_text()), KINDS))
+    elif a.run:
+        if not a.spend_approved:
+            raise SystemExit("This spends money: add --spend-approved")
+        if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
+            raise SystemExit("Commit the plan and code first")
+        with hosted.alone(OUT / "hive"):
+            ledger = hosted.Ledger(OUT / "hive" / "ledger.jsonl", CAP)
+            print(hosted.each([a.only] if a.only else list(GAMES), lambda n: game(n, ledger, a.days, a.seed)), flush=True)
+
+
+if __name__ == "__main__":
+    main()
