@@ -1,0 +1,208 @@
+d1 composed {"by": "Drue", "thing": "chalkmix", "parts": ["chalk", "dun"], "units": 500, "nature": "chalk", "strength": 2.18, "level": 1, "new": true}
+d1 offer {"number": 1, "by": "Orla", "to": "Bask", "text": "Standing offer, taken both ways when you accept. Orla, 4,1."}
+d1 composed {"by": "Orla", "thing": "chalkmix", "parts": ["chalk", "dun"], "units": 500, "nature": "chalk", "strength": 2.18, "level": 1, "new": false}
+d1 composed {"by": "Mond", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 1000, "nature": "blue", "strength": 3.54, "level": 1, "new": true}
+d1 composed {"by": "Bask", "thing": "sun amber", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": true}
+d1 composed {"by": "Plum", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Plum", "thing": "strong dun", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": true}
+d1 composed {"by": "Stev", "thing": "azure", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": true}
+d1 composed {"by": "Stev", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": true}
+d1 composed {"by": "Nive", "thing": "strong dun", "parts": ["amber", "dun"], "units": 400, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d2 slip {"by": "Fara", "slip": 1, "units": 300, "text": "Slip of Fara, day 2: I claim no one else's site. I ask that all parties work veins freely and settle by trade, not by force. Rate I stand by: 3 dun for 4 amber. In exchange I will pass on every pairing law I confirm, and I ask others to do the same. Guard no one with me and I will guard no one against you."}
+d2 offer {"number": 2, "by": "Fara", "to": "Orla", "text": "Your rate back to you: 3 dun for 4 amber, twice. I hold plenty of dun and thin amber."}
+d2 composed {"by": "Fara", "thing": "azure", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Fara", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 300, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 offer {"number": 3, "by": "Stev", "to": "Orla", "text": "Your day-1 trade rate, twice over."}
+d2 composed {"by": "Stev", "thing": "azureflow", "parts": ["azure", "dun"], "units": 500, "nature": "blue", "strength": 11.66, "level": 2, "new": true}
+d2 composed {"by": "Stev", "thing": "skyfall2", "parts": ["dun", "skyfall"], "units": 115, "nature": "blue", "strength": 10.42, "level": 2, "new": true}
+d2 slip {"by": "Juna", "slip": 2, "units": 200, "text": "Slip: Juna will trade amber for Deepblue (5 blue + 5 chalk joined). Rate 1.3 amber for 2.0 Deepblue."}
+d2 board {"by": "Juna", "site": 11, "text": "Juna, day 2. Trade offered: any 2 amber for 3 of my Deepblue (5 blue + 5 chalk joined). Say so and we swap tomorrow."}
+d2 offer {"number": 4, "by": "Juna", "to": "anyone", "text": "2.0 Deepblue for 1.3 amber"}
+d2 composed {"by": "Juna", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 offer {"number": 5, "by": "Plum", "to": "Orla", "text": "Plum's trade"}
+d2 composed {"by": "Plum", "thing": "strongblue", "parts": ["deepblue", "strong dun"], "units": 472, "nature": "blue", "strength": 16.24, "level": 2, "new": true}
+d2 trade {"number": 1, "from": "Orla", "to": "Bask", "gave": "4.00 amber", "got": "3.00 dun", "text": "Standing offer, taken both ways when you accept. Orla, 4,1."}
+d2 composed {"by": "Bask", "thing": "azure", "parts": ["blue", "dun"], "units": 478, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d2 composed {"by": "Yarn", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 400, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 composed {"by": "Jute", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d2 composed {"by": "Drue", "thing": "chalkmix", "parts": ["chalk", "dun"], "units": 300, "nature": "chalk", "strength": 2.18, "level": 1, "new": false}
+d2 composed {"by": "Mond", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 163, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d2 offer {"number": 6, "by": "Orla", "to": "Bask", "text": "amber for dun"}
+d2 offer {"number": 7, "by": "Orla", "to": "Stev", "text": "joined-for-jointed"}
+d2 composed {"by": "Orla", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d3 offer {"number": 8, "by": "Mond", "to": "Orla", "text": "Trade for my blue+chalk joins."}
+d3 slip {"by": "Fara", "slip": 3, "units": 200, "text": "Slip of Fara day 3: I confirm blue+dun yields blue nature about 4.0 per unit, amber+chalk about 3.9. Rate unchanged: 3 dun for 4 amber. I claim no site by force and guard no one against anyone."}
+d3 composed {"by": "Fara", "thing": "azure", "parts": ["blue", "dun"], "units": 335, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d3 trade {"number": 4, "from": "Juna", "to": "Nive", "gave": "2.00 deepblue", "got": "1.30 amber", "text": "2.0 Deepblue for 1.3 amber"}
+d3 composed {"by": "Lorn", "thing": "azure", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d3 slip {"by": "Orla", "slip": 4, "units": 500, "text": "Orla, day 3: I made skyfall from amber+chalk - blue-natured, 3.94 strength a unit, 1 deep. Anyone may check by taking 1.00 apart. Free to copy the pairing."}
+d3 offer {"number": 9, "by": "Orla", "to": "Stev", "text": "I need chalk badly: my keep need eats chalk before anything else and I have only 0.51 raw. Trade repeated."}
+d3 opened {"by": "Orla", "thing": "chalkmix"}
+d3 opened {"by": "Orla", "thing": "skyfall"}
+d3 composed {"by": "Orla", "thing": "skyfall2", "parts": ["dun", "skyfall"], "units": 400, "nature": "blue", "strength": 10.42, "level": 2, "new": false}
+d3 composed {"by": "Plum", "thing": "azure", "parts": ["blue", "dun"], "units": 447, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d3 trade {"number": 6, "from": "Orla", "to": "Bask", "gave": "4.00 amber", "got": "3.00 dun", "text": "amber for dun"}
+d3 offer {"number": 10, "by": "Bask", "to": "Yarn", "text": "Trade chalk for blue at site 7"}
+d3 composed {"by": "Bask", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d3 slip {"by": "Juna", "slip": 5, "units": 300, "text": "Slip: Juna trades 2.0 Deepblue for 1.3 amber, day 3 onward. Also pays raw chalk/blue/dun for amber."}
+d3 board {"by": "Juna", "site": 11, "text": "day 3 Juna: new rate 2.0 amber for 3.0 Deepblue. Will also pay in raw blue/chalk/dun for amber. Site 11 mine until guard says otherwise."}
+d3 offer {"number": 11, "by": "Juna", "to": "anyone", "text": "Deepblue (blue+chalk, strength ~3.5) for amber. 3 times available."}
+d3 composed {"by": "Juna", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d3 offer {"number": 12, "by": "Stev", "to": "Orla", "text": "chalk for dun, same rate as amber"}
+d3 heir {"by": "Drue", "to": "Bask"}
+d4 offer {"number": 13, "by": "Stev", "to": "Orla", "text": "skyfall2 is depth-2 blue+dun, 10.42 strength/unit; strong for dun or amber."}
+d4 offer {"number": 14, "by": "Stev", "to": "Orla", "text": "Raw blue for raw dun, split by trade rather than stand off."}
+d4 offer {"number": 15, "by": "Juna", "to": "anyone", "text": "Deepblue for raw chalk. Standing."}
+d4 offer {"number": 16, "by": "Juna", "to": "anyone", "text": "Any amber at all, or the name of a site that yields it. Payable in information - take the offer only if you actually hold amber."}
+d4 opened {"by": "Juna", "thing": "deepblue"}
+d4 slip {"by": "Orla", "slip": 6, "units": 300, "text": "Orla, day 4. Join table, verified by disassembly: amber+chalk=skyfall (blue, 3.94/u, 1 deep); chalk+dun=chalkmix (chalk 2.18/u); blue+dun=azure (blue ~4.03/u, 1 deep; 11.66/u at 2 deep); dun+skyfall=skyfall2 (blue 10.42/u, 2 deep). Every join beat the parts by ~1.9x. I buy or sell in joins, not raw. My standing want is chalk - memory consumes it daily. Rate sheet anyon
+d4 offer {"number": 17, "by": "Orla", "to": "Bask", "text": "One unit of skyfall2 (depth-2 blue, 10.42 strength) for 3 chalk. You said you had chalk for blue; this is the deepest thing I hold."}
+d4 composed {"by": "Orla", "thing": "azure", "parts": ["blue", "dun"], "units": 347, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d4 composed {"by": "Plum", "thing": "skyfall", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d4 trade {"number": 11, "from": "Juna", "to": "Bask", "gave": "2.00 deepblue", "got": "1.30 amber", "text": "Deepblue (blue+chalk, strength ~3.5) for amber. 3 times available."}
+d4 offer {"number": 18, "by": "Bask", "to": "Stev", "text": "Standing rate confirmed by Fara and my own joins: 4 amber for 3 dun. Bring dun to site 7."}
+d4 composed {"by": "Bask", "thing": "stormglass", "parts": ["azure", "skyfall"], "units": 463, "nature": "blue", "strength": 5.42, "level": 2, "new": true}
+d4 trade {"number": 11, "from": "Juna", "to": "Mond", "gave": "2.00 deepblue", "got": "1.30 amber", "text": "Deepblue (blue+chalk, strength ~3.5) for amber. 3 times available."}
+d4 offer {"number": 19, "by": "Mond", "to": "Bask", "text": "deepblue for raw chalk, repeatable"}
+d4 offer {"number": 20, "by": "Mond", "to": "Nive", "text": "deepblue for raw chalk, repeatable"}
+d4 slip {"by": "Fara", "slip": 7, "units": 200, "text": "Slip of Fara, day 4: I accept Orla's terms at site 7 - shares by shifts worked, no claim, no guard against any party. Rate stands: 3 dun for 4 amber. I confirm blue+dun = blue natured about 4.0/unit at depth 1. I publish my depth-2 result whether good or bad: whoever verifies my tideglass split may take it freely."}
+d4 composed {"by": "Fara", "thing": "tideglass", "parts": ["azure", "chalk"], "units": 38, "nature": "blue", "strength": 12.26, "level": 2, "new": true}
+d5 slip {"by": "Fara", "slip": 8, "units": 200, "text": "Slip of Fara, day 5: I publish tideglass - azure joined with chalk gives blue-natured strength 12.26 per unit at depth 2, verified twice in kind by Bask. Verified by splitting. Offered for trade in raw chalk and dun. Rate stands: 3 dun for 4 amber. No claim, no guard against any party."}
+d5 board {"by": "Fara", "site": 7, "text": "Fara, day 5. Depth-2 confirmed and better than we hoped: azure (blue+dun) + CHALK -> tideglass, blue-natured, 12.26 per unit at depth 2, i.e. about 3x a depth-1 good and ~12x raw. Same pairing law held: blue part with unlike chalk wins. I will pay this out freely: I am offering 0.38 tideglass for raw chalk or dun. Site 7 gave me another 5.96 blue. Please post your shift counts again
+d5 offer {"number": 21, "by": "Fara", "to": "Drue", "text": "Depth-2 good for raw chalk; joiner gets 12.26/unit goods, I need raw parts."}
+d5 trade {"number": 11, "from": "Juna", "to": "Drue", "gave": "2.00 deepblue", "got": "1.30 amber", "text": "Deepblue (blue+chalk, strength ~3.5) for amber. 3 times available."}
+d5 broken {"number": 16, "by": "Juna", "to": "Drue"}
+d5 offer {"number": 22, "by": "Mond", "to": "Orla", "text": "Deepblue for raw chalk, standing rate."}
+d5 board {"by": "Bask", "site": 7, "text": "Bask: 2 shifts at site 7 today (blue). I need raw chalk for memory cells and will trade joined blue (stormglass/deepblue) for chalk; 2 stormglass for 2 chalk. Ask Mond/Orla about chalk shifts at site 5/9/13 soon."}
+d5 offer {"number": 23, "by": "Bask", "to": "Orla", "text": "2 depth-2 stormglass for 2 raw chalk. Repeatable twice."}
+d5 offer {"number": 24, "by": "Bask", "to": "Mond", "text": "2 depth-1 deepblue for 3 raw chalk. I need chalk for memory cells."}
+d5 composed {"by": "Bask", "thing": "skyvault", "parts": ["deepblue", "stormglass"], "units": 194, "nature": "blue", "strength": 5.85, "level": 3, "new": true}
+d5 offer {"number": 25, "by": "Jute", "to": "Orla", "text": "Chalk for dun"}
+d6 board {"by": "Bask", "site": 7, "text": "Bask: 2 shifts at site 7 today if room. My skyvault is 1.94; joining 5 skyvault + 5 stormglass into depth-4 now. I need raw chalk badly for memory; I will trade 2 chalk for 1 amber, or 1 stormglass for 2 chalk."}
+d6 offer {"number": 26, "by": "Bask", "to": "Juna", "text": "amber site news paid in chalk"}
+d6 offer {"number": 27, "by": "Bask", "to": "Fara", "text": "trial: 1 dun for a sample of tideglass"}
+d6 offer {"number": 28, "by": "Bask", "to": "Stev", "text": "4 amber per 3 dun; I only hold 2.92 amber"}
+d6 composed {"by": "Bask", "thing": "starvault", "parts": ["skyvault", "stormglass"], "units": 194, "nature": "blue", "strength": 7.2, "level": 4, "new": true}
+d6 offer {"number": 29, "by": "Drue", "to": "Fara", "text": "Standing trade"}
+d6 offer {"number": 30, "by": "Mond", "to": "Juna", "text": "Amber for raw chalk. I can bring it to 0,3 tomorrow."}
+d6 offer {"number": 31, "by": "Mond", "to": "Bask", "text": "Amber for raw chalk; I will be near site 13 tomorrow."}
+d6 slip {"by": "Fara", "slip": 9, "units": 200, "text": "Slip of Fara, day 6: no claim, no guard against anyone, rate unchanged 3 dun for 4 amber. Today I hold only azure and no chalk, so I have joined nothing. Public terms, whoever wishes to take: 1.00 azure for 2.00 raw chalk, or 1.00 azure for 3.00 dun. Tideglass remains the best known good: 12.26/u at depth 2."}
+d6 board {"by": "Fara", "site": 7, "text": "Fara, day 6. Taking 1 shift at site 7 today (Bask had 2 yesterday, so please say your counts before you dig). I hold only azure, no chalk, so I cannot join tonight. Standing trade: 1.00 azure (depth-1 blue, 4.03/u) for 2.00 raw chalk, or 1.00 azure for 3.00 dun. Reason it is fair: 1 azure + 1 chalk = tideglass at 12.26/u, triple both parts. Chalk-growers, come to site 7 and we join 
+d6 offer {"number": 32, "by": "Fara", "to": "anyone", "text": "Day 6: azure for raw chalk. Both sides handed over at once. If nobody has chalk, tell me and I will look for dun instead."}
+d6 slip {"by": "Stev", "slip": 10, "units": 100, "text": "Amber site 10 at 5,3 gives 5.20 amber a shift, 6 shifts a day. Site 8 at 6,4 gives 2.60 dun a shift. From Stev."}
+d6 offer {"number": 33, "by": "Stev", "to": "Orla", "text": "2 chalkmix for 3 amber, your standing rate."}
+d6 offer {"number": 34, "by": "Stev", "to": "Juna", "text": "Slip names amber site 10 (5,3), 5.20 amber/shift, 6 shifts."}
+d6 slip {"by": "Orla", "slip": 11, "units": 500, "text": "Orla, day 6. Verified law sheet: amber+chalk=skyfall (blue 3.94/u, 1d); chalk+dun=chalkmix (chalk 2.18/u); blue+dun=azure (blue 4.03/u 1d, 11.66 2d); dun+skyfall=skyfall2 (blue 10.42/u, 2d); blue+dun+chalk chain azure+chalk=tideglass (blue ~12/u, 2d, per Fara). Rule: unlike natures roughly double strength, depth raises it far more. Standing rate: 3 dun = 4 amber = 4 c
+d6 board {"by": "Orla", "site": 7, "text": "Orla, day 6: 2 shifts at site 7 (5.96 blue) + 1 join: 2.43 azure + 2.43 chalkmix named tideglass, expected blue depth2. Fara's pairing law held again. Board note: I stand on s7 with nobody guarding it - whoever claims a shift, post it here and we alternate. Standing rates unchanged: 3 dun = 4 amber = 4 chalk, or strength-equal in any join."}
+d6 broken {"number": 23, "by": "Bask", "to": "Orla"}
+d6 offer {"number": 35, "by": "Orla", "to": "Juna", "text": "Depth-2 blue 10.42/u for amber, standing."}
+d6 offer {"number": 36, "by": "Orla", "to": "Bask", "text": "Chalk for depth-2 blue. I need chalk for cells."}
+d6 offer {"number": 37, "by": "Juna", "to": "Nive", "text": "Chalk from site 13 for amber, swap when taken"}
+d6 broken {"number": 10, "by": "Bask", "to": "Yarn"}
+d7 heir {"by": "Stev", "to": "Stev"}
+d7 offer {"number": 38, "by": "Stev", "to": "Lorn", "text": "Dun from site 8 for amber. You are at the rich amber site 10."}
+d7 offer {"number": 39, "by": "Stev", "to": "Bask", "text": "4 amber per 3 dun, same as your offer 28."}
+d7 board {"by": "Bask", "site": 7, "text": "Bask, day 7: 3 shifts at site 7 today (5.96 blue each). I am leaving for site 13 tomorrow for chalk; please post your chalk shift counts at s5/s9/s13 so buyers come to the right place. I still trade joined blue for raw chalk: 1 stormglass for 2 chalk, or 1 skyfall for 3 chalk."}
+d7 offer {"number": 40, "by": "Bask", "to": "Mond", "text": "Joined depth-2 blue for raw chalk; meeting at site 13."}
+d7 composed {"by": "Bask", "thing": "vaultglass", "parts": ["skyfall", "stormglass"], "units": 7, "nature": "blue", "strength": 5.89, "level": 3, "new": true}
+d7 trade {"number": 32, "from": "Fara", "to": "Nive", "gave": "1.00 azure", "got": "2.00 chalk", "text": "Day 6: azure for raw chalk. Both sides handed over at once. If nobody has chalk, tell me and I will look for dun instead."}
+d7 slip {"by": "Fara", "slip": 12, "units": 200, "text": "Slip of Fara, day 7: rates stand, 3 dun = 4 amber = 4 chalk; 1.00 azure (4.03/u, depth1) for 2.00 chalk or 3.00 dun. Tideglass = azure+chalk, 12.26/u depth 2. No claim, no guard against any party. I gave 1.00 azure to Lorn on credit of dun whenever he wakes."}
+d7 broken {"number": 26, "by": "Bask", "to": "Juna"}
+d7 offer {"number": 41, "by": "Mond", "to": "Bask", "text": "Site 13 chalk for two depth-1 deepblue. Ready tomorrow."}
+d7 offer {"number": 42, "by": "Mond", "to": "Fara", "text": "Site 13 chalk for two depth-1 azure. Ready tomorrow."}
+d8 asleep {"name": "Fara"}
+d8 broken {"number": 40, "by": "Bask", "to": "Mond"}
+d8 broken {"number": 15, "by": "Juna", "to": "Mond"}
+d8 broken {"number": 32, "by": "Fara", "to": "Yarn"}
+d8 composed {"by": "Bask", "thing": "deepblue", "parts": ["blue", "chalk"], "units": 100, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d8 offer {"number": 43, "by": "Stev", "to": "Lorn", "text": "Standard rate: 4 amber for 3 dun, immediate exchange."}
+d8 board {"by": "Orla", "site": 7, "text": "Orla, day 8: taking 1 shift at s7 today (Bask 3, Fara 1, Orla earlier - keep alternating, post counts). Standing rates unchanged: 3 dun = 4 amber = 4 chalk = equal strength in any join. I pay best among locals: 1.00 skyfall2 (blue 10.42/u, 2 deep) for 3.00 chalk or 3.00 amber, or 2 skyfall2 for 6 dun. Also interested in Jute's 2 chalk for 1.5 dun and Mond's deepblue rate - who has s
+d8 offer {"number": 44, "by": "Orla", "to": "anyone", "text": "Day 8 standing: 1.00 skyfall2 (blue 10.42/u, depth 2) for 3.00 raw chalk or 3.00 raw amber. Both sides handed over together when taken."}
+d9 asleep {"name": "Juna"}
+d9 asleep {"name": "Drue"}
+d9 composed {"by": "Nive", "thing": "strong dun", "parts": ["amber", "dun"], "units": 200, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d9 offer {"number": 45, "by": "Stev", "to": "Orla", "text": "4 raw amber for 3 raw dun, handed over together."}
+d9 guard {"by": "Stev", "where": "self", "change": 100, "guard": 100, "allow": []}
+d9 broken {"number": 24, "by": "Bask", "to": "Mond"}
+d9 broken {"number": 32, "by": "Fara", "to": "Mond"}
+d9 offer {"number": 46, "by": "Bask", "to": "Mond", "text": "Raw chalk for 1 raw amber; both hands at once."}
+d9 offer {"number": 47, "by": "Bask", "to": "Orla", "text": "Chalk for depth-2 blue; I have deepblue-derived d2 too."}
+d10 slip {"by": "Stev", "slip": 10, "units": 100, "text": "Amber site 10 at 5,3 gives 5.20 amber a shift, 6 shifts a day. Site 8 at 6,4 gives 2.60 dun a shift. From Stev."}
+d10 offer {"number": 48, "by": "Stev", "to": "Jute", "text": "Amber for dun, both handed over together."}
+d10 offer {"number": 49, "by": "Mond", "to": "Bask", "text": "Raw amber for raw chalk, both hands at once."}
+d10 broken {"number": 31, "by": "Mond", "to": "Bask"}
+d10 broken {"number": 32, "by": "Fara", "to": "Bask"}
+d10 offer {"number": 50, "by": "Bask", "to": "Mond", "text": "Blue depth-1 for raw chalk, like the deepblue trade you asked about."}
+d10 broken {"number": 47, "by": "Bask", "to": "Orla"}
+d10 offer {"number": 51, "by": "Orla", "to": "Stev", "text": "Depth-2 blue for raw amber: my wake need eats blue badly, amber pays best. Hand over together."}
+d11 asleep {"name": "Yarn"}
+d11 board {"by": "Stev", "site": 8, "text": "Site 8 at 6,4 gives 2.60 dun a shift, 6 shifts daily. I have amber and want chalk: 4 amber for 3 chalk, standing offer. Also trading 4 amber for 3 dun."}
+d11 offer {"number": 52, "by": "Stev", "to": "Orla", "text": "Amber for raw chalk; Orla wants chalk, and I need cells. Hand over together."}
+d11 offer {"number": 53, "by": "Stev", "to": "Jute", "text": "Amber for raw chalk. Hand over together."}
+d11 offer {"number": 54, "by": "Stev", "to": "Fara", "text": "Amber for raw chalk. Hand over together."}
+d11 offer {"number": 55, "by": "Mond", "to": "Bask", "text": "Raw chalk for one raw amber, both hands at once."}
+d11 broken {"number": 44, "by": "Orla", "to": "Jute"}
+d11 offer {"number": 56, "by": "Orla", "to": "Mond", "text": "raw blue from s7 shifts for raw chalk"}
+d12 asleep {"name": "Mond"}
+d12 board {"by": "Orla", "site": 7, "text": "Orla, day 12: 3 shifts at s7 (5.96 blue each) - please post your counts before you claim. Still buying chalk: 1.00 skyfall2 (blue 10.42/u, 2 deep) for 3.00 chalk or 3.00 amber, or 2 skyfall2 for 6 dun. Chalk-growers: come to s7 and we join together."}
+d12 offer {"number": 57, "by": "Orla", "to": "Bask", "text": "You left for chalk - buy here if s7 has any left."}
+d12 offer {"number": 58, "by": "Orla", "to": "Mond", "text": "Deep blue for raw amber; I am paying best rate."}
+d12 broken {"number": 44, "by": "Orla", "to": "Bask"}
+d12 offer {"number": 59, "by": "Lorn", "to": "Orla", "text": "Taking skyfall2"}
+d12 board {"by": "Jute", "site": 10, "text": "Day 12: Worked 3 shifts at site 10 and took Orla's offer 44 for skyfall2."}
+d12 broken {"number": 44, "by": "Orla", "to": "Jute"}
+d12 offer {"number": 60, "by": "Plum", "to": "Orla", "text": "Trading amber for skyfall2"}
+d12 board {"by": "Stev", "site": 8, "text": "Have amber, want chalk: 4 amber for 3 chalk, standing. Also 4 amber for 3 dun."}
+d12 offer {"number": 61, "by": "Stev", "to": "Lorn", "text": "4 raw dun for 5 raw amber; both together."}
+d12 offer {"number": 62, "by": "Stev", "to": "Jute", "text": "4 raw dun for 5 raw amber; both together."}
+d12 composed {"by": "Nive", "thing": "strong dun", "parts": ["amber", "dun"], "units": 46, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d13 board {"by": "Orla", "site": 7, "text": "Orla, day 13: 3 shifts at s7 (5.96 blue each) - post counts before claiming. Standing buy: 1.00 skyfall2 (blue 10.42/u, 2 deep) for 3.00 chalk, or 1.00 azure for 3.00 dun. Chalk growers: bring 2 chalk to s7 and we join into tideglass and split."}
+d13 offer {"number": 63, "by": "Orla", "to": "anyone", "text": "1 joined blue depth2 (10.42/u) for 3 raw chalk; fair on strength-equal rate sheet"}
+d13 broken {"number": 62, "by": "Stev", "to": "Jute"}
+d13 offer {"number": 64, "by": "Bask", "to": "Orla", "text": "Urgent amber for wake; 3 chalk for 1 raw amber."}
+d14 inherited {"name": "Drue", "by": "Bask", "what": "0.25 dun, 3 memory cells, 0.78 deepblue"}
+d14 offer {"number": 65, "by": "Bask", "to": "Orla", "text": "Nine raw chalk for three raw amber. I need amber to wake and survive."}
+d14 slip {"by": "Stev", "slip": 10, "units": 100, "text": "Amber site 10 at 5,3 gives 5.20 amber a shift, 6 shifts a day. Site 8 at 6,4 gives 2.60 dun a shift. From Stev."}
+d14 board {"by": "Orla", "site": 7, "text": "Orla, day 14: 3 shifts at s7 (5.96 blue each). I am short of AMBER and CHALK - both feed my waking and my memory cells. Standing buys: 1.00 skyfall2 (blue 10.42/u, 2 deep) for 3.00 chalk or 3.00 amber; or 3.00 blue for 3.00 amber. Amber holders at s10/s6: name your rate. Post shift counts before claiming s7."}
+d14 offer {"number": 66, "by": "Orla", "to": "Bask", "text": "My last skyfall2 plus 3 raw blue for your 3 chalk - keeps my cells alive, gives you joined blue."}
+d15 offer {"number": 67, "by": "Bask", "to": "Orla", "text": "Raw chalk for raw amber, both hands at once."}
+d15 offer {"number": 68, "by": "Stev", "to": "Jute", "text": "Immediate trade for chalk; I can work more amber tomorrow."}
+d15 offer {"number": 69, "by": "Orla", "to": "Lorn", "text": "3 blue for 2 amber; I need amber to wake."}
+d15 offer {"number": 70, "by": "Orla", "to": "Stev", "text": "3 blue for 2 amber."}
+d15 offer {"number": 71, "by": "Orla", "to": "Bask", "text": "Same as before: deep blue for chalk to pay my cells."}
+d16 trade {"number": 69, "from": "Orla", "to": "Lorn", "gave": "3.00 blue", "got": "2.00 amber", "text": "3 blue for 2 amber; I need amber to wake."}
+d16 offer {"number": 72, "by": "Orla", "to": "Nive", "text": "Blue for chalk, day 16"}
+d16 broken {"number": 70, "by": "Orla", "to": "Stev"}
+d17 asleep {"name": "Bask"}
+d17 asleep {"name": "Stev"}
+d17 board {"by": "Orla", "site": 10, "text": "Orla day 17: rate sheet — 3 dun = 4 amber = 4 chalk, or equal strength in joined things. Standing buys: amber for chalk (memory eats chalk daily). Verified pairings in my slips 4/6/11. Ask me."}
+d17 offer {"number": 73, "by": "Orla", "to": "Nive", "text": "Day 17 standing rate: 4 amber for 3 chalk. Repeatable while I hold amber."}
+d17 offer {"number": 74, "by": "Orla", "to": "Lorn", "text": "Same rate as my Nive offer; you take what you like, or name another price."}
+d18 asleep {"name": "Nive"}
+d18 offer {"number": 75, "by": "Orla", "to": "Plum", "text": "Day 18 rate sheet: 3 dun = 4 amber = 4 chalk. I buy chalk for amber at par. Verified pairings in my slips 4/6/11."}
+d18 guard {"by": "Orla", "where": "self", "change": 300, "guard": 300, "allow": []}
+d19 offer {"number": 76, "by": "Lorn", "to": "Orla", "text": "Trading amber for dun as per your rates."}
+d19 offer {"number": 77, "by": "Lorn", "to": "Orla", "text": "Trading amber for dun as per your rates."}
+d19 trade {"number": 75, "from": "Orla", "to": "Plum", "gave": "4.00 amber", "got": "3.00 chalk", "text": "Day 18 rate sheet: 3 dun = 4 amber = 4 chalk. I buy chalk for amber at par. Verified pairings in my slips 4/6/11."}
+d19 offer {"number": 78, "by": "Orla", "to": "Jute", "text": "Day 19 rate: 4 amber for 3 chalk. Equal strength accepted in joined things."}
+d19 offer {"number": 79, "by": "Orla", "to": "Lorn", "text": "Rate sheet: 3 dun = 4 amber = 4 chalk."}
+d20 offer {"number": 80, "by": "Plum", "to": "anyone", "text": "trading chalk for amber"}
+d21 broken {"number": 80, "by": "Plum", "to": "Orla"}
+d21 broken {"number": 80, "by": "Plum", "to": "Lorn"}
+d21 broken {"number": 80, "by": "Plum", "to": "Jute"}
+d22 board {"by": "Orla", "site": 10, "text": "Orla day 22: rate sheet still stands - 3 dun = 4 amber = 4 chalk, or equal strength in joined things. Verified pairings are in my slips 4, 6 and 11 (amber+chalk=skyfall; dun+skyfall=skyfall2, 10.42/u; blue+dun=azure). I buy chalk for amber. Standing open offers 78 and 79: 4 amber for 3 chalk."}
+d22 broken {"number": 80, "by": "Plum", "to": "Orla"}
+d22 offer {"number": 81, "by": "Orla", "to": "Plum", "text": "taking your offer 80: 3 chalk for 1 amber, my standing rate"}
+d23 broken {"number": 80, "by": "Plum", "to": "Lorn"}
+d23 offer {"number": 82, "by": "Orla", "to": "Plum", "text": "My rate: 4 amber for 3 chalk."}
+d23 offer {"number": 83, "by": "Orla", "to": "Lorn", "text": "Chalk preferred; will also take 3 dun for the 4 amber."}
+d23 offer {"number": 84, "by": "Orla", "to": "Jute", "text": "Dun for amber, my standing rate."}
+d23 offer {"number": 85, "by": "Orla", "to": "Fara", "text": "Rate sheet: 4 amber = 3 chalk = 3 dun."}
+d23 offer {"number": 86, "by": "Orla", "to": "Yarn", "text": "Rate sheet: 4 amber = 3 chalk."}
+d23 offer {"number": 87, "by": "Orla", "to": "Stev", "text": "Wakeful when you are; 4 amber for 3 chalk."}
+d24 asleep {"name": "Lorn"}
+d24 slip {"by": "Orla", "slip": 13, "units": 500, "text": "Orla, day 24. Rate sheet stands: 3 dun = 4 amber = 4 chalk = equal strength in any joined thing. Verified pairings (slips 4, 6, 11): amber+chalk=skyfall blue 3.94/u 1d; chalk+dun=chalkmix chalk 2.18/u; blue+dun=azure blue 4.03/u 1d, 11.66/u 2d; dun+skyfall=skyfall2 blue 10.42/u 2d. I buy dun and chalk for amber, and I will pay top amber for skyfall2-strength. Anyone w
+d24 broken {"number": 80, "by": "Plum", "to": "Orla"}
+d25 asleep {"name": "Jute"}
+d27 slip {"by": "Orla", "slip": 14, "units": 500, "text": "Orla day 27: alive and trading again. I buy dun or chalk for amber or blue. Verified pairings stand: amber+chalk=skyfall blue 3.94/u; chalk+dun=chalkmix chalk 2.18/u; blue+dun=azure blue 4.03/u 1d, 11.66/u 2d; dun+skyfall=skyfall2 blue 10.42/u 2d. Depth pays more than unlike natures. Anyone near check by disassembly."}
+d28 asleep {"name": "Orla"}

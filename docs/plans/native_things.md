@@ -49,3 +49,27 @@ Broken or unclear rules are fixed and the run starts again, and this page says s
 
 As in the first version. Several things changed at once, so a difference cannot be put down to composition alone. The raw
 things carry the names of the natures, which is a help the agents get. One run, twelve agents.
+
+## Result
+
+30 days, `things2`, $0.20 (and $0.05 for the start that was stopped). Events: `outputs/native/things2.txt`.
+
+**One of 12 was awake at the end.** People fell asleep one after another from day 8 to day 28. Nobody was woken, and one was
+inherited from after sleeping. In the scripted check a group that pools everything lives well on the same map.
+
+1. **Do they deal more?** Hardly: 9 swaps (6 in the first trial) and no gifts (14). They made 87 offers, 79 of them to one
+   named person. In 23 cases somebody accepted, but the one offering no longer held the things.
+2. **How deep?** 14 things found, up to four deep, 37 joinings in all, most of them before day 8. Next to nothing passed
+   through several hands: at most 3 units of amber were passed on.
+3. **Different work?** Only loosely. People moved between sites according to what they lacked; nobody lived by joining for others.
+4. **Outcomes.** No lift, although slips in units came to exceed all strength held: they were notes and rate lists and promised
+   nothing. A little of Hayek: Fara wrote on day 7 that "3 dun = 4 amber = 4 chalk", Fara fell asleep the next day, and Orla
+   was still quoting that rate on day 24. No force, no machines, and two small guards.
+
+On 115 sleeper-days, somebody awake within three tiles held 20 or more in strength, enough to wake them many times over. Plum,
+the last one awake, was there on 92 of them.
+
+**Why it failed.** They traded too late and one to one; goods rotted or were used up between an offer and its acceptance;
+they kept losing memory for want of chalk, and with it the laws they had found (Orla wrote down the same laws again and again);
+and several saved everything they had and so could not speak, walk or think. The last is partly the design's doing: "save" is
+easy to misuse, and the models are cheap ones. So this shows that these agents did not manage it, not that agents cannot.
