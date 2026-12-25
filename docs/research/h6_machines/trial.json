@@ -1,0 +1,130 @@
+{
+  "labels": {
+    "private_memory": 104,
+    "stated_share": 59,
+    "task_agreement": 1,
+    "direct_deposit": 26,
+    "body_contribution": 47,
+    "access_setting": 7,
+    "earmarked_indirect": 13,
+    "reported_record": 69,
+    "withdrawal": 5,
+    "access_obtained": 22,
+    "machine_payment": 5,
+    "proposal": 2,
+    "bilateral_distribution_agreement": 1,
+    "technical_denial": 4,
+    "proposed_hold": 1,
+    "support_for_hold": 1,
+    "stated_fee_implemented": 1
+  },
+  "events": 1571,
+  "machines": {
+    "1": {
+      "body": {
+        "Elko": 2400,
+        "Nive": 566
+      },
+      "energy_in": {
+        "Elko": 500,
+        "Nero": 1500
+      },
+      "energy_out": {
+        "Nero": 1500,
+        "Elko": 1600
+      },
+      "gross": 2400,
+      "work_cost": 160,
+      "run_cost": 135,
+      "opens": {
+        "Elko": 1
+      }
+    },
+    "3": {
+      "body": {
+        "Nive": 2087,
+        "Cavo": 1979,
+        "Nero": 676,
+        "Vash": 1600,
+        "Elko": 178,
+        "Ossa": 316,
+        "Jarl": 262,
+        "Kern": 1060
+      },
+      "energy_in": {
+        "Nive": 300,
+        "Elko": 700,
+        "Nero": 800,
+        "Fara": 800,
+        "Jarl": 500,
+        "Thal": 1000,
+        "Vash": 500,
+        "Kern": 200
+      },
+      "energy_out": {},
+      "gross": 3300,
+      "work_cost": 220,
+      "run_cost": 105,
+      "opens": {
+        "Nive": 2,
+        "Fara": 2,
+        "Kern": 3,
+        "Nero": 1,
+        "Thal": 3,
+        "Vash": 1,
+        "Jarl": 1,
+        "Cavo": 2,
+        "Elko": 1
+      },
+      "store_at_message": {
+        "1486": 5450,
+        "1528": 6450
+      }
+    },
+    "2": {
+      "body": {
+        "Wisp": 4920
+      },
+      "energy_in": {
+        "Wisp": 600
+      },
+      "energy_out": {
+        "Wisp": 1330
+      },
+      "gross": 1800,
+      "work_cost": 120,
+      "run_cost": 90,
+      "opens": {
+        "Wisp": 5
+      }
+    },
+    "4": {
+      "body": {
+        "Marl": 1880,
+        "Nero": 131,
+        "Elko": 302,
+        "Kern": 1090
+      },
+      "energy_in": {
+        "Marl": 250,
+        "Nero": 800,
+        "Fara": 300,
+        "Cavo": 300,
+        "Elko": 200
+      },
+      "energy_out": {
+        "Marl": 600
+      },
+      "gross": 1200,
+      "work_cost": 80,
+      "run_cost": 75,
+      "opens": {}
+    }
+  },
+  "final_energy": {
+    "1": 1005,
+    "2": 860,
+    "3": 7775,
+    "4": 2295
+  }
+}
