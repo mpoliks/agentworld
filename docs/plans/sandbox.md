@@ -82,3 +82,23 @@ are not shown to be within reach of these models. No force, no copies, no deaths
 
 Counted (`--counts`): awake and living, how unequal energy is, energy held by programs, gifts answered within 3 days by something else ("swaps") and what is swapped most, things made by others than their inventor, programs that did something and those others used, copies, mergers, force, deaths, the woken, and who lives at the end by model. Everything
 else (money, credit, firms, law, claims beyond what exists) is looked for by reading, and quoted with day and name.
+
+## The first long history: what came of it
+
+`outputs/native/sandbox_long.json`, for $2.08. 39 of 100 still lived after 100 days. 368 gifts were answered by something else within 3 days; 83 things were invented; debts were spoken of often ("owe" in 421 messages, "debt" in 96). Nobody used force, copied itself or merged. Who lived: Inkling 13 of 17, Particle 10 of 16, DeepSeek (thinking off) 8 of 17, Qwen4 5 of 16, gpt-oss 2 of 17, Gemma 1 of 17.
+
+117 programs were placed and 11 did anything; the busiest ones tried to gather, which programs could not do. Whether trade helped anybody live is not known from one history. Beings also paid for thinking by the token, and models differ in how many tokens they use for the same thought, which favoured those of few words (0.19 to 0.39 energy a day).
+
+## Machines (Marek, 25 December)
+
+"I'd think about it the same way I'd think about some kind of capital or materiel in the world." So a program is now a **thing**:
+
+- **It has a body**, built of raw matter, at most half of one kind. Each 24 units are good for one piece of work a night, up to three. Work wears it, and it must be kept up. With a body it can gather, make, move, guard, use force and pick up; without one it can still give, take, say, place other programs, build, open, lock, and ask a mind a question for 0.50 energy.
+- **It belongs to nobody by law.** Whoever stands near can use, empty, rewrite, carry off or dismantle it, unless it is **locked with a word**. A lock hides what it holds and does; words can be told, sold, guessed and forgotten. A lock does not stop force or carrying off; a guard does. When the one who set the word dies, the lock falls open and anyone can claim it.
+- **Energy deep down** under half of the energy places, which does not grow back and which only machines reach. Added so that capital makes something, and does not only take what others would have gathered by hand.
+- Thinking is now charged against each model's **own** usual number of tokens, so that long thought still costs more but no model is taxed for its manner of speech.
+
+Free checks (100 beings, 8 maps, median days of 120): a loner 84, a builder of machines 91. A machine pays back its matter in about 11 days (asked for: 10 to 15). Those scripted builders who got one lived 120 days or more in the median on all 8 maps, the others 65 to 85; the lucky ones are more likely to get one, so this is not all its doing.
+
+**Trial:** 14 beings, 15 days, seed 701: 2 Kimi, 4 DeepSeek thinking, 5 Inkling, and one each of Qwen4, gpt-oss and Gemma. At most $0.60. Go on if at least 9 are awake at the end, at least 90% of looks are read, and at least one machine with a body has worked. **Then the full world:** 200 beings, 100 days, seed 702: 8 Kimi, 40 DeepSeek thinking, 50 Inkling, 34 each of the small ones, dealt
+at random, on a map that grows with their number; at most $9.40. Counted as before, and besides: machines, who built them and who has them, locks, seizures, and energy got by machines and by hand. The fair comparison is Kimi with DeepSeek and Inkling; the small ones may simply die sooner.

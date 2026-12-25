@@ -126,9 +126,8 @@ print(json.dumps({"keeps": str(n), "acts": acts}))"""
     do(w, b, do="let", to="program 1", what=E, units=1.5)
     have = b.has[E]
     w.end_day()
-    assert z.state == "1" and z.has[E] == 100 - 15 + 100 and b.has[E] == have - 100 - 100 and "1 letters" in a.mail[-1]
+    assert z.state == "1" and z.has[E] == 100 - 15 + 100 - 1 and b.has[E] == have - 100 - 100 and "1 letters" in a.mail[-1], z.came
     assert code in do(w, b, do="read", to="program 1") and "It printed: 4" in do(w, b, do="test", text="print(2+2)")
-    assert "only a program of your own" in do(w, b, do="remove", to="program 1")
     do(w, a, do="remove", to="program 1")
     assert z.gone
     w.audit()
@@ -160,7 +159,7 @@ def test_beings_live_their_days_look_by_look():
         said = {1: {"think": "a", "acts": [{"do": "remember", "to": "", "what": "", "units": 0, "text": "day one"}, "junk"], "more": True}, 2: {"think": "b", "acts": [], "more": True}, 3: {"think": "c", "acts": [], "more": True}}[look]
         return {"content": json.dumps(said) if len(seen) != 2 else "no", "tokens": 450, "cost": 0.001}
 
-    minds = type("M", (), {"ask": {"x": ask}, "of": lambda self, w, n: "x"})()
+    minds = type("M", (), {"ask": {"x": ask}, "of": lambda self, w, n: "x", "usual": {"x": 450}})()
     with ThreadPoolExecutor(4) as pool:
         run.one_day(w, minds, pool)
     assert len(seen) == 4 + 3 + 3 and w.day == 2
@@ -193,3 +192,79 @@ for m in here["mail"]:
 print(json.dumps({"keeps": json.dumps(k), "acts": acts}))"""
     assert works("shop", shop) == "" and works("box", box_code) == ""
     assert works("shop", shop.replace("300", "200")) and works("box", box_code.replace("k.pop", "k.get")) and works("box", "print(1")
+
+
+GATHERS = """import json
+acts = [{"do": "gather"}] * here["works"]
+if here["holds"].get("energy", 0) > 3:
+    acts.append({"do": "give", "to": here["by"], "what": "energy", "units": here["holds"]["energy"] - 1})
+print(json.dumps({"keeps": "", "acts": acts}))"""
+
+
+@box
+def test_a_machine_is_a_thing_that_works_wears_and_can_be_seized():
+    w, a, b = world()
+    w.sites[4, 4] = {"what": E, "left": 0, "flow": 100, "most": 5000, "deep": 20000}
+    assert "nothing" not in do(w, a, do="gather") and a.has[E] == 2500 - 20  # by hand only what is on top
+    do(w, a, do="place", text=GATHERS, what="digger")
+    z = w.programs[1]
+    do(w, a, do="give", to="program 1", what=E, units=1)
+    do(w, a, do="build", to="program 1", what="stone", units=20)
+    assert z.strength() == 0  # one kind is not enough
+    w.end_day()
+    assert "gather" not in " ".join(z.came)
+    do(w, a, do="build", to="program 1", what="metal", units=12.3)
+    assert z.strength() == 1
+    w.end_day()
+    assert z.has[E] == 100 - 15 - 15 - 20 + 300 and w.sites[4, 4]["deep"] == 19700 and sum(z.body.values()) == 3200, z.came
+    # open to anybody, then locked, then opened with the word
+    assert "You took 1.00" in do(w, b, do="take", to="program 1", what=E, units=1)
+    do(w, a, do="lock", to="program 1", text="Rose 7")
+    assert "locked" in do(w, b, do="take", to="program 1", what=E, units=1) and "locked" in do(w, b, do="rewrite", to="program 1", text="x") and "locked" in do(w, b, do="read", to="program 1")
+    assert ", locked" in w.view(b.name) and "Rose" not in w.view(b.name) and "open to you today" in w.view(a.name)
+    assert "not the word" in do(w, b, do="open", to="program 1", text="rose 7") and "is open" in do(w, b, do="open", to="program 1", text="Rose 7")
+    assert "You took" in do(w, b, do="take", to="program 1", what=E, units=0.5)
+    # carried off though locked, but not while it is guarded
+    do(w, a, do="guard", to="program 1", units=1)
+    assert "guarded" in do(w, b, do="pick up", what="program 1")
+    z.guard = 0
+    do(w, b, do="pick up", what="program 1")
+    have = b.has[E]
+    do(w, b, do="move", to="5 4")
+    assert z.at == (5, 4) and b.has[E] < have - 8 and "carried already" in do(w, a, do="pick up", what="program 1")
+    w.end_day()
+    assert "carried" in z.wrong
+    do(w, b, do="give", what="program 1", to="ground")
+    assert z.carrier is None
+    # the word dies with the one who set it
+    w.spend(a, a.has[E], "test")
+    for _ in range(5):
+        w.end_day()
+    assert a.gone and not z.lock
+    metal = b.has["metal"]
+    do(w, b, do="remove", to="program 1")
+    assert z.gone and b.has["metal"] > metal
+    w.audit()
+
+
+@box
+def test_programs_can_make_move_fight_ask_and_build_others():
+    w, a, b = world()
+    w.mind = lambda text: "yes: " + text
+    code = """import json
+acts = {1: [{"do": "make", "what": "trap", "text": "a trap", "to": "1 stone", "units": 1}, {"do": "think", "text": "well?"}, {"do": "place", "what": "child", "text": "print(1)"}],
+        2: [{"do": "build", "to": "program 2", "what": "clay", "units": 5}, {"do": "force", "to": "%s", "what": "take energy", "units": 1}, {"do": "guard", "to": "self", "units": 1}, {"do": "copy"}, {"do": "move", "to": "5 5"}]}
+print(json.dumps({"keeps": here["mail"][-1]["text"] if here["mail"] else "", "acts": acts.get(here["day"], [])}))""".replace("%s", b.name)
+    do(w, a, do="place", text=code, what="")
+    for what, n in ((E, 9), ("stone", 3), ("clay", 6)):
+        do(w, a, do="give", to="program 1", what=what, units=n)
+    for what in ("stone", "clay", "salt"):
+        do(w, a, do="build", to="program 1", what=what, units=10)
+    have = b.has[E]
+    w.end_day()
+    z = w.programs[1]
+    assert z.has["trap"] == 100 and 2 in w.programs and w.programs[2].by == "program 1", z.came
+    w.end_day()
+    assert z.state == "yes: well?" and w.programs[2].body["clay"] == 500 and z.guard and z.at == (5, 5) and 'cannot "copy"' in " ".join(z.came), z.came
+    assert b.has[E] == have - 100 - 100 - 200
+    w.audit()

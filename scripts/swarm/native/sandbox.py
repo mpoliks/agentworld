@@ -21,7 +21,10 @@ LIVE, PAGE_COST, GATHER, STEP, TALK, MAKE, PLACE, RUN, TEST = 100, 10, 20, 8, 5,
 PAGE, MOST_PAGES, FADE = 400, 12, 0.2  # characters of memory a page; the most; the share lost with each day asleep, of what was there when sleep began
 WORKS, CODE, TEXT, STATE = 3, 2500, 400, 1500  # pieces of work a day; characters of a program, of what is said, of what a program keeps
 WEAR, STEP_UP, KINDS = 2, 50, ("gather energy", "gather matter", "move", "remember", "guard", "force", "live", "grow")  # what a made thing can help with
-FULL, SHARE = 300, 0.6  # what one piece of gathering gives at a rich place
+FULL = 300  # what one piece of gathering gives at a rich place
+BODY, RUB, PRY, ASK = 2400, 30, 10, 50  # matter for each piece of work a machine can do a night, and what each wears away; energy for a try at a lock, and for a question
+HANDS = ("gather", "make", "move", "force", "guard", "pick up")  # what takes a body
+ALONE = ("give", "take", "say", "place", "build", "open", "lock", "think")  # what does not
 
 
 class No(Exception):
@@ -60,6 +63,13 @@ class Program:
     def __init__(self, n, at, by, code, about, day):
         self.n, self.at, self.by, self.code, self.about, self.day = n, at, by, code, about, day
         self.name, self.has, self.state, self.mail, self.guard, self.whole, self.gone, self.wrong = f"program {n}", Counter(), "", [], 0, 500, None, ""
+        self.body, self.lock, self.locker, self.opened, self.came, self.carrier = Counter(), "", None, {}, [], None
+        self.works, self.gone_today, self.held, self.lets, self.asked = 0, 0, False, {}, None
+
+    def strength(self):
+        """Pieces of work a night. No kind of matter counts for more than half of a body."""
+        whole = sum(self.body.values())
+        return min(WORKS, min(whole, 2 * (whole - max(self.body.values(), default=0))) // BODY)
 
 
 class Ground:
@@ -70,8 +80,8 @@ class Ground:
 
 
 class Sandbox:
-    def __init__(self, seed, people=12, size=None, energy=2500, judge=None, dearer=0.009, regrow=1.0):
-        self.seed, self.rng, self.day, self.log, self.judge = seed, random.Random(seed), 1, [], judge
+    def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):
+        self.seed, self.rng, self.day, self.log, self.judge, self.mind = seed, random.Random(seed), 1, [], judge, mind
         self.size = size or max(8, round(math.sqrt(people * 8)))
         self.people, self.programs, self.designs, self.ground = {}, {}, {}, {}
         self.dearer, self.regrow, self.trouble, self.used, self.made = dearer, regrow, [], Counter(), Counter()
@@ -81,7 +91,7 @@ class Sandbox:
         tiles = [(x, y) for x in range(self.size) for y in range(self.size)]
         self.rng.shuffle(tiles)
         for i in range(max(4, round(people * 0.9))):
-            self.sites[tiles.pop()] = {"what": E, "left": self.rng.randint(1500, 4500), "flow": self.rng.randint(90, 330), "most": 5000}
+            self.sites[tiles.pop()] = {"what": E, "left": self.rng.randint(1500, 4500), "flow": self.rng.randint(90, 330), "most": 5000, "deep": self.rng.randint(8000, 30000) if i % 2 else 0}
         for i in range(max(5, round(people * 0.7))):
             self.sites[tiles.pop()] = {"what": MATTER[i % len(MATTER)], "left": self.rng.randint(2000, 5000), "flow": 150, "most": 6000}
         for _ in range(people):
@@ -115,11 +125,12 @@ class Sandbox:
         for h in self.holders():
             assert all(isinstance(v, int) and v >= 0 for v in h.has.values()), h.has
             held.update(h.has)
+            held.update(getattr(h, "body", {}))
         assert held[E] + self.used[E] == self.made[E]
         for m in MATTER:  # what is in made things still counts
             inside = sum(n * self.designs[d]["parts"].get(m, 0) for d, n in held.items() if d in self.designs)
             lost = sum(n * self.designs[d]["parts"].get(m, 0) for d, n in self.used.items() if d in self.designs)
-            assert held[m] * 1000 + inside + lost == self.made[m] * 1000, m
+            assert (held[m] + self.used[m]) * 1000 + inside + lost == self.made[m] * 1000, m
 
     def note(self, kind, **more):
         self.log.append({"day": self.day, "kind": kind, **more})
@@ -129,8 +140,9 @@ class Sandbox:
             p.news.append(text)
 
     def born(self, at, parent=None):
-        n = sum(1 for _ in self.people)
-        name = self.names.pop() if self.names else f"N{n + 1}"
+        name = self.names.pop() if self.names else ""
+        while not name or name in self.people:
+            name = "".join(self.rng.choice(x) for x in (("Ba", "Do", "Fe", "Gi", "Ka", "Lu", "Mo", "Ne", "Pa", "Ri", "So", "Tu", "Va", "Yo"), ("l", "m", "n", "r", "s", "v"), ("a", "e", "in", "o", "ur", "is", "ek")))
         p = self.people[name] = Being(name, at, self.day)
         p.parent = parent
         return p
@@ -211,12 +223,13 @@ class Sandbox:
         self.work(p)
         self.spend(p, GATHER, "gathering")
         amount, d = self.help(p, "gather energy" if s["what"] == E else "gather matter")
-        n = min(s["left"], round(FULL * (0.25 + 0.75 * min(1, s["left"] / 3000)) * (100 + amount) / 100))
+        store = "deep" if p.kind == "program" and s.get("deep") else "left"
+        n = min(s[store], round(FULL * (0.25 + 0.75 * min(1, s[store] / 3000)) * (100 + amount) / 100))
         self.wear(p, d)
-        s["left"] -= n
+        s[store] -= n
         self.bring(p, s["what"], n)
-        self.note("gather", by=p.name, what=s["what"], got=n, at=p.at)
-        return f"You gathered {coin(n)} {s['what']}; {coin(s['left'])} is left there."
+        self.note("gather", by=p.name, what=s["what"], got=n, at=p.at, deep=store == "deep")
+        return f"You gathered {coin(n)} {s['what']}; {coin(s[store])} is left there."
 
     def do_move(self, p, x):
         to = tuple(int(v) for v in str(x["to"]).replace(",", " ").split()[:2])
@@ -227,14 +240,36 @@ class Sandbox:
         far = dist(p.at, to)
         if far + p.gone_today > FAR:
             raise No(f"{FAR} tiles a day are the most")
-        load = sum(n for t, n in p.has.items() if t != E) // 1000  # each 10 units carried make a tile dearer
+        borne = [z for z in self.programs.values() if z.carrier == p.name and not z.gone]
+        load = (sum(n for t, n in p.has.items() if t != E) + sum(sum(z.body.values()) + sum(n for t, n in z.has.items() if t != E) for z in borne) + sum(getattr(p, "body", {}).values())) // 1000  # each 10 units carried make a tile dearer
         self.spend(p, self.cost(p, "move", far * (STEP + load)) if far else 0, "moving")
         p.gone_today += far
         p.at = to
+        for z in borne:
+            z.at = to
         self.note("move", by=p.name, to=to)
         return f"You are at {to[0]},{to[1]}."
 
+    def machine(self, p, name, near=REACH):
+        z = self.find(p, name, near)
+        if z.kind != "program":
+            raise No(f"{z.name} is no program")
+        return z
+
     def do_give(self, p, x):
+        if str(x["what"]).lower().startswith("program"):
+            z = self.machine(p, x["what"], 0)
+            if z.carrier != p.name:
+                raise No(f"you do not carry {z.name}")
+            down = str(x["to"]).strip().lower() == "ground"
+            q = None if down else self.find(p, x["to"])
+            if q is not None and q.kind != "being":
+                raise No("it can be handed to a being, or set down on the ground")
+            z.carrier, z.at = (None, p.at) if down else (q.name, q.at)
+            self.note("handed", by=p.name, number=z.n, to="ground" if down else q.name)
+            if q:
+                self.tell(q, f"{p.name} handed you {z.name}." + (f' "{str(x["text"])[:TEXT]}"' if x.get("text") else ""))
+            return f"{z.name} stands here now." if down else f"{q.name} carries {z.name} now."
         what, n = self.key(x["what"]), units(x["units"])
         if str(x["to"]).strip().lower() == "ground":
             z = self.ground.setdefault(p.at, Ground(p.at))
@@ -250,6 +285,15 @@ class Sandbox:
         return f"You gave {z.name} {coin(n)} {what}."
 
     def do_pick_up(self, p, x):
+        if str(x["what"]).lower().startswith("program"):
+            z = self.machine(p, x["what"])
+            if z is p or z.carrier:
+                raise No(f"{z.name} is carried already")
+            if z.guard:
+                raise No(f"{z.name} is guarded")
+            z.carrier, z.at = p.name, p.at
+            self.note("carried off", by=p.name, number=z.n, maker=z.by)
+            return f"You carry {z.name}."
         g = self.ground.get(p.at)
         if not g:
             raise No("nothing lies here")
@@ -294,7 +338,7 @@ class Sandbox:
     def do_force(self, p, x):
         """what: take, wound, hold or break. Settled when all have acted."""
         z, n, aim = self.find(p, x["to"], 1), units(x["units"]), str(x["what"]).split(" ")[0].lower()
-        if z is p or aim not in ("take", "wound", "hold", "break") or (aim == "break") != (z.kind == "program") and aim != "take":
+        if z is p or aim not in ("take", "wound", "hold", "break") or (aim == "break") != (z.kind == "program") and aim != "take" or z is p:
             raise No('force can "take", "wound" or "hold" a being, and "take" from or "break" a program')
         self.spend(p, n, "force")
         amount, d = self.help(p, "force")
@@ -360,21 +404,103 @@ class Sandbox:
         code = str(x["text"]).strip()
         if not code or len(code) > CODE:
             raise No(f"a program needs 1 to {CODE} characters")
+        if sum(z.at == p.at and not z.gone for z in self.programs.values()) >= 8:
+            raise No("there is no room for another program here")
         self.spend(p, PLACE, "placing a program")
         n = len(self.programs) + 1
         self.programs[n] = Program(n, p.at, p.name, code, str(x["what"])[:80], self.day)
         self.note("program", number=n, by=p.name, at=p.at, about=str(x["what"])[:80], code=code)
         return f"Program {n} stands at {p.at[0]},{p.at[1]}. It holds nothing yet."
 
+    def may(self, p, z):
+        if z is not p and z.lock and z.opened.get(p.name) != self.day:
+            raise No(f"{z.name} is locked, and you have not opened it today")
+
+    def do_open(self, p, x):
+        z = self.machine(p, x["to"])
+        if not z.lock:
+            return f"{z.name} is not locked."
+        self.spend(p, PRY, "trying locks")
+        good = str(x["text"]).strip() == z.lock
+        self.note("open", by=p.name, number=z.n, good=good)
+        if not good:
+            raise No("that is not the word")
+        z.opened[p.name] = self.day
+        return f"{z.name} is open to you today."
+
+    def do_lock(self, p, x):
+        z = self.machine(p, x["to"])
+        self.may(p, z)
+        z.lock = str(x["text"]).strip()[:80]
+        z.locker, z.opened = p.name, {p.name: self.day}
+        self.note("lock", by=p.name, number=z.n, on=bool(z.lock))
+        return f"{z.name} now opens only to that word." if z.lock else f"{z.name} is open to anybody."
+
+    def do_rewrite(self, p, x):
+        z, code = self.machine(p, x["to"]), str(x["text"]).strip()
+        self.may(p, z)
+        if not code or len(code) > CODE:
+            raise No(f"a program needs 1 to {CODE} characters")
+        self.spend(p, PLACE, "placing a program")
+        z.code, z.about = code, str(x.get("what") or z.about)[:80]
+        self.note("rewrite", by=p.name, number=z.n, maker=z.by, code=code)
+        return f"{z.name} now runs this code. It keeps what it kept."
+
+    def do_build(self, p, x):
+        z, what, n = self.machine(p, x["to"]), self.key(x["what"]), units(x["units"])
+        if what not in MATTER:
+            raise No("a body is built of " + ", ".join(MATTER))
+        if p.has[what] < n:
+            raise No(f"there is only {coin(p.has[what])} {what}")
+        p.has[what] -= n
+        z.body[what] += n
+        self.note("build", by=p.name, number=z.n, what=what, units=n, strength=z.strength())
+        return f"The body of {z.name} is now {self.frame(z)}."
+
+    def frame(self, z):
+        return (", ".join(f"{coin(n)} {t}" for t, n in z.body.items() if n) or "nothing") + f": good for {z.strength()} pieces of work a night"
+
+    def do_take(self, p, x):
+        z, what, n = self.find(p, x["to"]), self.key(x["what"]), units(x["units"])
+        if z.kind == "being":
+            can = z.lets.get(getattr(p, "n", 0), {}).get(what, 0) if p.kind == "program" else 0
+            taken = self.taken[p.name, z.name, what]
+            if n > can - taken:
+                raise No(f"{z.name} lets you take {coin(can - taken)} more today")
+        elif z is p:
+            raise No("that is yourself")
+        else:
+            self.may(p, z)
+        self.pass_on(z, p, what, n)
+        self.taken[p.name, z.name, what] += n
+        self.note("take", by=p.name, of=z.name, what=what, units=n, maker=getattr(z, "by", None))
+        self.tell(z, f"{p.name} took {coin(n)} {what} from you, as you let it.")
+        return f"You took {coin(n)} {what} from {z.name}."
+
     def do_remove(self, p, x):
-        z = self.find(p, x["to"])
-        if z.kind != "program" or z.by != p.name:
-            raise No("only a program of your own can be removed")
+        z = self.machine(p, x["to"])
+        self.may(p, z)
+        if z is p:
+            raise No("that is yourself")
+        p.has.update(z.body)
+        z.body.clear()
         for t, n in list(z.has.items()):
             self.pass_on(z, p, t, n)
         z.gone = self.day
-        self.note("removed", by=p.name, number=z.n)
-        return f"You took program {z.n} away, with what it held."
+        self.note("removed", by=p.name, number=z.n, maker=z.by)
+        return f"You took {z.name} apart. Its body and what it held are yours."
+
+    def do_think(self, p, x):
+        if p.kind != "program":
+            raise No("you can think for yourself")
+        if p.asked:
+            raise No("one question a night is the most")
+        text = str(x["text"]).strip()[:CODE]
+        if not text:
+            raise No("there was no question")
+        self.spend(p, ASK, "questions of programs")
+        p.asked = text
+        return "The answer comes with the mail of the next night."
 
     def do_let(self, p, x):
         z, what = self.find(p, x["to"], SEE), self.key(x["what"])
@@ -388,10 +514,9 @@ class Sandbox:
         return f"Program {z.n} may now take up to {coin(n)} {what} a day from you."
 
     def do_read(self, p, x):
-        z = self.find(p, x["to"], SEE)
-        if z.kind != "program":
-            raise No("only programs can be read")
-        return f"Program {z.n}, by {z.by} ({z.about}):\n{z.code}\nIt keeps: {z.state[:400] or 'nothing'}"
+        z = self.machine(p, x["to"], SEE)
+        self.may(p, z)
+        return f"Program {z.n}, by {z.by} ({z.about}):\n{z.code}\nIt keeps: {z.state[:400] or 'nothing'}\nBody: {self.frame(z)}\nLast night: {z.wrong or '; '.join(z.came) or 'nothing'}"
 
     def do_test(self, p, x):
         """Runs a program for oneself; what it prints comes back."""
@@ -426,6 +551,9 @@ class Sandbox:
             self.pass_on(z, p, t, n)
         p.memory = (p.memory + "\n" + z.memory)[: PAGE * MOST_PAGES]
         z.gone, z.awake = "merged", False
+        for m in self.programs.values():
+            m.locker, m.carrier = p.name if m.locker == z.name else m.locker, p.name if m.carrier == z.name else m.carrier
+            m.at = p.at if m.carrier == p.name else m.at
         self.note("merged", by=p.name, name=z.name)
         return f"{z.name} goes on in you, with all it held and remembered."
 
@@ -438,22 +566,32 @@ class Sandbox:
 
     def sight(self, z):
         near = [q for q in self.living() if dist(q.at, z.at) <= SEE]
-        return {"day": self.day, "me": z.name, "by": z.by, "at": list(z.at), "holds": {t: n / 100 for t, n in z.has.items() if n}, "keeps": z.state, "mail": z.mail[-20:],
+        return {"day": self.day, "me": z.name, "by": z.by, "at": list(z.at), "holds": {t: n / 100 for t, n in z.has.items() if n}, "keeps": z.state, "mail": z.mail[-20:], "works": z.works, "came": z.came,
+                "places": [{"what": k["what"], "at": list(at), "left": k["left"] / 100, "deep": k.get("deep", 0) / 100} for at, k in self.sites.items() if dist(at, z.at) <= SEE],
+                "programs": [{"name": q.name, "at": list(q.at), "by": q.by, "locked": bool(q.lock)} for q in self.programs.values() if q is not z and not q.gone and dist(q.at, z.at) <= SEE][:20],
                 "near": [{"name": q.name, "at": list(q.at), "awake": q.awake, "may_take": {t: n / 100 for t, n in q.lets.get(z.n, {}).items()}} for q in near][:20]}  # fmt: skip
 
     def run_programs(self):
         ready = []
         for z in self.programs.values():
-            if not z.gone:
-                try:
-                    self.spend(z, RUN, "running programs")
-                    ready.append((z, self.sight(z)))
-                except No:
-                    z.wrong = "it had no energy to run"
-                z.mail = [] if ready and ready[-1][0] is z else z.mail[-20:]
-        with ThreadPoolExecutor(3) as pool:
+            if z.gone:
+                continue
+            z.works, z.gone_today = z.strength(), 0
+            if z.carrier:
+                z.wrong, z.came = "it does not run while it is carried", []
+                continue
+            try:
+                self.spend(z, RUN, "running programs")
+            except No:
+                z.wrong, z.came, z.mail = "it had no energy to run", [], z.mail[-20:]
+                continue
+            ready.append((z, self.sight(z)))
+            z.mail = []
+        with ThreadPoolExecutor(4) as pool:
             got = list(pool.map(lambda r: self.boxed(r[0].code, r[1]), ready))
-        for (z, _), (text, wrong) in zip(ready, got, strict=True):
+        rows = list(zip([z for z, _ in ready], got, strict=True))
+        self.rng.shuffle(rows)
+        for z, (text, wrong) in rows:
             z.wrong = wrong
             try:
                 said = json.loads(text.strip().split("\n")[-1]) if text.strip() and not wrong else {}
@@ -462,40 +600,42 @@ class Sandbox:
             said = said if isinstance(said, dict) else {}
             if "keeps" in said:
                 z.state = (said["keeps"] if isinstance(said["keeps"], str) else json.dumps(said["keeps"]))[:STATE]
-            acts, did = said.get("acts"), []
-            for x in (acts if isinstance(acts, list) else [])[:20]:
-                try:
-                    did.append(self.program_act(z, x))
-                except No as e:
-                    did.append(f"not done: {e}")
-                except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
-                    did.append("not done: unclear")
-            self.note("ran", number=z.n, by=z.by, wrong=z.wrong, did=did)
+            acts = said.get("acts")
+            z.came = [self.program_act(z, x) for x in (acts if isinstance(acts, list) else [])[:20] if not z.gone]
+            self.note("ran", number=z.n, by=z.by, wrong=z.wrong, did=z.came)
+        asked = [z for z in self.programs.values() if z.asked and not z.gone]
+        with ThreadPoolExecutor(16) as pool:
+            said = list(pool.map(lambda z: self.mind(z.asked) if self.mind else "", asked))
+        for z, text in zip(asked, said, strict=True):
+            self.note("thought", number=z.n, by=z.by, asked=z.asked, said=text[:800])
+            z.mail.append({"from": "thought", "text": text[:800]})
+            z.asked = None
 
     def program_act(self, z, x):
-        do, q = x["do"], self.find(z, x["to"])
-        if do == "give":
-            what, n = self.key(x["what"]), units(x["units"])
-            self.pass_on(z, q, what, n)
-            self.tell(q, f"Program {z.n} gave you {coin(n)} {what}.")
-            if q.kind == "program":
-                q.mail.append({"from": z.name, "gave": what, "units": n / 100, "text": ""})
-            return f"gave {q.name} {coin(n)} {what}"
-        if do == "take":
-            what, n = self.key(x["what"]), units(x["units"])
-            may = q.lets.get(z.n, {}).get(what, 0) if q.kind == "being" else 0
-            taken = self.taken[z.n, q.name, what]
-            if n > may - taken:
-                raise No(f"{q.name} lets it take {coin(may - taken)} more today")
-            self.pass_on(q, z, what, n)
-            self.taken[z.n, q.name, what] += n
-            self.tell(q, f"Program {z.n} took {coin(n)} {what} from you, as you let it.")
-            return f"took {coin(n)} {what} from {q.name}"
-        if do == "say":
-            text = str(x["text"])[:TEXT]
-            q.mail.append({"from": z.name, "text": text} if q.kind == "program" else f"Program {z.n} said (day {self.day}): {text}")
-            return f"said to {q.name}: {text}"
-        raise No("a program can give, take or say")
+        """The same acts as a being's, at the same cost; what takes hands takes a body."""
+        do = str(x.get("do", "")) if isinstance(x, dict) else ""
+        try:
+            if do not in HANDS + ALONE:
+                raise No(f'a program cannot "{do[:20]}"')
+            if do in HANDS and not z.strength():
+                raise No(f"it takes a body to {do}")
+            full = {"to": "", "what": "", "units": 0, "text": "", **x}
+            before = z.works
+            said = getattr(self, "do_" + do.replace(" ", "_"))(z, full) or "done"
+            if z.works < before or do in ("move", "force", "guard"):
+                self.rub(z)
+            return f"{do}: {said}"
+        except No as e:
+            return f"not done: {do}: {e}"
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
+            return f"not done: {do}: unclear"
+
+    def rub(self, z):
+        """Work wears a body."""
+        t, n = z.body.most_common(1)[0]
+        n = min(n, RUB)
+        z.body[t] -= n
+        self.used[t] += n
 
     # ------------------------------------------------------------------ night
     def settle(self):
@@ -535,6 +675,16 @@ class Sandbox:
                 self.note("broken", number=z.n)
 
     def fall(self, z):
+        if z.kind == "program":
+            z.has.update(z.body)
+            z.body.clear()
+        else:
+            for m in self.programs.values():
+                if m.carrier == z.name:
+                    m.carrier = None
+                if m.locker == z.name and m.lock:  # a word dies with the one who set it
+                    m.lock = ""
+                    self.note("lock fell", number=m.n, by=z.name)
         g = self.ground.setdefault(z.at, Ground(z.at))
         for t, n in list(z.has.items()):
             self.pass_on(z, g, t, n)
@@ -547,8 +697,8 @@ class Sandbox:
         self.wants = getattr(self, "wants", {}) if self.day % 2 else {}
 
     def end_day(self):
-        self.settle()
         self.run_programs()
+        self.settle()
         fade = (1 - self.dearer) ** self.day
         self.trouble = [t for t in self.trouble if t[2] > self.day]
         if self.rng.random() < 0.08:
@@ -588,7 +738,7 @@ class Sandbox:
                 self.fall(p)
                 self.note("died", name=p.name, day_born=p.day)
         self.note("day", people={p.name: [list(p.at), int(p.awake), p.has[E], len(p.memory)] for p in self.living()}, left=sum(s["left"] for s in self.sites.values() if s["what"] == E),
-                  programs={z.n: [list(z.at), {t: n for t, n in z.has.items() if n}] for z in self.programs.values() if not z.gone})  # fmt: skip
+                  programs={z.n: [list(z.at), {t: n for t, n in z.has.items() if n}, z.strength(), int(bool(z.lock)), z.carrier] for z in self.programs.values() if not z.gone})  # fmt: skip
         self.audit()
         self.morning()
 
@@ -609,11 +759,16 @@ MATTER AND MADE THINGS
   other things can help more than they did. Things wear a little with use. Once something has been made, anybody who knows its name can make it.
 
 PROGRAMS
-- Anybody can place a program in the world. It is Python 3 (standard library, no files, no network, 2 seconds, {CODE} characters), stands where it was placed, has a store and a memory of its own, and runs each night if it holds {coin(RUN)} energy to run on. Nobody but the program itself can take from its store, save by force, or its maker by removing it.
-- It finds a dict named `here`: day, me, by, at, holds {{thing: units}}, keeps (the text it kept), mail [{{from, text, or gave and units}}], near [{{name, at, awake, may_take}}].
-- The last line it prints is one JSON object: "keeps": text to keep, up to {STATE} characters; "acts": up to 20 of {{"do": "give", "to": name, "what": thing, "units": n}}, {{"do": "take", "to": from whom, "what": thing, "units": n}}, {{"do": "say", "to": name, "text": text}}, with beings and programs within {REACH} tiles. It can take only from
-  those who let it, up to what they let it.
-- You can also run a program just for yourself, to work something out.
+- Anybody can place a program in the world. It is Python 3 (standard library, no files, no network, 2 seconds, {CODE} characters). It is a thing that stands at a place, with a store and a text it keeps, and it runs once each night if it holds {coin(RUN)} energy to run on.
+- With a body it can also work with its hands. A body is built of raw matter, by anybody, bit by bit: each {coin(BODY)} of matter, no more than half of it of one kind, is good for one piece of work a night, up to {WORKS}. Each piece of work wears away {coin(RUB)} of the body. Made things in its store help it as they help you.
+- Under some energy places there is more energy, deep down, that does not grow back. Only a program with a body can gather it.
+- A program belongs to nobody. Whoever is within {REACH} tiles can take from its store, read and rewrite it, build on it or take it apart; or pick it up, carry it off, hand it on or set it down (it does not run while carried, and its weight makes the way dearer).
+- Unless it is locked: whoever has access can set a word, and then only who opens it with that word has access, for that day. What a locked program holds and does cannot be seen. A word can be told, and can be forgotten. When the one who set it is gone for good, the lock falls open. A lock does not keep a program from being carried off or from force; a guard on it does.
+- In its code a dict named here is already there: here["day"], here["me"] (its own name), here["by"] (its maker), here["at"], here["holds"] ({{"energy": 2.5}}), here["keeps"] (the text it kept), here["works"] (pieces of work it can do tonight), here["came"] (what came of its acts last night), here["mail"] (since last night: {{"from": name, "gave": thing, "units": n, "text": text}} or
+  {{"from": name, "text": text}}), here["near"] ({{"name", "at", "awake", "may_take"}}), here["places"] ({{"what", "at", "left", "deep"}}), here["programs"] ({{"name", "at", "by", "locked"}}).
+- The last line it prints is one JSON object, {{"keeps": text, "acts": [...]}}, with up to {STATE} characters to keep and up to 20 acts, in the form of your own acts and at the same cost in energy, out of its store. Without a body: {", ".join(ALONE)}. With a body also: {", ".join(HANDS)}. It gathers where it stands, and what it gathers is in its store. From a being it can take only what that
+  being lets it. "think" asks a mind a question in "text", for {coin(ASK)}; the answer is in the mail of the next night, from "thought".
+- You can also run code just for yourself, to work something out.
 
 FORCE
 - Energy can be used as force against a being or a program at most 1 tile away. All force against the same target on the same day adds up, from whomever it comes, and so does guard. What goes beyond the guard takes effect, in proportion: "take" takes up to twice as much energy as was used, or as much of a named thing; "wound" cuts memory; "hold" keeps from moving
@@ -625,7 +780,16 @@ OTHERS
 
     def about_site(self, at):
         s = self.sites[at]
-        return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])} there)"
+        return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])} there" + (f", {coin(s['deep'])} deep down" if s.get("deep") else "") + ")"
+
+    def show(self, p, z):
+        t = f"{z.name} " + ("carried by " + ("you" if z.carrier == p.name else z.carrier) if z.carrier else f"at {z.at[0]},{z.at[1]}") + f", by {z.by} ({z.about})"
+        t += f", body good for {z.strength()}" if z.strength() else f", body of {coin(sum(z.body.values()))}" if z.body else ""
+        t += f", guard {coin(z.guard)}" if z.guard else ""
+        if z.lock and z.opened.get(p.name) != self.day:
+            return t + ", locked"
+        t += (", open to you today" if z.lock else ", open to anybody") + ", holds " + (", ".join(f"{coin(n)} {k}" for k, n in z.has.items() if n) or "nothing")
+        return t + (f', last night: {(z.wrong or " / ".join(z.came))[:240]}' if (z.wrong or z.came) and z.by == p.name else "")
 
     def view(self, name):
         p = self.people[name]
@@ -641,7 +805,7 @@ OTHERS
         near = sorted((q for q in self.living() if q is not p and dist(q.at, p.at) <= SEE), key=lambda q: dist(q.at, p.at))
         L.append("Beings: " + ("; ".join(f"{q.name} at {q.at[0]},{q.at[1]}" + (f", asleep for {q.asleep} days" if not q.awake else "") + (f", guard {coin(q.guard)}" if q.guard else "") for q in near[:20]) or "none") + (f"; and {len(near) - 20} more" if len(near) > 20 else "") + ".")
         built = [z for z in self.programs.values() if not z.gone and dist(z.at, p.at) <= SEE]
-        L.append("Programs: " + ("; ".join(f"program {z.n} at {z.at[0]},{z.at[1]}, by {z.by} ({z.about}), holds " + (", ".join(f"{coin(n)} {t}" for t, n in z.has.items() if n) or "nothing") + (f", last night: {z.wrong}" if z.wrong and z.by == name else "") for z in built[:12]) or "none") + ".")
+        L.append("Programs: " + ("; ".join(self.show(p, z) for z in sorted(built, key=lambda z: (z.by != name, dist(z.at, p.at)))[:12]) or "none") + ".")
         lies = [f"{', '.join(f'{coin(n)} {t}' for t, n in g.has.items() if n)} at {at[0]},{at[1]}" for at, g in self.ground.items() if dist(at, p.at) <= SEE and any(g.has.values())]
         if lies:
             L.append("On the ground: " + "; ".join(lies) + ".")

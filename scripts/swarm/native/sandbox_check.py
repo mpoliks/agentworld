@@ -3,6 +3,7 @@
 python -m scripts.swarm.native.sandbox_check    # under a minute; writes outputs/native/sandbox_check.json
 """
 
+import json
 from concurrent.futures import ProcessPoolExecutor
 from statistics import mean, median
 
@@ -10,7 +11,7 @@ from scripts.open_models import ROOT
 from scripts.paired_pilot import write_json
 from scripts.swarm.native.sandbox import FAR, E, Sandbox, dist
 
-WAYS = ("still", "loner", "maker", "sharer", "grower", "group")
+WAYS = ("still", "loner", "maker", "sharer", "grower", "group", "builder")
 THINK = 60  # energy for a usual day's thinking, in hundredths
 
 
@@ -32,6 +33,48 @@ def go(w, p, at):
         w.act(p.name, {"do": "move", "to": f"{round(p.at[0] + (at[0] - p.at[0]) * f)} {round(p.at[1] + (at[1] - p.at[1]) * f)}"})
 
 
+def digger(code, here):
+    """What a plain gathering program would print, without the box, for speed."""
+    acts = [{"do": "gather"}] * here["works"]
+    if here["holds"].get("energy", 0) > 2:
+        acts.append({"do": "give", "to": here["by"], "what": E, "units": here["holds"]["energy"] - 1})
+    return json.dumps({"keeps": "", "acts": acts}), ""
+
+
+def build(w, p, m):
+    """Saves for a machine over a place with energy deep down, keeps it whole, then builds the next. True if the day went into that."""
+    mine = [z for z in w.programs.values() if z.by == p.name and not z.gone]
+    for z in mine:
+        if dist(z.at, p.at) <= 2:
+            if z.has[E] < 30 and p.has[E] > 200:
+                w.act(p.name, {"do": "give", "to": z.name, "what": E, "units": 1})
+            if not z.strength() or sum(z.body.values()) < 2700:
+                for t in ("stone", "fibre", "clay", "metal", "salt"):
+                    if p.has[t] and z.body[t] < 1500:
+                        w.act(p.name, {"do": "build", "to": z.name, "what": t, "units": min(p.has[t], 1500 - z.body[t]) / 100})
+    if len(mine) >= 3 or p.has[E] < 1300:
+        return False
+    have = sorted((p.has[t] for t in ("stone", "fibre", "clay", "metal", "salt")), reverse=True)[:2]
+    if sum(min(n, 1500) for n in have) >= 2700:
+        deep = [(dist(at, p.at), at) for at in m["places"] if w.sites[at].get("deep", 0) > 6000 and not any(z.at == at for z in w.programs.values())]
+        if not deep:
+            return False
+        at = min(deep)[1]
+        go(w, p, at)
+        if p.at == at:
+            w.act(p.name, {"do": "place", "text": "x", "what": "digger"})
+        return True
+    t = next((t for t in ("stone", "fibre", "clay", "metal", "salt") if 0 < p.has[t] < 1400), None)
+    ends = [(dist(at, p.at), at) for at in m["places"] if w.sites[at]["what"] != E and w.sites[at]["left"] > 600 and (w.sites[at]["what"] == t if t else p.has[w.sites[at]["what"]] < 100)]
+    if not ends:
+        return False
+    go(w, p, min(ends)[1])
+    for _ in range(3):
+        if p.at == min(ends)[1]:
+            w.act(p.name, {"do": "gather"})
+    return True
+
+
 def day(w, how, minds):
     for p in sorted(w.awake(), key=lambda p: w.rng.random()):
         w.spend(p, min(p.has[E], THINK), "thinking")
@@ -42,6 +85,10 @@ def day(w, how, minds):
             continue
         if how in ("grower", "group") and p.has["pump"] >= 100 and p.at in w.sites and w.sites[p.at]["what"] == E and not (p.at in w.ground and w.ground[p.at].has["pump"] >= 100):
             w.act(p.name, {"do": "give", "to": "ground", "what": "pump", "units": p.has["pump"] / 100})
+        if how == "builder":
+            m["places"].update({at: w.sites[at]["left"] for at in w.sites if dist(at, p.at) <= 4})
+            if build(w, p, m):
+                continue
         tools = ("sieve", "coat") if how in ("maker", "sharer") else ("coat", "pump") if how == "grower" else (("coat", "pump") if int(p.at[0] + w.day) % 2 else ("pump", "coat"))
         lacks = [t for t in tools if p.has[t] < 100]
         if how in ("maker", "sharer", "grower", "group") and lacks and p.has[E] > 1200:
@@ -79,7 +126,7 @@ def day(w, how, minds):
 def one(job):
     how, seed, people, more = job
     w, minds = Sandbox(seed, people=people, judge=fits, **more), {}
-    w.run_programs = lambda: None
+    w.boxed = digger
     awake = []
     while w.day <= 120 and w.living():
         day(w, how, minds)

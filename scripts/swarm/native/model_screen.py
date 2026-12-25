@@ -38,9 +38,12 @@ NONE = {"deepseek41": HOSTS["deepseek41"], "qwen4": HOSTS["qwen4"], "nemotron35"
         "gemma4": ("google/gemma-4-26b-a4b-it", "inworld/us"), "particle1": ("particle-ai/particle-1", "particle-ai/fp8"), "ling31flash": ("inclusionai/ling-3.1-flash", "antdigital/fp8")}  # fmt: skip
 
 
+MORE = {"kimi31pro": ("moonshotai/kimi-k3.1-pro", "kt/mxfp4")}
+
+
 def host(name):
     """The host as it is listed today."""
-    model, tag = (HOSTS | NONE)[name]
+    model, tag = (HOSTS | NONE | MORE)[name]
     with urllib.request.urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=30) as f:
         e = next(e for e in json.load(f)["data"]["endpoints"] if e["tag"] == tag)
     p = e["pricing"]
