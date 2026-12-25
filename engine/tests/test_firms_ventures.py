@@ -153,7 +153,8 @@ def test_nature_answers_only_the_firm_that_asked_and_remembers_it():
     w.act("Birch boss", {"questions": [{"text": "What if?"}, {"text": "x" * 601}]})
     assert len(w.questions) == 3 and "ask nature anything" in w.rules("Dune 2")
     next_day(w)
-    assert "QUESTION 3, by Birch boss of Birch:\nWhat if?" in seen[0] and "NEW ATTEMPTS" not in seen[0]
+    assert "QUESTION 3, by Birch boss of Birch:\nWhat if?" in seen[0] and "NEW ATTEMPTS" not in seen[0] and "HOW IT REALLY WORKS" in seen[0]
+    assert "HOW IT REALLY WORKS" not in w.view("Dune 2") + w.rules("Dune 2") + w.file_of_nature({1: w.attempts[1]})
     assert "Can we do 1? ANSWER: Answer 2." in w.view("Dune 4") and "Answer 1." not in w.view("Birch boss") + w.file_of_state()
     assert [q["text"] for q in w.questions] == ["What if?"]  # unanswered, so it is read again
     next_day(w)

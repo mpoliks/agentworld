@@ -303,6 +303,16 @@ class Ventures(Offices):
         rows = "\n".join(self.attempt_words() + self.change_words() + self.facts) or "(none)"
         return f'{a}ATTEMPTS, and what they changed. A law can put money into one that is looking for it: pay to "fund attempt N"\n{rows}\n\n{mark}{b}'
 
+    def workings(self):
+        """How the world really works, for nature alone when it answers questions."""
+        text = self.rules(next(p for p in self.people() if not self.is_office(p)))
+        a, b = text.index("THE PUBLIC works"), text.index("THIS ECONOMY IS YOURS")
+        return f"""HOW IT REALLY WORKS (people know the first part; you know all of it)
+{text[a:b].strip()}
+How many customers come in a day swings slowly between about {round(5.5 * self.layers * CROWD * self.factor('customers'))} and {round(9.5 * self.layers * CROWD * self.factor('customers'))}, up and down about every 19 days, with a little chance on top. It does not depend on prices, on how many shops there are, on stock or on the day before; who is not served does not come back. It is day {self.day}: the middle of today's range is {round(self.wave() * self.layers * CROWD * self.factor('customers'))}, in five days {round((7.5 + 2 * math.sin((self.day + 5) / 3 + self.seed)) * self.layers * CROWD * self.factor('customers'))}.
+Each customer buys one good and has a most they will pay, spread evenly between {money(round(PRICE * self.public / PUBLIC * self.factor('customers_pay')))} and {money(round(DEAREST * self.public / PUBLIC * self.factor('customers_pay')))} now; it moves with what the public holds. Among shops they can afford they choose by price alone, and more likely a cheap one: for every 1.00 cheaper a shop is about twice as likely to be chosen. They do not see how full a shelf is. One who finds the shop sold out tries one more shop that has stock.
+A shop can sell goods its firm bought from another; the workshop's limit is only on what it makes. A firm can have only one of each line. Parts and goods do not spoil."""
+
     def file_of_nature(self, new, asked=()):
         lines = "\n".join(f"{f.name}: {self.kind_of(f)}; {len(f.people)} people; " + ", ".join(
             [f"makes at most {self.most(f, k)} {k} a day at {money(self.cost(f, k))} each" for k in ("parts", "goods") if k in f.lines]) for f in self.open_firms() if f.name not in self.offices)  # fmt: skip
@@ -311,7 +321,7 @@ class Ventures(Offices):
         sales = "\n".join(f"day {r['day']}: " + ", ".join(f"{n}: {s['asked']} came, {s['sold']} served at {money(s['price'])}" for n, s in r["shops"].items()) for r in self.sales[-3:]) if asked else ""
         texts = "\n\n".join(f"ATTEMPT {n}, by {a['by']} of {a['firm']}, \"{a['title']}\":\n{a['text']}" for n, a in new.items())
         past = "\n".join(self.attempt_words(whole=True, but=new)[-20:]) or "(none)"
-        return f"""{self.state_of_things()}
+        return f"""{self.workings() + chr(10) + chr(10) if asked else ""}{self.state_of_things()}
 
 WHAT EACH FIRM CAN DO
 {lines}
