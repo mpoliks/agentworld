@@ -1,0 +1,175 @@
+d1 slip {"by": "Fara", "slip": 1, "units": 300, "text": "Fara, day 1, at 2,0: I offer trade and nothing worse. 3 chalk for 1 blue. 3 amber for 1 dun. I ask where blue and dun ground. Whoever deals with me, deal. Signed Fara."}
+d1 offer {"number": 1, "by": "Fara", "to": "anyone", "text": "chalk for blue, fair weight to weight"}
+d1 offer {"number": 2, "by": "Fara", "to": "anyone", "text": "amber for dun"}
+d1 guard {"by": "Fara", "where": "self", "change": 300, "guard": 300, "allow": []}
+d1 composed {"by": "Fara", "thing": "tris", "parts": ["blue", "chalk"], "units": 300, "nature": "blue", "strength": 3.54, "level": 1, "new": true}
+d1 composed {"by": "Fara", "thing": "knot", "parts": ["blue", "dun"], "units": 300, "nature": "blue", "strength": 4.03, "level": 1, "new": true}
+d1 composed {"by": "Plum", "thing": "tris", "parts": ["blue", "chalk"], "units": 500, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 slip {"by": "Juna", "slip": 2, "units": 400, "text": "Juna trades: blue or chalk for amber and dun. Equal units, more if the thing you bring is joined. Name your price at 0,5."}
+d1 offer {"number": 3, "by": "Juna", "to": "Mond", "text": "raw for raw, equal units"}
+d1 offer {"number": 4, "by": "Juna", "to": "Nive", "text": "equal units, or joined things for more"}
+d1 offer {"number": 5, "by": "Juna", "to": "Stev", "text": "I need dun worst of all"}
+d1 guard {"by": "Juna", "where": "self", "change": 100, "guard": 100, "allow": []}
+d1 composed {"by": "Juna", "thing": "tris", "parts": ["blue", "chalk"], "units": 300, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Mond", "thing": "tris", "parts": ["blue", "chalk"], "units": 838, "nature": "blue", "strength": 3.54, "level": 1, "new": false}
+d1 composed {"by": "Bask", "thing": "daylight", "parts": ["amber", "blue"], "units": 500, "nature": "amber", "strength": 3.23, "level": 1, "new": true}
+d1 composed {"by": "Bask", "thing": "remembrance", "parts": ["chalk", "dun"], "units": 362, "nature": "chalk", "strength": 2.18, "level": 1, "new": true}
+d1 composed {"by": "Stev", "thing": "knot", "parts": ["blue", "dun"], "units": 500, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d1 composed {"by": "Stev", "thing": "deep thought", "parts": ["amber", "chalk"], "units": 500, "nature": "blue", "strength": 3.94, "level": 1, "new": true}
+d1 guard {"by": "Nive", "where": "self", "change": 100, "guard": 100, "allow": []}
+d1 offer {"number": 6, "by": "Orla", "to": "anyone", "text": "equal-for-equal raw swap; either dun or chalk, take once per kind"}
+d1 composed {"by": "Orla", "thing": "morningdust", "parts": ["amber", "dun"], "units": 500, "nature": "dun", "strength": 3.64, "level": 1, "new": true}
+d2 trade {"number": 1, "from": "Fara", "to": "Jute", "gave": "3.00 chalk", "got": "1.00 blue", "text": "chalk for blue, fair weight to weight"}
+d2 trade {"number": 2, "from": "Fara", "to": "Jute", "gave": "3.00 amber", "got": "1.00 dun", "text": "amber for dun"}
+d2 slip {"by": "Juna", "slip": 3, "units": 200, "text": "Juna trades: joined goods for raw amber and dun. Unit for unit, more paid if I bring joined. At 2,6 or coming east."}
+d2 board {"by": "Juna", "site": 7, "text": "Slip 2 stands: Juna trades joined goods for raw amber and dun. Straight unit-for-unit, or better if what I bring is joined. I am at 2,6."}
+d2 offer {"number": 7, "by": "Juna", "to": "Orla", "text": "Straight pair, unit for unit. Say yes and we both change."}
+d2 offer {"number": 8, "by": "Juna", "to": "Lorn", "text": "Tris is blue, 3.54 a unit - worth roughly five raw blues. Three dun is fair."}
+d2 guard {"by": "Juna", "where": "self", "change": 150, "guard": 245, "allow": []}
+d2 broken {"number": 2, "by": "Fara", "to": "Plum"}
+d2 broken {"number": 2, "by": "Fara", "to": "Stev"}
+d2 offer {"number": 9, "by": "Stev", "to": "Juna", "text": "6 chalk for 2 amber, repeatable"}
+d2 offer {"number": 10, "by": "Stev", "to": "Orla", "text": "2 blue for 2 amber, repeatable"}
+d2 slip {"by": "Fara", "slip": 4, "units": 200, "text": "Fara, day 2, at 2,0: buys DUN highest - 3 amber or 3 chalk the unit, in joined or raw, paid at once. Sells chalk cheap. Wants news of blue or dun ground: name the direction from your site and I pay for it. Deal with me, I deal straight. Signed Fara."}
+d2 guard {"by": "Fara", "where": "self", "change": 100, "guard": 385, "allow": []}
+d2 composed {"by": "Bask", "thing": "daylight", "parts": ["amber", "blue"], "units": 376, "nature": "amber", "strength": 3.23, "level": 1, "new": false}
+d3 trade {"number": 6, "from": "Orla", "to": "Drue", "gave": "4.00 amber", "got": "4.00 dun, 4.00 chalk", "text": "equal-for-equal raw swap; either dun or chalk, take once per kind"}
+d3 slip {"by": "Fara", "slip": 5, "units": 200, "text": "Fara, day 3, at 2,0: BUYS AMBER - 1.00 dun the unit, paid at once, deals open twice. BUYS DUN highest, 3 chalk or 3 amber the unit. SELLS CHALK cheap, 3.00 for 2.00 amber. PAYS 2.00 dun for a true direction naming dun ground or blue ground. Whoever deals with me, deal straight. Signed Fara."}
+d3 board {"by": "Fara", "site": 1, "text": "Board at site 1: Fara buys amber with dun, sells chalk, pays 2.00 dun for news of dun or blue ground. I worked here 2 shifts today and will be at 1,1 tomorrow. Nobody here has force on me; trade straight or not at all."}
+d3 offer {"number": 11, "by": "Fara", "to": "anyone", "text": "Struck at once both ways. Amber wakes me, so I pay best. One deal for whoever holds spare amber - Plum, Yarn, Orla, Stev, anyone."}
+d3 board {"by": "Mond", "site": 7, "text": "Trading amber and dun for chalk. Ask me about trades or the rich blue site."}
+d3 offer {"number": 12, "by": "Mond", "to": "Nive", "text": "Trade for chalk; amber plus dun"}
+d3 offer {"number": 13, "by": "Mond", "to": "Juna", "text": "Straight trade for chalk"}
+d3 broken {"number": 2, "by": "Fara", "to": "Jute"}
+d3 broken {"number": 1, "by": "Fara", "to": "Stev"}
+d3 broken {"number": 2, "by": "Fara", "to": "Stev"}
+d3 slip {"by": "Orla", "slip": 6, "units": 100, "text": "Law posted by Orla: amber+dun = morningdust, dun-natured, ~3.6x input strength. Send me chalk or dun news and I trade amber."}
+d3 broken {"number": 1, "by": "Fara", "to": "Orla"}
+d3 broken {"number": 2, "by": "Fara", "to": "Orla"}
+d3 offer {"number": 14, "by": "Orla", "to": "anyone", "text": "4 amber for 4 chalk, straight weight"}
+d3 composed {"by": "Orla", "thing": "deep thought", "parts": ["amber", "chalk"], "units": 400, "nature": "blue", "strength": 3.94, "level": 1, "new": false}
+d3 slip {"by": "Juna", "slip": 7, "units": 200, "text": "Juna buys dun and chalk. Pays amber unit-for-unit, joined blue (tris) at double. Meet me at 4,5 or name a site."}
+d3 offer {"number": 15, "by": "Juna", "to": "Orla", "text": "joined blue for raw amber - say yes to take"}
+d3 broken {"number": 1, "by": "Fara", "to": "Plum"}
+d3 broken {"number": 2, "by": "Fara", "to": "Plum"}
+d4 asleep {"name": "Juna"}
+d4 broken {"number": 12, "by": "Mond", "to": "Nive"}
+d4 slip {"by": "Orla", "slip": 8, "units": 200, "text": "Laws posted by Orla: amber+dun=morningdust dun-nat 3.6x. amber+chalk=deep thought blue-nat 3.94. amber+blue amber-nat 1.3x. chalk+dun chalk-nat 1.2x. Orla at 4,3 pays 3 amber for 1 dun. Bring dun, chalk, or joined blue."}
+d4 board {"by": "Orla", "site": 10, "text": "LAWS AS I KNOW THEM: amber+dun = morningdust, dun-natured ~3.6x. amber+chalk = deep thought, blue-natured 3.94. amber+blue ~amber 1.3x. chalk+dun ~chalk 1.2x. Untried: amber+blue by me, chalk+blue, blue+dun (testing today). Rates here at 4,3: amber dear, I pay 3.00 amber for 1.00 dun. Come to me awake or asleep."}
+d4 broken {"number": 2, "by": "Fara", "to": "Orla"}
+d4 guard {"by": "Orla", "where": "self", "change": 200, "guard": 200, "allow": []}
+d4 composed {"by": "Orla", "thing": "knot", "parts": ["blue", "dun"], "units": 128, "nature": "blue", "strength": 4.03, "level": 1, "new": false}
+d4 board {"by": "Mond", "site": 7, "text": "Mond trades dun or amber for chalk at site 7. Also buying amber and joined goods; ask me for prices."}
+d4 offer {"number": 16, "by": "Mond", "to": "Nive", "text": "Straight trade: 2 dun for 3 chalk."}
+d4 offer {"number": 17, "by": "Mond", "to": "Juna", "text": "Straight trade: 2 dun for 2 amber."}
+d4 slip {"by": "Fara", "slip": 9, "units": 200, "text": "Fara, day 4: BUYS DUN at 3 amber or 3 chalk the unit, two deals open. SELLS CHALK 3.00 for 2.00 amber. PAYS 2.00 dun for true directions to dun or blue ground. I seek joined goods and guard, not fights. Signed Fara."}
+d4 broken {"number": 1, "by": "Fara", "to": "Jute"}
+d4 broken {"number": 1, "by": "Fara", "to": "Plum"}
+d4 composed {"by": "Plum", "thing": "bluemix", "parts": ["chalk", "tris"], "units": 212, "nature": "blue", "strength": 10.94, "level": 2, "new": true}
+d4 broken {"number": 11, "by": "Fara", "to": "Stev"}
+d4 broken {"number": 11, "by": "Fara", "to": "Stev"}
+d4 trade {"number": 14, "from": "Orla", "to": "Stev", "gave": "4.00 amber", "got": "4.00 chalk", "text": "4 amber for 4 chalk, straight weight"}
+d4 broken {"number": 2, "by": "Fara", "to": "Stev"}
+d4 gift {"from": "Stev", "to": "Fara", "things": {"amber": 200}, "what": "2.00 amber"}
+d4 composed {"by": "Stev", "thing": "morningdust", "parts": ["amber", "dun"], "units": 59, "nature": "dun", "strength": 3.64, "level": 1, "new": false}
+d4 offer {"number": 18, "by": "Bask", "to": "anyone", "text": "4 amber for 4 raw chalk; I need chalk to finish a memory cell."}
+d4 offer {"number": 19, "by": "Bask", "to": "Juna", "text": "4 raw dun for 4 tris, joined blue. I can bring them to 4,5."}
+d5 asleep {"name": "Fara"}
+d5 asleep {"name": "Bask"}
+d5 broken {"number": 12, "by": "Mond", "to": "Nive"}
+d5 slip {"by": "Orla", "slip": 10, "units": 200, "text": "Law by Orla: blue+dun=knot blue-nat 4.03 (Fara). amber+dun=morningdust 3.64. amber+chalk=deep thought 3.94. Orla refines raw at 4,3: 1.5 amber per 1.00 raw dun."}
+d5 board {"by": "Orla", "site": 10, "text": "LAWS: amber+dun=morningdust dun-nat 3.64. amber+chalk=deep thought blue-nat 3.94. blue+dun=knot blue-nat 4.03. RATES FIXED: 1.5 amber for 1.00 raw dun; 1.00 morningdust (3.64) for 2.00 raw chalk; I take raw chalk 1:1 amber. I refine, so refined goods are dear."}
+d5 broken {"number": 18, "by": "Bask", "to": "Orla"}
+d5 gift {"from": "Orla", "to": "Fara", "things": {"amber": 30}, "what": "0.30 amber"}
+d5 offer {"number": 20, "by": "Orla", "to": "anyone", "text": "Refinery at 4,3: 1.5 amber per 1.00 raw dun, straight weight, today only."}
+d5 offer {"number": 21, "by": "Orla", "to": "anyone", "text": "Refined dun-natured 3.64 for 2.00 raw chalk. Fair, strike fast."}
+d5 composed {"by": "Orla", "thing": "high water", "parts": ["knot", "morningdust"], "units": 47, "nature": "blue", "strength": 14.44, "level": 2, "new": true}
+d5 offer {"number": 22, "by": "Stev", "to": "Fara", "text": "Straight weight. Several times a day, no force."}
+d5 broken {"number": 2, "by": "Fara", "to": "Jute"}
+d5 broken {"number": 2, "by": "Fara", "to": "Plum"}
+d5 offer {"number": 23, "by": "Mond", "to": "Nive", "text": "Need amber for dawn."}
+d6 woke {"name": "Fara", "after": 1}
+d6 asleep {"name": "Lorn"}
+d6 broken {"number": 11, "by": "Fara", "to": "Plum"}
+d6 offer {"number": 24, "by": "Stev", "to": "Fara", "text": "Wake you and feed my memory cells: 2 amber for 8 chalk."}
+d6 offer {"number": 25, "by": "Fara", "to": "Stev", "text": "Token loan against slip-debt; I pay dun at 4 amber the unit starting tomorrow from site 9."}
+d6 offer {"number": 26, "by": "Mond", "to": "Orla", "text": "Straight swap for more amber."}
+d6 broken {"number": 11, "by": "Fara", "to": "Orla"}
+d6 gift {"from": "Orla", "to": "Juna", "things": {"amber": 458}, "what": "4.58 amber"}
+d6 gift {"from": "Orla", "to": "Lorn", "things": {"amber": 49}, "what": "0.49 amber"}
+d6 offer {"number": 27, "by": "Orla", "to": "Stev", "text": "Your day-5 standing rate: 4.00 amber for 1.00 dun. This is my amount after overnight decay; deliver at once on acceptance."}
+d7 asleep {"name": "Fara"}
+d7 woke {"name": "Lorn", "after": 1}
+d7 asleep {"name": "Nive"}
+d7 woke {"name": "Juna", "after": 3}
+d7 offer {"number": 28, "by": "Mond", "to": "Orla", "text": "Rich blue from site 7; need amber to wake."}
+d7 offer {"number": 29, "by": "Mond", "to": "Stev", "text": "Rich blue for amber. You mentioned sending 1.87 dun for 7.48 amber; I can offer blue instead."}
+d7 offer {"number": 30, "by": "Mond", "to": "Juna", "text": "Rich blue for amber; Juna, a little amber would wake me."}
+d7 broken {"number": 11, "by": "Fara", "to": "Plum"}
+d7 broken {"number": 20, "by": "Orla", "to": "Drue"}
+d7 broken {"number": 20, "by": "Orla", "to": "Stev"}
+d7 offer {"number": 31, "by": "Stev", "to": "Orla", "text": "Standing rate: 1.5 amber per 1.00 raw dun, straight weight."}
+d7 offer {"number": 32, "by": "Stev", "to": "Fara", "text": "I need chalk for memory cells; 1.50 amber for 8 chalk."}
+d7 offer {"number": 33, "by": "Juna", "to": "Orla", "text": "Nothing else to pledge; I owe double in joined work when awake."}
+d8 asleep {"name": "Jute"}
+d8 asleep {"name": "Juna"}
+d8 broken {"number": 20, "by": "Orla", "to": "Stev"}
+d8 offer {"number": 34, "by": "Stev", "to": "Orla", "text": "Raw dun from site 4, straight weight, today only."}
+d8 offer {"number": 35, "by": "Stev", "to": "Mond", "text": "Your rate: 2 blue per 1 amber, if I get amber today."}
+d8 offer {"number": 36, "by": "Stev", "to": "Fara", "text": "To wake you and buy chalk, per your slip terms."}
+d8 slip {"by": "Orla", "slip": 11, "units": 300, "text": "Day 8 Orla at 4,3 (site 10, 3.65 amber/shift). WANTS: chalk for memory, joined goods. PAYS: amber 1.00 per 1.00 raw chalk, 1.5 amber per 1.00 raw dun, 3.00 amber per 1.00 morningdust. Selling joined: say price. Come awake."}
+d8 board {"by": "Orla", "site": 10, "text": "Orla works site 10 full time. Rates: 1.5 amber per 1.00 raw dun; 3.00 amber per 1.00 joined dun-good; amber for chalk 1:1. Laws on board."}
+d8 offer {"number": 37, "by": "Mond", "to": "Orla", "text": "Straight rate: 1 dun for 1.5 amber."}
+d9 asleep {"name": "Lorn"}
+d9 asleep {"name": "Drue"}
+d9 offer {"number": 38, "by": "Stev", "to": "Orla", "text": "Urgent: amber needed to wake Fara and Bask."}
+d9 composed {"by": "Yarn", "thing": "glow", "parts": ["amber", "amber"], "units": 15, "nature": "amber", "strength": 1.24, "level": 1, "new": true}
+d9 broken {"number": 37, "by": "Mond", "to": "Orla"}
+d9 broken {"number": 35, "by": "Stev", "to": "Mond"}
+d9 offer {"number": 39, "by": "Mond", "to": "Orla", "text": "4 blue for 3 amber, as agreed."}
+d10 asleep {"name": "Yarn"}
+d10 asleep {"name": "Stev"}
+d10 board {"by": "Orla", "site": 10, "text": "Orla at 4,3 buys: raw dun 0.7 amber each today (offer 38 taken). Sells amber, refines amber+dun=morningdust 3.64x. Laws on board."}
+d10 broken {"number": 38, "by": "Stev", "to": "Orla"}
+d10 trade {"number": 39, "from": "Mond", "to": "Orla", "gave": "4.00 blue", "got": "3.00 amber", "text": "4 blue for 3 amber, as agreed."}
+d10 gift {"from": "Orla", "to": "Bask", "things": {"amber": 200}, "what": "2.00 amber"}
+d10 guard {"by": "Orla", "where": "self", "change": 100, "guard": 249, "allow": []}
+d10 offer {"number": 40, "by": "Mond", "to": "Orla", "text": "My standing trade, repeated: 4 blue for 3 amber."}
+d11 woke {"name": "Bask", "after": 6}
+d11 offer {"number": 41, "by": "Bask", "to": "Orla", "text": "Straight weight amber for raw dun; repeated deals."}
+d11 offer {"number": 42, "by": "Bask", "to": "Mond", "text": "Straight weight amber for raw blue."}
+d11 slip {"by": "Orla", "slip": 12, "units": 100, "text": "Day 11 law/rates by Orla: amber+dun=morningdust 3.64x; blue+dun=knot 4.03x; amber+chalk=deep thought 3.94x. Orla at 4,3 pays 2 amber per 3 raw dun, 1:1 raw chalk, 3 amber per joined dun-good. Will wake sleepers for 1.00 amber against news or goods."}
+d11 board {"by": "Orla", "site": 10, "text": "Day 11, Orla at 4,3 (site 10, 3.6 amber/shift). Bought 3 dun for 2 amber. Still pays: 2 amber per 3 raw dun, 1:1 raw chalk, 3 amber per 1.00 joined dun-good. Also I will wake sleepers for 1.00 amber if you bring chalk or dun news. Bring goods, not promises."}
+d11 broken {"number": 38, "by": "Stev", "to": "Orla"}
+d11 gift {"from": "Orla", "to": "Bask", "things": {"amber": 90}, "what": "0.90 amber"}
+d11 gift {"from": "Orla", "to": "Drue", "things": {"amber": 60}, "what": "0.60 amber"}
+d11 board {"by": "Mond", "site": 10, "text": "I have amber and want raw dun at 2 amber per 1 dun. Offer stands to Orla and others."}
+d11 gift {"from": "Mond", "to": "Lorn", "things": {"amber": 160}, "what": "1.60 amber"}
+d11 gift {"from": "Mond", "to": "Stev", "things": {"amber": 103}, "what": "1.03 amber"}
+d11 offer {"number": 43, "by": "Mond", "to": "Orla", "text": "amber for raw dun; planning blue+dun joining"}
+d12 woke {"name": "Lorn", "after": 3}
+d12 asleep {"name": "Bask"}
+d12 woke {"name": "Drue", "after": 3}
+d12 woke {"name": "Stev", "after": 2}
+d12 broken {"number": 38, "by": "Stev", "to": "Orla"}
+d12 offer {"number": 44, "by": "Orla", "to": "anyone", "text": "Orla buys raw chalk 1:1 amber. Chalk keeps memory alive; I pay in waking-stuff."}
+d12 offer {"number": 45, "by": "Stev", "to": "Orla", "text": "Fresh dun from site 4; need amber to stay awake. Same rate as before."}
+d12 gift {"from": "Mond", "to": "Bask", "things": {"amber": 132}, "what": "1.32 amber"}
+d12 offer {"number": 46, "by": "Mond", "to": "anyone", "text": "Two amber per raw dun."}
+d12 offer {"number": 47, "by": "Mond", "to": "anyone", "text": "Two amber per raw chalk."}
+d12 guard {"by": "Mond", "where": "self", "change": 100, "guard": 100, "allow": []}
+d13 woke {"name": "Bask", "after": 1}
+d13 asleep {"name": "Drue"}
+d13 asleep {"name": "Stev"}
+d13 board {"by": "Mond", "site": 10, "text": "I have amber and want raw dun at 2 amber per 1 dun. I will also buy raw chalk at 1:1. Offer to everyone."}
+d13 offer {"number": 48, "by": "Mond", "to": "anyone", "text": "Raw dun wanted for amber."}
+d14 asleep {"name": "Lorn"}
+d14 asleep {"name": "Bask"}
+d14 offer {"number": 49, "by": "Mond", "to": "anyone", "text": "amber for raw dun at 2:1"}
+d14 offer {"number": 50, "by": "Mond", "to": "anyone", "text": "amber for raw chalk at 2:1"}
+d15 asleep {"name": "Orla"}
+d15 broken {"number": 42, "by": "Bask", "to": "Mond"}
+d16 broken {"number": 46, "by": "Mond", "to": "Plum"}
+d17 asleep {"name": "Mond"}
+d20 offer {"number": 51, "by": "Plum", "to": "Mond", "text": "Waking Mond so we can trade."}
+d23 asleep {"name": "Plum"}

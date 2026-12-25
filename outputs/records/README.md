@@ -9,6 +9,7 @@ To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
 | Archive | What it holds | Written up in |
 |---|---|---|
 | `native` | The agents' own world, 12 agents, 30 days | `docs/plans/native_world.md` |
+| `native-things` | Needs made of composed things (`things2`), the harder world (`harsh2`), and their first starts | `docs/plans/native_things.md`, `native_harsh.md` |
 | `native-hive` | The world of swarms: many minds and one mind, 30 days each | `docs/plans/native_hive.md` |
 | `commons` | The valley with an assembly, offices, undertakings and Nature, with stopped games | `docs/plans/firm_commons.md` |
 | `state`, `pacts`, `lasting` | Long-running firms: a bank and a state, shared pages and agreements, paid desk space | `docs/plans/firm_state.md`, `firm_pacts.md`, `firm_lasting.md` |
