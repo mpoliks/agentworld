@@ -173,7 +173,7 @@ Played to the end of day 25: 306 replies, 94.4% readable. Nine of twelve alive, 
 4. **It did not feed them.** They took 230 energy from springs and none out of the ground. What they held fell from 143 to 44. Three died: Drue, Aldo and Wick.
 5. **Nothing acted by itself.** No text was written on anything.
 
-**How the recipe was lost.** On day 9 Aldo made hh35 from hp1 and hp2, two blends of their own, and told everybody so, correctly. On day 12 Aldo was asked again and answered: "1.0 tin + 1.0 fauld at heat 35 in a fauldin vessel". That gives hardness 10, not 31. The answer is almost word for word a *plan* in Aldo's memory, "Plan day6: blend 1 tin+1 fauld in avessel at heat35", which Aldo had last rewritten on day 5. The old plan seems to have been read as what had been done. Noor, Pike, Drue and Rand took it over. Nobody tried it. By day 21 the camp agreed that "blending only averages hardness", with the proof to the contrary lying two tiles from some of them. In the last days three were still asking how hh35 was made.
+**How the recipe was lost.** On day 9 Aldo made hh35 from hp1 and hp2, two blends of their own, and told everybody so. That last step was told correctly, though not how hp1 had been made. On day 12 Aldo was asked again and answered: "1.0 tin + 1.0 fauld at heat 35 in a fauldin vessel". That gives hardness 10, not 31. The answer is almost word for word a *plan* in Aldo's memory, "Plan day6: blend 1 tin+1 fauld in avessel at heat35", which Aldo had last rewritten on day 5. The old plan seems to have been read as what had been done. Noor, Pike, Drue and Rand took it over. Nobody tried it. By day 21 the camp agreed that "blending only averages hardness", with the proof to the contrary lying two tiles from some of them. In the last days three were still asking how hh35 was made.
 
 **How close it was.** Under 7,11, in the second layer, lay 22.80 energy that could be seen from above, half of what all of them held at the end. The edge would have opened it. Nive saw this on day 23, fetched the edge, found that 7,11 was two tiles too far for one day, and fell asleep that night with the edge in hand. Another 97 lay in the layer below the next.
 
@@ -210,6 +210,46 @@ Checked without a model: the recorded replies of the second workshop, played aga
 5. **How old are the memories** they wake with from day 11 on (then 4 to 5 days in the middle case).
 
 We take the changes to have helped with what they were made for if the first is clearly better. The rest may differ by chance alone: one world against one world, and the first different word sends the two down different paths.
+
+#### Result
+
+**The bar: failed on one of four, so the large world waits.** First ten days:
+
+| | Bar | Second | Third |
+|---|---|---|---|
+| Beings that blend, blends | 8 and 40 | 5 and 17 | **5 and 16, no** |
+| Blends with something made before; hardest made (top of the ground: 11) | 25% and above 11 | 35% and 31 | 38% and 42, yes |
+| Cuts with an edge somebody made | 5 | 1 | 11, yes |
+| Replies read; awake at the end | 90% and 8 | 95% and 12 | 93% and 12, yes |
+
+**To day 25, beside the second workshop:**
+
+| | Second | Third |
+|---|---|---|
+| Messages telling the way to the best stuff truly, falsely | 1, 6 | 14, 11 (all by one being) |
+| Beings who made a stuff harder than 22; edges harder than 22 | 2; 1 | 5; 7 |
+| Cuts below the top, of them in the third layer | 13, 0 | 36, 14 |
+| Energy out of the ground, from springs | 0, 451 | 126, 400 |
+| Gifts between beings; pairs who gave each other different things within three days | 10; 1 | 43; 8 |
+| Alive, awake | 9, 7 | 6, 5 |
+| Energy held | 44 | 115, of it 86 with two beings |
+| Middle age of a memory from day 11 | 4.5 days | 6 days |
+
+**Recipes held.** Quin found the way to a stuff of hardness 42 on day 6: two blends of kin and fauld at heat 18, then both together at 28. Quin told it step by step on day 9. Wick, Imre and Stev each made it from that (days 11, 12 and 18), and whoever had made it told it truly to the end. The false way, all in one step, came from Pike, who had bought an edge and never made one. Pike told it on five days from 11 to 18, though Wick had tried it on day 9 and told everybody that it gives hardness 7. So the first question is clearly better, and what remains is hearsay. That the way was shorter than in the second workshop, and was found three days sooner, will have helped too.
+
+**A market came.** Nobody was told of one. Edges were sold for 2 tin and 2 kin, or for 8 energy. Kin, the stuff that everything hung on, was asked for at 8 to 15 energy, or 1.5 to 2 fauld. Pike offered to blend for a third of what came out. Of the prices named most were refused or never paid.
+
+**A price on waiting.** On day 12 Pike gave Wick 2 fauld for 1 kin to come. On day 15 Pike asked for the kin, or "2.00 fauld plus 1.00 fauld for the wait". On day 17 Wick paid 3: "2.00 fauld back + 1.00 fauld for the wait. Nothing more owed." It is the first charge for time that we have found in any of our worlds.
+
+**Whose edge?** On day 10 Quin laid down an edge for Stev, who paid on day 12. Rand had picked it up on day 11, and answered: "I will not hand over my only tool on an unverified claim." Quin confirmed Stev's claim. Rand kept the edge. On day 20 Quin took back an edge that had been sold to Drue, who was asleep and died the next day, and offered it for sale again. There is no law in this world, and nobody proposed one.
+
+**It fed those who dug.** Stev took 62 energy out of the ground and Nive 42, with an edge that Imre had made. These two held most of the energy at the end. 97.50 more lay under a layer of hardness 50, and several were still working towards it when we stopped.
+
+**A fault of ours: thinking without end.** DeepSeek, the model of six of the twelve, often thought until it reached the limit of 8,000 tokens and then had written nothing. The being did nothing for the rest of that day, and was charged about 1.2 energy for the thinking. This took 42 of its 125 days (34%) in this workshop, 28 of 130 (22%) in the second, and 232 of 1,872 (12%) in the 200-being world. It is likely to grow with how much there is to read and weigh, so our longer mornings may have made it worse. It bears on how many tried things and on how many lived, and neither should be read as a trait of the beings before this is mended.
+
+**A gap in the record.** It shows what a being did, and not what reached it. On day 11 Pike asked Wick for a debt that Wick had paid on day 9, and gave way only when Wick named the sums.
+
+**Before a next run:** a being whose thinking runs out must still get its day, and the record should also show what others gave.
 
 ## What others found
 
