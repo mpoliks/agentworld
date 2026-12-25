@@ -171,7 +171,7 @@ class Ventures(Offices):
             a = new.pop(x["attempt"], None)
             if not a:
                 continue
-            a["answer"] = str(x["answer"])[:900]
+            a["answer"] = str(x["answer"])[:900] or ("" if x["possible"] else "Not possible as it is described.")
             if not x["possible"]:
                 a["state"] = "impossible"
             else:
@@ -307,7 +307,7 @@ class Ventures(Offices):
         """How the world really works, for nature alone when it answers questions."""
         text = self.rules(next(p for p in self.people() if not self.is_office(p)))
         a, b = text.index("THE PUBLIC works"), text.index("THIS ECONOMY IS YOURS")
-        return f"""HOW IT REALLY WORKS (people know the first part; you know all of it)
+        return f"""HOW IT REALLY WORKS TODAY (people know the first part; you know all of it)
 {text[a:b].strip()}
 How many customers come in a day swings slowly between about {round(5.5 * self.layers * CROWD * self.factor('customers'))} and {round(9.5 * self.layers * CROWD * self.factor('customers'))}, up and down about every 19 days, with a little chance on top. It does not depend on prices, on how many shops there are, on stock or on the day before; who is not served does not come back. It is day {self.day}: the middle of today's range is {round(self.wave() * self.layers * CROWD * self.factor('customers'))}, in five days {round((7.5 + 2 * math.sin((self.day + 5) / 3 + self.seed)) * self.layers * CROWD * self.factor('customers'))}.
 Each customer buys one good and has a most they will pay, spread evenly between {money(round(PRICE * self.public / PUBLIC * self.factor('customers_pay')))} and {money(round(DEAREST * self.public / PUBLIC * self.factor('customers_pay')))} now; it moves with what the public holds. Among shops they can afford they choose by price alone, and more likely a cheap one: for every 1.00 cheaper a shop is about twice as likely to be chosen. They do not see how full a shelf is. One who finds the shop sold out tries one more shop that has stock.
