@@ -2,6 +2,7 @@
 
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
 python -m scripts.swarm.native.deep_run --second --spend-approved
+python -m scripts.swarm.native.deep_run --more --spend-approved     # the same world, on to day 25
 python -m scripts.swarm.native.deep_run --score workshop-2
 """
 
@@ -233,6 +234,7 @@ def main():
     parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
     parser.add_argument("--second", action="store_true")
+    parser.add_argument("--more", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
@@ -246,12 +248,12 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score(g["log"], g["stuffs"]), indent=1))
-    elif a.second:
+    elif a.second or a.more:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("workshop-2", **SECOND)
+        play("workshop-2", **{**SECOND, "days": 25 if a.more else SECOND["days"]})  # goes on from the last morning
 
 
 if __name__ == "__main__":

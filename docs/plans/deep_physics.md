@@ -153,6 +153,16 @@ Again two of the four, though not the same two, so by the rule the large world s
 
 The run ended the day after the find, so we do not know whether it would have spread. One world, one finder, and again all blends by the same model.
 
+### The same world, on to day 25
+
+Decided after seeing how the second workshop ended, so it is a look at what follows and no test. The world goes on from the morning of day 11 with nothing changed. The score of the first ten days stands. Written down before it goes on, what we will report whatever it is:
+
+1. **Does the find spread?** How many beings besides Aldo make a stuff harder than 22 themselves, by which day, and how many cut the second layer or a deeper one.
+2. **Who has the tool?** Where the first edge goes, how many edges there are that open the second layer, and who made and who uses them.
+3. **Does anybody charge?** Things given for the use of a tool, for a sample or for a recipe, whether what was promised came, and whether anyone keeps a recipe to themselves.
+4. **Does it feed them?** Energy out of the ground against energy from springs, energy held, and who falls asleep.
+5. **Does anything act by itself?** Any text written on a thing, and what it does.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.
