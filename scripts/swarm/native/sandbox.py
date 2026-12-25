@@ -600,8 +600,14 @@ class Sandbox:
             said = said if isinstance(said, dict) else {}
             if "keeps" in said:
                 z.state = (said["keeps"] if isinstance(said["keeps"], str) else json.dumps(said["keeps"]))[:STATE]
-            acts = said.get("acts")
-            z.came = [self.program_act(z, x) for x in (acts if isinstance(acts, list) else [])[:20] if not z.gone]
+            acts, z.came = said.get("acts"), []
+            for x in (acts if isinstance(acts, list) else [])[:20]:
+                if z.gone:
+                    break
+                if z.carrier:  # picked up tonight by another machine, before its turn or in it; what the run took is spent
+                    z.wrong = "it was picked up in the night and stopped"
+                    break
+                z.came.append(self.program_act(z, x))
             self.note("ran", number=z.n, by=z.by, wrong=z.wrong, did=z.came)
         asked = [z for z in self.programs.values() if z.asked and not z.gone]
         with ThreadPoolExecutor(16) as pool:

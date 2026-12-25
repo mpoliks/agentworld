@@ -268,3 +268,29 @@ print(json.dumps({"keeps": here["mail"][-1]["text"] if here["mail"] else "", "ac
     assert z.state == "yes: well?" and w.programs[2].body["clay"] == 500 and z.guard and z.at == (5, 5) and 'cannot "copy"' in " ".join(z.came), z.came
     assert b.has[E] == have - 100 - 100 - 200
     w.audit()
+
+
+def test_a_machine_picked_up_in_the_night_stops():
+    """Found by Roberto Alonso Trillo: whether it was carried was only looked at before the night's work."""
+    orders = set()
+    for seed in range(12):
+        w, a, _ = world()
+        w.rng = random.Random(seed)
+        w.sites[4, 4] = {"what": E, "left": 4000, "flow": 0, "most": 5000}
+        w.bring(a, "stone", 2000)
+        w.bring(a, "fibre", 2000)
+        for n, what in ((1, {"do": "pick up", "what": "program 2"}), (2, {"do": "gather"})):
+            do(w, a, do="place", text=json.dumps(what), what="x")
+            do(w, a, do="build", to=f"program {n}", what="stone", units=15)
+            do(w, a, do="build", to=f"program {n}", what="fibre", units=15)
+            w.bring(w.programs[n], E, 1000)
+        w.boxed = lambda code, _: (json.dumps({"acts": [json.loads(code)]}), "")
+        before = w.sites[4, 4]["left"]
+        w.run_programs()
+        z, dug = w.programs[2], before - w.sites[4, 4]["left"]
+        assert z.carrier == "program 1", w.programs[1].came
+        orders.add(bool(dug))
+        ran = [r["number"] for r in w.log if r["kind"] == "ran"]
+        assert bool(dug) == (ran.index(2) < ran.index(1)) and (dug or "picked up in the night" in z.wrong)
+        w.audit()
+    assert orders == {True, False}
