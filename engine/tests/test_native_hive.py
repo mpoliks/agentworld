@@ -135,3 +135,39 @@ def test_the_rules_name_no_institutions():
         assert "{" not in Hive(1).rules(one)
         for word in ("money", "market", "bank", "debt", "queen", "ant ", "worker", "army", " war ", "police", "kill", "wage", "tax", "government", "price", "trade"):
             assert f" {word}" not in text, word
+
+
+def test_maps_go_on_after_a_stop_and_are_scored(tmp_path, monkeypatch):
+    calls, broken = Counter(), {"on": True}
+
+    def talker(model, ledger, folder):
+        folder.mkdir(parents=True, exist_ok=True)
+
+        def ask(payload):
+            calls["n"] += 1
+            if broken["on"] and calls["n"] > 200:
+                raise RuntimeError("the line went dead")
+            one = payload["json_schema"] is run.ORDERS
+            with (folder / "replies.jsonl").open("a") as f:
+                f.write(json.dumps({"reply": {"cost": 0.001}}) + "\n")
+            return {"content": json.dumps({"orders": []} if one else {"work": 1}), "tokens": 600}
+
+        return ask
+
+    class Ledger:
+        def total(self):
+            return 0.0
+
+    monkeypatch.setattr(run, "OUT", tmp_path)
+    monkeypatch.setattr(run.cr, "Talker", talker)
+    with pytest.raises(SystemExit, match="Nothing is lost"):
+        run.maps([2, 3], Ledger(), 4, 1)
+    assert run.score([2, 3], 4) == {"unfinished": 2}
+    broken["on"] = False
+    run.maps([2, 3], Ledger(), 4, 1)
+    before = calls["n"]
+    run.maps([2, 3], Ledger(), 4, 1)  # all done already: no more calls
+    assert calls["n"] == before
+    got = run.score([2, 3], 4)
+    assert set(got["maps"]) == {2, 3} and got["maps"][2]["hive-many"]["days"] == 4 and 0 < got["p"] <= 1
+    assert run.span("2-9") == list(range(2, 10)) and run.span("99") == [99]

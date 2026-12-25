@@ -3,6 +3,8 @@
 python -m scripts.swarm.native.hive_run --run --spend-approved            # both games: "hive-many" and "hive-one"
 python -m scripts.swarm.native.hive_run --run --only hive-many --days 3 --spend-approved
 python -m scripts.swarm.native.hive_run --digest hive-many
+python -m scripts.swarm.native.hive_run --maps 2-9 --spend-approved       # the repeat; the same line again goes on where it stopped
+python -m scripts.swarm.native.hive_run --score 2-9
 """
 
 import argparse
@@ -12,6 +14,7 @@ import subprocess
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from itertools import product
 
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import costly_run as cr
@@ -20,7 +23,7 @@ from scripts.swarm.native.harsh import AIMS
 from scripts.swarm.native.hive import Hive, coin
 from scripts.swarm.native.run import OUT, ROOT, I, N, T, digest, many, thing
 
-SOURCES = ("docs/plans/native_hive.md", "scripts/swarm/native", "scripts/swarm/firms")
+SOURCES = ("docs/plans/native_hive.md", "docs/plans/native_hive_repeat.md", "scripts/swarm/native", "scripts/swarm/firms")
 MODEL, USUAL, CAP = "inkling2mini", 600, 1.5  # dollars for both games together, in a ledger of their own
 GAMES = ("hive-many", "hive-one")
 STUFF = many(thing(what=T, units=N))
@@ -118,10 +121,63 @@ def game(name, ledger, days, seed, start=None, workers=48):
 KINDS = ("memory", "struck out", "talk", "offer", "trade", "gift", "slip", "composed", "guard", "force", "ended", "held", "freed", "torn", "taken", "left", "born", "wrecked", "ground fails")
 
 
+def last_morning(folder):
+    days = [int(p.stem) for p in (folder / "days").glob("*.pkl")]
+    return max(days, default=None)
+
+
+def maps(seeds, ledger, days, workers):
+    """Both games on each map, one map after the other. A game that was cut off goes on from its last saved morning."""
+    for seed in seeds:
+        names = [f"{g}-s{seed}" for g in GAMES]
+        todo = {n: last_morning(OUT / n) for n in names}
+        todo = {n: d for n, d in todo.items() if not d or not over(n, days)}
+        if todo:
+            got = hosted.each(list(todo), lambda n, seed=seed, todo=todo: game(n, ledger, days, seed, todo[n], workers))
+            if any("done" not in x for x in got.values()):
+                raise SystemExit(f"Stopped on map {seed}: {got}\nNothing is lost. Give the same command again to go on.")
+
+
+def over(name, days):
+    """Finished: all days played, or nobody left awake."""
+    d = last_morning(OUT / name)
+    return bool(d) and (d > days or not pickle.loads((OUT / name / "days" / f"{d}.pkl").read_bytes()).awake())
+
+
+def score(seeds, days=30):
+    """Member-days awake on each map and an exact two-sided sign-flip test of the mean difference, many minus one."""
+    rows = {}
+    for seed in seeds:
+        if not all(over(f"{g}-s{seed}", days) for g in GAMES):
+            return {"unfinished": seed}
+        row = {}
+        for g in GAMES:
+            folder = OUT / f"{g}-s{seed}"
+            log = json.loads((folder / "game.json").read_text())["log"]
+            last = [r for r in log if r["kind"] == "day"]
+            replies = [json.loads(x)["reply"] for x in (folder / MODEL / "replies.jsonl").open()]
+            row[g] = {"member_days": sum(up for r in last for _, _, up in r["people"].values()),
+                      "awake_last_day": sum(up for _, _, up in last[-1]["people"].values()) if len(last) == days else 0,
+                      "days": len(last), "force": sum(r["kind"] == "force" for r in log), "trades": sum(r["kind"] == "trade" for r in log),
+                      "gifts": sum(r["kind"] == "gift" for r in log), "left": sum(r["kind"] == "left" for r in log), "cost": round(sum(x["cost"] or 0 for x in replies), 4)}  # fmt: skip
+        rows[seed] = row
+    diff = [row[GAMES[0]]["member_days"] - row[GAMES[1]]["member_days"] for row in rows.values()]
+    flips = [abs(sum(a * d for a, d in zip(f, diff, strict=True))) >= abs(sum(diff)) for f in product((1, -1), repeat=len(diff))]
+    return {"maps": rows, "difference": diff, "mean": sum(diff) / len(diff), "p": sum(flips) / len(flips)}
+
+
+def span(text):
+    a, _, b = text.partition("-")
+    return list(range(int(a), int(b or a) + 1))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", action="store_true")
     parser.add_argument("--digest")
+    parser.add_argument("--maps", type=span, help="play both games on these seeds, like 2-9")
+    parser.add_argument("--score", type=span, help="score finished maps into outputs/native/hive-repeat.json")
+    parser.add_argument("--cap", type=float, default=12.0, help="with --maps: stop before the total spent there could pass this many dollars")
     parser.add_argument("--only", choices=GAMES)
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1)
@@ -131,11 +187,21 @@ def main():
     a = parser.parse_args()
     if a.digest:
         print(digest(json.loads((OUT / a.digest / "game.json").read_text()), KINDS))
-    elif a.run:
+    elif a.score:
+        got = score(a.score, a.days)
+        if "maps" in got:
+            write_json(ROOT / "outputs/native/hive-repeat.json", got)
+        print(json.dumps(got, indent=1))
+    elif a.run or a.maps:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
+        if a.maps:
+            with hosted.alone(OUT / "hive-maps"):
+                maps(a.maps, hosted.Ledger(OUT / "hive-maps" / "ledger.jsonl", a.cap), a.days, a.workers)
+            print("ALL MAPS DONE", flush=True)
+            return
         with hosted.alone(OUT / "hive"):
             ledger = hosted.Ledger(OUT / "hive" / "ledger.jsonl", CAP)
             print(hosted.each([a.only] if a.only else list(GAMES), lambda n: game(n, ledger, a.days, a.seed, a.start if a.only else None, a.workers)), flush=True)
