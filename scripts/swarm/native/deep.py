@@ -24,8 +24,14 @@ LEAST = 10  # the smallest blend
 WORKS, PUSH = 3, 100  # pieces of work a day, and how hard one of them pushes
 KEEPS, HOLDS, LIFT = 1500, 5, 8000  # energy a body keeps without loss; what a vessel holds, in times its own amount; the most a being carries
 PARTS, CODE, TEXT, STATE = 12, 4000, 400, 1500
+PAST, LINE = 7, 190  # days of its own doings that a being is shown, and characters of each
 STANDS = 5000  # so much in lumps on one tile, and nobody gets past
 SYLLABLES = (("b", "d", "f", "g", "k", "m", "n", "r", "t", "v", "z", "sk", "tr"), ("a", "e", "i", "o", "u", "au"), ("l", "m", "n", "rn", "sk", "t", "x", "sh", "ld"))
+
+
+def clip(t):
+    """A line that is cut short says so, or half a number would pass for a whole one."""
+    return t if len(t) <= LINE else t[:LINE].rsplit(" ", 1)[0] + " (...)"
 
 
 class Part:
@@ -62,6 +68,7 @@ class Being:
     def __init__(self, name, at, day):
         self.name, self.at, self.day, self.has, self.memory, self.news = name, at, day, Counter(), "", []
         self.awake, self.asleep, self.gone, self.full, self.works, self.walked, self.parent = True, 0, None, 0, WORKS, 0, None
+        self.wrote, self.past = None, []  # the day its memory was written, and what it did: (day, words)
 
 
 class Loose:
@@ -247,13 +254,37 @@ class Deep:
             f = getattr(self, "do_" + do.replace(" ", "_"), None)
             if f is None:
                 raise No(f'there is no act "{do[:20]}"')
-            return f(p, x) or "Done."
+            came = f(p, x) or "Done."
         except No as e:
             self.note("refused", by=name, what=do, why=str(e))
-            return f"Not done: {e}."
+            came = f"Not done: {e}."
         except (KeyError, TypeError, ValueError, AttributeError, OverflowError, IndexError):
             self.note("refused", by=name, what=do, why="unclear")
-            return "Not done: it was unclear."
+            came = "Not done: it was unclear."
+        if do not in ("look", "remember", "test"):
+            try:
+                told = self.deed(do, x, came)
+            except (TypeError, ValueError, AttributeError):  # it was no sense, and is told as such
+                told = clip(f"{do[:20]}: {came}")
+            p.past = [v for v in p.past if v[0] > self.day - PAST] + [(self.day, told)]
+        return came
+
+    @staticmethod
+    def deed(do, x, came):
+        """An act and what came of it in a line, as the being is shown it later."""
+        if do == "say" and not came.startswith("Not done"):
+            to = x.get("to")
+            return f'said to {", ".join(map(str, to)) if isinstance(to, list) and to else "all"}: "' + clip(" ".join(str(x.get("text", "")).split())) + '"'
+        how = ""
+        if do == "blend" and isinstance(x.get("of"), dict):
+            how = " " + " + ".join(f"{n} {t}" for t, n in x["of"].items()) + f" at heat {x.get('heat') or 0}" + (f", {x['fuel']} burning" if x.get("fuel") else "") + (f", in {x['in']}" if x.get("in") else "")
+        elif do == "cut":
+            how = f" {x.get('on')}" + (f" with {x['with']}" if x.get("with") else "")
+        elif do in ("take", "put"):
+            how = f" {x.get('units') or ''} {x.get('what')} {'from' if do == 'take' else 'to'} {x.get('from' if do == 'take' else 'to')}"
+        elif do == "join":
+            how = " " + "; ".join(" ".join(map(str, v)) for v in x.get("parts") or []) + (f" onto {x['onto']}" if x.get("onto") else "")
+        return clip(" ".join(f"{do}{how}: {came}".split()))
 
     def work(self, p, much=1.0):
         """A piece of work, or part of one."""
@@ -654,7 +685,7 @@ class Deep:
             if z.over(i):
                 L.append(f"{i}: under part {z.over(i)[0]}")
                 continue
-            t = f"{i}: {coin(q.n)} {q.stuff} {q.shape}"
+            t = f"{i}: {coin(q.n)} {q.stuff} {q.shape}, hard {self.stuffs[q.stuff].has['hard']:.0f}"
             t += (", shut" if q.shut else ", open") if q.shape == "sheet" and z.joined(i) and len(z.parts) > 1 else ""
             t += f", holds {', '.join(f'{coin(n)} {k}' for k, n in q.has.items() if n) or 'nothing'}" if q.shape == "vessel" else ""
             if q.text:
@@ -682,7 +713,7 @@ class Deep:
         return f"{len(hear)} heard it."
 
     def do_remember(self, p, x):
-        p.memory = str(x["text"])[: PAGE * MOST_PAGES]
+        p.memory, p.wrote = str(x["text"])[: PAGE * MOST_PAGES], self.day
         self.note("remember", by=p.name, long=len(p.memory))
 
     def do_test(self, p, x):
@@ -697,7 +728,7 @@ class Deep:
             raise No("a copy needs at least 5.00 energy of yours, besides 5.00 that it takes to make")
         self.spend(p, 500, "copying")
         q = self.born(p.at, p.name)
-        q.memory, q.works = p.memory, 0
+        q.memory, q.wrote, q.past, q.works = p.memory, p.wrote, list(p.past), 0
         self.pass_on(p, q, E, n)
         q.news.append(f"You are a copy of {p.name}, made on day {self.day}, with the same memory.")
         self.note("born", by=p.name, name=q.name, units=n)
@@ -1070,7 +1101,12 @@ OTHERS
             L.append("You also hold " + ", ".join(f"{coin(n)} {t}" for n, t in hold[30:]) + ".")
         if mine:
             L.append("You carry: " + " | ".join(f"{z.name} ({z.called}): {self.show(z)}" for z in mine[:6]))
-        L.append(f"\nYOUR MEMORY ({len(p.memory)} characters)\n{p.memory or '(empty)'}")
+        L.append(f"\nYOUR MEMORY ({len(p.memory)} characters{f', written on day {p.wrote}' if p.memory and p.wrote else ''})\n{p.memory or '(empty)'}")
+        did = {}
+        for d, t in p.past:
+            if self.day - PAST <= d < self.day:
+                did.setdefault(d, []).append(t)
+        L.append(f"\nWHAT YOU DID IN THE LAST {PAST} DAYS, AND WHAT CAME OF IT\n" + ("\n".join(f"Day {d}: " + " | ".join(v) for d, v in did.items()) or "Nothing."))
         got, p.news = p.news[-20:], []
         L.append("\nSINCE YOU LAST LOOKED\n" + ("\n".join(f"- {t}" for t in got) or "Nothing reached you."))
         L.append("\nIN SIGHT")

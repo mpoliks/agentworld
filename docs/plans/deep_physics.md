@@ -189,6 +189,28 @@ Played to the end of day 25: 306 replies, 94.4% readable. Nine of twelve alive, 
 
 This was one small world, seen after its first ten days had been scored, so these are leads and not findings.
 
+### The third workshop: the same world, with the three changes
+
+Fixed before it is played. Same seed, same start, same models for the same beings, 25 days. New are only the three changes above:
+
+1. Each morning a being is shown what it did in the last 7 days and what came of it, a line for each act, as the world recorded it. Looking, remembering and testing code are left out. A copy starts with the lines of the one it was copied from. The record costs no energy, unlike memory, and what is older than 7 days is gone from it.
+2. The memory says on which day it was written.
+3. Every part of a thing in sight shows its hardness.
+
+Checked without a model: the recorded replies of the second workshop, played again through the changed code, give the same world event for event, so the laws are untouched. On the morning of day 12 Aldo would have had the line of day 9 with the true way to hh35 in view.
+
+**The bar for the large world stays**: the same four questions on the first ten days, all four to be passed.
+
+**Did the changes help?** Reported to day 25 beside the second workshop, whatever it is:
+
+1. **Are recipes told truly?** Every message that says how a stuff was made, compared with the record. In the second workshop Aldo told the way to hh35 truly once and falsely from day 12 on.
+2. **Does a find spread?** Beings who make a stuff harder than 22 (then 2), and edges harder than 22 (then 1).
+3. **Do they get below, and does it feed them?** Cuts below the top (then 13, the last on day 15), and energy out of the ground (then none).
+4. **How do they live?** Alive and awake at the end (then 9 and 7), energy held (then 44).
+5. **How old are the memories** they wake with from day 11 on (then 4 to 5 days in the middle case).
+
+We take the changes to have helped with what they were made for if the first is clearly better. The rest may differ by chance alone: one world against one world, and the first different word sends the two down different paths.
+
 ## What others found
 
 Read through search results and abstracts only; the papers themselves were out of reach from here, so each is to be read in full before we lean on it.

@@ -297,3 +297,38 @@ def test_the_view_tells_loose_from_what_is_to_be_cut():
     do(w, a, do="put", what=t, units=1, to="ground")
     assert f"to be taken: 1.00 {t}" in w.view(a.name) and f"to be taken: 1.00 {t}" in do(w, a, do="look", at="ground")
     assert "You took 1.00" in do(w, a, do="take", what=t, units=1)
+
+
+def test_a_being_is_shown_what_it_did_and_when_its_memory_was_written():
+    w, a, b = world()
+    have(w, a, iron=5, chalk=5)
+    assert "WHAT YOU DID IN THE LAST 7 DAYS, AND WHAT CAME OF IT\nNothing." in w.view(a.name) and "written on" not in w.view(a.name)
+    do(w, a, do="remember", text="I will blend iron and chalk half and half")
+    said = do(w, a, do="blend", of={"iron": 0.2, "chalk": 0.8}, heat=12, name="gob")
+    do(w, a, do="say", to=[b.name], text="long " * 60 + "13")
+    do(w, a, do="take", what="gold", units=1)
+    assert "blend" not in w.view(a.name).split("WHAT YOU DID")[1]  # what was done today is still before its eyes
+    night(w)
+    seen = w.view(a.name)
+    assert "written on day 1)" in seen and f"Day 1: blend 0.2 iron + 0.8 chalk at heat 12: {said[:40]}" in seen
+    assert "long (...)" in seen and "take 1 gold from None: Not done" in seen and "blend" not in w.view(b.name)
+    for _ in range(6):
+        night(w)
+    assert "Day 1: blend" in w.view(a.name)  # day 8 shows days 1 to 7
+    night(w)
+    assert "Day 1" not in w.view(a.name) and "written on day 1)" in w.view(a.name)
+
+
+def test_an_edge_in_sight_shows_its_hardness():
+    w, a, b = world()
+    have(w, a, iron=2)
+    do(w, a, do="join", name="hh99", parts=[["iron", "edge", 1]])
+    assert "1.00 iron edge, hard 60" in w.view(a.name) and "1.00 iron edge, hard 60" in w.view(b.name)
+
+
+def test_nonsense_is_told_and_does_not_stop_the_world():
+    w, a, _ = world()
+    for x in ({"do": "blend", "of": 5}, {"do": "join", "parts": [5, None]}, {"do": "join", "parts": 7}, {"do": "say"}, {"do": "take", "what": None}, {"do": "fly" * 30}):
+        assert "Not done" in do(w, a, **x)
+    night(w)
+    assert w.view(a.name).count("Not done") == 6

@@ -3,7 +3,8 @@
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
 python -m scripts.swarm.native.deep_run --second --spend-approved
 python -m scripts.swarm.native.deep_run --more --spend-approved     # the same world, on to day 25
-python -m scripts.swarm.native.deep_run --score workshop-2
+python -m scripts.swarm.native.deep_run --third --spend-approved    # the same world anew to day 25, with the three changes
+python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
 import argparse
@@ -20,7 +21,7 @@ from statistics import median
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
 from scripts.swarm.native import hive_run as hr
-from scripts.swarm.native.deep import SEE, Deep, E
+from scripts.swarm.native.deep import PAST, SEE, Deep, E
 from scripts.swarm.native.matter import LAYERS, OPEN_FIRE
 from scripts.swarm.native.run import ROOT, N, T, many, thing
 from scripts.swarm.native.sandbox_run import STEPS, THINK, Minds
@@ -39,7 +40,7 @@ You get up to {STEPS} looks a day. Answer each with one JSON object: "think" is 
 - join: "what" lists parts as stuff, shape and units, like "abc rod 1; xyz sheet 2.5"; "with" lists the joints by the numbers of the parts, from 0, like "0-1, 1-2"; "text" is what you call it. With "on" a thing, the new parts go onto it and are numbered on from its last. With "on" a part, "what" its stuff and "units", that part gets more of the same.
 - part: "on" is the part that is taken off. write: "on" is the part, "text" what is written on it.
 - look: "on" is a thing or a stuff in reach.
-- say: "on" is a name, or "all" for all near; "text". remember: "text" becomes your whole memory, so repeat in it what you want to keep. You know nothing of earlier days but what is in it.
+- say: "on" is a name, or "all" for all near; "text". remember: "text" becomes your whole memory, so repeat in it what you want to keep. Of earlier days you know only what is in it and, from the last {PAST} days, what you did yourself, which you are shown each morning.
 - test: "text" is code to run for yourself; you see what it prints.
 - copy: "units" of energy the copy starts with. merge: "on" is a being."""
 
@@ -229,13 +230,18 @@ WORKSHOP = {"days": 10, "people": 12, "seed": 803, "cap": 0.5, "panel": {"kimi31
 SECOND = {**WORKSHOP, "seed": 911, "cap": 0.26, "panel": {"deepseek41": ("low", 6, 1290), "inkling2mini": ("low", 3, 175), "gptoss120b": ("low", 2, 430), "qwen4": ("none", 1, 275)}}
 
 
+THIRD = {**SECOND, "days": 25, "cap": 0.25}  # the same world and minds, with what the plan calls the three changes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
     parser.add_argument("--second", action="store_true")
     parser.add_argument("--more", action="store_true")
+    parser.add_argument("--third", action="store_true")
     parser.add_argument("--score")
+    parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
     if a.pick:
@@ -247,13 +253,16 @@ def main():
             print(way, json.dumps(script(SECOND["seed"], SECOND["people"], SECOND["days"], way)))
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
-        print(json.dumps(score(g["log"], g["stuffs"]), indent=1))
-    elif a.second or a.more:
+        print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
+    elif a.second or a.more or a.third:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("workshop-2", **{**SECOND, "days": 25 if a.more else SECOND["days"]})  # goes on from the last morning
+        if a.third:
+            play("workshop-3", **THIRD)
+        else:
+            play("workshop-2", **{**SECOND, "days": 25 if a.more else SECOND["days"]})  # goes on from the last morning
 
 
 if __name__ == "__main__":
