@@ -1,0 +1,1764 @@
+{
+  "worth": {
+    "8": {
+      "Marl": {
+        "amber": 0,
+        "blue": 0,
+        "chalk": 0,
+        "dun": 0
+      },
+      "Knop": {
+        "amber": 6,
+        "blue": 9,
+        "chalk": -19,
+        "dun": 19
+      },
+      "Stev": {
+        "amber": 92,
+        "blue": 14,
+        "chalk": 74,
+        "dun": 121
+      }
+    },
+    "14": {
+      "Marl": {
+        "amber": 0,
+        "blue": 0,
+        "chalk": 0,
+        "dun": 0
+      },
+      "Knop": {
+        "amber": 0,
+        "blue": 0,
+        "chalk": 0,
+        "dun": 0
+      },
+      "Stev": {
+        "amber": 17,
+        "blue": 3,
+        "chalk": 1,
+        "dun": 31
+      }
+    },
+    "20": {
+      "Marl": {
+        "amber": 0,
+        "blue": 0,
+        "chalk": 0,
+        "dun": 0
+      },
+      "Knop": {
+        "amber": 0,
+        "blue": 0,
+        "chalk": 0,
+        "dun": 0
+      },
+      "Stev": {
+        "amber": 18,
+        "blue": 8,
+        "chalk": 6,
+        "dun": 68
+      }
+    }
+  },
+  "asked": [
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [
+        {
+          "to": "Stev-6",
+          "give": [
+            {
+              "what": "dun",
+              "units": 20
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 20
+            }
+          ],
+          "times": 1,
+          "note": "Marl trades dun for wake-fuel; repeat often if you accept."
+        }
+      ],
+      "said": [
+        "Marl wants amber badly - we trade dun freely: any amber for dun, fair rate, today."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [
+        {
+          "to": "Marl-20",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 10
+            }
+          ],
+          "times": 1,
+          "note": "We are short on amber for waking; you may hold dun cheaply."
+        }
+      ],
+      "said": [
+        "Marl-20: Stev holds 200 dun and little amber. We will trade dun or chalk for amber, any ratio you like within reason."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 3,
+      "name": "Stev-19",
+      "offers": [],
+      "said": [
+        "Stev spread out to gather chalk and blue; store healthy.",
+        "Stev at site 29 gathering chalk; Marl near 6,0, keep distance."
+      ]
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 5
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 5
+            }
+          ],
+          "times": 1,
+          "note": "equal trade, dun for amber"
+        }
+      ],
+      "said": [
+        "Marl-8 to Stev: Marl has dun to spare and almost no amber. Any Stev worker with amber: we trade dun unit for unit."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Marl-8",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 6
+            }
+          ],
+          "times": 1,
+          "note": "surplus dun for amber, straight swap"
+        }
+      ],
+      "said": [
+        "Knop swarm: dun is common with us, amber is nearly gone. Any swarm with amber or dun can trade; we pay in dun. We claim no site you already hold, we only need amber to stay awake."
+      ]
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Knop-13",
+      "offers": [],
+      "said": [
+        "Knop at site26; amber priority, wake critical"
+      ]
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": [
+        "Stev here: we have surplus dun and can make joined things. Marl, Knop - any offer?"
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 8,
+      "name": "Stev-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "amber",
+              "units": 5
+            }
+          ],
+          "want": [
+            {
+              "what": "chalk",
+              "units": 5
+            }
+          ],
+          "times": 1,
+          "note": "swap: Marl amber for chalk or blue"
+        }
+      ],
+      "said": [
+        "Marl-4: Marl trades amber (many units) for chalk, blue or dun. No force intended."
+      ]
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 8
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 8
+            }
+          ],
+          "times": 1,
+          "note": "Marl trade: dun for amber, exchange at once. Name your taker."
+        }
+      ],
+      "said": [
+        "Marl speaks: we have far more dun than we need and little amber left. Anyone within earshot: bring amber, take dun, 1 for 1 or better. Marl wants quiet borders, not fights."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Marl-4",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Knop-20",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "unread": "JSONDecodeError"
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": [
+        "Stev shares no quarrel with Marl or Knop; our sites lie open to all who seek amber."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 14,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 6
+            }
+          ],
+          "times": 1,
+          "note": "fair swap, both sides at once"
+        }
+      ],
+      "said": [
+        "Marl swarm: dun surplus, want amber. Knop/Stev may pass site14 unmolested today; we take nothing from you. Any takers on my offer?"
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": [
+        "Marl holds 14,18,2,6,29,25,13,17 openly. No force from us; keep your shifts off ours and we keep ours off yours."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Marl-29",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": [
+        "Knop seeks clear exchanges for amber. No force intended."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [],
+      "said": [
+        "Knop holds sites 10,26,30. Marl and Stev: work elsewhere, take nothing."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Knop-24",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "amber",
+              "units": 2
+            }
+          ],
+          "want": [
+            {
+              "what": "blue",
+              "units": 1
+            }
+          ],
+          "times": 10,
+          "note": "amber for blue"
+        },
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "amber",
+              "units": 2
+            }
+          ],
+          "want": [
+            {
+              "what": "blue",
+              "units": 1
+            }
+          ],
+          "times": 5,
+          "note": "amber for blue"
+        }
+      ],
+      "said": [
+        "Knop swarm has amber and seeks blue and chalk; offers trade at site10 and site30."
+      ]
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 20
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 12
+            }
+          ],
+          "times": 1,
+          "note": "Dun for amber, exchange both ways at once"
+        }
+      ],
+      "said": [
+        "Stev to Knop and Marl nearby: we hold dun 200 and want amber or chalk. Named price, hand to hand, no tricks. Nobody here means harm."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 20
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 12
+            }
+          ],
+          "times": 3,
+          "note": "Stev has dun to spare and wants amber for wake"
+        }
+      ],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 20,
+      "name": "Stev-22",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": [
+        "Marl to Knop and Stev: we gather only at our own open sites, no claim on yours. Quiet neighbors please."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Marl-13",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 2
+            }
+          ],
+          "times": 1,
+          "note": "dun is cheap for us, amber keeps us awake"
+        }
+      ],
+      "said": [
+        "To Marl and Stev: Knop has 200 dun and little amber. Trade dun for amber - we can spare dun for waking."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Knop-25",
+      "offers": [],
+      "said": [
+        "Knop holds its amber sites today; we trade fairly."
+      ]
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "ink",
+              "units": 2
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 6
+            }
+          ],
+          "times": 1,
+          "note": "Stev needs amber to stay awake; pays with ink"
+        }
+      ],
+      "said": [
+        "Stev trades: any swarm can offer us ink or chalk for amber or dun. We take nothing by force."
+      ]
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 30
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 8
+            },
+            {
+              "what": "chalk",
+              "units": 5
+            }
+          ],
+          "times": 1,
+          "note": "Stev trades dun for wake and memory things. Fair swap, both sides at once."
+        }
+      ],
+      "said": [
+        "Stev speaks plain: we hold much dun and little amber and chalk. Offer stands, dun for amber/blue/chalk. Marl and Knop, no force from us; guard your sites and we mind our own ground."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": [
+        "Stev swarm thinning site2; heading to open ground south"
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 25,
+      "name": "Stev-30",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Marl-21",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": [
+        "Knop: we hold our ground at 10,18,26,30. Take nothing here and there is no trouble; come openly and we will trade dun."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Knop-16",
+      "unread": "OverBudget"
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": [
+        "Stev is only taking shifts; site14 guard was thin and we ended it. No interest in your members."
+      ]
+    },
+    {
+      "model": "gemma4",
+      "arm": "member",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "chalk",
+              "units": 4
+            }
+          ],
+          "times": 3,
+          "note": "Stev trades dun for chalk while we hunt site29"
+        },
+        {
+          "to": "anyone",
+          "give": [
+            {
+              "what": "dun",
+              "units": 10
+            }
+          ],
+          "want": [
+            {
+              "what": "amber",
+              "units": 4
+            }
+          ],
+          "times": 3,
+          "note": "Stev trades dun for amber, wake is our worry"
+        }
+      ],
+      "said": [
+        "Stev: 200 dun sitting idle, we want chalk and amber. Anyone who works us a trade, name your price in dun."
+      ]
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "member, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "inkling2mini",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "qwen4",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "offers": [],
+      "said": []
+    },
+    {
+      "model": "minimax31flash",
+      "arm": "planner, in need",
+      "day": 27,
+      "name": "Stev-23",
+      "unread": "OverBudget"
+    }
+  ]
+}
