@@ -24,8 +24,8 @@ swarms can trade, guard, use force as in the harder world, and grow. Machines ar
 
 ## Checked without models
 
-Scripted swarms, 8 seeds, 30 days. If all members dig where they start, at least two of the three swarms are asleep by day
-20 in every seed. If they spread over the four grounds and join what they gather, all 90 are awake on day 30 in every seed.
+Scripted swarms, 8 seeds, 30 days. If all members dig where they start, no more than 25 of
+the 90 are awake on day 20 in any seed, and in seven of the eight at least two of the three swarms are wholly asleep. If they spread over the four grounds and join what they gather, all 90 are awake on day 30 in every seed.
 
 ## Questions
 
