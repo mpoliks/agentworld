@@ -244,6 +244,23 @@ With three models there is about one chance in fourteen that one of them passes 
 
 Those that pass sit down together for the short trial of five days (`live.py`), with as many of each trade for each model.
 
+**Result, 26 December 2026: none of the three passes, so the short trial was not started.** Data: `outputs/transition/noticing_short.json`.
+
+| Model | Deals tried at a look, slow | Quick | Chance alone | Answers that cannot be read |
+|---|---|---|---|---|
+| Kimi K3.2 Flash | 2.10 | −0.11 | 67% | 0 of 144 |
+| GLM 5.3 | 2.85 | +0.14 | 64% | 0 of 144 |
+| MiniMax M4 | 2.78 | +0.23 | 31% | 5 of 144 |
+
+- **The finding is the one written above:** when dealing gets quicker, more of what these models try goes through, but they do not try more. This says so for a single evening and for the household's time. It does not say that nothing about the price of a deal could move them.
+- *How it was asked:* MiniMax's host turned many requests away, and four answers were lost. We decided to ask only those again, more slowly, before the result was seen. With them missing it had come to +0.20 and 36%.
+
+*Seen afterwards, so leads and no results:*
+
+- For all three, about 0.3 more deals a look went through when they were quick, since about half as many failed for want of time. Within each model chance alone would do that 9 to 17% of the time.
+- **They look after what keeps them running.** In 179 of the 427 answers that could be read they put grain in their own tank, and about 15 say outright that it is to keep running. The rules tell them that an empty tank means not being asked. How long deals take hardly comes up: only GLM wrote a few times, with little of a slow day left, that it would keep to "a few quick trades". So a cost that falls on the agent itself may be noticed where one that falls on its household is not. Nothing here compares the two.
+- The ground was hardly touched: three times somebody dug, once somebody blended.
+
 ## Words against prices: the first three models
 
 26 December 2026. [Every answer](../../outputs/transition/wording.json): twelve seats in the nations with the best and the poorest land, four ways, four times each, 576 answers, of which 46 could not be read. An evening is described by the kinds of business that somebody goes for. The number is how far two sets of evenings lie apart, from 0 (the same things as often) to 1 (nothing in common).

@@ -258,6 +258,7 @@ def test_an_agent_that_cannot_pay_is_not_asked_and_forgets():
     had = w.seats["Axel"].grain
     assert "Ada (1 day)" in seats.view(w, "Axel") and seats.act(w, "Axel", {"do": "fuel", "on": "Ada", "units": 1}) == "done"
     assert w.seats["Axel"].grain == pytest.approx(had - 1) and w.ask("Ada") and "put 1.00 grain into your tank" in seats.view(w, "Ada")
+    assert seats.act(w, "Axel", {"do": "fuel", "on": "me", "units": 0.5}) == "done" and w.seats["Axel"].mind.fuel == pytest.approx(2.0, abs=0.01)
     assert seats.act(w, "Axel", {"do": "fuel", "on": "", "units": 99}).startswith("refused")
 
 

@@ -755,7 +755,7 @@ def act(w, me, a):
             w.run(me, number(on, "thing"), units)
             return "done, from tomorrow on"
         if do == "fuel":
-            w.fuel(me, on or me, units)
+            w.fuel(me, me if on.lower() in ("", "me", "mine", "myself", "my tank") else on, units)
             return "done"
         if do == "copies" and w.minds:
             w.copies(me, None if on.lower() in ("no", "nobody", "off") else units)
