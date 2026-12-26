@@ -1,7 +1,7 @@
 """Hosted models living in the deep world. Design: docs/plans/deep_physics.md
 
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
-python -m scripts.swarm.native.deep_run --fourth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
+python -m scripts.swarm.native.deep_run --fifth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
 python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
@@ -105,10 +105,11 @@ def act(w, n, a):
 
 
 def workshop(seed, people):
-    """All start within sight of each other, in the middle."""
+    """All start in the middle, twelve within sight of each other, and more on as much more ground."""
     w, r = Deep(seed, people=people), random.Random(seed)
+    far = round((5 * (people / 12) ** 0.5 - 1) / 2)
     for p in w.living():
-        p.at = tuple(w.size // 2 + r.randint(-2, 2) for _ in range(2))
+        p.at = tuple(w.size // 2 + r.randint(-far, far) for _ in range(2))
     return w
 
 
@@ -258,14 +259,15 @@ SECOND = {**WORKSHOP, "seed": 911, "cap": 0.26, "panel": {"deepseek41": ("low", 
 
 
 THIRD = {**SECOND, "days": 25, "cap": 0.25}  # the same world and minds, with what the plan calls the three changes; played at commit d5c3414
-FOURTH = {**SECOND, "seed": 902, "days": 25, "cap": 0.25}  # the next harder world after the middle one, and nobody loses a day to long thinking
+FOURTH = {**SECOND, "seed": 902, "days": 25, "cap": 0.25}  # the next harder world after the middle one, and nobody loses a day to long thinking; played at commit d82d489
+FIFTH = {**FOURTH, "people": 36, "cap": 0.75, "panel": {m: (e, 3 * n, t) for m, (e, n, t) in SECOND["panel"].items()}}  # the same stuffs and laws for three times as many
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
-    parser.add_argument("--fourth", action="store_true")
+    parser.add_argument("--fifth", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -280,12 +282,12 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.fourth:
+    elif a.fifth:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("workshop-4", **FOURTH)
+        play("workshop-5", **FIFTH)
 
 
 if __name__ == "__main__":

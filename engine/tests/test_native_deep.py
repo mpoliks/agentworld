@@ -368,3 +368,14 @@ def test_a_being_whose_thinking_runs_out_still_gets_its_day():
     looks = [r for r in w.log if r["kind"] == "look"]
     assert [(r["read"], r["ran_out"], r["tokens"], round(r["cost"], 2)) for r in looks] == [(True, True, 6050, 0.6)] * 2
     assert sum(r["kind"] == "say" for r in w.log) == 2 and all("so I will say hello" in p["messages"][-1]["content"] and p["seed"].endswith(":answer") for p in seen)
+
+
+def test_a_larger_workshop_has_the_same_stuffs_and_laws_and_as_much_ground_for_each():
+    small, large = workshop(902, 12), workshop(902, 36)
+    assert {k: (s.has, s.layer) for k, s in small.stuffs.items()} == {k: (s.has, s.layer) for k, s in large.stuffs.items()}
+    assert [r for _, r in small.regions] == [r for _, r in large.regions]
+    for w, far in ((small, 2), (large, 4)):
+        assert max(abs(c - w.size // 2) for p in w.living() for c in p.at) <= far
+        assert 13 <= w.size**2 / len(w.people) <= 15 and 0.8 <= len(w.springs) / len(w.people) <= 1
+    a, b = (w.law.work([(w.stuffs["fan"], 30), (w.stuffs["bom"], 70)], 10).has for w in (small, large))
+    assert a == b

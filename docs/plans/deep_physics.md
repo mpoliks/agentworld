@@ -349,3 +349,17 @@ Below that layer, in five holes that they had already opened down to it, lay 536
 So here the open sharing of a recipe did two things. It let eight beings do what one had found. It also seems to have set what all of them tried next. In the third world the recipe that spread was itself a blend of blends, and there it led on. This is a reading of one world, and not a finding about sharing.
 
 **Trying may have cost those who tried.** All four who died, on days 23 and 25, had blended, and Sabe, who blended most, was asleep with nothing at the end. None of the four who never blended died, and two of them, Noor and Yarn, held 35 of the 58 energy that was left. With twelve beings this can be chance, and the models are not spread evenly over the two groups.
+
+### The fifth workshop: three times as many, with the same stuffs and laws
+
+Written before the run. **The question:** do 36 beings find what 12 missed? In the fourth workshop nobody made a stuff harder than 36, though fan and bom, which they held, give 48.
+
+**The same as before:** the stuffs, the laws, what lies in which region, the rules the beings read, the models in the same shares (three times as many of each), the ground and the springs for each being, and 25 days. **Different:** 36 beings instead of 12, on a map of 22 by 22 instead of 13 by 13, starting on as much more ground. A voice still carries 5 tiles, and a being still hears at most 20 things a day. So the 36 will hardly be one crowd, and that is part of what a larger world is.
+
+**The answer is yes** if by day 25 somebody has made a stuff harder than 36, **and no** if nobody has. We also report who made it, on which day, from what, and whether they kept to the shares and the heat that others had told them.
+
+**Beside it, for each being so that the two can be compared:** blends; different pairs of stuffs tried, and the share of all blends at heat 18 or more; how far the first good recipe spread, and whether another spread elsewhere; cuts below the top and energy out of the ground; gifts and two-way exchanges; any charge for time, claim passed on, shared store or dispute; who lived, how energy was spread, and whether those who tried fared worse than those who did not.
+
+**The bar for the large world** is read with its counts times three: 24 beings that blend and 120 blends, 25% on something made and harder than the top of the ground, 15 cuts with an edge somebody made, 90% read and 24 awake, all on the first ten days.
+
+**What it can show.** One world of each size. If 36 find it, size may have helped or luck may have. If they do not, more beings alone are not enough here. The run stops at the approved sum, and if that comes before day 25 we say so and compare up to the last full day.
