@@ -783,7 +783,7 @@ class World:
         if not o.times:
             del self.offers[n]
         self.count(o, who, times, layer)
-        self.log[-1]["took"] = {x: round(h, 4) for x, h in fees.items()}
+        self.log[-1] |= {"took": {x: round(h, 4) for x, h in fees.items()}, "layer": layer}
         return times
 
     def count(self, o, who, times, layer):

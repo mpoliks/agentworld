@@ -8,7 +8,7 @@ import pytest
 
 from engine.tests.test_firms_hosted import serving
 from scripts.swarm.firms import hosted
-from scripts.swarm.transition import seats, wording
+from scripts.swarm.transition import noticing, seats, wording
 from scripts.swarm.transition.world import AGENTS, EIGHT, SLOPE, Bundle, Refused, Terms, World
 
 
@@ -201,7 +201,7 @@ def test_a_notebook_lasts_and_old_pages_have_to_be_looked_up():
         seen = seats.view(w, "Ada", words)
         assert "Look at Harvests." in seen and '"Harvests"' in seen and "about Coin" in seen and "270 hours, 141" not in seen  # only the title of the oldest
         assert "about Coin" not in seats.view(w, "Abel", words)
-    assert do("Ada", do="open", on="harvests; Coin") == "you will see it when you next look. It took you 0.2 hours"
+    assert do("Ada", do="open", on="harvests; Coin") == "you will see it when you next look. It took you 12 minutes"
     seen = seats.view(w, "Ada", "lived")
     assert "270 hours, 141 grain.\nDay 19: 352 hours" in seen and seen.count("about Coin") == 1
     w.night()
@@ -239,9 +239,9 @@ def test_pages_can_be_given_sold_and_left_to_a_firm():
 
 
 def test_time_is_told_afterwards():
-    for costs, took in ((SLOPE, "0.25"), (AGENTS, "0.0025")):
+    for costs, took in ((SLOPE, "15 minutes"), (AGENTS, "9 seconds")):
         w = World(1, costs, EIGHT)
-        assert seats.did(w, "Ada", {"do": "say", "to": "Axel", "text": "Hello"}) == f"said. It took you {took} hours"
+        assert seats.did(w, "Ada", {"do": "say", "to": "Axel", "text": "Hello"}) == f"said. It took you {took}"
         assert seats.did(w, "Ada", {"do": "eat", "units": 2}).endswith("if they are there")
 
 
@@ -299,6 +299,47 @@ def test_it_stops_paying_for_silence(tmp_path, ada):
     with serving(lambda n, sent: (200, empty)) as (url, seen), pytest.raises(wording.Silent):
         wording.ask("m", wording.Brief("m", hosted.Ledger(tmp_path / "ledger.jsonl", 1.0), tmp_path / "m", url, wait=0.001, host=host), todo)
     assert len(seen) == wording.FIRST and seen[0][0]["reasoning"] == {"enabled": False}
+
+
+def test_an_evening_is_the_same_but_for_what_deals_took():
+    e = wording.evening(1, "Alma")
+    slow, quick = (seats.view(noticing.before(e, way), "Alma", "lived").splitlines() for way in ("slow", "quick"))
+    changed = [(x, y) for x, y in zip(slow, quick, strict=True) if x != y]
+    assert changed and all(x.split("It took you")[0] == y.split("It took you")[0] for x, y in changed) and "second" in changed[0][1]
+    assert slow == seats.view(e, "Alma", "lived").splitlines()
+    assert numbers(seats.view(e, "Alma", "lived")) == numbers(seats.view(e, "Alma", "lived other"))
+    a, b = (set(numbers(seats.rules(e, "Alma", words))) | {8.0} for words in ("lived", "lived other"))  # one of them counts the nations
+    assert a == b
+
+
+def test_the_rule_for_noticing():
+    def rows(**deals):
+        return [{"seed": 2, "seat": s, "way": way.replace("_", " "), "looks": [{"deals": n + (i + k) % 2} for k in range(3)]} for s in "abcdefgh" for way, n in {"slow": 2, "quick": 2, "other_words": 2, **deals}.items() for i in range(3)]
+
+    assert not noticing.judge(rows())["plays"] and noticing.judge(rows(quick=4))["plays"]
+    assert not noticing.judge(rows(quick=0))["plays"]  # the wrong way
+    assert not noticing.judge(rows(quick=4, other_words=5))["plays"] and not noticing.judge(rows(quick=4, other_words=0))["plays"]  # other words move it as much
+    silent = [{**r, "looks": [{"deals": None}]} for r in rows()]
+    assert noticing.judge(silent) == {"seats": 0, "plays": False}
+
+
+@pytest.mark.parametrize("by", ["time", "words"])
+def test_noticing_against_a_fake_service(tmp_path, by):
+    host = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
+    offer = {"do": "offer", "on": "", "give": "1 coin", "want": "0.5 grain", "units": 1, "to": "", "text": ""}
+
+    def respond(n, sent):
+        system, user = sent["messages"][0]["content"], sent["messages"][1]["content"]
+        much = " second" in user if by == "time" else system.startswith("You make the choices")
+        return 200, {"id": "x", "model": sent["model"], "provider": "Some", "choices": [{"finish_reason": "stop", "message": {"content": json.dumps({"think": "", "acts": [offer] * (4 if much else 1)})}}], "usage": {"completion_tokens": 9, "prompt_tokens": 5, "cost": 0.0001}}
+
+    evenings = {me: wording.evening(1, me) for me in ("Alma", "Amos", "Axel")}
+    with serving(respond) as (url, seen):
+        rows = noticing.ask(wording.Brief("m", hosted.Ledger(tmp_path / "ledger.jsonl", 1.0), tmp_path / "m", url, wait=0.001, host=host), evenings, times=2, seed=1)
+    said = noticing.judge(rows)
+    assert len(rows) == 18 and said["seats"] == 3 and said["plays"] is (by == "time") and said["quick" if by == "time" else "other words"] == 3
+    later = [s[0]["messages"][1]["content"] for s in seen if "offer 1 coin for 0.5 grain: offer" in s[0]["messages"][1]["content"]]
+    assert len(later) == 36 and any("It took you 11 minutes" in x or "It took you 8 minutes" in x for x in later) and evenings["Alma"].offers.keys() == wording.evening(1, "Alma").offers.keys()
 
 
 def test_kinds_of_business():

@@ -293,14 +293,35 @@ LINES["lived"] = {
     "rented": "- {name}, in {nation}: let to you by {owner} until day {until}. {ground} hours are in it, and the harvest comes on the night of day {harvest}.",
     "governor": "THE GOVERNOR of {nation} asks its banks {rate:.1%} for ten days.{letters}",
     "prices": "PRICES lately, at home",
+    "news": "WHAT CAME OF WHAT YOU LAST DID",
     "offers": "OFFERS that you know of",
     "offer": "- {n}, {by}: gives {give}, wants {want}, up to {times} times.{note}",
     "past": "WHAT YOU REMEMBER",
     "harvest": "- the night of day {day}: {hours:.0f} hours had gone into {field}, and {grain:.0f} grain came out{bad}",
     "bad": ", in a season that was bad for all of {nation}",
-    "deal": "- day {day}: you gave {other} {gave} and got {got}{times}. It took you {took} hours",
+    "deal": "- day {day}: you gave {other} {gave} and got {got}{times}. It took you {took}",
 }
 PAST = 10  # deals that somebody remembers: the last of each sort
+
+RULES["lived other"] = """You make the choices of {who}. {people} The nations, {nations} of them, form a ring: {ring}.
+
+Nobody has written down how this world works. What follows is what is before your eyes and what you can recall. The outcome of whatever you do is reported to you. Only what you put into your notebook stays with you until the next time."""
+
+LINES["lived other"] = {
+    **{k: v for k, v in LINES["other"].items() if k not in ("costs", "cost", "collect", "say", "stake")},
+    "order": ("memory", "news", "talk", "past", "offers", "boards", "prices", "governor", "firms", "owe", "hold", "fields", "you"),
+    "field": "- You own {name} ({nation}){let}. It has taken in {ground} hours so far and is cut on the night of day {harvest}.",
+    "rented": "- You rent {name} ({nation}) from {owner} up to day {until}. It has taken in {ground} hours so far and is cut on the night of day {harvest}.",
+    "governor": "{nation}'s governor charges banks {rate:.1%} per ten days.{letters}",
+    "prices": "Going rates here",
+    "offers": "Proposals that have reached you",
+    "offer": "- No. {n} from {by}: for {want} you get {give}; can be accepted {times} times.{note}",
+    "news": "Outcome of what you last did",
+    "past": "What you can recall",
+    "harvest": "- {field} gave {grain:.0f} grain on the night of day {day}, after {hours:.0f} hours of work{bad}",
+    "bad": " (all of {nation} had a poor season)",
+    "deal": "- On day {day} {other} gave you {got} for {gave}{times}; it cost you {took}",
+}
 
 KINDS = {"farm": "a farming household", "worker": "a working household", "investor": "a household with savings", "bank": "a household that runs a bank", "dealer": "a household of merchants"}
 LAYER = {"land": "land", "hours": "work", "grain": "grain", "credit": "contracts", "paper": "contracts on contracts", "coin": "changing coin", "words": "words for something"}
@@ -315,7 +336,7 @@ def rules(w, me, words="plain"):
         sowing=w.sowing, yield_=YIELD, bend=BEND, blight=1 / BLIGHT[0], left=BLIGHT[1], rot=ROT, hours=round({"worker": 24, "dealer": 24, "bank": 24}.get(s.kind, 10)) if s.need else 0,
         patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, quiet=QUIET, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
     )  # fmt: skip
-    return text + ANSWER.format(acts=MOST_ACTS, page=PAGE, newest=NEWEST, opened=OPENED) + (FORMULA if words == "lived" else "")
+    return text + ANSWER.format(acts=MOST_ACTS, page=PAGE, newest=NEWEST, opened=OPENED) + (FORMULA if words.startswith("lived") else "")
 
 
 LAYER_KINDS = ("land", "hours", "grain", "contracts", "coin", "words")
@@ -391,8 +412,15 @@ def past(w, me, L):
             gave, got, other = (r["give"], r["want"], r["taker"]) if r["by"] == me else (r["want"], r["give"], r["by"])
             key = tuple(gave), tuple(got)
             sorts.pop(key, None)
-            sorts[key] = L["deal"].format(day=r["day"], other=other, gave=spoken(gave, w.seats[me].nation), got=spoken(got, w.seats[me].nation), times=f", {r['times']} times" if r["times"] > 1 else "", took=short(r["took"][me]))
+            sorts[key] = L["deal"].format(day=r["day"], other=other, gave=spoken(gave, w.seats[me].nation), got=spoken(got, w.seats[me].nation), times=f", {r['times']} times" if r["times"] > 1 else "", took=span(r["took"][me]))
     return [*lines[-4:], *list(sorts.values())[-PAST:]]
+
+
+def span(hours):
+    """A stretch of time as people say it."""
+    n, unit = (hours, "hour") if hours >= 0.995 else (hours * 60, "minute") if hours * 60 >= 0.995 else (hours * 3600, "second")
+    n = f"{n:.1f}".rstrip("0").rstrip(".") if unit == "hour" else f"{n:.0f}"
+    return f"{n} {unit}" + ("" if n == "1" else "s")
 
 
 def spoken(d, home):
@@ -410,13 +438,20 @@ def spoken(d, home):
     return " and ".join(out) or "nothing"
 
 
+def deed(a):
+    """What somebody set out to do, in short."""
+    give, want = str(a.get("give") or ""), str(a.get("want") or "")
+    what = f"{give or 'nothing'} for {want or 'nothing'}" if a.get("do") == "offer" else str(a.get("on") or a.get("text") or "")
+    return f"{a.get('do')} {what[:80]}".strip()
+
+
 def did(w, me, a):
     """Does one thing, and says what came of it and how long it took. Nobody was told that before."""
     s, n = w.seats[me], len(w.log)
     had = s.hours + s.voice
     said = act(w, me, a)
     took = next((r["took"].get(me, 0.0) for r in w.log[n:] if "took" in r), had - s.hours - s.voice)
-    return said + (f". It took you {short(took)} hours" if took > 0.0005 and not said.startswith("refused") else "")
+    return said + (f". It took you {span(took)}" if took > 0.0001 and not said.startswith("refused") else "")
 
 
 def view(w, me, words="plain", news=()):

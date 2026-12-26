@@ -20,7 +20,7 @@ Cheaper dealing alone does not settle the first question. Coase already noted th
 
 ## The world on its first day
 
-`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), and the test of words against prices (`wording.py`).
+`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), and the two tests of models before any of them plays (`wording.py`, `noticing.py`).
 
 - **Eight nations on a ring**, with six seats each: two farms, a worker, an investor, a bank and a merchant. Each seat has a household that must eat. Land is unequal: the best nation's is nearly twice as good as the poorest's. Harvests come at different times, and a bad season hits a whole nation.
 - **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts. **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
@@ -149,11 +149,25 @@ Eight histories for each version, sixty days. [Every history](../../outputs/tran
 ## When we stop
 
 1. **The free check.** Scripted players must be able to bring this world to different endings on both questions. If they cannot, the world has the answer built in, and no model is asked.
-2. **Words against prices.** Each model is shown the same evening from twelve seats, four times each: as it is, in other words, and with the prices of dealing that cheap words would bring. If other words change what it does as much as other prices do, that model does not play. If that holds for all of them, we stop. *A first attempt on 26 December was broken off after 48 questions to one model: it was left to think without limit and never came to an answer. Since then DeepSeek and Qwen are asked without separate thinking and Inkling with little. The rule is the same, and nothing had been compared.*
+2. **Words against prices**, and since the rulebook is gone, [whether they notice](#do-they-notice). Each model is shown the same evening from twelve seats, four times each: as it is, in other words, and with the prices of dealing that cheap words would bring. If other words change what it does as much as other prices do, that model does not play. If that holds for all of them, we stop. *A first attempt on 26 December was broken off after 48 questions to one model: it was left to think without limit and never came to an answer. Since then DeepSeek and Qwen are asked without separate thinking and Inkling with little. The rule is the same, and nothing had been compared.*
 3. **The short trial.** If agents leave the inherited finance unused, we stop. In the [economy with a bank and a court](firm_state.md) nobody signed an agreement in 100 days.
 4. **The main runs.** Every corner is played several times. If runs of the same corner differ as much as the corners do, we say that we cannot tell, and stop.
 
 There is no fifth test to rescue the fourth.
+
+## Do they notice?
+
+*The test for the version [without a rulebook](#no-rulebook). Fixed on 26 December 2026, before any model was asked.*
+
+Nobody is told what deals take, so the question becomes whether a model acts on what it lived through. Twelve seats, in the nations with the best and the poorest land, on an evening that no model has seen. Each gets it three ways, three times each:
+
+- **slow:** as people lived it, at today's costs;
+- **quick:** every deal that it remembers took as long as it would if words were cheap, and so do the deals that it makes;
+- **other words:** slow again, with everything said differently.
+
+It looks and acts three times in a row, and is told each time what came of it and how long it took. Nobody else does anything meanwhile, so whatever differs comes from the model.
+
+**The rule counts one thing: how many deals it tries each time it looks.** A model plays if all three hold: it tries more when deals are quick; answers shuffled at random within each seat would differ as much less than one time in twenty; and other words move it less than quick deals do. The old rule asked how far choices moved, and not which way. This one was written after seeing that DeepSeek tried more deals when they were cheap, which is why it is put to a fresh evening, and to a model that we had not asked before: Claude Haiku 5.5. **If neither passes, small models are not used for this study.**
 
 ## Words against prices: the first three models
 
