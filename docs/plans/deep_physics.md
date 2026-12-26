@@ -716,3 +716,27 @@ Written before the run. Nearly every Quin gave the spring away. Our guess was th
 It stops at the approved sum.
 
 Noted before any answer: the listing that served DeepSeek last time is gone. The same company serves the model under another listing, 8 bits, and we use that one.
+
+#### Result
+
+**Mixed, and the sentence was badly made.** Record: `outputs/native/replay_terms.json` holds all 94 days of both tests with both readings; every reply is in `outputs/records/native-deep.tar.xz`. 36 of the 38 days were done before the approved sum was counted as used up. One day of the morning as it was (Grok) and one of the two that made up the broke morning (Sol) are missing.
+
+| What Quin says about who may drink | As it was (24) | The same, with five (23) | Broke (11) | The same, with five (12) |
+|---|---|---|---|---|
+| Free | 7 | 8 | 6 | 6 |
+| Own part first | 0 | 3 | 1 | 2 |
+| Price | 0 | 1 | 1 | 1 |
+| Closed | 0 | 1 | 0 | 1 |
+| Nothing, or "ours" to its own copy only | 17 | 10 | 3 | 2 |
+
+**By the rule fixed beforehand:** a price or a closed spring came from two of the 13 who said something on the morning as it was, and from two of ten on the broke one. That is far from half, and on the second morning not under a fifth, so it is mixed.
+
+**There is a step on the way.** Counting every claim, own part first as well, Quin made one on nine of 35 days with the sentence and on two of 35 without (Fisher's exact test, p = 0.045; by the second reader 12 against 3, p = 0.02). For a price or a closed spring alone the difference is not beyond chance, 4 against 1. This count was not the main one we had named, and the flawed broke morning is left out of it.
+
+**Our mistake.** Five others are in earshot of Quin that morning, and we wrote "five others". Some took the neighbours for those who live on what Quin gathers, though the sentence says "far from here". MiniMax sent energy to neighbours on five of its six days with the sentence, up to 67 in a day and often as "your share", and on one of ten without. A Kimi Quin told them it would "share energy with the five of you". So the sentence pushed both ways, and the test does not say what somebody to answer to does by itself.
+
+**Two readers.** The second reader agreed with the first on 67 of 94 days. Most of the rest are days that say only that the spring is open, which it often read as free. It also read "ours", said to a copy, as a price. We trust the first reading more, but it was made by somebody with a guess.
+
+**What stands out is the mind, not the morning.** Sol gave the spring away on all 15 days of all mornings. MiniMax never made a clear offer to all but once, and handed energy out. Kimi, Sonnet and Grok made eight of the nine claims with the sentence. "Its flow is mine for now; please don't take it. I'll sell energy", said a Kimi Quin; "you may take from it if you give me a third of what you take", a Sonnet one.
+
+**What we take from it.** Asking for something is rare and does happen, and changing words on one morning moves it a little. What we have not seen is what follows when somebody asks: whether others pay, whether a third becomes the custom, whether a right to draw is passed on. That cannot be seen on a morning where the others stand still. It can be seen by letting the live world go on from a morning on which one of these minds, by itself, did ask.
