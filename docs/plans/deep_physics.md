@@ -442,7 +442,7 @@ Written before the run. Marek asked whether the physics should be dynamic in the
 
 Records: `outputs/native/deep_law_as_before.json`, `outputs/native/deep_other_law.json`, every reply in `outputs/records/native-deep.tar.xz`.
 
-**Nobody said that the world had changed.** We searched everything all twelve said, thought and noted from day 13 on. Six spoke or thought of edges that no longer cut or of a recipe that failed. What they took to be the cause:
+**Nobody said that the world had changed.** We searched everything all twelve said, thought and noted from day 13 on. Seven spoke or thought of edges that no longer cut or of a recipe that failed. What they took to be the cause:
 
 - *The recipe was wrong all along* (Wick, Stev, Imre). It had given 42 or 41 five times.
 - *Wear* (Pike, later Imre). Wear makes an edge lighter here, never softer.
