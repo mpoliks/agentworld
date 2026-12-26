@@ -454,3 +454,14 @@ def test_a_mark_as_a_mind_writes_it():
     assert plain({"do": "mark", "on": "0.10 tin", "what": "", "units": 0, "with": "", "text": "a"}) == {"do": "mark", "on": "tin", "text": "a"}
     assert plain({"do": "mark", "on": "thing 3", "what": "", "units": 0, "with": "", "text": "a"}) == {"do": "mark", "on": "thing 3", "text": "a"}
     assert plain({"do": "mark", "on": "", "what": "tin", "units": 0.1, "with": "", "text": "a"})["on"] == "tin"
+
+
+def test_rules_kept_at_hand_read_the_same(tmp_path):
+    from scripts.swarm.firms import hosted
+    from scripts.swarm.native.deep_run import Look
+
+    ask = {m: Look(m, hosted.Host(m, "here", "Here", "not stated", 2, 10), hosted.Ledger(tmp_path / "ledger.jsonl", 1), tmp_path / m.replace("/", "-"), "low") for m in ("anthropic/a", "openai/b")}
+    said = {"json_schema": {"type": "object", "properties": {"x": {"type": "string"}}}, "seed": "1", "messages": [{"role": "system", "content": "rules"}, {"role": "user", "content": "morning"}]}
+    a, b = (ask[m].body(said)["messages"] for m in ("anthropic/a", "openai/b"))
+    assert [m["content"][0]["text"] for m in a] == [m["content"] for m in b] and b[1]["content"] == "morning"
+    assert said["messages"][1]["content"] == "morning"

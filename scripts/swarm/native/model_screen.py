@@ -38,7 +38,7 @@ NONE = {"deepseek41": HOSTS["deepseek41"], "qwen4": HOSTS["qwen4"], "nemotron35"
         "gemma4": ("google/gemma-4-26b-a4b-it", "inworld/us"), "particle1": ("particle-ai/particle-1", "particle-ai/fp8"), "ling31flash": ("inclusionai/ling-3.1-flash", "antdigital/fp8")}  # fmt: skip
 
 
-MORE = {"kimi31pro": ("moonshotai/kimi-k3.1-pro", "kt/mxfp4")}
+MORE = {"kimi31pro": ("moonshotai/kimi-k3.1-pro", "kt/mxfp4"), "sonnet56": ("anthropic/claude-sonnet-5.6", "anthropic"), "sol62": ("openai/gpt-6.2-sol", "openai")}
 
 
 def host(name):

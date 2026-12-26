@@ -4,6 +4,7 @@ python -m scripts.swarm.native.deep_run --script             # free: what script
 python -m scripts.swarm.native.deep_run --sixth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
 python -m scripts.swarm.native.deep_run --other-law --spend-approved   # one week twice from one saved morning, with and without a change of law
 python -m scripts.swarm.native.deep_run --marks --spend-approved   # from the same morning, with marks that last
+python -m scripts.swarm.native.deep_run --strong --spend-approved   # the same with stronger minds
 python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
@@ -129,7 +130,11 @@ ENOUGH = "\n\nYou have thought about this for as long as one look allows. Your t
 
 class Look(Room):
     def body(self, payload):
-        return {**super().body(payload), "max_tokens": ROOM}
+        got = {**super().body(payload), "max_tokens": ROOM}
+        if self.host.model.startswith("anthropic/"):  # the rules are the same for all, and this maker has to be asked to keep them at hand; what is read stays the same
+            for m in (got["messages"][0], got["messages"][-1]):
+                m["content"] = [{"type": "text", "text": m["content"], "cache_control": {"type": "ephemeral"}}]
+        return got
 
 
 class Thinkers(Minds):
@@ -296,6 +301,8 @@ SIXTH = FOURTH  # the fourth again, under the mended law
 
 BRANCH = {**SECOND, "days": 19, "cap": 0.08}  # a week from the thirteenth morning of the third workshop
 
+STRONG = {**SECOND, "days": 25, "cap": 9.8, "panel": {"sonnet56": ("low", 4, 2000), "sol62": ("low", 4, 300), "kimi31pro": ("low", 4, 530)}}  # the same morning with marks, and stronger minds
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -304,6 +311,7 @@ def main():
     parser.add_argument("--sixth", action="store_true")
     parser.add_argument("--other-law", action="store_true")
     parser.add_argument("--marks", action="store_true")
+    parser.add_argument("--strong", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -318,7 +326,7 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.sixth or a.other_law or a.marks:
+    elif a.sixth or a.other_law or a.marks or a.strong:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
@@ -328,6 +336,9 @@ def main():
         elif a.marks:
             branch("marks", "workshop-3", 13, marks=True)
             play("marks", **{**BRANCH, "days": 25, "cap": 0.14})
+        elif a.strong:
+            branch("marks-strong", "workshop-3", 13, marks=True)
+            play("marks-strong", **STRONG)
         else:
             branch("law-as-before", "workshop-3", 13)
             play("law-as-before", **BRANCH)

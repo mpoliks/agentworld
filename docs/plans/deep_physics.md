@@ -515,3 +515,17 @@ Stops at day 25 or at the approved sum.
 These differences cannot come from the marks, since hardly any were cut. They show how far two weeks from the same morning drift apart by chance alone, and how careful one has to be with a single pair, the pair with the changed law included.
 
 **What it says.** Something scarce to wait for and something lasting to write on were not enough. Two things may be missing. The beings may be too few, too near and too poor: whoever is owed something can walk over and ask, and hardly anybody has anything to spare. Or these small models do not think of it. The second can be tested by itself: the same morning, the same marks, and stronger minds.
+
+### The same marks, and stronger minds
+
+Written before the run. In the branch with marks nobody cut a promise. Either the world gives no reason to, or the small models do not think of it. We change the minds and nothing else.
+
+The same thirteenth morning of the third workshop, the same marks, the same words, 25 days. The twelve beings wake with the memories, goods and debts that the small models left them. Four are now played by Claude Sonnet 5.6, four by GPT-6.2 Sol and four by Kimi K3.1 Pro, who gets which by chance, all thinking a little. We showed one being's first morning to each of these and to one more model beforehand, to see that they answer in the right form and what it takes. Those replies have no part in the run. What thinking takes in energy is measured against each model's own usual length, as before; for the new ones that rests on that one reply.
+
+**We read by hand the same five things** as for the branch with marks, and set the two side by side: what each mark is; whether one that promises something gets its maker goods, energy or work; **whether one reaches a third in return for something**; whether it is kept; and whether more is promised than is had. We also give what was sold, dug, held and who lives, and which model did what.
+
+**How we will read it.** If marked promises are taken for goods here, the small models were what was missing. If none is even cut, the world itself gives too little reason: twelve beings, all near, all poor. If some are cut and none goes round, we need more beings and more distance before we ask again. The last two weeks showed how much two branches of one morning differ by chance, so we will say nothing about energy or lives from this pair.
+
+**Our guess beforehand:** better bookkeeping, some written agreements between two, and nothing that goes round.
+
+It stops at day 25 or at the approved sum, whichever comes first.
