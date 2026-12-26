@@ -401,6 +401,7 @@ Update this table in the same pull request as the work.
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
 | H6 Permission | Roberto | proposed | `ws/H6-permission` | pending | [One-site choice pilot](h6_permission.md) |
 | H6 Switch80 | Roberto | scripted replay | `ws/H6-switch80` | 46d083c | [Design](h6_switch80.md) and [results](h6_switch80_results.md) |
+| H6 Access | Roberto | exploratory CPU | `ws/H6-access-trace` | fc80744 | [Grain and offline controls](h6_access.md) |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
 | F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
