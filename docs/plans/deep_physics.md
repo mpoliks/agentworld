@@ -393,3 +393,13 @@ The recipe that gave hardness 31 in the fourth workshop gave 27 in the fifth, wi
 - 38 gifts between beings, five pairs who gave each other different things within three days, 42 cuts below the top, 166 energy out of the ground, and all 36 alive and awake.
 
 In 12-being worlds we have now seen one that sold and one that shared. This one sold. That fits the thought that markets need many who are not close, and does not show it.
+
+### The sixth workshop: the fourth again, under the mended law
+
+Written before the run. World 902 with 12 beings, the same models, rules, ground and springs as in the fourth workshop, 25 days, and a hard stop at the approved sum. Only the law is mended.
+
+**The question:** does anybody make a stuff harder than 36 by day 25? If a run of 36 beings follows, this is the world it will be set beside. We searched the mended law beforehand, and there are ways. Among blends of two stuffs from the first two layers, without fuel beyond heat 28, the best are 3 parts bom to 1 tarn at heat 18 (52), 3 parts fan to 7 bom at heat 10 (48), girn and tarn (42), and tarn and dil (40). So a "no" will mean that they did not find a way, and not that there was none.
+
+**We also report** what the plan of the fifth workshop lists, for each being, and the four questions of the bar on the first ten days. The bar is unchanged.
+
+**What it can show.** The fourth workshop shared and the third sold. This is the same map as the fourth. If it shares again, the map or the numbers may matter. If it sells, chance does. It is one world.
