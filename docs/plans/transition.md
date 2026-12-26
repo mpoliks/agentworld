@@ -328,6 +328,25 @@ Finance behaves as before. Among players that write paper on paper it stacks 2.6
 - The same players at people's costs come to 52%. So most of the way from 75% to 46% is a different way of deciding, and not cheap words.
 - The older results above keep the older costs, and still replay to the last digit.
 
+## The first run with models
+
+*Proposed on 26 December 2026 and open for review. It has not been started, and no model has played a day of this world.*
+
+**What is run.** One history (seed 1). Scripted people live forty days at today's costs. On the morning of day 41 an agent takes over each of the 48 households, with an empty notebook and 1.5 grain in its tank, and from then on [agents pay for words with what they think](#costs-that-nobody-typed-in). They play sixty days, two turns a day, and firms that they found are asked too. Every seat runs on one model, Kimi K3.2 Flash, told to think a little. Nobody is given a rulebook. Governors go by a fixed rule. The ground is open. The command is `python -m scripts.swarm.transition.live --models kimi32flash --days 60 --name first`, with a limit on what it may spend.
+
+**What it is held against,** in the same history and without asking anybody: scripted people who carry on at today's costs (A), and three kinds of scripted agents at the agents' costs: those that always keep people on, those that weigh it, and those that always hire by the day.
+
+**What is read,** by the rules under [How we will read it](#how-we-will-read-it), over days 41 to 100: the part of hired work that is done inside firms, claims and layers, the slope, and welfare. Beside these, what agents write, sign, found, build and copy, as examples and not as counts that decide anything.
+
+**Stop after day 5** if any of these holds: more than one answer in ten cannot be read; on day 5 more than a quarter of the agents are not asked, for want of fuel; or fewer than ten times in five days did anybody take, write, sell or cash a contract that is not about work.
+
+**What it is for.** It is a first look, and it decides nothing by itself:
+
+- One history cannot tell a pattern from luck. If something shows, the same is played in other histories and at a second price of thinking before it is called a finding.
+- Agents and cheap words come together, so it cannot say which of the two did it. The two other corners would have to be played for that.
+- One model is not "agents". Others follow if this one holds up.
+- The earlier rule that only a model that passed the noticing test may play [was withdrawn with that test](#the-test-could-not-have-caught-anybody). Nothing has taken its place, apart from the stop after day 5.
+
 ## Words against prices: the first three models
 
 26 December 2026. [Every answer](../../outputs/transition/wording.json): twelve seats in the nations with the best and the poorest land, four ways, four times each, 576 answers, of which 46 could not be read. An evening is described by the kinds of business that somebody goes for. The number is how far two sets of evenings lie apart, from 0 (the same things as often) to 1 (nothing in common).
