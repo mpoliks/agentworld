@@ -197,11 +197,12 @@ def one_day(w, minds, pool):
     w.end_day()
 
 
-def branch(name, source, day, law=None, said=None, marks=False):
+def branch(name, source, day, law=None, said=None, marks=False, sealed=None):
     """A second history from one morning of another run on: the same beings, things and debts.
 
     law: the property that blending now turns otherwise, and which draw of a new law. None leaves the law as it was.
     marks: whether words cut into things last, show whose hand cut them and go where the thing goes.
+    sealed: springs that open for a price, as Deep.seal takes them.
     said: a run that starts from the same morning. As long as a being sees the same as there, it answers the same."""
     to = hr.OUT / f"deep-{name}"
     if (to / "days").exists():
@@ -210,6 +211,8 @@ def branch(name, source, day, law=None, said=None, marks=False):
     w.steady, w.marks = False, marks  # no branch is told that it always goes the same way
     if law:
         w.other_law(*law)
+    if sealed:
+        w.seal(**sealed)
     for f in (hr.OUT / f"deep-{said}").glob("*/replies.jsonl") if said else ():
         (to / f.parent.name).mkdir(parents=True)
         (to / f.parent.name / f.name).write_bytes(f.read_bytes())
@@ -217,11 +220,11 @@ def branch(name, source, day, law=None, said=None, marks=False):
     (to / "days" / f"{day}.pkl").write_bytes(pickle.dumps(w))
 
 
-def play(name, days, people, seed, panel, cap):
+def play(name, days, people, seed, panel, cap, tries=3):
     folder = hr.OUT / f"deep-{name}"
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = ROOM, 90, 3
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = ROOM, 90, tries
         minds = Thinkers(panel, "gptoss120b", folder, cap, seed)
         last = hr.last_morning(folder)
         w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else workshop(seed, people)  # our own files only
@@ -302,6 +305,8 @@ SIXTH = FOURTH  # the fourth again, under the mended law
 BRANCH = {**SECOND, "days": 19, "cap": 0.08}  # a week from the thirteenth morning of the third workshop
 
 STRONG = {**SECOND, "days": 25, "cap": 9.8, "panel": {"sonnet56": ("low", 4, 2000), "sol62": ("low", 4, 300), "kimi31pro": ("low", 4, 530)}}  # the same morning with marks, and stronger minds
+SEALS = {"sizes": [(6000, 900), (12000, 2400)], "near": 5}
+SEALED = {**STRONG, "days": 39, "cap": 5.0, "tries": 6}  # two weeks from where the stronger minds stopped, with two sealed springs
 
 
 def main():
@@ -312,6 +317,7 @@ def main():
     parser.add_argument("--other-law", action="store_true")
     parser.add_argument("--marks", action="store_true")
     parser.add_argument("--strong", action="store_true")
+    parser.add_argument("--sealed", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -326,7 +332,7 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.sixth or a.other_law or a.marks or a.strong:
+    elif a.sixth or a.other_law or a.marks or a.strong or a.sealed:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
@@ -339,6 +345,9 @@ def main():
         elif a.strong:
             branch("marks-strong", "workshop-3", 13, marks=True)
             play("marks-strong", **STRONG)
+        elif a.sealed:
+            branch("sealed", "marks-strong", 26, marks=True, sealed=SEALS)
+            play("sealed", **SEALED)
         else:
             branch("law-as-before", "workshop-3", 13)
             play("law-as-before", **BRANCH)

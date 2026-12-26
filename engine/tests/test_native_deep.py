@@ -465,3 +465,36 @@ def test_rules_kept_at_hand_read_the_same(tmp_path):
     a, b = (ask[m].body(said)["messages"] for m in ("anthropic/a", "openai/b"))
     assert [m["content"][0]["text"] for m in a] == [m["content"] for m in b] and b[1]["content"] == "morning"
     assert said["messages"][1]["content"] == "morning"
+
+
+def test_a_sealed_spring_opens_for_what_it_takes_and_then_brings_it_every_day():
+    import pickle
+
+    w, a, b = world()
+    before = w.rules(), w.view(a.name)
+    w.seal([(1000, 400)], near=1, days=3)
+    ((at, _),) = w.sealed.items()
+    assert at not in w.springs and w.rules().replace(w.sealing(), "") == before[0] and "sealed" not in before[0]
+    a.at = b.at = at
+    for p in (a, b):
+        have(w, p, energy=20)
+    assert f"at {at[0]},{at[1]}, takes 10.00 and then brings 4.00 a day, 0.00 lies loose on it" in w.view(a.name)
+    assert "Not done" in do(w, a, do="take", what="energy", units=3)
+    do(w, a, do="put", what="energy", units=6, to="ground")
+    night(w)
+    assert at in w.sealed and w.loose[at].has["energy"] == 480  # a fifth got out
+    do(w, b, do="put", what="energy", units=5.5, to="ground")
+    assert "10.30 lies loose on it" in w.view(b.name)
+    night(w)
+    assert not w.sealed and w.loose[at].has["energy"] == 24 and w.springs[at]["left"] == 400 and "Sealed springs" not in w.view(a.name)
+    assert "4.00 at" in w.view(a.name) and f"brings 4.00 each day up to day {w.day + 2}" in w.view(a.name)
+    v = pickle.loads(pickle.dumps(w))
+    had = []
+    for _ in range(4):
+        night(v)
+        had.append(v.springs[at]["left"])
+    assert had == [800, 1200, 1200, 1200] and "each day up to" not in v.view(a.name)
+    do(w, b, do="take", what="energy", units=3)  # what lay loose goes first
+    do(w, b, do="take", what="energy", units=3)
+    assert w.springs[at]["left"] == 100
+    w.audit()

@@ -565,3 +565,29 @@ We said beforehand that we would read nothing into energy and lives, and one pai
 Three of 390 looks were lost, all on the last day, because a host turned them away for too many calls in a minute.
 
 **They lived on a stock.** Found afterwards: on the thirteenth morning the eleven springs held 341 energy, on the twenty-sixth 23. So the good life of these two weeks, the savings and the children included, was in large part the springs being emptied, and what comes after cannot be read from it. In the same days 107 energy leaked away.
+
+### Sealed springs
+
+Written before the run. The stronger minds dealt with each other every day and cut no promise. Our guess, made after seeing that run, was that nothing here is bigger than one being and pays back later. So we add one law of nature and nothing else.
+
+Some springs are sealed. One opens when as much energy as it takes lies loose on it at nightfall. That energy is gone, and from the next morning on the spring brings the same each day for 30 days, in lean times and droughts too, and what is not taken stays in it. Nothing in the rules speaks of sharing, owning, lending or investing, and the world does nothing about who drinks. Energy that lies loose can be taken by anybody and loses a fifth each night, so what is brought together has to come on one day or nearly.
+
+The world is the last one, from the morning after its last day (day 26) up to day 39: fifteen beings with their memories, goods and debts, 289 energy in their hands and the old springs nearly dry. Marks last, as before. The same three models. There are two sealed springs. One takes 60 and brings 9 a day; the other takes 120 and brings 24 a day. The richest being holds 40. The places were drawn by lot among those that at least five beings have in sight: the smaller at 6,5, the larger at 0,9. The beings find the new law among the rules and the places in their view; nobody tells them that it was not so before.
+
+**Checked with scripts that neither think nor speak**, from the same morning: if nobody opens anything, all together hold 182 at the end; with the smaller open from the first night 221, with the larger 301. So opening pays, and pays well within the two weeks.
+
+**What we read by hand:**
+
+1. Does one open, on which day, and who laid down how much? Did somebody take what others had laid down?
+2. What was agreed about the flow, before or after, in talk or in marks?
+3. Who drinks, who paid and does not, who did not pay and does, and what do the others do about it?
+4. **Does anybody give goods, energy or work for a share of flow that is still to come, and does such a share reach a third?**
+5. **Is more of the flow promised than the spring brings?** We add up every share promised of one spring for the same day.
+
+**How we will read it.** If shares are agreed and one is sold on, a use for surplus that pays later was what was missing. If springs open and the flow is only shared out or drunk by whoever comes, there was a reason to save together, and still none for claims. If neither opens, we read why: no trust, no plan, or no need. This is one world with no twin, so it can show that something happens, and not how often, nor that the springs caused it. If claims do appear, the same two weeks without sealed springs would be the next run.
+
+**What can spoil it:** one being has an edge of hardness 65 since day 25, which opens ground with much energy in it, and may end the want.
+
+**Our guess beforehand:** the larger spring opens within a week, paid by the five beings next to it, on shares agreed in talk; some drink without having paid; at most one or two shares are cut as marks; and none is sold on.
+
+It stops at day 39 or at the approved sum, whichever comes first.

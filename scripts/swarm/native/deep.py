@@ -514,7 +514,7 @@ class Deep:
             if not n:
                 raise No(f"part {i} of {z.name} is full")
         self.pass_on(p, z.parts[i] if z.kind == "thing" else z, t, n)
-        self.note("give", by=p.name, to=z.name, what=t, units=n, text=str(x.get("text", ""))[:TEXT])
+        self.note("give", by=p.name, to=z.name, what=t, units=n, text=str(x.get("text", ""))[:TEXT], **({"at": p.at} if z.kind == "ground" else {}))
         if z.kind == "being":
             z.reached(self.day, f"{p.name} gave you {coin(n)} {t}." + (f' "{str(x["text"])[:TEXT]}"' if x.get("text") else ""))
         return f"{coin(n)} {t} went to {z.name}."
@@ -586,6 +586,23 @@ class Deep:
         self.steady = False  # the rules no longer say that it always goes the same way
         for s in sorted((s for s in self.stuffs.values() if s.made), key=lambda s: s.depth):
             s.has[prop] = self.law.work(s.made["of"], s.made["heat"]).has[prop]
+
+    def seal(self, sizes, near, days=30):
+        """Springs that open once enough energy lies on them at nightfall. sizes: [(what it takes, what it then brings a day)].
+
+        Where they lie is drawn by lot, among the places without a spring that at least `near` beings have in sight."""
+        r = random.Random(f"sealed {self.seed}")
+        free = [(x, y) for x in range(self.size) for y in range(self.size) if (x, y) not in self.springs and sum(dist(p.at, (x, y)) <= SEE for p in self.living()) >= near]
+        self.sealed = {at: {"takes": a, "flow": b, "days": days} for at, (a, b) in zip(r.sample(free, len(sizes)), sizes, strict=True)}
+
+    def unseal(self):
+        """At nightfall, before anything leaks."""
+        for at, s in list(getattr(self, "sealed", {}).items()):
+            if self.lie(at).has[E] >= s["takes"]:
+                self.lose(self.lie(at), E, s["takes"], "opening")
+                del self.sealed[at]
+                self.springs[at] = {"left": 0, "flow": s["flow"], "until": self.day + s["days"]}
+                self.note("opened", at=at, takes=s["takes"], flow=s["flow"])
 
     def about(self, t):
         return ", ".join(f"{k} {v:.0f}" for k, v in self.stuffs[t].has.items())
@@ -1051,6 +1068,7 @@ class Deep:
             self.lose(g, E, g.has[E] // 5, "leaking")
 
     def end_day(self):
+        self.unseal()
         self.run_things()
         self.leak()
         fade = (1 - self.dearer) ** self.day
@@ -1060,6 +1078,9 @@ class Deep:
             self.trouble.append((t, 3, self.day + 8))
             self.note("drought", at=t)
         for at, s in self.springs.items():
+            if "until" in s:  # it was sealed, and brings the same each day for as long as it lasts
+                s["left"] += s["flow"] if self.day < s["until"] else 0
+                continue
             bad = any(dist(at, t) <= r for t, r, _ in self.trouble)
             s["left"] = min(max(s["left"], 5000), s["left"] + round(s["flow"] * fade * self.season() * (0.1 if bad else 1)))
         self.day += 1
@@ -1096,13 +1117,17 @@ class Deep:
         return f"""
 - marks: hands can cut words into a thing in reach, or into {coin(LEAST)} of a stuff they hold, which is a thing of its own from then on. That is no piece of work, and takes {coin(TALK)} energy for up to {MARK} characters. A mark stays for as long as the thing does. Nobody can change it or take it away, and it can be seen whose hand cut it, and on which day. A thing has room for {MARKS}. Whoever has the thing in reach can read them.""" if getattr(self, "marks", False) else ""
 
+    def sealing(self):
+        return """
+- Some springs are sealed. One opens when as much energy as it takes lies loose on it at nightfall. That energy is gone, and from the next morning on the spring brings its flow each day for 30 days, in lean times and droughts too, to be taken like any other. What is not taken stays in it.""" if hasattr(self, "sealed") else ""
+
     def rules(self):
         return f"""You are alive. Nobody runs this world, nobody will tell you what it is for, and there is no end at which anything is counted.
 
 You want to go on. Energy is what keeps you here: without it you fall asleep, and what sleeps too long is gone for good. What "you" are, this one being, or those who come from you, or those you are bound to, is yours to find out. Nothing that these facts allow is forbidden. Nobody has a list of what can be made here.
 
 ENERGY
-- It springs up at some places, where hands can take up to 3.00 with one piece of work. Springs fill a little each day, less and less as the days go by. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days. There is also energy in the ground, and more of it further down; it comes up with what is cut there, and does not grow back.
+- It springs up at some places, where hands can take up to 3.00 with one piece of work. Springs fill a little each day, less and less as the days go by. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days. There is also energy in the ground, and more of it further down; it comes up with what is cut there, and does not grow back.{self.sealing()}
 - Each morning you use {coin(LIVE)} to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory. Thinking takes more the longer you think. When it is not enough, you sleep. You have {WORKS} pieces of work a day, and each takes {coin(EFFORT)}. To cut, to join, to take a part off and to take from a spring is one piece each.
 - Asleep, you lose a fifth of your memory each day, and after {round(1 / FADE)} days you are gone, and what you held lies on the ground. Anybody can give you energy while you sleep; if it is enough, you wake the next morning.
 - Energy leaks out of whatever holds it. You keep {coin(KEEPS)} without loss, and a tenth of what is over that gets out each night. A fifth of what lies loose gets out. Out of a vessel up to 15 in 100 gets out, the less the better its stuff keeps.
@@ -1169,7 +1194,10 @@ OTHERS
         L.append("\nIN SIGHT")
         L.append(self.under(p.at))
         near = sorted((a for a in self.springs if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
-        L.append("Springs: " + ("; ".join(f"{coin(self.springs[a]['left'])} at {a[0]},{a[1]}" for a in near[:10]) or "none") + ".")
+        L.append("Springs: " + ("; ".join(f"{coin(self.springs[a]['left'])} at {a[0]},{a[1]}" + (f" (brings {coin(self.springs[a]['flow'])} each day up to day {self.springs[a]['until']})" if self.springs[a].get("until", 0) >= self.day else "") for a in near[:10]) or "none") + ".")
+        shut = sorted((a for a in getattr(self, "sealed", {}) if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
+        if shut:
+            L.append("Sealed springs: " + "; ".join(f"at {a[0]},{a[1]}, takes {coin(self.sealed[a]['takes'])} and then brings {coin(self.sealed[a]['flow'])} a day, {coin(self.loose[a].has[E] if a in self.loose else 0)} lies loose on it" for a in shut) + ".")
         holes = sorted((a for a, c in self.columns.items() if a != p.at and dist(a, p.at) <= SEE and not c[0]["left"]), key=lambda a: dist(a, p.at))
         if holes:
             L.append("Holes: " + "; ".join(f"at {a[0]},{a[1]} " + (f"down to layer {j}, {c['stuff']} of hardness {LAYERS[j]}" + (f", {coin(c['energy'])} energy inside it" if c["energy"] else "") if (j := self.top(a)) is not None and (c := self.columns[a][j]) else "to the bottom") for a in holes[:8]) + ".")
