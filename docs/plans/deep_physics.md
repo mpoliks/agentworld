@@ -591,3 +591,39 @@ The world is the last one, from the morning after its last day (day 26) up to da
 **Our guess beforehand:** the larger spring opens within a week, paid by the five beings next to it, on shares agreed in talk; some drink without having paid; at most one or two shares are cut as marks; and none is sold on.
 
 It stops at day 39 or at the approved sum, whichever comes first.
+
+#### Result
+
+**Both springs opened, and no claim was written or sold.** By the reading fixed beforehand there was a reason to save together, and still none for claims. The run stopped at the approved sum in the midst of day 38, so this covers days 26 to 37. Thirteen replies from the broken-off day are not counted here. Record: `outputs/native/deep_sealed.json`, every reply in `outputs/records/native-deep.tar.xz`.
+
+**The smaller spring was opened together, on the third night.** Wick and Ildo each called for it on the first day, "shares by what each puts in". On the second day the pledges came to exactly 60: Wick 20, Ildo 20, Usk 15, Rand 5. On the third all four stood there, each waiting for the others, until Wick thought: "Someone has to go first, and all four are here. If the pool falls short I can take mine back before night."
+
+**The larger one failed as a common work and was paid by one.** Pledges stood at 48 of 120 on day 27 and at 50 on day 30, all on the condition that the whole sum be pledged first. On day 30 Quin, after eight steps of blending, had an edge of hardness 62, cut twice into the ground under its home, got 158 energy, and laid 151 on the spring. It asked nothing for it: "Nobody owes me the pledges. From tomorrow take turns freely; leave me a fair share."
+
+**1. Who paid and who drank, up to day 37**
+
+| Smaller spring, 9 a day | Paid | Agreed share | Drank |
+|---|---|---|---|
+| Wick | 20 | 1/3 | 9 |
+| Ildo | 20 | 1/3 | 18 |
+| Usk | 15 | 1/4 | 21 |
+| Rand | 5 | 1/12 | 6 |
+| Vash | 0 | none | 18 |
+
+From the larger spring ten beings drank 162. Quin, who paid for it all, drank 9. Wick left most of its share at the smaller one because the larger was free.
+
+**2. They made rules, in talk, and kept them.** At the smaller spring a round of four days, as one take is 3 and the shares were not. Rand let its part stand for three days and took it on the fourth; Ildo came back on day 35 for "6 of my uncollected 33-36 share". So the spring served as a store with accounts kept by word of mouth. At the larger one Aldo proposed on day 33 that everybody take one draw before anybody takes a second. From day 34 on nobody took more than one a day, and most told all others each day what they had taken.
+
+**3. The one who had not paid.** Vash took 9 on each of days 33 and 34. Usk asked about it on day 35. Vash named the full 18 on day 36, offered to give it back and asked to join the round. Nobody wanted anything back; Wick agreed to let Vash in, and Ildo agreed if all did. Usk then confessed to a draw of its own out of turn that had not taken place: the 3 it remembered came from another spring.
+
+**4. A share of what is still to come was never given for anything,** and none reached a third. No mark was cut, and nobody thought of one in what we can see.
+
+**5. No more was promised than the springs bring.** The four shares make exactly 9 a day.
+
+**Ground was owned by word alone, too.** Pike called a pit its own, Quin the ground under its home. Several asked to cut there, were told no, and stayed away; Brim would not lend a tool for it. Two agreed to leave ground uncut because energy does not leak there.
+
+**What spoiled it** was the digging we had named, only by another hand. 515 energy came out of the ground in twelve days, 238 of it through Quin's two hardest edges. All together held 289 at the start and 418 at the end, and 250 leaked away. Nobody slept for more than a night, and what had been bigger than one being was two cuts' work for one with the right edge.
+
+**Our guess beforehand** was right that both the opening and drinking without paying would come, and that nothing would be sold on. It was wrong about the larger spring being paid by five, and about marks: there were none.
+
+**What we take from it,** a guess made after seeing the run. Our last explanation does not hold: a use for surplus that pays later did bring joint saving, shares and rules, and no paper. Two others are left, and this run cannot tell them apart. *The world:* all are in earshot, everybody is known, and everybody has enough, so a word does what a paper would. *The minds:* these models are courteous. Quin gave away a spring that brings 720 energy, and nobody even proposed a price for a draw.
