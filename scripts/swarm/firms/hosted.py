@@ -206,8 +206,12 @@ class Asker:
 
     def attempt(self, sent):
         """One paid call. Returns the reply, or the seconds to wait before the next try."""
+        try:
+            key()
+        except OSError:
+            raise Refused("no key: set OPENROUTER_API_KEY") from None  # before anything is put aside for it
         size = len(json.dumps(sent))  # characters: more than the tokens it can become
-        worst = (size * self.host.price_in + LIMIT * self.host.price_out) / 1e6
+        worst = (size * self.host.price_in + sent.get("max_tokens", LIMIT) * self.host.price_out) / 1e6
         call = self.ledger.reserve(self.name, worst)
         try:
             got = self.send(sent)

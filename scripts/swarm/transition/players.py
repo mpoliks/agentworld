@@ -171,7 +171,7 @@ class Player:
         c = w.costs
         lots, at = 4, c.at("hours")
         daily = at * (c.post + lots * c.sign)
-        kept = at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.lead() * lots**2
+        kept = at * (c.post + 3 * lots * c.sign) / w.bond + c.direct * c.lead() * lots**2
         if self.style.hire == "daily" or self.style.hire == "cheaper" and daily < kept:
             return
         mine = w.runs(self.me)
@@ -185,16 +185,19 @@ class Player:
             if self.style.hire == "weighs" and not self.keeps((gap + have) / 4, place):
                 continue
             if gap >= 4:
-                first, last = w.day + 1, w.day + 40
+                first, last = w.day + 1, w.day + w.bond
                 tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{20 * pay:.3f}", first + 4, last, 5), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=w.of(place))
 
     def keeps(self, lots, place):
-        """Is it less trouble to keep so many people on than to find them anew every day? In grain, for a day."""
+        """Is it less trouble to keep so many hands on than to find them anew every day? In grain, for a day. lots: of four
+        hours, by which the world counts hands too."""
         w, c = self.w, self.w.costs
         hour, at = self.rate("hours") / self.rate("grain"), c.at("hours")
-        mind = DEAL * self.style.thinks if w.minds and not c.words else 0.0
-        daily = (at * (c.post + lots * c.sign)) * hour + (1 + lots) * mind
-        kept = (at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.lead() * lots**2) * hour + (1 + lots) / 40 * mind
+        mind = DEAL * self.style.thinks if w.minds else 0.0
+        deals = math.ceil(lots / 3) if c.each else lots  # what is thought about is a deal, however many hands come by it
+        daily = (at * (c.post + lots * c.sign)) * hour + (1 + deals) * mind
+        signed = lots + 2 * deals if c.each else 3 * lots  # for the deal, and for writing down the work and the pay
+        kept = (at * (c.post + signed * c.sign) / w.bond + c.direct * c.lead() * lots**2) * hour + (1 + deals) / w.bond * mind
         return kept <= daily
 
     def part(self, f):
@@ -683,7 +686,7 @@ def day(w, players, turns=2, governors=(), fresh=()):
             if not w.minds or w.ask(n, LOOK * players[n].style.thinks):
                 before = w.tries[n]
                 players[n].act(t)
-                if w.minds and not w.costs.words and n in w.seats:  # where words take no time, they take thinking
+                if w.minds and n in w.seats:  # an agent thinks about each deal, whether or not words also take time
                     w.burn(n, DEAL * players[n].style.thinks * (w.tries[n] - before))
     seen = len(w.log)
     w.night()

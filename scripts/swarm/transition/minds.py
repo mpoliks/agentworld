@@ -39,6 +39,7 @@ class Mind:
     turned: float | None = None  # what its last turn burned
     model: str | None = None  # what it runs on, where models are asked
     owes: int | None = None  # the contract by which its people pay for it
+    lent: float = 0.0  # grain in its tank that its people did not have when it came, and pay as soon as they do
 
 
 class Minds:
@@ -48,7 +49,7 @@ class Minds:
 
     def take_over(self, tank=TANK):
         """People ran everything until today. From now on an agent sits at every seat, with nothing in its notebook."""
-        self.minds, self.born = True, 0
+        self.minds, self.born, self.began = True, 0, self.day
         for s in self.seats.values():
             self.begin(s.name, tank)
 
@@ -121,11 +122,10 @@ class Minds:
 
     def models(self, who):
         """Those whose copies people could take, the best first: by what their people ate, less what a copy would cost."""
-        home = self.seats[who].nation
         out = []
         for n, s in self.seats.items():
             if n != who and s.need and s.mind.fee is not None and not s.mind.missed and (fed := self.fed(n)) >= 1:
-                fee = self.real(s.mind.fee, s.nation) / self.real(self.rate("grain", home), home)
+                fee = self.real(s.mind.fee, s.nation)
                 out.append((fee / REVIEW / self.seats[who].need - fed, n))
         return [n for _, n in sorted(out)]
 
@@ -134,14 +134,18 @@ class Minds:
         from scripts.swarm.transition.world import Terms
 
         s = self.seats[who]
-        old, fuel = s.mind, min(TANK, s.grain / 2)
+        old, left = s.mind, 0.0 if s.kind == "firm" else s.mind.fuel  # what is in the tank stays there
+        fuel = max(0.0, min(TANK - left, s.grain / 2))
         if old.owes in self.open:
             c = self.open[old.owes]
             c.terms = replace(c.terms, last=self.day - 1)
         s.book, s.front, s.open = {}, "", ()
         if s.kind != "firm":
             s.grain -= fuel
-        self.begin(who, fuel, of and self.seats[of].mind.line)
+        self.begin(who, fuel + left, of and self.seats[of].mind.line)
+        if s.kind != "firm" and s.mind.fuel < 4 * LOOK * self.thinks_at(who):  # people who have nothing need an agent the most
+            s.mind.lent = 4 * LOOK * self.thinks_at(who) - s.mind.fuel
+            s.mind.fuel += s.mind.lent
         if of:
             m = self.seats[of]
             s.mind.model = m.mind.model
@@ -184,6 +188,9 @@ class Minds:
 
     def review(self):
         """Each morning: people whose agent is not there, or under whom they have eaten too little, take another."""
+        for s in self.seats.values():
+            back = min(s.mind.lent, s.grain)
+            s.mind.lent, s.grain = s.mind.lent - back, s.grain - back
         for who in [n for n, s in self.seats.items() if s.need]:
             m = self.seats[who].mind
             old = self.day - m.since
@@ -193,8 +200,7 @@ class Minds:
                 why = "too little to eat"
             else:
                 continue
-            if self.seats[who].grain >= 4 * LOOK:  # else they do without, and live as they are used to
-                self.succeed(who, why, next(iter(self.models(who)), None))
+            self.succeed(who, why, next(iter(self.models(who)), None))
 
     def lives(self):
         lines = Counter(s.mind.line for s in self.seats.values() if s.need)

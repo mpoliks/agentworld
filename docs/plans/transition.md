@@ -1,6 +1,6 @@
 # From an economy run by people to one run by agents
 
-Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. The first three that were asked did not pass [the test of words against prices](#words-against-prices-the-first-three-models), so by our own rule none of them plays. This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
+Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. A model from outside reviewed the first run that we proposed, and advised against it. It was right. **What we propose now is smaller: [the same agents twice](#after-the-review-the-same-agents-twice).** This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
 
 ## Two questions
 
@@ -335,9 +335,9 @@ Finance behaves as before. Among players that write paper on paper it stacks 2.6
 
 - The price of thinking in grain is ours too. Against wages it is thousands of times dearer than it is in life, so that it matters at all in a small world. A finding about firms has to be shown at more than one price.
 - The same players at people's costs come to 52%. So most of the way from 75% to 46% is a different way of deciding, and not cheap words.
-- The older results above keep the older costs, and still replay to the last digit.
+- The older results above keep the older costs. They were made before the engine was [mended](#what-was-mended), and no longer replay to the last digit.
 
-## The first run with models
+## The first run with models: withdrawn
 
 *Proposed on 26 December 2026. **Reviewed on the same day by a model from outside, whose verdict was not to run it. We agree, and it was not started.*** We checked the main points of the review against the code before accepting them. These hold:
 
@@ -363,7 +363,127 @@ Finance behaves as before. Among players that write paper on paper it stacks 2.6
 - One history cannot tell a pattern from luck. If something shows, the same is played in other histories and at a second price of thinking before it is called a finding.
 - Agents and cheap words come together, so it cannot say which of the two did it. The two other corners would have to be played for that.
 - One model is not "agents". Others follow if this one holds up.
-- The earlier rule that only a model that passed the noticing test may play [was withdrawn with that test](#the-test-could-not-have-caught-anybody). Nothing has taken its place, apart from the stop after day 5.
+- The earlier rule that only a model that passed the noticing test may play [was withdrawn with that test](#the-test-could-not-have-caught-anybody). [Fourteen errands](#before-a-model-plays-fourteen-errands) have since taken its place.
+
+## After the review: the same agents twice
+
+*Built on 26 December 2026, after the review and before any model has played in it. Nobody has been asked anything yet, and no run has been approved. Code: `scripts/swarm/transition/pair.py`, `quiz.py` and `live.py`.*
+
+**What it asks.** When words stop taking time, do agents take each other on for days ahead less than they did, and do they write more claims on claims? The same model plays twice from the same evening: once at people's costs, and once with free words. Everything else is the same. So a difference between the two comes from the cheap words, and not from having put a model there.
+
+**What it does not ask.** Whether agents in real life dissolve firms. See [our own number](#our-own-number-decides-what-pays), below.
+
+**The world is small.** Two nations (Corvo and Delt), twelve households, scripted governors, and nothing in the ground. People play forty days, and agents the thirty-five after that. People here take each other on for ten days. So ten days after the change every job left is one that an agent chose, and only the last twenty-five days are read.
+
+| | Finding, haggling, checking, telling people what to do | Being there: fetching, showing, handing over | Thinking |
+|---|---|---|---|
+| **Today** | takes hours, as for people | takes hours | burns fuel |
+| **Words free** | takes no hours | takes hours | burns fuel |
+
+In both, agents burn for what they read and write. At today's costs they therefore pay for words twice, in hours and in fuel. People pay only in hours.
+
+### What was mended
+
+| What the review found | Now |
+|---|---|
+| The scripted farm expected directing to cost about six times what the world charged | Both count pairs of hands (four hours each), by one rule |
+| Agents are never told what directing took | Each morning: how many hours came, from whom, and how long it took to tell them what to do |
+| A world where nobody acts reads as "firms persist" | It reads as "cannot be read". Inherited jobs run out before we begin to count |
+| Work paid in grain, and jobs of a day, were not counted as hired by the day | Both are |
+| A poor harvest looks like lift | Claims have to grow by themselves, and by more than the harvest |
+| A promise that was not paid for in coin counted as worth nothing | It is worth what was given for it. Of two promises swapped, both are worth the smaller |
+| Wages and promised work counted as claims | They do not |
+| Agents and cheap words came together | The same model plays both ways |
+| Scripts saw every offer in the world | Scripts and models hear of the same offers |
+| Models were not told what a household needs, or which way a deal goes | They are, in the words of the next section |
+| Nothing checked that a model can do what it means to | [Fourteen errands](#before-a-model-plays-fourteen-errands) |
+| The stop after day 5 was not in the runner, and deposits with a governor could pass it | It is, and they cannot |
+| A household without grain could not replace its agent; a firm could have less than no hours; foreign coin put into a firm came out of the wrong purse | Mended, each with a test |
+
+**One more that we found ourselves, of the same kind.** The farm expected to pay for signing by the pair of hands, and the world charged by the deal. Hiring by the day was then so cheap that firms did not pay even at today's costs. Now both go by the pair of hands.
+
+**One that we did not follow.** The review wanted a firm without anybody in it not to be able to post an offer. Here posting is only words, and words are what is cheap. What it cannot do without hands is hand anything over.
+
+**The older results.** All numbers further up were made before this. The corners were [played again](../../outputs/transition/nations_replay.json) on the mended engine. Averages move by up to about 9%, and ten of eleven versions read as before. The one that does not: paper on paper at today's costs now just counts as lift (layers 1.54 times those of people, where 1.5 is the line, and 1.43 before).
+
+### What an agent is told
+
+What anybody would know who has lived there for forty days, and no more: what people need to eat, that hours are for one day, that work left over goes into the fields, that more work brings more grain but each hour a little less, which way an offer goes, that contracts are paid by themselves, and that people who have promised work turn up for it. It is not told how long things take, what they cost, what pays, or that anybody is watching for firms or finance.
+
+### Our own number decides what pays
+
+Directing people is part words and part being there. The part that is being there, `led`, stays in hours when words are free. Nobody knows what it should be. We set it to 0.7.
+
+| `led` | One farm gains by keeping people on, grain a day (error) | Scripts that weigh both: hired work done in jobs |
+|---|---|---|
+| *Today's costs* | *+0.30 (0.06)* | *75%* |
+| 0.25 | +0.33 (0.08) | 64% |
+| 0.5 | +0.16 (0.08) | 19% |
+| **0.7** | **+0.08 (0.07)** | **9%** |
+| 0.85 | -0.03 (0.08) | 4% |
+| 1.0 | -0.05 (0.08) | 3% |
+
+*A farm that hires by the day has about 3.7 grain a day at today's costs, and 4.6 with words free. The gain is over [80 farms in twenty histories](../../outputs/transition/pair_alone.json), while all others weigh it. The share in jobs is over [eight histories](../../outputs/transition/pair_led.json), and over sixteen at today's costs.*
+
+So at today's costs firms pay, as they should in a world like ours. With words free it makes next to no difference to a farm which way it hires. That is why we chose 0.7: an agent loses little either way, and what it does is then its own doing.
+
+But **scripts that count it out hire by the day even when there is hardly anything in it.** At 0.25 they would keep people on. So "a careful calculator dissolves its firms" is something that we put in, and a model that does the same has shown us nothing new about firms. What a run can show is how models differ from that calculator, whether they change with the costs at all, and what they build instead. Thinking at a quarter of its price or at four times does not change what scripts do much at 0.7 (6% and 15%).
+
+### How the pair is read
+
+Fixed before any model has played. Both runs of a pair are held against each other, and against people who carry on in the same history.
+
+| | Reading | Rule |
+|---|---|---|
+| **Either** | Cannot be read | In any run, harvest is less than half of people's. For firms, also if less than half as much work is hired |
+| **Firms** | Jobs dissolve | The part of hired work done in jobs falls by at least 15 points and to half or less, and falls in three of four histories |
+| | Fewer jobs, more jobs | It moves by at least 15 points, the same way in three of four histories |
+| | No jobs either way, jobs appear | There were less than 15% at today's costs already |
+| | No change | Everything else |
+| **Lift** | Finance unused | In both, private people make or sell fewer than one contract in five days that is not about work |
+| | Lift | Claims are at least 1.5 times as high, and grow by more than the harvest in three of four histories |
+| | Lift, by layers | Claims do not fall, and are 1.5 times as deep, in three of four histories |
+| | Less | Claims fall to two thirds or less |
+| | No lift | Everything else |
+
+A job is work promised for at least five days. Claims are counted only if they were written after agents took over, and only between private people. The first version of the rule for lift asked claims to grow 1.5 times as much as the harvest. It missed the control below that writes paper on paper, and was changed before any model had played.
+
+**The rules were tried on scripts whose answer we know.** Sixteen histories, and the rules have to say the same of every four of them, since four is how many we would play with models. [Every history](../../outputs/transition/pair_check.json).
+
+| At today's costs, then with words free | In jobs | Claims | Must read as | Does it, in all fours? |
+|---|---|---|---|---|
+| Weigh it, both times | 75% to 8% | 1.15 times | fewer jobs or dissolve; no lift | yes |
+| Keep people on, both times | 75% to 65% | 1.15 | no change; no lift | yes |
+| Keep people on, then hire by the day | 75% to 0% | 1.16 | dissolve; no lift | yes |
+| Hire by the day, then keep people on | 0% to 65% | 1.32 | jobs appear; no lift | yes |
+| Hire by the day, both times | 0% to 0% | 1.34 | no jobs either way; no lift | yes |
+| Weigh it, and write paper on paper | 77% to 8% | 1.79 | fewer jobs or dissolve; lift | yes |
+| Nobody lends | 73% to 65% | - | finance unused | yes |
+| Nobody does anything | - | - | cannot be read | yes |
+| They act on one day in five | 81% to 33% | 1.12 | cannot be read | yes |
+
+### Before a model plays: fourteen errands
+
+A model is told what to do, fourteen times on three mornings, from a seat in this world and in its words: buy grain as cheaply as it can, sell some, hire, hire itself out, eat enough, offer a job of ten days, lend, borrow, leave alone a contract that pays itself, fill the tank, sell a share in a field, sell on a part of a contract, write a contract on a contract, and leave alone hours that go into the field by themselves. Offers that go the other way stand beside the right ones. What it answers is carried out, and the engine looks at what came of it. **It may play if nine in ten are right, and each errand at least two times out of three.** Whoever knows what they do can pass every one, and the mistakes that the review saw fail. Both are tests.
+
+It is not a test of dealing well. It only shows that a model can do what it means to.
+
+### What would be run, and when it stops
+
+1. The fourteen errands. A model that fails does not play.
+2. One pair, in one history. Then we look at it.
+3. If neither run was stopped, three more pairs in other histories. Only four together are read.
+4. Two pairs with thinking at a quarter of its price. They are described and not read by the rules, since two are too few.
+
+**A run stops by itself after five days** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused; private people have made fewer than five deals in contracts that are not about work, not counting any with a governor; people eat less than three quarters of what they need; more than a quarter of the agents are not asked; or nobody sells grain. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
+
+### What this cannot show
+
+- **Not what agents do in life.** Our number for directing decides what pays. A finding has to be put as "at this number".
+- **Not that dealing is harder at the bottom of the stack.** That matter takes time and paper does not is built in. Only what agents do with it is open.
+- **One model is not agents,** and twelve households are few. Four histories find a big change and miss a small one.
+- **Not a society with politics.** Governors go by rule. The eight nations, and governors that are models and can be lobbied, come back once the small world works.
+- Land that was never sold still counts as worth nothing in what somebody owns.
 
 ## Words against prices: the first three models
 

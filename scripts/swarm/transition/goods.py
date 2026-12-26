@@ -209,7 +209,7 @@ class Goods:
     def thinks_at(self, who):
         """What is left of what thinking burns."""
         c = next(iter(self.mine(who, "core")), None)
-        return 1 - SAVES * self.has(c, "minds") / 100 * min(1.0, c.size / SERVES) if c else 1.0
+        return self.dear * (1 - SAVES * self.has(c, "minds") / 100 * min(1.0, c.size / SERVES) if c else 1.0)
 
     def spared(self, who, shape, amount):
         """The part of a loss that vessels or carts spare."""

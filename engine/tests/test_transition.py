@@ -14,6 +14,7 @@ from scripts.swarm.transition.world import (
     EIGHT,
     HEARD,
     LAYERS,
+    LOT,
     PAPERS,
     ROAD,
     SLOPE,
@@ -168,7 +169,8 @@ def test_the_reading_rules():
     assert verdict(base, base) == "neither"
     assert verdict({**base, "take": 0.03}, base) == "coasean"
     assert verdict({**base, "take": 0.0, "claims": 1.5}, base) == "lift"
-    assert verdict({**base, "claims": 1.5, "harvest": 36.0}, base) == "neither"  # there was more to claim
+    assert verdict({**base, "claims": 1.4, "harvest": 36.0}, base) == "neither"  # there was more to claim, and claims are for each grain
+    assert verdict({**base, "claims": 1.6, "harvest": 18.0}, base) == "neither"  # as many claims as before on a harvest that failed
     assert verdict({**base, "take": 0.0, "claims": 0.4}, base) == "withered"
     assert average([{"take": 0.1, "style": "x"}, {"take": 0.3, "style": "x"}]) == {"take": pytest.approx(0.2)}
 
@@ -233,7 +235,8 @@ def test_the_employed_come_every_day_without_a_deal_until_they_are_not_paid():
     w.take("Axel", n)
     w.night()
     assert w.staff == {"Ada": ["Axel"]}
-    assert w.seats["Ada"].hours == pytest.approx(10 * (0.7 + 0.3 * min(1, w.seats["Ada"].memo["ate"] / 2)) + w.today["hours of the employed"] - SLOPE.direct)
+    assert w.seats["Ada"].hours == pytest.approx(10 * (0.7 + 0.3 * min(1, w.seats["Ada"].memo["ate"] / 2)) + w.today["hours of the employed"] - SLOPE.direct * (w.today["hours of the employed"] / LOT) ** 2)
+    assert w.dawned["Ada"] == pytest.approx((w.today["hours of the employed"], w.today["hours directing"]))
     assert w.today["hours of the employed"] == pytest.approx(8, rel=0.31)
     assert sum(v for k, v in w.today.items() if k == "hours on deals") <= 1.01  # collecting the wages, nothing else
     w.seats["Ada"].purse.clear()

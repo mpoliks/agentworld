@@ -178,7 +178,7 @@ def test_without_the_rulebook_they_are_told_what_they_lived_through_and_no_more(
     assert f"{mine[-1]['hours']:.0f} hours had gone into Ada, and {mine[-1]['grain']:.0f} grain came out" in seen
     assert "- Holm: a grain" not in seen and "- Holm: a grain" in seats.view(ada, "Ada")  # what it costs abroad, somebody has to find out
     shown = [int(n) for n in re.findall(r"^- (\d+), .*: gives", seen, re.MULTILINE)]
-    assert shown and all(seats.near(ada, "Ada", ada.offers[n]) for n in shown) and any(not seats.near(ada, "Ada", o) for o in ada.visible("Ada"))
+    assert shown and all(ada.hears("Ada", ada.offers[n]) for n in shown) and any(not ada.hears("Ada", o) for o in ada.visible("Ada"))
     assert len(told) + len(seen) < 0.6 * len(seats.rules(ada, "Ada") + seats.view(ada, "Ada"))
     for me in ("Amos", "Emil", "Alma", "Anya"):  # every kind of household
         assert "None" not in seats.view(ada, me, "lived") and me in seats.rules(ada, me, "lived")

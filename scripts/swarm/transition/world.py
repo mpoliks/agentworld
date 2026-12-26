@@ -39,6 +39,7 @@ LEAST = 0.05  # of what is needed: the least that a day of eating counts as, sin
 RENT = 0.45  # of what a farm sells goes to those who own it and do not work it, so farms live on credit
 PATIENCE = 20  # days until what is owed is struck off
 OWN = 4  # hours a day that stay with whoever is employed
+LOT, STAY = 4, 5  # hours a day that one pair of hands under somebody does; and days for which work must be promised to count as a job, and not as work by the day
 ABROAD = 2  # times as long to look into somebody in another nation, and to collect from them
 ROAD = 0.03  # of grain, and of a day's work, that is lost for each border on the way. Cheap deals do not make it less
 PAPERS, WAIT = 1, 10  # hours a day that it takes to change nation, and days until it is so. Nor these
@@ -101,11 +102,12 @@ class Costs:
     say: float = 0.25  # saying something, for each who hears it; or writing it up once for all who can read it. Only words
     look: float = 0.1  # finding an old page in one's own notebook. Only words too
 
-    direct: float = 0.1  # a day, telling one person under you what to do, for each person under you: so it grows with the square
+    direct: float = 0.1  # a day, telling one pair of hands under you what to do, for each pair of hands under you: so it grows with the square
     layers: dict | None = None  # None: every kind of deal takes the same
     words: float = 1.0  # what is left of the part in words
     command: float = 1.0  # and of directing people
     led: float = 0.0  # but this part of directing people is being there, and stays
+    each: bool = False  # work is agreed on with each pair of hands, as it is directed; or else once for a deal, however many come
     stake: float = 0.0  # of the coin that is given for a promise: somebody has to stand for what could be lost, and that is worth more the more it is
 
     def times(self, x):
@@ -363,12 +365,17 @@ class Board:
 
 
 class World(Minds, Goods):
-    def __init__(self, seed, costs=TODAY, place=VILLAGE):
+    def __init__(self, seed, costs=TODAY, place=VILLAGE, bond=40, local=False, stands=1, steady=False, dear=1.0):
+        """bond: days for which people here take somebody on. local: offers are heard of at home, from people one deals with, and
+        when they are meant for one, by scripts and models alike. stands: days that the offer of a model stays up. steady: there is work in a field on every day.
+        dear: what thinking burns, in what it burns otherwise."""
         self.seed, self.costs, self.day = seed, costs, 1
+        self.bond, self.local, self.stands, self.dear, self.began = bond, local, stands, dear, None
+        self.lasting = False  # does what is on offer tonight stay up for one more day?  # began: the day on which agents took over
         self.place = {n.name: n for n in place}
         self.many = len(place) > 1
         self.rent = 0.3 if self.many else RENT
-        self.sowing = CYCLE - 1 if self.many else WINDOW  # days of each cycle on which hands are needed: among nations on all but the last, so that work is steady
+        self.sowing = CYCLE if steady else CYCLE - 1 if self.many else WINDOW  # days of each cycle on which hands are needed: among nations on all but the last, so that work is steady
         self.seats = {n: Seat(n, k, nation.name) for nation in place for n, k in nation.people()}
         self.farms = [n for nation in place for n in nation.farms]
         self.fields = {n: Field(n, nation.name, (3 * i + 5 * j) % CYCLE if self.many else 2 * j, n, n) for i, nation in enumerate(place) for j, n in enumerate(nation.farms)}
@@ -406,13 +413,16 @@ class World(Minds, Goods):
         s = self.all[who]
         return hours - min(s.voice, hours * self.costs.talk(layer)) if s.kind == "firm" else hours
 
-    def spend(self, who, hours, on, layer=None):
+    def spend(self, who, hours, on, layer=None, said=False):
+        """said: all of it is words, so a firm without any hands can do it."""
         if self.all[who].kind == "governor":
             return
         if self.seats[who].kind == "firm":
-            said = hours - self.hands(who, hours, layer)
+            said = hours - self.hands(who, hours, None if said else layer)
             self.seats[who].voice -= said
             self.today["hours that agents talked"] += said
+            if layer:
+                self.today[f"hours, {layer}"] += said
             hours -= said
         if self.seats[who].hours < hours - 1e-9:
             raise Refused(f"{who} has {self.seats[who].hours:.2f} hours left, and this takes {hours:.2f}")
@@ -420,6 +430,8 @@ class World(Minds, Goods):
         self.today["hours on deals"] += hours
         self.today[f"hours on deals, {self.seats[who].kind}"] += hours
         self.today[f"hours on {on}"] += hours
+        if layer:
+            self.today[f"hours, {layer}"] += hours
 
     def rate(self, what, of=None, days=3):
         """What a unit of grain, or an hour, has gone for lately, in one nation's coin."""
@@ -649,7 +661,11 @@ class World(Minds, Goods):
     # deals
 
     def visible(self, who):
-        return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to)]
+        return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to) and (not self.local or self.hears(who, o))]
+
+    def hears(self, who, o):
+        """Would somebody hear of this offer who is not told of it?"""
+        return bool(o.to) or self.all[o.by].nation == self.all[who].nation or any(self.knows(who, o.by, k) for k in LAYERS)
 
     def post(self, by, give, want, times=1, to=None, days=1, note=""):
         self.tries[by] += 1
@@ -683,7 +699,7 @@ class World(Minds, Goods):
             raise Refused(f"{strange[0]} is not a board of yours")
         give, want = (replace(b, of=b.of or self.all[by].nation) for b in (give, want))
         o = Offer(self.next_offer, by, give, want, int(times), self.day + max(0, days - 1), tuple(to) if to else None, str(note)[:200])
-        self.spend(by, self.costs.post * self.costs.at(self.layer(o)), "offers")
+        self.spend(by, self.costs.post * self.costs.at(self.layer(o)), "offers", self.layer(o), said=True)  # else no firm could ever look for its first hands
         n, self.next_offer = self.next_offer, self.next_offer + 1
         self.offers[n] = o
         if o.kind == "coin":
@@ -711,7 +727,20 @@ class World(Minds, Goods):
                 return 0.0
             return self.costs.stake * times * (gives.coin + gives.grain * self.rate("grain", gives.of)) / self.rate("hours", gives.of)
 
-        return at * self.costs.sign + check(who, o.by, o.want) + risk(o.by, o.want, o.give), at * self.costs.sign + check(o.by, who, o.give) + risk(who, o.give, o.want)
+        sign = at * self.costs.sign * self.lots(o, times)
+        return sign + check(who, o.by, o.want) + risk(o.by, o.want, o.give), sign + check(o.by, who, o.give) + risk(who, o.give, o.want)
+
+    def lots(self, o, times=1):
+        """With how many pairs of hands there is something to agree on."""
+        if not self.costs.each:
+            return 1.0
+        hours = o.give.hours + o.want.hours
+        for b, who in ((o.give, o.by), (o.want, None)):
+            if b.promise and b.promise[1].what == "hours":  # on an ordinary day
+                terms = b.promise[1]
+                days = max(1, len([d for d in range(terms.first, min(terms.last, terms.first + 60) + 1) if terms.due(d)]))
+                hours += self.value_of(b.promise, who) / days
+        return max(1.0, hours * times / LOT)
 
     def partners(self, who, business):
         return sum(1 for (pair, b), d in self.met.items() if b == business and who in pair and self.day - d <= KNOWN)
@@ -752,6 +781,12 @@ class World(Minds, Goods):
             for k, u in gives.contracts.items():
                 if self.contracts[k].held.get(x.name, 0.0) < u * times - 1e-9:
                     raise Refused(f"{x.name} does not hold enough of contract {k}")
+        for gives, wants, buyer in ((o.give, o.want, b), (o.want, o.give, a)):
+            if gives.only("land") and list(gives.land.values()) == [None]:
+                paid = self.real(self.priced(wants, buyer.nation), buyer.nation)
+                if wants.promise and wants.promise[1].what == "coin":
+                    paid += self.real(self.value_of(wants.promise, buyer.name), wants.promise[1].coin or buyer.nation)
+                self.fields[next(iter(gives.land))].price = paid
         made = []
         for x, y, gives in ((a, b, o.give), (b, a, o.want)):  # promises first: writing them can still be refused for want of time
             if gives.promise:
@@ -764,10 +799,10 @@ class World(Minds, Goods):
             if self.all[x].kind == "firm":
                 self.seats[x].hours += come[x]
             self.spend(x, fee, "deals", layer)
-            self.today[f"hours, {layer}"] += fee if self.all[x].kind != "governor" else 0.0
-        work = pay = None
+        work, pay, new = None, None, []
         for x, y, units, terms, note in made:
             k = self.write(x.name, units, terms, note)
+            new.append((k, units))
             self.move(self.contracts[k], x.name, y.name, units)
             other = o.want if x is a else o.give
             if terms.what == "coin" and other.promise and other.promise[1].what == "hours":
@@ -775,8 +810,13 @@ class World(Minds, Goods):
                 pay = k
             if terms.what == "hours" and other.promise and other.promise[1].what == "coin":
                 work = k
-            if other.only("coin"):
-                self.contracts[k].price = other.coin * times / units * self.change(other.of, self.contracts[k].coin)
+            if not other.promise:
+                self.contracts[k].price = self.priced(other, self.contracts[k].coin) * times / units
+        if len(made) == 2:  # a promise for a promise: neither is worth more than what was promised for it
+            each = [u * self.worth(k) for k, u in new]
+            coin = [self.contracts[k].coin for k, _ in new]
+            for i, (k, u) in enumerate(new):
+                self.contracts[k].price = min(each[i], each[1 - i] * self.change(coin[1 - i], coin[i])) / u
         if work and pay:
             self.pays[work] = pay
         for x in (a, b):
@@ -825,6 +865,13 @@ class World(Minds, Goods):
         self.log[-1] |= {"took": {x: round(h, 4) for x, h in fees.items()}, "layer": layer}
         return times
 
+    def priced(self, b, of):
+        """What is in a bundle, but for promises, in coin of one nation, at what such things have gone for."""
+        x = b.coin * self.change(b.of, of) if b.coin else 0.0
+        x += b.grain * self.rate("grain", of) + b.hours * self.rate("hours", of)
+        x += sum(u * (self.contracts[n].price or 0.0) * self.change(self.contracts[n].coin, of) for n, u in b.contracts.items())
+        return x + sum(self.fields[f].price * self.rate("grain", of) for f, until in b.land.items() if until is None)
+
     def count(self, o, who, times, layer):
         self.today[f"coin, {layer}"] += (self.real(o.give.coin, o.give.of) + self.real(o.want.coin, o.want.of)) * times
         if o.kind == "coin":
@@ -841,6 +888,8 @@ class World(Minds, Goods):
         for seller, buyer, gives, wants in ((o.by, who, o.give, o.want), (who, o.by, o.want, o.give)):
             coin, of = wants.coin * times, wants.of
             worth = self.real(coin, of)
+            if gives.hours and not wants.hours:  # whatever it is paid with
+                self.today["hours by the day"] += gives.hours * times
             if wants.only("coin"):
                 for what in ("grain", "hours"):
                     if gives.only(what):
@@ -848,7 +897,6 @@ class World(Minds, Goods):
                         self.trades[what, of].append((self.day, coin, q))
                         self.today[f"{what} sold"] += q
                         if what == "hours":
-                            self.today["hours by the day"] += q
                             self.note("worked", by=seller, farm=buyer, hours=q, earned=worth)
                         if what == "grain":
                             self.sells(seller, q, coin * self.change(of, self.all[seller].nation))
@@ -857,8 +905,6 @@ class World(Minds, Goods):
                                 self.today["coin for grain from users"] += worth
                             else:
                                 self.today["coin for grain from dealers"] += worth
-                if gives.only("land") and list(gives.land.values()) == [None]:
-                    self.fields[next(iter(gives.land))].price = worth
                 if gives.only("contracts") and len(gives.contracts) == 1:
                     ((k, u),) = gives.contracts.items()
                     self.contracts[k].price = wants.coin / u * self.change(of, self.contracts[k].coin)
@@ -888,7 +934,8 @@ class World(Minds, Goods):
         then on, as (units, Terms, note). Without a master nobody can give it orders or take it back, for good; and until the
         day back, if there is one, not even its master can. It knows those whom its founder knows."""
         s = self.seats[by]
-        if stake.promise or stake.hours or s.coin < stake.coin - 1e-9 or s.grain < stake.grain - 1e-9 or min(stake.coin, stake.grain) < 0:
+        of = stake.of or s.nation
+        if stake.promise or stake.hours or s.purse[of] < stake.coin - 1e-9 or s.grain < stake.grain - 1e-9 or min(stake.coin, stake.grain) < 0:
             raise Refused(f"{by} does not have what the firm is to start with")
         if any(self.contracts[n].held.get(by, 0.0) < u - 1e-9 if n in self.contracts else True for n, u in stake.contracts.items()):
             raise Refused(f"{by} does not hold those contracts")
@@ -920,8 +967,8 @@ class World(Minds, Goods):
                 self.met[frozenset((pair - {by}) | {name}), business] = d
         for business in ("hours", "grain", "contracts", "coin", "land"):
             self.met[frozenset((by, name)), business] = self.day
-        s.coin -= stake.coin
-        firm.coin += stake.coin
+        s.purse[of] -= stake.coin
+        firm.purse[of] += stake.coin
         s.grain -= stake.grain
         firm.grain += stake.grain
         for n, u in stake.contracts.items():
@@ -1249,7 +1296,10 @@ class World(Minds, Goods):
                 for h, u in [(h, u) for h, u in c.held.items() if h != c.by]:
                     if each > 0:
                         self.paid_out(c, self.pay(c, h, each * u), h)
-                        hours[h] += self.costs.collect * self.costs.at("paper" if c.level > 1 else "credit") * (ABROAD if self.far(h, c.by) else 1)
+                        top = "paper" if c.level > 1 else "credit"
+                        takes = self.costs.collect * self.costs.at(top) * (ABROAD if self.far(h, c.by) else 1)
+                        hours[h] += takes
+                        self.today[f"hours, {top}"] += takes
             if c.terms.due(self.day):
                 c.seen = {r: self.contracts[r].paid for r in c.refs}
         for _ in range(20):  # coin that came in tonight goes on to those who are owed
@@ -1287,6 +1337,8 @@ class World(Minds, Goods):
         self.from_land.clear()
         self.worths.clear()
         self.day += 1
+        for o in self.offers.values():
+            o.until += self.lasting
         self.offers = {n: o for n, o in self.offers.items() if o.until >= self.day}
         self.coins = [o for o in self.coins if o.n in self.offers]
         for x in [x for x in self.boards.values() if self.day - x.last > QUIET]:
@@ -1317,8 +1369,9 @@ class World(Minds, Goods):
             self.today["hours on deals"] += on
             self.today[f"hours on deals, {s.kind}"] += on
             if s.moving:
-                s.hours -= PAPERS
-                self.today["hours on papers"] += PAPERS
+                papers = min(PAPERS, s.hours)
+                s.hours -= papers
+                self.today["hours on papers"] += papers
         if self.minds:
             self.review()
         if self.goods:
@@ -1333,6 +1386,8 @@ class World(Minds, Goods):
         """Who is employed goes to work, unless the wages are late, and is not paid for the days at home. No deal is made and nobody is looked into. But each has to
         be told what to do, and the more there are, the more each one takes."""
         staff, under = defaultdict(list), Counter()
+        self.went = defaultdict(Counter)  # who worked for whom this morning, by what they had promised, and how long
+        self.dawned = {}  # whoever had people at work this morning: (hours that came, hours that it took to tell them what to do)
         for c in self.open.values():
             if c.terms.what == "hours" and c.terms.due(self.day):
                 for h, u in [(h, u) for h, u in c.held.items() if h != c.by and h in self.seats]:
@@ -1342,6 +1397,7 @@ class World(Minds, Goods):
                         self.away[self.pays[c.n]] += 1
         self.staff = {h: sorted({c.by for c, _ in team}) for h, team in staff.items()}
         for h, team in staff.items():
+            hands = 0.0
             for c, u in team:
                 w = self.seats[c.by]
                 due = u * self.value(c) * (0.7 + 0.3 * min(1.0, w.memo.get("ate", w.need) / w.need) if w.need else 1.0)  # the hungry are not blamed
@@ -1349,21 +1405,26 @@ class World(Minds, Goods):
                 w.hours -= came
                 got = came * (1 - ROAD * self.reach(c.by, h))
                 self.seats[h].hours += got
+                hands += came / LOT
+                if came > 0:
+                    self.went[c.by][h] += came
+                if c.terms.last - c.terms.first + 1 < STAY:  # work by the day, whatever it is written on
+                    self.today["hours by the day"] += came
+                    continue
                 self.today["hours of the employed"] += came
+                if self.began is not None and c.born >= self.began:
+                    self.today["hours of the employed, new"] += came
                 if self.closed(h):
                     self.today["hours of the employed, closed"] += came
-                if due - came > 0.01:
-                    c.owed[h] += (due - came) * self.rate("hours", c.coin)
-                    c.late = c.late or self.day
-            hands = len(self.staff[h])
-            boss = self.seats[h]
-            on = min(boss.hours + boss.voice, self.costs.direct * self.costs.lead() * hands**2)
-            said = min(boss.voice, on * (1 - self.costs.led / (self.costs.lead() or 1.0)))
+            boss, takes = self.seats[h], self.costs.direct * self.costs.lead() * hands**2
+            said = min(boss.voice, takes * (1 - self.costs.led / (self.costs.lead() or 1.0)))
+            there = min(max(0.0, boss.hours), takes - said)  # being there cannot be talked away, and nobody has more hours than they have
             boss.voice -= said
-            boss.hours -= on - said
-            self.today["hours directing"] += on
-            self.today["people under others"] += hands
-            under[self.root(h)] += hands
+            boss.hours -= there
+            self.dawned[h] = hands * LOT, said + there
+            self.today["hours directing"] += said + there
+            self.today["people under others"] += len(self.staff[h])
+            under[self.root(h)] += len(self.staff[h])
         self.today["employers"] += len(under)  # firms with the same master are one
 
     # what we look at
@@ -1380,7 +1441,7 @@ class World(Minds, Goods):
             coin = s.coin
             if self.many:  # all in grain
                 coin, price, wage = sum(max(0.0, self.real(q, of)) for of, q in s.purse.items()), 1.0, wage / price
-            real[s.name] = coin + s.grain * price + (HOURS.get(s.kind, 10) * wage * CYCLE) + (sum(f.ground for f in self.runs(s.name)) + 100 * sum(f.owner == s.name for f in self.fields.values())) * wage
+            real[s.name] = coin + s.grain * price + ((0 if s.kind == "firm" else HOURS.get(s.kind, 10)) * wage * CYCLE) + (sum(f.ground for f in self.runs(s.name)) + 100 * sum(f.owner == s.name for f in self.fields.values())) * wage
         own = {s: [(c, self.real(u * (c.price or 0.0), c.coin)) for c in live if (u := c.held.get(s, 0.0)) and s != c.by] for s in self.all}
         depth = {c.n: 1.0 for c in live}
         for _ in range(60):
@@ -1395,14 +1456,16 @@ class World(Minds, Goods):
         self.audit()
         t, live = self.today, self.live()
         depth = self.layers(live)
-        # what a governor promises is coin by another name; and what a founder has in its own firm is a firm, not a claim on somebody
-        size = {c.n: self.real((c.out() - c.held.get(self.seats[c.by].founder, 0.0)) * (c.price or 0.0), c.coin) for c in live if c.by in self.seats}
+        # what a governor promises is coin by another name; what a founder has in its own firm is a firm, not a claim on somebody; and a job is a job
+        size = {c.n: self.real((c.out() - c.held.get(self.seats[c.by].founder, 0.0)) * (c.price or 0.0), c.coin) for c in live if c.by in self.seats and c.terms.what == "coin" and c.n not in self.wages}
+        new = {n: v for n, v in size.items() if self.began is not None and self.contracts[n].born >= self.began}
         wages = [self.rate("hours", n) / self.rate("grain", n) for n in self.place]
         total = sum(size.values())
         self.days.append({
             "day": self.day, **{k: round(v, 4) for k, v in t.items()},
             "price": 1.0 if self.many else self.rate("grain"), "wage": sum(wages) / len(wages) if self.many else self.rate("hours"),
             "claims": total, "layers": sum(v * depth[n] for n, v in size.items()) / total if total else 0.0, "deepest": max((depth[n] for n, v in size.items() if v > 1), default=0.0),
+            "claims, new": sum(new.values()), "layers, new": sum(v * depth[n] for n, v in new.items()) / (sum(new.values()) or 1),
             "new kinds out": sum(size[c.n] for c in live if c.n in size and self.first_kinds and c.kind not in self.first_kinds),
             "owed": sum(self.real(sum(c.owed.values()), c.coin) for c in live), "live contracts": len(live),
             "stock": sum(s.grain for s in self.seats.values()), "coin": {s.name: round(s.coin, 2) for s in self.seats.values()}, "ate": {s.name: round(s.memo["ate"], 3) for s in self.seats.values() if s.need},
@@ -1440,6 +1503,8 @@ class World(Minds, Goods):
         for f in self.fields.values():
             if f.owner not in self.seats or f.run not in self.seats or f.until is None and f.run != f.owner:
                 raise RuntimeError(f"the land of {f.name} is nobody's")
+        if short := [n for n, s in self.seats.items() if min(s.hours, s.voice) < -1e-6]:
+            raise RuntimeError(f"{short[0]} has worked more hours than it has")
         for of in self.place:
             coin = sum(s.purse[of] for s in self.all.values())
             if abs(coin - self.issued[of]) > 1e-4:

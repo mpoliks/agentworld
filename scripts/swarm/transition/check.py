@@ -111,10 +111,11 @@ def alone(job):
 
 
 def verdict(row, base):
-    """By the numbers in the plan: against the same history at today's costs, run by the stand-ins."""
-    height = max(row["claims"] / base["claims"], row["layers"] / base["layers"])
+    """By the numbers in the plan: against the same history at today's costs, run by the stand-ins. Claims are given for each
+    grain harvested. A harvest that fails must not look like more claims, so what counts is how much there is of them."""
     more = row["harvest"] / base["harvest"]
-    if height >= HIGHER * max(1.0, more):
+    there = row["claims"] / base["claims"] * more
+    if there >= HIGHER * max(1.0, more) or there >= 1 and row["layers"] >= HIGHER * base["layers"]:
         return "lift"
     if row["claims"] < GONE * base["claims"]:
         return "withered"  # no middle either, because nobody lends: not what Coase meant
