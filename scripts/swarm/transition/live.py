@@ -42,7 +42,7 @@ MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answ
     "mistral5flash": ("mistralai/mistral-5-flash", "mistral/zdr", "low"),
 }
 TURNS, WIDE = 2, {"eight": 12, "pair": 3}  # looks a day, and how many are asked at the same moment
-REPLY, SHORTEST = 10000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
+REPLY, SHORTEST = 16000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
 LOOKED = (5, 10)  # days after which a run is looked at. The second is when a tank that nobody ever filled runs dry
 UNREAD, REFUSED, FED, GONE, DRY = 0.1, 0.25, 0.75, 0.25, 3  # it stops there if more answers cannot be read; more acts are refused; people had less of what they need; or more agents are not asked, or have fuel for fewer days and never took any
 LETTERS = 3.7  # to a token, about: only to say beforehand whether somebody can pay for a turn
@@ -288,7 +288,7 @@ def main():
         size = mean(len(json.dumps(payload(w, n, x.words, ""))) for n in w.seats) / LETTERS
         for name in a.models:
             h, turns = model_screen.host(f"live {name}"), len(w.seats) * TURNS * a.days / len(a.models)
-            low, high = ((size * k * h.price_in + out * h.price_out) * turns / 1e6 for k, out in ((1, 1200), (2, 3000)))
+            low, high = ((size * k * h.price_in + out * h.price_out) * turns / 1e6 for k, out in ((1, 5000), (1.5, 9000)))
             print(f"{name}: {turns:.0f} turns of about {size:.0f} tokens read, ${low:.2f} to ${high:.2f}")
         return
     with hosted.alone(OUT / a.name):  # two runs in one folder would spoil each other's record, and could each spend up to the cap
