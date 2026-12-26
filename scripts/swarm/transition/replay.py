@@ -1,6 +1,6 @@
 """A run of models, played again from the answers that were kept, for somebody to watch (docs/plans/transition.md).
 
-    python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led --to .agentworld/runs/transition/replay
+    python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led m5-today=m5-1-today --to .agentworld/runs/transition/replay
 
 Nothing is asked and nothing is spent: an answer that was not kept ends the replay there, so a run can be watched while it is
 still being played. What the page shows is what the world did. For each run there is one file with every day (who has what
@@ -196,12 +196,12 @@ def write(to, label, name, model, costs, seed, dear):
 
 
 ARMS = {"today": "today", "free": "words free", "led": "words free, led 0.25"}
+MODELS = {"": "intellect4", "m5-": "mistral5flash"}  # what a label begins with says who plays
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("runs", nargs="+", help="today=FOLDER free=FOLDER led=FOLDER")
-    parser.add_argument("--model", default="intellect4")
+    parser.add_argument("runs", nargs="+", help="today=FOLDER free=FOLDER led=FOLDER, and m5-today=FOLDER and so on for Mistral")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--dear", type=float, default=0.25)
     parser.add_argument("--to", type=Path, default=ROOT / ".agentworld/runs/transition/replay")
@@ -209,7 +209,8 @@ def main():
     a.to.mkdir(parents=True, exist_ok=True)
     for r in a.runs:
         label, name = r.split("=")
-        write(a.to, label, name, a.model, ARMS[label], a.seed, a.dear)
+        arm = label.rpartition("-")[2]
+        write(a.to, label, name, MODELS[label.removesuffix(arm)], ARMS[arm], a.seed, a.dear)
     if PAGE.exists():
         shutil.copy(PAGE, a.to / "index.html")
 
