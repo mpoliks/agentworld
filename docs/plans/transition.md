@@ -128,7 +128,7 @@ Eight histories for each version, sixty days. [Every history](../../outputs/tran
 ## When we stop
 
 1. **The free check.** Scripted players must be able to bring this world to different endings on both questions. If they cannot, the world has the answer built in, and no model is asked.
-2. **Words against prices.** Each model is shown the same evening from twelve seats, four times each: as it is, in other words, and with the prices of dealing that cheap words would bring. If other words change what it does as much as other prices do, that model does not play. If that holds for all of them, we stop.
+2. **Words against prices.** Each model is shown the same evening from twelve seats, four times each: as it is, in other words, and with the prices of dealing that cheap words would bring. If other words change what it does as much as other prices do, that model does not play. If that holds for all of them, we stop. *A first attempt on 26 December was broken off after 48 questions to one model: it was left to think without limit and never came to an answer. Since then DeepSeek and Qwen are asked without separate thinking and Inkling with little. The rule is the same, and nothing had been compared.*
 3. **The short trial.** If agents leave the inherited finance unused, we stop. In the [economy with a bank and a court](firm_state.md) nobody signed an agreement in 100 days.
 4. **The main runs.** Every corner is played several times. If runs of the same corner differ as much as the corners do, we say that we cannot tell, and stop.
 

@@ -123,6 +123,15 @@ def test_a_whole_run_against_a_fake_service(tmp_path, ada, by):
     assert said["cost"] == pytest.approx(0.0008)
 
 
+def test_it_stops_paying_for_silence(tmp_path, ada):
+    host = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
+    empty = {"id": "x", "model": "some/model", "provider": "Some", "choices": [{"finish_reason": "length", "message": {"content": ""}}], "usage": {"completion_tokens": 3000, "prompt_tokens": 5, "cost": 0.0001}}
+    todo = [(1, "Ada", way, i, ada, wording.payload(ada, "Ada", way, 1, i)) for way in wording.WAYS for i in range(8)]
+    with serving(lambda n, sent: (200, empty)) as (url, seen), pytest.raises(wording.Silent):
+        wording.ask("m", wording.Brief("m", hosted.Ledger(tmp_path / "ledger.jsonl", 1.0), tmp_path / "m", url, wait=0.001, host=host), todo)
+    assert len(seen) == wording.FIRST and seen[0][0]["reasoning"] == {"enabled": False}
+
+
 def test_kinds_of_business():
     promise = Bundle(promise=(1.0, Terms("1", 2, 3), ""))
     work = Bundle(promise=(1.0, Terms("8", 2, 3, what="hours"), ""))

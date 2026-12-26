@@ -37,7 +37,12 @@ WAYS = {  # words, what deals take
 NATIONS = ("Arden", "Esk")  # the best land and the poorest
 TIMES = 4  # each way, each seat
 REPLY = 3000  # tokens at most, thinking included
-MODELS = ("deepseek41", "inkling2mini", "qwen4")
+FIRST = 12  # so many are asked first, and the rest only if most of them can be read
+MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answer)
+    "deepseek41": ("deepseek/deepseek-v4.1-flash-1214", "deepinfra/fp8", "none"),
+    "inkling2mini": ("thinkingmachines/inkling-2-mini", "primeintellect/flex", "low"),
+    "qwen4": ("qwen/qwen4-35b-a3b", "primeintellect/flex", "none"),
+}
 
 
 def evening(seed, me):
@@ -139,8 +144,14 @@ def jobs(seeds, times):
 
 
 class Brief(Talker):
+    effort = "none"
+
     def body(self, x):
-        return {**super().body(x), "max_tokens": REPLY}
+        return {**super().body(x), "reasoning": {"enabled": False} if self.effort == "none" else {"effort": self.effort}, "max_tokens": REPLY}
+
+
+class Silent(Exception):
+    """It does not answer, so there is no point in paying for more."""
 
 
 def ask(name, asker, todo, wide=12):
@@ -154,8 +165,16 @@ def ask(name, asker, todo, wide=12):
                 raise
             return {"content": "", "tokens": 0, "cost": 0, "lost": str(e)[:200]}
 
+    order = list(range(len(todo)))
+    random.Random(1).shuffle(order)
+    got = [None] * len(todo)
     with ThreadPoolExecutor(wide) as pool:
-        got = list(pool.map(one, todo))
+        for part in (order[:FIRST], order[FIRST:]):
+            for k, reply in zip(part, pool.map(one, [todo[k] for k in part]), strict=True):
+                got[k] = reply
+            empty = sum(not g["content"] for g in got if g)
+            if empty * 3 > len(part) and len(part) < len(order):
+                raise Silent(f"{empty} of the first {len(part)} answers cannot be read")
     rows, acts, refused = [], 0, 0
     for (seed, me, way, i, w, _), reply in zip(todo, got, strict=True):
         kinds, n, no = business(w, me, reply)
@@ -179,7 +198,12 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if not a.dry and subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
-    from scripts.swarm.native.model_screen import host
+    from scripts.swarm.native import model_screen
+
+    model_screen.MORE.update({f"wording {name}": where[:2] for name, where in MODELS.items()})
+
+    def host(name):
+        return model_screen.host(f"wording {name}")
 
     todo = jobs(a.seeds, a.times)
     size = mean(len(json.dumps(j[-1])) for j in todo)
@@ -194,12 +218,14 @@ def main():
     ledger, all_ = hosted.Ledger(OUT / "ledger.jsonl", a.cap), []
     for name in a.models:
         try:
-            rows, said = ask(name, Brief(name, ledger, OUT / name, host=host(name)), todo)
-        except (hosted.OverBudget, hosted.Refused) as e:
+            asker = Brief(name, ledger, OUT / name, host=host(name))
+            asker.effort = MODELS[name][2]
+            rows, said = ask(name, asker, todo)
+        except (hosted.OverBudget, hosted.Refused, Silent) as e:
             print(f"{name}: stopped, {e}")
             continue
         all_ += rows
-        print(json.dumps(said))
+        print(json.dumps(said), flush=True)
     if a.save:
         a.save.write_text(json.dumps(all_, indent=1))
 
