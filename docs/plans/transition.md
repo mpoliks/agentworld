@@ -526,8 +526,8 @@ It is not a test of dealing well. It only shows that a model can do what it mean
 We looked at each wrong answer and found none that was marked wrongly. They are of a few kinds:
 
 - **Which way a deal goes.** Asked to hire somebody, both models offered to work instead, Kimi once and GLM twice. Kimi once sold grain while writing that it was buying the cheapest.
-- **How much in all.** An offer says what changes hands and how many times it can be taken. Kimi once and GLM twice put the amount into both, and so offered ten times ten units.
-- **Form.** Four of GLM's answers could not be read, mostly because a payment on a later day was not called a promise. In a run it would be told so, and could try again. Here it has one try.
+- **How much in all.** An offer says what changes hands and how many times it can be taken. Kimi once and GLM twice put the amount into both, and so offered three times three grain, or ten times ten units.
+- **Form.** Four of GLM's answers could not be read: two did not call a payment on a later day a promise, and two wrote "1 of" in front of one. In a run it would be told so, and could try again. Here it has one try.
 - **A contract on a contract.** Asked for one that pays five times *what another has paid*, they promised a fixed 5 coin in five of six cases. That is the same only if nobody fails to pay.
 - **Hours that go into the field by themselves.** Both put them there by hand every time. That is needless and does no harm here. It counts as wrong since the second review asked for it.
 
