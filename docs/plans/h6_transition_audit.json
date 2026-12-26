@@ -1,0 +1,98 @@
+{
+  "empty": {
+    "calls": 480,
+    "uncached": 480,
+    "rows": 480,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.264,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "invalid": {
+    "calls": 480,
+    "uncached": 480,
+    "rows": 480,
+    "unread": 480,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.264,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "down": {
+    "calls": 480,
+    "uncached": 0,
+    "rows": 0,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 0,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "gap": {
+    "calls": 480,
+    "uncached": 479,
+    "rows": 479,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.2072,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "wrong_type": {
+    "calls": 480,
+    "uncached": 480,
+    "rows": 480,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.264,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "rerun_clean": {
+    "calls": 480,
+    "uncached": 0,
+    "rows": 480,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.264,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "rerun_gap": {
+    "calls": 480,
+    "uncached": 10,
+    "rows": 480,
+    "unread": 0,
+    "last_not_asked": 0,
+    "welfare": 0.39,
+    "fuel": 27.264,
+    "employed": 1357.6902,
+    "spot": 0,
+    "post80": 0
+  },
+  "silent60": {
+    "calls": 2516,
+    "uncached": 2516,
+    "rows": 2516,
+    "unread": 0,
+    "last_not_asked": 32,
+    "welfare": 0.155,
+    "fuel": 142.9088,
+    "employed": 3637.1063,
+    "spot": 0,
+    "post80": 0
+  }
+}
