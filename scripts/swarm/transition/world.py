@@ -1005,7 +1005,9 @@ class World:
         self.harvests.clear()
         for who in dict.fromkeys(f.run for f in self.fields.values()):
             s, open_ = self.seats[who], [f for f in self.runs(who) if self.phase(f.name) < self.sowing]
-            share = {f.name: max(0.0, s.sow.get(f.name, 0.0)) if s.sow else self.land(f.name) ** (1 / (1 - BEND)) for f in open_}
+            share = {f.name: max(0.0, s.sow.get(f.name, 0.0)) for f in open_}
+            if not any(share.values()):  # nothing was said about these
+                share = {f.name: self.land(f.name) ** (1 / (1 - BEND)) for f in open_}
             if sum(share.values()) > 0:
                 for f in open_:
                     f.ground += max(s.hours, 0.0) * share[f.name] / sum(share.values())

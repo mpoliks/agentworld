@@ -1,0 +1,642 @@
+[
+ {
+  "seed": 1,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.7797625315691104,
+  "eats": 0.030266666666666886,
+  "crops": -2.630260325382407
+ },
+ {
+  "seed": 1,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -1.0133496446977857,
+  "eats": -0.642433333333333,
+  "crops": -1.8859606704279983
+ },
+ {
+  "seed": 1,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.9823090485630748,
+  "eats": 0.07856666666666667,
+  "crops": 4.162733170728584
+ },
+ {
+  "seed": 1,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.2460915618656978,
+  "eats": 0.03745000000000065,
+  "crops": 0.8412274725828226
+ },
+ {
+  "seed": 1,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 2.969515946327047,
+  "eats": -0.713483333333333,
+  "crops": -2.8494635535676824
+ },
+ {
+  "seed": 1,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.667339544389502,
+  "eats": -2.329566666666666,
+  "crops": -1.6259865087787304
+ },
+ {
+  "seed": 1,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -3.4242979837137875,
+  "eats": 0.26326666666666654,
+  "crops": 1.4820200860180002
+ },
+ {
+  "seed": 1,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 1.2738214232980831,
+  "eats": 1.873933333333334,
+  "crops": 1.1387300399468678
+ },
+ {
+  "seed": 2,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.33954884299203325,
+  "eats": 0.4662333333333333,
+  "crops": -0.8402316761994584
+ },
+ {
+  "seed": 2,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.2666955337115926,
+  "eats": -0.16765000000000008,
+  "crops": -1.0984099512677084
+ },
+ {
+  "seed": 2,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -1.9212104662295735,
+  "eats": -1.2827833333333327,
+  "crops": 1.5331546029574419
+ },
+ {
+  "seed": 2,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.37210701893669196,
+  "eats": 0.2686166666666665,
+  "crops": 0.5005247812294336
+ },
+ {
+  "seed": 2,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.2921626811260065,
+  "eats": -2.3995,
+  "crops": -2.0508416934769826
+ },
+ {
+  "seed": 2,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -1.2572755291006308,
+  "eats": -2.2798833333333333,
+  "crops": -1.806713197024333
+ },
+ {
+  "seed": 2,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -3.0346235295413067,
+  "eats": 0.7762666666666664,
+  "crops": 2.833554401058535
+ },
+ {
+  "seed": 2,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.6673570145547947,
+  "eats": 1.6459500000000005,
+  "crops": 2.2504491504369764
+ },
+ {
+  "seed": 3,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.19057222146942188,
+  "eats": -0.07893333333333352,
+  "crops": -1.9466504780221534
+ },
+ {
+  "seed": 3,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.5863980986580675,
+  "eats": -0.20254999999999956,
+  "crops": -1.8899296384972484
+ },
+ {
+  "seed": 3,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -1.1757029709817628,
+  "eats": -1.00415,
+  "crops": 0.7233422840659074
+ },
+ {
+  "seed": 3,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.4124975957605024,
+  "eats": -0.05740000000000034,
+  "crops": 1.1126677968027607
+ },
+ {
+  "seed": 3,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.34314603564954993,
+  "eats": -2.7727,
+  "crops": -1.0087694253293904
+ },
+ {
+  "seed": 3,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -1.0487638599536142,
+  "eats": -2.5900166666666666,
+  "crops": -2.444529378217391
+ },
+ {
+  "seed": 3,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.4170313853675527,
+  "eats": 0.9508166666666673,
+  "crops": 0.4366602860991584
+ },
+ {
+  "seed": 3,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -1.40947555000111,
+  "eats": 1.2515666666666667,
+  "crops": 0.8390681805664144
+ },
+ {
+  "seed": 4,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -1.8598655141293683,
+  "eats": -0.03941666666666643,
+  "crops": -2.343536751767994
+ },
+ {
+  "seed": 4,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.3437546692388298,
+  "eats": -0.22301666666666708,
+  "crops": -1.630323783751951
+ },
+ {
+  "seed": 4,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -2.4231677381891332,
+  "eats": -0.5944333333333331,
+  "crops": 0.6997826627512644
+ },
+ {
+  "seed": 4,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.23165743771211966,
+  "eats": 0.19066666666666698,
+  "crops": 0.9759503392154496
+ },
+ {
+  "seed": 4,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.0,
+  "eats": 0.0,
+  "crops": 0.0
+ },
+ {
+  "seed": 4,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.10646663903036924,
+  "eats": -2.371366666666667,
+  "crops": -0.6562706187790539
+ },
+ {
+  "seed": 4,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.0,
+  "eats": 0.0,
+  "crops": 0.0
+ },
+ {
+  "seed": 4,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.8329908487344926,
+  "eats": 1.9696500000000001,
+  "crops": 0.23632067438903626
+ },
+ {
+  "seed": 5,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.22091318437219964,
+  "eats": 0.19131666666666636,
+  "crops": -2.0369162327302277
+ },
+ {
+  "seed": 5,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.4850819427696562,
+  "eats": -0.20460000000000012,
+  "crops": -1.2753001896544038
+ },
+ {
+  "seed": 5,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.13843375615933606,
+  "eats": 0.028283333333333438,
+  "crops": 2.0609604637855305
+ },
+ {
+  "seed": 5,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.5715584494232084,
+  "eats": -0.2229666666666663,
+  "crops": 0.2363378022309064
+ },
+ {
+  "seed": 5,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.4082559550756182,
+  "eats": -0.7833666666666668,
+  "crops": -2.6419858586847536
+ },
+ {
+  "seed": 5,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -2.036073965459896,
+  "eats": -1.8601333333333336,
+  "crops": -1.986113821570619
+ },
+ {
+  "seed": 5,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -4.726750099332898,
+  "eats": -0.5908333333333333,
+  "crops": -0.07254312490542247
+ },
+ {
+  "seed": 5,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 1.166099856284812,
+  "eats": 1.3489,
+  "crops": 0.3815496064389077
+ },
+ {
+  "seed": 6,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 0.09091602004477206,
+  "eats": 0.03930000000000078,
+  "crops": -0.911575712082044
+ },
+ {
+  "seed": 6,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.8272323471738678,
+  "eats": 0.07093333333333307,
+  "crops": 1.9545883683498584
+ },
+ {
+  "seed": 6,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -0.27847428263645124,
+  "eats": -0.051266666666666794,
+  "crops": 0.3965087174273858
+ },
+ {
+  "seed": 6,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.14947572185664537,
+  "eats": -0.011583333333333279,
+  "crops": 1.3485241600194673
+ },
+ {
+  "seed": 6,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -1.8456786338165947,
+  "eats": -2.3832499999999994,
+  "crops": -2.899656497824566
+ },
+ {
+  "seed": 6,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 1.5292278769122576,
+  "eats": -0.012866666666666582,
+  "crops": 2.70023272499869
+ },
+ {
+  "seed": 6,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.459302109389129,
+  "eats": 2.5076,
+  "crops": 3.4543340387793258
+ },
+ {
+  "seed": 6,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.5654204423549487,
+  "eats": 0.9658666666666667,
+  "crops": 2.446699038816444
+ },
+ {
+  "seed": 7,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.9377783173999203,
+  "eats": 0.9988833333333327,
+  "crops": 4.823999398054463
+ },
+ {
+  "seed": 7,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.3668959447521152,
+  "eats": -0.2672166666666671,
+  "crops": -1.2004865990181859
+ },
+ {
+  "seed": 7,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -3.034558795033527,
+  "eats": -1.0306333333333328,
+  "crops": -7.493506130282013
+ },
+ {
+  "seed": 7,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.2945542607929914,
+  "eats": 0.21443333333333303,
+  "crops": 0.10346426401101105
+ },
+ {
+  "seed": 7,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.4797677024146347,
+  "eats": -0.9968000000000004,
+  "crops": 6.396602256060156
+ },
+ {
+  "seed": 7,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -2.0114333554734714,
+  "eats": -3.4805000000000006,
+  "crops": -0.07215230985362098
+ },
+ {
+  "seed": 7,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -6.204750766848047,
+  "eats": -0.9715333333333334,
+  "crops": -0.5894143544275785
+ },
+ {
+  "seed": 7,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -1.2653113035355954,
+  "eats": 3.643983333333334,
+  "crops": 1.0676653198945125
+ },
+ {
+  "seed": 8,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.0673068662745848,
+  "eats": 0.5177166666666668,
+  "crops": -0.8064355693878458
+ },
+ {
+  "seed": 8,
+  "others": "kept",
+  "one": "spot",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -0.20368061284679762,
+  "eats": 0.059966666666666946,
+  "crops": -0.5264936095324817
+ },
+ {
+  "seed": 8,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.025977553598132,
+  "eats": 0.8854333333333333,
+  "crops": 1.9903266012988663
+ },
+ {
+  "seed": 8,
+  "others": "spot",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 2.406690091110053,
+  "eats": 0.3409333333333331,
+  "crops": 1.2043424415647905
+ },
+ {
+  "seed": 8,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": 1.9741720062840988,
+  "eats": -1.8129333333333335,
+  "crops": 0.046724301800223245
+ },
+ {
+  "seed": 8,
+  "others": "kept",
+  "one": "closed",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": 0.763816493607588,
+  "eats": -2.74425,
+  "crops": -0.3339429742240849
+ },
+ {
+  "seed": 8,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Ada",
+  "costs": "agents",
+  "gain": -3.359323428864114,
+  "eats": 2.9062,
+  "crops": 0.12935127617482856
+ },
+ {
+  "seed": 8,
+  "others": "closed",
+  "one": "kept",
+  "farm": "Felix",
+  "costs": "agents",
+  "gain": -4.94399455895743,
+  "eats": 2.9794833333333335,
+  "crops": 0.6397167440111797
+ }
+]

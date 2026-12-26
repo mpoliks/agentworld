@@ -426,3 +426,16 @@ def test_firms_can_grow_over_many_farms_or_close():
     big, shut = play((1, "giant", "agents", "steady", False)), play((1, "closed", "agents", "steady", False))
     assert firms(big, base) == "grow" and big["largest"] > 0.25
     assert firms(shut, base) == "persist, closed" and shut["they eat"] > 0.5
+
+
+def test_hours_are_shared_out_as_said_and_else_by_the_land():
+    w = eight()
+    w.hand_over("Abel", "Ada")
+    ground = {f: w.fields[f].ground for f in ("Ada", "Abel")}
+    w.seats["Ada"].hours, w.seats["Ada"].sow = 12.0, {"Ada": 1, "Abel": 2}
+    w.night()
+    got = {f: w.fields[f].ground - ground[f] for f in ground}
+    assert got == {"Ada": pytest.approx(4), "Abel": pytest.approx(8)}
+    w.seats["Ada"].hours, w.seats["Ada"].sow = 12.0, {"Bea": 1}  # of land that it does not run
+    w.night()
+    assert w.fields["Ada"].ground - ground["Ada"] == pytest.approx(4 + 6)  # both are as good

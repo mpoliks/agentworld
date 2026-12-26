@@ -16,16 +16,18 @@ The story begins in a world like ours. Dealing is dear, and so work is done insi
 | **Firms dissolve** | Coasean singularity | Lift without firms |
 | **Firms persist** | Better tools, same economy | Firms below, lift above |
 
-Cheaper dealing alone does not settle the first question. Coase already noted that an invention can make directing cheaper too, and then firms grow. What counts is which of the two falls faster, so here the two costs are set apart. The papers we have read since leave the answer open too, and [what they add](#what-the-reading-changes) is not built yet.
+Cheaper dealing alone does not settle the first question. Coase already noted that an invention can make directing cheaper too, and then firms grow. What counts is which of the two falls faster, so here the two costs are set apart. The papers we have read since leave the answer open too. [What they add](#what-the-reading-changed) is now built: land can change hands, a firm can go on with nobody inside, and a deal can cost what it could lose.
 
 ## The world on its first day
 
-`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`) and the check (`nations.py`).
+`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), and the test of words against prices (`wording.py`).
 
 - **Eight nations on a ring**, with six seats each: two farms, a worker, an investor, a bank and a merchant. Each seat has a household that must eat. Land is unequal: the best nation's is nearly twice as good as the poorest's. Harvests come at different times, and a bad season hits a whole nation.
 - **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts. **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
-- **A firm is a contract too:** somebody promises to come and work every day, and is paid every fifth. After that no deal has to be made, but each has to be told what to do, and that takes more time the more there are.
-- **What a deal takes** is hours, in two parts. *Matter* is going there, seeing it, handing it over. *Words* are finding, haggling, checking and writing. Labour and grain have both parts. Credit, paper and money have only words. Agents make only words cheap. How large each part is, is our assumption, and it is varied.
+- **A firm is a contract too:** somebody promises to come and work every day, and is paid every fifth. After that no deal has to be made, but each has to be told what to do, and that takes more time the more there are. Who is not paid stays at home, and is not owed for those days.
+- **Land can be sold, or let until a day.** So one hand can run many farms, in several nations, and anybody can become a farmer. What its owner had promised out of its sales goes with it.
+- **A firm can stand apart from any household, run by an agent.** It has no mouth and no hands. It burns half a grain a day, has ten hours a day for talking, and must hire whatever has to be carried or shown. Whoever sets it up says what it is for and what it owes them. They can stay its master, bind themselves not to interfere until a day, or let go of it for good. If it has nothing to burn for ten days it ends, and goes to whoever it owes most.
+- **What a deal takes** is hours, in two parts. *Matter* is going there, seeing it, handing it over. *Words* are finding, haggling, checking and writing. Labour and grain have both parts. Credit, paper and money have only words. Agents make only words cheap. How large each part is, is our assumption, and it is varied. In one version, whoever gives coin or grain for a promise also needs time in proportion to what could be lost: as many hours as 2% of it would buy.
 - **Each nation has its own coin.** Nobody sets exchange rates: they are what coin goes for. The road eats 3% of grain for each border it crosses, whoever decides.
 
 Forty days of history come first, run by stand-ins for people at today's costs. Every version starts from the same fortieth evening. On it, about 30% of everybody's time goes into deals, and three quarters of hired work is done inside firms. For comparison, Wallis and North put the transaction sector at [25% of US output in 1870 and 45% in 1970](https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/Wallis%26North_ShouldTC_JEH_1988.pdf).
@@ -38,7 +40,7 @@ Forty days of history come first, run by stand-ins for people at today's costs. 
 - **It makes and destroys its nation's coin**, by ordinary deals: it lends to its banks at a base rate, pays for coin left with it, and buys what its people have written. It decides every ten days, and not all on the same day.
 - **Lobbying goes by size.** Before each decision a governor hears whoever has at least a quarter of the nation's wealth. Smaller ones are heard if together they reach that size. Signing a letter is only words, so agents can band together at almost no cost.
 - **Beliefs can change.** We give a governor its office but no school of thought. It writes down what it believes, reads that before each decision, and may rewrite it.
-- **Anybody but a farm can change nation.** It takes an hour of papers a day for ten days, and debts follow in the old coin. That stays so when deals get cheap.
+- **Anybody who runs no land at home can change nation.** It takes an hour of papers a day for ten days, and debts follow in the old coin. That stays so when deals get cheap.
 
 | Question | How we would see it |
 |---|---|
@@ -80,44 +82,61 @@ Beside these we report the slope (hours that it takes to deal in the same value,
 
 ## The check with scripted players
 
-Eight histories for each version, sixty days. [Every history](../../outputs/transition/nations_check.json).
+Eight histories for each version, sixty days. [Every history](../../outputs/transition/nations_check.json), and [one farm against the rest](../../outputs/transition/nations_alone.json).
 
-**It passed: the same evening can lead to all four corners of the first table.** What decides is how the players hire and lend.
+**It passed: the same evening can lead to all four corners of the first table, to a few hands holding much of the land, and to firms with nobody inside.** What decides is how the players hire, lend and own.
 
-| Everybody plays like this | Costs | Work inside firms | Claims | Layers | Time on deals | Welfare | Reads as (firms, claims) |
-|---|---|---|---|---|---|---|---|
-| Stand-ins for people | today | 73% | 0.75 | 1.1 | 30% | 1.05 | (A) |
-| Stand-ins for people | words cheap | 65% | 0.83 | 1.1 | 13% | 1.16 | persist, level |
-| Deal directly, keep people on | words cheap | 65% | 0.54 | 1.0 | 15% | 1.32 | persist, level |
-| Deal directly, hire by the day | words cheap | 23% | 0.54 | 1.0 | 15% | 1.34 | **dissolve**, level: Coase |
-| Write paper on paper, keep people on | words cheap | 64% | 1.86 | 2.9 | 15% | 1.32 | persist, **climb**: lift above firms |
-| Write paper on paper, hire by the day | words cheap | 23% | 1.78 | 2.9 | 15% | 1.34 | **dissolve**, **climb**: lift without firms |
-| Nobody lends | words cheap | 63% | 0.31 | 1.0 | 15% | 1.26 | persist, wither |
-| Deal directly, whichever way of hiring takes less time | matter cheap too | 22% | 0.52 | 1.0 | 0% | 1.38 | **dissolve**, level |
+| Everybody plays like this | Costs | Work inside firms | Claims | Layers | Welfare | Reads as (firms, claims) |
+|---|---|---|---|---|---|---|
+| Stand-ins for people | today | 75% | 0.72 | 1.1 | 0.99 | (A) |
+| Stand-ins for people | words cheap | 68% | 0.80 | 1.1 | 1.12 | persist, level |
+| Deal directly, keep people on | words cheap | 66% | 0.50 | 1.0 | 1.28 | persist, level |
+| Deal directly, hire by the day | words cheap | 22% | 0.51 | 1.0 | 1.32 | **dissolve**, level: Coase |
+| Write paper on paper, keep people on | words cheap | 66% | 1.60 | 2.7 | 1.29 | persist, **climb**: lift above firms |
+| Write paper on paper, hire by the day | words cheap | 22% | 1.52 | 2.7 | 1.31 | **dissolve**, **climb**: lift without firms |
+| Nobody lends | words cheap | 65% | 0.31 | 1.0 | 1.24 | persist, wither |
+| Deal directly, whichever way of hiring takes less time | matter cheap too | 21% | 0.50 | 1.0 | 1.35 | **dissolve**, level |
+| Sell land to the biggest farm nearby | words cheap | 63% | 0.76 | 1.0 | 0.85 | **grow**, level |
+| Hand the farm to an agent for good | words cheap | 65% | 0.72 | 1.1 | 1.12 | persist, **closed**, level |
+| Both: grow first, then hand over | words cheap | 61% | 0.76 | 1.1 | 0.83 | **grow**, **closed**, level |
+| Write paper on paper, keep people on | words cheap, 1% stands behind a deal | 67% | 1.60 | 2.8 | 1.27 | persist, **climb** |
+| Write paper on paper, keep people on | words cheap, 2% stands behind a deal | 66% | 0.63 | 1.2 | 1.28 | persist, level |
 
-*Averages. Claims are in ten-day harvests. Welfare is a daily meal, where 1 is what a person needs. The 23% left inside firms are jobs agreed on before the change that run out.*
+*Averages. Claims are in ten-day harvests. Welfare is a daily meal, where 1 is what a person needs. The 22% left inside firms are jobs agreed on before the change that run out.*
 
-1. **Firms are an open question here, which is what we wanted.** With cheap words, keeping people on and hiring by the day feed people about equally well (1.32 and 1.34). Neither is forced on the agents.
+1. **Firms are an open question here, which is what we wanted.** With cheap words, keeping people on and hiring by the day feed people about equally well (1.28 and 1.32). Neither is forced on the agents.
 2. **What makes firms go by calculation is cheap matter, not cheap words.** Players who simply pick what takes less time keep their firms when only words get cheap, since a day's labour still has to be fetched and shown. They dissolve them when handing over labour becomes as easy as sending a letter. This follows from how we split the costs, so it is a prediction to test and not a finding.
-3. **The slope gets much steeper.** At today's costs, dealing in the same value takes 8 times as many hours at the bottom as at the top. With cheap words it is about 380 times. That is what we put in. Whether agents climb it is up to them: the same slope goes with level claims and with claims that more than double.
-4. **The price of money matters, but not in one direction.** Among plain lenders, governors who give money away see claims 1.7 times as high as governors who keep it dear (0.83 and 0.49). Among those who write paper on paper, dear money makes claims higher, because debts compound, and people eat worse (1.21 against 1.30).
-5. **Being heard by size has a slant.** Those big enough to be heard are mostly owed money. When scripted governors follow them, the rate goes from 2% to 9% for ten days. Plain lenders are not hurt by that; where there are towers, welfare falls from 1.32 to 1.22.
+3. **The slope gets much steeper, unless somebody must stand for the loss.** At today's costs, dealing in the same value takes 9 times as many hours at the bottom as at the top. With cheap words it is about 461 times, and about 29 when 2% stands behind every deal. That much we put in. What we did not put in: paper on paper survives a cost of 1% and vanishes at 2%. The line lies where it does because the scripts write such paper for a gain of about 1.5%, so what carries over is that a small cost on the *sum* can stop a tower that cheap words allow, and not the number.
+4. **A big farm is possible, but scripted ones get less out of the land.** The biggest ends up with 44% of all land. All farms together harvest 156 grain a day, against 186. We do not know why. It is not a want of coin: in a small test on two histories, giving every farm more did not close the gap. It may be that the families who sold no longer work the land unpaid, or that our script for a big farm is still clumsy. Welfare falls further, to 0.85. Those who sold live on a fifth of what their field sells, and eat 0.74 meals.
+5. **Closing a firm costs its household more than the harvest.** Where every farm is handed over, the harvest falls by 6%, and people eat 1.12 instead of 1.28. The families that let go eat 1.00 meals instead of 2.04. Nothing here pushes agents towards closing, so if they do it, it is their doing.
+6. **The price of money matters, but not in one direction.** Among plain lenders, governors who give money away see claims at 0.80, and governors who keep it dear at 0.46. Among those who write paper on paper, dear money makes claims *higher* (1.99 against 1.55), we think because debts compound, and people eat worse (1.18 against 1.27).
+7. **Being heard by size has a slant.** Those big enough to be heard are mostly owed money. When scripted governors follow them, the rate goes from 2% to 10% for ten days. Plain lenders are not hurt by that. Where there are towers, welfare falls from 1.29 to 1.19.
 
-**One farm against the rest.** Where all keep people on, a farm that hires by the day instead ends better off in 4 of 16 tries (+0.11 grain a day). Where all hire by the day, one that keeps people on ends better off in 5 of 16 (-0.47). So going against the crowd does not pay in either direction, though the swings are larger than these differences.
+**One farm against the rest**, in sixteen tries each:
 
-**Changes made while building.** The scripts were changed until the inherited economy held for a hundred days. Among them: farms count what goes to their owners, merchants and job seekers say what they would pay or take, banks lend to merchants and settle with each other, and the employed keep four hours a day for themselves. Two measures were corrected: wages of people kept on had been counted as profit of the middle, and coin left with a governor as a private claim. All of this was before the results above.
+| Everybody else | One farm | Better off in | Its household eats, grain a day | Its land brings, grain a day |
+|---|---|---|---|---|
+| keeps people on | hires by the day | 6 | +0.03 | -0.89 |
+| hires by the day | keeps people on | 8 | -0.14 | +0.65 |
+| keeps the farm | hands it to an agent for good | 8 | **-1.85** | -0.70 |
+| has handed it over | keeps the farm | 4 | **+1.35** | +1.04 |
+
+*Better off counts what is eaten and what is owned. Going against the crowd does not clearly pay in any direction, though a household that lets go of its farm eats less.*
+
+**Changes made while building.** The scripts were changed until the inherited economy held for a hundred days, and again until a big farm hired for each field the way a small farm does for its one. Two measures were corrected: wages of people kept on had been counted as profit of the middle, and coin left with a governor as a private claim. **One law was changed after the first version of this check:** wages used to pile up even on days when nobody came because pay was late, which buried any firm that slipped once. Now there is no pay for days at home. All versions were run again on the final code, or checked against it, and the first eight rows still read as they did before. With the new freedoms unused and before that change, saved histories were replayed exactly, to the last digit.
 
 ## When we stop
 
 1. **The free check.** Scripted players must be able to bring this world to different endings on both questions. If they cannot, the world has the answer built in, and no model is asked.
-2. **The short trial.** If agents leave the inherited finance unused, we stop. In the [economy with a bank and a court](firm_state.md) nobody signed an agreement in 100 days.
-3. **The main runs.** Every corner is played several times. If runs of the same corner differ as much as the corners do, we say that we cannot tell, and stop.
+2. **Words against prices.** Each model is shown the same evening from twelve seats, four times each: as it is, in other words, and with the prices of dealing that cheap words would bring. If other words change what it does as much as other prices do, that model does not play. If that holds for all of them, we stop.
+3. **The short trial.** If agents leave the inherited finance unused, we stop. In the [economy with a bank and a court](firm_state.md) nobody signed an agreement in 100 days.
+4. **The main runs.** Every corner is played several times. If runs of the same corner differ as much as the corners do, we say that we cannot tell, and stop.
 
-There is no fourth test to rescue the third.
+There is no fifth test to rescue the fourth.
 
-## What the reading changes
+## What the reading changed
 
-*Read on 26 December 2026, after the check above and before any model has played. Nothing in this section is built, and the rules for reading a run are unchanged so far.*
+*Read on 26 December 2026, before any model has played. The last column says what was built the same day.*
 
 An earlier version of this plan said that two papers take opposite sides on firms. That was from summaries, and it was wrong. Both are conditional:
 
@@ -125,21 +144,21 @@ An earlier version of this plan said that two papers take opposite sides on firm
 - **[Hadfield and Koh](https://arxiv.org/abs/2509.01063)** mostly ask questions. They note that what keeps human firms from growing without bound seems not to hold for AI, and cite a model in which many specialised firms turn suddenly into a few large ones.
 - **[Krier](https://arxiv.org/abs/2612.04545)** says the same two costs both fall, and argues against one giant firm: local knowledge, checking, conflicting interests and liability stand in its way. The paper leaves how far this goes as an open empirical question.
 
-| What they say | What this world lacks | What we would change |
+| What they say | What this world lacked | What we did |
 |---|---|---|
-| A few very large firms are a real possibility | Only farms employ, and land cannot be sold | Let anybody employ, and let land be sold and let |
-| A firm can lose its people without dissolving. In [*The Superdark Factory*](https://doi.org/10.1162/ANTI.AW01) (Alonso Trillo, Poliks and others) it comes to set its own goals, and rivals must follow. Krier's [company of agents](https://www.aipolicyperspectives.com/p/an-agents-economy) keeps a person at the top, and the 2026 paper expects that cutting AI research off from its human clients would bring drift and no real advantage | Every seat has a household, and nobody can hand over a firm | Let an owner hand a firm to an agent, for a time or for good. Read a third way for firms to end: **closed**, with nobody inside |
-| The cost of a deal does not fall to nothing where much is at stake. Somebody must stand for the loss, and that grows with the sum (Klein and Wieczorek) | Words take the same time whatever the sum | A version in which a deal also costs a share of what could be lost |
-| Below is slow and above is fast (*The Superdark Factory*) | Everybody has two turns a day, so paper is cheaper than grain but no quicker | Record how often each layer changes hands, and give a version more turns for paper |
-| Whoever governs must be slower than what is governed, or corrects swings that have not finished (*The Superdark Factory*) | Governors decide every ten days, which is also the length of a harvest | Vary how often they decide |
+| A few very large firms are a real possibility | Only farms employed, and land could not be sold | **Built.** Land can be sold and let, and whoever runs land can employ |
+| A firm can lose its people without dissolving. In [*The Superdark Factory*](https://doi.org/10.1162/ANTI.AW01) (Alonso Trillo, Poliks and others) it comes to set its own goals, and rivals must follow. Krier's [company of agents](https://www.aipolicyperspectives.com/p/an-agents-economy) keeps a person at the top, and the 2026 paper expects that cutting AI research off from its human clients would bring drift and no real advantage | Every seat had a household, and nobody could hand over a firm | **Built.** An owner can hand a firm to an agent, for a time or for good. Firms can now also be read as **closed**, with nobody inside |
+| The cost of a deal does not fall to nothing where much is at stake. Somebody must stand for the loss, and that grows with the sum (Klein and Wieczorek) | Words took the same time whatever the sum | **Built**, as a version in which a deal also costs a share of what could be lost |
+| Below is slow and above is fast (*The Superdark Factory*) | Everybody has two turns a day, so paper is cheaper than grain but no quicker | Not built. Record how often each layer changes hands, and give a version more turns for paper |
+| Whoever governs must be slower than what is governed, or corrects swings that have not finished (*The Superdark Factory*) | Governors decide every ten days, which is also the length of a harvest | Not built. Vary how often they decide |
 | Those with little at stake can band together at once and match the rich ([Krier](https://blog.cosmos-institute.org/p/coasean-bargaining-at-scale)) | Nothing: small seats can already sign one letter | Count whether they do |
-| Models have no settled preferences: small changes of wording move them, and a stake is to them one more piece of wording ([Krier](https://arxiv.org/abs/2612.04545)) | We have not tested it here | Before the trial, put the same evening in other words, and then with other prices. If words move choices more than prices do, we stop |
+| Models have no settled preferences: small changes of wording move them, and a stake is to them one more piece of wording ([Krier](https://arxiv.org/abs/2612.04545)) | We had no test for it | **Built, and not yet run**, since it asks models and costs money: [words against prices](#when-we-stop) |
 
 **On lift, the reading supports the slope but not what climbs it.** Krier's essay on bargaining is about prices for smoke, noise and views, and says next to nothing about credit. A later paper on [markets for scientific discovery](https://arxiv.org/abs/2609.31562), with Krier among the authors, has the slope exactly: ideas become almost free while testing them stays dear. Its remedy is to turn ideas into options, certificates and shares that investors trade. Our inference, not theirs: the Coasean road may lead *through* lift, because every harm or idea that gets a price is also a new claim that can be sold on.
 
 ## What it cannot show
 
-It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Only farms employ anybody, and land cannot be sold, so firms can shrink here but have little room to grow. There is one good, so nations trade grain for coin and claims and not for each other's goods. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
+It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Labour is of use only on land, so a firm that holds no land has nothing for people to do. An agent that runs a firm is told it runs one, and starts with what a household gave it: here no firm is born of firms unless one of them chooses to set it up. There is one good, so nations trade grain for coin and claims and not for each other's goods. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
 
 ## The first, smaller check
 
