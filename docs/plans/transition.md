@@ -671,11 +671,11 @@ This says that they can do what they mean to. It does not say that they deal wel
 ### What would be run, and when it stops
 
 1. The fourteen errands. A model that fails does not play. *(Done: [seven may play](#the-quiz-is-rebuilt).)*
-2. One history, three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened.
+2. One history (seed 1), three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened. **Two models play it, each by itself in all seats: Mistral 5 Flash and INTELLECT-4.** What only one of them does says something about that model. A run that pauses because nobody answers goes on where it was, from the answers that were kept.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.
 
-Thinking at a quarter of its price is dropped: two pairs could never have been read. Four histories of one model are few, and a second model comes before more histories of the first.
+Thinking at a quarter of its price is dropped: two pairs could never have been read. Four histories of one model are few, so two models play from the start.
 
 **A run stops by itself after five days, or after ten,** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused (coming too late does not count); people eat less than three quarters of what they need; or more than a quarter of the agents are not asked, or have fuel for less than three days and have never taken any. That nobody lends, or sells, does not stop a run: it is something to find out. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
 
