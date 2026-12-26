@@ -119,7 +119,7 @@ Dean had enough coin for that night in every version, with what others paid Dean
 
 ## Check it yourself
 
-Python 3.11 or later with `numpy`, `scipy`, `pandas` and `pytest`. No key is needed. If a virtual environment cannot be made, the system Python will do.
+Python 3.11 or later with `numpy`, `scipy`, `pandas` and `pytest`. No key and no network are needed. If a virtual environment cannot be made, the system Python will do. Run everything from the root of the repository.
 
 **Rebuild the three runs** from the published answers in `outputs/transition/run_1/`, and print each day (about half a minute):
 

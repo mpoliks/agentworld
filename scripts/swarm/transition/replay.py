@@ -17,6 +17,7 @@ import json
 import lzma
 import shutil
 import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
 from scripts.open_models import ROOT
@@ -35,13 +36,18 @@ KEPT = ("price", "wage", "claims", "layers", "hours of the employed", "hours by 
 class Kept(live.Voice):
     """An asker that has only what was answered already."""
 
-    def __init__(self, name, folder):
-        model_screen.MORE[f"live {name}"] = live.MODELS[name][:2]
-        super().__init__(name, hosted.Ledger(folder / "nothing.jsonl", 0.0), folder, host=model_screen.host(f"live {name}"))
+    def __init__(self, name, folder, host=None):
+        super().__init__(name, hosted.Ledger(folder / "nothing.jsonl", 0.0), folder, host=host or listed(name))
         self.effort = live.MODELS[name][2]
 
     def attempt(self, sent):
         raise hosted.Refused("this was not answered yet")
+
+
+def listed(model):
+    """Who answers for a model, at what price: a question names both."""
+    model_screen.MORE[f"live {model}"] = live.MODELS[model][:2]
+    return model_screen.host(f"live {model}")
 
 
 def answers(name, model, records=False):
@@ -65,6 +71,7 @@ def pack(name, model):
         to = RECORDS / name / f"{i // LOT:02}.jsonl.xz"
         if not to.exists() or lzma.decompress(to.read_bytes()).decode() != text:
             to.write_bytes(lzma.compress(text.encode(), preset=9))
+    (RECORDS / name / "host.json").write_text(json.dumps(asdict(listed(model)), indent=1) + "\n")  # as it is listed today, and it will not always be
     print(f"{name}: {len(lines)} answers published", flush=True)
 
 
@@ -194,7 +201,8 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH, records=False):
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         (folder / "replies.jsonl").write_text(answers(name, model, records))
-        x = Watched({model: Kept(model, folder)}, seed, costs, world="pair", dear=dear)
+        host = hosted.Host(**json.loads((RECORDS / name / "host.json").read_text())) if records else None
+        x = Watched({model: Kept(model, folder, host)}, seed, costs, world="pair", dear=dear)
         for _ in range(length):
             try:
                 x.day()

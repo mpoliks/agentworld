@@ -64,10 +64,11 @@ def test_a_run_can_be_played_again_from_what_was_published(played, tmp_path, mon
     monkeypatch.setattr(replay, "LOT", 20)
     replay.pack("x", NAME)
     files = sorted((tmp_path / "records" / "x").glob("*"))
-    assert [f.name for f in files] == ["00.jsonl.xz", "01.jsonl.xz"]  # forty of forty-eight: it is still being played
+    assert [f.name for f in files] == ["00.jsonl.xz", "01.jsonl.xz", "host.json"]  # forty of forty-eight: it is still being played
     text = replay.answers("x", NAME, records=True)
     assert len(text.splitlines()) == 40 and not any(f'"{k}"' in text for k in replay.PRIVATE)
     ours, _ = replay.play("x", NAME, "words free", 1, 0.25, length=2)
+    monkeypatch.setattr(model_screen, "host", lambda name: pytest.fail("whoever checks a record has no need of the network"))
     theirs, _ = replay.play("x", NAME, "words free", 1, 0.25, length=2, records=True)
     assert theirs["days"][:41] == ours["days"][:41] and not theirs["whole"]
     replay.table("x", theirs)
