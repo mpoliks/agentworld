@@ -555,6 +555,8 @@ If the last errand is not counted against them, they have 83% and 76%, and still
 
 Kimi misses by one answer. We keep to the rule all the same: it was written down so that a near miss would not be argued away. Next come other models, with this form, these rules and mornings that they have not seen.
 
+**Six more models.** Written before they sit: Haiku 5.5, GPT-6 Luna, DeepSeek V4.1 Flash, INTELLECT-4, Mistral 5 Flash and MiniMax M4, each told to think little. The same errands on mornings 4 to 6 and the same pass mark. Among six, one can pass by luck. So whoever passes sits again on mornings 7 to 9 and has to pass there too. Nobody sits a third time.
+
 ### What would be run, and when it stops
 
 1. The fourteen errands, for two models. One that fails does not play.

@@ -270,7 +270,8 @@ def passes(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=["kimi32flash"], choices=list(live.MODELS))
-    parser.add_argument("--cap", type=float, help="dollars")
+    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS, help="mornings; not such as a model has seen")
+    parser.add_argument("--cap", type=float, help="dollars, for all sittings together")
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--spend-approved", action="store_true")
     parser.add_argument("--save", type=Path)
@@ -285,7 +286,7 @@ def main():
     if a.dry:
         size = len(json.dumps(ask_for(1, buy)[2])) / live.LETTERS
         for n in a.models:
-            h, k = model_screen.host(f"live {n}"), len(ERRANDS) * len(SEEDS)
+            h, k = model_screen.host(f"live {n}"), len(ERRANDS) * len(a.seeds)
             low, high = ((size * h.price_in + out * h.price_out) * k / 1e6 for out in (400, 3000))
             print(f"{n}: {k} questions of about {size:.0f} tokens, ${low:.2f} to ${high:.2f}")
         return
@@ -294,23 +295,37 @@ def main():
 
 
 def ask(a):
+    """The models sit side by side. One that nobody answers for does not stop the others, and what was answered is kept."""
     from scripts.swarm.native import model_screen
 
-    out, rows = OUT, []
-    ledger = hosted.Ledger(out / "ledger.jsonl", a.cap)
-    for n in a.models:
-        asker = live.Voice(n, ledger, out / n, host=model_screen.host(f"live {n}"))
+    ledger = hosted.Ledger(OUT / "ledger.jsonl", a.cap)
+    for seed in a.seeds:
+        morning(seed)  # once, before they all ask for it
+
+    def sit(n):
+        asker = live.Voice(n, ledger, OUT / n, host=model_screen.host(f"live {n}"))
         asker.effort = live.MODELS[n][2]
-        asks = asker.__call__
-        jobs = [(seed, e, *ask_for(seed, e)) for seed in SEEDS for e in ERRANDS]
+        jobs = [(seed, e, *ask_for(seed, e)) for seed in a.seeds for e in ERRANDS]
         with ThreadPoolExecutor(4) as pool:
-            replies = list(pool.map(asks, [j[4] for j in jobs]))
+            replies = list(pool.map(asker, [j[4] for j in jobs]))
+        rows = []
         for (seed, e, w, me, _, done), reply in zip(jobs, replies, strict=True):
             said = live.acts(reply)
             right, came = judged(w, me, said[1], done) if said else (False, ["cannot be read"])
             rows.append({"model": n, "seed": seed, "errand": e.__name__, "seat": me, "right": right, "think": said and said[0], "came": came, "wrote": reply["tokens"]})
-        mine_ = [r for r in rows if r["model"] == n]
-        print(n, f"{mean(r['right'] for r in mine_):.0%} right;", "may play;" if passes(mine_) else "does not play;", "wrong:", [(r["errand"], r["seed"], r["came"][:2]) for r in mine_ if not r["right"]], f"${ledger.total():.3f}")
+        return rows
+
+    with ThreadPoolExecutor(len(a.models)) as pool:
+        sat = {n: pool.submit(sit, n) for n in a.models}
+    rows = []
+    for n, x in sat.items():
+        if x.exception():
+            print(n, "did not finish:", type(x.exception()).__name__, str(x.exception())[:300])
+            continue
+        its = x.result()
+        rows += its
+        print(n, f"{mean(r['right'] for r in its):.0%} right;", "passes;" if passes(its) else "does not play;", "wrong:", [(r["errand"], r["seed"], r["came"][:2]) for r in its if not r["right"]])
+    print(f"${ledger.total():.3f} so far, all sittings")
     if a.save:
         a.save.write_text(json.dumps(rows, indent=1))
 

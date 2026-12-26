@@ -34,6 +34,11 @@ MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answ
     "kimi32flash": ("moonshotai/kimi-k3.2-flash", "moonshotai", "low"),
     "glm53": ("z-ai/glm-5.3", "deepinfra/fp4/flex", "low"),
     "minimax4": ("minimax/minimax-m4", "fireworks", "low"),
+    "haiku55": ("anthropic/claude-haiku-5.5", "anthropic", "low"),
+    "gpt6luna": ("openai/gpt-6-luna", "openai/flex", "low"),
+    "deepseek41": ("deepseek/deepseek-v4.1-flash-1214", "relace/fp8", "low"),
+    "intellect4": ("prime-intellect/intellect-4", "primeintellect/mxfp8", "low"),
+    "mistral5flash": ("mistralai/mistral-5-flash", "mistral/zdr", "low"),
 }
 TURNS, WIDE = 2, {"eight": 12, "pair": 3}  # looks a day, and how many are asked at the same moment
 REPLY, SHORTEST = 6000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
