@@ -413,3 +413,44 @@ def test_another_law_turns_one_property_of_all_blends_and_nothing_else():
     act(v, p.name, {"do": "blend", "on": "", "what": "0.50 tol, 1.50 fan", "units": 18, "with": "", "text": "again"})  # the old recipe now gives what the old stuff has become
     assert v.log[-1]["out"] == "one" and v.stuffs["one"].has == before == v.law.work([(v.stuffs["tol"], 25), (v.stuffs["fan"], 75)], 18).has
     assert {n: (z.at, dict(z.has)) for n, z in v.people.items() if n != p.name} == {n: (z.at, dict(z.has)) for n, z in w.people.items() if n != p.name}
+
+
+def test_a_mark_lasts_shows_its_hand_and_goes_where_the_thing_goes():
+    import pickle
+
+    w, a, b = world()
+    have(w, a, iron=2)
+    assert "no act" in do(w, a, do="mark", on="iron", text="x") and "marks:" not in w.rules()
+    w.marks = True
+    assert "marks:" in w.rules()
+    n = len(w.things)
+    assert "bears it now" in do(w, a, do="mark", on="iron", text="made by hand")
+    z = w.things[n + 1]
+    assert a.has["iron"] == 190 and z.weight() == 10 and z.carrier == a.name
+    assert '"made by hand"' in w.view(a.name) and "made by hand" not in w.view(b.name)
+    do(w, a, do="put", what=z.name, to=b.name)
+    do(w, b, do="mark", on=z.name, text="seen")
+    assert [(who, t) for who, _, t in w.marked(z)] == [(a.name, "made by hand"), (b.name, "seen")]
+    assert "made by hand" in w.view(b.name) and "made by hand" not in w.view(a.name)
+    assert "carries it" in do(w, a, do="mark", on=z.name, text="mine")  # what another carries is out of reach
+    do(w, b, do="write", on=z.name, which=0, text="")  # what can be written over is another thing, and leaves the marks alone
+    do(w, b, do="put", what=z.name, to="ground")
+    assert f'by {a.name} on day {w.day}: "made by hand"' in do(w, a, do="look", at=z.name)
+    a.at = (14, 10)
+    assert "It bears 2 marks." in w.view(a.name) and "made by hand" not in w.view(a.name)
+    assert "characters" in do(w, b, do="mark", on=z.name, text="x" * 201)
+    assert "takes a thing" in do(w, b, do="mark", on="energy", text="x") and "takes a thing" in do(w, b, do="mark", on="iron", text="x")
+    for i in range(20):
+        do(w, b, do="mark", on=z.name, text=str(i))
+    assert len(w.marked(z)) == 12
+    v = pickle.loads(pickle.dumps(w))
+    night(v)
+    assert v.marked(v.things[z.n]) == w.marked(z)
+    do(w, b, do="part", of=z.name, which=0)
+    assert z not in w.whole() and b.has["iron"] == 10
+
+
+def test_a_mark_as_a_mind_writes_it():
+    assert plain({"do": "mark", "on": "0.10 tin", "what": "", "units": 0, "with": "", "text": "a"}) == {"do": "mark", "on": "tin", "text": "a"}
+    assert plain({"do": "mark", "on": "thing 3", "what": "", "units": 0, "with": "", "text": "a"}) == {"do": "mark", "on": "thing 3", "text": "a"}
+    assert plain({"do": "mark", "on": "", "what": "tin", "units": 0.1, "with": "", "text": "a"})["on"] == "tin"

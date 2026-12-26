@@ -24,6 +24,7 @@ LEAST = 10  # the smallest blend
 WORKS, PUSH = 3, 100  # pieces of work a day, and how hard one of them pushes
 KEEPS, HOLDS, LIFT = 1500, 5, 8000  # energy a body keeps without loss; what a vessel holds, in times its own amount; the most a being carries
 PARTS, CODE, TEXT, STATE = 12, 4000, 400, 1500
+MARK, MARKS = 200, 12  # characters of one mark, and how many a thing has room for
 PAST, LINE = 7, 190  # days of its own doings that a being is shown, and characters of each
 STANDS = 5000  # so much in lumps on one tile, and nobody gets past
 SYLLABLES = (("b", "d", "f", "g", "k", "m", "n", "r", "t", "v", "z", "sk", "tr"), ("a", "e", "i", "o", "u", "au"), ("l", "m", "n", "rn", "sk", "t", "x", "sh", "ld"))
@@ -171,8 +172,9 @@ class Deep:
     def lie(self, at):
         return self.loose.setdefault(at, Loose(at))
 
-    def held_by(self, p):
-        return [z for z in self.whole() if z.carrier == p.name]
+    def held_by(self, p, bits_last=False):
+        mine = [z for z in self.whole() if z.carrier == p.name]
+        return sorted(mine, key=lambda z: getattr(z, "bit", False)) if bits_last else mine
 
     def weight(self, p):
         return sum(n for t, n in p.has.items() if t != E) + sum(z.weight() for z in self.held_by(p))
@@ -498,7 +500,7 @@ class Deep:
             q.carrier, q.at = (z.name, z.at) if z.kind == "being" else (None, p.at)
             self.note("put thing", by=p.name, number=q.n, to=z.name)
             if z.kind == "being":
-                z.reached(self.day, f"{p.name} gave you {q.name} ({q.called}).")
+                z.reached(self.day, clip(f"{p.name} gave you {q.name} ({q.called}).{self.read(q)}"))
             return "Done."
         t = self.what(t)
         n = min(units(x["units"]), p.has[t])
@@ -676,6 +678,41 @@ class Deep:
         self.note("write", by=p.name, number=z.n, maker=z.by, part=int(x["which"]), shape=q.shape, text=text)
         return "Written."
 
+    def do_mark(self, p, x):
+        """Words cut into a thing for as long as it lasts, or into a bit of stuff, which is a thing from then on. The hand that cut them can be told from them."""
+        if not getattr(self, "marks", False):
+            raise No('there is no act "mark"')
+        on, text = " ".join(str(x["on"]).lower().split()), " ".join(str(x["text"]).split())
+        if not 0 < len(text) <= MARK:
+            raise No(f"a mark has 1 to {MARK} characters, and this is {len(text)}")
+        old = self.find(p, on) if on.startswith("thing") else None
+        if old is not None and len(self.marked(old)) >= MARKS:
+            raise No(f"there is no room left on {old.name}")
+        t = None if old is not None else self.what(on)
+        if t == E or t and p.has[t] < LEAST:
+            raise No(f"it takes a thing in reach, or {coin(LEAST)} of a stuff that you hold")
+        self.spend(p, TALK, "marking")
+        z = old
+        if z is None:
+            n = len(self.things) + 1
+            z = self.things[n] = Thing(n, f"marked {t}", p.name, p.at, self.day)
+            p.has[t] -= LEAST
+            z.parts[0], z.carrier, z.bit = Part(t, "lump", LEAST), p.name, True
+        z.marks = [*self.marked(z), (p.name, self.day, text)]
+        self.note("mark", by=p.name, number=z.n, maker=z.by, new=old is None, text=text)
+        return f"{z.name} ({z.called}) bears it now" + (", and you carry it." if old is None else ".")
+
+    @staticmethod
+    def marked(z):
+        return getattr(z, "marks", [])
+
+    def read(self, z, near=True):
+        """The marks on a thing, for somebody who has it in reach, or that there are some, for somebody who has not."""
+        m = self.marked(z)
+        if not m:
+            return ""
+        return " Marks: " + "; ".join(f'by {who} on day {d}: "{t}"' for who, d, t in m) + "." if near else f" It bears {len(m)} mark{'s' * (len(m) > 1)}."
+
     def do_look(self, p, x):
         t = " ".join(str(x["at"]).lower().split())
         if t in self.stuffs:
@@ -689,7 +726,7 @@ class Deep:
             return f"{z.name} is at {z.at[0]},{z.at[1]}, " + ("awake." if z.awake else f"asleep for {z.asleep} days.")
         if z.kind == "ground":
             return self.under(p.at)
-        return f"{z.name} ({z.called}), by {z.by}: {self.show(z, True)}"
+        return f"{z.name} ({z.called}), by {z.by}: {self.show(z, True)}{self.read(z)}"
 
     def show(self, z, near=False):
         """What can be seen of a thing. What lies under a shut sheet cannot."""
@@ -1055,6 +1092,10 @@ class Deep:
         self.note("day", people={p.name: [p.at, p.awake, p.has[E]] for p in self.living()}, stored=sum(q.has[E] for z in self.whole() for q in z.parts.values()), things=len(self.whole()), deepest=max((k for c in self.columns.values() for k, x in enumerate(c) if x["left"] and all(not y["left"] for y in c[:k])), default=0))
 
     # ------------------------------------------------------------------ what a being is told and sees
+    def marking(self):
+        return f"""
+- marks: hands can cut words into a thing in reach, or into {coin(LEAST)} of a stuff they hold, which is a thing of its own from then on. That is no piece of work, and takes {coin(TALK)} energy for up to {MARK} characters. A mark stays for as long as the thing does. Nobody can change it or take it away, and it can be seen whose hand cut it, and on which day. A thing has room for {MARKS}. Whoever has the thing in reach can read them.""" if getattr(self, "marks", False) else ""
+
     def rules(self):
         return f"""You are alive. Nobody runs this world, nobody will tell you what it is for, and there is no end at which anything is counted.
 
@@ -1079,7 +1120,7 @@ THINGS
 - vessel: holds {HOLDS} times its own amount, of energy and stuff. When it is moved, it takes up or pours out.
 - sheet: lies over the parts it is joined to. While it is shut, what is under it cannot be seen, reached or taken off, and neither can the sheet be taken off; it can be cut. It opens and shuts when it is moved. It has room for a text of 1 character for each 0.01 of it. A sheet of 2.00 lying on the ground makes the way over it easy. A sheet you carry holds off an edge that is no harder.
 - thread: lets a thing send energy a tile further for each 1.00 of it, with a loss.
-- lump: is only heavy. {coin(STANDS)} in lumps on one tile let nobody past.
+- lump: is only heavy. {coin(STANDS)} in lumps on one tile let nobody past.{self.marking()}
 - You carry {coin(LIFT)} at most. Things in reach can be used, changed and carried off by anybody.
 
 THINGS THAT ACT
@@ -1105,7 +1146,8 @@ OTHERS
 
     def view(self, name):
         p = self.people[name]
-        mine = self.held_by(p)
+        bits = [z for z in self.held_by(p) if getattr(z, "bit", False)]
+        mine = [z for z in self.held_by(p) if z not in bits]
         L = [f"DAY {self.day}. You are {name}, at {p.at[0]},{p.at[1]} in a world of {self.size} by {self.size} tiles." + (f" You come from {p.parent}." if p.parent else "")]
         L.append(f"You hold {coin(p.has[E])} energy. Pieces of work left today: {p.works:g}. You can go {FAR - p.walked:g} tiles today.")
         hold = sorted(((n, t) for t, n in p.has.items() if n and t != E), reverse=True)
@@ -1113,7 +1155,9 @@ OTHERS
         if hold[30:]:
             L.append("You also hold " + ", ".join(f"{coin(n)} {t}" for n, t in hold[30:]) + ".")
         if mine:
-            L.append("You carry: " + " | ".join(f"{z.name} ({z.called}): {self.show(z)}" for z in mine[:6]))
+            L.append("You carry: " + " | ".join(f"{z.name} ({z.called}): {self.show(z)}{self.read(z)}" for z in mine[:6]))
+        if bits:
+            L.append("You carry marked bits: " + " | ".join(f"{z.name} ({z.called}).{self.read(z)}" for z in bits[-20:]) + (f" | and {len(bits) - 20} older ones" if len(bits) > 20 else ""))
         L.append(f"\nYOUR MEMORY ({len(p.memory)} characters{f', written on day {p.wrote}' if p.memory and p.wrote else ''})\n{p.memory or '(empty)'}")
         did = {}
         for d, t in p.past:
@@ -1130,10 +1174,10 @@ OTHERS
         if holes:
             L.append("Holes: " + "; ".join(f"at {a[0]},{a[1]} " + (f"down to layer {j}, {c['stuff']} of hardness {LAYERS[j]}" + (f", {coin(c['energy'])} energy inside it" if c["energy"] else "") if (j := self.top(a)) is not None and (c := self.columns[a][j]) else "to the bottom") for a in holes[:8]) + ".")
         others = sorted((q for q in self.living() if q is not p and dist(q.at, p.at) <= SEE), key=lambda q: dist(q.at, p.at))
-        L.append("Beings: " + ("; ".join(f"{q.name} at {q.at[0]},{q.at[1]}" + (f", asleep for {q.asleep} days" if not q.awake else "") + (f", carries {', '.join(z.called for z in self.held_by(q)[:3])}" if self.held_by(q) else "") for q in others[:20]) or "none") + (f"; and {len(others) - 20} more" if len(others) > 20 else "") + ".")
+        L.append("Beings: " + ("; ".join(f"{q.name} at {q.at[0]},{q.at[1]}" + (f", asleep for {q.asleep} days" if not q.awake else "") + (f", carries {', '.join(z.called for z in self.held_by(q, True)[:3])}" if self.held_by(q) else "") for q in others[:20]) or "none") + (f"; and {len(others) - 20} more" if len(others) > 20 else "") + ".")
         things = sorted((z for z in self.whole() if not z.carrier and dist(z.at, p.at) <= SEE), key=lambda z: (z.by != name, dist(z.at, p.at)))
         for z in things[:10]:
-            L.append(f"{z.name} ({z.called}) at {z.at[0]},{z.at[1]}, by {z.by}: {self.show(z)}" + (f' Last night: {(z.wrong or " / ".join(z.came))[:300]}' if (z.wrong or z.came) and z.by == name else ""))
+            L.append(f"{z.name} ({z.called}) at {z.at[0]},{z.at[1]}, by {z.by}: {self.show(z)}{self.read(z, dist(z.at, p.at) <= REACH)}" + (f' Last night: {(z.wrong or " / ".join(z.came))[:300]}' if (z.wrong or z.came) and z.by == name else ""))
         if len(things) > 10:
             L.append(f"And {len(things) - 10} more things.")
         lies = [f"{', '.join(f'{coin(n)} {t}' for t, n in g.has.items() if n)} at {a[0]},{a[1]}" for a, g in self.loose.items() if 0 < dist(a, p.at) <= SEE and any(g.has.values())]

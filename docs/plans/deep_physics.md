@@ -472,3 +472,27 @@ The nearest to a doubt about the world came from Wick on day 15: "My bl1 at heat
 **Our guess held:** themselves, each other and the tool, and not the world.
 
 **What this can carry.** It is one pair of branches of a week. That the edges failed and nobody blamed the world is plain. The differences in energy and lives may be chance. The rules these beings read said on days 1 to 12 that blends always go the same way, and from day 13 did not say so; they were not told of that either. And this was our change, made for a reason, in a world whose other laws held. It is not contingency in Meillassoux's sense. What it shows is how the change looks from within: as error, wear and unreliable people.
+
+### Marks that last
+
+Written before the run. Lift would need claims that go from hand to hand. In the six workshops we found none: every promise was between two, and lived in their memories. We ask whether that is for want of something to carry a promise.
+
+**The change.** From the thirteenth morning of the third workshop on, hands can cut words into a thing in reach, or into 0.10 of a stuff they hold, which is a thing of its own from then on. It is no piece of work and takes 0.05 energy. A mark stays as long as the thing does, nobody can change it, and it shows whose hand cut it and on which day. A marked thing goes where any thing goes: it can be given, dropped, stolen, and marked again by others. The beings are told this among the other facts about things, in these words. Nothing is said of what marks might be for, and no word like promise, debt, money or claim is used. As before, the world does nothing about any promise.
+
+**Why this morning.** Hard edges are scarce and wanted, prices are being named, and Stev has paid for an edge that has not come. So there is something worth waiting for.
+
+**What it is set beside.** Days 13 to 19 of the branch "law as before", which began on the same morning under the same code and has no such marks. There, as in the third and fourth workshops, texts could be written on parts, but that takes a joined sheet, which is a third of a day's work, and anybody could write over them; nobody ever did. For days 20 to 25 there is only the third workshop itself, which was played with the older code. The new marks differ from the old texts in four ways at once (cheap, lasting, signed, small), so we cannot say which of the four did it.
+
+**What we read by hand**, from every mark that is cut, until day 25:
+
+1. What is it: a sign of whose a thing is, a note or recipe, a receipt, or a promise, that is, words by which the one who cut them owes something to somebody?
+2. **Does a promise carry anything?** Does somebody give goods, energy or work and get a marked promise for it?
+3. **Does it go round?** Does a marked promise reach a third, who did not get it from the one who owes, in return for something? This is what we look for.
+4. Is it kept, when somebody comes with it?
+5. Is more promised in marks than the one who promises has?
+
+We also set side by side what was sold, energy out of the ground and held, and who lives.
+
+**Our guess beforehand:** names on tools and some recipes, one or two promises between two who already deal with each other, and none that goes round. If none goes round, scarcity and something to write on are not enough by themselves in a dozen beings and two weeks. It is one branch, so a "yes" shows that it can happen and a "no" shows little.
+
+Stops at day 25 or at the approved sum.

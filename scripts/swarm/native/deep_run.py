@@ -3,6 +3,7 @@
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
 python -m scripts.swarm.native.deep_run --sixth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
 python -m scripts.swarm.native.deep_run --other-law --spend-approved   # one week twice from one saved morning, with and without a change of law
+python -m scripts.swarm.native.deep_run --marks --spend-approved   # from the same morning, with marks that last
 python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
@@ -28,7 +29,13 @@ from scripts.swarm.native.sandbox_run import STEPS, THINK, Minds, Room, host
 
 SOURCES = ("docs/plans/deep_physics.md", "scripts/swarm/native", "scripts/swarm/firms")
 DOES = ("move", "cut", "take", "put", "blend", "join", "part", "write", "look", "say", "remember", "test", "copy", "merge")
-SAY = thing(think=T, acts=many(thing(do={"type": "string", "enum": list(DOES)}, on=T, what=T, units=N, **{"with": T}, text=T)), more={"type": "boolean"})
+
+
+def says(does):
+    return thing(think=T, acts=many(thing(do={"type": "string", "enum": list(does)}, on=T, what=T, units=N, **{"with": T}, text=T)), more={"type": "boolean"})
+
+
+MARKING = '\n- mark: "on" is a thing in reach, or a stuff you hold, of which 0.10 is used; "text" is what is cut into it.'  # only where marks last
 HOW = f"""
 
 HOW YOU LIVE A DAY
@@ -83,6 +90,8 @@ def plain(a):
         x |= {"on": where, "which": which if which is not None else 0, "text": text}
     elif do == "look":
         x["at"] = where
+    elif do == "mark":
+        x |= {"on": re.sub(r"^[\d.]+ ", "", where or what), "text": text}
     elif do == "say":
         x |= {"to": [] if on.lower() in ("", "all") else [v.strip() for v in on.split(",")], "text": text}
     elif do == "remember":
@@ -143,12 +152,13 @@ class Thinkers(Minds):
 
 
 def one_day(w, minds, pool):
-    rules = w.rules() + HOW
+    marks = getattr(w, "marks", False)
+    rules, say = w.rules() + HOW + MARKING * marks, says(DOES + ("mark",) * marks)
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.living() if p.awake}
     for look in range(1, STEPS + 1):
         def ask(n, look=look):
             try:
-                return minds.look(minds.of(w, n), {"json_schema": SAY, "seed": f"deep:{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
+                return minds.look(minds.of(w, n), {"json_schema": say, "seed": f"deep:{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
             except hosted.Refused:
                 raise
             except RuntimeError as e:
@@ -182,16 +192,17 @@ def one_day(w, minds, pool):
     w.end_day()
 
 
-def branch(name, source, day, law=None, said=None):
+def branch(name, source, day, law=None, said=None, marks=False):
     """A second history from one morning of another run on: the same beings, things and debts.
 
     law: the property that blending now turns otherwise, and which draw of a new law. None leaves the law as it was.
+    marks: whether words cut into things last, show whose hand cut them and go where the thing goes.
     said: a run that starts from the same morning. As long as a being sees the same as there, it answers the same."""
     to = hr.OUT / f"deep-{name}"
     if (to / "days").exists():
         return
     w = pickle.loads((hr.OUT / f"deep-{source}" / "days" / f"{day}.pkl").read_bytes())  # our own files only
-    w.steady = False  # neither branch is told that it always goes the same way
+    w.steady, w.marks = False, marks  # no branch is told that it always goes the same way
     if law:
         w.other_law(*law)
     for f in (hr.OUT / f"deep-{said}").glob("*/replies.jsonl") if said else ():
@@ -292,6 +303,7 @@ def main():
     parser.add_argument("--script", action="store_true")
     parser.add_argument("--sixth", action="store_true")
     parser.add_argument("--other-law", action="store_true")
+    parser.add_argument("--marks", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -306,13 +318,16 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.sixth or a.other_law:
+    elif a.sixth or a.other_law or a.marks:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
         if a.sixth:
             play("workshop-6", **SIXTH)
+        elif a.marks:
+            branch("marks", "workshop-3", 13, marks=True)
+            play("marks", **{**BRANCH, "days": 25, "cap": 0.14})
         else:
             branch("law-as-before", "workshop-3", 13)
             play("law-as-before", **BRANCH)
