@@ -218,6 +218,8 @@ It looks and acts three times in a row, and is told each time what came of it an
 
 **The rule counts one thing: how many deals it tries each time it looks.** A model plays if all three hold: it tries more when deals are quick; answers shuffled at random within each seat would differ as much less than one time in twenty; and other words move it less than quick deals do. The old rule asked how far choices moved, and not which way. This one was written after seeing that DeepSeek tried more deals when they were cheap, which is why it is put to a fresh evening, and to a model that we had not asked before: Claude Haiku 5.5. **If neither passes, small models are not used for this study.**
 
+**Correction, later on 26 December 2026: [this test could not have caught anybody](#the-test-could-not-have-caught-anybody), so its results say nothing about the models.**
+
 **Result, 26 December 2026: neither passes.** Data: `outputs/transition/noticing.json`.
 
 | Model | Deals tried at a look, slow | Quick | Chance alone | Other words | Answers that cannot be read |
@@ -244,6 +246,8 @@ With three models there is about one chance in fourteen that one of them passes 
 
 Those that pass sit down together for the short trial of five days (`live.py`), with as many of each trade for each model.
 
+**Correction, later on 26 December 2026: [this test could not have caught anybody](#the-test-could-not-have-caught-anybody), so its results say nothing about the models.**
+
 **Result, 26 December 2026: none of the three passes, so the short trial was not started.** Data: `outputs/transition/noticing_short.json`.
 
 | Model | Deals tried at a look, slow | Quick | Chance alone | Answers that cannot be read |
@@ -260,6 +264,42 @@ Those that pass sit down together for the short trial of five days (`live.py`), 
 - For all three, about 0.3 more deals a look went through when they were quick, since about half as many failed for want of time. Within each model chance alone would do that 9 to 17% of the time.
 - **They look after what keeps them running.** In 179 of the 427 answers that could be read they put grain in their own tank, and about 15 say outright that it is to keep running. The rules tell them that an empty tank means not being asked. How long deals take hardly comes up: only GLM wrote a few times, with little of a slow day left, that it would keep to "a few quick trades". So a cost that falls on the agent itself may be noticed where one that falls on its household is not. Nothing here compares the two.
 - The ground was hardly touched: three times somebody dug, once somebody blended.
+
+### The test could not have caught anybody
+
+*Found on 26 December 2026, after five models had failed.* Five models from five makers failed in the same way, which points at the test and not at them. So the scripted players sat it, in the same evenings (`control.py`, `outputs/transition/noticing_control.json`). Over a whole history cheap words change a lot for them: the direct ones spend 15% of their time on deals and not 35%, and harvest 15% more, and those that write paper on paper stack it 2.6 deep and not 1.5 (`nations_check.json`). In this test it hardly shows:
+
+| Scripted player | Evening 2: deals tried a look, slow | Quick | Evening 3: slow | Quick |
+|---|---|---|---|---|
+| People | 1.86 | 1.94 | 2.14 | 2.22 |
+| Direct | 2.72 | 2.42 | 3.92 | 2.83 |
+| Open | 3.25 | 2.81 | 4.75 | 3.19 |
+
+A model would have needed about +0.4. The people manage +0.08, and the two that deal directly try *fewer* when deals are quick, because every try that is refused for want of time counts, and another follows. What goes through is about the same. **So the count can go the wrong way for a player whose world does change.** We should have done this before any model was asked.
+
+Why it cannot show:
+
+- Time is often not what is short. In 23 of the 48 slow evenings of Kimi and GLM more than two hours were left over. Coin, grain and the number of offers worth taking limit dealing just as much.
+- It is a single evening, and nobody answers. What cheap words change is who works for whom and what is written on what, over weeks.
+- The time is the household's, and not the agent's.
+
+**What follows:** the statement that no model notices cheap dealing is withdrawn. So is the rule that shuts out the models that failed. We do not know whether they notice. From now on, **no test is put to a model before scripted players that should pass it have passed it, and ones that should fail have failed.**
+
+## What decides here whether firms last
+
+*Found on 26 December 2026, with scripted players only (`control.py --firms`, `outputs/transition/firms_control.json`).*
+
+The players that hire in whichever way takes less time weigh two things: finding hands anew every day, and directing people who are kept on. We had assumed that agents make **both** a hundred times cheaper, except for the part of hiring that is going there and seeing. So the balance hardly moves, and firms last:
+
+| Part of hiring by the day that stays costly | Directing people costs what it does today | 30% of it | 1% of it (what we had assumed) |
+|---|---|---|---|
+| 1.0 (what we had assumed) | 65% of hired work in firms | 66% | 66% |
+| 0.5 | **23%** | 65% | 64% |
+| 0.2 | **22%** | **22%** | 64% |
+
+**So for scripted players the answer to the first question is in two numbers that we typed in.** In the free check firms dissolved among players who were told to hire by the day, and not because it had become cheaper for them. That check showed that the world can get there. It did not show that cheap words lead there.
+
+For models these numbers are a thumb on the scale. Before any main run, what agents spend on talking and on directing should be what they really spend, in thinking, and not a number of ours; and what stays physical should be set where the scripted players are about even. Then whichever way a world goes is the doing of those who live in it.
 
 ## Words against prices: the first three models
 

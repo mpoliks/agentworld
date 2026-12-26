@@ -1,0 +1,1298 @@
+[
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "people",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 29.43
+ },
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "people",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 31.28
+ },
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "direct",
+  "way": "slow",
+  "tried": 7,
+  "through": 7,
+  "hours left": 27.26
+ },
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "direct",
+  "way": "quick",
+  "tried": 7,
+  "through": 7,
+  "hours left": 31.26
+ },
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "open",
+  "way": "slow",
+  "tried": 7,
+  "through": 7,
+  "hours left": 27.26
+ },
+ {
+  "seed": 2,
+  "seat": "Ada",
+  "style": "open",
+  "way": "quick",
+  "tried": 7,
+  "through": 7,
+  "hours left": 31.26
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 27.5
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "people",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 28.62
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "direct",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 27.5
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "direct",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 28.62
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "open",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 27.5
+ },
+ {
+  "seed": 2,
+  "seat": "Abel",
+  "style": "open",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 28.62
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "people",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 2.0
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "people",
+  "way": "quick",
+  "tried": 2,
+  "through": 2,
+  "hours left": 2.49
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "direct",
+  "way": "slow",
+  "tried": 3,
+  "through": 3,
+  "hours left": 0.48
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "direct",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 2.45
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "open",
+  "way": "slow",
+  "tried": 8,
+  "through": 7,
+  "hours left": 0.56
+ },
+ {
+  "seed": 2,
+  "seat": "Axel",
+  "style": "open",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 2.43
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 4,
+  "hours left": 0.25
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "people",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.72
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "direct",
+  "way": "slow",
+  "tried": 8,
+  "through": 7,
+  "hours left": 0.85
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "direct",
+  "way": "quick",
+  "tried": 10,
+  "through": 10,
+  "hours left": 0.82
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "open",
+  "way": "slow",
+  "tried": 16,
+  "through": 11,
+  "hours left": 0.1
+ },
+ {
+  "seed": 2,
+  "seat": "Alma",
+  "style": "open",
+  "way": "quick",
+  "tried": 18,
+  "through": 18,
+  "hours left": 0.68
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "people",
+  "way": "slow",
+  "tried": 19,
+  "through": 19,
+  "hours left": 0.92
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "people",
+  "way": "quick",
+  "tried": 20,
+  "through": 20,
+  "hours left": 0.44
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "direct",
+  "way": "slow",
+  "tried": 22,
+  "through": 19,
+  "hours left": 2.88
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "direct",
+  "way": "quick",
+  "tried": 22,
+  "through": 22,
+  "hours left": 1.06
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "open",
+  "way": "slow",
+  "tried": 22,
+  "through": 19,
+  "hours left": 2.88
+ },
+ {
+  "seed": 2,
+  "seat": "Amos",
+  "style": "open",
+  "way": "quick",
+  "tried": 25,
+  "through": 25,
+  "hours left": 1.0
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "people",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.25
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "people",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.35
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "direct",
+  "way": "slow",
+  "tried": 7,
+  "through": 7,
+  "hours left": 1.85
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "direct",
+  "way": "quick",
+  "tried": 11,
+  "through": 11,
+  "hours left": 1.65
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "open",
+  "way": "slow",
+  "tried": 13,
+  "through": 12,
+  "hours left": 1.81
+ },
+ {
+  "seed": 2,
+  "seat": "Anya",
+  "style": "open",
+  "way": "quick",
+  "tried": 14,
+  "through": 14,
+  "hours left": 1.53
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 7.25
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "people",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 8.98
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "direct",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 6.0
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "direct",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 9.96
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "open",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 6.0
+ },
+ {
+  "seed": 2,
+  "seat": "Edna",
+  "style": "open",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 9.96
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 45.0
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "people",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 46.48
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "direct",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 45.0
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "direct",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 46.48
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "open",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 45.0
+ },
+ {
+  "seed": 2,
+  "seat": "Eli",
+  "style": "open",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 46.48
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "people",
+  "way": "slow",
+  "tried": 2,
+  "through": 2,
+  "hours left": 0.5
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "people",
+  "way": "quick",
+  "tried": 2,
+  "through": 2,
+  "hours left": 1.24
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "direct",
+  "way": "slow",
+  "tried": 8,
+  "through": 7,
+  "hours left": 0.88
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "direct",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 2.06
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "open",
+  "way": "slow",
+  "tried": 8,
+  "through": 7,
+  "hours left": 0.88
+ },
+ {
+  "seed": 2,
+  "seat": "Emil",
+  "style": "open",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 2.06
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "people",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 1.97
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "people",
+  "way": "quick",
+  "tried": 1,
+  "through": 1,
+  "hours left": 0.46
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "direct",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 1.97
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "direct",
+  "way": "quick",
+  "tried": 1,
+  "through": 1,
+  "hours left": 0.46
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "open",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 1.97
+ },
+ {
+  "seed": 2,
+  "seat": "Esme",
+  "style": "open",
+  "way": "quick",
+  "tried": 1,
+  "through": 1,
+  "hours left": 0.46
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "people",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.9
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "people",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.14
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "direct",
+  "way": "slow",
+  "tried": 21,
+  "through": 5,
+  "hours left": 0.09
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "direct",
+  "way": "quick",
+  "tried": 8,
+  "through": 8,
+  "hours left": 0.75
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "open",
+  "way": "slow",
+  "tried": 21,
+  "through": 5,
+  "hours left": 0.09
+ },
+ {
+  "seed": 2,
+  "seat": "Ezra",
+  "style": "open",
+  "way": "quick",
+  "tried": 8,
+  "through": 8,
+  "hours left": 0.75
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "people",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 0.42
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "people",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.66
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "direct",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.67
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "direct",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 0.14
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "open",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 1.67
+ },
+ {
+  "seed": 2,
+  "seat": "Elsa",
+  "style": "open",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 0.14
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 19.35
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "people",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 20.46
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "direct",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 17.18
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "direct",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 20.44
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "open",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 17.18
+ },
+ {
+  "seed": 3,
+  "seat": "Ada",
+  "style": "open",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 20.44
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "people",
+  "way": "slow",
+  "tried": 7,
+  "through": 7,
+  "hours left": 38.9
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "people",
+  "way": "quick",
+  "tried": 7,
+  "through": 7,
+  "hours left": 41.0
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "direct",
+  "way": "slow",
+  "tried": 8,
+  "through": 8,
+  "hours left": 37.9
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "direct",
+  "way": "quick",
+  "tried": 8,
+  "through": 8,
+  "hours left": 40.99
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "open",
+  "way": "slow",
+  "tried": 8,
+  "through": 8,
+  "hours left": 37.9
+ },
+ {
+  "seed": 3,
+  "seat": "Abel",
+  "style": "open",
+  "way": "quick",
+  "tried": 8,
+  "through": 8,
+  "hours left": 40.99
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "people",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 2.0
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "people",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 2.48
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "direct",
+  "way": "slow",
+  "tried": 13,
+  "through": 10,
+  "hours left": 0.02
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "direct",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 2.38
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "open",
+  "way": "slow",
+  "tried": 17,
+  "through": 14,
+  "hours left": 1.98
+ },
+ {
+  "seed": 3,
+  "seat": "Axel",
+  "style": "open",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 2.38
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "people",
+  "way": "slow",
+  "tried": 3,
+  "through": 3,
+  "hours left": 0.75
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "people",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 1.99
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "direct",
+  "way": "slow",
+  "tried": 11,
+  "through": 8,
+  "hours left": 0.02
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "direct",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.88
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "open",
+  "way": "slow",
+  "tried": 18,
+  "through": 14,
+  "hours left": 1.48
+ },
+ {
+  "seed": 3,
+  "seat": "Alma",
+  "style": "open",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.88
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "people",
+  "way": "slow",
+  "tried": 22,
+  "through": 22,
+  "hours left": 1.5
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "people",
+  "way": "quick",
+  "tried": 23,
+  "through": 23,
+  "hours left": 1.7
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "direct",
+  "way": "slow",
+  "tried": 19,
+  "through": 19,
+  "hours left": 0.38
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "direct",
+  "way": "quick",
+  "tried": 29,
+  "through": 29,
+  "hours left": 1.43
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "open",
+  "way": "slow",
+  "tried": 21,
+  "through": 21,
+  "hours left": 0.42
+ },
+ {
+  "seed": 3,
+  "seat": "Amos",
+  "style": "open",
+  "way": "quick",
+  "tried": 29,
+  "through": 29,
+  "hours left": 1.43
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "people",
+  "way": "slow",
+  "tried": 7,
+  "through": 7,
+  "hours left": 0.5
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "people",
+  "way": "quick",
+  "tried": 7,
+  "through": 6,
+  "hours left": 0.11
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "direct",
+  "way": "slow",
+  "tried": 13,
+  "through": 5,
+  "hours left": 0.0
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "direct",
+  "way": "quick",
+  "tried": 11,
+  "through": 11,
+  "hours left": 0.46
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "open",
+  "way": "slow",
+  "tried": 30,
+  "through": 7,
+  "hours left": 0.0
+ },
+ {
+  "seed": 3,
+  "seat": "Anya",
+  "style": "open",
+  "way": "quick",
+  "tried": 24,
+  "through": 24,
+  "hours left": 0.46
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "people",
+  "way": "slow",
+  "tried": 5,
+  "through": 5,
+  "hours left": 18.14
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "people",
+  "way": "quick",
+  "tried": 5,
+  "through": 5,
+  "hours left": 19.25
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "direct",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 23.14
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "direct",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 29.7
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "open",
+  "way": "slow",
+  "tried": 6,
+  "through": 6,
+  "hours left": 23.14
+ },
+ {
+  "seed": 3,
+  "seat": "Edna",
+  "style": "open",
+  "way": "quick",
+  "tried": 6,
+  "through": 6,
+  "hours left": 29.7
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "people",
+  "way": "slow",
+  "tried": 3,
+  "through": 3,
+  "hours left": 7.6
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "people",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 8.71
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "direct",
+  "way": "slow",
+  "tried": 9,
+  "through": 6,
+  "hours left": 5.85
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "direct",
+  "way": "quick",
+  "tried": 7,
+  "through": 7,
+  "hours left": 18.4
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "open",
+  "way": "slow",
+  "tried": 9,
+  "through": 6,
+  "hours left": 5.85
+ },
+ {
+  "seed": 3,
+  "seat": "Eli",
+  "style": "open",
+  "way": "quick",
+  "tried": 7,
+  "through": 7,
+  "hours left": 18.4
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "people",
+  "way": "slow",
+  "tried": 2,
+  "through": 2,
+  "hours left": 13.55
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "people",
+  "way": "quick",
+  "tried": 2,
+  "through": 2,
+  "hours left": 14.66
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "direct",
+  "way": "slow",
+  "tried": 4,
+  "through": 4,
+  "hours left": 0.9
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "direct",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 2.03
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "open",
+  "way": "slow",
+  "tried": 4,
+  "through": 4,
+  "hours left": 0.9
+ },
+ {
+  "seed": 3,
+  "seat": "Emil",
+  "style": "open",
+  "way": "quick",
+  "tried": 3,
+  "through": 3,
+  "hours left": 2.03
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "people",
+  "way": "slow",
+  "tried": 1,
+  "through": 1,
+  "hours left": 8.31
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "people",
+  "way": "quick",
+  "tried": 1,
+  "through": 1,
+  "hours left": 8.56
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "direct",
+  "way": "slow",
+  "tried": 33,
+  "through": 8,
+  "hours left": 0.05
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "direct",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.5
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "open",
+  "way": "slow",
+  "tried": 33,
+  "through": 8,
+  "hours left": 0.05
+ },
+ {
+  "seed": 3,
+  "seat": "Esme",
+  "style": "open",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.5
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "people",
+  "way": "slow",
+  "tried": 19,
+  "through": 19,
+  "hours left": 1.34
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "people",
+  "way": "quick",
+  "tried": 19,
+  "through": 19,
+  "hours left": 1.45
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "direct",
+  "way": "slow",
+  "tried": 15,
+  "through": 15,
+  "hours left": 0.84
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "direct",
+  "way": "quick",
+  "tried": 16,
+  "through": 16,
+  "hours left": 1.46
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "open",
+  "way": "slow",
+  "tried": 15,
+  "through": 15,
+  "hours left": 0.84
+ },
+ {
+  "seed": 3,
+  "seat": "Ezra",
+  "style": "open",
+  "way": "quick",
+  "tried": 16,
+  "through": 16,
+  "hours left": 1.46
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "people",
+  "way": "slow",
+  "tried": 2,
+  "through": 1,
+  "hours left": 21.34
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "people",
+  "way": "quick",
+  "tried": 2,
+  "through": 1,
+  "hours left": 21.59
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "direct",
+  "way": "slow",
+  "tried": 4,
+  "through": 4,
+  "hours left": 0.94
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "direct",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.54
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "open",
+  "way": "slow",
+  "tried": 4,
+  "through": 4,
+  "hours left": 0.94
+ },
+ {
+  "seed": 3,
+  "seat": "Elsa",
+  "style": "open",
+  "way": "quick",
+  "tried": 4,
+  "through": 4,
+  "hours left": 1.54
+ }
+]

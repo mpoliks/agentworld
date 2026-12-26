@@ -1,0 +1,146 @@
+[
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 1.0",
+  "in firms": 0.6546188922337924,
+  "welfare": 1.2961765147141893,
+  "harvest": 177.37397666666666
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 1.0",
+  "in firms": 0.6534775174826275,
+  "welfare": 1.2828985442989445,
+  "harvest": 190.991415
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 0.3",
+  "in firms": 0.657444446072855,
+  "welfare": 1.2968170350510482,
+  "harvest": 178.44186
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 0.3",
+  "in firms": 0.6574999694978254,
+  "welfare": 1.292369575652478,
+  "harvest": 192.34540833333332
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 0.01",
+  "in firms": 0.64963515814791,
+  "welfare": 1.3118003327810475,
+  "harvest": 180.58356833333335
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 1.0, directing 0.01",
+  "in firms": 0.6565621450015566,
+  "welfare": 1.2760470912687705,
+  "harvest": 193.498535
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 1.0",
+  "in firms": 0.21729926532646196,
+  "welfare": 1.363701864398127,
+  "harvest": 184.59139833333333
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 1.0",
+  "in firms": 0.23625199379589265,
+  "welfare": 1.348355486657257,
+  "harvest": 201.74574166666667
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 0.3",
+  "in firms": 0.646497039598477,
+  "welfare": 1.3316636590301651,
+  "harvest": 182.68683166666668
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 0.3",
+  "in firms": 0.6454052780231134,
+  "welfare": 1.3045469674422474,
+  "harvest": 197.14432
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 0.01",
+  "in firms": 0.6447024414266618,
+  "welfare": 1.3066657259736931,
+  "harvest": 182.03580333333332
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.5, directing 0.01",
+  "in firms": 0.6524415705806973,
+  "welfare": 1.3087897749123016,
+  "harvest": 197.75760166666666
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 1.0",
+  "in firms": 0.21485614376438342,
+  "welfare": 1.4061199334547447,
+  "harvest": 189.10967833333333
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 1.0",
+  "in firms": 0.23792974201778017,
+  "welfare": 1.3726007607318353,
+  "harvest": 202.84037500000002
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 0.3",
+  "in firms": 0.21002448153141054,
+  "welfare": 1.3948650780685883,
+  "harvest": 192.42511000000002
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 0.3",
+  "in firms": 0.2344019524610361,
+  "welfare": 1.3750712038498702,
+  "harvest": 204.0998733333333
+ },
+ {
+  "seed": 1,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 0.01",
+  "in firms": 0.6403650310375045,
+  "welfare": 1.3533592512890866,
+  "harvest": 185.91985833333334
+ },
+ {
+  "seed": 2,
+  "style": "direct",
+  "costs": "hiring 0.2, directing 0.01",
+  "in firms": 0.6498562109433578,
+  "welfare": 1.338730019291118,
+  "harvest": 200.8778
+ }
+]
