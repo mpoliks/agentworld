@@ -405,7 +405,7 @@ Update this table in the same pull request as the work.
 | H6 Invention | Roberto | complete | `ws/H6-invention` | 3edb5be | [Constructed records](h6_invention.md) |
 | H6 History | Roberto | complete | `ws/H6-history` | c082393 | [Reproduction of conventions](h6_history.md) |
 | H6 Backup | Roberto | complete | `ws/H6-backup` | 652c8bb | [Backups, obsolescence and replacement](h6_backup.md) |
-| H6 Innovation | Roberto | planned | `ws/H6-innovation` | 0dfa568 | [Political economy of innovation](h6_innovation.md) |
+| H6 Innovation | Roberto | complete | `ws/H6-innovation` | 2bfa70a | [Political economy of innovation](h6_innovation.md) |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
 | F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
