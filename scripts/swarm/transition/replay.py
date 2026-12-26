@@ -6,10 +6,15 @@ Nothing is asked and nothing is spent: an answer that was not kept ends the repl
 still being played. What the page shows is what the world did. For each run there is one file with every day (who has what
 after every turn, what was said and done, what was paid at night) and one file a day with what each agent was shown and all
 that it thought.
+
+    python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led --records --table
+
+does the same for somebody who has only this repository, from the answers in outputs/transition/run_1, and prints each day.
 """
 
 import argparse
 import json
+import lzma
 import shutil
 import tempfile
 from pathlib import Path
@@ -21,6 +26,9 @@ from scripts.swarm.transition import live, pair
 from scripts.swarm.transition.players import Governor
 
 PAGE = Path(__file__).with_name("replay_page.html")
+RECORDS = ROOT / "outputs/transition/run_1"  # the answers as they are published, five days of a run in a file
+LOT = 120
+PRIVATE = ("cost", "served", "retries")  # what a host calls an answer, and what it took for it, say nothing about the world
 KEPT = ("price", "wage", "claims", "layers", "hours of the employed", "hours by the day", "harvested", "eaten", "short", "burnt by agents", "agents not asked", "firms apart", "live contracts", "owed")
 
 
@@ -34,6 +42,30 @@ class Kept(live.Voice):
 
     def attempt(self, sent):
         raise hosted.Refused("this was not answered yet")
+
+
+def answers(name, model, records=False):
+    """All that was answered in a run, a line each: from where it is being played, or as it was published."""
+    if records:
+        return "".join(lzma.decompress(f.read_bytes()).decode() for f in sorted((RECORDS / name).glob("*.jsonl.xz")))
+    kept = live.OUT / name / model / "replies.jsonl"
+    text = kept.read_text() if kept.exists() else ""
+    return text[: text.rfind("\n") + 1]  # the last line may still be being written
+
+
+def pack(name, model):
+    """Publish the answers of a run. Of one that is still being played, only days that are over."""
+    lines = answers(name, model).splitlines()
+    if not (live.OUT / name / "world.json").exists():
+        lines = lines[: len(lines) // LOT * LOT]
+    (RECORDS / name).mkdir(parents=True, exist_ok=True)
+    for i in range(0, len(lines), LOT):
+        kept = [json.loads(x) for x in lines[i : i + LOT]]
+        text = "".join(json.dumps({"request": r["request"], "reply": {k: v for k, v in r["reply"].items() if k not in PRIVATE}}) + "\n" for r in kept)
+        to = RECORDS / name / f"{i // LOT:02}.jsonl.xz"
+        if not to.exists() or lzma.decompress(to.read_bytes()).decode() != text:
+            to.write_bytes(lzma.compress(text.encode(), preset=9))
+    print(f"{name}: {len(lines)} answers published", flush=True)
 
 
 def short(x):
@@ -157,14 +189,11 @@ class Watched(live.Live):
         self.days.append(dusk(w, d | {"first": self.first}, self.rows, self.end))
 
 
-def play(name, model, costs, seed, dear, length=pair.LENGTH):
+def play(name, model, costs, seed, dear, length=pair.LENGTH, records=False):
     """Everything about one run that the page needs, and what each agent saw and thought."""
-    kept = live.OUT / name / model / "replies.jsonl"
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-        if kept.exists():
-            text = kept.read_text()
-            (folder / "replies.jsonl").write_text(text[: text.rfind("\n") + 1])  # the last line may still be being written
+        (folder / "replies.jsonl").write_text(answers(name, model, records))
         x = Watched({model: Kept(model, folder)}, seed, costs, world="pair", dear=dear)
         for _ in range(length):
             try:
@@ -172,7 +201,7 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH):
             except hosted.Refused:
                 break
     w = x.w
-    done = live.OUT / name / "world.json"
+    done = (RECORDS if records else live.OUT) / name / "world.json"
     whole = len(x.days) == length and not x.days[-1].get("open")
     if done.exists() and whole and json.loads(done.read_text())["end"] != json.loads(json.dumps({n: w.net(n) for n in w.seats})):
         raise AssertionError(f"{name} does not come out as it was played")
@@ -186,13 +215,25 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH):
     return out, x.minds
 
 
-def write(to, label, name, model, costs, seed, dear):
-    out, minds = play(name, model, costs, seed, dear)
+SHOWN = {"jobs": "hours of the employed", "by day": "hours by the day", "harvest": "harvested", "eaten": "eaten", "short": "short", "claims": "claims", "layers": "layers"}
+
+
+def table(label, out):
+    """Every day that is over, from the last five of people on."""
+    print(f"\n{label}\n{'day':>4}" + "".join(f"{k:>9}" for k in SHOWN) + "    grain costs, by nation")
+    for d in out["days"]:
+        if d["day"] > pair.PAST - 5 and d.get("row") and not d.get("open"):
+            print(f"{d['day']:>4}" + "".join(f"{d['row'][k]:>9.2f}" for k in SHOWN.values()) + "    " + ", ".join(f"{n} {r[0]}" for n, r in d["rates"].items()))
+
+
+def write(to, label, name, model, costs, seed, dear, records=False):
+    out, minds = play(name, model, costs, seed, dear, records=records)
     (to / "minds" / label).mkdir(parents=True, exist_ok=True)
     (to / f"{label}.json").write_text(json.dumps(out, separators=(",", ":"), default=str))
     for day, x in minds.items():
         (to / "minds" / label / f"{day}.json").write_text(json.dumps(x, separators=(",", ":")))
     print(f"{label}: day {out['days'][-1]['day']}, {(to / f'{label}.json').stat().st_size // 1000} KB, {sum(len(d.get('steps', ())) for d in out['days'])} turns", flush=True)
+    return out
 
 
 ARMS = {"today": "today", "free": "words free", "led": "words free, led 0.25"}
@@ -205,13 +246,22 @@ def main():
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--dear", type=float, default=0.25)
     parser.add_argument("--to", type=Path, default=ROOT / ".agentworld/runs/transition/replay")
+    parser.add_argument("--records", action="store_true", help="from the published answers, and not from a run on this machine")
+    parser.add_argument("--table", action="store_true", help="print every day")
+    parser.add_argument("--pack", action="store_true", help="only publish the answers")
     a = parser.parse_args()
     a.to.mkdir(parents=True, exist_ok=True)
     for r in a.runs:
         label, name = r.split("=")
         arm = label.rpartition("-")[2]
-        write(a.to, label, name, MODELS[label.removesuffix(arm)], ARMS[arm], a.seed, a.dear)
-    if PAGE.exists():
+        model = MODELS[label.removesuffix(arm)]
+        if a.pack:
+            pack(name, model)
+            continue
+        out = write(a.to, label, name, model, ARMS[arm], a.seed, a.dear, a.records)
+        if a.table:
+            table(label, out)
+    if PAGE.exists() and not a.pack:
         shutil.copy(PAGE, a.to / "index.html")
 
 
