@@ -562,4 +562,4 @@ We said beforehand that we would read nothing into energy and lives, and one pai
 
 **What we take from it.** We had written "all near, all poor" as the reason to expect. Near holds, poor does not: at the end eight of fifteen held more than they can keep without loss. This is a guess made after seeing the run: what is missing is a use for a surplus that is bigger than one being and pays back later. As long as whatever is left over can only leak or become a child, nobody has to raise anything from others, and nobody has a claim on tomorrow to sell.
 
-Three of 390 looks were lost because a host did not answer.
+Three of 390 looks were lost, all on the last day, because a host turned them away for too many calls in a minute.
