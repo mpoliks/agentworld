@@ -120,7 +120,7 @@ An earlier version of this plan said that two papers take opposite sides on firm
 
 - **[Klein and Wieczorek](https://arxiv.org/abs/2602.21401)** say that AI makes dealing and directing cheaper at once, and that how fast knowledge goes stale decides between them. Fast fields break up into small specialists. Stable or capital-heavy ones may consolidate.
 - **[Hadfield and Koh](https://arxiv.org/abs/2509.01063)** mostly ask questions. They note that what keeps human firms from growing without bound seems not to hold for AI, and cite a model in which many specialised firms turn suddenly into a few large ones.
-- **[Krier](https://arxiv.org/abs/2612.04545)** says the same two costs both fall, and expects neither one giant firm nor none: local knowledge, checking, conflicting interests and liability keep them apart. The paper leaves how far this goes as an open empirical question.
+- **[Krier](https://arxiv.org/abs/2612.04545)** says the same two costs both fall, and argues against one giant firm: local knowledge, checking, conflicting interests and liability stand in its way. The paper leaves how far this goes as an open empirical question.
 
 | What they say | What this world lacks | What we would change |
 |---|---|---|
@@ -130,7 +130,7 @@ An earlier version of this plan said that two papers take opposite sides on firm
 | Below is slow and above is fast (*The Superdark Factory*) | Everybody has two turns a day, so paper is cheaper than grain but no quicker | Record how often each layer changes hands, and give a version more turns for paper |
 | Whoever governs must be slower than what is governed, or corrects swings that have not finished (*The Superdark Factory*) | Governors decide every ten days, which is also the length of a harvest | Vary how often they decide |
 | Those with little at stake can band together at once and match the rich ([Krier](https://blog.cosmos-institute.org/p/coasean-bargaining-at-scale)) | Nothing: small seats can already sign one letter | Count whether they do |
-| Models have no settled preferences, and wording can move them more than stakes do ([Krier](https://arxiv.org/abs/2612.04545)) | We have not tested it here | Before the trial, put the same evening in other words, and then with other prices. If words move choices more than prices do, we stop |
+| Models have no settled preferences: small changes of wording move them, and a stake is to them one more piece of wording ([Krier](https://arxiv.org/abs/2612.04545)) | We have not tested it here | Before the trial, put the same evening in other words, and then with other prices. If words move choices more than prices do, we stop |
 
 **On lift, the reading supports the slope but not what climbs it.** Krier's essay on bargaining is about prices for smoke, noise and views, and says next to nothing about credit. A later paper on [markets for scientific discovery](https://arxiv.org/abs/2609.31562), with Krier among the authors, has the slope exactly: ideas become almost free while testing them stays dear. Its remedy is to turn ideas into options, certificates and shares that investors trade. Our inference, not theirs: the Coasean road may lead *through* lift, because every harm or idea that gets a price is also a new claim that can be sold on.
 
