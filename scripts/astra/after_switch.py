@@ -31,6 +31,11 @@ def trajectory(seed, initial):
         assert len(view.days) == hi - lo + 1
         jobs = mean(x.get("hours of the employed", 0) for x in view.days)
         hired = jobs + mean(x.get("hours by the day", 0) for x in view.days)
+        middle = sum(
+            x["hours"]
+            for x in w.jobs
+            if lo <= x["day"] - start + 1 <= hi and 2 <= w.contracts[x["contract"]].terms.days() < 5
+        )
         old = sum(
             x["hours"]
             for x in w.jobs
@@ -41,7 +46,9 @@ def trajectory(seed, initial):
             "initial": initial,
             "first": lo,
             "last": hi,
-            "share": jobs / hired if hired else None,
+            "share": (jobs - middle / len(view.days)) / hired if hired else None,
+            "native": jobs / hired if hired else None,
+            "middle": middle,
             "hired": hired,
             "harvest": mean(x.get("harvested", 0) for x in view.days),
             "welfare": view.welfare(start + lo - 1)["welfare"],
