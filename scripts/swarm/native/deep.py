@@ -1173,7 +1173,7 @@ OTHERS
         p = self.people[name]
         bits = [z for z in self.held_by(p) if getattr(z, "bit", False)]
         mine = [z for z in self.held_by(p) if z not in bits]
-        L = [f"DAY {self.day}. You are {name}, at {p.at[0]},{p.at[1]} in a world of {self.size} by {self.size} tiles." + (f" You come from {p.parent}." if p.parent else "")]
+        L = [f"DAY {self.day}. You are {name}, at {p.at[0]},{p.at[1]} in a world of {self.size} by {self.size} tiles." + (f" You come from {p.parent}." if p.parent else "") + (f" {p.bound}" if getattr(p, "bound", "") else "")]
         L.append(f"You hold {coin(p.has[E])} energy. Pieces of work left today: {p.works:g}. You can go {FAR - p.walked:g} tiles today.")
         hold = sorted(((n, t) for t, n in p.has.items() if n and t != E), reverse=True)
         L += [f"You hold {coin(n)} {t}: {self.about(t)}" for n, t in hold[:30]]

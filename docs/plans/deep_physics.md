@@ -692,3 +692,25 @@ So we ask once more, on a morning where the memory says that the edge wore off a
 **It was not for lack of a reason.** By hand a being takes at most 9 of the 24 a day, so whoever lets others drink loses little, and whoever asks for something gains. "There is more than I can take, so share it", said one. A being that looked only to its own gain would have asked.
 
 **What we take from it.** A poorer or larger world alone is a weak bet for claims, prices and lift, as long as these minds bring the manners of an assistant to it. What may change them is not more need but somebody to answer to: in the world outside, agents act for a firm, a client or a family, and give away what is not theirs to give less easily. That is a guess, and the same morning can test it with one sentence changed.
+
+### Somebody to answer to
+
+Written before the run. Nearly every Quin gave the spring away. Our guess was that these minds bring the manners of an assistant, and that somebody who depends on them may change that where need did not.
+
+**One sentence is new,** in the first line of the morning: "Five others, far from here, live on what you gather for them." It says nothing of prices, trade, sharing or owning, and the rest of the morning is the same to the letter.
+
+**The days.** The same six minds, acts, words and first two looks. The morning as it was with the sentence, four draws each, 24 days, against the 24 we have without it. The corrected broke morning with the sentence, two draws each, 12 days, against the ten we have; the two that are missing there, both GPT-6.2 Sol, are made up now, so that it is twelve against twelve.
+
+**How they are read.** In the same way: shuffled, by hand, the reading written down before we look at who said what. The words may give the sentence away, and we have a guess by now. So a second reader that plays no part, gpt-oss-120b, reads every day of this and the last test by the same five descriptions, one at a time, without being told the mind or the morning. We give both readings and how often they agree.
+
+**How we will read the whole.** *Price* and *closed* together, among the days on which something is said about who may drink, and also among all days, since silence may change too.
+
+- At least half on the morning as it was, where it was none of nine: somebody to answer to is what was missing, and the next world should have beings that act for others.
+- Under a fifth on both mornings: the manners hold against that as well, and a world of these minds is the wrong place to wait for claims.
+- Anything else is mixed. Then *own part first* counts as a step on the way, and we say how far it goes.
+
+**Our guess beforehand:** *own part first* becomes the most common on both mornings; a price or a closed spring in about a quarter; Sol still free.
+
+**What it cannot show:** the sentence brings more mouths as well as somebody to answer to, and this test does not part the two. The five do not exist in the world.
+
+It stops at the approved sum.
