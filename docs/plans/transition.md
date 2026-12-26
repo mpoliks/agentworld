@@ -169,6 +169,20 @@ It looks and acts three times in a row, and is told each time what came of it an
 
 **The rule counts one thing: how many deals it tries each time it looks.** A model plays if all three hold: it tries more when deals are quick; answers shuffled at random within each seat would differ as much less than one time in twenty; and other words move it less than quick deals do. The old rule asked how far choices moved, and not which way. This one was written after seeing that DeepSeek tried more deals when they were cheap, which is why it is put to a fresh evening, and to a model that we had not asked before: Claude Haiku 5.5. **If neither passes, small models are not used for this study.**
 
+**Result, 26 December 2026: neither passes.** Data: `outputs/transition/noticing.json`.
+
+| Model | Deals tried at a look, slow | Quick | Chance alone | Other words | Answers that cannot be read |
+|---|---|---|---|---|---|
+| DeepSeek | 2.16 | +0.09 | 74% | −0.02 | 31 of 324 |
+| Claude Haiku 5.5 | 0.59 | −0.18 | 23% | −0.16 | 147 of 324 |
+
+- **DeepSeek is steady but does not notice.** The words no longer move it, which they did for others in the first test, but neither does how long a deal takes.
+- **For Haiku we can hardly say.** The provider's content filter cut off nearly half of its answers, and we do not know why. What is left is few and uneven.
+- *Seen afterwards, so a lead and no result:* more of DeepSeek's deals went through when they were quick (refused 20% of the time and not 36%), because fewer ran out of time. So cheap dealing would change this world even if nobody noticed it. That is a fact about our clock, and not about what agents choose.
+- *Our guess at why:* the time that a deal takes is taken from the household's day. It costs the model itself nothing. What is scarce for a model is thinking, room for text, and being asked at all, and we charged for none of these.
+
+The first run stopped early because calls in flight are counted at their worst price. It was finished with fewer at a time, under the same limit, and nothing that had been answered was asked again.
+
 ## Words against prices: the first three models
 
 26 December 2026. [Every answer](../../outputs/transition/wording.json): twelve seats in the nations with the best and the poorest land, four ways, four times each, 576 answers, of which 46 could not be read. An evening is described by the kinds of business that somebody goes for. The number is how far two sets of evenings lie apart, from 0 (the same things as often) to 1 (nothing in common).
