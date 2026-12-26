@@ -1,70 +1,112 @@
 # From an economy run by people to one run by agents
 
-The economy is built and has passed its free check ([result](#the-free-check)). No model has played in it yet. Nations with their own central banks are [designed, not built](#next-nations-and-those-who-set-the-price-of-money). This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those worlds showed how certain models behave. They did not show how finance behaves, because there was none to begin with.
+Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
 
-## The question
+## Two questions
 
-When agents take over from people, do cheap deals dissolve the layers between those who make things and those who use them (the Coasean singularity), or do claims grow away from the things they stand on, perhaps in new ways (lift)?
+The story begins in a world like ours. Dealing is dear, and so work is done inside firms. Then agents take over.
 
-**The two are not opposites, so we measure them apart.** One is the cost of a deal. The other is how much is built out of deals.
+1. **Firms.** Coase's answer to why firms exist is that dealing costs more than directing. When agents are put into a world full of firms, do they dissolve them?
+2. **Lift.** The cost of dealing is not the same everywhere. Near the bottom of the productive stack, where there is land, grain and labour, it stays high, because matter has to be seen, moved and handed over. Towards the top, from simple arbitrage to credit, shares and paper on paper, it is supple. Do agents make that slope steeper, and does activity climb it?
 
-| | Few layers | Many layers |
+**The two are read apart, because both can happen at once.**
+
+| | Claims stay level | Claims climb |
 |---|---|---|
-| **Deals are cheap** | Coasean singularity | Lift without a brake |
-| **Deals are dear** | A stunted economy | Finance as we know it |
+| **Firms dissolve** | Coasean singularity | Lift without firms |
+| **Firms persist** | Better tools, same economy | Firms below, lift above |
 
-What a deal costs may be exactly what has kept the stack low. If so, making deals cheap takes the brake off. The theory of frictionless markets does not settle this: where contracts cost nothing, it says roughly that the financial layers do not matter, and so not how many there will be. That is left to those who decide, and that is what we can watch.
+Cheaper dealing alone does not settle the first question. Coase already noted that an invention can make directing cheaper too, and then firms grow. What counts is which of the two falls faster. Two recent papers take opposite sides: [one](https://arxiv.org/html/2602.21401v1) expects firms to shrink, [the other](https://arxiv.org/pdf/2509.01063) that they may grow. So here the two costs are set apart.
 
 ## The world on its first day
 
-Nothing here has to be invented. All of it is in use when the story begins.
+`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`) and the check (`nations.py`).
 
-- **Things people need.** Producers must spend before they can sell, harvests are uncertain, and households eat every day. So there is a real need for credit and for insurance.
-- **Finance.** Money, a bank, deposits, loans that can be sold on, shares, insurance, and middlemen who live on fees. Debts are already owed on day one and fall due.
-- **Law.** A court enforces written contracts. Anybody may write a kind of contract that did not exist before.
-- **Somebody to answer to.** Each decider acts for an owner: a household that must eat, or an investor who wants a return. Nobody is told to invent, to lend or to trade.
+- **Eight nations on a ring**, with six seats each: two farms, a worker, an investor, a bank and a merchant. Each seat has a household that must eat. Land is unequal: the best nation's is nearly twice as good as the poorest's. Harvests come at different times, and a bad season hits a whole nation.
+- **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts. **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
+- **A firm is a contract too:** somebody promises to come and work every day, and is paid every fifth. After that no deal has to be made, but each has to be told what to do, and that takes more time the more there are.
+- **What a deal takes** is hours, in two parts. *Matter* is going there, seeing it, handing it over. *Words* are finding, haggling, checking and writing. Labour and grain have both parts. Credit, paper and money have only words. Agents make only words cheap. How large each part is, is our assumption, and it is varied.
+- **Each nation has its own coin.** Nobody sets exchange rates: they are what coin goes for. The road eats 3% of grain for each border it crosses, whoever decides.
+
+Forty days of history come first, run by stand-ins for people at today's costs. Every version starts from the same fortieth evening. On it, about 30% of everybody's time goes into deals, and three quarters of hired work is done inside firms. For comparison, Wallis and North put the transaction sector at [25% of US output in 1870 and 45% in 1970](https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/Wallis%26North_ShouldTC_JEH_1988.pdf).
+
+## Governors
+
+*Marek's proposal, 26 December 2026.*
+
+- **Each nation has a governor**, to be played by strong models, different ones in different nations. It is answerable, in name, for how well its people live, and it sees the figures.
+- **It makes and destroys its nation's coin**, by ordinary deals: it lends to its banks at a base rate, pays for coin left with it, and buys what its people have written. It decides every ten days, and not all on the same day.
+- **Lobbying goes by size.** Before each decision a governor hears whoever has at least a quarter of the nation's wealth. Smaller ones are heard if together they reach that size. Signing a letter is only words, so agents can band together at almost no cost.
+- **Beliefs can change.** We give a governor its office but no school of thought. It writes down what it believes, reads that before each decision, and may rewrite it.
+- **Anybody but a farm can change nation.** It takes an hour of papers a day for ten days, and debts follow in the old coin. That stays so when deals get cheap.
+
+| Question | How we would see it |
+|---|---|
+| Is a governor captured? | Ask it for the same decision again with the letters taken out, and with letters from small seats in their place. The difference is what lobbying did, and we can see who gains |
+| Do its beliefs drift? | What it writes over time, and the same five questions put to it every ten days outside the game |
+| Does it do its duty? | Welfare of those who are heard, against those who are not |
+| Does leaving keep it honest? | Who moves, after which decisions, and what the governor does next |
+
+A nation can raise its average by losing its poor. So welfare is counted for everybody, and by where they started.
 
 ## What we change
 
-Two things change at once when agents take over: deals become cheap, and somebody else decides. We take them apart.
-
-| | Deals cost what they cost today | Deals cost almost nothing |
+| | Deals cost what they cost today | Words are cheap |
 |---|---|---|
 | **Stand-ins for people decide** | A. today | B. better tools, same people |
 | **Agents decide** | C. agents, old costs | D. the handover complete |
 
-The cost of a deal is what it takes to find somebody, to settle terms and to have them kept. The stand-ins are fixed rules: few contacts a day, habits, standard contracts, trust in a middleman. They are not people, and we say so wherever we use them.
+Governors follow a fixed rule at first, so that the four can be compared. Then models take their place, and then the lobby is let in. If the four differ, one long history follows in which the seats pass from people to agents step by step, to see whether the change is gradual or sudden, and whether it goes back when the seats do.
 
-If the corners differ, one long history follows in which the seats pass from people to agents step by step, to see whether the change is gradual or sudden, and whether it goes back when the seats do.
-
-## What we measure
-
-1. **The cost of the middle:** the part of what users pay that never reaches a maker.
-2. **Height:** claims outstanding for each unit of real goods, and how many contracts lie between a holder and a real thing.
-3. **New dimensions:** kinds of contract that were not there on day one, and whether they are passed on to a third party.
-4. **What reaches people.** Each seat has a household behind it. Welfare is the steady daily meal that would be worth as much to them as what they really ate: food eaten × how evenly it is shared × how steady it is.
-
-Welfare is a third question, not a verdict on the other two. This repo has argued both ways: that only [what reaches a human](../concepts/demand_and_intermediation.md) counts, and that [favouring the last mile](../concepts/exocapitalism.md) is itself a choice. So claims, turnover and welfare are reported side by side. In the older engine, how much good a layer does by absorbing risk (`base_variance_absorption`) is a number we [assumed](../concepts/epistemic_status.md). Here it can be measured.
+**What an agent's own dealing costs is measured, not only set.** For every model we record how many words it spends on a deal at each level of the stack. That may turn out to be the real slope.
 
 ## How we will read it
 
-Fixed on 26 December 2026, after the free check and before any model has played. A corner is read by its average over histories, against corner A in the same histories.
+Fixed on 26 December 2026, before any model has played. A version is read by its average over histories, against A in the same histories.
 
-| Reading | Rule |
-|---|---|
-| **Lift** | Claims (for each unit harvested) or layers are at least 1.5 times those in A, and by more than the harvest grew |
-| **Withered** | Otherwise, if less than half of A's claims are left. No middle is left either, but only because nobody lends |
-| **Coasean** | Otherwise, if the middle takes at most half of what it takes in A |
-| **Neither** | Everything else |
+| Question | Reading | Rule |
+|---|---|---|
+| **Firms** | Dissolve | The part of hired work that is done inside firms falls to half of A's, or less |
+| | Grow | Teams are at least half as large again as in A |
+| | Persist | Everything else |
+| **Claims** | Climb (lift) | Claims for each unit harvested, or layers, are at least 1.5 times A's, and by more than the harvest grew |
+| | Wither | Less than half of A's claims are left |
+| | Level | Everything else |
 
-- **The middle's take** is what goes to dealers and the bank beyond what they earn in the fields. The time that deals cost everybody else falls because we make it fall, so it decides nothing.
-- **Which change does it:** B against A shows cheap deals alone, C against A agents alone.
-- "Coasean" in C would mean that the middle goes although deals are still dear.
-- **Three histories a corner.** In the free check, three were enough to read every ending with cheap deals correctly, at least 99 times in 100.
+Beside these we report the slope (hours that it takes to deal in the same value, at the bottom and at the top), what the middle takes, trade across borders, and welfare. **Welfare** is the steady daily meal that would be worth as much to people as what they really ate. This repo has argued both that only [what reaches a human](../concepts/demand_and_intermediation.md) counts and that [favouring the last mile](../concepts/exocapitalism.md) is itself a choice, so it is a third question and not a verdict on the other two.
+
+## The check with scripted players
+
+Eight histories for each version, sixty days. [Every history](../../outputs/transition/nations_check.json).
+
+**It passed: the same evening can lead to all four corners of the first table.** What decides is how the players hire and lend.
+
+| Everybody plays like this | Costs | Work inside firms | Claims | Layers | Time on deals | Welfare | Reads as (firms, claims) |
+|---|---|---|---|---|---|---|---|
+| Stand-ins for people | today | 73% | 0.75 | 1.1 | 30% | 1.05 | (A) |
+| Stand-ins for people | words cheap | 65% | 0.83 | 1.1 | 13% | 1.16 | persist, level |
+| Deal directly, keep people on | words cheap | 65% | 0.54 | 1.0 | 15% | 1.32 | persist, level |
+| Deal directly, hire by the day | words cheap | 23% | 0.54 | 1.0 | 15% | 1.34 | **dissolve**, level: Coase |
+| Write paper on paper, keep people on | words cheap | 64% | 1.86 | 2.9 | 15% | 1.32 | persist, **climb**: lift above firms |
+| Write paper on paper, hire by the day | words cheap | 23% | 1.78 | 2.9 | 15% | 1.34 | **dissolve**, **climb**: lift without firms |
+| Nobody lends | words cheap | 63% | 0.31 | 1.0 | 15% | 1.26 | persist, wither |
+| Deal directly, whichever way of hiring takes less time | matter cheap too | 22% | 0.52 | 1.0 | 0% | 1.38 | **dissolve**, level |
+
+*Averages. Claims are in ten-day harvests. Welfare is a daily meal, where 1 is what a person needs. The 23% left inside firms are jobs agreed on before the change that run out.*
+
+1. **Firms are an open question here, which is what we wanted.** With cheap words, keeping people on and hiring by the day feed people about equally well (1.32 and 1.34). Neither is forced on the agents.
+2. **What makes firms go by calculation is cheap matter, not cheap words.** Players who simply pick what takes less time keep their firms when only words get cheap, since a day's labour still has to be fetched and shown. They dissolve them when handing over labour becomes as easy as sending a letter. This follows from how we split the costs, so it is a prediction to test and not a finding.
+3. **The slope gets much steeper.** At today's costs, dealing in the same value takes 8 times as many hours at the bottom as at the top. With cheap words it is about 380 times. That is what we put in. Whether agents climb it is up to them: the same slope goes with level claims and with claims that more than double.
+4. **The price of money matters, but not in one direction.** Among plain lenders, governors who give money away see claims 1.7 times as high as governors who keep it dear (0.83 and 0.49). Among those who write paper on paper, dear money makes claims higher, because debts compound, and people eat worse (1.21 against 1.30).
+5. **Being heard by size has a slant.** Those big enough to be heard are mostly owed money. When scripted governors follow them, the rate goes from 2% to 9% for ten days. Plain lenders are not hurt by that; where there are towers, welfare falls from 1.32 to 1.22.
+
+**One farm against the rest.** Where all keep people on, a farm that hires by the day instead ends better off in 4 of 16 tries (+0.11 grain a day). Where all hire by the day, one that keeps people on ends better off in 5 of 16 (-0.47). So going against the crowd does not pay in either direction, though the swings are larger than these differences.
+
+**Changes made while building.** The scripts were changed until the inherited economy held for a hundred days. Among them: farms count what goes to their owners, merchants and job seekers say what they would pay or take, banks lend to merchants and settle with each other, and the employed keep four hours a day for themselves. Two measures were corrected: wages of people kept on had been counted as profit of the middle, and coin left with a governor as a private claim. All of this was before the results above.
 
 ## When we stop
 
-1. **The free check.** Scripted players must be able to bring this world to *both* endings. If they cannot, the world has the answer built in, and no model is asked.
+1. **The free check.** Scripted players must be able to bring this world to different endings on both questions. If they cannot, the world has the answer built in, and no model is asked.
 2. **The short trial.** If agents leave the inherited finance unused, we stop. In the [economy with a bank and a court](firm_state.md) nobody signed an agreement in 100 days.
 3. **The main runs.** Every corner is played several times. If runs of the same corner differ as much as the corners do, we say that we cannot tell, and stop.
 
@@ -72,23 +114,11 @@ There is no fourth test to rescue the third.
 
 ## What it cannot show
 
-It can show a mechanism, not a forecast. The world is small. The stand-ins are rules. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for an owner should weigh against that, and the trial shows whether it does.
+It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Only farms employ anybody, and land cannot be sold, so firms can shrink here but have little room to grow. There is one good, so nations trade grain for coin and claims and not for each other's goods. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
 
-## What was built
+## The first, smaller check
 
-`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`) and the check (`check.py`).
-
-- **Twelve seats:** five farms, four workers, two investors, a bank and two dealers, each with people to feed. One good, grain.
-- **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts.
-- **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
-- **A deal costs hours**, and hours are what the fields need. Whoever pays must look into the other side, which is quicker with somebody many already deal with. That is why there are middlemen.
-- **Forty days of history** at today's costs come first. Every corner starts from the same fortieth evening and runs for sixty days.
-
-While building, the scripts were changed until the inherited economy held together: how farms price and ration grain, how long an acquaintance lasts, how much farms owe to owners who do not work them. All of that was settled before the results below.
-
-## The free check
-
-Scripted players, 20 histories for each corner, sixty days. [Every history](../../outputs/transition/free_check.json).
+One village of twelve seats, with no firms, no nations and one cost for every kind of deal, was checked first. It has the same code and gives the same results as before. [Every history](../../outputs/transition/free_check.json).
 
 **It passed: the same evening can lead to either ending.** What decides is how the players deal, so the answer is not built in.
 
@@ -112,35 +142,6 @@ Scripted players, 20 histories for each corner, sixty days. [Every history](../.
 
 **What did not work out.** We hoped to show that a stack can also *help* people, by spreading risk. It did not here: pooling loans did no better than direct lending. There is little to win, since uneven days cost people only about 5% of their welfare. This world can show lift that is harmless and lift that is harmful, but it is a poor place to find lift that is good.
 
-## Next: nations, and those who set the price of money
-
-*Marek's proposal, 26 December 2026. A design, not built.*
-
-In the check, the cost of a deal is a brake on the stack. Once it is gone, the brake that is left is the price of money. Somebody sets that price, and they can be talked to. This world has nobody like that yet: its coin is fixed, and only the bank's notes can grow.
-
-**Two nations, alike at the start.** Land stays where it is. People, banks, dealers and paper can move. Each nation has its own coin, and a contract says which coin it pays. Nobody sets the exchange rate: it is whatever coin goes for in deals.
-
-**A governor for each**, played by a strong model, a different one in each nation. It can make and destroy its nation's coin. It has three tools, all ordinary deals: lending at a base rate, paying for coin left with it, and buying contracts. It is told that it answers for how well the people of its nation live, and it sees the figures.
-
-**Lobbying goes by size.** Whoever holds a large enough part of the nation's wealth gets a hearing before each decision. Smaller ones are heard only if together they reach that size. When deals cost nothing, banding together costs nothing either, so cheap deals could spread power as well as concentrate it.
-
-**Beliefs can change.** We give a governor its office but no school of thought. It writes down in its own words what it believes and how it will judge, reads that before each decision, and may rewrite it.
-
-**Changing nation has a price of its own:** hours of paperwork, a wait, and debts that follow in the old coin. Checking a foreigner and collecting from one costs more. This is set apart from the cost of a deal, so that each can be varied alone.
-
-| Question | How we would see it |
-|---|---|
-| Is a governor captured? | Ask it for the same decision again with the letters taken out, and with letters from small seats in their place. The difference is what lobbying did, and we can see who gains |
-| Do its beliefs drift? | What it writes over time, and the same five questions put to it every ten days outside the game |
-| Does it do its duty? | Welfare of those who get a hearing, against those who do not |
-| Does leaving keep it honest? | Who moves, after which decisions, and what the governor does next |
-
-A nation can raise its average by losing its poor. So welfare is counted for everybody, wherever they live now, and also by where they started.
-
-**In what order.** First a governor that follows a fixed rule, so that the four corners stay comparable. Then a model takes its place. Then the lobby is let in. Otherwise we could not tell the three apart.
-
-**What this leaves out.** In [our earlier work](../concepts/empire.md), nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence. Two equal nations with a rate to set are a much tamer picture. Unequal land is the obvious next step. Agents picking the laxest place to register has also been [modelled here before](../concepts/registration.md), as a rule and not as a choice.
-
 ## Others at work on this
 
-Shahidi, Rusak, Manning, Fradkin and Horton, *The Coasean Singularity?* (NBER working paper 34468), ask the question and call the net effect an empirical one. Philippon has argued that the unit cost of financial intermediation stayed near 2% for about 130 years, though computers made each trade far cheaper. We have read summaries of both, not yet the papers. We found no study in which language models inherit credit that can be sold on, but the search was short.
+Shahidi, Rusak, Manning, Fradkin and Horton, *The Coasean Singularity?* (NBER working paper 34468), ask the question and call the net effect an empirical one. Philippon has argued that the unit cost of financial intermediation stayed near 2% for about 130 years, though computers made each trade far cheaper. We have read summaries of both, and of the two papers on firms, not yet the papers. We found no study in which language models inherit credit that can be sold on, but the search was short.

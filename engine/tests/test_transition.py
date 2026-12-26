@@ -3,8 +3,26 @@
 import pytest
 
 from scripts.swarm.transition.check import average, branch, inherited, measures, verdict
+from scripts.swarm.transition.nations import firms, play
 from scripts.swarm.transition.players import DIRECT, NONE, PEOPLE, SPIRAL, TOWER, day, seat
-from scripts.swarm.transition.world import BANK, CHEAP, TODAY, Bundle, Refused, Terms, World, parse
+from scripts.swarm.transition.world import (
+    AGENTS,
+    BANK,
+    CHEAP,
+    EIGHT,
+    HEARD,
+    LAYERS,
+    PAPERS,
+    ROAD,
+    SLOPE,
+    TODAY,
+    WAIT,
+    Bundle,
+    Refused,
+    Terms,
+    World,
+    parse,
+)
 
 
 def fresh(costs=CHEAP):
@@ -24,13 +42,13 @@ def test_a_loan_pays_what_it_says_and_the_rest_is_owed():
     n = w.write("Hale", 10, Terms("2", 1, 1))
     w.move(w.contracts[n], "Hale", "Iris", 10)
     w.seats["Hale"].coin, w.seats["Iris"].coin = 15.0, 35.0  # it owes 20
-    w.coin = sum(s.coin for s in w.seats.values())
+    w.issued["Here"] = sum(s.coin for s in w.seats.values())
     before = w.seats["Iris"].coin
     w.night()
     assert w.seats["Iris"].coin == pytest.approx(before + 15)
     assert w.contracts[n].owed["Iris"] == pytest.approx(5)
     w.seats["Hale"].coin += 8
-    w.coin += 8
+    w.issued["Here"] += 8
     w.night()
     assert w.contracts[n].owed["Iris"] == pytest.approx(0) and w.seats["Hale"].coin == pytest.approx(3)
 
@@ -42,12 +60,12 @@ def test_a_contract_on_a_contract_passes_on_what_comes_in_also_when_it_is_late()
     b = w.write("Iris", 1, Terms(f"10 * paid({a})", 1, 9))
     w.move(w.contracts[b], "Iris", "Jory", 1)
     w.seats["Hale"].coin = 4.0
-    w.coin = sum(s.coin for s in w.seats.values())
+    w.issued["Here"] = sum(s.coin for s in w.seats.values())
     start = w.seats["Jory"].coin
     w.night()
     assert w.seats["Jory"].coin == pytest.approx(start + 4)
     w.seats["Hale"].coin += 6
-    w.coin += 6
+    w.issued["Here"] += 6
     w.night()
     w.night()
     assert w.seats["Jory"].coin == pytest.approx(start + 10)
@@ -149,3 +167,127 @@ def test_the_reading_rules():
     assert verdict({**base, "claims": 1.5, "harvest": 36.0}, base) == "neither"  # there was more to claim
     assert verdict({**base, "take": 0.0, "claims": 0.4}, base) == "withered"
     assert average([{"take": 0.1, "style": "x"}, {"take": 0.3, "style": "x"}]) == {"take": pytest.approx(0.2)}
+
+
+# eight nations
+
+
+def eight(costs=AGENTS):
+    w = World(1, costs, EIGHT)
+    w.offers.clear()
+    return w
+
+
+def test_each_nation_has_its_own_coin_and_a_contract_pays_in_one():
+    w = eight()
+    assert len(w.place) == 8 and len(w.seats) == 48 and len(w.offices) == 8
+    n = w.write("Ada", 10, Terms("1", 1, 1, coin="Brine"))
+    w.move(w.contracts[n], "Ada", "Bella", 10)
+    had = w.seats["Bella"].purse["Brine"], w.seats["Bella"].purse["Arden"]
+    w.night()  # Ada has no coin of Brine, so the court takes coin of Arden at what it goes for
+    assert w.seats["Bella"].purse["Arden"] == pytest.approx(had[1] + 10)
+    assert w.contracts[n].owed["Bella"] == pytest.approx(0)
+    with pytest.raises(Refused):
+        w.write("Ada", 1, Terms("1", 2, 2, coin="Atlantis"))
+
+
+def test_money_is_changed_by_a_deal_and_that_sets_the_rate():
+    w = eight()
+    assert w.change("Arden", "Brine") == pytest.approx(1)
+    n = w.post("Amos", Bundle(coin=1, of="Brine"), Bundle(coin=1.5), times=10)
+    w.take("Alma", n, 4)
+    assert w.seats["Alma"].purse["Brine"] == 4
+    assert w.change("Brine", "Arden") == pytest.approx(1.5) and w.change("Arden", "Brine") == pytest.approx(1 / 1.5)
+    assert w.offers == {} or all(o.kind == "coin" for o in w.offers.values())
+
+
+def test_the_road_takes_its_part_and_strangers_abroad_take_longer():
+    w = eight()
+    assert w.far("Ada", "Bea") == 1 and w.far("Ada", "Hana") == 1 and w.far("Ada", "Edna") == 4
+    w.seats["Edna"].grain = 20.0
+    n = w.post("Edna", Bundle(grain=10), Bundle(coin=1, of="Arden"))
+    had = w.seats["Alma"].grain
+    w.take("Alma", n)
+    assert w.seats["Alma"].grain == pytest.approx(had + 10 * (1 - 4 * ROAD))
+
+
+def test_words_get_cheap_and_matter_does_not():
+    bottom, top = ("hours", "grain"), ("credit", "paper", "coin")
+    for x in top:
+        assert AGENTS.at(x) == pytest.approx(0.01 * SLOPE.at(x))
+    for x in bottom:
+        assert SLOPE.at(x) > AGENTS.at(x) >= LAYERS[x][0] > 0
+    assert min(AGENTS.at(x) for x in bottom) / max(AGENTS.at(x) for x in top) > 10 * min(SLOPE.at(x) for x in bottom) / max(SLOPE.at(x) for x in top)
+
+
+def test_the_employed_come_every_day_without_a_deal_until_they_are_not_paid():
+    w = eight(SLOPE)
+    w.contracts.clear()
+    w.open.clear()
+    work = (1.0, Terms("8", 2, 30, what="hours"), "work")
+    n = w.post("Ada", Bundle(promise=(1.0, Terms("6", 2, 30), "wages")), Bundle(promise=work))
+    w.take("Axel", n)
+    w.night()
+    assert w.staff == {"Ada": ["Axel"]}
+    assert w.seats["Ada"].hours == pytest.approx(10 * (0.7 + 0.3 * min(1, w.seats["Ada"].memo["ate"] / 2)) + w.today["hours of the employed"] - SLOPE.direct)
+    assert w.today["hours of the employed"] == pytest.approx(8, rel=0.31)
+    assert sum(v for k, v in w.today.items() if k == "hours on deals") <= 1.01  # collecting the wages, nothing else
+    w.seats["Ada"].purse.clear()
+    w.issued = {k: sum(s.purse[k] for s in w.all.values()) for k in w.place}
+    w.night()
+    assert w.staff == {}  # wages are late, so nobody comes
+
+
+def test_a_governor_makes_its_own_coin_and_no_other():
+    w = eight()
+    w.decree("Arden", 0.05, 100, 0, "Prices should not rise.", "A first try.")
+    w.window()
+    loan = next(o for o in w.offers.values() if o.to == ("Amos",) and o.give.coin)
+    out = -w.offices["Arden"].seat.purse["Arden"]
+    w.take("Amos", loan.n, 4)
+    assert -w.offices["Arden"].seat.purse["Arden"] == pytest.approx(out + 20)
+    owed = next(c for c in w.live() if c.by == "Amos" and c.note == "from the window")
+    assert w.worth(owed.n) == pytest.approx(1.05)
+    w.audit()
+    w.all["the governor of Arden"].purse["Brine"] = -1.0
+    w.issued["Brine"] -= 1
+    with pytest.raises(RuntimeError):
+        w.audit()
+
+
+def test_who_has_much_is_heard_and_the_small_are_heard_together():
+    w = eight()
+    w.seats["Axel"].grain += 20
+    share = w.shares("Arden")
+    assert sum(share.values()) == pytest.approx(1)
+    small = sorted((n for n in w.of("Arden") if 0 < share[n] < HEARD), key=share.get)
+    n = w.letter(small[0], "Arden", "Lend more.", 0.0)
+    assert w.hearing("Arden") == []
+    for x in small[1:]:
+        w.sign(x, n)
+    heard = w.hearing("Arden")
+    assert [x["n"] for x, _ in heard] == [n] and heard[0][1] >= HEARD
+    w.decree("Arden", 0.0, 100, 0)
+    assert w.offices["Arden"].past[-1]["heard"] == [n]
+
+
+def test_moving_takes_papers_and_a_wait_and_land_stays():
+    w = eight()
+    with pytest.raises(Refused):
+        w.leave("Ada", "Brine")
+    w.leave("Axel", "Brine")
+    for _ in range(WAIT - 1):
+        w.night()
+        assert w.today["hours on papers"] == PAPERS
+    assert w.seats["Axel"].nation == "Arden"
+    w.night()
+    assert w.seats["Axel"].nation == "Brine" and w.seats["Axel"].purse["Arden"] > 0  # its old coin comes along
+    w.audit()
+
+
+def test_eight_nations_keep_their_books_and_firms_go_when_matter_is_cheap_too():
+    end = {k: play((1, *k, "steady", False)) for k in (("people", "today"), ("kept", "agents"), ("direct", "matter too"))}
+    base = end["people", "today"]
+    assert base["bottom"] > 3 * base["top"] > 0  # dear towards matter
+    assert firms(end["kept", "agents"], base) != "dissolve"
+    assert firms(end["direct", "matter too"], base) == "dissolve"
