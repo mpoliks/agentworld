@@ -16,7 +16,7 @@ The story begins in a world like ours. Dealing is dear, and so work is done insi
 | **Firms dissolve** | Coasean singularity | Lift without firms |
 | **Firms persist** | Better tools, same economy | Firms below, lift above |
 
-Cheaper dealing alone does not settle the first question. Coase already noted that an invention can make directing cheaper too, and then firms grow. What counts is which of the two falls faster. Two recent papers take opposite sides: [one](https://arxiv.org/html/2602.21401v1) expects firms to shrink, [the other](https://arxiv.org/pdf/2509.01063) that they may grow. So here the two costs are set apart.
+Cheaper dealing alone does not settle the first question. Coase already noted that an invention can make directing cheaper too, and then firms grow. What counts is which of the two falls faster, so here the two costs are set apart. The papers we have read since leave the answer open too, and [what they add](#what-the-reading-changes) is not built yet.
 
 ## The world on its first day
 
@@ -112,6 +112,28 @@ Eight histories for each version, sixty days. [Every history](../../outputs/tran
 
 There is no fourth test to rescue the third.
 
+## What the reading changes
+
+*Read on 26 December 2026, after the check above and before any model has played. Nothing in this section is built, and the rules for reading a run are unchanged so far.*
+
+An earlier version of this plan said that two papers take opposite sides on firms. That was from summaries, and it was wrong. Both are conditional:
+
+- **[Klein and Wieczorek](https://arxiv.org/abs/2602.21401)** say that AI makes dealing and directing cheaper at once, and that how fast knowledge goes stale decides between them. Fast fields break up into small specialists. Stable or capital-heavy ones may consolidate.
+- **[Hadfield and Koh](https://arxiv.org/abs/2509.01063)** mostly ask questions. They note that what keeps human firms from growing without bound seems not to hold for AI, and cite a model in which many specialised firms turn suddenly into a few large ones.
+- **[Krier](https://arxiv.org/abs/2612.04545)** says the same two costs both fall, and expects neither one giant firm nor none: local knowledge, checking, conflicting interests and liability keep them apart. The paper leaves how far this goes as an open empirical question.
+
+| What they say | What this world lacks | What we would change |
+|---|---|---|
+| A few very large firms are a real possibility | Only farms employ, and land cannot be sold | Let anybody employ, and let land be sold and let |
+| A firm can lose its people without dissolving. In [*The Superdark Factory*](https://doi.org/10.1162/ANTI.AW01) (Alonso Trillo, Poliks and others) it comes to set its own goals, and rivals must follow. Krier's [company of agents](https://www.aipolicyperspectives.com/p/an-agents-economy) keeps a person at the top, and the 2026 paper expects that cutting AI research off from its human clients would bring drift and no real advantage | Every seat has a household, and nobody can hand over a firm | Let an owner hand a firm to an agent, for a time or for good. Read a third way for firms to end: **closed**, with nobody inside |
+| The cost of a deal does not fall to nothing where much is at stake. Somebody must stand for the loss, and that grows with the sum (Klein and Wieczorek) | Words take the same time whatever the sum | A version in which a deal also costs a share of what could be lost |
+| Below is slow and above is fast (*The Superdark Factory*) | Everybody has two turns a day, so paper is cheaper than grain but no quicker | Record how often each layer changes hands, and give a version more turns for paper |
+| Whoever governs must be slower than what is governed, or corrects swings that have not finished (*The Superdark Factory*) | Governors decide every ten days, which is also the length of a harvest | Vary how often they decide |
+| Those with little at stake can band together at once and match the rich ([Krier](https://blog.cosmos-institute.org/p/coasean-bargaining-at-scale)) | Nothing: small seats can already sign one letter | Count whether they do |
+| Models have no settled preferences, and wording can move them more than stakes do ([Krier](https://arxiv.org/abs/2612.04545)) | We have not tested it here | Before the trial, put the same evening in other words, and then with other prices. If words move choices more than prices do, we stop |
+
+**On lift, the reading supports the slope but not what climbs it.** Krier's essay on bargaining is about prices for smoke, noise and views, and says next to nothing about credit. A later paper on [markets for scientific discovery](https://arxiv.org/abs/2609.31562), with Krier among the authors, has the slope exactly: ideas become almost free while testing them stays dear. Its remedy is to turn ideas into options, certificates and shares that investors trade. Our inference, not theirs: the Coasean road may lead *through* lift, because every harm or idea that gets a price is also a new claim that can be sold on.
+
 ## What it cannot show
 
 It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Only farms employ anybody, and land cannot be sold, so firms can shrink here but have little room to grow. There is one good, so nations trade grain for coin and claims and not for each other's goods. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
@@ -144,4 +166,4 @@ One village of twelve seats, with no firms, no nations and one cost for every ki
 
 ## Others at work on this
 
-Shahidi, Rusak, Manning, Fradkin and Horton, *The Coasean Singularity?* (NBER working paper 34468), ask the question and call the net effect an empirical one. Philippon has argued that the unit cost of financial intermediation stayed near 2% for about 130 years, though computers made each trade far cheaper. We have read summaries of both, and of the two papers on firms, not yet the papers. We found no study in which language models inherit credit that can be sold on, but the search was short.
+Shahidi, Rusak, Manning, Fradkin and Horton, *The Coasean Singularity?* (NBER working paper 34468), ask the question and call the net effect an empirical one. Philippon has argued that the unit cost of financial intermediation stayed near 2% for about 130 years, though computers made each trade far cheaper. We have read only summaries of these two. We found no study in which language models inherit credit that can be sold on, but the search was short.
