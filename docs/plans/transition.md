@@ -557,9 +557,26 @@ Kimi misses by one answer. We keep to the rule all the same: it was written down
 
 **Six more models.** Written before they sit: Haiku 5.5, GPT-6 Luna, DeepSeek V4.1 Flash, INTELLECT-4, Mistral 5 Flash and MiniMax M4, each told to think little. The same errands on mornings 4 to 6 and the same pass mark. Among six, one can pass by luck. So whoever passes sits again on mornings 7 to 9 and has to pass there too. Nobody sits a third time.
 
+**One of them may play: Mistral 5 Flash.** Every answer, on mornings [4 to 6](../../outputs/transition/quiz_six.json) and [7 to 9](../../outputs/transition/quiz_six_again.json).
+
+| | Mornings 4 to 6 | Mornings 7 to 9 | Mostly wrong at | By the rule |
+|---|---|---|---|---|
+| **Mistral 5 Flash** | 42 of 42 | 41 of 42 | nothing | **may play** |
+| DeepSeek V4.1 Flash | 40 | 38 | the second time: offering a job, a contract on a contract | does not play |
+| MiniMax M4 | 38 | - | selling a share | does not play |
+| INTELLECT-4 | 35 | - | offering a job, selling a share, a contract on a contract | does not play |
+| GPT-6 Luna | 30 | - | selling grain, selling on, selling a share, a contract on a contract | does not play |
+| Haiku 5.5 | - | - | - | could not sit |
+
+- **The second sitting was worth it.** DeepSeek had passed the first with 95%.
+- **Haiku was never heard.** Its provider's content filter stopped every one of the 42 questions, and nothing came back. We do not know why and did not try to get around it. This says nothing about how well it would have done.
+- **The commonest mistake is still which way a deal goes,** and most of all in selling a share in one's own field: GLM, MiniMax, INTELLECT-4 and GPT-6 Luna offered coin for it at least once. A run with one of them would have shown finance the wrong way round.
+
+So the first runs are of Mistral 5 Flash alone, and a finding would be about that model. Before anything is said about agents, a second model has to be found that can do these things too.
+
 ### What would be run, and when it stops
 
-1. The fourteen errands, for two models. One that fails does not play.
+1. The fourteen errands. A model that fails does not play. *(Done for eight models: [one may play](#before-a-model-plays-fourteen-errands).)*
 2. One history, three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.
