@@ -542,6 +542,19 @@ If the last errand is not counted against them, they have 83% and 76%, and still
 - **One mark is changed.** Putting all hours by hand into one's only field counts as right, if the field and the household have the same on the next morning as if nothing had been done. They do.
 - Three new mornings (4 to 6), the same two models, and the same pass mark: nine in ten, and each errand two times out of three. **There will be no third form.** Whoever fails now does not play, and we look for other models.
 
+**The second sitting: much better, and still neither plays.** [Every answer](../../outputs/transition/quiz_second.json).
+
+| | First | Second | What it still gets wrong more often than right | By the rule |
+|---|---|---|---|---|
+| Kimi K3.2 Flash | 76% | 93% | buying grain (1 of 3) | does not play |
+| GLM 5.3 | 69% | 88% | selling a share in a field (1 of 3) | does not play |
+
+- **The form was part of it.** No job was offered the wrong way round any more, and all but one of the contracts on contracts were right. With the mark for hours in the field as it was before, they would have 86% and 83%, so most of the gain is not from that.
+- **Not all of it.** Kimi still took an offer that pays coin for grain for the cheapest grain, and once bought its third grain dearer than it had to. GLM offered 6 coin for a share in its own field, twice, where it meant to get them. Each once sold ten units for the price of one.
+- **Saying what one means helps.** Two deals the wrong way round were stopped because what the model said it wanted was not what the offer gave. In the first sitting such a deal went through.
+
+Kimi misses by one answer. We keep to the rule all the same: it was written down so that a near miss would not be argued away. Next come other models, with this form, these rules and mornings that they have not seen.
+
 ### What would be run, and when it stops
 
 1. The fourteen errands, for two models. One that fails does not play.
