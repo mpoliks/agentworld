@@ -15,6 +15,7 @@ from dataclasses import dataclass, replace
 
 THINK, READ = 0.04, 0.008  # grain that a thousand tokens burn, written and read. An ordinary turn comes to LOOK, and a day of two to a fifteenth of what a household eats
 LOOK = 0.07
+DEAL = 0.0077  # and each deal that is tried or offered: 74, 191 and 274 tokens more for the three models that were asked on 26 December. This is the one in the middle
 KEEP = 0.002  # a night, for each full page of a notebook
 FADE = 0.2  # of the pages that are not paid for: erased in a night, those written on longest ago first
 TANK = 1.5  # what an agent begins with: about ten days
@@ -35,6 +36,7 @@ class Mind:
     fee: float | None = None  # coin every ten days for a copy of it; None is that it does not let itself be copied
     used: float = 0.0  # burnt today, and the day before
     last: float = 0.0
+    turned: float | None = None  # what its last turn burned
     model: str | None = None  # what it runs on, where models are asked
     owes: int | None = None  # the contract by which its people pay for it
 
@@ -83,7 +85,9 @@ class Minds:
 
     def turn(self, who, read, wrote):
         """What a turn of a model burns, after it has answered: by the tokens."""
+        used = self.seats[who].mind.used
         self.burn(who, (READ * read + THINK * wrote) / 1000)
+        self.seats[who].mind.turned = self.seats[who].mind.used - used
         self.seats[who].mind.asked = True
 
     def fuel(self, who, whose, grain):

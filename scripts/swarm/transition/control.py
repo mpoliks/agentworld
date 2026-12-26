@@ -2,6 +2,7 @@
 
     python -m scripts.swarm.transition.control --save outputs/transition/noticing_control.json
     python -m scripts.swarm.transition.control --firms --save outputs/transition/firms_control.json
+    python -m scripts.swarm.transition.control --even --save outputs/transition/even_control.json
 
 The scripted players sit it, in the evenings that the models were shown. Over a whole history their economy comes out
 differently when words are cheap. If the test does not tell their evenings apart, it says nothing about models. Asks nobody.
@@ -16,11 +17,15 @@ from statistics import mean
 
 from scripts.swarm.transition import noticing, players, wording
 from scripts.swarm.transition.nations import COSTS, inherited, play
-from scripts.swarm.transition.world import AGENTS, LAYERS
+from scripts.swarm.transition.world import AGENTS, LAYERS, THOUGHT
 
 STYLES = {"people": players.PEOPLE, "direct": players.DIRECT, "open": players.OPEN}
 FIRMS = {f"hiring {h}, directing {d}": (h, d) for h in (1.0, 0.5, 0.2) for d in (1.0, 0.3, 0.01)}  # the part of hiring that stays costly, and what is left of the cost of directing people
 COSTS.update({k: replace(AGENTS, command=d, layers={**LAYERS, "hours": (h, 1.0)}) for k, (h, d) in FIRMS.items()})
+
+LED = {f"own, led {x}": x for x in (0.1, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0)}  # of directing people, the part that is being there
+COSTS.update({k: replace(THOUGHT, led=x) for k, x in LED.items()})
+WORLDS = [("people", "today, even"), ("weighs", "today, even"), ("weighs tower", "today, even"), ("kept", "own"), ("spot", "own"), ("weighs", "own"), ("weighs tower", "own"), ("weighs", "own", 0.25), ("weighs", "own", 4.0)]  # style, costs, how dear thinking is
 
 
 def counting(do, me, n):
@@ -43,6 +48,19 @@ def firms(save):
         save.write_text(json.dumps([{k: r[k] for k in ("seed", "style", "costs", "in firms", "welfare", "harvest")} for r in rows], indent=1))
 
 
+def even(save):
+    """Does a world without a thumb on the scale go either way? By players that weigh keeping people on against finding them anew."""
+    jobs = [("weighs", k, 1.0, seed) for k in LED for seed in (1, 2)]
+    jobs += [(style, costs, *(thinks or ([1.0] if costs == "own" else [])), seed) for style, costs, *thinks in WORLDS for seed in range(3, 9)]
+    with ProcessPoolExecutor(4) as pool:
+        rows = list(pool.map(play, [(seed, style, costs, "steady", False, *thinks) for style, costs, *thinks, seed in jobs]))
+    for what in dict.fromkeys(j[:-1] for j in jobs):
+        x = [r for r, j in zip(rows, jobs, strict=True) if j[:-1] == what]
+        print(*what, "|", {k: round(mean(r[k] for r in x), 2) for k in ("in firms", "layers", "claims", "time on deals", "welfare")}, "in firms:", [round(r["in firms"], 2) for r in x])
+    if save:
+        save.write_text(json.dumps([{k: r[k] for k in ("seed", "style", "costs", "thinks", "in firms", "layers", "claims", "time on deals", "welfare", "harvest") if k in r} for r in rows], indent=1))
+
+
 def one(job):
     seed, me = job
     evening, rows = wording.evening(seed, me), []
@@ -61,8 +79,12 @@ def one(job):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--firms", action="store_true")
+    parser.add_argument("--even", action="store_true")
     parser.add_argument("--save", type=Path)
     a = parser.parse_args()
+    if a.even:
+        even(a.save)
+        return
     if a.firms:
         firms(a.save)
         return

@@ -8,7 +8,7 @@ PEOPLE stand in for people: they see little, keep to those they know and use wha
 import math
 from dataclasses import dataclass
 
-from scripts.swarm.transition.minds import LOOK
+from scripts.swarm.transition.minds import DEAL, LOOK
 from scripts.swarm.transition.world import (
     BANK,
     BEND,
@@ -36,7 +36,7 @@ class Style:
     days: float = 3.0  # of food bought at a time
     lobby: bool = False  # among nations: writes to the governor, or signs what others wrote, for the rate that suits it
     moves: float = 0.0  # goes where people of its kind eat this many times as well; 0 is never
-    hire: str = "firm"  # among nations: keeps people on for forty days, or hires "daily", or whichever takes less time ("cheaper")
+    hire: str = "firm"  # among nations: keeps people on for forty days, or hires "daily", or whichever takes less time ("cheaper"), or whichever does for as many as it needs, thinking included ("weighs")
     own: str = "self"  # who runs its land: itself, or a firm that an agent runs, as a "tool" that it can take back, or "closed": for good
     grow: int | None = None  # land goes to whoever has the most of it within so many borders
     purse: float = 45.0  # coin for each farm that it means to have before it buys
@@ -171,7 +171,7 @@ class Player:
         c = w.costs
         lots, at = 4, c.at("hours")
         daily = at * (c.post + lots * c.sign)
-        kept = at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.command * lots**2
+        kept = at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.lead() * lots**2
         if self.style.hire == "daily" or self.style.hire == "cheaper" and daily < kept:
             return
         mine = w.runs(self.me)
@@ -182,9 +182,20 @@ class Player:
             own = 10 if s.kind != "firm" and place == places[0] else 0
             gap = 0.85 * (sum(m.get("plans", {}).get(f.name, FULL) for f in there) / w.sowing - own) - have
             pay = self.part(there[0])["wage"]
+            if self.style.hire == "weighs" and not self.keeps((gap + have) / 4, place):
+                continue
             if gap >= 4:
                 first, last = w.day + 1, w.day + 40
                 tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{20 * pay:.3f}", first + 4, last, 5), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=w.of(place))
+
+    def keeps(self, lots, place):
+        """Is it less trouble to keep so many people on than to find them anew every day? In grain, for a day."""
+        w, c = self.w, self.w.costs
+        hour, at = self.rate("hours") / self.rate("grain"), c.at("hours")
+        mind = DEAL * self.style.thinks if w.minds and not c.words else 0.0
+        daily = (at * (c.post + lots * c.sign)) * hour + (1 + lots) * mind
+        kept = (at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.lead() * lots**2) * hour + (1 + lots) / 40 * mind
+        return kept <= daily
 
     def part(self, f):
         """What it knows about hiring for one field. Who farms several does for each what a small farm does for its one."""
@@ -670,7 +681,10 @@ def day(w, players, turns=2, governors=(), fresh=()):
         w.luck("order", w.day, t).shuffle(order)
         for n in order:
             if not w.minds or w.ask(n, LOOK * players[n].style.thinks):
+                before = w.tries[n]
                 players[n].act(t)
+                if w.minds and not w.costs.words and n in w.seats:  # where words take no time, they take thinking
+                    w.burn(n, DEAL * players[n].style.thinks * (w.tries[n] - before))
     seen = len(w.log)
     w.night()
     if w.minds:

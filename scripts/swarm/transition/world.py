@@ -105,6 +105,7 @@ class Costs:
     layers: dict | None = None  # None: every kind of deal takes the same
     words: float = 1.0  # what is left of the part in words
     command: float = 1.0  # and of directing people
+    led: float = 0.0  # but this part of directing people is being there, and stays
     stake: float = 0.0  # of the coin that is given for a promise: somebody has to stand for what could be lost, and that is worth more the more it is
 
     def times(self, x):
@@ -116,6 +117,10 @@ class Costs:
         matter, words = self.layers[layer]
         return matter + words * self.words
 
+    def lead(self):
+        """What is left of directing people."""
+        return self.led + (1 - self.led) * self.command
+
     def talk(self, layer):
         """The part of it that is only words."""
         return 1.0 if self.layers is None or layer is None else 1 - self.layers[layer][0] / (self.at(layer) or 1.0)
@@ -125,6 +130,10 @@ TODAY = Costs()
 CHEAP = TODAY.times(0.01)  # every kind of deal, matter too
 SLOPE = replace(TODAY, layers=LAYERS)  # today, dearer towards the bottom
 AGENTS = replace(SLOPE, words=0.01, command=0.01)  # words cost almost nothing, whether they are said to a stranger or to one's own people
+# No thumb on the scale: what an agent spends on words is not a number of ours but what its thinking burns, and in hours they take nothing. What stays is being there.
+# For people both come to what they do in SLOPE. For agents it is about even whether a farm keeps five people on or finds them anew every day (control.py --even).
+EVEN = replace(TODAY, layers={**LAYERS, "hours": (0.5, 1.5)}, led=0.4)
+THOUGHT = replace(EVEN, words=0.0, command=0.0)
 COVERED = replace(AGENTS, stake=0.02)  # and yet somebody must stand for the loss
 
 
@@ -378,6 +387,7 @@ class World(Minds, Goods):
         self.common = Counter()  # kinds of contract, and by how many hands they were written
         self.first_kinds = set()
         self.trades = defaultdict(list)  # ("grain" or "hours", whose coin): (day, coin, quantity)
+        self.tries = Counter()  # deals tried and offers made, by whom
         self.today = defaultdict(float)
         self.harvests, self.sold, self.from_land = Counter(), Counter(), Counter()
         self.worths, self.rates = {}, {}
@@ -642,6 +652,7 @@ class World(Minds, Goods):
         return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to)]
 
     def post(self, by, give, want, times=1, to=None, days=1, note=""):
+        self.tries[by] += 1
         if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.stuff, give.things, give.pages, give.reading)) and not note:
             raise Refused("an offer gives something")
         for b in (give, want):
@@ -706,6 +717,7 @@ class World(Minds, Goods):
         return sum(1 for (pair, b), d in self.met.items() if b == business and who in pair and self.day - d <= KNOWN)
 
     def take(self, who, n, times=1):
+        self.tries[who] += 1
         o = self.offers.get(n)
         if not o or o.by == who or o.to and who not in o.to:
             raise Refused(f"offer {n} is not open to you")
@@ -1345,8 +1357,8 @@ class World(Minds, Goods):
                     c.late = c.late or self.day
             hands = len(self.staff[h])
             boss = self.seats[h]
-            on = min(boss.hours + boss.voice, self.costs.direct * self.costs.command * hands**2)
-            said = min(boss.voice, on)
+            on = min(boss.hours + boss.voice, self.costs.direct * self.costs.lead() * hands**2)
+            said = min(boss.voice, on * (1 - self.costs.led / (self.costs.lead() or 1.0)))
             boss.voice -= said
             boss.hours -= on - said
             self.today["hours directing"] += on

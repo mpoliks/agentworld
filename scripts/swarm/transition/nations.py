@@ -19,7 +19,7 @@ from statistics import mean, stdev
 from scripts.swarm.transition import check
 from scripts.swarm.transition.check import average, verdict
 from scripts.swarm.transition.players import DIRECT, PEOPLE, TOWER, Governor, day, seat
-from scripts.swarm.transition.world import AGENTS, COVERED, EIGHT, SLOPE, World
+from scripts.swarm.transition.world import AGENTS, COVERED, EIGHT, EVEN, SLOPE, THOUGHT, World
 
 PAST, LENGTH = 40, 60
 COSTS = {
@@ -29,9 +29,11 @@ COSTS = {
     "half covered": replace(COVERED, stake=0.01),
     "deals only": replace(AGENTS, command=1.0),  # words to strangers only
     "directing only": replace(SLOPE, command=0.01),
+    "today, even": EVEN,  # the same for people as "today"
+    "own": THOUGHT,  # agents pay for words with what they think
     "matter too": replace(AGENTS.times(0.01), direct=AGENTS.direct, command=1.0),  # as if work could be seen and handed over like a letter, and directing people stays as it is
 }
-STYLES = {**check.STYLES, "spot": replace(DIRECT, hire="daily"), "kept": replace(DIRECT, hire="firm"), "spot tower": replace(TOWER, hire="daily"),
+STYLES = {**check.STYLES, "spot": replace(DIRECT, hire="daily"), "kept": replace(DIRECT, hire="firm"), "spot tower": replace(TOWER, hire="daily"), "weighs": replace(DIRECT, hire="weighs"), "weighs tower": replace(TOWER, hire="weighs"),
           "tool": replace(DIRECT, hire="firm", own="tool"), "closed": replace(DIRECT, hire="firm", own="closed"),
           "giant": replace(DIRECT, hire="firm", grow=2), "closed giant": replace(DIRECT, hire="firm", own="closed", grow=2)}  # fmt: skip
 THINKS = [(*c, "steady", False, x) for x in (1.0, 4.0) for c in (("kept", "agents"), ("spot", "agents"), ("tower", "agents"), ("spot tower", "agents"), ("closed giant", "agents"), ("mixed", "today"), ("mixed", "agents"))]

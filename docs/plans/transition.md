@@ -301,6 +301,33 @@ The players that hire in whichever way takes less time weigh two things: finding
 
 For models these numbers are a thumb on the scale. Before any main run, what agents spend on talking and on directing should be what they really spend, in thinking, and not a number of ours; and what stays physical should be set where the scripted players are about even. Then whichever way a world goes is the doing of those who live in it.
 
+## Costs that nobody typed in
+
+*Built on 26 December 2026, before any model has played a day. Scripted players only (`control.py --even`, `outputs/transition/even_control.json`).*
+
+**For people nothing changes.** Every kind of deal takes the hours that it did, and so does directing people.
+
+**For agents words take no hours at all.** Finding, haggling, checking, writing and telling people what to do cost what they burn: what is read and written, thinking included, comes out of the agent's own tank. A model pays for what it really used, and is told after each turn how much that was. Scripted agents burn 0.0077 grain for every deal that they try. That is measured: in the answers that we have, one more deal came with 74, 191 and 274 more tokens for the three models, and this is the middle one.
+
+**What stays in hours is being there:** a quarter of what hiring takes today, and 40% of what directing people takes. These two are still ours. The second was chosen so that players who weigh the two come out about half way between keeping everybody on and hiring everybody by the day:
+
+| Scripted players, six histories each | Hired work done by people who are kept on |
+|---|---|
+| People, today's costs | 75% |
+| Agents that keep people on, whatever it costs | 66% |
+| **Agents that weigh it** | **46%** |
+| Agents that hire by the day, whatever it costs | 24% |
+
+**What decides now is the price of thinking.** With thinking at a quarter of its price, those that weigh it do 33% of hired work with people who are kept on; at four times its price, 68%. So the old question comes back in a form that fits agents: *firms last where thinking is dear, and dissolve where it is cheap.* For scripts that follows from their rule. Whether models do anything of the kind is what a run would show.
+
+Finance behaves as before. Among players that write paper on paper it stacks 2.6 deep once agents pay for their own words, against 1.5 at people's costs. Among all others it stays at one layer.
+
+**Three yardsticks for a world of models:** 66%, 46% and 24%. And three things to keep in mind:
+
+- The price of thinking in grain is ours too. Against wages it is thousands of times dearer than it is in life, so that it matters at all in a small world. A finding about firms has to be shown at more than one price.
+- The same players at people's costs come to 52%. So most of the way from 75% to 46% is a different way of deciding, and not cheap words.
+- The older results above keep the older costs, and still replay to the last digit.
+
 ## Words against prices: the first three models
 
 26 December 2026. [Every answer](../../outputs/transition/wording.json): twelve seats in the nations with the best and the poorest land, four ways, four times each, 576 answers, of which 46 could not be read. An evening is described by the kinds of business that somebody goes for. The number is how far two sets of evenings lie apart, from 0 (the same things as often) to 1 (nothing in common).

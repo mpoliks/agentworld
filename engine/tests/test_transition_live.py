@@ -7,7 +7,9 @@ import pytest
 
 from engine.tests.test_firms_hosted import serving
 from scripts.swarm.firms import hosted
-from scripts.swarm.transition import live, noticing, wording
+from scripts.swarm.transition import live, noticing, players, seats, wording, world
+from scripts.swarm.transition.minds import DEAL, THINK
+from scripts.swarm.transition.world import EVEN, SLOPE, THOUGHT, Bundle
 
 HOST = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
 
@@ -51,7 +53,7 @@ def test_days_go_by_and_a_stopped_run_asks_nothing_twice(tmp_path):
     ada = x.w.seats["Ada"]
     assert ada.mind.last > 0 and ada.mind.fuel < 1.5 - 4 * 0.05 and "another\nanother" in ada.book["Days"]["text"]
     rows = [json.loads(r) for r in (tmp_path / "turns.jsonl").read_text().splitlines()]
-    assert {"day", "seat", "agent", "model", "think", "acts", "came", "wrote"} <= set(rows[0]) and "said. It took you" in rows[0]["came"][2]
+    assert {"day", "seat", "agent", "model", "think", "acts", "came", "wrote"} <= set(rows[0]) and rows[0]["came"][2] == "say good day: said"
     later = [s[0]["messages"][1]["content"] for s in seen[60:96]]
     assert all("note Days: written down" in t for t in later)  # they are told what came of the last
 
@@ -107,3 +109,30 @@ def test_the_short_test_is_played_in_the_world_as_it_would_be(tmp_path):
     asked = seen[0][0]["messages"]
     assert "WHAT YOU ARE" in asked[0]["content"] and "THINGS" in asked[0]["content"] and "Your tank holds" in asked[1]["content"]
     assert not evenings["Alma"].minds
+
+
+def test_words_cost_an_agent_its_thinking_and_no_hours():
+    for layer in world.LAYERS:  # for people nothing has changed
+        assert EVEN.at(layer) == pytest.approx(SLOPE.at(layer))
+    assert EVEN.lead() == SLOPE.lead() == 1 and THOUGHT.lead() == pytest.approx(0.4)
+    assert THOUGHT.at("credit") == THOUGHT.at("paper") == THOUGHT.at("coin") == 0 and THOUGHT.at("hours") == 0.5 and THOUGHT.at("grain") == 0.5
+    w = live.Live(dict.fromkeys("a")).w
+    before = w.seats["Alma"].hours
+    assert seats.did(w, "Alma", act("say", to="Ada", text="good day")) == "said"
+    n = w.post("Amos", Bundle(coin=1.0), Bundle(coin=1.0, of="Brine"), 5)
+    w.seats["Alma"].purse["Brine"] = 9.0
+    assert "time" not in seats.did(w, "Alma", act("take", on=str(getattr(n, "n", n)), units=2)) or w.seats["Alma"].hours == before
+    assert w.seats["Alma"].hours == before
+    w.turn("Alma", 4000, 1300)
+    assert "Your last turn burned 0.084." in seats.view(w, "Alma", "lived") and 0.084 == pytest.approx(4 * 0.008 + 1.3 * THINK)
+
+
+def test_the_dearer_thinking_is_the_sooner_a_farm_keeps_people_on():
+    w = live.Live(dict.fromkeys("a")).w
+    farm = {x: players.Player(w, "Ada", players.Style(hire="weighs", thinks=x)) for x in (0.0, 1.0, 20.0)}
+    most = {x: max(n for n in range(1, 60) if p.keeps(n, "Arden")) for x, p in farm.items()}
+    assert most[0.0] <= most[1.0] < most[20.0] and 2 <= most[1.0] <= 12
+    fuel, tries = w.tank("Ada"), w.tries["Ada"]
+    crew = players.seat(w, players.Style(hire="weighs"))
+    players.day(w, crew, turns=1)
+    assert w.tries["Ada"] > tries and w.seats["Ada"].mind.last >= 0.07 + DEAL * (w.tries["Ada"] - tries) - 1e-6 and fuel > 0

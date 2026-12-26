@@ -504,6 +504,8 @@ def past(w, me, L):
 
 def span(hours):
     """A stretch of time as people say it."""
+    if hours <= 0:
+        return "no time"
     n, unit = (hours, "hour") if hours >= 0.995 else (hours * 60, "minute") if hours * 60 >= 0.995 else (hours * 3600, "second")
     n = f"{n:.1f}".rstrip("0").rstrip(".") if unit == "hour" else f"{n:.0f}"
     return f"{n} {unit}" + ("" if n == "1" else "s")
@@ -553,7 +555,7 @@ def view(w, me, words="plain", news=()):
         for k, v in LAYER.items():
             at = c.at(k)
             out["costs"].append(L["cost"].format(layer=v, post=short(c.post * at), sign=short(c.sign * at), meet=short(c.meet * at), draft=short(c.draft * at), known=KNOWN, abroad=ABROAD))
-        out["costs"].append(L["collect"].format(collect=short(c.collect * c.at("credit")), direct=short(c.direct * c.command)))
+        out["costs"].append(L["collect"].format(collect=short(c.collect * c.at("credit")), direct=short(c.direct * c.lead())))
         out["costs"].append(L["say"].format(say=short(c.say * c.words), look=short(c.look * c.words)))
         if c.stake:
             out["costs"].append(L["stake"].format(stake=c.stake))
@@ -569,6 +571,8 @@ def view(w, me, words="plain", news=()):
     if w.minds:
         m, away = s.mind, [f"{n} ({days_(x.mind.missed)})" for n, x in w.seats.items() if x.mind.missed and n != me and (x.nation == home or any(w.knows(me, n, k) for k in LAYER_KINDS))]
         out["you"].append(f"Your tank holds {short(w.tank(me))} grain. Yesterday you burned {short(m.last)}." if s.kind != "firm" else f"Yesterday you burned {short(m.last)} grain.")
+        if m.turned is not None:
+            out["you"].append(f"Your last turn burned {m.turned:.3f}.")
         if m.missed:
             out["you"].append(f"You have not been asked for {days_(m.missed)}, because there was too little to pay for it.")
         if m.fee is not None:

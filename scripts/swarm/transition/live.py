@@ -58,7 +58,7 @@ def acts(reply):
 
 
 class Live:
-    def __init__(self, askers, seed=1, costs="agents", school="steady", words="lived", keep=None):
+    def __init__(self, askers, seed=1, costs="own", school="steady", words="lived", keep=None):
         self.askers, self.words, self.keep = askers, words, keep
         self.w = w = copy.deepcopy(inherited(seed))
         w.costs = COSTS[costs]
@@ -158,7 +158,7 @@ def main():
     parser.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     parser.add_argument("--days", type=int, default=5)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--costs", choices=list(COSTS), default="agents")
+    parser.add_argument("--costs", choices=list(COSTS), default="own")
     parser.add_argument("--name", default="trial")
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--dry", action="store_true")
