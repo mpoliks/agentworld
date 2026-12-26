@@ -184,6 +184,60 @@ def test_without_the_rulebook_they_are_told_what_they_lived_through_and_no_more(
         assert "None" not in seats.view(ada, me, "lived") and me in seats.rules(ada, me, "lived")
 
 
+def test_a_notebook_lasts_and_old_pages_have_to_be_looked_up():
+    w = World(1, SLOPE, EIGHT)
+
+    def do(who, **a):
+        return seats.did(w, who, a)
+
+    assert do("Ada", do="note", on="Harvests", text="Day 9: 270 hours, 141 grain.") == "written down"
+    assert do("Ada", do="remember", text="Look at Harvests.") == "done"
+    for _ in range(30):
+        w.night()
+    assert do("Ada", do="note", on="harvests", text="Day 19: 352 hours, 146 grain.") == "written down"
+    for t in ("Who pays", "Coin"):
+        do("Ada", do="note", on=t, text=f"about {t}")
+    for words in ("plain", "other", "lived"):
+        seen = seats.view(w, "Ada", words)
+        assert "Look at Harvests." in seen and '"Harvests"' in seen and "about Coin" in seen and "270 hours, 141" not in seen  # only the title of the oldest
+        assert "about Coin" not in seats.view(w, "Abel", words)
+    assert do("Ada", do="open", on="harvests; Coin") == "you will see it when you next look. It took you 0.2 hours"
+    seen = seats.view(w, "Ada", "lived")
+    assert "270 hours, 141 grain.\nDay 19: 352 hours" in seen and seen.count("about Coin") == 1
+    w.night()
+    assert "270 hours, 141" in seats.view(w, "Ada")
+    w.night()
+    assert "270 hours, 141" not in seats.view(w, "Ada") and '"Harvests" (day 31)' in seats.view(w, "Ada")
+    assert do("Ada", do="open", on="Nothing").startswith("refused") and do("Ada", do="open", on="").startswith("refused")
+    assert do("Ada", do="note", on="Harvests", text="x" * 1500).startswith("refused") and "141" in w.seats["Ada"].book["Harvests"]["text"]
+    assert "only the first 1500" in do("Ada", do="remember", text="x" * 1600)
+
+
+def test_pages_can_be_given_sold_and_left_to_a_firm():
+    w = World(1, SLOPE, EIGHT)
+
+    def do(who, **a):
+        return seats.did(w, who, a)
+
+    do("Ada", do="note", on="Harvests", text="380 hours, 149 grain")
+    assert do("Ada", do="say", to="Bea", on="Harvests", text="Yours to keep").startswith("said") and "380 hours, 149" in seats.view(w, "Bea")
+    assert do("Bea", do="say", to="Cleo", on="Harvests (from Ada)").startswith("said") and list(w.seats["Cleo"].book) == ["Harvests (from Ada)"]
+    assert do("Alma", do="offer", give='page "Harvests"', want="1 coin").startswith("refused")
+    assert do("Ada", do="offer", give='page "Harvests"', want="1 coin", units=4).startswith("offer")
+    n = max(w.offers)
+    assert 'a copy of a page, "Harvests"' in seats.view(w, "Axel") and "380 hours, 149" not in seats.view(w, "Axel")
+    assert do("Axel", do="take", on=str(n)).startswith("done") and "380 hours, 149" in seats.view(w, "Axel") and w.today["knowledge sold"] == 1
+    w.seats["Ada"].grain, w.seats["Ada"].hours = 20.0, 10.0
+    assert do("Ada", do="found", give='9 grain; page "Harvests"', text="Grow grain", to="me").startswith("Ada & Co is set up")
+    assert "380 hours, 149" in seats.view(w, "Ada & Co") and list(w.seats["Ada"].book) == ["Harvests"]
+    do("Ada & Co", do="note", on="Who works well", text="Axel")
+    do("Ada & Co", do="remember", text="Keep Axel.")
+    do("Ada & Co", do="board", on="Jobs", text="Come and work")
+    assert do("Ada", do="take back", on="Ada & Co").startswith("done")
+    assert w.seats["Ada"].book["Who works well (from Ada & Co)"]["text"] == "Axel" and w.seats["Ada"].book["The front page of Ada & Co"]["text"] == "Keep Axel." and w.boards["Jobs"].by == "Ada"
+    w.night()
+
+
 def test_time_is_told_afterwards():
     for costs, took in ((SLOPE, "0.25"), (AGENTS, "0.0025")):
         w = World(1, costs, EIGHT)

@@ -45,6 +45,7 @@ In the first wording test every seat was handed a page of rules before each deci
 | Who it is, that its people live on grain, what the nations are called and how they lie | What makes a harvest good, how often one fails, what rots, what happens to whoever does not pay |
 | What it holds and owes, and what was said to it | What deals and talk take. It is told how long each thing took, once it is done |
 | Prices at home, and offers made at home, by people it deals with, or meant for it | Prices and offers elsewhere |
+| What it wrote down itself. **Every seat has a notebook that lasts for the whole history.** It is shown the front page, all titles and the two newest pages. To open an older one takes a few minutes, which cheap words also make cheap. Pages can be copied to others, sold, and given to a firm when it is set up; whoever a firm ends with gets its notebook | Whatever it did not write down |
 | What it remembers of forty days: its own harvests with the hours that went in, and the last deal of each kind with the time that it took | Why it went that way |
 | How to say what it wants to do, since without that it could do nothing | What any of it is good for |
 

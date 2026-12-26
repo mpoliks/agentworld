@@ -44,6 +44,7 @@ HEARD = 0.25  # of a nation's wealth: whoever has as much, alone or together, is
 LETTER = 1200  # characters
 UPKEEP, VOICE = 0.5, 10  # grain a day that an agent burns to run a firm, and the hours that it has for words. Whatever is done with hands it must hire
 NOTICE, QUIET = 600, 10  # characters of what is said, or written on a board; and days without a word until a board is gone
+PAGE, OPENED = 1500, 4  # characters on a page of a notebook, and how many old pages somebody can have open
 STILL = 10  # days without anything to burn until a firm is no more, and what it has goes to whoever it owes most
 
 
@@ -95,6 +96,7 @@ class Costs:
     draft: float = 5.0  # writing a kind of contract that is not in common use
     collect: float = 0.5  # seeing to it that a contract pays, on each day that it does
     say: float = 0.25  # saying something, for each who hears it; or writing it up once for all who can read it. Only words
+    look: float = 0.1  # finding an old page in one's own notebook. Only words too
 
     direct: float = 0.1  # a day, telling one person under you what to do, for each person under you: so it grows with the square
     layers: dict | None = None  # None: every kind of deal takes the same
@@ -103,7 +105,7 @@ class Costs:
     stake: float = 0.0  # of the coin that is given for a promise: somebody has to stand for what could be lost, and that is worth more the more it is
 
     def times(self, x):
-        return replace(self, **{k: getattr(self, k) * x for k in ("post", "sign", "meet", "draft", "collect", "say", "direct")})
+        return replace(self, **{k: getattr(self, k) * x for k in ("post", "sign", "meet", "draft", "collect", "say", "look", "direct")})
 
     def at(self, layer):
         if self.layers is None:
@@ -231,10 +233,11 @@ class Bundle:
     of: str | None = None  # whose coin; None is that of whoever makes the offer
     land: dict = field(default_factory=dict)  # whose farm it was on the first day: None for good, or the last day that it is let
     words: str = ""  # something that only whoever gets the bundle is told
+    pages: tuple = ()  # titles of pages in the notebook of whoever gives this: whoever gets it gets a copy
     reading: dict = field(default_factory=dict)  # a board of whoever gives this, to be read by whoever gets it: None for good, or the last day
 
     def only(self, what):
-        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land", "words", "reading") if k != what)
+        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land", "words", "pages", "reading") if k != what)
 
 
 @dataclass
@@ -258,7 +261,7 @@ class Offer:
             return "land"
         if any(b.promise and b.promise[1].what == "hours" for b in sides):
             return "hours"
-        return "contracts" if any(b.contracts or b.promise for b in sides) else "grain" if any(b.grain for b in sides) else "hours" if any(b.hours for b in sides) else "words" if any(b.words or b.reading for b in sides) else "coin"
+        return "contracts" if any(b.contracts or b.promise for b in sides) else "grain" if any(b.grain for b in sides) else "hours" if any(b.hours for b in sides) else "words" if any(b.words or b.pages or b.reading for b in sides) else "coin"
 
 
 @dataclass
@@ -289,6 +292,9 @@ class Seat:
     moving: tuple | None = None  # (nation, day)
     sow: dict = field(default_factory=dict)  # who runs several farms: how the hours are shared out among them; else by how good the land is
     grown: float = 0.0  # of the grain in store, what came from its own fields
+    book: dict = field(default_factory=dict)  # a notebook: title: {"day", "text"}, the last that was written on at the end
+    front: str = ""  # its front page
+    open: tuple = ()  # (day, titles) of the old pages that lie open
     # a firm apart from any household
     founder: str | None = None
     master: str | None = None  # who can give it orders and take it back; None is nobody
@@ -629,7 +635,7 @@ class World:
         return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to)]
 
     def post(self, by, give, want, times=1, to=None, days=1, note=""):
-        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.reading)) and not note:
+        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.pages, give.reading)) and not note:
             raise Refused("an offer gives something")
         for b in (give, want):
             if min(b.coin, b.grain, b.hours, *b.contracts.values(), 0) < 0:
@@ -645,6 +651,8 @@ class World:
             raise Refused("there is no such contract")
         if want.words:
             raise Refused("only whoever gives words can write them")
+        for t in give.pages:
+            self.page(by, t)
         if len(give.words) > NOTICE:
             raise Refused(f"words for sale are at most {NOTICE} characters")
         if strange := [n for n in give.reading if not self.named(n)[0] or self.named(n)[0].by != by]:
@@ -706,6 +714,8 @@ class World:
             for f, until in gives.land.items():
                 if self.fields[f].owner != x.name or until is not None and self.fields[f].run != x.name:
                     raise Refused(f"the land of {f} is not {x.name}'s to give")
+            for t in gives.pages:
+                self.page(x.name, t)
             for n_ in gives.reading:
                 if not self.named(n_)[0] or self.named(n_)[0].by != x.name:
                     raise Refused(f"{n_} is not a board of {x.name}")
@@ -757,9 +767,11 @@ class World:
             if gives.words:
                 self.said.append({"day": self.day, "by": x.name, "to": [y.name], "text": gives.words})
                 self.note("said", by=x.name, to=[y.name], text=gives.words, offer=n)
+            for t in gives.pages:
+                self.copy(x.name, y.name, t)
             for n_, until in gives.reading.items():
                 self.named(n_)[0].paid[y.name] = until
-            if gives.words or gives.reading:
+            if gives.words or gives.pages or gives.reading:
                 got = o.want if x is a else o.give
                 self.today["knowledge sold"] += 1
                 self.today["coin for knowledge"] += self.real(got.coin * times, got.of)
@@ -843,6 +855,10 @@ class World:
             raise Refused(f"{by} does not hold those contracts")
         if any(f not in self.fields or self.fields[f].owner != by or until is not None and self.fields[f].run != by for f, until in stake.land.items()):
             raise Refused(f"that land is not {by}'s to give")
+        if stake.words or stake.reading:
+            raise Refused("what a firm should know can be given to it as pages, or in what it is for")
+        for t in stake.pages:
+            self.page(by, t)
         if back is not None and (not master or back <= self.day):
             raise Refused("a firm can be left alone until a day to come, if it has a master")
         self.spend(by, self.costs.draft * self.costs.words, "papers of firms")
@@ -869,6 +885,8 @@ class World:
             self.move(self.contracts[n], by, name, u)
         for f, until in stake.land.items():
             self.hand_over(f, name, until)
+        for t in stake.pages:
+            self.copy(by, name, t)
         for units, terms, note in promises:
             n = self.write(name, units, terms, note, free=True)
             self.move(self.contracts[n], name, by, units)
@@ -940,6 +958,13 @@ class World:
         for z in self.seats.values():
             if z.master == firm:
                 z.master = to
+        for t in list(x.book):
+            self.copy(firm, to, t)
+        if x.front:
+            y.book[f"The front page of {firm}"] = {"day": self.day, "text": x.front}
+        for b in self.boards.values():
+            if b.by == firm:
+                b.by = to
         self.withdraw(firm)
         self.worths.clear()
         x.voice, x.hours, x.kind = 0.0, 0.0, "gone"
@@ -1012,16 +1037,59 @@ class World:
         self.note("letter", **{k: v for k, v in self.letters[-1].items() if k not in ("day", "signed")})
         return len(self.letters)
 
+    # notebooks: they last, and nobody else sees them
+
+    def page(self, who, title):
+        """The title of a page as it is written, or a refusal."""
+        t = " ".join(str(title).split())[:80]
+        found = next((x for x in self.seats[who].book if x.lower() == t.lower()), None)
+        if found is None:
+            raise Refused(f'{who} has no page "{t}"')
+        return found
+
+    def jot(self, who, title, text):
+        """Adds to a page of one's notebook, or starts one."""
+        book, title, text = self.seats[who].book, " ".join(str(title).split())[:80], str(text).strip()
+        if not title or not text:
+            raise Refused("a page has a title, and something on it")
+        title = next((x for x in book if x.lower() == title.lower()), title)
+        whole = "\n".join(filter(None, (book.get(title, {}).get("text", ""), text)))
+        if len(whole) > PAGE:
+            raise Refused(f"that does not fit: a page holds {PAGE} characters, and {len(whole)} would be on it")
+        book.pop(title, None)
+        book[title] = {"day": self.day, "text": whole}
+        self.note("jotted", by=who, title=title, text=text)
+
+    def look(self, who, titles):
+        """Opens pages of one's notebook, in place of those that were open."""
+        titles = [self.page(who, t) for t in titles]
+        if not 0 < len(titles) <= OPENED:
+            raise Refused(f"up to {OPENED} pages can lie open")
+        self.spend(who, self.costs.look * self.costs.words * len(titles), "looking things up")
+        self.seats[who].open = self.day, tuple(titles)
+
+    def copy(self, who, to, title):
+        title = self.page(who, title)
+        name = title if title.endswith(")") and " (from " in title else f"{title} (from {who})"
+        self.seats[to].book.pop(name, None)
+        self.seats[to].book[name] = {"day": self.day, "text": self.seats[who].book[title]["text"]}
+        self.note("copied", by=who, to=to, title=title)
+        return name
+
     # talk: it moves nothing and binds nobody
 
-    def say(self, by, to, text):
+    def say(self, by, to, text, page=None):
+        """page: a page of one's notebook, of which they all get a copy."""
+        page = page and self.page(by, page)
         to, text = [n for n in dict.fromkeys(to) if n != by], " ".join(str(text).split())[:NOTICE]
         if strange := [n for n in to if n not in self.seats]:
             raise Refused(f"{strange[0]} cannot be spoken to")
-        if not to or not text:
+        if not to or not text and not page:
             raise Refused("somebody has to be told something")
         self.spend(by, self.costs.say * self.costs.words * len(to), "talk")
-        self.said.append({"day": self.day, "by": by, "to": to, "text": text})
+        self.said.append({"day": self.day, "by": by, "to": to, "text": text or f"here is a page of mine: {page}"})
+        for n in to if page else ():
+            self.copy(by, n, page)
         self.today["things said"] += 1
         self.note("said", by=by, to=to, text=text)
 
@@ -1393,4 +1461,4 @@ class World:
 
 
 def plain(b):
-    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last)), ("words", b.words), ("reading", dict(b.reading))) if v}
+    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last)), ("words", b.words), ("pages", list(b.pages)), ("reading", dict(b.reading))) if v}

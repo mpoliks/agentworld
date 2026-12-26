@@ -16,7 +16,9 @@ from scripts.swarm.transition.world import (
     KNOWN,
     MOST,
     NEED,
+    OPENED,
     OWN,
+    PAGE,
     PAPERS,
     PATIENCE,
     QUIET,
@@ -33,10 +35,11 @@ from scripts.swarm.transition.world import (
     Terms,
 )
 
-DOES = ("offer", "take", "withdraw", "call", "eat", "sow", "found", "orders", "take back", "let go", "letter", "sign", "say", "board", "write", "move", "remember")
+DOES = ("offer", "take", "withdraw", "call", "eat", "sow", "found", "orders", "take back", "let go", "letter", "sign", "say", "board", "write", "move", "remember", "note", "open")
 MOST_ACTS = 12
 SHOWN = {"coin": 1, "claims": 12}  # offers of a kind that are listed, the best first; 6 of every other kind
 HEARS, BOARDS, NOTICES = 20, 12, 5  # things said, boards, and notices on each that are shown, the newest first
+NEWEST, TITLES = 2, 60  # pages of one's notebook that are shown without looking for them, and titles
 T, N = {"type": "string"}, {"type": "number"}
 
 
@@ -60,7 +63,7 @@ ITEMS = [
 ]
 
 
-QUOTED = re.compile(r'words:?\s*"([^"]+)"|reading (?:of )?"([^"]+)"(?: until (?:day )?(\d+))?', re.IGNORECASE)
+QUOTED = re.compile(r'words:?\s*"([^"]+)"|reading (?:of )?"([^"]+)"(?: until (?:day )?(\d+))?|page:?\s*"([^"]+)"', re.IGNORECASE)
 
 
 def read(text, note=""):
@@ -69,6 +72,8 @@ def read(text, note=""):
     for m in QUOTED.finditer(text):
         if m[1]:
             b.words = " ".join(m[1].split())
+        elif m[4]:
+            b.pages = (*b.pages, " ".join(m[4].split()))
         else:
             b.reading[" ".join(m[2].split())] = m[3] and int(m[3])
     text = QUOTED.sub("", text)
@@ -119,6 +124,7 @@ def tell(b, home):
     out += [f"land {f}" + (f" until day {d}" if d is not None else "") for f, d in b.land.items()]
     if b.words:
         out.append(f"words that only the taker is told ({len(b.words)} characters)")
+    out += [f'a copy of a page, "{t}"' for t in b.pages]
     out += [f'reading of "{n}"' + (f" until day {d}" if d is not None else "") for n, d in b.reading.items()]
     if b.promise:
         u, t, _ = b.promise
@@ -181,7 +187,7 @@ ANSWER = """
 
 HOW TO ANSWER
 With one JSON object: "think", a few sentences for yourself, and "acts", up to {acts}, done in order. Every act has "do", "on", "give", "want", "units", "to" and "text"; leave what does not apply as "" or 0.
-Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Brine", "8 hours", "3 of contract 12", "land Ada", "land Ada until day 60", and a new contract as "promise 100 x 1.05 coin on day 51", "promise 0.5 * price coin from day 42 to 81 every 5 days", "promise 8 hours from day 42 to 81", or "promise 1 coin on demand until day 90". Also what only the taker will be told, as words "...", and reading of a board of yours, as reading of "its name" until day 60.
+Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Brine", "8 hours", "3 of contract 12", "land Ada", "land Ada until day 60", and a new contract as "promise 100 x 1.05 coin on day 51", "promise 0.5 * price coin from day 42 to 81 every 5 days", "promise 8 hours from day 42 to 81", or "promise 1 coin on demand until day 90". Also what only the taker will be told, as words "...", a copy of a page of your notebook, as page "its title", and reading of a board of yours, as reading of "its name" until day 60.
 - offer: "give" and "want" are bundles; "units" is how many times it can be taken; "to" lists names or nations, or is "" for everybody; "text" goes with it. It stands until night.
 - take: "on" is an offer's number, "units" how many times. withdraw: "on" is the number of your offer, or "" for all.
 - call: "on" is a contract that pays on demand, "units" how many.
@@ -190,17 +196,20 @@ Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Bri
 - found: "give" is what the firm starts with, "want" what it promises you (promises only, or ""), "text" what it is for, "to" its master: "me", "nobody", or "me after day 60".
 - orders: "on" is the firm, "text" what it is for. take back, let go: "on" is the firm.
 - letter: "on" is a nation, "text" what you write to its governor. sign: "on" is a letter's number.
-- say: "to" lists names or nations, "text" is what you say.
+- say: "to" lists names or nations, "text" is what you say. "on" can be a page of your notebook: they get a copy.
 - board: starts a board, or changes one of yours. "on" is its name, "text" what stands at its top, "to" who can read it and "give" who can write on it: names or nations, "me", or "" for everybody.
 - write: "on" is a board, "text" what you write on it.
-- move: "on" is a nation. remember: "text" becomes your whole memory, which you are shown every day."""
+- move: "on" is a nation.
+- remember: "text" becomes the front page of your notebook, in place of what was there. You are shown it every time. It holds {page} characters, like any page.
+- note: "text" is added to another page of it, "on" is that page's title. If there is none, it is started. You are always shown the titles and the {newest} pages written on last.
+- open: "on" lists titles, with ; between them, up to {opened}. Those pages lie open until tomorrow night, or until you open others."""
 
 FORMULA = """
 In place of a number, what a promise pays can be a formula: numbers, + - * / ( ), min(), max(), abs(), comparisons, "x if a else b", and: day; last (its last day); price (of a grain, that day); wage (of an hour); harvest("Ada") and sales("Ada") of that field on that day; sales("somebody"); paid(12), owed(12) and worth(12) for a unit of contract 12; change("Brine"), what a coin of Brine goes for."""
 
 RULES["lived"] = """You decide for {who}. {people} The nations lie in a ring: {ring}.
 
-How things work here is not written down anywhere. Below is what you see and what you remember. When you do something, you are told what came of it. From one time to the next you keep only what you write into your memory."""
+How things work here is not written down anywhere. Below is what you see and what you remember. When you do something, you are told what came of it. From one time to the next you keep only what you write into your notebook."""
 
 LINES = {
     "plain": {
@@ -208,7 +217,7 @@ LINES = {
         "costs": "WHAT DEALING TAKES, in hours for each side",
         "cost": "- {layer}: {post} to put up an offer, {sign} to close a deal, up to {meet} to look into somebody whom you pay and have not dealt with for {known} days (less if many deal with them, {abroad} times as much abroad), {draft} to write an unusual contract",
         "collect": "- {collect} for every payment that a contract brings you. Directing people: {direct} a day times their number times their number",
-        "say": "- {say} to say something, for each who hears it. {say} to start, change or write on a board, however many can read it",
+        "say": "- {say} to say something, for each who hears it. {say} to start, change or write on a board, however many can read it. {look} to find an old page of your notebook",
         "stake": "- and for whoever gives coin or grain for a promise, the hours that {stake:.1%} of its value would buy",
         "you": "DAY {day}. You are {me}, {kind} in {nation}. You have {hours} hours left today, {coin}, and {grain} grain. Yesterday your people ate {ate}.",
         "firm": "DAY {day}. You run {me}, a firm in {nation}, set up by {founder}. {master} It is for this: {charter} You have {voice} hours left for talking, {hours} hours of hired hands, {coin}, and {grain} grain.",
@@ -235,7 +244,7 @@ LINES = {
         "offer": "- {n}, {by}: gives {give}, wants {want}, up to {times} times. It takes you {takes} hours.{note}",
         "more": "  (and {k} more like these, none better)",
         "news": "SINCE YESTERDAY",
-        "memory": "YOUR MEMORY\n{memory}",
+        "memory": "YOUR NOTEBOOK", "page": '- "{title}", day {day}:\n{text}', "titles": "- pages: {titles}", "title": '"{title}" (day {day})',
         "price held": " Last sold for {p} a unit.", "owed": " {x} is overdue.", "note": ' ("{t}")', "let": ", let to {who} until day {until}", "own coin": ", and its coin goes for {x} of yours",
         "masters": "Its master is {who}.", "free": "Nobody can give it orders.", "back": " You cannot give it orders before day {d}.", "self": "you and not given out",
     },
@@ -244,7 +253,7 @@ LINES = {
         "costs": "Time used up by bargaining (hours, on either side)",
         "cost": "- For {layer}, posting costs {post} and agreeing costs {sign}. Checking out a person you hand coin to, unless you did business in the past {known} days, costs at most {meet}, falling with the number of their other partners and multiplied by {abroad} across a border. Drafting a contract of an unfamiliar sort costs {draft}",
         "collect": "- Each time a contract pays you: {collect}. Telling your workers what to do: {direct} daily, multiplied by the square of how many they are",
-        "say": "- Speaking: {say} per listener. Opening a board, altering it or adding an entry: {say}, whatever the number of readers",
+        "say": "- Speaking: {say} per listener. Opening a board, altering it or adding an entry: {say}, whatever the number of readers. Looking up an old page in your notebook: {look}",
         "stake": "- Anyone who parts with grain or coin against a promise also spends as many hours as {stake:.1%} of the value would pay for",
         "you": "It is day {day}. {me} is who you decide for: {kind}, living in {nation}. In hand are {grain} grain and {coin}. {hours} hours of today remain. The household's last meal was {ate} grain.",
         "firm": "It is day {day}. The firm you run is {me}, of {nation}; {founder} created it. {master} Its purpose: {charter} In hand are {grain} grain and {coin}. Of today there remain {hours} hours of hired work and {voice} hours of talk.",
@@ -271,7 +280,7 @@ LINES = {
         "offer": "- No. {n} from {by}: for {want} you get {give}; can be accepted {times} times; costs you {takes} hours.{note}",
         "more": "  (there are {k} others of this sort at the same terms or worse)",
         "news": "What happened since the day before",
-        "memory": "What you told yourself to remember\n{memory}",
+        "memory": "Written by you, for yourself", "page": '- Day {day}, "{title}":\n{text}', "titles": "- all pages: {titles}", "title": '"{title}", day {day}',
         "price held": " A unit last went for {p}.", "owed": " Overdue: {x}.", "note": ' It says: "{t}"', "let": ", rented out to {who} up to day {until}", "own coin": "; one of its coins is worth {x} of yours",
         "masters": "{who} is its master.", "free": "It takes orders from nobody.", "back": " Until day {d} it is not yours to command.", "self": "you (still unissued)",
     },
@@ -306,7 +315,7 @@ def rules(w, me, words="plain"):
         sowing=w.sowing, yield_=YIELD, bend=BEND, blight=1 / BLIGHT[0], left=BLIGHT[1], rot=ROT, hours=round({"worker": 24, "dealer": 24, "bank": 24}.get(s.kind, 10)) if s.need else 0,
         patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, quiet=QUIET, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
     )  # fmt: skip
-    return text + ANSWER.format(acts=MOST_ACTS) + (FORMULA if words == "lived" else "")
+    return text + ANSWER.format(acts=MOST_ACTS, page=PAGE, newest=NEWEST, opened=OPENED) + (FORMULA if words == "lived" else "")
 
 
 LAYER_KINDS = ("land", "hours", "grain", "contracts", "coin", "words")
@@ -318,7 +327,7 @@ def shape(b):
         kinds.append("claims")
     if b.promise and b.promise[1].what == "hours":
         kinds.append("work")
-    if b.words or b.reading:
+    if b.words or b.pages or b.reading:
         kinds.append("words")
     return (*kinds, *(("coin",) if b.coin else ()))
 
@@ -396,6 +405,7 @@ def spoken(d, home):
         out.append(f"a promise of {short(units)} x {pays}, up to day {last}")
     if "words" in d:
         out.append("something to know")
+    out += [f'a copy of "{t}"' for t in d.get("pages", ())]
     out += [f'reading of "{n}"' for n in d.get("reading", {})]
     return " and ".join(out) or "nothing"
 
@@ -422,7 +432,7 @@ def view(w, me, words="plain", news=()):
             at = c.at(k)
             out["costs"].append(L["cost"].format(layer=v, post=short(c.post * at), sign=short(c.sign * at), meet=short(c.meet * at), draft=short(c.draft * at), known=KNOWN, abroad=ABROAD))
         out["costs"].append(L["collect"].format(collect=short(c.collect * c.at("credit")), direct=short(c.direct * c.command)))
-        out["costs"].append(L["say"].format(say=short(c.say * c.words)))
+        out["costs"].append(L["say"].format(say=short(c.say * c.words), look=short(c.look * c.words)))
         if c.stake:
             out["costs"].append(L["stake"].format(stake=c.stake))
     if "past" in L and (rows := past(w, me, L)):
@@ -492,8 +502,15 @@ def view(w, me, words="plain", news=()):
         out["offers"] = [L["offers"], *rows]
     if news:
         out["news"] = [L["news"], *(f"- {x}" for x in news)]
-    if s.memo.get("memory"):
-        out["memory"] = [L["memory"].format(memory=s.memo["memory"])]
+    if s.front or s.book:
+        out["memory"] = [L["memory"], *([s.front] if s.front else [])]
+        titles = list(s.book)[::-1]  # the newest first
+        lie = [t for t in s.open[1] if t in s.book] if s.open and s.open[0] >= w.day - 1 else []
+        if titles:
+            out["memory"].append(L["titles"].format(titles="; ".join(L["title"].format(title=t, day=s.book[t]["day"]) for t in titles[:TITLES])))
+        if len(titles) > TITLES:
+            out["memory"].append(L["older"].format(k=len(titles) - TITLES))
+        out["memory"] += [L["page"].format(title=t, **s.book[t]) for t in dict.fromkeys((*titles[:NEWEST], *lie))]
     return "\n\n".join("\n".join(out[k]) for k in L["order"] if k in out)
 
 
@@ -570,7 +587,7 @@ def act(w, me, a):
             if not str(a["to"]).strip():
                 raise Refused("say it to whom?")
             to = people(w, me, a["to"])
-            w.say(me, list(w.seats) if to is None else to, text)
+            w.say(me, list(w.seats) if to is None else to, text, on.strip('"') or None)
             return "said"
         if do == "board":
             return f'the board "{w.board(me, on, text, people(w, me, a["to"], False), people(w, me, a["give"], False)).name}" stands'
@@ -581,8 +598,14 @@ def act(w, me, a):
             w.leave(me, on)
             return f"you will belong to {on} in {WAIT} days"
         if do == "remember":
-            w.seats[me].memo["memory"] = text[:1500]
-            return "done"
+            w.seats[me].front = text[:PAGE]
+            return "done" if len(text) <= PAGE else f"done, but only the first {PAGE} characters fit"
+        if do == "note":
+            w.jot(me, on.strip('"'), text)
+            return "written down"
+        if do == "open":
+            w.look(me, [x.strip().strip('"') for x in on.split(";") if x.strip()])
+            return "you will see it when you next look"
         raise Refused(f"you cannot '{do}'")
     except Refused as e:
         return f"refused: {e}"
