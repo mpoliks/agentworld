@@ -639,6 +639,9 @@ def test_a_payment_on_a_later_day_is_a_promise_however_it_is_put():
     assert seats.read("4 hours of work every day from day 42 to 51").promise == seats.read("promise 4 hours from day 42 to 51").promise
     assert seats.read('promise 0.1 * sales("Cyrus") coin from day 42 to 71 every day').promise[1] == Terms('0.1 * sales("Cyrus")', 42, 71)
     assert seats.read("promise 2 coin from day 42 to 51 every 5 days").promise[1].every == 5
+    for x in ("0.1 * sales(Cyrus)", '0.1 * sales("Cyrus")', "0.1 * sales( Cyrus )"):
+        assert seats.read(f"promise {x} coin from day 42 to 71").promise[1].pays == '0.1 * sales("Cyrus")'
+    assert seats.read("promise min(5, harvest(Delia & Co)) + 5 * paid(12) coin on day 50").promise[1].pays == 'min(5, harvest("Delia & Co")) + 5 * paid(12)'
     assert seats.read("4 hours").promise is None and seats.read("3 of contract 12").contracts == {12: 3.0} and seats.read("land Ada until day 60").land == {"Ada": 60}
 
 
@@ -798,6 +801,7 @@ def test_a_sitting_from_the_question_to_the_verdict(tmp_path, monkeypatch, capsy
     from scripts.swarm.native import model_screen
 
     monkeypatch.setattr(quiz, "OUT", tmp_path)
+    monkeypatch.setattr(quiz, "PACE", 0.0)
     monkeypatch.setattr(model_screen, "host", lambda name: replace(HOST, model=name))
     knows = {quiz.ask_for(10, e)[2]["messages"][1]["content"]: known(10, e.__name__) for e in quiz.ERRANDS}
 

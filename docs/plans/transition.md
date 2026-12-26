@@ -623,6 +623,24 @@ A model that turns round one deal in a hundred gets past the second rule 95 time
 
 What they did in the old quiz counts neither for nor against anybody.
 
+**The trial: the quiz can be passed, and the form was the trouble.** [Every answer](../../outputs/transition/quiz_trial.json) of 26 December 2026, on mornings 10 to 12.
+
+| | Old quiz | Trial | Offers the wrong way round, old and trial |
+|---|---|---|---|
+| GPT-6.2 Sol (does not play) | - | 42 of 42 | - and 0 of 18 |
+| Grok 4.7 (does not play) | - | 42 of 42 | - and 0 of 18 |
+| DeepSeek V4.1 Flash | 78 of 84 | 42 of 42 | 4 of 36 and 0 of 18 |
+| MiniMax M4 | 38 of 42 | 42 of 42 | 3 of 18 and 0 of 18 |
+| INTELLECT-4 | 35 of 42 | 41 of 42 | 7 of 18 and 0 of 18 |
+| GPT-6 Luna | 30 of 42 | 41 of 42 | 6 of 18 and 0 of 18 |
+
+The errands are not the same as before, so the scores cannot be held against each other exactly. That nobody turned an offer round any more can.
+
+- One miss was ours: INTELLECT-4 wrote `sales(Dean)` and was told that a name has to be in quotes. It can mean nothing else, so it is read now. This is the only thing that was mended, and it is in the table as it was marked before.
+- One was GPT-6 Luna's: it took an offer that pays coin for grain for the cheapest grain. It was stopped, since it had said that it meant to get grain.
+
+**From here on nothing is changed.** All seven sit mornings 20 to 24, once.
+
 **Where we do not follow the review.** It would bar a model for a single offer taken the wrong way round. With 20 to take, a model that slips once in a hundred would be barred 18% of the time, so we allow one. It would refuse offers of more than one has. Somebody may have it tomorrow, so they are told instead. It would give the old form and the new one to the same models, to see what the form did. That would cost money to learn about a form that nobody will use.
 
 **In a run,** what an agent wrote for itself is set beside every promise that it offered (`meant.md`), and offers that ask for what their maker's own land or contracts bring are marked. Before a run is read, somebody reads this. If more than one offer in twenty says something else than was meant, the run is not read. No measure can do this: a backwards offer is not refused, and may look like a choice.

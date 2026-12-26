@@ -121,6 +121,7 @@ ITEMS = [
 
 
 LATER = re.compile(rf"\b(?:coins?|hours?)(?: of \w+)?(?: {DAILY},?)? (?:on day|(?:on {DAILY} )?from day|on demand)", re.IGNORECASE)
+BARE = re.compile(r"\b(sales|harvest|change)\(\s*([A-Za-z][\w& ]*?)\s*\)")  # a name that is not in quotes can mean nothing else there
 QUOTED = re.compile(r'words:?\s*"([^"]+)"|reading (?:of )?"([^"]+)"(?: until (?:day )?(\d+))?|page:?\s*"([^"]+)"', re.IGNORECASE)
 
 
@@ -167,6 +168,7 @@ def read(text, note=""):
             if b.promise:
                 raise Refused("one side of a deal makes one promise")
             units, pays, what, of, on, first, last, every, until = g
+            pays = BARE.sub(r'\1("\2")', pays)
             if on or until:
                 first = last = on or until
             b.promise = (float(units or 1), Terms(pays, int(first) if on or not until else 1, int(last), int(every or 1), bool(until), of and of.capitalize(), "coin" if what.lower() == "coin" else "hours"), str(note)[:200])

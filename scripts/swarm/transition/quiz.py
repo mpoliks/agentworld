@@ -15,6 +15,8 @@ import argparse
 import copy
 import json
 import subprocess
+import threading
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
@@ -34,6 +36,7 @@ PASS, EACH = 0.9, 0.6  # of all errands, and of the times that each is asked
 MOST_BACK, MOST_LOST = 1, 1  # offers made, and offers taken, the wrong way round; and answers that cannot be read
 REFERENCE = {"sol62": ("openai/gpt-6.2-sol", "openai", "medium"), "grok47": ("x-ai/grok-4.7", "xai", "medium")}  # strong models that try out the quiz, and do not play
 MODELS = live.MODELS | REFERENCE
+PACE = 3.2  # seconds from one question to the next for each model: new accounts get no more than 20 a minute
 BESIDE = {"note", "remember", "open"}  # what does not count as doing something else
 
 
@@ -362,6 +365,21 @@ def show(seed, name, answer=None):
     print(judged(int(seed), errand, said[1]) if said else "cannot be read")
 
 
+def paced(asker):
+    """Only what is really sent waits, and not what was answered before."""
+    lock, send, free = threading.Lock(), asker.send, [0.0]
+
+    def later(sent):
+        with lock:
+            at = max(time.monotonic(), free[0])
+            free[0] = at + PACE
+        time.sleep(max(0.0, at - time.monotonic()))
+        return send(sent)
+
+    asker.send = later
+    return asker
+
+
 def ask(a, seeds):
     """The models sit side by side. One that nobody answers for does not stop the others, and what was answered is kept."""
     from scripts.swarm.native import model_screen
@@ -370,7 +388,7 @@ def ask(a, seeds):
     jobs = [(seed, e, *ask_for(seed, e)[1:3]) for seed in seeds for e in ERRANDS]
 
     def sit(n):
-        asker = live.Voice(n, ledger, OUT / n, host=model_screen.host(f"live {n}"))
+        asker = paced(live.Voice(n, ledger, OUT / n, host=model_screen.host(f"live {n}")))
         asker.effort = MODELS[n][2]
         with ThreadPoolExecutor(4) as pool:
             return list(pool.map(asker, [j[3] for j in jobs]))

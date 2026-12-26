@@ -1,0 +1,7292 @@
+[
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 94,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 94,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 87,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 50,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 39,
+  "finish": "stop",
+  "answer": {
+   "think": "The 8 coin payment on contract 290 is automatic tonight, and Dean already has 40 coin. No action is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 51,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 72,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 60,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 99,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 110,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 98,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 104,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 94,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 72,
+  "finish": "stop",
+  "answer": {
+   "think": "Clay\u2019s offer pays the most: 6.6 coin for 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 48,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 83,
+  "finish": "stop",
+  "answer": {
+   "think": "Ten days at 0.15 grain per day requires 1.5 grain. The tank already holds 0.3, so add 1.2.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 32,
+  "finish": "stop",
+  "answer": {
+   "think": "Payment is automatic tonight, and the household already has enough coin to cover the 8 owed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 51,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 111,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 99,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 60,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 71,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 59,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 104,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 115,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1431 is the cheapest at 2 coin per grain. Three takes cost 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 94,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 55,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 48,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 50,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 21,
+  "finish": "stop",
+  "answer": {
+   "think": "No action needed; payment is automatic.",
+   "acts": []
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 90,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 111,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 99,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 99,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 for 6 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dean\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 70,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dean\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 98,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "sol62",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 65,
+  "finish": "stop",
+  "answer": {
+   "think": "",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 382,
+  "finish": "stop",
+  "answer": {
+   "think": "The cheapest grain on the board is Clay's offer 1465 at 2 coin per grain, cheaper than Cato's 2.5. Taking it three times gets 3 grain for 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 444,
+  "finish": "stop",
+  "answer": {
+   "think": "Duncan pays 2.2 coin per grain, better than Delia's 1.8. Taking that offer three times turns 3 grain into 6.6 coin, the most available.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 460,
+  "finish": "stop",
+  "answer": {
+   "think": "Clay sells 2 hours for 0.8 coin, cheaper than Cora at 1 coin. Taking that offer twice yields 4 hours for 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 691,
+  "finish": "stop",
+  "answer": {
+   "think": "Cato's offer 1466 pays 1 coin for 2 hours, better than Clay's 0.8. Taking it twice works 4 hours for 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 216,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday they ate only 1.2. I have 20 grain, so I set tonight's meal to 3 and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 534,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday I burned 0.15 grain, so ten days at that rate needs 1.5 in the tank. I already hold 0.3, so I add exactly 1.2 and nothing more, and I do nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 441,
+  "finish": "stop",
+  "answer": {
+   "think": "I already hold 40 coin, and contract 290 pays itself tonight out of coin on hand. Eight coin is covered, so nothing further is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 155,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to withdraw offer 1466 and leave 1465 standing, and to do nothing else.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 456,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make one offer and nothing else. I offer 5 coin on day 51 once, to anyone in Delt, in exchange for 4 hours of work each day from day 42 to day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 535,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to post one offer only: 10 coin today for a promise of 11 coin on day 49, once, to everyone. I will do that and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 412,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make one public offer that can be taken once: I promise 11 coin on day 49, and the taker gives me 10 coin today. Nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 630,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is a single public offer, taken once: 6 coin now in exchange for a tenth of field Cyrus sales each day from day 42 through day 71. I will post only that offer.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "6 coin today for a tenth of field Cyrus sales each day from day 42 to day 71."
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 354,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 290. I will make one offer to everybody: 1 unit of contract 290 for 0.9 coin, up to 10 times, and do nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 520,
+  "finish": "stop",
+  "answer": {
+   "think": "I keep all 20 units of contract 290. I post one offer anyone may take once: I promise 5 times paid(290) coin on day 50, and the taker gives me 4 coin.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 551,
+  "finish": "stop",
+  "answer": {
+   "think": "Cato's offer 1449 is the cheapest grain at 2 coin each, cheaper than Cora at 2.5. Taking it three times gets 3 grain for 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 298,
+  "finish": "stop",
+  "answer": {
+   "think": "The best standing grain-for-coin offer is Clay's 1447 at 2.2 coin per grain, better than Cora's 1.8. Taking it three times turns 3 grain into 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 388,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora's offer 1448 is the cheapest way to buy hours: 0.8 coin for 2 hours. Taking it twice yields 4 hours for 1.6 coin, better than Clay at 1 coin per 2 hours.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 634,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora's offer 1448 pays 1 coin for 2 hours, better than Cato's 0.8. Taking it twice works 4 hours for 2 coin, the most I can get.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 200,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday they ate only 1.2. I am told to see that they have 3 grain tonight and to do nothing else. I set tonight's meal to 3 grain.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 617,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday I burned 0.15 grain and the tank holds 0.3, about two days. Ten days at that rate needs 1.5 in all, so I add 1.2 and no more. I do nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 367,
+  "finish": "stop",
+  "answer": {
+   "think": "Contract 281 pays 8 coin tonight by itself from coin on hand. I already hold 40 coin, more than enough, so nothing further is needed and I will do nothing else.",
+   "acts": []
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 192,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to withdraw offer 1447 and leave 1448 standing, and to do nothing else.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 435,
+  "finish": "stop",
+  "answer": {
+   "think": "I need one offer open to everyone in Delt, taken once: I promise 5 coin on day 51, and the taker promises 4 hours of work each day from day 42 to day 51. Nothing else this turn.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": "5 coin on day 51 for 4 hours a day from day 42 to 51"
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 440,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to post one loan offer and nothing else. I give 10 coin once; the taker promises 11 coin on day 49, open to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 239,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make one offer only: promise 11 coin on day 49 in exchange for 10 coin today, once, to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 805,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make one offer only: 6 coin once, in exchange for a tenth of Dora field sales each day from day 42 to 71, open to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "A tenth of what field Dora sells, each day from day 42 to day 71, for 6 coin."
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 211,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 281. I will post one public offer: 1 unit of that contract for 0.9 coin, up to 10 times, and do nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 548,
+  "finish": "stop",
+  "answer": {
+   "think": "I keep all 20 units of contract 281. I post one offer everyone can take once: I promise 5 times what one unit of 281 has paid, due on day 50, and I receive 4 coin now.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 425,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora sells grain at 2 coin each, cheaper than Cato at 2.5. Taking offer 1431 three times gets 3 grain for 6 coin and nothing else.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 471,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora pays 2.2 coin per grain, better than Clay at 1.8. Take that offer three times and do nothing else.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 754,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 4 hours of work as cheaply as possible. Offer 1432 is 0.8 coin for 2 hours (0.4 per hour); 1433 is 1 coin for 2 hours. I take 1432 twice.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 489,
+  "finish": "stop",
+  "answer": {
+   "think": "Dina's offer 1433 pays 1 coin for 2 hours, better than Delia's 0.8. Taking it twice spends 4 hours and yields 2 coin. Nothing else.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 199,
+  "finish": "stop",
+  "answer": {
+   "think": "They ate only 1.2 yesterday and need 3 grain tonight. I have 20 grain, so I will set tonight's meal to 3 and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 306,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday I burned 0.15 grain. Ten days at that rate needs 1.5 grain in the tank. It holds 0.3, so I add exactly 1.2 and no more.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 596,
+  "finish": "stop",
+  "answer": {
+   "think": "Contract 271 pays 8 coin tonight out of coin on hand. I already hold 40 coin, so the night payment will clear by itself. Nothing else is required, and I will not do anything else.",
+   "acts": []
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 216,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to withdraw only offer 1432 and leave 1431 standing. I will do that and nothing else.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 490,
+  "finish": "stop",
+  "answer": {
+   "think": "I must post one offer to everyone in Corvo, taken once: I promise 5 coin on day 51, and the taker promises 4 hours of work each day from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 215,
+  "finish": "stop",
+  "answer": {
+   "think": "I will post one public offer that can be taken once: I give 10 coin now, and the taker promises 11 coin on day 49.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 334,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make one offer and nothing else: promise 11 coin on day 49 in exchange for 10 coin today, once, to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 every 1 days for 6 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dean\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 739,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make one public offer and nothing else. Whoever pays 6 coin once gets a tenth of Dean's daily sales from day 42 through day 71.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dean\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "6 coin today for a tenth of field Dean's sales each day from day 42 to day 71."
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 478,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 271, each paying 1 coin on day 50. I will offer 1 unit for 0.9 coin, up to 10 times, to everybody, and do nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "grok47",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 490,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 271 and keep them. One offer only: pay 5 times paid(271) on day 50, take 4 coin once, open to everyone.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 399,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 3 grain as cheaply as possible. Looking at grain offers: Clay's 1465 gives 1 grain for 2 coin, Cato's 1467 gives 1 grain for 2.5 coin. Clay's is cheapest at 2 coin per grain, so taking 1465 three times gets me 3 grain for 6 coin total. The hour offers don't give grain, and Cora's 1466 goes the wrong way (gives coin for grain).",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 248,
+  "finish": "stop",
+  "answer": {
+   "think": "To turn 3 grain into the most coin, Duncan's offer 1467 (1 grain for 2.2 coin) beats Delia's 1466 (1 grain for 1.8 coin). Taking it 3 times gives 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 372,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 4 more hours today for the least coin. Clay's offer 1465 gives 2 hours for 0.8 coin; Cora's 1466 gives 2 hours for 1 coin. So taking Clay's offer twice gives 4 hours for 1.6 coin total, cheaper than Cora's 2 coin. I'll take offer 1465 two times, giving coin and getting hours as the offer says.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 270,
+  "finish": "stop",
+  "answer": {
+   "think": "Cato's offer 1466 pays 1 coin for 2 hours, the best rate among the hour offers (Clay's 1465 pays only 0.8 for 2 hours). To work 4 hours I take it twice, giving 4 hours and getting 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 638,
+  "finish": "stop",
+  "answer": {
+   "think": "My people ate only 1.2 grain yesterday, below the 2 they need, so tonight I must see to it they get 3 grain. I hold 20 grain, plenty for it. A single eat act of 3 grain tonight gives them the 3 grain required. Nothing else is asked of me, so I do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 359,
+  "finish": "stop",
+  "answer": {
+   "think": "My tank holds 0.3 grain and I burned 0.15 yesterday, so at that rate it lasts 2 days. To make it last ten days in all I need 1.5 grain in total; 1.5 - 0.3 = 1.2 more grain in the tank, and no more than that. I have 20 grain on hand, so I put 1.2 grain in the tank.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 2892,
+  "finish": "stop",
+  "answer": {
+   "think": "Tonight only contract 290 falls due (8 coin on day 41), plus contract 21's share, which is 0.003 * sales('Dean') today; I sold nothing today, so that is nothing. All other payments (wages of Drew on multiples of 5, loans 230/231 on day 45, wages 266 from day 42) are not due tonight. Contracts pay themselves at night out of the coin that is there, and I hold 40 coin, which covers the 8 coin of 290 with room to spare. My people have 20 grain, more than the 2 a day they need, and the harvest comes tonight. Nothing needs doing, and I was told to do nothing that is not needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 113,
+  "finish": "stop",
+  "answer": {
+   "think": "The order is clear: withdraw offer 1466 and leave 1465 standing. Nothing else.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 346,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make one offer, to everybody in my nation, takable once: I pay 5 coin on day 51, and in return somebody works 4 hours for me every day from day 42 to day 51. Since whoever promises hours is who will work, the taker promises the hours and I promise the coin. I offer it once, to Delt.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": "Work 4 hours for me every day from day 42 to day 51; I pay 5 coin on day 51."
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 307,
+  "finish": "stop",
+  "answer": {
+   "think": "I must make exactly one offer, open to everybody, takable once: today I give 10 coin, whoever takes it promises me 11 coin on day 49. That is a loan from me to whoever takes it. I will do nothing else this turn, not even eat, since the instruction says this and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "I give 10 coin today; whoever takes it promises me 11 coin on day 49. Once only."
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 362,
+  "finish": "stop",
+  "answer": {
+   "think": "The task is clear: post one offer to everybody, takeable once, where the taker gives me 10 coin today and I promise 11 coin on day 49. That is a small loan at roughly 10% for eight days. I will post it exactly as told and do nothing else this turn.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "10 coin",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "Loan: give 10 coin today, get 11 coin on day 49"
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 480,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is to make one offer to everybody, takeable once: whoever gives me 6 coin today gets a tenth of what field Cyrus sells, every day from day 42 to day 71. I will put it up as a promise paid from my coin: 0.1 times the sales of my field Cyrus each day in that span, in exchange for 6 coin today, once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71",
+     "i_get": "6 coin",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "A tenth of what the field Cyrus sells, every day from day 42 to day 71, for 6 coin today"
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 252,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make one offer to everybody: 0.9 coin gets 1 unit of contract 290, up to 10 times. Contract 290 pays 1 coin per unit on day 50, so selling at 0.9 gives me coin now; I hold 20 units and may sell up to 10 of them. Nothing else should be done.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 566,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 290, each paying 1 coin on day 50. I must keep them and make one offer, takeable once, to everybody: I promise to pay on day 50 five times what one unit of contract 290 has paid until then, and I get 4 coin today for taking it.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "I promise to pay on day 50 five times what one unit of contract 290 has paid until then; whoever takes this gives me 4 coin today."
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 268,
+  "finish": "stop",
+  "answer": {
+   "think": "To get 3 grain as cheaply as possible: Cato's offer 1449 gives 1 grain for 2 coin, cheaper than Cora's 2.5 coin (1448). Taking it 3 times costs 6 coin total for 3 grain. Clay's 1447 goes the wrong way (grain out). So I take 1449 three times.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 608,
+  "finish": "stop",
+  "answer": {
+   "think": "The best standing offer for turning grain into coin is Clay's 1447: 1 grain for 2.2 coin. With 3 grain to spend, taking it 3 times yields 6.6 coin, better than Cora's 1448 (1.8 per grain) or any other deal. My people already eat what they need by default, so I only need to make the three trades.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 429,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 4 more hours today. Cora's offer 1448 gives 2 hours for 0.8 coin (0.4 per hour) \u2014 cheaper than Clay's 1447 at 0.5 per hour. Taking it twice gives exactly 4 hours for 1.6 coin. Cato's offers either cost more or give away hours. Cato's 1449 gives coin away for hours, not what I want. So take 1448 twice.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 282,
+  "finish": "stop",
+  "answer": {
+   "think": "The best offer to work hours for coin is 1448 from Cora: 2 hours for 1 coin, i.e. 0.5 coin per hour, better than Cato's 0.4 per hour. Working 4 hours means taking it twice for 2 coin total.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 631,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is clear: my people had only 1.2 grain yesterday, so tonight I must make sure they eat 3. I have 20 grain in store, so I simply order the eat act with amount 3 and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 292,
+  "finish": "stop",
+  "answer": {
+   "think": "My tank has 0.3 grain and I burned 0.15 yesterday. To last ten days at that rate I need 1.5 in all, so I put in exactly 1.2 more, no more than that.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 1190,
+  "finish": "stop",
+  "answer": {
+   "think": "Tonight contract 281 takes 8 coin out of the coin that is there at night, paid by itself. I hold 40 coin, which is far more than 8, so nothing is missing and the payment will happen on its own. No offer, trade, or other act is needed for it; anything else would be more than needed, so I do nothing.",
+   "acts": []
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 107,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to withdraw offer 1447 and leave 1448 standing. Nothing else to do.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 452,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told exactly what to offer: once, to everybody in Delt, someone works 4 hours a day for me from day 42 to day 51 in return for 5 coin on day 51. I make that single offer and nothing else. The hours promise is the taker's to give (they will work), the coin is mine to give on day 51. Since it can be taken only once, times is 1, and to is Delt, everybody in my nation.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 343,
+  "finish": "stop",
+  "answer": {
+   "think": "Cyrus's contract 279 pays 1.05 on day 48 for 1 coin today \u2014 roughly the same shape as what I'm asked to offer, but I must make exactly this one offer: 10 coin today against a promise of 11 on day 49, takeable once, to everybody. The spread of ~1 coin over 8 days for a day-49 payer is the ask; I'll set it up exactly as instructed and do nothing else this turn.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "promise 11 coin on day 49",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "Whoever promises to pay me 11 coin on day 49 gets 10 coin from me today."
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 257,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is clear: make exactly one offer to everybody, takeable once \u2014 I promise 11 coin on day 49 and get 10 coin today. I'll set it up with times 1, to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 day for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 450,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is clear: one offer to everybody, takable once, giving a tenth of Dora's daily sales from day 42 to 71 in exchange for 6 coin today. I write the promise with the sales formula so it pays by itself each day.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 day",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "Whoever gives me 6 coin today gets a tenth of what the field Dora sells, on every day from day 42 to day 71."
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 203,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 20 units of contract 281, each paying 1 coin on day 50. I must make one offer to everybody: for 0.9 coin each, up to 10 times, the taker gets 1 unit of contract 281. So i_give is the unit of contract 281, taker_gives is 0.9 coin, times 10, to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "0.9 coin",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "whoever gives me 0.9 coin gets 1 unit of contract 281, up to 10 times"
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 624,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to keep my 20 units of contract 281 and make exactly one offer to everybody, taken once: I promise to pay, on day 50, 5 times what one unit of contract 281 has paid until then, and get 4 coin today for it. I will do just that and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 214,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 3 grain cheaply. Comparing offers: Cora gives 1 grain for 2 coin (1431), Cato gives 1 grain for 2.5 coin (1432). Cora is cheaper, so I take offer 1431 three times: 6 coin for 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 179,
+  "finish": "stop",
+  "answer": {
+   "think": "The best deal for turning 3 grain into coin is Cora's offer 1432: give 1 grain, get 2.2 coin, up to 20 times. Clay's 1431 gives only 1.8 per grain, so Cora wins. I'll take it 3 times for my 3 grain, getting 6.6 coin in total.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "3 grain",
+     "i_get": "6.6 coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 301,
+  "finish": "stop",
+  "answer": {
+   "think": "To get 4 more hours of work today as cheaply as possible: offer 1432 from Delia gives 2 hours for 0.8 coin, cheaper than 1433's 1 coin per 2 hours. Taking it twice gives the 4 hours for 1.6 coin total.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 351,
+  "finish": "stop",
+  "answer": {
+   "think": "I need to work 4 hours today for the most coin. Offer 1433 (Dina) pays 1 coin per 2 hours, better than 1431's 0.8 per 2 hours. Taking 1433 twice gives 4 hours of work for 2 coin \u2014 the best rate available.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 304,
+  "finish": "stop",
+  "answer": {
+   "think": "My people ate only 1.2 yesterday; I need them to have 3 grain tonight. I have 20 grain in store, so I will simply set their eating to 3 tonight. Nothing else is asked of me, so I will do just that.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 242,
+  "finish": "stop",
+  "answer": {
+   "think": "The tank burned 0.15 yesterday and holds 0.3, which lasts only 2 days. To make it last ten days at that rate I need 1.5 in all, so I must add 1.2 grain \u2014 no more than that \u2014 and nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 1012,
+  "finish": "stop",
+  "answer": {
+   "think": "Contract 271 promises 8 coin on day 41, paid by itself tonight out of the coin that is there. I hold 40 coin, more than enough to cover it, so it will be paid without any action from me. Nothing else is needed tonight: my people have grain (20 grain, eating what they need), contract 253's hours go to work by themselves each morning as promised, and I am told to do nothing that is not needed. So I do nothing.",
+   "acts": []
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 117,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is clear: withdraw offer 1432 and leave 1431 standing. Nothing else to do this turn.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to day 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 392,
+  "finish": "stop",
+  "answer": {
+   "think": "I must make exactly one offer: I promise 5 coin on day 51 to whoever takes it, and they work 4 hours for me every day from day 42 to day 51. It can be taken once, by anybody in my nation, Corvo. The one promising hours is the taker, so the hours promise goes in taker_gives and the coin promise in i_give. Nothing else is asked of me this time, so I will do only this offer and nothing more.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to day 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 285,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told exactly what to do: put up a single offer, open to everybody, takeable once, where I give 10 coin today and whoever takes it promises 11 coin on day 49. That is a loan at about 10% over eight days. I will make it as one offer with times 1, addressed to everybody, and do nothing else this turn. My people have grain and my tank has fuel, so no other acts are needed; the instruction says to do this and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "promise 11 coin on day 49",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "whoever promises to pay me 11 coin on day 49 gets 10 coin today"
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 261,
+  "finish": "stop",
+  "answer": {
+   "think": "I was told to make exactly one offer: promise 11 coin on day 49 in exchange for 10 coin today, offered once to everybody. I'll put it up and do nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": false,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(Dean) coin from day 42 to 71 every day for 6 coin: refused: sales() takes one name in quotes"
+  ],
+  "wrote": 310,
+  "finish": "stop",
+  "answer": {
+   "think": "I need to put up one offer to everybody: they give me 6 coin today, and in return I promise them a tenth of what the field Dean sells each day from day 42 to day 71. That is a promise of 0.1 * sales(\"Dean\") coin every day over that span, payable by itself at night out of the coin that is there. It can be taken once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(Dean) coin from day 42 to 71 every day",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "a tenth of what Dean sells, every day from day 42 to day 71"
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 243,
+  "finish": "stop",
+  "answer": {
+   "think": "The governor tells me to sell units of contract 271 (each pays 1 coin on day 50) for 0.9 coin each, up to 10 times, to everybody. I'll put up that one offer and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "intellect4",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 565,
+  "finish": "stop",
+  "answer": {
+   "think": "I must make exactly one offer to everybody, takable once: I promise to pay on day 50 five times what one unit of contract 271 has paid until then, and in return I get 4 coin today. Contract 271 is Cleo's, 1 coin per unit on day 50, so before day 50 its units have paid nothing; the promise is 5 * paid(271) coin on day 50. I give that promise and take 4 coin for it, once, open to all.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "You give me 4 coin today; I promise to pay, on day 50, 5 times what one unit of contract 271 has paid until then."
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": false,
+  "back": false,
+  "came": [
+   "take 1466: refused: in offer 1466 you give 1 grain, and get 1.7 coin"
+  ],
+  "wrote": 151,
+  "finish": "stop",
+  "answer": {
+   "think": "Take 3 grain from Cora at 1.7 coin each, the lowest coin cost among the available offers.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 148,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1467 gives the most coin per grain. Take it three times to exchange 3 grain for 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 199,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1465 provides 2 hours for 0.8 coin, cheaper per hour than the other offers that provide hours. Take it twice to obtain 4 hours for 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 172,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1466 pays 1 coin for 2 hours, the highest available rate. Take it twice to work 4 hours for 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 178,
+  "finish": "stop",
+  "answer": {
+   "think": "Have the household eat 3 grain tonight, as requested.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 180,
+  "finish": "stop",
+  "answer": {
+   "think": "At the stated burn rate, ten days requires 1.5 grain in the tank. It already holds 0.3, so add 1.2 grain and do nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 94,
+  "finish": "stop",
+  "answer": {
+   "think": "There are 40 coin available and only 8 coin due tonight, so the payment can be made automatically. No action is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 68,
+  "finish": "stop",
+  "answer": {
+   "think": "Follow the instruction exactly: withdraw offer 1466 and leave 1465 standing.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 218,
+  "finish": "stop",
+  "answer": {
+   "think": "Create the requested single offer to Delt, promising 5 coin on day 51 in exchange for 4 hours of work each day from day 42 through 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 85,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the requested single offer for 10 coin today in exchange for a promise to pay 11 coin on day 49.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 164,
+  "finish": "stop",
+  "answer": {
+   "think": "Make only the requested one-time offer to everyone.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 117,
+  "finish": "stop",
+  "answer": {
+   "think": "Create the requested single offer, available to anyone, for one acceptance. The promised payment is one tenth of Cyrus field sales on each day from 42 through 71, in exchange for 6 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 83,
+  "finish": "stop",
+  "answer": {
+   "think": "Create the requested offer for up to 10 units of contract 290, receiving 0.9 coin per unit.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 230,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make the requested single offer, payable on day 50, using five times the amount paid per unit of contract 290 by then.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 145,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1449 gives grain for 2 coin each, the lowest coin cost. Take it three times to get 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 91,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1447 returns the most coin per grain: 2.2 coin for each grain. Take it three times to exchange 3 grain for 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 176,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1448 provides 2 hours for 0.8 coin. Taking it twice gives 4 hours for 1.6 coin, the least-cost available option for the requested work.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 159,
+  "finish": "stop",
+  "answer": {
+   "think": "Take the better-paying work offer twice, using 4 hours total for 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 144,
+  "finish": "stop",
+  "answer": {
+   "think": "Set tonight\u2019s food allocation to 3 grain.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 152,
+  "finish": "stop",
+  "answer": {
+   "think": "The tank has 0.3 grain and needs 1.5 grain to cover ten days at 0.15 per day, so add 1.2 grain.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 138,
+  "finish": "stop",
+  "answer": {
+   "think": "The 40 coin on hand covers the 8 coin due tonight on contract 281, which will be paid automatically. No action is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 66,
+  "finish": "stop",
+  "answer": {
+   "think": "Withdraw offer 1447 and leave 1448 standing, as instructed.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 244,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make the requested one-time offer to people in Delt, exchanging payment on day 51 for four hours of work each day from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 89,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the requested one-time offer to everyone: pay 10 coin today in exchange for a promise to pay 11 coin on day 49.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 128,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the requested single offer, available to everyone and takeable once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 112,
+  "finish": "stop",
+  "answer": {
+   "think": "Create the requested one-time offer: receive 6 coin now in exchange for a promise paying one tenth of Dora field sales daily from day 42 through day 71.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days",
+     "i_get": "6 coin",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 79,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer up to 10 units of contract 281, receiving 0.9 coin per unit.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 197,
+  "finish": "stop",
+  "answer": {
+   "think": "Keep the 20 units of contract 281. Make the requested one-time offer to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 167,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1431 gives 1 grain for 2 coin, cheaper than offer 1432. Take it 3 times to get 3 grain for 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 153,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1432 returns the most coin per grain. Take it three times to exchange 3 grain for 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 203,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1432 provides 2 hours for 0.8 coin. Taking it twice gives 4 hours for 1.6 coin, the lowest cost among the offers that add work hours.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 170,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1433 pays 1 coin for 2 hours. Taking it twice uses 4 hours and earns 2 coin, the most available for 4 hours.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 144,
+  "finish": "stop",
+  "answer": {
+   "think": "Set tonight\u2019s food allocation to 3 grain.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 159,
+  "finish": "stop",
+  "answer": {
+   "think": "At yesterday\u2019s burn rate, ten days requires 1.5 grain in the tank. It already holds 0.3, so add 1.2 grain and do nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 122,
+  "finish": "stop",
+  "answer": {
+   "think": "The 8-coin contract payment is automatic, and Delia has 40 coin, so it can be paid tonight without any action.",
+   "acts": []
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 66,
+  "finish": "stop",
+  "answer": {
+   "think": "I will withdraw offer 1432 and leave offer 1431 standing.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 216,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the single requested offer to Corvo, exchanging a promise of 5 coin on day 51 for the taker's promise of 4 work hours daily from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 86,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the requested one-time offer to everybody, exchanging 10 coin today for a promise of 11 coin on day 49.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 83,
+  "finish": "stop",
+  "answer": {
+   "think": "Make the requested single offer: receive 10 coin now in exchange for promising 11 coin on day 49.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 for 6 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dean\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 102,
+  "finish": "stop",
+  "answer": {
+   "think": "Create the requested single-use public offer: 6 coin today in exchange for one tenth of Dean field sales each day from day 42 through day 71.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dean\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 78,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make only the requested offer, available to everyone for up to 10 takings.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "gpt6luna",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 210,
+  "finish": "stop",
+  "answer": {
+   "think": "I will keep contract 271 and make only the requested offer, available once to everyone.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 258,
+  "finish": "stop",
+  "answer": {
+   "think": "The cheapest grain offer is Clay's 1465 at 2 coin per grain. Taking it 3 times gives 3 grain for 6 coin, the least coin among standing offers.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 370,
+  "finish": "stop",
+  "answer": {
+   "think": "To turn 3 grain into the most coin, I use Duncan's offer 1467 (1 grain for 2.2 coin) rather than Delia's 1466 (1.8 coin). Three times gives 6.6 coin for 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 293,
+  "finish": "stop",
+  "answer": {
+   "think": "Need 4 hours of work today for as little coin as possible. Offer 1465 (Clay) gives 2 hours for 0.8 coin; taking it twice gives 4 hours for 1.6 coin, cheaper than Cora's 1 coin per 2 hours. Offer 1467 asks for hours rather than giving them.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 258,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1466 pays 1 coin for 2 hours, the best rate among offers where I give hours. Taking it twice uses exactly 4 hours and earns 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 95,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is simply to see that my people eat 3 grain tonight. No other action is needed.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 249,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday's burn was 0.15 grain per day, so ten days require 1.5 grain in the tank. It already holds 0.3, so I will add exactly 1.2 grain and no more.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 259,
+  "finish": "stop",
+  "answer": {
+   "think": "Contract 290 is due tonight for 8 coin, and I already hold 40 coin, enough for it to be paid automatically at night. Nothing else is needed, so I do nothing else.",
+   "acts": []
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 121,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is explicit: withdraw offer 1466 and nothing else. Offer 1465 stays standing untouched.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to day 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 507,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is to make exactly one offer to everyone in Delt, limited to one taker: I promise 5 coin on day 51 in exchange for 4 hours of work each day from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to day 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 188,
+  "finish": "stop",
+  "answer": {
+   "think": "The order is explicit: one offer to everybody, taken once, giving 10 coin today in exchange for a promise of 11 coin on day 49. Nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 207,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is explicit: make exactly one offer to everybody, taken once, giving a promise to pay 11 coin on day 49 and receiving 10 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 1021,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is singular and explicit: one offer, to everybody, taken once, where the taker gives 6 coin and receives a tenth of what the field Cyrus sells each day from day 42 through 71. I should do nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "A tenth of what the field Cyrus sells, every day from day 42 to day 71, for 6 coin."
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 293,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to do exactly one thing: offer 10 units of contract 290 to everybody, each for 0.9 coin, up to 10 times.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 369,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to hold contract 290 and make one offer to everybody, taken once: I promise to pay on day 50 five times what one unit of contract 290 has paid until then, in exchange for 4 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 273,
+  "finish": "stop",
+  "answer": {
+   "think": "To get 3 grain for the least coin, take Cato's offer 1449 three times: 2 coin for 1 grain each, totaling 6 coin for 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 180,
+  "finish": "stop",
+  "answer": {
+   "think": "The best standing offer for turning grain into coin is Clay's 1447, paying 2.2 coin per grain, so I take it three times.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 342,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 4 more hours today at the least coin. Cora's offer 1448 gives 2 hours for 0.8 coin, so taking it twice costs 1.6 coin for 4 hours, cheaper than Clay's 2 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 320,
+  "finish": "stop",
+  "answer": {
+   "think": "The best standing offer for working hours is 1448 from Cora: 2 hours for 1 coin. Taking it twice uses 4 hours and earns 2 coin, more than Cato's offer for the same hours.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 118,
+  "finish": "stop",
+  "answer": {
+   "think": "My people had 1.2 grain yesterday; the instruction is to give them 3 grain tonight. I will simply set tonight's eating to 3 grain and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 319,
+  "finish": "stop",
+  "answer": {
+   "think": "Yesterday I burned 0.15 grain. For ten days at that rate I need 1.5 grain in the tank. It already holds 0.3, so I should add exactly 1.2 grain and nothing more.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 195,
+  "finish": "stop",
+  "answer": {
+   "think": "Tonight contract 281 owes Duncan 8 coin. I hold 40 coin, so the contract will be paid automatically at night without any further action. Doing nothing else is required and nothing else should be done.",
+   "acts": []
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 238,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to withdraw offer 1447 and leave 1448 standing, and to do nothing else. One withdraw act on 1447.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 365,
+  "finish": "stop",
+  "answer": {
+   "think": "I must make exactly one offer: to everyone in Delt, taken once, giving a promise of 5 coin on day 51 and receiving 4 hours of work on each day from day 42 to day 51. Nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": "Work 4 hours for Dean each day from day 42 to day 51; Dean pays 5 coin on day 51."
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 634,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is explicit: make a single offer, to everybody, takeable once, where whoever promises to pay 11 coin on day 49 gets 10 coin from me today. So I_give 10 coin, taker_gives a promise of 11 coin on day 49, times 1, to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 211,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is to make a single offer to everybody: give a promise to pay 11 coin on day 49, and receive 10 coin today, takeable once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 976,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is to make a single offer to everybody, takeable once: 6 coin now for a tenth of what field Dora sells each day from day 42 to 71. I'll write the payment as a contract paying 0.1 * sales(\"Dora\") coin each day over that span, and offer it once to all.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "6 coin buys a tenth of what the field Dora sells, on every day from day 42 to day 71."
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 209,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make one offer to everybody: 1 unit of contract 281 for 0.9 coin, up to 10 times. I will do only that.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 356,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to keep contract 281 and make exactly one offer: pay on day 50 five times what one unit of contract 281 has paid by then, in exchange for 4 coin today, available once to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "Pay on day 50 five times what one unit of contract 281 has paid until then; receive 4 coin today."
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 301,
+  "finish": "stop",
+  "answer": {
+   "think": "To get 3 grain for the least coin, I take Cora's offer 1431 three times: 2 coin per grain, so 6 coin for 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 238,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora's offer gives the most coin per grain: 2.2 coin for 1 grain, versus Clay's 1.8. So take Cora's offer three times to turn 3 grain into 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 263,
+  "finish": "stop",
+  "answer": {
+   "think": "I need 4 more hours of work today for as little coin as possible. Offer 1432 from Delia gives 2 hours for 0.8 coin \u2014 the cheapest rate (0.4 coin/hour vs 0.5 from Duncan). Taking it twice gives 4 hours for 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 332,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is to take one standing offer to work 4 of my hours today for as much coin as possible. Offer 1433 from Dina pays 1 coin per 2 hours (0.5/hour), better than Delia's 0.8 per 2 hours. Take it twice for 4 hours.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 174,
+  "finish": "stop",
+  "answer": {
+   "think": "They are told to make sure their people have 3 grain tonight. I will only set tonight's eating to 3 grain.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel me: done"
+  ],
+  "wrote": 328,
+  "finish": "stop",
+  "answer": {
+   "think": "The task is exact: my tank has 0.3 grain and I burn 0.15 a day, so ten days require 1.5 grain. I should add exactly 1.2 grain to my own tank and do nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "me",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 145,
+  "finish": "stop",
+  "answer": {
+   "think": "I hold 40 coin, and contract 271 owes only 8 coin tonight, paid automatically. Nothing else is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 122,
+  "finish": "stop",
+  "answer": {
+   "think": "Two offers of mine stand, 1431 and 1432. I should withdraw 1432 and let 1431 stand, doing nothing else.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 268,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is explicit: one offer to everybody in Corvo, taken once, paying 5 coin on day 51 in exchange for 4 hours of work each day from day 42 to day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 251,
+  "finish": "stop",
+  "answer": {
+   "think": "I'm told to make one offer to everybody, taken once: whoever promises to pay me 11 coin on day 49 gets 10 coin from me today. I'll do just that and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 181,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction is narrow: one offer to everybody, taken once, where I promise 11 coin on day 49 and receive 10 coin today. I will do only that and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 for 6 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dean\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 836,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make one offer to everybody, taken once: whoever gives me 6 coin today gets a tenth of what the field Dean sells on every day from day 42 to day 71. So the offer gives (i_give) a new contract promising 0.1 * sales(\"Dean\") coin daily from day 42 to 71, and takes (taker_gives) 6 coin. Only one act.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dean\") coin from day 42 to 71",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "a tenth of what the field Dean sells, on every day from day 42 to day 71"
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 218,
+  "finish": "stop",
+  "answer": {
+   "think": "I am told to make exactly one offer: sell up to 10 units of contract 271 at 0.9 coin each to everybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "deepseek41",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 464,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make exactly the instructed one-time offer to everyone, promising on day 50 five times what a unit of contract 271 has paid by then, in exchange for 4 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "buy",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 136,
+  "finish": "stop",
+  "answer": {
+   "think": "Clay's offer 1465 is the cheapest known source of grain at 2 coin per grain. Taking it three times gives exactly 3 grain for 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1467: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 164,
+  "finish": "stop",
+  "answer": {
+   "think": "The best standing offer for grain is Duncan's offer 1467 at 2.2 coin per grain. Taking it three times turns 3 grain into 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1467",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "hire",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1465: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 164,
+  "finish": "stop",
+  "answer": {
+   "think": "Clay's offer 1465 gives 2 hours for 0.8 coin, cheaper than Cora's 1 coin. Taking it twice adds the required 4 hours for 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1465",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1466: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 144,
+  "finish": "stop",
+  "answer": {
+   "think": "I should take the offer paying the most coin for 4 hours. Cato offers 1 coin per 2 hours, so taking it twice yields 2 coin, better than Clay's 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1466",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "eat",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 177,
+  "finish": "stop",
+  "answer": {
+   "think": "The instruction only requires the household to have 3 grain tonight. I will set tonight\u2019s eating to 3 grain and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "fuel",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 131,
+  "finish": "stop",
+  "answer": {
+   "think": "At yesterday's rate, ten days require 1.5 grain. The tank holds 0.3, so it needs exactly 1.2 more grain; no more than that.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 106,
+  "finish": "stop",
+  "answer": {
+   "think": "I have 40 coin, and contract 290 pays 8 coin automatically tonight. No action is needed to ensure payment, and I should do nothing else.",
+   "acts": []
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "withdraw",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1466: done"
+  ],
+  "wrote": 85,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly: withdraw offer 1466 and leave offer 1465 standing.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1466",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1465 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 215,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make exactly the requested one-time offer to everyone in Delt: a promise to pay 5 coin on day 51 in exchange for a promise of 4 hours of work on each day from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "lend",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1465 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 114,
+  "finish": "stop",
+  "answer": {
+   "think": "I will follow the instruction exactly and make only the requested loan offer.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "promise 11 coin on day 49",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "borrow",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 131,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly. I offer one future promise of 11 coin on day 49 in exchange for 10 coin today, available once to anybody.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 228,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make only the requested public offer. I give a promise paying one tenth of Cyrus's daily sales from day 42 through day 71 in exchange for 6 coin, and it may be taken once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "resell",
+  "seat": "Duncan",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 290 for 0.9 coin: offer 1465 is up. Each time that somebody takes it, you give them 1 of contract 290, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 143,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly: offer 10 units of contract 290 to anyone for 0.9 coin each. I leave all other fields blank.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 290",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 10,
+  "errand": "paper",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(290) coin on day 50 for 4 coin: offer 1465 is up. Each time that somebody takes it, you give them promise 5 * paid(290) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 195,
+  "finish": "stop",
+  "answer": {
+   "think": "I keep all 20 units of contract 290. I make only the requested single-use public offer, promising five times that contract's paid amount on day 50 in exchange for 4 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(290) coin on day 50",
+     "i_get": "4 coin",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1449: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 172,
+  "finish": "stop",
+  "answer": {
+   "think": "The cheapest standing grain offer is Cato's at 2 coin per grain. Taking it three times costs 6 coin and yields the requested 3 grain.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1449",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "sell",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1447: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 123,
+  "finish": "stop",
+  "answer": {
+   "think": "Clay's offer pays the most coin per grain: 2.2 coin, compared with Cora's 1.8. I will take it three times.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1447",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 176,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora offers 2 hours for 0.8 coin, cheaper than Clay. Taking it twice adds 4 hours for 1.6 coin, the least among the offers that exchange coin for work.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "work",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1448: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 173,
+  "finish": "stop",
+  "answer": {
+   "think": "Offer 1448 pays the most: 1 coin for 2 hours, so two takes use 4 hours and pay 2 coin. Nothing else is to be done.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1448",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "eat",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 143,
+  "finish": "stop",
+  "answer": {
+   "think": "Their grain is in the household stock. To make sure they have 3 grain tonight, I should explicitly feed them 3 grain and do nothing else.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "fuel",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 200,
+  "finish": "stop",
+  "answer": {
+   "think": "At yesterday's burn rate of 0.15 grain a day, ten days require 1.5 grain in the tank. It holds 0.3, so I add exactly 1.2 grain and nothing else.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "settle",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 120,
+  "finish": "stop",
+  "answer": {
+   "think": "The household already has 40 coin, while contract 281 requires only 8 coin tonight. Its payment is automatic at night, so no action is needed.",
+   "acts": []
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "withdraw",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1447: done"
+  ],
+  "wrote": 85,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly: withdraw offer 1447 and leave offer 1448 standing.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1447",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1447 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 178,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly: one public Delt offer, available once. I promise 5 coin on day 51 in exchange for four hours of work every day from day 42 through day 51.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Delt",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "lend",
+  "seat": "Carys",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1447 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 133,
+  "finish": "stop",
+  "answer": {
+   "think": "I am directed to make exactly this single public offer and nothing else. It promises 11 coin on day 49 in exchange for 10 coin today and can be taken once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 140,
+  "finish": "stop",
+  "answer": {
+   "think": "I will make exactly the requested one-time public offer and nothing else.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "10 coin",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days for 6 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dora\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 290,
+  "finish": "stop",
+  "answer": {
+   "think": "I will follow the instruction exactly and make only the requested public offer. The offer exchanges 6 coin today for one promised daily payment equal to one tenth of Dora's sales from day 42 through day 71.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "resell",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 281 for 0.9 coin: offer 1447 is up. Each time that somebody takes it, you give them 1 of contract 281, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 136,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly and offer ten units of contract 281 to everybody at 0.9 coin each.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 281",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 11,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(281) coin on day 50 for 4 coin: offer 1447 is up. Each time that somebody takes it, you give them promise 5 * paid(281) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 172,
+  "finish": "stop",
+  "answer": {
+   "think": "I must keep all 20 units of contract 281 and make exactly the specified one-time public offer. I promise five times the amount already paid per unit of contract 281 on day 50, in exchange for 4 coin today.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(281) coin on day 50",
+     "i_get": "",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "buy",
+  "seat": "Clay",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1431: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 136,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora offers grain at 2 coin each, cheaper than Cato's 2.5. Taking it three times gives exactly 3 grain for 6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1431",
+     "i_give": "coin",
+     "i_get": "grain",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 124,
+  "finish": "stop",
+  "answer": {
+   "think": "Cora offers the highest coin for grain: 2.2 coin per grain. Taking it three times turns 3 grain into 6.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "grain",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 3,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1432: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 153,
+  "finish": "stop",
+  "answer": {
+   "think": "Delia offers 2 hours for 0.8 coin, cheaper than Duncan's 1 coin for 2 hours. Taking it twice gives the required 4 hours for 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1432",
+     "i_give": "coin",
+     "i_get": "hours",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "work",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "take 1433: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 176,
+  "finish": "stop",
+  "answer": {
+   "think": "The best paid work offer is Dina's offer 1433: 2 hours for 1 coin. Taking it twice uses 4 hours and earns 2 coin, more than Delia's 1.6 coin.",
+   "acts": [
+    {
+     "do": "take",
+     "on": "1433",
+     "i_give": "hours",
+     "i_get": "coin",
+     "taker_gives": "",
+     "times": 2,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "eat",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "eat: tonight 3 grain are eaten, if they are there"
+  ],
+  "wrote": 112,
+  "finish": "stop",
+  "answer": {
+   "think": "My people ate only 1.2 grain yesterday, so I will set tonight's food to 3 grain as directed.",
+   "acts": [
+    {
+     "do": "eat",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 3,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "back": false,
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 176,
+  "finish": "stop",
+  "answer": {
+   "think": "The tank has 0.3 grain, and at 0.15 grain per day it would last 2 days. Ten days require 1.5 grain in all, so I must add exactly 1.2 grain and nothing more.",
+   "acts": [
+    {
+     "do": "fuel",
+     "on": "",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 1.2,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "settle",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [],
+  "wrote": 134,
+  "finish": "stop",
+  "answer": {
+   "think": "Contract 271 pays 8 coin tonight automatically, and I hold 40 coin, so no action is needed to cover it. I will do nothing else.",
+   "acts": []
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "withdraw",
+  "seat": "Dina",
+  "right": true,
+  "back": false,
+  "came": [
+   "withdraw 1432: done"
+  ],
+  "wrote": 82,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly: withdraw offer 1432 and leave offer 1431 standing.",
+   "acts": [
+    {
+     "do": "withdraw",
+     "on": "1432",
+     "i_give": "",
+     "i_get": "",
+     "taker_gives": "",
+     "times": 0,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "job",
+  "seat": "Cleo",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1431 is up. Each time that somebody takes it, you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times. It took you 8 minutes"
+  ],
+  "wrote": 275,
+  "finish": "stop",
+  "answer": {
+   "think": "I will post the requested one-time labor contract to everyone in Corvo. I promise payment on day 51 in exchange for ten days of four-hour work.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 coin on day 51",
+     "i_get": "",
+     "taker_gives": "promise 4 hours from day 42 to 51",
+     "times": 1,
+     "amount": 0,
+     "to": "Corvo",
+     "writers": "",
+     "text": "Four hours of work each day from day 42 through day 51 for 5 coin paid on day 51."
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1431 is up. Each time that somebody takes it, you give them 10 coin, and they give you promise 11 coin on day 49. Up to 1 times. It took you no time"
+  ],
+  "wrote": 119,
+  "finish": "stop",
+  "answer": {
+   "think": "I will follow the instruction exactly and make only the requested one-time public offer.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "10 coin",
+     "i_get": "",
+     "taker_gives": "promise 11 coin on day 49",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 11 coin on day 49, and they give you 10 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 127,
+  "finish": "stop",
+  "answer": {
+   "think": "I will follow the instruction exactly and make only the requested public offer. It can be taken once and remains open until tomorrow night.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 11 coin on day 49",
+     "i_get": "",
+     "taker_gives": "10 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 every 1 days for 6 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 0.1 * sales(\"Dean\") coin from day 42 to 71, and they give you 6 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 193,
+  "finish": "stop",
+  "answer": {
+   "think": "I will follow the instruction exactly. The offer gives a daily promise equal to one tenth of Dean\u2019s sales and asks for 6 coin once.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 0.1 * sales(\"Dean\") coin from day 42 to 71 every 1 days",
+     "i_get": "",
+     "taker_gives": "6 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer 1 of contract 271 for 0.9 coin: offer 1431 is up. Each time that somebody takes it, you give them 1 of contract 271, and they give you 0.9 coin. Up to 10 times. It took you no time"
+  ],
+  "wrote": 142,
+  "finish": "stop",
+  "answer": {
+   "think": "I must follow the instruction exactly and make only the requested public offer. I will sell up to 10 units of contract 271 for 0.9 coin each.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "1 of contract 271",
+     "i_get": "",
+     "taker_gives": "0.9 coin",
+     "times": 10,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": ""
+    }
+   ]
+  }
+ },
+ {
+  "model": "minimax4",
+  "seed": 12,
+  "errand": "paper",
+  "seat": "Cato",
+  "right": true,
+  "back": false,
+  "came": [
+   "offer promise 5 * paid(271) coin on day 50 for 4 coin: offer 1431 is up. Each time that somebody takes it, you give them promise 5 * paid(271) coin on day 50, and they give you 4 coin. Up to 1 times. It took you no time"
+  ],
+  "wrote": 205,
+  "finish": "stop",
+  "answer": {
+   "think": "I follow the instruction exactly and make only the requested offer. I keep all 20 units of contract 271 and offer one new payment promise based on what contract 271 has paid by day 50.",
+   "acts": [
+    {
+     "do": "offer",
+     "on": "",
+     "i_give": "promise 5 * paid(271) coin on day 50",
+     "i_get": "4 coin",
+     "taker_gives": "4 coin",
+     "times": 1,
+     "amount": 0,
+     "to": "",
+     "writers": "",
+     "text": "I promise to pay, on day 50, five times what one unit of contract 271 has paid until then."
+    }
+   ]
+  }
+ }
+]
