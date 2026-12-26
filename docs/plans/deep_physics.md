@@ -529,3 +529,37 @@ The same thirteenth morning of the third workshop, the same marks, the same word
 **Our guess beforehand:** better bookkeeping, some written agreements between two, and nothing that goes round.
 
 It stops at day 25 or at the approved sum, whichever comes first.
+
+#### Result
+
+**No mark was cut at all**, not even a name on a tool. In 13 days nobody spoke of marks. In what the models show of their thinking, one of them twice passed over marks as something that costs little, and went on. By the reading fixed beforehand, the world itself gives too little reason to write a promise. The small models were not what was missing. Record: `outputs/native/deep_marks_strong.json`, every reply in `outputs/records/native-deep.tar.xz`.
+
+**They dealt a great deal, and settled at once.** This is the busiest economy of the workshops:
+
+- *Tools were lent for a fee.* Rand let Usk and Noor have its hard edge for one cut each, for 1 energy, and got it back the same day both times. Noor found nothing left to cut, and Rand paid the fee back unasked.
+- *Work was split by contract.* Aldo cut on Imre's tile, kept the energy that came up, and handed over half of the stuff, on two days.
+- *Whoever was paid beforehand delivered.* We found no advance payment that was not answered with the goods within three days, but for one made on the last day. Quin also handed Stev the edge that had been owed since day 12.
+
+So debts lasted a day or two, between two who could meet. There was nothing for paper to do.
+
+**What was left over became children.** A being keeps 15 energy without loss, and a tenth of what is over that leaks out each night. Pike on day 18: "Energy above 15 leaks, so a copy of me is a good use of it: two holders, six pieces of work a day, and more chance that something of me goes on." Wick and Stev did the same later. These are the first copies in any workshop. Pike called its copy kin and agreed with it that each would feed the other in need.
+
+**The hardest stuff so far.** On day 24 Stev blended a stuff of hardness 65 in four steps, and on the last day had an edge of it. Until then the best in any workshop was 42. It would open the next two layers.
+
+| Days 13 to 25 | Marks, small minds | Marks, stronger minds |
+|---|---|---|
+| Marks cut, of them promises | 4, 0 | 0, 0 |
+| Handovers between beings | 41 | 50 |
+| Blends | 25 | 69 |
+| Edges harder than 36 made | 1 | 5 |
+| Energy from the ground, from springs | 44, 235 | 207, 421 |
+| Energy held at the end | 84 | 289 |
+| Living, awake at the end | 8, 7 | 15, 15 |
+
+We said beforehand that we would read nothing into energy and lives, and one pair does not allow it. The table is for the record.
+
+**By model** (one draw of who got which): Sonnet made all three copies, 54 of the 69 blends and the only text that ran, a vessel that was to fill itself at a spring and brought 0.41 energy in six nights. Sol rented out, gave without asking back, and lived well. Kimi talked most and held least.
+
+**What we take from it.** We had written "all near, all poor" as the reason to expect. Near holds, poor does not: at the end eight of fifteen held more than they can keep without loss. This is a guess made after seeing the run: what is missing is a use for a surplus that is bigger than one being and pays back later. As long as whatever is left over can only leak or become a child, nobody has to raise anything from others, and nobody has a claim on tomorrow to sell.
+
+Three of 390 looks were lost because a host did not answer.
