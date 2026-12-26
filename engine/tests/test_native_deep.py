@@ -390,3 +390,26 @@ def test_a_blend_is_the_same_whoever_makes_it_however_written_and_in_whatever_am
         act(w, p.name, {"do": "blend", "on": "", "what": parts, "units": 18, "with": "", "text": "x"})
         seen.append(next(r["has"] for r in w.log if r["kind"] == "blend"))
     assert seen[0] == seen[1] == seen[2]
+
+
+def test_another_law_turns_one_property_of_all_blends_and_nothing_else():
+    import pickle
+
+    w = workshop(902, 12)
+    p = w.living()[0]
+    have(w, p, tol=5, fan=5)
+    for parts, name in (("1 tol, 3 fan", "one"), ("1 one, 1 tol", "two")):
+        act(w, p.name, {"do": "blend", "on": "", "what": parts, "units": 18, "with": "", "text": name})
+    assert "always in the same way" in w.rules()
+    v = pickle.loads(pickle.dumps(w))  # a branch is made from a saved morning
+    v.other_law("hard", "x")
+    assert "always in the same way" not in v.rules() and v.rules().replace("on the heat.", "on the heat, always in the same way.", 1) == w.rules()
+    for k, s in w.stuffs.items():
+        assert {q: x for q, x in v.stuffs[k].has.items() if q != "hard"} == {q: x for q, x in s.has.items() if q != "hard"}
+        assert (v.stuffs[k].has["hard"] == s.has["hard"]) == (not s.made)
+    q = v.people[p.name]
+    q.works = 1
+    before = dict(v.stuffs["one"].has)
+    act(v, p.name, {"do": "blend", "on": "", "what": "0.50 tol, 1.50 fan", "units": 18, "with": "", "text": "again"})  # the old recipe now gives what the old stuff has become
+    assert v.log[-1]["out"] == "one" and v.stuffs["one"].has == before == v.law.work([(v.stuffs["tol"], 25), (v.stuffs["fan"], 75)], 18).has
+    assert {n: (z.at, dict(z.has)) for n, z in v.people.items() if n != p.name} == {n: (z.at, dict(z.has)) for n, z in w.people.items() if n != p.name}

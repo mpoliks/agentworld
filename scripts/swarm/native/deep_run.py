@@ -2,6 +2,7 @@
 
 python -m scripts.swarm.native.deep_run --script             # free: what scripts do from the same start
 python -m scripts.swarm.native.deep_run --sixth --spend-approved   # the workshop of now; the earlier ones are played at the commits the plan names
+python -m scripts.swarm.native.deep_run --other-law --spend-approved   # one week twice from one saved morning, with and without a change of law
 python -m scripts.swarm.native.deep_run --score workshop-2 --to 10
 """
 
@@ -181,6 +182,25 @@ def one_day(w, minds, pool):
     w.end_day()
 
 
+def branch(name, source, day, law=None, said=None):
+    """A second history from one morning of another run on: the same beings, things and debts.
+
+    law: the property that blending now turns otherwise, and which draw of a new law. None leaves the law as it was.
+    said: a run that starts from the same morning. As long as a being sees the same as there, it answers the same."""
+    to = hr.OUT / f"deep-{name}"
+    if (to / "days").exists():
+        return
+    w = pickle.loads((hr.OUT / f"deep-{source}" / "days" / f"{day}.pkl").read_bytes())  # our own files only
+    w.steady = False  # neither branch is told that it always goes the same way
+    if law:
+        w.other_law(*law)
+    for f in (hr.OUT / f"deep-{said}").glob("*/replies.jsonl") if said else ():
+        (to / f.parent.name).mkdir(parents=True)
+        (to / f.parent.name / f.name).write_bytes(f.read_bytes())
+    (to / "days").mkdir(parents=True)
+    (to / "days" / f"{day}.pkl").write_bytes(pickle.dumps(w))
+
+
 def play(name, days, people, seed, panel, cap):
     folder = hr.OUT / f"deep-{name}"
     with hosted.alone(folder):
@@ -263,12 +283,15 @@ FOURTH = {**SECOND, "seed": 902, "days": 25, "cap": 0.25}  # the next harder wor
 FIFTH = {**FOURTH, "people": 36, "cap": 0.75, "panel": {m: (e, 3 * n, t) for m, (e, n, t) in SECOND["panel"].items()}}  # three times as many; stopped on day 12 for a fault in the law, played at commit 9d59f55
 SIXTH = FOURTH  # the fourth again, under the mended law
 
+BRANCH = {**SECOND, "days": 19, "cap": 0.08}  # a week from the thirteenth morning of the third workshop
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pick", action="store_true")
     parser.add_argument("--script", action="store_true")
     parser.add_argument("--sixth", action="store_true")
+    parser.add_argument("--other-law", action="store_true")
     parser.add_argument("--score")
     parser.add_argument("--to", type=int, default=999, help="score only the days up to this one")
     parser.add_argument("--spend-approved", action="store_true")
@@ -283,12 +306,18 @@ def main():
     elif a.score:
         g = json.loads((hr.OUT / f"deep-{a.score}" / "game.json").read_text())
         print(json.dumps(score([r for r in g["log"] if r["day"] <= a.to or (r["kind"] == "day" and r["day"] == a.to + 1)], g["stuffs"]), indent=1))
-    elif a.sixth:
+    elif a.sixth or a.other_law:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
         if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
             raise SystemExit("Commit the plan and code first")
-        play("workshop-6", **SIXTH)
+        if a.sixth:
+            play("workshop-6", **SIXTH)
+        else:
+            branch("law-as-before", "workshop-3", 13)
+            play("law-as-before", **BRANCH)
+            branch("other-law", "workshop-3", 13, law=("hard", 1), said="law-as-before")
+            play("other-law", **BRANCH)
 
 
 if __name__ == "__main__":

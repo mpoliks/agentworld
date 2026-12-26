@@ -13,7 +13,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from scripts.swarm.native import problems
-from scripts.swarm.native.matter import LAYERS, OPEN_FIRE, PROPERTIES, Matter
+from scripts.swarm.native.matter import LAYERS, NATURE, OPEN_FIRE, PROPERTIES, Matter
 from scripts.swarm.native.sandbox import FADE, MOST_PAGES, PAGE, PAGE_COST, E, No, coin, dist, units
 from scripts.swarm.native.world import NAMES
 
@@ -577,6 +577,14 @@ class Deep:
         self.note("blend", by=p.name, of=dict(shares), heat=round(heat), out=t, new=new, has=[round(self.stuffs[t].has[k]) for k in PROPERTIES], deep=self.stuffs[t].depth)
         return f"It became {coin(whole)} {t}: {self.about(t)}."
 
+    def other_law(self, prop, key):
+        """From now on blending does something else to one property. What was blended before turns with it; raw stuffs stay as they are."""
+        r = random.Random(f"other law {self.seed} {key}")
+        self.law.pull[prop] = [[r.gauss(0, 1) for _ in range(NATURE)] for _ in range(NATURE)]
+        self.steady = False  # the rules no longer say that it always goes the same way
+        for s in sorted((s for s in self.stuffs.values() if s.made), key=lambda s: s.depth):
+            s.has[prop] = self.law.work(s.made["of"], s.made["heat"]).has[prop]
+
     def about(self, t):
         return ", ".join(f"{k} {v:.0f}" for k, v in self.stuffs[t].has.items())
 
@@ -1061,7 +1069,7 @@ ENERGY
 STUFF
 - Everything is made of stuff, the ground too. Every stuff has eight numbers from 0 to 100. hard: it cuts what is softer. tough: how little it wears. melts: the heat it stands. burns: the heat it gives. carries: how much of the energy that runs through it arrives. keeps: how little energy leaks out of it. moves: how much of the energy put into it becomes motion. minds: how long a text it can follow.
 - The ground lies in layers, each harder than the one over it: {", ".join(str(n) for n in LAYERS)}. Bare hands cut the first. A layer lies open where those over it are dug out. Other regions have other stuffs.
-- Up to four stuffs can be blended, {coin(LEAST)} in all or more. It takes a piece of work for 1.00 or more, and for less that much less of one. What comes of it depends on which they are, on their shares and on the heat, always in the same way. It is a stuff like any other, and can be blended again.
+- Up to four stuffs can be blended, {coin(LEAST)} in all or more. It takes a piece of work for 1.00 or more, and for less that much less of one. What comes of it depends on which they are, on their shares and on the heat{", always in the same way" if getattr(self, "steady", True) else ""}. It is a stuff like any other, and can be blended again.
 - Any heat can be chosen, from 0 up to what the fire gives. With nothing to burn that is {OPEN_FIRE}. Fuel, a tenth of the blend's weight, adds to the {OPEN_FIRE} as much as its "burns", but no more than the "melts" of the vessel it burns in, or 10 with no vessel. So fuel that burns 40, in a vessel that melts at 30, gives up to {OPEN_FIRE + 30}.
 
 THINGS

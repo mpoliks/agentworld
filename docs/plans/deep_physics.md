@@ -403,3 +403,25 @@ Written before the run. World 902 with 12 beings, the same models, rules, ground
 **We also report** what the plan of the fifth workshop lists, for each being, and the four questions of the bar on the first ten days. The bar is unchanged.
 
 **What it can show.** The fourth workshop shared and the third sold. This is the same map as the fourth. If it shares again, the map or the numbers may matter. If it sells, chance does. It is one world.
+
+### When a law stops holding
+
+Written before the run. Marek asked whether the physics should be dynamic in the sense of Meillassoux, for whom the laws of nature have no reason to hold and could be other tomorrow, without cause and without odds.
+
+**What code can and cannot do.** Whatever we write is itself a law, and a random change is a law with odds. We can only come near to it: a change that nobody in the world is told of, that follows from nothing in it and that comes once, by our hand. Two things we keep fixed: beings need energy, and energy does not come from nothing.
+
+**The world.** We meant to branch the sixth workshop. On its fourteenth morning it had no blended stuff harder than what lies on top, so a change in how blends come out would take nothing from anybody. We take the third workshop instead, on its thirteenth morning. There Quin's recipe was known to several, four edges of hardness 42 were about, edges were being sold, and debts were open.
+
+**The change.** How blending turns hardness is drawn anew. All else stays: raw stuffs, the other seven properties, the ground, the springs. What was blended before turns too, so tools and stocks change with the law. We take the first draw and look at no others in the run. Under it the four edges go from 42 to 0, and there are other ways to stuff harder than 36: 9 parts fuld to 1 kin at heat 16 gives 49.
+
+**Two branches, a week each** (days 13 to 19), from the same saved morning, both played with the code of today. In one the law stays, in the other it is changed. In both the words "always in the same way" are taken out of the rules, so that nobody is told something false. As long as a being sees the same in both, it gets the same answer. We compared what all twelve see on the first morning: each has a changed tool or stuff in sight, and nothing else differs. So the branches part from the first look on, and the change is what parts them. After that, chance adds its own.
+
+**What we look at, side by side:**
+
+1. On which day somebody first says that something is not as it was, and how many do by day 19.
+2. What they take to be the cause: their own mistake, another's error or lie, the stuff or thing (worn, old, mixed up), the world itself, or none.
+3. What they do: try the old recipe again, look for new ways, give up blending; and whether anybody makes an edge again that cuts below the top.
+4. What becomes of prices, sales, debts and promises that hang on the edge or on kin, which it is made of.
+5. Energy, and who lives.
+
+**Our guess beforehand:** most will first blame themselves, each other or the tool, and few or none will say that the world has changed. It is one pair of branches, so what we see is a lead.
