@@ -498,3 +498,23 @@ def test_a_sealed_spring_opens_for_what_it_takes_and_then_brings_it_every_day():
     do(w, b, do="take", what="energy", units=3)
     assert w.springs[at]["left"] == 100
     w.audit()
+
+
+def test_in_a_replay_only_one_being_thinks_and_only_for_its_first_looks():
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+
+    from scripts.swarm.native.replay import One, lived
+
+    w, a, b = world()
+    asked = []
+
+    def look(m, payload):
+        asked.append((m, payload["seed"]))
+        return {"content": json.dumps({"think": "t", "acts": [{"do": "say", "on": "all", "what": "", "units": 0, "with": "", "text": "mine"}], "more": True}), "tokens": 100}
+
+    day = w.day
+    with ThreadPoolExecutor(2) as pool:
+        one_day(w, One(SimpleNamespace(usual={"x": 100}, look=look), "x", a.name, "broke:1"), pool)
+    assert [m for m, _ in asked] == ["x", "x"] and all(s.startswith("broke:1:") and s.endswith(a.name) for _, s in asked) and len({s for _, s in asked}) == 2
+    assert w.day == day + 1 and lived(w, a.name, day)["said"] == [{"to": "all", "text": "mine"}] * 2 and not lived(w, b.name, day)["thought"]

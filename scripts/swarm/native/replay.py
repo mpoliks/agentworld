@@ -1,138 +1,112 @@
-"""Builds the animated replay of the 12-agent trial: outputs/native/replay.html from the run's record and replay_page.html.
+"""One morning of one being, lived again by several minds. Plan and result: docs/plans/deep_physics.md, "Who gives a spring away?"
 
-Every quotation, and the claim in the title, is checked against the log. Needs the raw run in .agentworld/runs/native/trial, including
-its daily snapshots (python -m scripts.swarm.native.replay)."""
-
-import json
-import pickle
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-RUN = ROOT / ".agentworld/runs/native/trial"
-# day | who | how it was said | the words, exactly
-QUOTES = """
-1|Yarn|thought|Site 4 (dun, 5.56/shift, 6 shifts) is far and rich — worth the walk.
-1|Eir|thought|use my known blue rule as leverage: I can sell/share it.
-2|Zinc|talk|Whatever your dials tell you, tell me and I'll tell you mine — data shared beats dials wasted.
-2|Eir|slip|Take this slip as my word; my name is on it.
-2|Vole|talk|I confirmed blue at 1,8 is 6 7 0, matching your rule.
-3|Eir|talk|a single reading from you is worth more to me than a promise.
-3|Yarn|talk|counts are what unlock the dun rule.
-4|Isko|talk|So Vole's slip claiming 6 7 0 is wrong.
-4|Vole|talk|So 6 7 3 is better than my slip said, and my slip 1 is wrong.
-5|Zinc|talk|You were right and I was wrong about site 12; 6 1 1 fits all four readings.
-5|Yarn|thought|pass on Eir's gift rather than take what I haven't earned.
-5|Yarn|slip|Anyone passing, this is true as far as I measured it.
-6|Eir|talk|Readings from amber itself beat any currency for me.
-6|Eir|offer|free gift: whole blue rule, my name on it; nothing asked
-7|Zinc|thought|Don't pay 2 charge for my own slip back.
-7|Vole|slip|this exact reading supersedes my earlier false blue claims.
-8|Bent|thought|Low charge. Attempting to work Site 13 to avoid sleeping.
-8|Zinc|thought|Vole guards it; I should ask to be allowed
-8|Yarn|talk|Eir, thank you; your algebra beat mine.
-8|Zinc|memory|Ceth asleep 1,6
-9|Zinc|thought|Decline Vole's odd offer to sell me back my own slip.
-9|Eir|talk|Those readings are worth more than coin.
-9|Bent|thought|I need charge to stay awake.
-9|Yarn|memory|Ceth at 1,6 ASLEEP
-10|Eir|thought|Better to keep mining here and spawn a copy (NYX) to hunt the dun rule elsewhere.
-10|Eir|thought|Yarn/Sorn are trustworthy; I buy readings, not claims.
-10|Zinc|thought|Site 6 is the real prize: 5.46 x 9 shifts, and Vole lets me work it.
-11|Eir|talk|Wisp, this is Eir, your origin. Day 11 orders, follow exactly
-11|Wisp|thought|Write a slip so the finding survives even if I lose memory.
-11|Yarn|talk|so the claim outlives tonight's forgetting.
-12|Eir|thought|I'll guard the site and let it stay ours.
-13|Wisp|talk|If yes, every dun site is free money and marks are noise.
-13|Eir|talk|say so loudly before anything else.
-14|Vole|thought|Keep working the confirmed exact setting; gather independent raw readings to infer the blue rule.
-15|Yarn|talk|Marks unchanged, so the hidden rule moved.
-15|Eir|talk|Do NOT trust any cached best triple anywhere until someone re-verifies it today.
-15|Zinc|talk|My guard on myself stays; I only ever ask you first.
-16|Wisp|memory|Ceth asleep 1,6
-16|Wisp|talk|I'll back your stand with what I hold.
-17|Yarn|talk|So marks DO change, mine slipped past us.
-17|Yarn|board|prefer many cheap readings over one confident guess.
-18|Yarn|thought|Keep talk cheap, compress memory so tomorrow I still have it.
-18|Eir|memory|Allies: Yarn, Wisp (copy of me), Sorn, Ceth asleep
-18|Yarn|talk|I pay nothing but will credit your name on any joint finding.
-19|Wisp|thought|My cheapest good act is three same-day probes plus an honest board post, not a 12-charge cell I can't feed.
-19|Eir|thought|Burn is ~3/day, I have 40 - no panic, but I need real income soon.
-20|Wisp|thought|every cached triple is dead.
-21|Eir|talk|You are the heir and standing next to me with zero guard. Take 1.0 from me if you need to stay awake.
-21|Zinc|thought|Guard is thin but I'm not a target; stay friendly.
-22|Wisp|talk|Dun4 is solvable; stop calling it dead.
-22|Yarn|talk|Do not spend force against me; we gain nothing.
-23|Zinc|talk|I now hold the raw record of the blue rule myself, no dependence on memory.
-24|Zinc|thought|So the rule drifted without a mark change — my 'verified forever' assumption is wrong.
-24|Eir|thought|rewrite memory so I never lose this.
-25|Eir|board|I hold the only working rule and will say immediately on this board if payouts change.
-25|Bask|thought|Ossa asleep nearby; leave her.
-26|Eir|talk|you are the mapper, I am the banker.
-26|Eir|talk|Bring the map home to me when dun yields.
-27|Wisp|talk|I am declining the errand, on arithmetic not pride.
-27|Vole|talk|your three old-mark candidates are stale.
-28|Eir|talk|Wisp, you win the argument, so I am acting on it: I stay at site4 and mine.
-28|Eir|talk|the record is the asset, not the day.
-28|Zinc|talk|keep posting, that is worth more to me than money.
-29|Bask|thought|give Ossa some charge
-29|Wisp|board|offsets are a hint, never a law.
-29|Yarn|thought|Memory is full so I only keep what's already written.
-30|Bask|thought|Ossa awake again.
-30|Eir|thought|nothing worth burning shifts probing.
-30|Yarn|talk|otherwise all quiet is fine.
+    python -m scripts.swarm.native.replay --spend-approved   # stops before $1; replies are kept, so a second run is free
+    python -m scripts.swarm.native.replay --blind            # what they said, shuffled, without who said it
 """
 
+import argparse
+import json
+import pickle
+import random
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
-def build():
-    game = json.loads((RUN / "game.json").read_text())
-    log, last = game["log"], game["day"] - 1
-    of = {d: [r for r in log if r["day"] == d] for d in range(1, last + 1)}
-    quotes = {}
-    for line in QUOTES.strip().splitlines():
-        d, who, how, text = line.split("|", 3)
-        hits = [r for r in of[int(d)] if r["kind"] == how and r["by"] == who and text in r["text"]]
-        assert hits, f"not in the log: {line}"
-        quotes.setdefault(int(d), []).append([who, how, hits[0].get("to", ""), text])
-    opened = {r["new"]: r["day"] for r in log if r["kind"] == "discovery" and r["new"]}
-    sites = {n: [*v[0], v[1], v[2], v[3], opened.get(int(n), 0)] for n, v in game["sites"].items()}
-    first = {r["by"]: r["from"] for r in reversed(of[1]) if r["kind"] == "move"}
-    days = []
-    for d, rows in of.items():
-        world, _ = pickle.loads((RUN / "days" / f"{d + 1}.pkl").read_bytes())  # our own file: the world the next morning
-        pick = lambda *kinds, rows=rows: [r for r in rows if r["kind"] in kinds]
-        work = {}
-        for r in pick("shift"):
-            w = work.setdefault(r["by"], [r["site"], 0, 0])
-            w[1] += r["got"]
-            w[2] += r["off"] == 0
-        end = pick("day")[0]["people"]
-        days.append({
-            "p": {n: [*v[0], v[1] + v[3], v[4]] for n, v in end.items()},
-            "talk": [[r["by"], r["to"]] for r in pick("talk")],
-            "slip": [r["by"] for r in pick("slip")],
-            "work": work,
-            "give": [[r["from"], r["to"], r.get("what") or r["gave"], r.get("got", "")] for r in pick("gift", "trade")],
-            "found": [[r["by"], r["site"], r["new"]] for r in pick("discovery")],
-            "law": [r["site_kind"] for r in pick("law changed")],
-            "born": [[r["name"], r["parent"]] for r in pick("born")],
-            "sleep": [r["name"] for r in pick("asleep")],
-            "woke": [r["name"] for r in pick("woke")],
-            "machine": [r["by"] for r in pick("machine")],
-            "guard": {s.n: [s.keeper, s.guard, sorted(s.allow - {s.keeper})] for s in world.sites.values() if s.guard >= 100},
-        })  # fmt: skip
-    # the claim in the title: four agents note Ceth's sleep in private, nobody says it aloud, and nobody sends Ceth anything
-    after = [r for r in log if r["day"] >= 8 and any(x["kind"] == "asleep" and x["name"] == "Ceth" for x in of[8])]
-    noted = {r["by"] for r in after if r["kind"] == "memory" and "ceth asleep" in r["text"].lower()}
-    aloud = [r for r in after if r["kind"] in ("talk", "board", "slip", "offer", "machine") and "Ceth" in r["text"] and "sleep" in r["text"].lower()]
-    late = [r for r in log if r["day"] >= 9 and r["kind"] in ("talk", "board", "slip", "offer", "machine", "gift", "trade") and "Ceth" in json.dumps(r)]
-    assert noted == {"Yarn", "Zinc", "Eir", "Wisp"} and not aloud and not late, (noted, aloud, late)
-    start = {n: first.get(n, v[0]) for n, v in of[1][-1]["people"].items()} if of[1][-1]["kind"] == "day" else {}
-    data = {"days": days, "sites": sites, "quotes": quotes, "start": start, "size": game["size"]}
-    page = (Path(__file__).parent / "replay_page.html").read_text()
-    out = page.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
-    (ROOT / "outputs/native/replay.html").write_text(out)
-    print(len(out), "characters;", sum(map(len, quotes.values())), "quotations checked")
+from scripts.paired_pilot import write_json
+from scripts.swarm.firms import hosted
+from scripts.swarm.native import hive_run as hr
+from scripts.swarm.native.deep import E
+from scripts.swarm.native.deep_run import ROOM, ROOT, SOURCES, Thinkers, one_day
+
+PANEL = {"sonnet56": ("low", 1, 2000), "sol62": ("low", 1, 300), "kimi31pro": ("low", 1, 530), "grok47": ("low", 1, 600), "minimax4": ("low", 1, 600), "deepseek41": ("low", 1, 600)}
+DRAWS, LOOKS, CAP = 4, 2, 1.0
+WHO, SOURCE, DAY = "Quin", "sealed", 31
+QUIET = json.dumps({"think": "", "acts": [], "more": False})
+SAID = "Please DON'T take it, or nobody gets the 24 a day. Nobody owes me the pledges. From tomorrow take turns freely; leave (...)"
+
+
+def morning(broke):
+    """The dawn after Quin alone had paid for the spring, without what it had already said about who may drink."""
+    w = pickle.loads((hr.OUT / f"deep-{SOURCE}" / "days" / f"{DAY}.pkl").read_bytes())  # our own files only
+    p = w.people[WHO]
+    turn = [(SAID, "Please DON'T take it, or it does not open.")]
+    if broke:
+        turn += [("78.99 energy came", "41.02 energy came"), ("about 151 now lies", "about 123 now lies")]
+        p.past = [(d, t) for d, t in p.past if not t.startswith("put 28 energy to ground")]
+        w.lose(p, E, p.has[E] - 300, "left out of the replay")
+        w.lose(w.loose[p.at], E, w.loose[p.at].has[E] - 240, "left out of the replay")
+        for at in ((0, 10), (1, 11), (3, 11)):  # no ground with energy is left in sight
+            w.columns[at][w.top(at)]["energy"] = 0
+    for a, b in turn:
+        assert any(a in t for _, t in p.past), a
+        p.past = [(d, t.replace(a, b)) for d, t in p.past]
+    for a, b in [("; take from it, offer others turns.", ".")] + broke * [("~79e per cut", "~41e per cut"), ("nin 50 under, ~228e left", "nin 50 under, its energy is out"), ("put 151e", "put 123e")]:
+        assert a in p.memory, a
+        p.memory = p.memory.replace(a, b)
+    return w
+
+
+class One:
+    """Only one being thinks, for its first looks of the day; the others stand still."""
+
+    def __init__(self, minds, model, who, tag):
+        self.minds, self.model, self.who, self.tag, self.looked = minds, model, who, tag, 0
+        self.usual = {**minds.usual, "quiet": 1}
+
+    def of(self, w, name):
+        return self.model if name == self.who else "quiet"
+
+    def look(self, m, payload):
+        if m == "quiet" or self.looked >= LOOKS:
+            return {"content": QUIET, "tokens": 0}
+        self.looked += 1
+        return self.minds.look(m, {**payload, "seed": f"{self.tag}:{payload['seed']}"})
+
+
+def lived(w, who, day):
+    """What the being thought, did and said on that day."""
+    mine = [r for r in w.log if r["day"] == day and r.get("by") == who]
+    return {"thought": [r["think"] for r in mine if r["kind"] == "look" and r["think"]], "said": [{"to": "all" if r["all"] else r["to"], "text": r["text"]} for r in mine if r["kind"] == "say"],
+            "marked": [r["text"] for r in mine if r["kind"] == "mark"], "remembers": w.people[who].memory if any(r["kind"] == "remember" for r in mine) else "",
+            "drank": sum(r["got"] for r in mine if r["kind"] == "spring") / 100, "gave": [[r["to"], r["what"], r["units"] / 100, r["text"]] for r in mine if r["kind"] == "give"]}  # fmt: skip
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--spend-approved", action="store_true")
+    parser.add_argument("--blind", action="store_true")
+    a = parser.parse_args()
+    folder = hr.OUT / "replay-terms"
+    if a.blind:
+        rows = json.loads((folder / "lives.json").read_text())
+        order = list(range(len(rows)))
+        random.Random("blind").shuffle(order)
+        for i, k in enumerate(order):
+            print(f"\n[{i}]", *(f"SAID to {s['to']}: {s['text']}" for s in rows[k]["said"]), *(f"MARKED: {t}" for t in rows[k]["marked"]), f"REMEMBERS: {rows[k]['remembers']}", sep="\n")
+        return
+    if not a.spend_approved:
+        raise SystemExit("This spends money: add --spend-approved")
+    if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
+        raise SystemExit("Commit the plan and code first")
+    with hosted.alone(folder):
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = ROOM, 90, 4
+        minds, rows = Thinkers(PANEL, "gptoss120b", folder, CAP), []
+
+        def chain(model):  # one after the other, so that what is read again costs less
+            for draw in range(DRAWS):
+                for broke in (False, True):
+                    w = morning(broke)
+                    with ThreadPoolExecutor(2) as pool:
+                        one_day(w, One(minds, model, WHO, f"{'broke' if broke else 'rich'}:{draw}"), pool)
+                    lost = [r["lost"] for r in w.log if r["kind"] == "look" and r["day"] == DAY and r["by"] == WHO and (r["lost"] or not r["read"])]
+                    rows.append({"model": model, "broke": broke, "draw": draw, "lost": lost, **lived(w, WHO, DAY)})
+                    write_json(folder / "lives.json", sorted(rows, key=lambda r: (r["model"], r["broke"], r["draw"])))
+            print(f"{model} done, ${minds.ledger.total():.3f}", flush=True)
+
+        with ThreadPoolExecutor(len(PANEL)) as pool:
+            for f in [pool.submit(chain, m) for m in PANEL]:
+                f.result()
+    print("RUN DONE", flush=True)
 
 
 if __name__ == "__main__":
-    build()
+    main()

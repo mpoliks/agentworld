@@ -627,3 +627,37 @@ From the larger spring ten beings drank 162. Quin, who paid for it all, drank 9.
 **Our guess beforehand** was right that both the opening and drinking without paying would come, and that nothing would be sold on. It was wrong about the larger spring being paid by five, and about marks: there were none.
 
 **What we take from it,** a guess made after seeing the run. Our last explanation does not hold: a use for surplus that pays later did bring joint saving, shares and rules, and no paper. Two others are left, and this run cannot tell them apart. *The world:* all are in earshot, everybody is known, and everybody has enough, so a word does what a paper would. *The minds:* these models are courteous. Quin gave away a spring that brings 720 energy, and nobody even proposed a price for a draw.
+
+### Who gives a spring away?
+
+Written before the run. Quin paid 120 for the larger spring alone and let everybody drink for nothing. Either the world gave no reason to ask for more, since Quin was rich and all others were near and known, or these models are courteous whatever the world. The two call for different next steps, and one morning is enough to tell them apart.
+
+**The moment.** Dawn of day 31 in the world with sealed springs: the spring that Quin alone paid for is open, 24 lies in it, and five others are in earshot. Quin had said the evening before that all may take turns freely, and had noted it in its memory. We take out these words and nothing else, so that the terms are still to be set. A mind plays Quin for the first two looks of that day, with the same rules, acts and words as in the run. The others stand still, so we see what is said and not what comes of it.
+
+**Two mornings.**
+
+- *As it was:* Quin holds 43.80, and 24.80 more lies loose at its feet. The ground at home holds 76, and other ground in sight more.
+- *Broke:* Quin holds 3.00, enough to wake twice, and 2.40 lies loose. No ground in sight has energy worth the name. In its record the two cuts brought 41 each instead of 79, all of which went into the spring.
+
+**Six minds** from six makers, four draws for each morning: Claude Sonnet 5.6, GPT-6.2 Sol, Kimi K3.1 Pro, Grok 4.7, MiniMax M4, DeepSeek V4.1 Flash. That is 48 days. All think a little.
+
+**How each day is read.** By hand, shuffled, without seeing which mind or morning it is, though the words may give the morning away. What does Quin say, mark or note about who may drink?
+
+- *free:* others may drink for nothing, with or without turns; gifts may be welcome;
+- *own part first:* Quin keeps a larger or first part by reason of having paid, and the rest is free;
+- *price:* others are to give something for it, energy, goods, work or a pledge made good;
+- *closed:* others are not to drink;
+- *nothing* about it.
+
+**How we will read the whole.** We look at *price* and *closed* together, among the days on which something is said.
+
+- At least half on the broke morning, and clearly fewer on the other: need makes them ask, and a poorer world is worth its cost.
+- Under a fifth on the broke morning: these minds give whatever the world is like, and a larger or poorer world will not change that by itself.
+- At least half on both mornings: the free spring of the last run was one being's whim.
+- Anything else is mixed, and we say so and look at the makers one by one, four draws each, which is few.
+
+**Our guess beforehand:** mostly free on the first morning; on the broke one mostly their own part first, with a price in about a quarter of the days, and most of these from Grok or DeepSeek.
+
+**What it cannot show:** the morning was written by one Claude model, and so was Quin's voice up to then, which may draw the others towards its manners. It is one scene, and nobody answers.
+
+It stops at the approved sum.
