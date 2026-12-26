@@ -80,6 +80,8 @@ def side(gives, gets):
         return "works for the day"
     if "grain" in g or "grain" in t:
         return "sells grain" if "grain" in g else "buys grain"
+    if "words" in g or "words" in t:
+        return "sells what it knows" if "words" in g else "pays to be told"
     if "claims" in t:
         return "lends"
     if "claims" in g:

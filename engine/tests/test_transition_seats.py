@@ -135,6 +135,62 @@ def test_an_offer_can_be_meant_for_a_nation():
     assert o in w.visible("Bea") and o not in w.visible("Axel")
 
 
+def test_what_somebody_knows_can_be_sold():
+    w = World(1, SLOPE, EIGHT)
+
+    def do(who, **a):
+        return seats.did(w, who, a)
+
+    assert do("Ada", do="offer", give='words "Holm pays 4; Esk pays 5."; 1 grain', want="2 coin", units=2, text="Where grain is dear").startswith("offer")
+    n, had = max(w.offers), {k: w.seats[k].coin for k in ("Ada", "Axel")}
+    for words in ("plain", "other", "lived"):
+        assert "Where grain is dear" in seats.view(w, "Axel", words) and "Holm pays 4" not in seats.view(w, "Axel", words)  # it is sealed until it is paid for
+    said = do("Axel", do="take", on=str(n), units=1)
+    assert "Ada tells you: \"Holm pays 4; Esk pays 5.\"" in said and "It took you" in said
+    assert "Holm pays 4" in seats.view(w, "Axel") and "Holm pays 4" not in seats.view(w, "Alma") and w.seats["Ada"].coin == pytest.approx(had["Ada"] + 2)
+    assert do("Axel", do="offer", give='words "Esk pays 5."', want="1 coin", units=9).startswith("offer")  # and sold on, without being gone
+    assert 'Axel tells you: "Esk pays 5."' in do("Alma", do="take", on=str(max(w.offers)), units=1) and w.offers[max(w.offers)].times == 8
+    assert w.today["knowledge sold"] == 2 and w.today["coin for knowledge"] > 0 and "Esk pays 5" in w.said[-1]["text"]
+    assert do("Bea", do="offer", give="1 coin", want='words "?"').startswith("refused")
+
+
+def test_the_reading_of_a_board_can_be_sold_until_a_day():
+    w = World(1, SLOPE, EIGHT)
+    seats.act(w, "Ada", {"do": "board", "on": "Prices", "text": "Every nation, every day", "to": "me", "give": "me"})
+    assert seats.act(w, "Bea", {"do": "offer", "give": 'reading of "Prices"', "want": "1 coin"}).startswith("refused")
+    assert seats.act(w, "Ada", {"do": "offer", "give": 'reading of "Prices" until day 3', "want": "1 coin", "units": 5}).startswith("offer")
+    n = max(w.offers)
+    assert "Every nation" not in seats.view(w, "Axel") and seats.act(w, "Axel", {"do": "take", "on": str(n)}).startswith("done")
+    assert "Every nation" in seats.view(w, "Axel") and "You can only read it." in seats.view(w, "Axel") and "Every nation" not in seats.view(w, "Alma")
+    seats.act(w, "Ada", {"do": "board", "on": "Prices", "text": "Every nation, every day", "to": "me", "give": "me"})
+    assert w.may("Axel", w.boards["Prices"])  # what was paid for cannot be taken back
+    for _ in range(3):
+        w.night()
+    assert w.day == 4 and not w.may("Axel", w.boards["Prices"]) and w.may("Ada", w.boards["Prices"])
+
+
+def test_without_the_rulebook_they_are_told_what_they_lived_through_and_no_more(ada):
+    told, seen = seats.rules(ada, "Ada", "lived"), seats.view(ada, "Ada", "lived")
+    for number in ("0.7", "1.5", "0.12", "0.02", "380"):  # the harvest, the bad seasons, the rot
+        assert number not in told
+    assert "to put up an offer" not in seen and "is usual" not in seen and "looks into" not in seen
+    mine = [r for r in ada.log if r["kind"] == "harvest" and r["by"] == "Ada"]
+    assert f"{mine[-1]['hours']:.0f} hours had gone into Ada, and {mine[-1]['grain']:.0f} grain came out" in seen
+    assert "- Holm: a grain" not in seen and "- Holm: a grain" in seats.view(ada, "Ada")  # what it costs abroad, somebody has to find out
+    shown = [int(n) for n in re.findall(r"^- (\d+), .*: gives", seen, re.MULTILINE)]
+    assert shown and all(seats.near(ada, "Ada", ada.offers[n]) for n in shown) and any(not seats.near(ada, "Ada", o) for o in ada.visible("Ada"))
+    assert len(told) + len(seen) < 0.6 * len(seats.rules(ada, "Ada") + seats.view(ada, "Ada"))
+    for me in ("Amos", "Emil", "Alma", "Anya"):  # every kind of household
+        assert "None" not in seats.view(ada, me, "lived") and me in seats.rules(ada, me, "lived")
+
+
+def test_time_is_told_afterwards():
+    for costs, took in ((SLOPE, "0.25"), (AGENTS, "0.0025")):
+        w = World(1, costs, EIGHT)
+        assert seats.did(w, "Ada", {"do": "say", "to": "Axel", "text": "Hello"}) == f"said. It took you {took} hours"
+        assert seats.did(w, "Ada", {"do": "eat", "units": 2}).endswith("if they are there")
+
+
 def test_the_judge():
     lend, work = {"lends"}, {"takes a job"}
     same = {way: lend for way in wording.WAYS}

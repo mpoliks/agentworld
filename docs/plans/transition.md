@@ -28,10 +28,29 @@ Cheaper dealing alone does not settle the first question. Coase already noted th
 - **Land can be sold, or let until a day.** So one hand can run many farms, in several nations, and anybody can become a farmer. What its owner had promised out of its sales goes with it.
 - **A firm can stand apart from any household, run by an agent.** It has no mouth and no hands. It burns half a grain a day, has ten hours a day for talking, and must hire whatever has to be carried or shown. Whoever sets it up says what it is for and what it owes them. They can stay its master, bind themselves not to interfere until a day, or let go of it for good. If it has nothing to burn for ten days it ends, and goes to whoever it owes most.
 - **People can talk, and keep boards.** A message goes to one or several others, in any nation, and reaches them before they next act. A board is a page that stays: whoever starts it decides who can read and write there, and it is gone after ten days without a word. Talk moves nothing and binds nobody. It takes a quarter of an hour for each who hears it, or once for a board, and it is only words, so it becomes cheap with them. The forty days of history have no talk in them, and the scripted players never use it. *Added on 26 December 2026, after the check and the first wording test below. Without it, people could hardly work together except by a contract or in a firm, which would have favoured firms.*
+- **What somebody knows can be sold.** A bundle can hold words that only the other side is told, once the deal is done, and the reading of a board, for good or until a day. Whoever buys words has not seen them, and nobody vouches for them. They can be sold on, and whoever sells them still has them. *Added on the same day, at Marek's suggestion that knowledge is a market of its own.* Until then every text could be read for nothing, so nobody could have lived off knowing something.
 - **What a deal takes** is hours, in two parts. *Matter* is going there, seeing it, handing it over. *Words* are finding, haggling, checking and writing. Labour and grain have both parts. Credit, paper and money have only words. Agents make only words cheap. How large each part is, is our assumption, and it is varied. In one version, whoever gives coin or grain for a promise also needs time in proportion to what could be lost: as many hours as 2% of it would buy.
 - **Each nation has its own coin.** Nobody sets exchange rates: they are what coin goes for. The road eats 3% of grain for each border it crosses, whoever decides.
 
 Forty days of history come first, run by stand-ins for people at today's costs. Every version starts from the same fortieth evening. On it, about 30% of everybody's time goes into deals, and three quarters of hired work is done inside firms. For comparison, Wallis and North put the transaction sector at [25% of US output in 1870 and 45% in 1970](https://www.econ.umd.edu/sites/www.econ.umd.edu/files/pubs/Wallis%26North_ShouldTC_JEH_1988.pdf).
+
+## No rulebook
+
+*Marek's proposal, 26 December 2026. Built, and not yet put to any model.*
+
+In the first wording test every seat was handed a page of rules before each decision: the formula for a harvest, the odds of a bad season, a list of what each kind of deal takes. That was meant to stand for what anybody who lives there knows. But no farmer knows a formula, and a model that is given one does sums with it. So a seat now gets this instead:
+
+| It is told | It has to find out |
+|---|---|
+| Who it is, that its people live on grain, what the nations are called and how they lie | What makes a harvest good, how often one fails, what rots, what happens to whoever does not pay |
+| What it holds and owes, and what was said to it | What deals and talk take. It is told how long each thing took, once it is done |
+| Prices at home, and offers made at home, by people it deals with, or meant for it | Prices and offers elsewhere |
+| What it remembers of forty days: its own harvests with the hours that went in, and the last deal of each kind with the time that it took | Why it went that way |
+| How to say what it wants to do, since without that it could do nothing | What any of it is good for |
+
+**Nobody is told that dealing has become cheap. They can only notice.** That is closer to what we ask. It also makes room for a market in knowledge, which consists of words and nothing else and so stands at the very top of the stack. We record what is sold there, for how much, and how often the same thing is sold on.
+
+Three things to keep in mind. The list of what can be done is still a list, so nobody can discover a deed that is not on it. The stand-ins still see every offer in every nation, so some of the difference between them and agents will come from that. And how much each seat finds out will vary, so histories may differ more from each other and we may need more of them.
 
 ## Governors
 
@@ -124,7 +143,7 @@ Eight histories for each version, sixty days. [Every history](../../outputs/tran
 
 *Better off counts what is eaten and what is owned. Going against the crowd does not clearly pay in any direction, though a household that lets go of its farm eats less.*
 
-**Changes made while building.** The scripts were changed until the inherited economy held for a hundred days, and again until a big farm hired for each field the way a small farm does for its one. Two measures were corrected: wages of people kept on had been counted as profit of the middle, and coin left with a governor as a private claim. **One law was changed after the first version of this check:** wages used to pile up even on days when nobody came because pay was late, which buried any firm that slipped once. Now there is no pay for days at home. All versions were run again on the final code, or checked against it, and the first eight rows still read as they did before. With the new freedoms unused and before that change, saved histories were replayed exactly, to the last digit.
+**Changes made while building.** The scripts were changed until the inherited economy held for a hundred days, and again until a big farm hired for each field the way a small farm does for its one. Two measures were corrected: wages of people kept on had been counted as profit of the middle, and coin left with a governor as a private claim. **One law was changed after the first version of this check:** wages used to pile up even on days when nobody came because pay was late, which buried any firm that slipped once. Now there is no pay for days at home. All versions were run again on the final code, or checked against it, and the first eight rows still read as they did before. With the new freedoms unused and before that change, saved histories were replayed exactly, to the last digit. When people could talk and keep boards, all 28 versions were run again in full and came out the same to the last digit, as they should: the scripts have nothing to say. When knowledge could be sold, one history of each was.
 
 ## When we stop
 
@@ -147,7 +166,7 @@ There is no fifth test to rescue the fourth.
 
 **Other words moved each of them at least as much as other prices, so none plays and we stop here.** The first column matters as much. The same model, asked the same thing twice, already lies about as far from itself as either change takes it.
 
-*These answers were given before people could talk or keep boards, so any new test starts from different instructions.*
+*These answers were given before people could talk or sell what they know, and with [the rulebook](#no-rulebook). There is now no list of prices to change and no page of rules to put in other words, so this test cannot simply be repeated. A new one has to show cheap dealing the way that a seat would meet it: in what its last deals took.*
 
 **What we saw only afterwards.** The rule asks how far choices move and not which way. Looked at that way the three are not alike:
 
