@@ -27,6 +27,7 @@ Cheaper dealing alone does not settle the first question. Coase already noted th
 - **A firm is a contract too:** somebody promises to come and work every day, and is paid every fifth. After that no deal has to be made, but each has to be told what to do, and that takes more time the more there are. Who is not paid stays at home, and is not owed for those days.
 - **Land can be sold, or let until a day.** So one hand can run many farms, in several nations, and anybody can become a farmer. What its owner had promised out of its sales goes with it.
 - **A firm can stand apart from any household, run by an agent.** It has no mouth and no hands. It burns half a grain a day, has ten hours a day for talking, and must hire whatever has to be carried or shown. Whoever sets it up says what it is for and what it owes them. They can stay its master, bind themselves not to interfere until a day, or let go of it for good. If it has nothing to burn for ten days it ends, and goes to whoever it owes most.
+- **People can talk, and keep boards.** A message goes to one or several others, in any nation, and reaches them before they next act. A board is a page that stays: whoever starts it decides who can read and write there, and it is gone after ten days without a word. Talk moves nothing and binds nobody. It takes a quarter of an hour for each who hears it, or once for a board, and it is only words, so it becomes cheap with them. The forty days of history have no talk in them, and the scripted players never use it. *Added on 26 December 2026, after the check and the first wording test below. Without it, people could hardly work together except by a contract or in a firm, which would have favoured firms.*
 - **What a deal takes** is hours, in two parts. *Matter* is going there, seeing it, handing it over. *Words* are finding, haggling, checking and writing. Labour and grain have both parts. Credit, paper and money have only words. Agents make only words cheap. How large each part is, is our assumption, and it is varied. In one version, whoever gives coin or grain for a promise also needs time in proportion to what could be lost: as many hours as 2% of it would buy.
 - **Each nation has its own coin.** Nobody sets exchange rates: they are what coin goes for. The road eats 3% of grain for each border it crosses, whoever decides.
 
@@ -145,6 +146,8 @@ There is no fifth test to rescue the fourth.
 | Qwen4 35B | 0.47 | 0.66 | 0.51 | does not play |
 
 **Other words moved each of them at least as much as other prices, so none plays and we stop here.** The first column matters as much. The same model, asked the same thing twice, already lies about as far from itself as either change takes it.
+
+*These answers were given before people could talk or keep boards, so any new test starts from different instructions.*
 
 **What we saw only afterwards.** The rule asks how far choices move and not which way. Looked at that way the three are not alike:
 
