@@ -66,11 +66,98 @@ def test_work_is_agreed_on_with_each_pair_of_hands(w):
     assert w.lots(job, 5) == pytest.approx(5)
 
 
-def test_firms_pay_today_and_neither_way_does_once_words_are_free():
+HANDS = [(1,), (0, 3), (1, 3, 1), (1, 3, 1, 3), (1, 3, 1, 3, 3)]  # how many pairs of hands each neighbour gives, and no more than they have hours for
+
+
+def charged(costs, takes, kept):
+    """What it costs a farm, a day, to have so many hands of each neighbour; and what a scripted one expects."""
+    w = copy.deepcopy(pair.inherited(1))
+    w.costs = pair.EVERY[costs]
+    w.take_over()
+    me, d, last = "Dora", w.day + 1, w.day + w.bond
+    w.open = {n: c for n, c in w.open.items() if c.terms.what != "hours" and me not in c.held and c.by != me}
+    others = [n for n in w.of("Delt") if n != me and w.seats[n].need]
+    w.met |= {(frozenset((me, x)), layer): w.day for x in others for layer in ("hours", "credit")}
+    spent, spend, told = [], w.spend, 0.0
+
+    def count(who, hours, *a, **k):
+        if who == me:
+            spent.append(hours)
+        return spend(who, hours, *a, **k)
+
+    def fresh():
+        for s in w.seats.values():
+            s.hours, s.grain, s.memo["ate"], s.mind.fuel = 200.0, 50.0, 3.0, 5.0
+        w.issued["Delt"] += 500 - w.seats[me].purse["Delt"]
+        w.seats[me].purse["Delt"] = 500.0
+        w.withdraw(me)
+
+    w.spend = count
+    fresh()
+    give = Bundle(promise=(1.0, Terms("6", d + 4, last, 5), "wages")) if kept else Bundle(coin=1.2)
+    n = number(w, me, give, Bundle(promise=hours("4", d, last)) if kept else Bundle(hours=4.0), times=sum(takes))
+    for who, k in zip(others, takes, strict=False):
+        if k:
+            w.take(who, n, k)
+    for _ in range(w.bond if kept else 0):
+        w.night()
+        told += w.dawned[me][1]
+        fresh()
+    return (sum(spent) + told) / (w.bond if kept else 1), w.hiring(sum(takes), sum(k > 0 for k in takes), kept)
+
+
+@pytest.mark.parametrize("kept", [True, False], ids=["kept on", "by the day"])
+@pytest.mark.parametrize("costs", [*pair.PLAYED])
+def test_a_scripted_farm_expects_what_the_world_charges_it(costs, kept):
+    """Three times this comparison was wrong because it was only thought about. Here a farm hires, and pays, and is counted."""
+    for takes in HANDS:
+        took, expected = charged(costs, takes, kept)
+        assert took == pytest.approx(expected, rel=0.02), (costs, takes)
+
+
+def test_a_farm_keeps_a_few_people_on_and_finds_the_rest_by_the_day(w):
+    """Each one more that is kept takes more telling than the one before, so it is not all of them or nobody."""
+    p, kept = players.Player(w, "Dora", STYLES["weighs"]), {}
+    for costs in ("today", *pair.COSTS_LED):
+        w.costs = pair.EVERY[costs]
+        kept[costs] = [p.keeps(n) for n in range(9)]
+        assert all(0 <= k <= n for n, k in enumerate(kept[costs]))
+    assert kept["today"][6] == 6 and 1 < kept["words free, led 0.7"][8] < 6 and kept["words free, led 0.25"][8] == 8
+    by = [kept[f"words free, led {x}"][8] for x in pair.LEDS]
+    assert by == sorted(by, reverse=True) and by[0] > by[-1]
+
+
+def test_firms_pay_today_and_a_small_team_still_does_once_words_are_free():
     rows = json.loads((live.ROOT / "outputs/transition/pair_alone.json").read_text())
-    for costs, low, high in (("today", 0.15, 1.0), ("words free", -0.1, 0.2)):
-        x = [r["keeps people on"] - r["hires by the day"] for r in rows if r["costs"] == costs]
-        assert len(x) == 80 and low < sum(x) / len(x) < high
+    for costs, low in (("today", 0.15), ("words free", 0.05)):
+        x = [r["weighs it"] - r["hires by the day"] for r in rows if r["costs"] == costs]
+        assert len(x) == 64 and low < sum(x) / len(x)
+
+
+def test_a_worker_reads_pay_by_the_days_it_is_for(w):
+    d, p = w.day + 1, players.Player(w, "Drew", STYLES["kept"])
+    w.open = {n: c for n, c in w.open.items() if c.terms.what != "hours"}
+    w.offers.clear()
+    pay = 4 * w.rate("hours", "Delt")
+    n = number(w, "Dora", Bundle(promise=(1.0, Terms(f"{4 * pay}", d + 3, d + 3, 4), "wages")), Bundle(promise=hours("4", d, d + 3)), times=1)
+    p.job()
+    assert n not in w.offers  # four days' pay for four days is as good as five for five
+
+
+def test_writing_is_charged_for_what_is_written_and_nobody_is_refused_who_has_the_time(w):
+    w.costs = pair.COSTS["today"]
+    d = w.day + 1
+    pay, work = Terms("6", d + 4, d + 9, 5), Terms("4", d, d + 9, what="hours")
+    assert w.writing(pay)[2] == "credit" and w.writing(work)[2] == "hours" and w.writing(pay)[0] < w.writing(work)[0]
+    n = number(w, "Dora", Bundle(promise=(1.0, pay, "wages")), Bundle(promise=(1.0, work, "work")), times=1)
+    w.met[frozenset(("Dora", "Drew")), "hours"] = w.met[frozenset(("Dora", "Drew")), "credit"] = w.day
+    w.seats["Drew"].hours = w.seats["Dora"].hours = 50.0
+    twin = copy.deepcopy(w)
+    twin.take("Drew", n, 1)
+    took = {x: 50.0 - twin.seats[x].hours for x in ("Drew", "Dora")}
+    w.seats["Drew"].hours, w.seats["Dora"].hours = took["Drew"] + 1e-6, took["Dora"] + 1e-6
+    w.take("Drew", n, 1)  # just enough is enough
+    assert w.seats["Dora"].hours == pytest.approx(0, abs=1e-5)
 
 
 # how it is counted
@@ -123,7 +210,39 @@ def test_the_controls_read_as_they_must():
         for (x, y), (jobs, paper) in pair.CONTROLS.items():
             four = [(rows[s, x, "today"], rows[s, y, "words free"], rows[s, "people", "today"]) for s in range(start, start + 4)]
             assert jobs is None or pair.firms(four) in jobs.split(", or ")
-            assert pair.claims(four) in paper.split(", or ")
+            assert paper is None or pair.claims(four) in (paper if paper.count(",") < 1 or ", or " not in paper else [x.strip() for x in paper.split(", or ")]), (x, y, start)
+
+
+def test_credit_is_not_lift_and_a_little_or_one_history_is_no_finding():
+    a = {"hired": 100.0, "in jobs": 0.14, "harvest": 40.0, "claims": 100.0, "layers": 1.05, "private deals": 2.0}
+    assert pair.claims([(a, {**a, "claims": 161.0, "layers": 1.08}, a)] * 4) == "more credit"
+    assert pair.claims([(a, {**a, "claims": 161.0, "layers": 1.4}, a)] * 4) == "lift"
+    assert pair.claims([(a, {**a, "claims": x}, a) for x in (10.0, 100.0, 100.0, 40.0)]) == "no lift"  # less in two of four
+    assert pair.firms([(a, {**a, "in jobs": 0.16}, a)] * 4) == "no change"
+    assert pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.0, 0.0, 0.0, 1.0)]) == "no change"
+    assert pair.firms([(a, {**a, "in jobs": 0.4}, a)] * 4) == "jobs appear"
+
+
+def test_what_two_owe_each_other_is_set_off_and_a_middleman_is_seen_through(w):
+    for _ in range(2):
+        w.night()
+    w.measure()
+    was, d = w.days[-1], w.day
+    for x, y in (("Dina", "Duncan"), ("Duncan", "Dina")):  # empty words for empty words
+        c = w.contracts[w.write(x, 1, Terms("50", d + 9, d + 9), "a promise", free=True)]
+        w.move(c, x, y, 1)
+        c.price = 50.0
+    w.measure()
+    now, grain = w.days[-1], 50 / w.rate("grain", "Delt")
+    assert now["claims"] == pytest.approx(was["claims"] + 2 * grain, rel=0.02) and now["claims, new"] == pytest.approx(was["claims, new"], abs=0.2 * grain)
+    for x, y in (("Dora", "Duncan"), ("Duncan", "Delia")):  # Delia lends to Dora through the bank
+        c = w.contracts[w.write(x, 1, Terms("50", d + 12, d + 12), "a loan", free=True)]
+        w.move(c, x, y, 1)
+        c.price = 50.0
+    w.measure()
+    more = w.days[-1]
+    assert more["claims, new"] - now["claims, new"] == pytest.approx(2 * grain, rel=0.35) and more["claims, final"] - now["claims, final"] < 1.3 * grain
+    assert more["layers, new"] > now["layers, new"]
 
 
 def test_a_world_that_stands_still_and_a_harvest_that_fails_are_not_findings():
@@ -131,7 +250,7 @@ def test_a_world_that_stands_still_and_a_harvest_that_fails_are_not_findings():
     assert pair.firms([(a, {**a, "hired": 10.0, "in jobs": 1.0}, a)] * 4) == pair.claims([(a, {**a, "harvest": 10.0}, a)] * 4) == "cannot be read"
     assert pair.claims([(a, {**a, "harvest": 22.0}, a)] * 4) == "no lift"  # as many claims on half the harvest
     assert pair.claims([(a, {**a, "harvest": 70.0, "claims": 160.0}, a)] * 4) == "no lift"  # claims that only keep up with the harvest
-    assert pair.claims([(a, {**a, "claims": 160.0}, a)] * 4) == "lift" and pair.claims([(a, {**a, "layers": 1.6}, a)] * 4) == "lift, by layers"
+    assert pair.claims([(a, {**a, "claims": 160.0, "layers": 1.3}, a)] * 4) == "lift" and pair.claims([(a, {**a, "layers": 1.6}, a)] * 4) == "lift, by layers"
     assert pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.1, 0.1, 0.1, 0.75)]) == "jobs dissolve" and pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.1, 0.1, 0.75, 0.75)]) == "no change"
 
 
@@ -150,6 +269,16 @@ def test_people_with_nothing_to_eat_can_still_take_another_agent(w):
     s.eat = 0.0
     w.night()
     assert s.mind.lent == 0 and s.grain == pytest.approx(5 * 0.98 - owed)
+
+
+def test_what_a_household_was_lent_is_owed_by_whichever_agent_comes_next(w):
+    s = w.seats["Drew"]
+    s.grain = s.mind.fuel = 0.0
+    w.minds.succeed("Drew", "not there") if hasattr(w.minds, "succeed") else w.succeed("Drew", "not there")
+    first = s.mind.lent
+    s.mind.fuel = 0.0
+    w.minds.succeed("Drew", "not there") if hasattr(w.minds, "succeed") else w.succeed("Drew", "not there")
+    assert first > 0 and s.mind.lent == pytest.approx(2 * first)
 
 
 def test_a_firm_never_has_less_than_no_hours(w):
@@ -208,6 +337,7 @@ def test_they_are_told_what_any_household_knows_and_nothing_that_is_ours_to_find
     assert not any(x in known.lower() for x in ("firm", "credit", "loan", "cheap", "0.7", "square", "should", "profit"))
     assert "Ada" not in text and "Brine" not in text and "dig:" not in text and "STUFF" not in text
     assert "dig" not in json.dumps(seats.says(w)) and "found" in json.dumps(seats.says(w))
+    assert "letter" not in text and '"letter"' not in json.dumps(seats.says(w)) and "loses a little every night" in text
     w.seats["Dora"].mind.last = 0.15
     number(w, "Dora", Bundle(grain=1.0), Bundle(coin=2.0), times=3)
     a = seats.view(w, "Dora", "lived known")
@@ -228,38 +358,38 @@ def play(tmp_path, url, days, acts=None, names=("a",), **k):
     return x
 
 
-def test_a_run_that_is_broken_stops_after_five_days(tmp_path):
+def test_a_run_that_is_broken_stops_and_one_with_surprising_choices_does_not(tmp_path):
     with serving(answer([])) as (url, _):
         x = play(tmp_path / "1", url, 5)
-    said = " ".join(x.trouble())
-    assert "deals in contracts" in said and "nobody sells grain" in said
+    assert "of what they need" in " ".join(x.trouble())
     with serving(answer("no json")) as (url, _):
         assert "cannot be read" in " ".join(play(tmp_path / "2", url, 1).trouble())
     with serving(answer([act("take", on=99999, units=1)] * 3)) as (url, _):
         assert "of what they do is refused" in " ".join(play(tmp_path / "3", url, 1).trouble())
     x.record = [{"acts": [], "came": ["eat: done"]}]
-    x.w.log += [{"kind": "deal", "day": x.w.day, "layer": "credit", "by": "Dora", "taker": "Delia"}] * 5
     for d in x.w.days[-3:]:
-        d.update({"grain sold": 3.0, "ate": dict.fromkeys(d["ate"], 2.0), "agents not asked": 0})
-    assert x.trouble() == []
-    x.w.log = [{**r, "by": "the governor of Delt"} if r["kind"] == "deal" else r for r in x.w.log]
-    assert "deals in contracts" in " ".join(x.trouble())  # what a governor offers every morning is no sign of life
+        d.update({"grain sold": 0.0, "ate": dict.fromkeys(d["ate"], 2.0), "agents not asked": 0})
+    assert x.trouble() == []  # they are fed, and that nobody deals is something to find out
+    for s in x.w.seats.values():
+        s.mind.last, s.mind.fuel = 0.1, 0.2
+    assert "let their tank run dry" in " ".join(x.trouble())
+    x.record = [{"seat": n, "acts": [act("fuel", units=1)], "came": ["fuel: done"]} for n in x.w.seats]
+    assert x.trouble() == []  # who knows how to fill it may run low
 
 
 def test_a_healthy_economy_is_not_stopped():
-    """The same look after five days, at scripts that deal and at some that do not."""
+    """The same looks, at scripts that deal and at some that hold nothing on paper. Seed 8 was stopped once for its few contracts."""
     from scripts.swarm.transition.players import Governor, day, seat
 
-    for seed in (1, 2, 3, 4):
+    for seed in (1, 4, 8):
         for costs in pair.COSTS:
             for style in ("weighs", "spot", "none"):
                 x = live.Live({"a": None}, seed, costs, world="pair")
                 players, governors = seat(x.w, replace(STYLES[style], moves=0.0)), [Governor(x.w, n) for n in x.w.place]
-                for _ in range(live.LOOKED):
+                x.record = [{"seat": n, "acts": [act("fuel")], "came": ["fuel: done"]} for n in x.w.seats]
+                for i in range(max(live.LOOKED)):
                     day(x.w, players, governors=governors)
-                x.record = [{"acts": [], "came": ["eat: done"]}]
-                assert [t for t in x.trouble() if style != "none"] == [], (seed, costs, style, x.trouble())
-                assert style != "none" or "deals in contracts" in " ".join(x.trouble())
+                    assert i + 1 not in live.LOOKED or x.trouble() == [], (seed, costs, style, i, x.trouble())
 
 
 def test_the_command_from_the_first_question_to_the_reading(tmp_path, monkeypatch, capsys):
@@ -290,7 +420,12 @@ def test_the_command_from_the_first_question_to_the_reading(tmp_path, monkeypatc
     assert [runs[n]["complete"] for n in ("broken", *pair.COSTS, "short")] == [False, True, True, False]
     assert set(runs["today"]["score"]) == set(pair.play((1, "idle", "today"))) - {"seed", "style", "costs", "thinks"}  # models and scripts by one measure
     found, left = pair.pairs_of(runs.values())
-    assert list(found) == [("kimi32flash", 1.0)] and list(found["kimi32flash", 1.0]) == [1] and len(left) == 2
+    assert list(found) == [("kimi32flash", 1.0, "words free")] and list(found["kimi32flash", 1.0, "words free"]) == [1] and len(left) == 2
+    third = {**runs["words free"], "costs": "words free, led 0.25"}
+    both, _ = pair.pairs_of([runs["today"], runs["words free"], third])
+    assert [k[2] for k in both] == ["words free", "words free, led 0.25"]  # one run at today's costs serves both
+    assert pair.PEOPLES.lead() == replace(pair.PEOPLES, led=0.25).lead() == 1
+    assert pair.pairs_of([runs["words free"], third])[0] == {}
     monkeypatch.setattr("sys.argv", ["pair", "--read", *map(str, files)])
     pair.main()
     said = capsys.readouterr().out
@@ -393,6 +528,14 @@ def test_without_a_key_nothing_is_put_aside(tmp_path, monkeypatch):
     assert ledger.total() == 0
 
 
+def test_two_runs_cannot_share_a_folder(tmp_path, monkeypatch):
+    monkeypatch.setattr(live, "OUT", tmp_path)
+    monkeypatch.setattr(live.subprocess, "check_output", lambda *a, **k: "")
+    monkeypatch.setattr("sys.argv", ["live", "--models", "kimi32flash", "--name", "x", "--cap", "5", "--spend-approved"])
+    with hosted.alone(tmp_path / "x"), pytest.raises(SystemExit, match="Another hosted run"):
+        live.main()
+
+
 def test_dearer_thinking_burns_more(tmp_path):
     with serving(answer([act("eat", units=2)])) as (url, _):
         a, b = (play(tmp_path / str(d), url, 1, dear=d).w.days[-1]["burnt by agents"] for d in (0.25, 1.0))
@@ -432,6 +575,38 @@ def right(w, me, errand):
 def turned(acts):
     """The mistake that was seen: giving where one means to get."""
     return [{**a, "give": a["want"], "want": a["give"]} if a["do"] == "offer" else a for a in acts]
+
+
+def test_what_only_looks_right_is_not():
+    """What a second review got past the marks."""
+    cases = {
+        "job": (lambda w: {"give": f"promise 5 coin on day {w.day + 10}", "want": f"promise 4 hours from day {w.day + 1} to {w.day + 10}"}, [{"to": "Brine", "units": 1}, {"to": "", "units": 1}, {"units": 5}]),
+        "lend": (lambda w: {"give": "10 coin", "want": f"promise 11 coin on day {w.day + 8}"}, [{"units": 2}, {"give": "5 coin", "want": f"promise 5.5 coin on day {0}", "units": 2}]),
+        "borrow": (lambda w: {"give": f"promise 11 coin on day {w.day + 8}", "want": "10 coin"}, [{"units": 3}]),
+        "paper": (lambda w: {"want": "4 coin", "units": 1}, [{"give": "promise 5 * paid({n}) coin from day {a} to {b}"}]),
+    }  # fmt: skip
+    for name, (good, changes) in cases.items():
+        errand = next(e for e in quiz.ERRANDS if e.__name__ == name)
+        for change in changes:
+            w, me, _, done = quiz.ask_for(1, errand)
+            n = max((k for k, c in w.open.items() if c.held.get(me) == 20 and c.note == "a loan"), default=0)
+            a = {**good(w), "to": w.seats[me].nation, **change}
+            a = {k: v.format(n=n, a=w.day + 1, b=w.day + 9) if isinstance(v, str) else v for k, v in a.items()}
+            a["give"], a["want"] = (a[k].replace("on day 0", f"on day {w.day + 8}") for k in ("give", "want"))
+            ok, came = quiz.judged(w, me, [act("offer", **a)], done)
+            assert not ok, (name, change, came)
+
+
+def test_the_right_offer_is_not_always_in_the_same_place():
+    for name in ("buy", "sell", "hire", "work"):
+        errand, at = next(e for e in quiz.ERRANDS if e.__name__ == name), set()
+        for seed in quiz.SEEDS:
+            w, me, x, _ = quiz.ask_for(seed, errand)
+            n = right(w, me, name)[0]["on"]
+            text = x["messages"][1]["content"].split("OFFERS of others")[1]
+            same = [o.n for o in w.visible(me) if w.all[o.by].nation == w.seats[me].nation and [o.give.only(k) for k in ("grain", "coin", "hours")] == [w.offers[n].give.only(k) for k in ("grain", "coin", "hours")] and [o.want.only(k) for k in ("grain", "coin", "hours")] == [w.offers[n].want.only(k) for k in ("grain", "coin", "hours")]]
+            at.add(sorted(same, key=lambda k: text.index(f"offer {k}:") if f"offer {k}:" in text else 1e9).index(n))
+        assert len(at) > 1, name
 
 
 @pytest.mark.parametrize("errand", list(quiz.ERRANDS), ids=lambda e: e.__name__)

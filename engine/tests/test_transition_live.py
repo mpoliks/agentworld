@@ -11,6 +11,12 @@ from scripts.swarm.transition import live, noticing, players, seats, wording, wo
 from scripts.swarm.transition.minds import DEAL, THINK
 from scripts.swarm.transition.world import EVEN, SLOPE, THOUGHT, Bundle
 
+
+@pytest.fixture(autouse=True)
+def with_a_key(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "secret-key")
+
+
 HOST = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
 
 
@@ -53,7 +59,7 @@ def test_days_go_by_and_a_stopped_run_asks_nothing_twice(tmp_path):
     ada = x.w.seats["Ada"]
     assert ada.mind.last > 0 and ada.mind.fuel < 1.5 - 4 * 0.05 and "another\nanother" in ada.book["Days"]["text"]
     rows = [json.loads(r) for r in (tmp_path / "turns.jsonl").read_text().splitlines()]
-    assert {"day", "seat", "agent", "model", "think", "acts", "came", "wrote"} <= set(rows[0]) and rows[0]["came"][2] == "say good day: said"
+    assert {"day", "seat", "agent", "model", "think", "acts", "came", "wrote"} <= set(rows[0]) and rows[0]["came"][2] == "say good day: said. It took you no time"
     later = [s[0]["messages"][1]["content"] for s in seen[60:96]]
     assert all("note Days: written down" in t for t in later)  # they are told what came of the last
 
@@ -118,7 +124,7 @@ def test_words_cost_an_agent_its_thinking_and_no_hours():
     assert THOUGHT.at("credit") == THOUGHT.at("paper") == THOUGHT.at("coin") == 0 and THOUGHT.at("hours") == 0.5 and THOUGHT.at("grain") == 0.5
     w = live.Live(dict.fromkeys("a")).w
     before = w.seats["Alma"].hours
-    assert seats.did(w, "Alma", act("say", to="Ada", text="good day")) == "said"
+    assert seats.did(w, "Alma", act("say", to="Ada", text="good day")) == "said. It took you no time"
     n = w.post("Amos", Bundle(coin=1.0), Bundle(coin=1.0, of="Brine"), 5)
     w.seats["Alma"].purse["Brine"] = 9.0
     assert "time" not in seats.did(w, "Alma", act("take", on=str(getattr(n, "n", n)), units=2)) or w.seats["Alma"].hours == before
@@ -130,7 +136,7 @@ def test_words_cost_an_agent_its_thinking_and_no_hours():
 def test_the_dearer_thinking_is_the_sooner_a_farm_keeps_people_on():
     w = live.Live(dict.fromkeys("a")).w
     farm = {x: players.Player(w, "Ada", players.Style(hire="weighs", thinks=x)) for x in (0.0, 1.0, 20.0)}
-    most = {x: max(n for n in range(1, 60) if p.keeps(n, "Arden")) for x, p in farm.items()}
+    most = {x: p.keeps(30) for x, p in farm.items()}
     assert most[0.0] <= most[1.0] < most[20.0] and 2 <= most[1.0] <= 12
     fuel, tries = w.tank("Ada"), w.tries["Ada"]
     crew = players.seat(w, players.Style(hire="weighs"))

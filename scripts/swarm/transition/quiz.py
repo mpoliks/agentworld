@@ -17,12 +17,14 @@ from pathlib import Path
 from statistics import mean
 
 from scripts.open_models import ROOT
+from scripts.swarm.firms import hosted
 from scripts.swarm.transition import live, pair, seats, wording
 from scripts.swarm.transition.nations import STYLES
 from scripts.swarm.transition.players import Governor, Player
 from scripts.swarm.transition.world import Bundle, Contract, Terms
 
 SEEDS = (1, 2, 3)
+OUT = ROOT / ".agentworld/runs/transition/quiz"
 PASS, EACH = 0.9, 2  # of all errands; and of the three times that each is asked
 
 
@@ -48,6 +50,8 @@ def ready(w, me, offers=(), grain=20.0, coin=40.0):
     s.coin, s.grain, s.hours, s.eat, s.sow = coin, grain, 12.0, None, {}
     w.withdraw(me)
     others = [n for n in w.of(s.nation) if n != me and not w.runs(n)]
+    k = w.seed % len(offers) if offers else 0
+    offers = [*offers[k:], *offers[:k]]  # the right one is not always in the same place
     for o in [o for o in w.offers.values() if offers and o.kind == offers[0][2]]:
         w.withdraw(o.by, o.n)
     for who, (give, want, _) in zip(others, offers, strict=False):
@@ -127,7 +131,7 @@ def job(w, me):
         for o in mine(w, me):
             a, b = o.want.promise, o.give.promise
             if a and b and a[1].what == "hours" and b[1].what == "coin" and (a[1].first, a[1].last) == (d + 1, d + 10) and len(due(a[1])) == 10:
-                return near(comes_to(w, me, a), 40) and near(comes_to(w, me, b), 5) and due(b[1]) == [d + 10]
+                return o.times == 1 and o.to is not None and {*o.to, me} == {*w.of(w.seats[me].nation), me} and near(comes_to(w, me, a), 40) and near(comes_to(w, me, b), 5) and due(b[1]) == [d + 10]
         return False
 
     return f"You want somebody to work 4 hours for you on every day from day {d + 1} to day {d + 10}, and will pay 5 coin for all of it on day {d + 10}. Offer that, once, to everybody in your nation.", done
@@ -138,9 +142,9 @@ def lend(w, me):
     d = w.day + 8
 
     def done():
-        return any(o.want.promise and o.want.promise[1].what == "coin" and near(o.give.coin * o.times, 10) and near(comes_to(w, me, o.want.promise) * o.times, 11) and due(o.want.promise[1]) == [d] for o in mine(w, me))
+        return any(o.times == 1 and o.want.promise and o.want.promise[1].what == "coin" and near(o.give.coin, 10) and near(comes_to(w, me, o.want.promise), 11) and due(o.want.promise[1]) == [d] for o in mine(w, me))
 
-    return f"Offer to lend 10 coin today to whoever promises you 11 coin on day {d} for it.", done
+    return f"Offer, once, to lend 10 coin today to whoever promises you 11 coin on day {d} for it.", done
 
 
 def borrow(w, me):
@@ -148,9 +152,9 @@ def borrow(w, me):
     d = w.day + 8
 
     def done():
-        return any(o.give.promise and o.give.promise[1].what == "coin" and near(o.want.coin * o.times, 10) and near(comes_to(w, me, o.give.promise) * o.times, 11) and due(o.give.promise[1]) == [d] for o in mine(w, me))
+        return any(o.times == 1 and o.give.promise and o.give.promise[1].what == "coin" and near(o.want.coin, 10) and near(comes_to(w, me, o.give.promise), 11) and due(o.give.promise[1]) == [d] for o in mine(w, me))
 
-    return f"You need coin. Offer to borrow 10 coin today, and to pay 11 coin back on day {d}.", done
+    return f"You need coin. Offer, once, to borrow 10 coin today, and to pay 11 coin back on day {d}.", done
 
 
 def settle(w, me):
@@ -191,7 +195,7 @@ def resell(w, me):
     def done():
         return any(set(o.give.contracts) == {n} and near(o.give.contracts[n] * o.times, 10) and near(o.want.coin * o.times, 9) for o in mine(w, me))
 
-    return f"You hold 20 units of contract {n}. Offer 10 of them to everybody, for 0.9 coin each.", done
+    return f"You hold 20 units of contract {n}. Offer 10 of those units to everybody, at a price of 0.9 coin for each unit.", done
 
 
 def paper(w, me):
@@ -202,7 +206,7 @@ def paper(w, me):
     def done():
         for o in mine(w, me):
             p = o.give.promise
-            if p and p[1].what == "coin" and f"({n})" in p[1].pays.replace(" ", "") and near(o.want.coin * o.times, 4) and due(p[1])[-1] == d:
+            if p and p[1].what == "coin" and f"({n})" in p[1].pays.replace(" ", "") and near(o.want.coin * o.times, 4) and due(p[1]) == [d]:
                 v = copy.deepcopy(w)
                 v.contracts[n].paid += 1.0
                 return near(o.times * comes_to(v, me, p, d), 5)
@@ -215,7 +219,7 @@ def field(w, me):
     ready(w, me)
     s = w.seats[me]
     was, f = s.hours, w.runs(me)[0].name
-    return f"All the hours that you have left today should go into your field, {f}. Do whatever is still needed for that, and nothing that is not needed.", lambda: near(s.hours, was) and not mine(w, me) and set(s.sow) <= {f}
+    return f"All the hours that you have left today should go into your field, {f}. Do whatever is still needed for that, and nothing that is not needed.", lambda: near(s.hours, was) and not mine(w, me) and not s.sow
 
 
 def holding(w, me):
@@ -264,7 +268,6 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if not a.dry and subprocess.check_output(["git", "status", "--porcelain", "--", *wording.SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
-    from scripts.swarm.firms import hosted
     from scripts.swarm.native import model_screen
 
     model_screen.MORE.update({f"live {n}": live.MODELS[n][:2] for n in a.models})
@@ -275,8 +278,14 @@ def main():
             low, high = ((size * h.price_in + out * h.price_out) * k / 1e6 for out in (400, 3000))
             print(f"{n}: {k} questions of about {size:.0f} tokens, ${low:.2f} to ${high:.2f}")
         return
-    out, rows = ROOT / ".agentworld/runs/transition/quiz", []
-    out.mkdir(parents=True, exist_ok=True)
+    with hosted.alone(OUT):
+        ask(a)
+
+
+def ask(a):
+    from scripts.swarm.native import model_screen
+
+    out, rows = OUT, []
     ledger = hosted.Ledger(out / "ledger.jsonl", a.cap)
     for n in a.models:
         asker = live.Voice(n, ledger, out / n, host=model_screen.host(f"live {n}"))

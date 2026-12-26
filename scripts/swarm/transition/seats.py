@@ -53,12 +53,14 @@ def thing(**fields):
 
 SAYS = thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": list(DOES)}, on=T, give=T, want=T, units=N, to=T, text=T)})
 
+TIMED = ("offer", "take", "say", "write", "board", "letter", "sign", "found")  # what takes people time, and may take agents none
 DIGS = ("dig", "blend", "make", "run")
 
 
 def says(w):
-    """The form of an answer. What needs the ground is not in it where the ground is closed."""
-    return SAYS if w.goods else thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": [x for x in DOES if x not in DIGS]}, on=T, give=T, want=T, units=N, to=T, text=T)})
+    """The form of an answer. What needs the ground is not in it where the ground is closed, and no letters where nobody reads them."""
+    out = (() if w.goods else DIGS) + (("letter", "sign") if w.deaf else ())
+    return thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": [x for x in DOES if x not in out]}, on=T, give=T, want=T, units=N, to=T, text=T)}) if out else SAYS
 
 
 # bundles, as they are written
@@ -400,6 +402,7 @@ RULES["lived known"] = """You decide for {who}. {people} The nations are {ring}.
 What everybody here knows:
 - FOOD. A household needs {need:g} grain a day. With less it can work less on the next day. It can eat up to {most:g}, and lives the better for it. Unless you say otherwise, it eats what it needs.
 - TIME. Hours are for one day. What is left of them at night goes by itself into the fields that you run. Without a field it is gone. Hired hours count like your own.
+- GRAIN. What is kept loses a little every night, and what is carried to another nation loses a little on the way.
 - FIELDS. A field takes in work on every day, and is harvested on every tenth night. The more hours are in it, the more grain comes out, but each hour adds a little less than the one before.
 - DEALS. An offer says what whoever takes it pays, and what they get for it. If you take it, you pay the first and get the second, as many times as you say.
 - CONTRACTS. What a contract promises is paid by itself on its day, at night, out of the coin that is there. What is missing stays owed. Nobody has to do anything for it.
@@ -412,7 +415,9 @@ LINES["lived known"] = {
     "order": ("you", "work", "fields", "hold", "owe", "firms", "past", "prices", "governor", "boards", "talk", "mine", "offers", "news", "memory"),
     "prices": "PRICES lately, in each nation's own coin",
     "everywhere": True,
-    "offers": "OFFERS of others that you know of. If you take one:",
+    "arrival": True,
+    "offers": "OFFERS of others that you know of. Of each sort, in the order in which they were put up. If you take one:",
+    "more": "  (and {k} more of this sort, none better than all of these)",
     "offer": "- {n}, from {by}: you pay {want}, and get {give}. Up to {times} times.{note}",
     "mine": "YOUR OWN OFFERS that stand",
     "own": "- {n}{to}: you give {give}, and ask {want}. Up to {times} times, until the night of day {until}.",
@@ -457,6 +462,8 @@ def rules(w, me, words="plain"):
         patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, quiet=QUIET, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
     )  # fmt: skip
     end = ANSWER.format(acts=MOST_ACTS, page=PAGE, newest=NEWEST, opened=OPENED, stands="night" if w.stands == 1 else "tomorrow night") + (GROUND.format(open_fire=OPEN_FIRE) + "\n" + GROUND_ACTS if w.goods else "") + (self_told(w, me, words) if w.minds else "") + (FORMULA if words.startswith("lived") else "")
+    if w.deaf:
+        end = "".join(x for x in end.splitlines(keepends=True) if not x.startswith("- letter:"))
     if "Ada" not in w.fields or "Brine" not in w.place:  # examples speak of land and a nation that are there
         field, nation = next((f.name for f in w.fields.values() if f.name != me), ""), next(n for n in (*w.place, s.nation) if n != s.nation or len(w.place) == 1)
         end = re.sub(r"\bBrine\b", nation, re.sub(r"\bAbel\b", w.farms[-1], re.sub(r"\bAda\b", field, end)))
@@ -510,7 +517,7 @@ def offers(w, me, L):
             continue
         all_.sort(key=lambda o: (better(w, me, o), o.n))
         most = SHOWN["coin"] if coin else SHOWN["claims"] if "claims" in give + want else 6
-        for o in all_[:most]:
+        for o in sorted(all_[:most], key=lambda o: o.n) if "arrival" in L else all_[:most]:  # so that the place on the list does not say which is best
             takes = w.price_of(me, o)[0]
             lines.append(L["offer"].format(n=o.n, by=o.by, give=tell(o.give, home, w if w.goods else None), want=tell(o.want, home, w if w.goods else None), times=o.times, takes=short(takes), note=L["note"].format(t=o.note) if o.note else ""))
             for n in {**o.give.contracts, **o.want.contracts}:
@@ -578,7 +585,11 @@ def did(w, me, a):
     had = s.hours + s.voice
     said = act(w, me, a)
     took = next((r["took"].get(me, 0.0) for r in w.log[n:] if "took" in r), had - s.hours - s.voice)
-    return said + (f". It took you {span(took)}" if took > 0.0001 and not said.startswith("refused") else "")
+    if said.startswith("refused"):
+        return said
+    if took > 0.0001:
+        return f"{said}. It took you {span(took)}"
+    return said + (". It took you no time" if not w.costs.words and a.get("do") in TIMED else "")
 
 
 def shown(w, text, words):

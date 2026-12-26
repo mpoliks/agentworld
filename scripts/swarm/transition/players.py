@@ -99,7 +99,7 @@ class Player:
         if self.market[0] != (w.day, w.next_offer, len(w.offers)):
             best = {}
             for o in w.coins:
-                if o.n not in w.offers or o.by == self.me or self.style.strangers is not None and self.s.kind != "bank" and w.far(self.me, o.by) and not w.knows(self.me, o.by, "coin"):
+                if o.n not in w.offers or o.by == self.me or not w.open_to(self.me, o) or self.style.strangers is not None and self.s.kind != "bank" and w.far(self.me, o.by) and not w.knows(self.me, o.by, "coin"):
                     continue
                 if o.want.of == home and w.all[o.by].purse[o.give.of] >= o.give.coin:
                     k, each = ("sells", o.give.of), o.want.coin / o.give.coin
@@ -166,13 +166,9 @@ class Player:
                 tried(w.take, self.me, o.n, min(o.times, math.ceil((low + 100 * (self.style.finance != "bank") - s.coin) / o.give.coin)))
 
     def staff(self):
-        """Keeps on as many as are needed every day; the rest come by the day."""
+        """Keeps on as many as are needed every day, or as many as it is less trouble to keep; the rest come by the day."""
         w, s, m = self.w, self.s, self.m
-        c = w.costs
-        lots, at = 4, c.at("hours")
-        daily = at * (c.post + lots * c.sign)
-        kept = at * (c.post + 3 * lots * c.sign) / w.bond + c.direct * c.lead() * lots**2
-        if self.style.hire == "daily" or self.style.hire == "cheaper" and daily < kept:
+        if self.style.hire == "daily":
             return
         mine = w.runs(self.me)
         places = list(dict.fromkeys(f.nation for f in mine))
@@ -182,23 +178,26 @@ class Player:
             own = 10 if s.kind != "firm" and place == places[0] else 0
             gap = 0.85 * (sum(m.get("plans", {}).get(f.name, FULL) for f in there) / w.sowing - own) - have
             pay = self.part(there[0])["wage"]
-            if self.style.hire == "weighs" and not self.keeps((gap + have) / 4, place):
-                continue
+            if self.style.hire in ("weighs", "cheaper"):
+                gap = min(gap, 4 * self.keeps(max(0.0, gap + have) / 4) - have)
             if gap >= 4:
-                first, last = w.day + 1, w.day + w.bond
-                tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{20 * pay:.3f}", first + 4, last, 5), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=w.of(place))
+                first, last, step = w.day + 1, w.day + w.bond, min(5, w.bond)  # days between one pay and the next
+                tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{4 * step * pay:.3f}", first + step - 1, last, step), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=w.of(place))
 
-    def keeps(self, lots, place):
-        """Is it less trouble to keep so many hands on than to find them anew every day? In grain, for a day. lots: of four
-        hours, by which the world counts hands too."""
-        w, c = self.w, self.w.costs
-        hour, at = self.rate("hours") / self.rate("grain"), c.at("hours")
-        mind = DEAL * self.style.thinks if w.minds else 0.0
-        deals = math.ceil(lots / 3) if c.each else lots  # what is thought about is a deal, however many hands come by it
-        daily = (at * (c.post + lots * c.sign)) * hour + (1 + deals) * mind
-        signed = lots + 2 * deals if c.each else 3 * lots  # for the deal, and for writing down the work and the pay
-        kept = (at * (c.post + signed * c.sign) / w.bond + c.direct * c.lead() * lots**2) * hour + (1 + deals) / w.bond * mind
-        return kept <= daily
+    def keeps(self, lots):
+        """Of so many pairs of hands, how many is it least trouble to keep on, if the others are found anew every day? Each one
+        more that is kept on takes more telling than the one before, and each one more by the day takes the same."""
+        w = self.w
+        hour = self.rate("hours") / self.rate("grain")
+        mind = DEAL * self.style.thinks if w.minds and self.style.hire == "weighs" else 0.0
+
+        def trouble(hands, kept):
+            """In grain, for a day. What is thought about is a deal, however many hands come by it."""
+            deals = math.ceil(hands / 3) if w.costs.each else hands
+            return w.hiring(hands, deals, kept) * hour + ((1 + deals) * mind / (w.bond if kept else 1) if hands else 0.0)
+
+        lots = int(lots)
+        return min(range(lots + 1), key=lambda k: (trouble(k, True) + trouble(lots - k, False), -k))
 
     def part(self, f):
         """What it knows about hiring for one field. Who farms several does for each what a small farm does for its one."""
@@ -217,7 +216,7 @@ class Player:
         free = {"worker": 20, "dealer": 14, "bank": 12, "investor": 6, "farm": 8}.get(s.kind, 0) - bound
         for o in self.seen():
             if o.give.promise and o.want.promise and o.want.promise[1].what == "hours" and free >= 4:
-                hours, pay = float(o.want.promise[1].pays), float(o.give.promise[1].pays) / 5 * w.change(o.give.promise[1].coin or w.all[o.by].nation, s.nation)
+                hours, pay = float(o.want.promise[1].pays), float(o.give.promise[1].pays) / o.give.promise[1].every * w.change(o.give.promise[1].coin or w.all[o.by].nation, s.nation)
                 if pay / hours > 0.85 * rate:
                     k = min(o.times, int(free / hours))
                     if k and tried(w.take, self.me, o.n, k):
@@ -380,8 +379,10 @@ class Player:
 
         jobs = [o for o in self.seen() if o.want.only("hours") and (o.give.only("coin") and (o.give.of == self.s.nation or not self.w.reach(self.me, o.by)) or o.give.only("grain"))]  # the coin of another nation too, from whoever has land here
         for o in sorted(jobs, key=lambda o: -(pay(o) / o.want.hours - self.fee(o) / 12)):
-            left = self.s.hours - keep - self.w.price_of(self.me, o)[0]
+            left = self.s.hours - keep
             times = min(o.times, int(left / o.want.hours), int(self.w.seats[o.by].purse[o.give.of] / o.give.coin if o.give.coin else self.w.seats[o.by].grain / o.give.grain))
+            while times >= 1 and times * o.want.hours + self.w.price_of(self.me, o, times)[0] > left:
+                times -= 1
             if times >= 1 and pay(o) / o.want.hours > 0.5 * self.rate("hours"):
                 tried(self.w.take, self.me, o.n, times)
 
@@ -563,14 +564,14 @@ class Player:
         worth = {n: w.worth(n) * w.change(w.contracts[n].coin, home) for n in free}
         total = sum(u * worth[n] for n, u in free.items())
         gain = 0.02 * total  # what is kept, against the time that it takes
-        work = w.costs.at("paper") * (w.costs.post * 2 + (w.costs.sign if w.common["pool"] else w.costs.draft) + 2 * w.costs.sign) * self.rate("hours")
-        if total > 8 and gain > work and len(free) >= (2 if self.style.finance == "pool" else 1):
+        if total > 8 and len(free) >= (2 if self.style.finance == "pool" else 1):
             chosen = sorted(free.items())[:12]
             last = min(max(w.contracts[n].terms.last for n, _ in chosen), w.day + 60)
             terms = Terms(" + ".join(f"{0.98 * u / 100:.5f} * paid({n})" + ("" if w.contracts[n].coin == home else f' * change("{w.contracts[n].coin}")') for n, u in chosen), w.day + 1, last + PATIENCE)  # passed on as it comes in, late or not
             if self.style.finance == "debt":
                 terms = Terms(f"{0.98 * sum(u * worth[n] for n, u in chosen) / 100:.5f}", last + 1, last + 1)
-            n = tried(w.write, self.me, 100.0, terms, "a share in what I hold")
+            work = (w.costs.at("paper") * (2 * w.costs.post + 2 * w.costs.sign) + w.writing(terms)[0]) * self.rate("hours")
+            n = tried(w.write, self.me, 100.0, terms, "a share in what I hold") if gain > work else None
             if n:
                 for k, u in chosen:
                     own[k] = own.get(k, 0.0) + u

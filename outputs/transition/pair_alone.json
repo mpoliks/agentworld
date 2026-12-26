@@ -3,3920 +3,3584 @@
   "seed": 1,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 3.2300403294608393,
-  "hires by the day": 3.5116033219304432
+  "keeps people on": 3.184205416120453,
+  "hires by the day": 2.1940186417373093,
+  "weighs it": 3.184205416120453
  },
  {
   "seed": 1,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 4.899690481308874,
-  "hires by the day": 4.211047078968443
+  "keeps people on": 5.408859400851264,
+  "hires by the day": 4.201069606666765,
+  "weighs it": 5.605231979435924
  },
  {
   "seed": 1,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 0.5159336062416445,
-  "hires by the day": 0.6642878430213277
+  "keeps people on": 0.8574803184934875,
+  "hires by the day": 0.06250736589083468,
+  "weighs it": 0.8574803184934875
  },
  {
   "seed": 1,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 5.889525985305856,
-  "hires by the day": 5.653387989444658
+  "keeps people on": 5.50074980959572,
+  "hires by the day": 5.409945922189021,
+  "weighs it": 5.50074980959572
  },
  {
   "seed": 1,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 4.825115595966575,
-  "hires by the day": 3.8447783538503293
+  "keeps people on": 5.120487188430706,
+  "hires by the day": 4.726241687984262,
+  "weighs it": 4.736900288886019
  },
  {
   "seed": 1,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 6.633584253339789,
-  "hires by the day": 5.485104761944894
+  "keeps people on": 7.457116813339114,
+  "hires by the day": 6.959303049636331,
+  "weighs it": 6.936106594308822
  },
  {
   "seed": 1,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 0.5223166008954069,
-  "hires by the day": 0.8935253279905713
+  "keeps people on": 0.7621281991481341,
+  "hires by the day": 1.207391858663644,
+  "weighs it": 1.0581267889652592
  },
  {
   "seed": 1,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 7.865447621169239,
-  "hires by the day": 8.75163933658375
+  "keeps people on": 6.2784420149944395,
+  "hires by the day": 6.364717213091462,
+  "weighs it": 6.228100251907412
  },
  {
   "seed": 1,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 6.004279669637981,
-  "hires by the day": 4.515126433396402
+  "keeps people on": 4.079274749192989,
+  "hires by the day": 3.7550174020529052,
+  "weighs it": 4.078355000917437
  },
  {
   "seed": 1,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 6.091755168602008,
-  "hires by the day": 5.5446849058590955
+  "keeps people on": 6.778593348715357,
+  "hires by the day": 6.29924635890744,
+  "weighs it": 6.61850655648006
  },
  {
   "seed": 1,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": -0.18856665545824733,
-  "hires by the day": 0.4457910548168424
+  "keeps people on": 0.9480370783743209,
+  "hires by the day": 0.6913246373672651,
+  "weighs it": 0.9480370783743209
  },
  {
   "seed": 1,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 7.795905853745965,
-  "hires by the day": 8.388675263843238
+  "keeps people on": 6.448009278371366,
+  "hires by the day": 6.69216100341444,
+  "weighs it": 6.448009278371366
  },
  {
   "seed": 1,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 5.034126810941247,
-  "hires by the day": 3.949674124943254
+  "keeps people on": 5.013529338391667,
+  "hires by the day": 5.149808837772682,
+  "weighs it": 5.0835513415705265
  },
  {
   "seed": 1,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 6.75077724132041,
-  "hires by the day": 5.494589948601533
+  "keeps people on": 7.323114229251605,
+  "hires by the day": 6.724386366982859,
+  "weighs it": 7.3857789718965705
  },
  {
   "seed": 1,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": -0.08582688109691462,
-  "hires by the day": 0.993896773581808
+  "keeps people on": 0.777082800105177,
+  "hires by the day": 1.0830881758313389,
+  "weighs it": 0.777082800105177
  },
  {
   "seed": 1,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 7.706397967192135,
-  "hires by the day": 8.328486128596959
+  "keeps people on": 6.0115523737506384,
+  "hires by the day": 6.709899655668328,
+  "weighs it": 6.246027457610784
  },
  {
   "seed": 1,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 4.825115595966575,
-  "hires by the day": 3.8447783538503293
+  "keeps people on": 5.120487188430706,
+  "hires by the day": 4.726241687984262,
+  "weighs it": 4.736900288886019
  },
  {
   "seed": 1,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 6.633584253339789,
-  "hires by the day": 5.485104761944894
+  "keeps people on": 7.457116813339114,
+  "hires by the day": 6.959303049636331,
+  "weighs it": 6.936106594308822
  },
  {
   "seed": 1,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 0.5223166008954069,
-  "hires by the day": 0.8935253279905713
+  "keeps people on": 0.7621281991481341,
+  "hires by the day": 1.207391858663644,
+  "weighs it": 1.0581267889652592
  },
  {
   "seed": 1,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 7.865447621169239,
-  "hires by the day": 8.75163933658375
+  "keeps people on": 6.2784420149944395,
+  "hires by the day": 6.364717213091462,
+  "weighs it": 6.228100251907412
  },
  {
   "seed": 1,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 4.136688775340685,
-  "hires by the day": 4.2110860379862824
+  "keeps people on": 4.676433311332783,
+  "hires by the day": 3.829516133818189,
+  "weighs it": 4.407273568881978
  },
  {
   "seed": 1,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 6.580958176503512,
-  "hires by the day": 5.62770772686058
+  "keeps people on": 7.185711833131142,
+  "hires by the day": 6.019054808073133,
+  "weighs it": 6.5259991821237024
  },
  {
   "seed": 1,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 0.07847609916453524,
-  "hires by the day": 0.895072313543309
+  "keeps people on": 0.6100348946046178,
+  "hires by the day": 0.841019328005304,
+  "weighs it": 0.653307011079075
  },
  {
   "seed": 1,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 7.65735846478186,
-  "hires by the day": 9.087394846396169
+  "keeps people on": 6.0516853613946795,
+  "hires by the day": 6.362361732361415,
+  "weighs it": 6.158300774467969
  },
  {
   "seed": 1,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 4.837755233117868,
-  "hires by the day": 4.2067397166802705
+  "keeps people on": 4.589321222232923,
+  "hires by the day": 4.045914099926147,
+  "weighs it": 4.385249739872332
  },
  {
   "seed": 1,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 6.573599370341332,
-  "hires by the day": 5.622664099770331
+  "keeps people on": 7.176148895696102,
+  "hires by the day": 6.20090712268005,
+  "weighs it": 6.4794190133410146
  },
  {
   "seed": 1,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 0.014449486485490784,
-  "hires by the day": 0.8948417341337213
+  "keeps people on": 0.9861352091152471,
+  "hires by the day": 1.1471148438825605,
+  "weighs it": 0.6813885844328583
  },
  {
   "seed": 1,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 7.625960454950743,
-  "hires by the day": 9.351817724631427
+  "keeps people on": 6.18274269610362,
+  "hires by the day": 6.452268674465962,
+  "weighs it": 6.22146374130666
  },
  {
   "seed": 2,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.5338760731925736,
-  "hires by the day": 2.0348545041154322
+  "keeps people on": 3.6007728979557645,
+  "hires by the day": 2.4921691138968334,
+  "weighs it": 3.221101713640637
  },
  {
   "seed": 2,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.074279206251036,
-  "hires by the day": 4.347462555804523
+  "keeps people on": 4.67034047096691,
+  "hires by the day": 3.6642860640603145,
+  "weighs it": 4.673040939941445
  },
  {
   "seed": 2,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.2605482745948784,
-  "hires by the day": 2.2847279583740527
+  "keeps people on": 2.27660219666992,
+  "hires by the day": 2.2436871888274275,
+  "weighs it": 2.27660219666992
  },
  {
   "seed": 2,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 7.422693748403078,
-  "hires by the day": 7.015878823238851
+  "keeps people on": 6.659966790744632,
+  "hires by the day": 6.538723404992736,
+  "weighs it": 6.662659080119702
  },
  {
   "seed": 2,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 4.035490795352983,
-  "hires by the day": 3.4219226438994914
+  "keeps people on": 5.493689803203008,
+  "hires by the day": 5.069567732632386,
+  "weighs it": 5.458382617947565
  },
  {
   "seed": 2,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 5.998462287275988,
-  "hires by the day": 5.388383533973701
+  "keeps people on": 6.342098046567419,
+  "hires by the day": 5.439569518150366,
+  "weighs it": 6.22886688652544
  },
  {
   "seed": 2,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 1.92041987119142,
-  "hires by the day": 2.225032878773826
+  "keeps people on": 1.4540222414689539,
+  "hires by the day": 2.3399523073808584,
+  "weighs it": 2.4928503842173977
  },
  {
   "seed": 2,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 10.114459036494404,
-  "hires by the day": 9.863764497029868
+  "keeps people on": 10.242564198027415,
+  "hires by the day": 9.4047804933802,
+  "weighs it": 8.782513788013112
  },
  {
   "seed": 2,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.5755388888587403,
-  "hires by the day": 3.3828490142685954
+  "keeps people on": 4.717064505490413,
+  "hires by the day": 4.025339007580654,
+  "weighs it": 4.717064505490413
  },
  {
   "seed": 2,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 5.455064827578007,
-  "hires by the day": 5.148781354559198
+  "keeps people on": 6.168745203680943,
+  "hires by the day": 5.261079003777806,
+  "weighs it": 6.169595857412686
  },
  {
   "seed": 2,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.104949315870655,
-  "hires by the day": 2.7656703536315757
+  "keeps people on": 2.5903626107002466,
+  "hires by the day": 2.894842276696449,
+  "weighs it": 2.522177651250262
  },
  {
   "seed": 2,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 10.098000303441278,
-  "hires by the day": 8.940114402208525
+  "keeps people on": 9.919754601546645,
+  "hires by the day": 7.190569330476369,
+  "weighs it": 9.919754601546645
  },
  {
   "seed": 2,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 3.9811853092207605,
-  "hires by the day": 3.234184067494147
+  "keeps people on": 5.525419182078463,
+  "hires by the day": 5.272751489747035,
+  "weighs it": 5.869505170128032
  },
  {
   "seed": 2,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 5.73252138004718,
-  "hires by the day": 5.367953466501706
+  "keeps people on": 6.2143618528735605,
+  "hires by the day": 6.4732407089401125,
+  "weighs it": 6.948816959529902
  },
  {
   "seed": 2,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.7671135120845114,
-  "hires by the day": 2.4009586030694092
+  "keeps people on": 1.8475941810727932,
+  "hires by the day": 2.6545023467174764,
+  "weighs it": 2.567610893324279
  },
  {
   "seed": 2,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 9.96951507350769,
-  "hires by the day": 9.119852634091338
+  "keeps people on": 10.02298384500177,
+  "hires by the day": 7.471255744897022,
+  "weighs it": 7.5262640685722575
  },
  {
   "seed": 2,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 4.035490795352983,
-  "hires by the day": 3.4219226438994914
+  "keeps people on": 5.493689803203008,
+  "hires by the day": 5.069567732632386,
+  "weighs it": 5.458382617947565
  },
  {
   "seed": 2,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 5.998462287275988,
-  "hires by the day": 5.388383533973701
+  "keeps people on": 6.342098046567419,
+  "hires by the day": 5.439569518150366,
+  "weighs it": 6.22886688652544
  },
  {
   "seed": 2,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 1.92041987119142,
-  "hires by the day": 2.225032878773826
+  "keeps people on": 1.4540222414689539,
+  "hires by the day": 2.3399523073808584,
+  "weighs it": 2.4928503842173977
  },
  {
   "seed": 2,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 10.114459036494404,
-  "hires by the day": 9.863764497029868
+  "keeps people on": 10.242564198027415,
+  "hires by the day": 9.4047804933802,
+  "weighs it": 8.782513788013112
  },
  {
   "seed": 2,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 4.534565897203691,
-  "hires by the day": 3.3325097651662388
+  "keeps people on": 5.446460707236687,
+  "hires by the day": 4.399056497613727,
+  "weighs it": 4.368547218952434
  },
  {
   "seed": 2,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 5.530137733365405,
-  "hires by the day": 5.3749125642547835
+  "keeps people on": 6.208524512414058,
+  "hires by the day": 5.658694464714248,
+  "weighs it": 6.0038703646988445
  },
  {
   "seed": 2,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.521301633378264,
-  "hires by the day": 2.3817707001981954
+  "keeps people on": 1.6227969198892214,
+  "hires by the day": 2.3799850178025754,
+  "weighs it": 2.749772733748923
  },
  {
   "seed": 2,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 10.319989798190255,
-  "hires by the day": 9.775747405233098
+  "keeps people on": 10.202386916543734,
+  "hires by the day": 9.480800163775566,
+  "weighs it": 7.657983592187334
  },
  {
   "seed": 2,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 4.045708937079996,
-  "hires by the day": 3.6947660779332865
+  "keeps people on": 5.068828039238015,
+  "hires by the day": 4.129481822307562,
+  "weighs it": 4.690510887982533
  },
  {
   "seed": 2,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 6.003646139995268,
-  "hires by the day": 5.370291992168911
+  "keeps people on": 6.28332022957269,
+  "hires by the day": 5.444018120862493,
+  "weighs it": 5.9978492588979755
  },
  {
   "seed": 2,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 1.882751929626975,
-  "hires by the day": 2.186445505644849
+  "keeps people on": 1.514136727394258,
+  "hires by the day": 1.7393393839096336,
+  "weighs it": 2.4390227886900746
  },
  {
   "seed": 2,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 9.346381305792614,
-  "hires by the day": 10.076733004741058
+  "keeps people on": 9.850762782137958,
+  "hires by the day": 9.479654636919072,
+  "weighs it": 8.5691758305637
  },
  {
   "seed": 3,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.2274821231004207,
-  "hires by the day": 2.473556971749471
+  "keeps people on": 1.0840752496943333,
+  "hires by the day": 1.2590927580076077,
+  "weighs it": 1.0840752496943333
  },
  {
   "seed": 3,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 4.068525960180524,
-  "hires by the day": 4.009015440753027
+  "keeps people on": 4.318224702467558,
+  "hires by the day": 4.012712074490059,
+  "weighs it": 4.3199058916902215
  },
  {
   "seed": 3,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 3.118201474216125,
-  "hires by the day": 2.945209211372285
+  "keeps people on": 3.6533601572563406,
+  "hires by the day": 3.1762798132940513,
+  "weighs it": 3.6533601572563406
  },
  {
   "seed": 3,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 8.496639080686489,
-  "hires by the day": 7.6950576305244125
+  "keeps people on": 9.407497257585264,
+  "hires by the day": 6.867119574763235,
+  "weighs it": 9.264264091595374
  },
  {
   "seed": 3,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 3.0942610528928176,
-  "hires by the day": 2.5074506125442397
+  "keeps people on": 1.6197191810502232,
+  "hires by the day": 1.9509657125240871,
+  "weighs it": 2.0427660708136446
  },
  {
   "seed": 3,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 3.828501138235516,
-  "hires by the day": 4.80694827630078
+  "keeps people on": 5.0329429757707995,
+  "hires by the day": 5.671694050977545,
+  "weighs it": 5.370098822238235
  },
  {
   "seed": 3,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 4.892335874485421,
-  "hires by the day": 5.642668967404971
+  "keeps people on": 5.015734658336083,
+  "hires by the day": 5.188769750047286,
+  "weighs it": 5.075751196749218
  },
  {
   "seed": 3,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 10.59878270004459,
-  "hires by the day": 10.040356132033464
+  "keeps people on": 11.89911559417804,
+  "hires by the day": 9.744305796277763,
+  "weighs it": 10.577397882398003
  },
  {
   "seed": 3,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.4174616398165045,
-  "hires by the day": 3.1164653198222183
+  "keeps people on": 1.7226550030108516,
+  "hires by the day": 1.7269209938422807,
+  "weighs it": 1.7226550030108516
  },
  {
   "seed": 3,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 3.942128379490195,
-  "hires by the day": 4.388042895112737
+  "keeps people on": 4.987212081252827,
+  "hires by the day": 5.357884792057405,
+  "weighs it": 4.98858726544019
  },
  {
   "seed": 3,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 5.03202207155763,
-  "hires by the day": 4.069291772832904
+  "keeps people on": 4.701808922924639,
+  "hires by the day": 6.118653266478043,
+  "weighs it": 4.701808922924639
  },
  {
   "seed": 3,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 10.289145841959677,
-  "hires by the day": 9.216261984092528
+  "keeps people on": 11.726310855073104,
+  "hires by the day": 9.36390455082126,
+  "weighs it": 11.729567883339664
  },
  {
   "seed": 3,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 2.7166006852663154,
-  "hires by the day": 2.5140319245772007
+  "keeps people on": 1.6102915247956815,
+  "hires by the day": 1.9479646739383583,
+  "weighs it": 2.11469385050004
  },
  {
   "seed": 3,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 3.8729781682316724,
-  "hires by the day": 4.560030959510973
+  "keeps people on": 4.827217253146395,
+  "hires by the day": 5.834824835720745,
+  "weighs it": 5.220454654602429
  },
  {
   "seed": 3,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 5.212797262850944,
-  "hires by the day": 5.39216892041837
+  "keeps people on": 5.718909667621866,
+  "hires by the day": 5.22347190032303,
+  "weighs it": 6.7600955819797965
  },
  {
   "seed": 3,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 10.853417682365382,
-  "hires by the day": 11.2550199852663
+  "keeps people on": 12.164515702257036,
+  "hires by the day": 9.643824573273319,
+  "weighs it": 12.175577731083425
  },
  {
   "seed": 3,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 3.0942610528928176,
-  "hires by the day": 2.5074506125442397
+  "keeps people on": 1.6197191810502232,
+  "hires by the day": 1.9509657125240871,
+  "weighs it": 2.0427660708136446
  },
  {
   "seed": 3,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 3.828501138235516,
-  "hires by the day": 4.80694827630078
+  "keeps people on": 5.0329429757707995,
+  "hires by the day": 5.671694050977545,
+  "weighs it": 5.370098822238235
  },
  {
   "seed": 3,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 4.892335874485421,
-  "hires by the day": 5.642668967404971
+  "keeps people on": 5.015734658336083,
+  "hires by the day": 5.188769750047286,
+  "weighs it": 5.075751196749218
  },
  {
   "seed": 3,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 10.59878270004459,
-  "hires by the day": 10.040356132033464
+  "keeps people on": 11.89911559417804,
+  "hires by the day": 9.744305796277763,
+  "weighs it": 10.577397882398003
  },
  {
   "seed": 3,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 2.6447953709750056,
-  "hires by the day": 2.498854489537672
+  "keeps people on": 1.6632704365685194,
+  "hires by the day": 1.9826478148759856,
+  "weighs it": 2.0656947075949934
  },
  {
   "seed": 3,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 3.861049216921414,
-  "hires by the day": 4.587922610884278
+  "keeps people on": 4.727067462759445,
+  "hires by the day": 5.4838529339488025,
+  "weighs it": 5.499014687362001
  },
  {
   "seed": 3,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 4.762654362092584,
-  "hires by the day": 5.516795735193043
+  "keeps people on": 5.003610251522138,
+  "hires by the day": 5.126063668361704,
+  "weighs it": 5.170488246508808
  },
  {
   "seed": 3,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 10.44782679547022,
-  "hires by the day": 9.77768369649596
+  "keeps people on": 12.158054047754957,
+  "hires by the day": 9.991888218937854,
+  "weighs it": 10.812656949389956
  },
  {
   "seed": 3,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.4811974329709323,
-  "hires by the day": 2.711769475956146
+  "keeps people on": 1.534451762205286,
+  "hires by the day": 1.963468797028111,
+  "weighs it": 2.0534682283837427
  },
  {
   "seed": 3,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 4.276453887962693,
-  "hires by the day": 4.586264246150272
+  "keeps people on": 5.0879434068976055,
+  "hires by the day": 5.358624430017278,
+  "weighs it": 5.40761539333387
  },
  {
   "seed": 3,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 4.702545297100938,
-  "hires by the day": 5.938892407459189
+  "keeps people on": 5.06625252517352,
+  "hires by the day": 5.468009450693389,
+  "weighs it": 5.162491308808014
  },
  {
   "seed": 3,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 10.3192597819334,
-  "hires by the day": 10.527020444094997
+  "keeps people on": 12.058191889382819,
+  "hires by the day": 9.766187033677925,
+  "weighs it": 10.385167102278302
  },
  {
   "seed": 4,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 1.9767404067685306,
-  "hires by the day": 1.8624411436438424
+  "keeps people on": 2.5957452173115456,
+  "hires by the day": 1.373661454365973,
+  "weighs it": 2.5957452173115456
  },
  {
   "seed": 4,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 6.115217486240882,
-  "hires by the day": 5.965192987685999
+  "keeps people on": 5.1591594842299235,
+  "hires by the day": 4.531934531300775,
+  "weighs it": 3.940368320967642
  },
  {
   "seed": 4,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 3.6984257358545602,
-  "hires by the day": 3.4939472370933413
+  "keeps people on": 4.90322108089539,
+  "hires by the day": 3.5681810829587026,
+  "weighs it": 4.90322108089539
  },
  {
   "seed": 4,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 7.5287532222059745,
-  "hires by the day": 5.709299326642502
+  "keeps people on": 6.93336506717634,
+  "hires by the day": 5.709630805904605,
+  "weighs it": 6.93336506717634
  },
  {
   "seed": 4,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.1083101403268385,
-  "hires by the day": 2.8811278526514
+  "keeps people on": 2.733076468361046,
+  "hires by the day": 2.0995518868341487,
+  "weighs it": 1.9193520749851014
  },
  {
   "seed": 4,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 7.758220795557874,
-  "hires by the day": 6.7065461712114525
+  "keeps people on": 6.266102802453394,
+  "hires by the day": 5.660123787580995,
+  "weighs it": 5.321396227583861
  },
  {
   "seed": 4,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.265043365954456,
-  "hires by the day": 3.466338276859348
+  "keeps people on": 4.90725791709713,
+  "hires by the day": 5.329895630143265,
+  "weighs it": 5.630728915685508
  },
  {
   "seed": 4,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 8.16426113563429,
-  "hires by the day": 6.937490509439511
+  "keeps people on": 9.413990688065304,
+  "hires by the day": 7.885686655535863,
+  "weighs it": 8.767918381070071
  },
  {
   "seed": 4,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.282842903049332,
-  "hires by the day": 2.868616933336547
+  "keeps people on": 2.3167652496578834,
+  "hires by the day": 2.3126504347576393,
+  "weighs it": 2.3167652496578834
  },
  {
   "seed": 4,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 7.271662814626982,
-  "hires by the day": 7.681740251443845
+  "keeps people on": 6.7070917386749604,
+  "hires by the day": 5.6470461347992424,
+  "weighs it": 6.9571913735541235
  },
  {
   "seed": 4,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 4.562046947744283,
-  "hires by the day": 3.5066874948044178
+  "keeps people on": 5.789444844564784,
+  "hires by the day": 4.363761463790095,
+  "weighs it": 5.789444844564784
  },
  {
   "seed": 4,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 7.168344922201077,
-  "hires by the day": 6.9946708941773394
+  "keeps people on": 8.634323835473326,
+  "hires by the day": 7.100148249748985,
+  "weighs it": 8.634323835473326
  },
  {
   "seed": 4,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 2.227752507057669,
-  "hires by the day": 2.9314428213193957
+  "keeps people on": 2.650281136550299,
+  "hires by the day": 2.090513856455237,
+  "weighs it": 2.070051179174858
  },
  {
   "seed": 4,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 7.756019170594811,
-  "hires by the day": 6.618928054055649
+  "keeps people on": 6.837110619887002,
+  "hires by the day": 5.449317632515962,
+  "weighs it": 5.370551564028257
  },
  {
   "seed": 4,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 3.8816735678749428,
-  "hires by the day": 3.6058528528359455
+  "keeps people on": 5.750723961282037,
+  "hires by the day": 5.739213439048038,
+  "weighs it": 6.077940305951063
  },
  {
   "seed": 4,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 7.75844020401523,
-  "hires by the day": 6.951535966709843
+  "keeps people on": 8.991987147038435,
+  "hires by the day": 8.443553015657539,
+  "weighs it": 9.459189323038906
  },
  {
   "seed": 4,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.1083101403268385,
-  "hires by the day": 2.8811278526514
+  "keeps people on": 2.733076468361046,
+  "hires by the day": 2.0995518868341487,
+  "weighs it": 1.9193520749851014
  },
  {
   "seed": 4,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 7.758220795557874,
-  "hires by the day": 6.7065461712114525
+  "keeps people on": 6.266102802453394,
+  "hires by the day": 5.660123787580995,
+  "weighs it": 5.321396227583861
  },
  {
   "seed": 4,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.265043365954456,
-  "hires by the day": 3.466338276859348
+  "keeps people on": 4.90725791709713,
+  "hires by the day": 5.329895630143265,
+  "weighs it": 5.630728915685508
  },
  {
   "seed": 4,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 8.16426113563429,
-  "hires by the day": 6.937490509439511
+  "keeps people on": 9.413990688065304,
+  "hires by the day": 7.885686655535863,
+  "weighs it": 8.767918381070071
  },
  {
   "seed": 4,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 1.9953089386874032,
-  "hires by the day": 2.927895849866781
+  "keeps people on": 2.7570166412013575,
+  "hires by the day": 1.8810602600079827,
+  "weighs it": 1.6628206216001058
  },
  {
   "seed": 4,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 7.663291654113605,
-  "hires by the day": 6.6587899670606285
+  "keeps people on": 6.118803552950202,
+  "hires by the day": 5.5494894723360195,
+  "weighs it": 5.323655963991038
  },
  {
   "seed": 4,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 3.2651053168156583,
-  "hires by the day": 3.553742306818599
+  "keeps people on": 4.777937080583877,
+  "hires by the day": 4.580134611105213,
+  "weighs it": 5.518396524510158
  },
  {
   "seed": 4,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 7.344260616118286,
-  "hires by the day": 6.806956708034569
+  "keeps people on": 8.81481000695693,
+  "hires by the day": 8.339858611085619,
+  "weighs it": 8.56078027941363
  },
  {
   "seed": 4,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.7157610571229274,
-  "hires by the day": 2.901277046863246
+  "keeps people on": 2.713217185142738,
+  "hires by the day": 2.153805150808013,
+  "weighs it": 1.8237384999955488
  },
  {
   "seed": 4,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 7.558213571833153,
-  "hires by the day": 6.624507821785157
+  "keeps people on": 5.794242573648556,
+  "hires by the day": 5.538548836652046,
+  "weighs it": 5.853657587269658
  },
  {
   "seed": 4,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 3.955264665155744,
-  "hires by the day": 3.665070061885368
+  "keeps people on": 4.661769409393586,
+  "hires by the day": 4.982421640222711,
+  "weighs it": 5.582864968431234
  },
  {
   "seed": 4,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 7.287680658026974,
-  "hires by the day": 6.8745863651558
+  "keeps people on": 8.684042526801791,
+  "hires by the day": 8.875957309409117,
+  "weighs it": 8.658059561059401
  },
  {
   "seed": 5,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 3.365106975801093,
-  "hires by the day": 3.4568116206301336
+  "keeps people on": 2.1031002423470873,
+  "hires by the day": 1.770750057787092,
+  "weighs it": 2.1031002423470873
  },
  {
   "seed": 5,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.7915193104022125,
-  "hires by the day": 5.250410131886345
+  "keeps people on": 1.7327317675167886,
+  "hires by the day": 2.5015446271978803,
+  "weighs it": 1.7327317675167886
  },
  {
   "seed": 5,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 3.3954817645618776,
-  "hires by the day": 3.108905477346835
+  "keeps people on": 3.425997175615014,
+  "hires by the day": 2.7108781634489207,
+  "weighs it": 3.425997175615014
  },
  {
   "seed": 5,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 6.498202794252129,
-  "hires by the day": 5.609413617484456
+  "keeps people on": 6.364563230593662,
+  "hires by the day": 5.054362206978742,
+  "weighs it": 6.364563230593662
  },
  {
   "seed": 5,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 4.257786026011942,
-  "hires by the day": 4.397112669917817
+  "keeps people on": 1.2474065660581244,
+  "hires by the day": 2.801130828760184,
+  "weighs it": 2.873290714074872
  },
  {
   "seed": 5,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 7.512029681062229,
-  "hires by the day": 7.137132240953173
+  "keeps people on": 3.769862964413667,
+  "hires by the day": 3.9417761019740283,
+  "weighs it": 4.104162057562498
  },
  {
   "seed": 5,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.7254896321466764,
-  "hires by the day": 3.8927643780965306
+  "keeps people on": 3.8110269537526116,
+  "hires by the day": 3.133589929881712,
+  "weighs it": 3.6815252351938788
  },
  {
   "seed": 5,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 6.211671232688364,
-  "hires by the day": 6.686349188269591
+  "keeps people on": 7.447369267437074,
+  "hires by the day": 6.190379015218376,
+  "weighs it": 6.781628131565183
  },
  {
   "seed": 5,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 5.75760709928016,
-  "hires by the day": 3.9469834811913302
+  "keeps people on": 3.172608430182416,
+  "hires by the day": 2.810202981680253,
+  "weighs it": 3.172608430182416
  },
  {
   "seed": 5,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 8.637456018947278,
-  "hires by the day": 6.6718368229595475
+  "keeps people on": 3.8045199586384015,
+  "hires by the day": 4.162977177880235,
+  "weighs it": 3.598744768097202
  },
  {
   "seed": 5,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 4.108675340860345,
-  "hires by the day": 3.230590572965242
+  "keeps people on": 3.870246794635641,
+  "hires by the day": 3.403936450715882,
+  "weighs it": 3.870246794635641
  },
  {
   "seed": 5,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 6.302222832666631,
-  "hires by the day": 6.028953296281448
+  "keeps people on": 6.007445102042911,
+  "hires by the day": 6.19540103825156,
+  "weighs it": 6.007445102042911
  },
  {
   "seed": 5,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 5.012487350149736,
-  "hires by the day": 4.355534465187722
+  "keeps people on": 2.131523072809209,
+  "hires by the day": 2.9105455257650155,
+  "weighs it": 2.8155639294038464
  },
  {
   "seed": 5,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 7.740424374879365,
-  "hires by the day": 7.206312030068324
+  "keeps people on": 3.797434513150371,
+  "hires by the day": 4.252424659290714,
+  "weighs it": 3.631096100674782
  },
  {
   "seed": 5,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 3.926454025169166,
-  "hires by the day": 3.834102575055603
+  "keeps people on": 3.7685557321016776,
+  "hires by the day": 3.2576326238080604,
+  "weighs it": 3.6128144466615226
  },
  {
   "seed": 5,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 6.773156011092339,
-  "hires by the day": 6.9086390030602525
+  "keeps people on": 7.535708480014932,
+  "hires by the day": 6.03207929462377,
+  "weighs it": 6.745172068990169
  },
  {
   "seed": 5,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 4.257786026011942,
-  "hires by the day": 4.397112669917817
+  "keeps people on": 1.2474065660581244,
+  "hires by the day": 2.801130828760184,
+  "weighs it": 2.873290714074872
  },
  {
   "seed": 5,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 7.512029681062229,
-  "hires by the day": 7.137132240953173
+  "keeps people on": 3.769862964413667,
+  "hires by the day": 3.9417761019740283,
+  "weighs it": 4.104162057562498
  },
  {
   "seed": 5,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.7254896321466764,
-  "hires by the day": 3.8927643780965306
+  "keeps people on": 3.8110269537526116,
+  "hires by the day": 3.133589929881712,
+  "weighs it": 3.6815252351938788
  },
  {
   "seed": 5,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 6.211671232688364,
-  "hires by the day": 6.686349188269591
+  "keeps people on": 7.447369267437074,
+  "hires by the day": 6.190379015218376,
+  "weighs it": 6.781628131565183
  },
  {
   "seed": 5,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 4.766996533034832,
-  "hires by the day": 4.388661355413436
+  "keeps people on": 1.2402432013220623,
+  "hires by the day": 2.7332407657994926,
+  "weighs it": 2.8140573019918858
  },
  {
   "seed": 5,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 7.408066852034384,
-  "hires by the day": 7.131991047090277
+  "keeps people on": 3.253983059492082,
+  "hires by the day": 4.140783133074687,
+  "weighs it": 3.9086782941093516
  },
  {
   "seed": 5,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 3.664493738352025,
-  "hires by the day": 3.7587881408801245
+  "keeps people on": 3.3965596101447924,
+  "hires by the day": 3.080352191392422,
+  "weighs it": 3.680205989870449
  },
  {
   "seed": 5,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 5.971001164286178,
-  "hires by the day": 6.592161764210786
+  "keeps people on": 7.3203145488195815,
+  "hires by the day": 6.302720887634593,
+  "weighs it": 6.904113106369995
  },
  {
   "seed": 5,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 4.647727908387435,
-  "hires by the day": 4.3801319322528975
+  "keeps people on": 0.9521637794304594,
+  "hires by the day": 2.862687659300353,
+  "weighs it": 2.831572155827005
  },
  {
   "seed": 5,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 7.77071407203428,
-  "hires by the day": 7.127558048018101
+  "keeps people on": 3.4172021939107173,
+  "hires by the day": 4.278332874104881,
+  "weighs it": 4.009362059132621
  },
  {
   "seed": 5,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 3.825607427611552,
-  "hires by the day": 3.7452156184352816
+  "keeps people on": 3.543343171221327,
+  "hires by the day": 3.099662358727128,
+  "weighs it": 3.793256167689096
  },
  {
   "seed": 5,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 6.2418780207025515,
-  "hires by the day": 6.587236701529098
+  "keeps people on": 6.441015489739453,
+  "hires by the day": 6.3969441708956065,
+  "weighs it": 6.960681390166267
  },
  {
   "seed": 6,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 1.6795077885814689,
-  "hires by the day": 2.250594914845854
+  "keeps people on": 0.76638852618218,
+  "hires by the day": 1.0206212454772123,
+  "weighs it": 0.76638852618218
  },
  {
   "seed": 6,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.043052733293879,
-  "hires by the day": 3.9591421270091667
+  "keeps people on": 4.270339730494389,
+  "hires by the day": 4.566247166795287,
+  "weighs it": 4.270339730494389
  },
  {
   "seed": 6,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.6869306446121763,
-  "hires by the day": 2.588208515267444
+  "keeps people on": 1.7175595088354456,
+  "hires by the day": 1.5549962014077308,
+  "weighs it": 1.7175595088354456
  },
  {
   "seed": 6,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 4.547266460532804,
-  "hires by the day": 4.124317428496599
+  "keeps people on": 3.6499523878640345,
+  "hires by the day": 3.4133010287154346,
+  "weighs it": 4.013933394616027
  },
  {
   "seed": 6,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.8316521763045723,
-  "hires by the day": 2.8434960453162508
+  "keeps people on": 1.2399018478772976,
+  "hires by the day": 1.7528197559591518,
+  "weighs it": 1.5034240005855903
  },
  {
   "seed": 6,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 5.994293375852962,
-  "hires by the day": 5.069643249095517
+  "keeps people on": 5.2448484318220725,
+  "hires by the day": 6.933047321376501,
+  "weighs it": 6.115099028569669
  },
  {
   "seed": 6,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 2.652278327576025,
-  "hires by the day": 1.9637258318519526
+  "keeps people on": 1.0211836929806473,
+  "hires by the day": 1.0742362562106655,
+  "weighs it": 1.2410188151313757
  },
  {
   "seed": 6,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 4.49763518222043,
-  "hires by the day": 4.075469084839554
+  "keeps people on": 4.104165666060768,
+  "hires by the day": 4.118274671499036,
+  "weighs it": 4.080130947796236
  },
  {
   "seed": 6,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.159272528715505,
-  "hires by the day": 2.4254035880302123
+  "keeps people on": 1.4117565139788224,
+  "hires by the day": 1.6846775322881582,
+  "weighs it": 1.4117565139788224
  },
  {
   "seed": 6,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 5.3714382344058125,
-  "hires by the day": 5.534860693695107
+  "keeps people on": 5.154624335057565,
+  "hires by the day": 6.065318427564234,
+  "weighs it": 5.154624335057565
  },
  {
   "seed": 6,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.692302812016489,
-  "hires by the day": 2.120207669756941
+  "keeps people on": 0.7745904354946374,
+  "hires by the day": 1.5269575652242922,
+  "weighs it": 0.7745904354946374
  },
  {
   "seed": 6,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 5.453373622753002,
-  "hires by the day": 5.866947822012811
+  "keeps people on": 4.228545625998593,
+  "hires by the day": 4.460993936144397,
+  "weighs it": 4.229310167463994
  },
  {
   "seed": 6,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 3.4147422387413715,
-  "hires by the day": 2.8382023039009354
+  "keeps people on": 1.3183123622246995,
+  "hires by the day": 1.5842094391967614,
+  "weighs it": 1.3193664798437466
  },
  {
   "seed": 6,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 6.116112163974182,
-  "hires by the day": 5.0640943648130845
+  "keeps people on": 5.103277835015462,
+  "hires by the day": 6.1917996679871266,
+  "weighs it": 5.678730699117995
  },
  {
   "seed": 6,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.5269154789074273,
-  "hires by the day": 1.9380083277615914
+  "keeps people on": 1.0032206887990487,
+  "hires by the day": 1.3600447347584343,
+  "weighs it": 1.3250657604137794
  },
  {
   "seed": 6,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 4.198023735756355,
-  "hires by the day": 5.71784293231601
+  "keeps people on": 4.0732668325131405,
+  "hires by the day": 3.940754102942346,
+  "weighs it": 4.552993851364668
  },
  {
   "seed": 6,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.8316521763045723,
-  "hires by the day": 2.8434960453162508
+  "keeps people on": 1.2399018478772976,
+  "hires by the day": 1.7528197559591518,
+  "weighs it": 1.5034240005855903
  },
  {
   "seed": 6,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 5.994293375852962,
-  "hires by the day": 5.069643249095517
+  "keeps people on": 5.2448484318220725,
+  "hires by the day": 6.933047321376501,
+  "weighs it": 6.115099028569669
  },
  {
   "seed": 6,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 2.652278327576025,
-  "hires by the day": 1.9637258318519526
+  "keeps people on": 1.0211836929806473,
+  "hires by the day": 1.0742362562106655,
+  "weighs it": 1.2410188151313757
  },
  {
   "seed": 6,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 4.49763518222043,
-  "hires by the day": 4.075469084839554
+  "keeps people on": 4.104165666060768,
+  "hires by the day": 4.118274671499036,
+  "weighs it": 4.080130947796236
  },
  {
   "seed": 6,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 2.731430173904986,
-  "hires by the day": 2.8506443869261795
+  "keeps people on": 1.2972682844559298,
+  "hires by the day": 1.6939748601266862,
+  "weighs it": 1.6560070377468787
  },
  {
   "seed": 6,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 5.786989381008076,
-  "hires by the day": 4.931243944770693
+  "keeps people on": 5.389508883865744,
+  "hires by the day": 7.203912043288644,
+  "weighs it": 6.033146801919082
  },
  {
   "seed": 6,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.5390427155063677,
-  "hires by the day": 1.9720148352677966
+  "keeps people on": 0.9660753941242183,
+  "hires by the day": 1.2031141130178054,
+  "weighs it": 1.2833202119840945
  },
  {
   "seed": 6,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 4.354344400303028,
-  "hires by the day": 4.4331123348941235
+  "keeps people on": 3.7274966338230895,
+  "hires by the day": 4.259463598025203,
+  "weighs it": 4.095482085978668
  },
  {
   "seed": 6,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.859455882187011,
-  "hires by the day": 2.8375069413595426
+  "keeps people on": 1.1316298819981476,
+  "hires by the day": 1.8378756306057267,
+  "weighs it": 1.4266634210435187
  },
  {
   "seed": 6,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 5.741003426897055,
-  "hires by the day": 4.924966653480908
+  "keeps people on": 5.268678092668863,
+  "hires by the day": 7.3617186901244835,
+  "weighs it": 6.39652480054591
  },
  {
   "seed": 6,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 2.467189196070094,
-  "hires by the day": 1.881404891264998
+  "keeps people on": 0.4443966251897434,
+  "hires by the day": 0.9642747762717393,
+  "weighs it": 1.1309899993846497
  },
  {
   "seed": 6,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 4.215843952116392,
-  "hires by the day": 4.276002792736841
+  "keeps people on": 3.5210048746631486,
+  "hires by the day": 4.354951996126447,
+  "weighs it": 4.265781859639442
  },
  {
   "seed": 7,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.2185402428071623,
-  "hires by the day": 2.090738480354835
+  "keeps people on": 2.880053239261198,
+  "hires by the day": 1.943060339147215,
+  "weighs it": 2.880053239261198
  },
  {
   "seed": 7,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.505789393106287,
-  "hires by the day": 4.531822033667386
+  "keeps people on": 6.120553635671858,
+  "hires by the day": 4.970442595497295,
+  "weighs it": 6.063149552773321
  },
  {
   "seed": 7,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.742354839564626,
-  "hires by the day": 2.965090055274961
+  "keeps people on": 4.184739196307843,
+  "hires by the day": 3.2030094222931584,
+  "weighs it": 4.184739196307843
  },
  {
   "seed": 7,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 6.38241324255186,
-  "hires by the day": 5.690980552317327
+  "keeps people on": 6.991002399696389,
+  "hires by the day": 5.123044259005717,
+  "weighs it": 6.980339053203569
  },
  {
   "seed": 7,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 3.8670749471216017,
-  "hires by the day": 4.339457774635095
+  "keeps people on": 4.778690729398892,
+  "hires by the day": 3.6066791254247166,
+  "weighs it": 4.671971374100133
  },
  {
   "seed": 7,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 7.157333001164463,
-  "hires by the day": 6.0781653371324245
+  "keeps people on": 8.541967676897972,
+  "hires by the day": 7.908329893065909,
+  "weighs it": 8.1101941735266
  },
  {
   "seed": 7,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 2.5553124595728294,
-  "hires by the day": 3.0219746041915188
+  "keeps people on": 4.692258283030465,
+  "hires by the day": 3.9493635310814943,
+  "weighs it": 4.415987629166527
  },
  {
   "seed": 7,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 7.148851857561981,
-  "hires by the day": 6.856634855759775
+  "keeps people on": 7.886761658533189,
+  "hires by the day": 7.038365117398669,
+  "weighs it": 7.530334130981142
  },
  {
   "seed": 7,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.937473683659682,
-  "hires by the day": 2.755597582819423
+  "keeps people on": 4.76506904534292,
+  "hires by the day": 3.954947304660126,
+  "weighs it": 4.76506904534292
  },
  {
   "seed": 7,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 7.248429169551007,
-  "hires by the day": 6.123631585929724
+  "keeps people on": 8.215328899826195,
+  "hires by the day": 6.768320523491307,
+  "weighs it": 8.257164335794606
  },
  {
   "seed": 7,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.7834159323499303,
-  "hires by the day": 2.3217939281584075
+  "keeps people on": 4.359795749553915,
+  "hires by the day": 4.449898164186481,
+  "weighs it": 4.359795749553915
  },
  {
   "seed": 7,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 7.2516421716578705,
-  "hires by the day": 6.641306168861054
+  "keeps people on": 7.446452145290742,
+  "hires by the day": 7.323663433475989,
+  "weighs it": 7.446452145290742
  },
  {
   "seed": 7,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 4.004629716661975,
-  "hires by the day": 4.131679239303703
+  "keeps people on": 4.9526809786936425,
+  "hires by the day": 3.856388605194615,
+  "weighs it": 5.0157815654770035
  },
  {
   "seed": 7,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 7.654220881322528,
-  "hires by the day": 6.8197108368059505
+  "keeps people on": 8.808132580097034,
+  "hires by the day": 8.336356880871934,
+  "weighs it": 8.72684187758339
  },
  {
   "seed": 7,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.585838283846376,
-  "hires by the day": 2.6839579750893114
+  "keeps people on": 4.771803763676126,
+  "hires by the day": 3.8147552544842824,
+  "weighs it": 4.983995234760298
  },
  {
   "seed": 7,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 6.964776405397764,
-  "hires by the day": 6.9115921637382245
+  "keeps people on": 7.991421611517363,
+  "hires by the day": 7.368233596758734,
+  "weighs it": 8.367155256792307
  },
  {
   "seed": 7,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 3.8670749471216017,
-  "hires by the day": 4.339457774635095
+  "keeps people on": 4.778690729398892,
+  "hires by the day": 3.6066791254247166,
+  "weighs it": 4.671971374100133
  },
  {
   "seed": 7,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 7.157333001164463,
-  "hires by the day": 6.0781653371324245
+  "keeps people on": 8.541967676897972,
+  "hires by the day": 7.908329893065909,
+  "weighs it": 8.1101941735266
  },
  {
   "seed": 7,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 2.5553124595728294,
-  "hires by the day": 3.0219746041915188
+  "keeps people on": 4.692258283030465,
+  "hires by the day": 3.9493635310814943,
+  "weighs it": 4.415987629166527
  },
  {
   "seed": 7,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 7.148851857561981,
-  "hires by the day": 6.856634855759775
+  "keeps people on": 7.886761658533189,
+  "hires by the day": 7.038365117398669,
+  "weighs it": 7.530334130981142
  },
  {
   "seed": 7,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 4.442407487997108,
-  "hires by the day": 3.3416557847767496
+  "keeps people on": 4.678649679992467,
+  "hires by the day": 4.055846618545153,
+  "weighs it": 4.937252485026136
  },
  {
   "seed": 7,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 7.0231229924457885,
-  "hires by the day": 6.077903475858781
+  "keeps people on": 8.262682833351805,
+  "hires by the day": 8.22105386576564,
+  "weighs it": 8.032655591683186
  },
  {
   "seed": 7,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.8267310666922314,
-  "hires by the day": 2.772246029905273
+  "keeps people on": 4.270063116135909,
+  "hires by the day": 4.290280496485339,
+  "weighs it": 4.277898092000351
  },
  {
   "seed": 7,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 6.9349349923747345,
-  "hires by the day": 6.585688406574693
+  "keeps people on": 8.227480896093939,
+  "hires by the day": 7.36605430534545,
+  "weighs it": 7.625019924340716
  },
  {
   "seed": 7,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 4.296880569294381,
-  "hires by the day": 3.194644034818712
+  "keeps people on": 4.252594691384507,
+  "hires by the day": 4.179097592752827,
+  "weighs it": 4.068066136188828
  },
  {
   "seed": 7,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 6.809393919547517,
-  "hires by the day": 6.36631959338073
+  "keeps people on": 8.15005061653352,
+  "hires by the day": 6.898710875872969,
+  "weighs it": 7.955035200510977
  },
  {
   "seed": 7,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 2.595207475559414,
-  "hires by the day": 2.9975626114152005
+  "keeps people on": 4.335308301639267,
+  "hires by the day": 4.196638390454658,
+  "weighs it": 4.339395634829524
  },
  {
   "seed": 7,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 6.6945043292827355,
-  "hires by the day": 6.836552055812645
+  "keeps people on": 8.061295912373376,
+  "hires by the day": 7.462434069916863,
+  "weighs it": 7.619725343701056
  },
  {
   "seed": 8,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.0566411838016596,
-  "hires by the day": 1.8263810831356448
+  "keeps people on": 2.032992871388876,
+  "hires by the day": 1.3401754808284416,
+  "weighs it": 2.032992871388876
  },
  {
   "seed": 8,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 6.614525889988258,
-  "hires by the day": 4.9827960055777405
+  "keeps people on": 5.836341289013408,
+  "hires by the day": 5.102924045340241,
+  "weighs it": 5.836341289013408
  },
  {
   "seed": 8,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.890374389947152,
-  "hires by the day": 2.77698307172781
+  "keeps people on": 3.4253848530589175,
+  "hires by the day": 2.6869217224800295,
+  "weighs it": 3.4253848530589175
  },
  {
   "seed": 8,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 4.558943853436049,
-  "hires by the day": 4.494310632786635
+  "keeps people on": 4.131582292132922,
+  "hires by the day": 4.222983017511295,
+  "weighs it": 4.135321467018161
  },
  {
   "seed": 8,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 3.9161952071764663,
-  "hires by the day": 3.566611545850366
+  "keeps people on": 3.372132856435672,
+  "hires by the day": 3.1371586537548493,
+  "weighs it": 2.96090153233323
  },
  {
   "seed": 8,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 7.09842401807165,
-  "hires by the day": 7.600539068441599
+  "keeps people on": 7.545509166288482,
+  "hires by the day": 7.531193208798386,
+  "weighs it": 7.363359636627133
  },
  {
   "seed": 8,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 1.8676538979719315,
-  "hires by the day": 2.5305452593888607
+  "keeps people on": 3.309673293725844,
+  "hires by the day": 3.089991639571323,
+  "weighs it": 2.9303041487513255
  },
  {
   "seed": 8,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 2.9204846320828453,
-  "hires by the day": 4.778261135024075
+  "keeps people on": 3.9647950335252746,
+  "hires by the day": 5.335406352877524,
+  "weighs it": 5.227145800156118
  },
  {
   "seed": 8,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 2.9285873979340997,
-  "hires by the day": 2.3030389016649266
+  "keeps people on": 2.365799931818953,
+  "hires by the day": 2.367641153930267,
+  "weighs it": 2.365799931818953
  },
  {
   "seed": 8,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 7.444648539360591,
-  "hires by the day": 6.746512169334578
+  "keeps people on": 7.4429299522829195,
+  "hires by the day": 6.6455947878293875,
+  "weighs it": 7.4429299522829195
  },
  {
   "seed": 8,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.36197455597845,
-  "hires by the day": 2.636292334131353
+  "keeps people on": 2.6195179102682173,
+  "hires by the day": 2.966826877239526,
+  "weighs it": 2.6195179102682173
  },
  {
   "seed": 8,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 3.5737292598230406,
-  "hires by the day": 4.695677294089923
+  "keeps people on": 4.078096775335033,
+  "hires by the day": 5.34579207961812,
+  "weighs it": 4.081740349854478
  },
  {
   "seed": 8,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 4.183542235605069,
-  "hires by the day": 3.3438911978035746
+  "keeps people on": 3.4057742778456266,
+  "hires by the day": 2.4054057731943668,
+  "weighs it": 3.4165894974263034
  },
  {
   "seed": 8,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 7.54785837252845,
-  "hires by the day": 7.890674390201605
+  "keeps people on": 7.641192493565237,
+  "hires by the day": 7.6682342716670355,
+  "weighs it": 7.977970476034696
  },
  {
   "seed": 8,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.0534186318366596,
-  "hires by the day": 2.416523105937329
+  "keeps people on": 2.401575371843498,
+  "hires by the day": 3.0216862329866223,
+  "weighs it": 2.5505487271018614
  },
  {
   "seed": 8,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 3.701200368458269,
-  "hires by the day": 4.37636387898543
+  "keeps people on": 3.9998958147203196,
+  "hires by the day": 5.073337901805383,
+  "weighs it": 4.938148543138958
  },
  {
   "seed": 8,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 3.9161952071764663,
-  "hires by the day": 3.566611545850366
+  "keeps people on": 3.372132856435672,
+  "hires by the day": 3.1371586537548493,
+  "weighs it": 2.96090153233323
  },
  {
   "seed": 8,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 7.09842401807165,
-  "hires by the day": 7.600539068441599
+  "keeps people on": 7.545509166288482,
+  "hires by the day": 7.531193208798386,
+  "weighs it": 7.363359636627133
  },
  {
   "seed": 8,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 1.8676538979719315,
-  "hires by the day": 2.5305452593888607
+  "keeps people on": 3.309673293725844,
+  "hires by the day": 3.089991639571323,
+  "weighs it": 2.9303041487513255
  },
  {
   "seed": 8,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 2.9204846320828453,
-  "hires by the day": 4.778261135024075
+  "keeps people on": 3.9647950335252746,
+  "hires by the day": 5.335406352877524,
+  "weighs it": 5.227145800156118
  },
  {
   "seed": 8,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 3.73663441315152,
-  "hires by the day": 3.545323360996036
+  "keeps people on": 3.4603804396655513,
+  "hires by the day": 3.8473023296865954,
+  "weighs it": 3.0494200657318693
  },
  {
   "seed": 8,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 7.1768103820759634,
-  "hires by the day": 8.161263739684898
+  "keeps people on": 7.384205390282729,
+  "hires by the day": 7.495136096641469,
+  "weighs it": 7.365124161651842
  },
  {
   "seed": 8,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 1.5730838260063804,
-  "hires by the day": 2.838004661757428
+  "keeps people on": 3.1850984784897176,
+  "hires by the day": 3.2355234002941664,
+  "weighs it": 3.655806481421789
  },
  {
   "seed": 8,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 3.505231201548867,
-  "hires by the day": 4.389187233304175
+  "keeps people on": 4.324920280688048,
+  "hires by the day": 5.536298541969139,
+  "weighs it": 5.553829323807812
  },
  {
   "seed": 8,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 3.643558624319007,
-  "hires by the day": 3.674625601044891
+  "keeps people on": 3.4026089475446692,
+  "hires by the day": 3.7493008450198904,
+  "weighs it": 3.471108667132124
  },
  {
   "seed": 8,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 7.292122984030235,
-  "hires by the day": 7.728144691119522
+  "keeps people on": 7.150913924340382,
+  "hires by the day": 7.942788324242303,
+  "weighs it": 7.601257802151211
  },
  {
   "seed": 8,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 1.5765805640222432,
-  "hires by the day": 2.964805869188547
+  "keeps people on": 2.947310836817321,
+  "hires by the day": 3.232143528524001,
+  "weighs it": 3.3754689139105403
  },
  {
   "seed": 8,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 3.591427094063784,
-  "hires by the day": 4.739564146811181
+  "keeps people on": 3.6386067937655624,
+  "hires by the day": 5.001011056936683,
+  "weighs it": 5.294822079651778
  },
  {
   "seed": 9,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.647042226450663,
-  "hires by the day": 3.063976952581027
+  "keeps people on": 3.6846890296033123,
+  "hires by the day": 3.9087507150679226,
+  "weighs it": 3.6846890296033123
  },
  {
   "seed": 9,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.753283570774769,
-  "hires by the day": 5.004865897519258
+  "keeps people on": 5.843570232810687,
+  "hires by the day": 4.635405452365974,
+  "weighs it": 5.894489659088449
  },
  {
   "seed": 9,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.6268302705974595,
-  "hires by the day": 2.937257972153654
+  "keeps people on": 2.531625825844082,
+  "hires by the day": 2.467002598515679,
+  "weighs it": 2.531625825844082
  },
  {
   "seed": 9,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 6.101130731206376,
-  "hires by the day": 5.485726382159161
+  "keeps people on": 5.55852955091457,
+  "hires by the day": 4.583593707088721,
+  "weighs it": 4.543254830629353
  },
  {
   "seed": 9,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 4.787694087086647,
-  "hires by the day": 3.893350233039998
+  "keeps people on": 5.121713401207867,
+  "hires by the day": 5.212178641410401,
+  "weighs it": 5.017485010102097
  },
  {
   "seed": 9,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 6.6000523061009115,
-  "hires by the day": 6.049704023379396
+  "keeps people on": 7.6636723047738755,
+  "hires by the day": 7.2668577782888875,
+  "weighs it": 7.425181211025819
  },
  {
   "seed": 9,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.071531616352082,
-  "hires by the day": 2.720520474115902
+  "keeps people on": 3.1038453120690925,
+  "hires by the day": 3.675368790566289,
+  "weighs it": 3.243192273978612
  },
  {
   "seed": 9,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 5.226113090244419,
-  "hires by the day": 5.834408126600623
+  "keeps people on": 6.588667674671734,
+  "hires by the day": 6.922335833343809,
+  "weighs it": 6.7920412167736295
  },
  {
   "seed": 9,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.9913643282427302,
-  "hires by the day": 3.890124278428808
+  "keeps people on": 4.831093653696736,
+  "hires by the day": 4.704579042517305,
+  "weighs it": 4.831093653696736
  },
  {
   "seed": 9,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 6.059999367716998,
-  "hires by the day": 6.20510621091275
+  "keeps people on": 7.445902064000326,
+  "hires by the day": 6.02228929072344,
+  "weighs it": 7.445902064000326
  },
  {
   "seed": 9,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.7076502860337106,
-  "hires by the day": 2.915753981090817
+  "keeps people on": 2.0780822631310825,
+  "hires by the day": 3.2227292564763643,
+  "weighs it": 2.0780822631310825
  },
  {
   "seed": 9,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 6.113309025674948,
-  "hires by the day": 6.564891032998968
+  "keeps people on": 5.902819514332779,
+  "hires by the day": 7.351663106474567,
+  "weighs it": 5.903622593606575
  },
  {
   "seed": 9,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 4.2823152696034885,
-  "hires by the day": 4.193872627839919
+  "keeps people on": 5.116985875868545,
+  "hires by the day": 5.1042467730264764,
+  "weighs it": 5.293266800795095
  },
  {
   "seed": 9,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 6.451314791624118,
-  "hires by the day": 5.94509271256617
+  "keeps people on": 7.716957301364987,
+  "hires by the day": 6.689605986933215,
+  "weighs it": 7.562513291958982
  },
  {
   "seed": 9,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.3036792779851787,
-  "hires by the day": 3.2219788771317446
+  "keeps people on": 3.5540045194337875,
+  "hires by the day": 3.408852272383024,
+  "weighs it": 3.3562322061755165
  },
  {
   "seed": 9,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 5.8731308633479316,
-  "hires by the day": 6.918199890500868
+  "keeps people on": 6.27037593088989,
+  "hires by the day": 6.915074972881575,
+  "weighs it": 6.94480661688316
  },
  {
   "seed": 9,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 4.787694087086647,
-  "hires by the day": 3.893350233039998
+  "keeps people on": 5.121713401207867,
+  "hires by the day": 5.212178641410401,
+  "weighs it": 5.017485010102097
  },
  {
   "seed": 9,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 6.6000523061009115,
-  "hires by the day": 6.049704023379396
+  "keeps people on": 7.6636723047738755,
+  "hires by the day": 7.2668577782888875,
+  "weighs it": 7.425181211025819
  },
  {
   "seed": 9,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.071531616352082,
-  "hires by the day": 2.720520474115902
+  "keeps people on": 3.1038453120690925,
+  "hires by the day": 3.675368790566289,
+  "weighs it": 3.243192273978612
  },
  {
   "seed": 9,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 5.226113090244419,
-  "hires by the day": 5.834408126600623
+  "keeps people on": 6.588667674671734,
+  "hires by the day": 6.922335833343809,
+  "weighs it": 6.7920412167736295
  },
  {
   "seed": 9,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 4.532337447054895,
-  "hires by the day": 3.927148580343734
+  "keeps people on": 4.978104560719811,
+  "hires by the day": 5.123481665725407,
+  "weighs it": 5.134713850319203
  },
  {
   "seed": 9,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 6.33193829881714,
-  "hires by the day": 5.9403850499152435
+  "keeps people on": 7.893907491798132,
+  "hires by the day": 7.1926800923388186,
+  "weighs it": 7.52344029787116
  },
  {
   "seed": 9,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.617129254836315,
-  "hires by the day": 2.9443768509219437
+  "keeps people on": 3.5602473703569153,
+  "hires by the day": 3.9807022084004644,
+  "weighs it": 3.625018338794169
  },
  {
   "seed": 9,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 5.076791256847263,
-  "hires by the day": 7.184018995582444
+  "keeps people on": 6.440116114484991,
+  "hires by the day": 6.941175197767675,
+  "weighs it": 6.996164920876954
  },
  {
   "seed": 9,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 4.210825632692237,
-  "hires by the day": 3.9268784836337933
+  "keeps people on": 4.776561343981363,
+  "hires by the day": 5.154122029391331,
+  "weighs it": 5.14595724374266
  },
  {
   "seed": 9,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 6.3801164003759405,
-  "hires by the day": 5.967353633052028
+  "keeps people on": 7.5661249651108635,
+  "hires by the day": 7.340827279785066,
+  "weighs it": 7.323213725490585
  },
  {
   "seed": 9,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 2.622789673305351,
-  "hires by the day": 3.0926723492099653
+  "keeps people on": 3.245956522737776,
+  "hires by the day": 3.689120134073557,
+  "weighs it": 3.235510383045777
  },
  {
   "seed": 9,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 5.528972987841453,
-  "hires by the day": 6.54016814931898
+  "keeps people on": 6.238432124504068,
+  "hires by the day": 7.201038551085289,
+  "weighs it": 6.806222006399204
  },
  {
   "seed": 10,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.3459561978893344,
-  "hires by the day": 2.45308549672556
+  "keeps people on": 1.9633156167567924,
+  "hires by the day": 1.2937229648278856,
+  "weighs it": 2.072397446634061
  },
  {
   "seed": 10,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.116795242208787,
-  "hires by the day": 4.663516663333086
+  "keeps people on": 5.892123979097758,
+  "hires by the day": 4.8081338673809535,
+  "weighs it": 5.892123979097758
  },
  {
   "seed": 10,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 1.5252501927473032,
-  "hires by the day": 1.2799808392139542
+  "keeps people on": 1.1246297560868759,
+  "hires by the day": 0.9695890759242398,
+  "weighs it": 1.1246297560868759
  },
  {
   "seed": 10,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 5.553014201336662,
-  "hires by the day": 4.942320244566308
+  "keeps people on": 6.462220234795843,
+  "hires by the day": 4.886800543609031,
+  "weighs it": 6.466107167506356
  },
  {
   "seed": 10,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.9100619445577105,
-  "hires by the day": 2.1228419617883674
+  "keeps people on": 1.917176090535863,
+  "hires by the day": 2.5756039802972945,
+  "weighs it": 2.6949866914869856
  },
  {
   "seed": 10,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 6.394557794727851,
-  "hires by the day": 5.89623868158674
+  "keeps people on": 6.415611297946718,
+  "hires by the day": 5.9302038921105575,
+  "weighs it": 6.833448588196582
  },
  {
   "seed": 10,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 1.6108141206886737,
-  "hires by the day": 1.151872479418846
+  "keeps people on": 1.9794888509804123,
+  "hires by the day": 1.4708519570082692,
+  "weighs it": 1.771598072012616
  },
  {
   "seed": 10,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 6.889079220866688,
-  "hires by the day": 6.502979940998636
+  "keeps people on": 7.289890816835417,
+  "hires by the day": 6.768113615513255,
+  "weighs it": 6.582888981936953
  },
  {
   "seed": 10,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 2.995894006697009,
-  "hires by the day": 2.942857080854315
+  "keeps people on": 1.8261954076560816,
+  "hires by the day": 2.0858000199726083,
+  "weighs it": 1.8840037349496288
  },
  {
   "seed": 10,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 5.766917640662289,
-  "hires by the day": 5.957118125877911
+  "keeps people on": 5.941187979505347,
+  "hires by the day": 5.959605130099941,
+  "weighs it": 5.941187979505347
  },
  {
   "seed": 10,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 1.8894831057229067,
-  "hires by the day": 1.6386906673365675
+  "keeps people on": 1.8695210256047359,
+  "hires by the day": 1.5837825823447134,
+  "weighs it": 1.9023599111058012
  },
  {
   "seed": 10,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 6.932047112004594,
-  "hires by the day": 5.94682425989225
+  "keeps people on": 6.354891414048515,
+  "hires by the day": 5.468862607195747,
+  "weighs it": 7.211070875600553
  },
  {
   "seed": 10,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 2.900712912382013,
-  "hires by the day": 2.511862351219029
+  "keeps people on": 1.7208417553276543,
+  "hires by the day": 2.3056978136566544,
+  "weighs it": 2.280228968423214
  },
  {
   "seed": 10,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 5.754111641860763,
-  "hires by the day": 5.737235470265019
+  "keeps people on": 6.236075403458457,
+  "hires by the day": 5.90654072128546,
+  "weighs it": 6.467291690115478
  },
  {
   "seed": 10,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.198895701844346,
-  "hires by the day": 2.303370602419397
+  "keeps people on": 1.9770807827032435,
+  "hires by the day": 1.4161798996889132,
+  "weighs it": 1.8679232624569497
  },
  {
   "seed": 10,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 7.082590841737706,
-  "hires by the day": 6.876330547722354
+  "keeps people on": 7.44479736159116,
+  "hires by the day": 6.31840703424091,
+  "weighs it": 7.003169523427044
  },
  {
   "seed": 10,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.9100619445577105,
-  "hires by the day": 2.1228419617883674
+  "keeps people on": 1.917176090535863,
+  "hires by the day": 2.5756039802972945,
+  "weighs it": 2.6949866914869856
  },
  {
   "seed": 10,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 6.394557794727851,
-  "hires by the day": 5.89623868158674
+  "keeps people on": 6.415611297946718,
+  "hires by the day": 5.9302038921105575,
+  "weighs it": 6.833448588196582
  },
  {
   "seed": 10,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 1.6108141206886737,
-  "hires by the day": 1.151872479418846
+  "keeps people on": 1.9794888509804123,
+  "hires by the day": 1.4708519570082692,
+  "weighs it": 1.771598072012616
  },
  {
   "seed": 10,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 6.889079220866688,
-  "hires by the day": 6.502979940998636
+  "keeps people on": 7.289890816835417,
+  "hires by the day": 6.768113615513255,
+  "weighs it": 6.582888981936953
  },
  {
   "seed": 10,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 3.103321367478482,
-  "hires by the day": 3.2963784754252807
+  "keeps people on": 2.19713848545709,
+  "hires by the day": 2.1152257562087304,
+  "weighs it": 2.341940170057545
  },
  {
   "seed": 10,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 5.0787102423684365,
-  "hires by the day": 5.830456136842873
+  "keeps people on": 6.2999403174374,
+  "hires by the day": 5.91684320416806,
+  "weighs it": 6.404547122971464
  },
  {
   "seed": 10,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 1.4352961263200075,
-  "hires by the day": 1.2111148795420534
+  "keeps people on": 1.799906618394591,
+  "hires by the day": 1.5112649450352775,
+  "weighs it": 1.833490427858395
  },
  {
   "seed": 10,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 6.995882877981759,
-  "hires by the day": 6.491372481633526
+  "keeps people on": 7.160036355420924,
+  "hires by the day": 6.907300519127412,
+  "weighs it": 6.635411293789639
  },
  {
   "seed": 10,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 3.0298979057872706,
-  "hires by the day": 3.300990829126116
+  "keeps people on": 1.7642637840617108,
+  "hires by the day": 2.0970303552037426,
+  "weighs it": 2.208119158315238
  },
  {
   "seed": 10,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 5.053488499831143,
-  "hires by the day": 5.781337472815066
+  "keeps people on": 6.095086574376212,
+  "hires by the day": 6.6366829161219165,
+  "weighs it": 6.420748912591962
  },
  {
   "seed": 10,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 1.3868154252430445,
-  "hires by the day": 1.0214016437343272
+  "keeps people on": 1.7368819747406312,
+  "hires by the day": 1.3944815113515578,
+  "weighs it": 1.8644415687425704
  },
  {
   "seed": 10,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 6.941806823216258,
-  "hires by the day": 6.076910942929859
+  "keeps people on": 7.070181032657709,
+  "hires by the day": 6.890472993721226,
+  "weighs it": 6.979703170897614
  },
  {
   "seed": 11,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.1057663194658405,
-  "hires by the day": 1.3835545197006442
+  "keeps people on": 1.9876746181183003,
+  "hires by the day": 1.347617606214431,
+  "weighs it": 1.9876746181183003
  },
  {
   "seed": 11,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 7.011696685297875,
-  "hires by the day": 5.526129499514829
+  "keeps people on": 8.055299427510061,
+  "hires by the day": 7.132257266316595,
+  "weighs it": 8.405402968105816
  },
  {
   "seed": 11,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 3.633513076952144,
-  "hires by the day": 2.2977431211409516
+  "keeps people on": 3.016926383748254,
+  "hires by the day": 2.216746648503586,
+  "weighs it": 3.016926383748254
  },
  {
   "seed": 11,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 4.00666287288876,
-  "hires by the day": 4.155858021573569
+  "keeps people on": 3.3873570540605766,
+  "hires by the day": 2.341551027167929,
+  "weighs it": 3.3889728932619145
  },
  {
   "seed": 11,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.688939447783016,
-  "hires by the day": 3.038392677833741
+  "keeps people on": 2.5367685096114236,
+  "hires by the day": 2.519145297835156,
+  "weighs it": 2.4777341961268
  },
  {
   "seed": 11,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 8.761092847204244,
-  "hires by the day": 8.49785021732166
+  "keeps people on": 9.773378027460105,
+  "hires by the day": 9.935073602824392,
+  "weighs it": 10.111815372870218
  },
  {
   "seed": 11,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.182920282409788,
-  "hires by the day": 2.863659248111535
+  "keeps people on": 2.8049332226947667,
+  "hires by the day": 3.0531674723036653,
+  "weighs it": 3.3164084783772743
  },
  {
   "seed": 11,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 3.5534479316383907,
-  "hires by the day": 3.913380359126766
+  "keeps people on": 3.1192658759656653,
+  "hires by the day": 3.40030493147459,
+  "weighs it": 3.3454200777588414
  },
  {
   "seed": 11,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.014390822175237,
-  "hires by the day": 2.2563850646992654
+  "keeps people on": 2.4400310298177144,
+  "hires by the day": 2.077054767367243,
+  "weighs it": 2.4400310298177144
  },
  {
   "seed": 11,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 9.735722058418894,
-  "hires by the day": 7.811200056183168
+  "keeps people on": 10.149717420807583,
+  "hires by the day": 9.590749966887758,
+  "weighs it": 10.443756479222642
  },
  {
   "seed": 11,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.8040475977294785,
-  "hires by the day": 2.659298614550091
+  "keeps people on": 2.7645968939921373,
+  "hires by the day": 2.464377991014144,
+  "weighs it": 2.7645968939921373
  },
  {
   "seed": 11,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 3.7263436836855135,
-  "hires by the day": 3.782977312182548
+  "keeps people on": 2.755355315600498,
+  "hires by the day": 3.069446985041236,
+  "weighs it": 2.755355315600498
  },
  {
   "seed": 11,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 3.2242738195748326,
-  "hires by the day": 2.509699111344145
+  "keeps people on": 2.73840530271917,
+  "hires by the day": 2.4494504769999517,
+  "weighs it": 2.478939460490809
  },
  {
   "seed": 11,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 9.416533567996698,
-  "hires by the day": 9.143589686247704
+  "keeps people on": 9.754601351362577,
+  "hires by the day": 10.044488100951154,
+  "weighs it": 10.182912361093559
  },
  {
   "seed": 11,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 3.2539752112681386,
-  "hires by the day": 2.868110883509547
+  "keeps people on": 3.263610183352246,
+  "hires by the day": 2.772566504245378,
+  "weighs it": 3.3111576248836605
  },
  {
   "seed": 11,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 3.970428265475636,
-  "hires by the day": 4.202910469968882
+  "keeps people on": 3.334055877818292,
+  "hires by the day": 3.3909969159214324,
+  "weighs it": 3.3635409213638865
  },
  {
   "seed": 11,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.688939447783016,
-  "hires by the day": 3.038392677833741
+  "keeps people on": 2.5367685096114236,
+  "hires by the day": 2.519145297835156,
+  "weighs it": 2.4777341961268
  },
  {
   "seed": 11,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 8.761092847204244,
-  "hires by the day": 8.49785021732166
+  "keeps people on": 9.773378027460105,
+  "hires by the day": 9.935073602824392,
+  "weighs it": 10.111815372870218
  },
  {
   "seed": 11,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.182920282409788,
-  "hires by the day": 2.863659248111535
+  "keeps people on": 2.8049332226947667,
+  "hires by the day": 3.0531674723036653,
+  "weighs it": 3.3164084783772743
  },
  {
   "seed": 11,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 3.5534479316383907,
-  "hires by the day": 3.913380359126766
+  "keeps people on": 3.1192658759656653,
+  "hires by the day": 3.40030493147459,
+  "weighs it": 3.3454200777588414
  },
  {
   "seed": 11,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 2.5534474935601117,
-  "hires by the day": 2.859855633856737
+  "keeps people on": 2.605134714625911,
+  "hires by the day": 2.4020989493659055,
+  "weighs it": 2.698467430225793
  },
  {
   "seed": 11,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 8.41324149503039,
-  "hires by the day": 8.184615131361104
+  "keeps people on": 9.789336509239519,
+  "hires by the day": 10.052103192292694,
+  "weighs it": 10.124328272391828
  },
  {
   "seed": 11,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.6163343606779037,
-  "hires by the day": 2.720325758332477
+  "keeps people on": 2.965566899922528,
+  "hires by the day": 2.936671729046073,
+  "weighs it": 3.327169748973493
  },
  {
   "seed": 11,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 3.7581869218512827,
-  "hires by the day": 3.842770176019888
+  "keeps people on": 2.8919518256138277,
+  "hires by the day": 3.049313917755467,
+  "weighs it": 3.5203225837227845
  },
  {
   "seed": 11,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.007948184610999,
-  "hires by the day": 2.8380582072279936
+  "keeps people on": 2.417804078450731,
+  "hires by the day": 2.2170883419590557,
+  "weighs it": 2.5842527935886612
  },
  {
   "seed": 11,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 8.779059798645937,
-  "hires by the day": 8.29589701485608
+  "keeps people on": 9.931881675840868,
+  "hires by the day": 9.550468898087205,
+  "weighs it": 10.15474535982103
  },
  {
   "seed": 11,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 2.7251750867066584,
-  "hires by the day": 2.7760955531799167
+  "keeps people on": 2.822652492079492,
+  "hires by the day": 3.1381700029727875,
+  "weighs it": 3.173897620553154
  },
  {
   "seed": 11,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 4.10217340724746,
-  "hires by the day": 3.8074603560964353
+  "keeps people on": 3.1377722467479443,
+  "hires by the day": 3.3294407211493784,
+  "weighs it": 3.3949916422200572
  },
  {
   "seed": 12,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 0.7678330721888434,
-  "hires by the day": 0.29130652541899654
+  "keeps people on": 0.9206407806407741,
+  "hires by the day": 0.8030773506892241,
+  "weighs it": 0.9206407806407741
  },
  {
   "seed": 12,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 4.22075090875757,
-  "hires by the day": 3.2659230001151514
+  "keeps people on": 4.413758738337414,
+  "hires by the day": 4.095039477322071,
+  "weighs it": 4.413758738337414
  },
  {
   "seed": 12,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.0771954132368484,
-  "hires by the day": 2.219799261670942
+  "keeps people on": 1.550720757059604,
+  "hires by the day": 2.0454419488571327,
+  "weighs it": 1.550720757059604
  },
  {
   "seed": 12,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 3.6883339934702333,
-  "hires by the day": 3.894005513299976
+  "keeps people on": 3.934642564862317,
+  "hires by the day": 3.33713668683612,
+  "weighs it": 3.9375079511681537
  },
  {
   "seed": 12,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 1.2698003498034638,
-  "hires by the day": 1.2728723402337814
+  "keeps people on": 1.1649988714816892,
+  "hires by the day": 1.3696802863450233,
+  "weighs it": 1.5202704354035765
  },
  {
   "seed": 12,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 6.438520103433732,
-  "hires by the day": 5.85246963883475
+  "keeps people on": 6.7193779526580055,
+  "hires by the day": 5.182944896623828,
+  "weighs it": 6.092664574175782
  },
  {
   "seed": 12,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.2980397488140976,
-  "hires by the day": 3.254701188201314
+  "keeps people on": 3.32408720241275,
+  "hires by the day": 3.3330374532543945,
+  "weighs it": 2.962208088973406
  },
  {
   "seed": 12,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 5.68550906872306,
-  "hires by the day": 5.323748728763378
+  "keeps people on": 5.5343887888513486,
+  "hires by the day": 5.357596129052995,
+  "weighs it": 5.453239694551097
  },
  {
   "seed": 12,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 1.87698650305336,
-  "hires by the day": 1.6113047641303528
+  "keeps people on": 1.6299430780239041,
+  "hires by the day": 1.9682207533584488,
+  "weighs it": 1.6299430780239041
  },
  {
   "seed": 12,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 6.275912539358901,
-  "hires by the day": 4.967115678896264
+  "keeps people on": 6.878399597474615,
+  "hires by the day": 6.22969321708355,
+  "weighs it": 6.878399597474615
  },
  {
   "seed": 12,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.7382338176766634,
-  "hires by the day": 2.942922189778502
+  "keeps people on": 3.942735274599821,
+  "hires by the day": 2.7764266102458723,
+  "weighs it": 3.942735274599821
  },
  {
   "seed": 12,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 6.116129548173415,
-  "hires by the day": 3.521183412859075
+  "keeps people on": 5.964411327204912,
+  "hires by the day": 5.122165223152058,
+  "weighs it": 5.965314563327513
  },
  {
   "seed": 12,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 1.3986351989585664,
-  "hires by the day": 1.3834740543670243
+  "keeps people on": 1.676507995347656,
+  "hires by the day": 1.5912747239641323,
+  "weighs it": 2.0265908144988267
  },
  {
   "seed": 12,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 6.723427445732992,
-  "hires by the day": 6.010299818730426
+  "keeps people on": 6.527464985834489,
+  "hires by the day": 5.810369922092473,
+  "weighs it": 6.543423859708788
  },
  {
   "seed": 12,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.8140271304267506,
-  "hires by the day": 3.394619317000458
+  "keeps people on": 3.553764227760304,
+  "hires by the day": 3.016680365052314,
+  "weighs it": 3.7136837280277795
  },
  {
   "seed": 12,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 5.75127551962502,
-  "hires by the day": 3.823518780291283
+  "keeps people on": 5.401089925055867,
+  "hires by the day": 5.7041765115987735,
+  "weighs it": 5.886525585640842
  },
  {
   "seed": 12,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 1.2698003498034638,
-  "hires by the day": 1.2728723402337814
+  "keeps people on": 1.1649988714816892,
+  "hires by the day": 1.3696802863450233,
+  "weighs it": 1.5202704354035765
  },
  {
   "seed": 12,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 6.438520103433732,
-  "hires by the day": 5.85246963883475
+  "keeps people on": 6.7193779526580055,
+  "hires by the day": 5.182944896623828,
+  "weighs it": 6.092664574175782
  },
  {
   "seed": 12,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.2980397488140976,
-  "hires by the day": 3.254701188201314
+  "keeps people on": 3.32408720241275,
+  "hires by the day": 3.3330374532543945,
+  "weighs it": 2.962208088973406
  },
  {
   "seed": 12,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 5.68550906872306,
-  "hires by the day": 5.323748728763378
+  "keeps people on": 5.5343887888513486,
+  "hires by the day": 5.357596129052995,
+  "weighs it": 5.453239694551097
  },
  {
   "seed": 12,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 1.0410449025401018,
-  "hires by the day": 1.0114637906802397
+  "keeps people on": 1.494557529404787,
+  "hires by the day": 1.605036034115305,
+  "weighs it": 1.6169790999365123
  },
  {
   "seed": 12,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 6.498536290365806,
-  "hires by the day": 5.3664261486326525
+  "keeps people on": 6.688169830821518,
+  "hires by the day": 5.879301699416216,
+  "weighs it": 5.989844393910513
  },
  {
   "seed": 12,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 3.2959330924892445,
-  "hires by the day": 3.481626955538908
+  "keeps people on": 3.095466176427133,
+  "hires by the day": 3.150050350366069,
+  "weighs it": 2.824361801030107
  },
  {
   "seed": 12,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 5.765047215818632,
-  "hires by the day": 4.951725503665575
+  "keeps people on": 5.112470957431258,
+  "hires by the day": 5.288889505505516,
+  "weighs it": 4.680964160668564
  },
  {
   "seed": 12,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 0.9911152756758339,
-  "hires by the day": 1.2890651342213857
+  "keeps people on": 1.3810421536375461,
+  "hires by the day": 1.6809382284520358,
+  "weighs it": 1.6108330643952087
  },
  {
   "seed": 12,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 6.375115409771279,
-  "hires by the day": 5.218864357730501
+  "keeps people on": 6.457851239030848,
+  "hires by the day": 5.784613100748629,
+  "weighs it": 6.5040109349738895
  },
  {
   "seed": 12,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 3.926935983699699,
-  "hires by the day": 3.232620782462136
+  "keeps people on": 3.1188743666542056,
+  "hires by the day": 2.9988138492814116,
+  "weighs it": 2.8192907329156984
  },
  {
   "seed": 12,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 5.857797038662987,
-  "hires by the day": 5.059852169360423
+  "keeps people on": 4.71327425641186,
+  "hires by the day": 5.0286780155750295,
+  "weighs it": 5.122721970611227
  },
  {
   "seed": 13,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 1.503169971962911,
-  "hires by the day": 1.8880940298775328
+  "keeps people on": 1.7645866498649236,
+  "hires by the day": 0.9550796721771069,
+  "weighs it": 1.7645866498649236
  },
  {
   "seed": 13,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 6.291826730647886,
-  "hires by the day": 5.24492607498127
+  "keeps people on": 5.933926614498921,
+  "hires by the day": 4.8598470373027345,
+  "weighs it": 5.619336562666292
  },
  {
   "seed": 13,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.3910625139391786,
-  "hires by the day": 2.5878510675749014
+  "keeps people on": 1.5850531472090323,
+  "hires by the day": 1.7235455647249356,
+  "weighs it": 1.5852560682042325
  },
  {
   "seed": 13,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 2.0750472029447855,
-  "hires by the day": 2.9335146415407998
+  "keeps people on": 1.5810919892050463,
+  "hires by the day": 1.42404071352561,
+  "weighs it": 1.5810919892050463
  },
  {
   "seed": 13,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.9536619085189355,
-  "hires by the day": 2.5298508805374436
+  "keeps people on": 2.2512081691877595,
+  "hires by the day": 2.078701924388028,
+  "weighs it": 1.9212204891651283
  },
  {
   "seed": 13,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 8.1674041127284,
-  "hires by the day": 7.35596332492131
+  "keeps people on": 7.56765057828428,
+  "hires by the day": 7.377570276688398,
+  "weighs it": 7.697304715867543
  },
  {
   "seed": 13,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 2.7792472552974052,
-  "hires by the day": 2.4395773689993274
+  "keeps people on": 1.8213049667543533,
+  "hires by the day": 1.915523690220447,
+  "weighs it": 2.022294943898016
  },
  {
   "seed": 13,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 1.664292533300072,
-  "hires by the day": 2.5438268214642603
+  "keeps people on": 2.286350798807093,
+  "hires by the day": 1.5155170441947916,
+  "weighs it": 1.0357902031472692
  },
  {
   "seed": 13,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 3.4691326724254963,
-  "hires by the day": 3.1066598629115787
+  "keeps people on": 1.87958660642521,
+  "hires by the day": 1.8803007002907264,
+  "weighs it": 1.87958660642521
  },
  {
   "seed": 13,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 8.337829676044285,
-  "hires by the day": 7.272821751663559
+  "keeps people on": 7.7705834569971115,
+  "hires by the day": 6.6857975432192776,
+  "weighs it": 7.7320149390371915
  },
  {
   "seed": 13,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 2.5516427840326545,
-  "hires by the day": 2.661591828324165
+  "keeps people on": 1.4447460666477672,
+  "hires by the day": 1.8263525686903024,
+  "weighs it": 1.4466301722526778
  },
  {
   "seed": 13,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 2.686002813790004,
-  "hires by the day": 3.22671116357413
+  "keeps people on": 1.7233221468038424,
+  "hires by the day": 1.834582666527269,
+  "weighs it": 1.7233221468038424
  },
  {
   "seed": 13,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 3.6810858108206794,
-  "hires by the day": 3.015681391667171
+  "keeps people on": 1.6646092982370302,
+  "hires by the day": 1.817649253290467,
+  "weighs it": 1.727237910306172
  },
  {
   "seed": 13,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 8.096311429299334,
-  "hires by the day": 7.727845830491598
+  "keeps people on": 7.499262765416937,
+  "hires by the day": 7.285303738811568,
+  "weighs it": 7.6015705773482445
  },
  {
   "seed": 13,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 3.0569544667494126,
-  "hires by the day": 2.9847879810855855
+  "keeps people on": 1.4336942915724011,
+  "hires by the day": 1.4934872914539796,
+  "weighs it": 1.1729480119346387
  },
  {
   "seed": 13,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 2.5804406506608206,
-  "hires by the day": 1.7515927727141472
+  "keeps people on": 2.3534574059990256,
+  "hires by the day": 1.3666967122920508,
+  "weighs it": 2.2153135181824903
  },
  {
   "seed": 13,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.9536619085189355,
-  "hires by the day": 2.5298508805374436
+  "keeps people on": 2.2512081691877595,
+  "hires by the day": 2.078701924388028,
+  "weighs it": 1.9212204891651283
  },
  {
   "seed": 13,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 8.1674041127284,
-  "hires by the day": 7.35596332492131
+  "keeps people on": 7.56765057828428,
+  "hires by the day": 7.377570276688398,
+  "weighs it": 7.697304715867543
  },
  {
   "seed": 13,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 2.7792472552974052,
-  "hires by the day": 2.4395773689993274
+  "keeps people on": 1.8213049667543533,
+  "hires by the day": 1.915523690220447,
+  "weighs it": 2.022294943898016
  },
  {
   "seed": 13,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 1.664292533300072,
-  "hires by the day": 2.5438268214642603
+  "keeps people on": 2.286350798807093,
+  "hires by the day": 1.5155170441947916,
+  "weighs it": 1.0357902031472692
  },
  {
   "seed": 13,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 2.9617814711355095,
-  "hires by the day": 2.8844448314650117
+  "keeps people on": 2.013568650237756,
+  "hires by the day": 2.179857185331318,
+  "weighs it": 1.7786172180885425
  },
  {
   "seed": 13,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 8.288834078649893,
-  "hires by the day": 7.371592307987935
+  "keeps people on": 7.533780510195949,
+  "hires by the day": 7.637261398613266,
+  "weighs it": 7.468705960676146
  },
  {
   "seed": 13,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.9971300919639985,
-  "hires by the day": 2.663945183498761
+  "keeps people on": 1.547605760774424,
+  "hires by the day": 1.5519371536020503,
+  "weighs it": 1.8067943786668346
  },
  {
   "seed": 13,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 2.5235028003597537,
-  "hires by the day": 2.74591387893122
+  "keeps people on": 2.119869158565648,
+  "hires by the day": 1.5840067703382388,
+  "weighs it": 1.3294478809597798
  },
  {
   "seed": 13,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.8824441994535652,
-  "hires by the day": 2.876398203739859
+  "keeps people on": 2.0173651960883388,
+  "hires by the day": 1.8942635974365571,
+  "weighs it": 1.5586062276822
  },
  {
   "seed": 13,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 7.73965439824709,
-  "hires by the day": 7.183733050039775
+  "keeps people on": 7.480612257550843,
+  "hires by the day": 7.499194264732934,
+  "weighs it": 7.547497393045439
  },
  {
   "seed": 13,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 2.9253940083239076,
-  "hires by the day": 2.6391817310726124
+  "keeps people on": 1.44433972060131,
+  "hires by the day": 1.8098089650719211,
+  "weighs it": 1.7993274296985196
  },
  {
   "seed": 13,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 2.8952338917710176,
-  "hires by the day": 2.522263365756549
+  "keeps people on": 2.1091855211371704,
+  "hires by the day": 1.53962454750747,
+  "weighs it": 0.7130440421632583
  },
  {
   "seed": 14,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 0.1535327074726638,
-  "hires by the day": 0.12608635883223412
+  "keeps people on": -0.04961057706684865,
+  "hires by the day": -0.8438850599665734,
+  "weighs it": -0.04961057706684865
  },
  {
   "seed": 14,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 4.100449264367118,
-  "hires by the day": 3.1516855870785925
+  "keeps people on": 3.422114982998728,
+  "hires by the day": 1.7873666278521188,
+  "weighs it": 3.422114982998728
  },
  {
   "seed": 14,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 4.163800323545437,
-  "hires by the day": 3.9895144922905144
+  "keeps people on": 1.9938995924974883,
+  "hires by the day": 2.011874901012452,
+  "weighs it": 1.9938995924974883
  },
  {
   "seed": 14,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 4.760678640158681,
-  "hires by the day": 4.942127478174349
+  "keeps people on": 3.1934374510422887,
+  "hires by the day": 3.0743055875898206,
+  "weighs it": 3.1934374510422887
  },
  {
   "seed": 14,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": -0.03294250441842864,
-  "hires by the day": 0.25553599094030677
+  "keeps people on": 1.5295240718254814,
+  "hires by the day": 0.9705858404913199,
+  "weighs it": 1.2372784727284585
  },
  {
   "seed": 14,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 4.125531190472275,
-  "hires by the day": 4.1409038338099675
+  "keeps people on": 5.276802550852992,
+  "hires by the day": 4.904190040385802,
+  "weighs it": 5.359282297429852
  },
  {
   "seed": 14,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 3.9113565389862743,
-  "hires by the day": 4.501686150540623
+  "keeps people on": 1.8001407490000019,
+  "hires by the day": 2.8422743985288927,
+  "weighs it": 3.21836358520031
  },
  {
   "seed": 14,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 5.171607632809303,
-  "hires by the day": 5.122553799912141
+  "keeps people on": 3.234975769372381,
+  "hires by the day": 4.459599331751542,
+  "weighs it": 4.552850073340519
  },
  {
   "seed": 14,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 0.2505801046171606,
-  "hires by the day": -0.3634308891803205
+  "keeps people on": 0.9184822917660775,
+  "hires by the day": 0.0840565554256098,
+  "weighs it": 0.9184822917660775
  },
  {
   "seed": 14,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 4.49742278985365,
-  "hires by the day": 3.763269553063167
+  "keeps people on": 5.635098636985177,
+  "hires by the day": 4.2816618650233265,
+  "weighs it": 5.635098636985177
  },
  {
   "seed": 14,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 4.188263336281556,
-  "hires by the day": 4.184405294797451
+  "keeps people on": 2.5429043617005056,
+  "hires by the day": 2.497049444796268,
+  "weighs it": 2.5429043617005056
  },
  {
   "seed": 14,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 5.022491669860421,
-  "hires by the day": 5.586636234948701
+  "keeps people on": 4.013872140154978,
+  "hires by the day": 4.163900430490175,
+  "weighs it": 4.013872140154978
  },
  {
   "seed": 14,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 0.8525263287239471,
-  "hires by the day": -0.22631334380996862
+  "keeps people on": 1.5280535101918316,
+  "hires by the day": 1.1210610393092646,
+  "weighs it": 1.3567784462078607
  },
  {
   "seed": 14,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 5.568387350368388,
-  "hires by the day": 3.7788926308146595
+  "keeps people on": 4.968204172305453,
+  "hires by the day": 4.934827260019643,
+  "weighs it": 5.633689672250971
  },
  {
   "seed": 14,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 4.550841258615652,
-  "hires by the day": 4.519531997668156
+  "keeps people on": 2.1373102908917723,
+  "hires by the day": 2.793175550354489,
+  "weighs it": 2.3655190166099915
  },
  {
   "seed": 14,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 4.731429872831247,
-  "hires by the day": 5.060984881682957
+  "keeps people on": 2.4545474165665886,
+  "hires by the day": 4.630804031431339,
+  "weighs it": 3.8213221424234893
  },
  {
   "seed": 14,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": -0.03294250441842864,
-  "hires by the day": 0.25553599094030677
+  "keeps people on": 1.5295240718254814,
+  "hires by the day": 0.9705858404913199,
+  "weighs it": 1.2372784727284585
  },
  {
   "seed": 14,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 4.125531190472275,
-  "hires by the day": 4.1409038338099675
+  "keeps people on": 5.276802550852992,
+  "hires by the day": 4.904190040385802,
+  "weighs it": 5.359282297429852
  },
  {
   "seed": 14,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 3.9113565389862743,
-  "hires by the day": 4.501686150540623
+  "keeps people on": 1.8001407490000019,
+  "hires by the day": 2.8422743985288927,
+  "weighs it": 3.21836358520031
  },
  {
   "seed": 14,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 5.171607632809303,
-  "hires by the day": 5.122553799912141
+  "keeps people on": 3.234975769372381,
+  "hires by the day": 4.459599331751542,
+  "weighs it": 4.552850073340519
  },
  {
   "seed": 14,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 0.376819809649967,
-  "hires by the day": 0.12161250902428589
+  "keeps people on": 1.4556555764597428,
+  "hires by the day": 1.4332325973275057,
+  "weighs it": 1.4544611913861973
  },
  {
   "seed": 14,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 4.237734658966372,
-  "hires by the day": 4.130922053226503
+  "keeps people on": 4.777042995820751,
+  "hires by the day": 5.182780049407132,
+  "weighs it": 5.782838480494052
  },
  {
   "seed": 14,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 4.8122048823504375,
-  "hires by the day": 4.809520200139954
+  "keeps people on": 1.728632285144738,
+  "hires by the day": 2.737293536943824,
+  "weighs it": 3.1546078370454205
  },
  {
   "seed": 14,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 5.102104355353108,
-  "hires by the day": 5.379573999015663
+  "keeps people on": 2.005194440874351,
+  "hires by the day": 4.5440262677318435,
+  "weighs it": 4.790715714992223
  },
  {
   "seed": 14,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 0.16757291763017618,
-  "hires by the day": 0.09258209374435913
+  "keeps people on": 1.1544813248034411,
+  "hires by the day": 1.197216312201212,
+  "weighs it": 1.1116508482509813
  },
  {
   "seed": 14,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 4.2099093074245975,
-  "hires by the day": 4.190897353482304
+  "keeps people on": 4.920915791403099,
+  "hires by the day": 5.031446457584742,
+  "weighs it": 5.315306852864795
  },
  {
   "seed": 14,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 4.175733647009067,
-  "hires by the day": 4.85608608037512
+  "keeps people on": 1.4514583464260613,
+  "hires by the day": 3.090992897254158,
+  "weighs it": 2.9922926989451772
  },
  {
   "seed": 14,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 5.94468106041448,
-  "hires by the day": 5.0062071849949685
+  "keeps people on": 1.882491037134614,
+  "hires by the day": 4.439812448217624,
+  "weighs it": 4.488935940976265
  },
  {
   "seed": 15,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 1.3187922220388097,
-  "hires by the day": 1.128670476048817
+  "keeps people on": 1.089516104907154,
+  "hires by the day": 0.8771981276106958,
+  "weighs it": 1.089516104907154
  },
  {
   "seed": 15,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 7.222449701076792,
-  "hires by the day": 6.107047691468732
+  "keeps people on": 6.684813288377082,
+  "hires by the day": 5.934001423760641,
+  "weighs it": 6.684813288377082
  },
  {
   "seed": 15,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 7.57812600814169,
-  "hires by the day": 7.434147370915937
+  "keeps people on": 6.384909589907966,
+  "hires by the day": 6.860539728187494,
+  "weighs it": 6.384909589907966
  },
  {
   "seed": 15,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 9.74900593563218,
-  "hires by the day": 9.717271254908324
+  "keeps people on": 9.059797156657133,
+  "hires by the day": 8.890030140514403,
+  "weighs it": 9.059797156657133
  },
  {
   "seed": 15,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 1.6180190085890263,
-  "hires by the day": 1.3058549949413105
+  "keeps people on": 2.8682041508093117,
+  "hires by the day": 2.1401174391348428,
+  "weighs it": 2.76299856849641
  },
  {
   "seed": 15,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 8.027533642333283,
-  "hires by the day": 8.19495509246629
+  "keeps people on": 7.886648004225469,
+  "hires by the day": 8.594129575177453,
+  "weighs it": 7.809440463635805
  },
  {
   "seed": 15,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 8.080820870110331,
-  "hires by the day": 7.871975264514927
+  "keeps people on": 8.296922045718617,
+  "hires by the day": 8.432282651705984,
+  "weighs it": 8.296922045718617
  },
  {
   "seed": 15,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 11.141228777762409,
-  "hires by the day": 11.079380607213505
+  "keeps people on": 11.420540138014008,
+  "hires by the day": 11.710348878318802,
+  "weighs it": 11.264917982078474
  },
  {
   "seed": 15,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 2.007733367927167,
-  "hires by the day": 1.8869939178874386
+  "keeps people on": 2.894858607651117,
+  "hires by the day": 2.263151850613573,
+  "weighs it": 2.894858607651117
  },
  {
   "seed": 15,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 7.6241739691840635,
-  "hires by the day": 8.104801170874008
+  "keeps people on": 8.298543098235694,
+  "hires by the day": 8.028418840664049,
+  "weighs it": 8.298543098235694
  },
  {
   "seed": 15,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 8.811094366160773,
-  "hires by the day": 8.40115213912023
+  "keeps people on": 8.958604613106084,
+  "hires by the day": 8.984401611665067,
+  "weighs it": 8.958604613106084
  },
  {
   "seed": 15,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 11.334648167031627,
-  "hires by the day": 11.299221558184263
+  "keeps people on": 11.959695153830765,
+  "hires by the day": 11.250110817217715,
+  "weighs it": 11.959695153830765
  },
  {
   "seed": 15,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 1.3417322292749532,
-  "hires by the day": 1.884525974348576
+  "keeps people on": 2.5054168664613194,
+  "hires by the day": 2.198899086848023,
+  "weighs it": 2.408301172665913
  },
  {
   "seed": 15,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 8.032481216939175,
-  "hires by the day": 8.068766653204785
+  "keeps people on": 7.990802635211678,
+  "hires by the day": 8.63912011469142,
+  "weighs it": 7.785681939602962
  },
  {
   "seed": 15,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 8.252944511023234,
-  "hires by the day": 7.959084983969842
+  "keeps people on": 8.3501418730878,
+  "hires by the day": 8.453625343958622,
+  "weighs it": 8.3501418730878
  },
  {
   "seed": 15,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 11.358984516760477,
-  "hires by the day": 11.480750514481613
+  "keeps people on": 11.597553276671432,
+  "hires by the day": 11.68489498107583,
+  "weighs it": 11.319678089253685
  },
  {
   "seed": 15,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 1.6180190085890263,
-  "hires by the day": 1.3058549949413105
+  "keeps people on": 2.8682041508093117,
+  "hires by the day": 2.1401174391348428,
+  "weighs it": 2.76299856849641
  },
  {
   "seed": 15,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 8.027533642333283,
-  "hires by the day": 8.19495509246629
+  "keeps people on": 7.886648004225469,
+  "hires by the day": 8.594129575177453,
+  "weighs it": 7.809440463635805
  },
  {
   "seed": 15,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 8.080820870110331,
-  "hires by the day": 7.871975264514927
+  "keeps people on": 8.296922045718617,
+  "hires by the day": 8.432282651705984,
+  "weighs it": 8.296922045718617
  },
  {
   "seed": 15,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 11.141228777762409,
-  "hires by the day": 11.079380607213505
+  "keeps people on": 11.420540138014008,
+  "hires by the day": 11.710348878318802,
+  "weighs it": 11.264917982078474
  },
  {
   "seed": 15,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 1.181789753323885,
-  "hires by the day": 1.478341483413431
+  "keeps people on": 2.8974007768332806,
+  "hires by the day": 2.24239484827426,
+  "weighs it": 2.304275154255109
  },
  {
   "seed": 15,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 8.044385516057034,
-  "hires by the day": 8.069093096277912
+  "keeps people on": 7.944037632894609,
+  "hires by the day": 8.277428555913948,
+  "weighs it": 7.899495846123042
  },
  {
   "seed": 15,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 7.951574536350224,
-  "hires by the day": 7.743071499997211
+  "keeps people on": 8.260861532616408,
+  "hires by the day": 8.293144671807113,
+  "weighs it": 8.27803782745306
  },
  {
   "seed": 15,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 11.119912019893725,
-  "hires by the day": 10.2203489765418
+  "keeps people on": 11.289004147233067,
+  "hires by the day": 11.74169471432956,
+  "weighs it": 11.237510569839586
  },
  {
   "seed": 15,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 1.0851697627308794,
-  "hires by the day": 1.5124792662615147
+  "keeps people on": 2.7154787387216888,
+  "hires by the day": 1.7844494457934665,
+  "weighs it": 2.478295711551978
  },
  {
   "seed": 15,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 7.752479625195619,
-  "hires by the day": 7.959327339892739
+  "keeps people on": 7.875060514787174,
+  "hires by the day": 8.497999450050234,
+  "weighs it": 8.775062619208436
  },
  {
   "seed": 15,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 7.841167067471471,
-  "hires by the day": 7.684581090488595
+  "keeps people on": 8.425635990687566,
+  "hires by the day": 8.509303675542432,
+  "weighs it": 8.549942403022058
  },
  {
   "seed": 15,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 11.087379093244808,
-  "hires by the day": 10.145635642081668
+  "keeps people on": 11.103883882815964,
+  "hires by the day": 11.67850362288312,
+  "weighs it": 11.30195193703545
  },
  {
   "seed": 16,
   "costs": "today",
   "farm": "Cleo",
-  "keeps people on": 2.5630223830179513,
-  "hires by the day": 2.109002253401895
+  "keeps people on": 2.9767000444370817,
+  "hires by the day": 2.4766864579554073,
+  "weighs it": 3.0733211257278503
  },
  {
   "seed": 16,
   "costs": "today",
   "farm": "Cyrus",
-  "keeps people on": 5.520005288346591,
-  "hires by the day": 4.627346196386543
+  "keeps people on": 5.010884324223935,
+  "hires by the day": 4.163650680616387,
+  "weighs it": 5.010884324223935
  },
  {
   "seed": 16,
   "costs": "today",
   "farm": "Dora",
-  "keeps people on": 2.5129660936339757,
-  "hires by the day": 2.7227336859705775
+  "keeps people on": 5.35326084106089,
+  "hires by the day": 4.861742300828194,
+  "weighs it": 5.676465655123447
  },
  {
   "seed": 16,
   "costs": "today",
   "farm": "Dean",
-  "keeps people on": 7.914029819055731,
-  "hires by the day": 7.08650440513494
+  "keeps people on": 9.101502018814944,
+  "hires by the day": 7.716054327506781,
+  "weighs it": 9.101502018814944
  },
  {
   "seed": 16,
   "costs": "words free",
   "farm": "Cleo",
-  "keeps people on": 2.691358409517631,
-  "hires by the day": 2.657577510022953
+  "keeps people on": 4.640912648821136,
+  "hires by the day": 4.430536773693466,
+  "weighs it": 4.685629098976302
  },
  {
   "seed": 16,
   "costs": "words free",
   "farm": "Cyrus",
-  "keeps people on": 5.678819519618393,
-  "hires by the day": 5.783132692000032
+  "keeps people on": 7.072144905770883,
+  "hires by the day": 6.33655017022962,
+  "weighs it": 6.807766148381388
  },
  {
   "seed": 16,
   "costs": "words free",
   "farm": "Dora",
-  "keeps people on": 2.6325858921777727,
-  "hires by the day": 3.129368591794365
+  "keeps people on": 6.200582490768089,
+  "hires by the day": 5.391482556731081,
+  "weighs it": 6.4055494079085555
  },
  {
   "seed": 16,
   "costs": "words free",
   "farm": "Dean",
-  "keeps people on": 9.551799433321115,
-  "hires by the day": 9.582553965512147
+  "keeps people on": 10.986369954553439,
+  "hires by the day": 10.138672054287081,
+  "weighs it": 10.591801782147863
  },
  {
   "seed": 16,
   "costs": "words free, led 0.25",
   "farm": "Cleo",
-  "keeps people on": 2.518185742627719,
-  "hires by the day": 2.717917648822722
+  "keeps people on": 4.732430513206485,
+  "hires by the day": 4.518347764576281,
+  "weighs it": 4.732430513206485
  },
  {
   "seed": 16,
   "costs": "words free, led 0.25",
   "farm": "Cyrus",
-  "keeps people on": 6.041876888806834,
-  "hires by the day": 6.003499011198164
+  "keeps people on": 7.074969693507845,
+  "hires by the day": 6.404672019523175,
+  "weighs it": 7.074969693507845
  },
  {
   "seed": 16,
   "costs": "words free, led 0.25",
   "farm": "Dora",
-  "keeps people on": 3.4020645755477825,
-  "hires by the day": 3.049261127083367
+  "keeps people on": 6.414152598302101,
+  "hires by the day": 5.994626479424427,
+  "weighs it": 6.414152598302101
  },
  {
   "seed": 16,
   "costs": "words free, led 0.25",
   "farm": "Dean",
-  "keeps people on": 9.694840382179683,
-  "hires by the day": 9.669249478926295
+  "keeps people on": 10.299161340087911,
+  "hires by the day": 9.296948428161064,
+  "weighs it": 10.299161340087911
  },
  {
   "seed": 16,
   "costs": "words free, led 0.5",
   "farm": "Cleo",
-  "keeps people on": 2.709134103259138,
-  "hires by the day": 2.2638352921841194
+  "keeps people on": 4.933234986712027,
+  "hires by the day": 4.619789956226202,
+  "weighs it": 4.472164858015156
  },
  {
   "seed": 16,
   "costs": "words free, led 0.5",
   "farm": "Cyrus",
-  "keeps people on": 5.839651814283431,
-  "hires by the day": 5.938936594443068
+  "keeps people on": 6.986168609178523,
+  "hires by the day": 6.636069570867492,
+  "weighs it": 6.705570414451341
  },
  {
   "seed": 16,
   "costs": "words free, led 0.5",
   "farm": "Dora",
-  "keeps people on": 2.4195512771070216,
-  "hires by the day": 2.693955409031254
+  "keeps people on": 6.393121367277036,
+  "hires by the day": 5.813183067396021,
+  "weighs it": 6.6373744790465
  },
  {
   "seed": 16,
   "costs": "words free, led 0.5",
   "farm": "Dean",
-  "keeps people on": 10.101450153275724,
-  "hires by the day": 9.743413441396704
+  "keeps people on": 11.092176758366676,
+  "hires by the day": 10.54919095340714,
+  "weighs it": 10.452770592446171
  },
  {
   "seed": 16,
   "costs": "words free, led 0.7",
   "farm": "Cleo",
-  "keeps people on": 2.691358409517631,
-  "hires by the day": 2.657577510022953
+  "keeps people on": 4.640912648821136,
+  "hires by the day": 4.430536773693466,
+  "weighs it": 4.685629098976302
  },
  {
   "seed": 16,
   "costs": "words free, led 0.7",
   "farm": "Cyrus",
-  "keeps people on": 5.678819519618393,
-  "hires by the day": 5.783132692000032
+  "keeps people on": 7.072144905770883,
+  "hires by the day": 6.33655017022962,
+  "weighs it": 6.807766148381388
  },
  {
   "seed": 16,
   "costs": "words free, led 0.7",
   "farm": "Dora",
-  "keeps people on": 2.6325858921777727,
-  "hires by the day": 3.129368591794365
+  "keeps people on": 6.200582490768089,
+  "hires by the day": 5.391482556731081,
+  "weighs it": 6.4055494079085555
  },
  {
   "seed": 16,
   "costs": "words free, led 0.7",
   "farm": "Dean",
-  "keeps people on": 9.551799433321115,
-  "hires by the day": 9.582553965512147
+  "keeps people on": 10.986369954553439,
+  "hires by the day": 10.138672054287081,
+  "weighs it": 10.591801782147863
  },
  {
   "seed": 16,
   "costs": "words free, led 0.85",
   "farm": "Cleo",
-  "keeps people on": 2.6379402523092366,
-  "hires by the day": 2.425691877643043
+  "keeps people on": 4.81171945132006,
+  "hires by the day": 4.467741706186389,
+  "weighs it": 4.625299178494783
  },
  {
   "seed": 16,
   "costs": "words free, led 0.85",
   "farm": "Cyrus",
-  "keeps people on": 5.735577497742164,
-  "hires by the day": 5.857026263700236
+  "keeps people on": 6.870089454184836,
+  "hires by the day": 6.4442963914678755,
+  "weighs it": 6.877764740094353
  },
  {
   "seed": 16,
   "costs": "words free, led 0.85",
   "farm": "Dora",
-  "keeps people on": 2.6004817924057004,
-  "hires by the day": 3.076174434344575
+  "keeps people on": 5.983221543563631,
+  "hires by the day": 5.160930985172722,
+  "weighs it": 5.460767846703956
  },
  {
   "seed": 16,
   "costs": "words free, led 0.85",
   "farm": "Dean",
-  "keeps people on": 9.14718288731047,
-  "hires by the day": 10.003822285039984
+  "keeps people on": 10.851752219110109,
+  "hires by the day": 10.025861466146905,
+  "weighs it": 10.36668672997451
  },
  {
   "seed": 16,
   "costs": "words free, led 1.0",
   "farm": "Cleo",
-  "keeps people on": 2.6863657466266324,
-  "hires by the day": 2.6469457683369115
+  "keeps people on": 4.727477366346755,
+  "hires by the day": 4.692596314781638,
+  "weighs it": 4.457898619118886
  },
  {
   "seed": 16,
   "costs": "words free, led 1.0",
   "farm": "Cyrus",
-  "keeps people on": 5.521793597937062,
-  "hires by the day": 5.8967962282863855
+  "keeps people on": 6.635759233789482,
+  "hires by the day": 6.439951329756284,
+  "weighs it": 6.814281833116383
  },
  {
   "seed": 16,
   "costs": "words free, led 1.0",
   "farm": "Dora",
-  "keeps people on": 3.151417510345708,
-  "hires by the day": 2.9905935642101946
+  "keeps people on": 5.855955317834792,
+  "hires by the day": 5.345878423680808,
+  "weighs it": 6.240242156246082
  },
  {
   "seed": 16,
   "costs": "words free, led 1.0",
   "farm": "Dean",
-  "keeps people on": 9.529577631726497,
-  "hires by the day": 9.828464935875184
- },
- {
-  "seed": 17,
-  "costs": "today",
-  "farm": "Cleo",
-  "keeps people on": 1.8689979744085938,
-  "hires by the day": 1.3305937014253877
- },
- {
-  "seed": 17,
-  "costs": "today",
-  "farm": "Cyrus",
-  "keeps people on": 4.165073862539555,
-  "hires by the day": 3.283460535238215
- },
- {
-  "seed": 17,
-  "costs": "today",
-  "farm": "Dora",
-  "keeps people on": -0.8140192764215936,
-  "hires by the day": -0.17172609020439203
- },
- {
-  "seed": 17,
-  "costs": "today",
-  "farm": "Dean",
-  "keeps people on": 5.149190398297628,
-  "hires by the day": 5.520384557298679
- },
- {
-  "seed": 17,
-  "costs": "words free",
-  "farm": "Cleo",
-  "keeps people on": 3.146768448172724,
-  "hires by the day": 3.281256775645197
- },
- {
-  "seed": 17,
-  "costs": "words free",
-  "farm": "Cyrus",
-  "keeps people on": 5.867037794120236,
-  "hires by the day": 4.767236608675103
- },
- {
-  "seed": 17,
-  "costs": "words free",
-  "farm": "Dora",
-  "keeps people on": -0.47833401298266165,
-  "hires by the day": -0.2978588087714349
- },
- {
-  "seed": 17,
-  "costs": "words free",
-  "farm": "Dean",
-  "keeps people on": 3.9732543946763768,
-  "hires by the day": 5.9720941135719
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.25",
-  "farm": "Cleo",
-  "keeps people on": 3.79828913307266,
-  "hires by the day": 2.5133463172555737
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.25",
-  "farm": "Cyrus",
-  "keeps people on": 5.8443693337466085,
-  "hires by the day": 5.340859353619274
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.25",
-  "farm": "Dora",
-  "keeps people on": -1.299459368054386,
-  "hires by the day": -0.41597509109440756
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.25",
-  "farm": "Dean",
-  "keeps people on": 4.393351454081475,
-  "hires by the day": 5.551347626575644
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.5",
-  "farm": "Cleo",
-  "keeps people on": 3.13463399068955,
-  "hires by the day": 2.639391247333883
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.5",
-  "farm": "Cyrus",
-  "keeps people on": 6.185878384765771,
-  "hires by the day": 5.249870618046917
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.5",
-  "farm": "Dora",
-  "keeps people on": -1.0466375342805467,
-  "hires by the day": -1.2077157153146758
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.5",
-  "farm": "Dean",
-  "keeps people on": 3.7905346543293326,
-  "hires by the day": 6.322033576234236
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.7",
-  "farm": "Cleo",
-  "keeps people on": 3.146768448172724,
-  "hires by the day": 3.281256775645197
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.7",
-  "farm": "Cyrus",
-  "keeps people on": 5.867037794120236,
-  "hires by the day": 4.767236608675103
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.7",
-  "farm": "Dora",
-  "keeps people on": -0.47833401298266165,
-  "hires by the day": -0.2978588087714349
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.7",
-  "farm": "Dean",
-  "keeps people on": 3.9732543946763768,
-  "hires by the day": 5.9720941135719
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.85",
-  "farm": "Cleo",
-  "keeps people on": 3.2984939467179006,
-  "hires by the day": 3.753192990243997
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.85",
-  "farm": "Cyrus",
-  "keeps people on": 5.685518509244746,
-  "hires by the day": 5.333991670067237
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.85",
-  "farm": "Dora",
-  "keeps people on": -0.5103329594724207,
-  "hires by the day": -0.3066331593453167
- },
- {
-  "seed": 17,
-  "costs": "words free, led 0.85",
-  "farm": "Dean",
-  "keeps people on": 3.550484587000587,
-  "hires by the day": 5.678546786100184
- },
- {
-  "seed": 17,
-  "costs": "words free, led 1.0",
-  "farm": "Cleo",
-  "keeps people on": 3.0628699680165217,
-  "hires by the day": 3.713134204072107
- },
- {
-  "seed": 17,
-  "costs": "words free, led 1.0",
-  "farm": "Cyrus",
-  "keeps people on": 5.599364533624391,
-  "hires by the day": 5.332605889602969
- },
- {
-  "seed": 17,
-  "costs": "words free, led 1.0",
-  "farm": "Dora",
-  "keeps people on": -0.5944579913424414,
-  "hires by the day": -0.41968630289832226
- },
- {
-  "seed": 17,
-  "costs": "words free, led 1.0",
-  "farm": "Dean",
-  "keeps people on": 3.8404059651631783,
-  "hires by the day": 5.831145171087945
- },
- {
-  "seed": 18,
-  "costs": "today",
-  "farm": "Cleo",
-  "keeps people on": 2.771550587950779,
-  "hires by the day": 2.557945557297457
- },
- {
-  "seed": 18,
-  "costs": "today",
-  "farm": "Cyrus",
-  "keeps people on": 5.4153819944197785,
-  "hires by the day": 4.798581813476323
- },
- {
-  "seed": 18,
-  "costs": "today",
-  "farm": "Dora",
-  "keeps people on": 2.265620621905057,
-  "hires by the day": 2.660055960987477
- },
- {
-  "seed": 18,
-  "costs": "today",
-  "farm": "Dean",
-  "keeps people on": 5.424437380503934,
-  "hires by the day": 5.214494736087357
- },
- {
-  "seed": 18,
-  "costs": "words free",
-  "farm": "Cleo",
-  "keeps people on": 3.042072373855635,
-  "hires by the day": 2.684815736371806
- },
- {
-  "seed": 18,
-  "costs": "words free",
-  "farm": "Cyrus",
-  "keeps people on": 6.8246761123480395,
-  "hires by the day": 6.160742122578844
- },
- {
-  "seed": 18,
-  "costs": "words free",
-  "farm": "Dora",
-  "keeps people on": 2.6462286033794684,
-  "hires by the day": 3.683695196909915
- },
- {
-  "seed": 18,
-  "costs": "words free",
-  "farm": "Dean",
-  "keeps people on": 5.426790793716287,
-  "hires by the day": 5.625684508680399
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.25",
-  "farm": "Cleo",
-  "keeps people on": 4.4693211021754795,
-  "hires by the day": 2.698741781003605
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.25",
-  "farm": "Cyrus",
-  "keeps people on": 7.608903264609158,
-  "hires by the day": 6.106173744829604
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.25",
-  "farm": "Dora",
-  "keeps people on": 2.7396994278512246,
-  "hires by the day": 3.568662786196677
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.25",
-  "farm": "Dean",
-  "keeps people on": 5.260016916559252,
-  "hires by the day": 5.577534739491237
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.5",
-  "farm": "Cleo",
-  "keeps people on": 4.492763796295806,
-  "hires by the day": 2.7372954401723364
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.5",
-  "farm": "Cyrus",
-  "keeps people on": 7.111161723073342,
-  "hires by the day": 6.196597692299492
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.5",
-  "farm": "Dora",
-  "keeps people on": 2.5325124226133484,
-  "hires by the day": 3.6976774129512395
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.5",
-  "farm": "Dean",
-  "keeps people on": 5.545941956545286,
-  "hires by the day": 5.538945439520187
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.7",
-  "farm": "Cleo",
-  "keeps people on": 3.042072373855635,
-  "hires by the day": 2.684815736371806
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.7",
-  "farm": "Cyrus",
-  "keeps people on": 6.8246761123480395,
-  "hires by the day": 6.160742122578844
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.7",
-  "farm": "Dora",
-  "keeps people on": 2.6462286033794684,
-  "hires by the day": 3.683695196909915
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.7",
-  "farm": "Dean",
-  "keeps people on": 5.426790793716287,
-  "hires by the day": 5.625684508680399
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.85",
-  "farm": "Cleo",
-  "keeps people on": 3.4829400570623577,
-  "hires by the day": 2.740652048368649
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.85",
-  "farm": "Cyrus",
-  "keeps people on": 7.274975989401589,
-  "hires by the day": 6.328654059599626
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.85",
-  "farm": "Dora",
-  "keeps people on": 2.042846197336979,
-  "hires by the day": 3.1877797451569254
- },
- {
-  "seed": 18,
-  "costs": "words free, led 0.85",
-  "farm": "Dean",
-  "keeps people on": 3.9030160169802905,
-  "hires by the day": 5.487022245169404
- },
- {
-  "seed": 18,
-  "costs": "words free, led 1.0",
-  "farm": "Cleo",
-  "keeps people on": 3.450019279315025,
-  "hires by the day": 2.7096550800367467
- },
- {
-  "seed": 18,
-  "costs": "words free, led 1.0",
-  "farm": "Cyrus",
-  "keeps people on": 7.132576519546231,
-  "hires by the day": 6.59057468404004
- },
- {
-  "seed": 18,
-  "costs": "words free, led 1.0",
-  "farm": "Dora",
-  "keeps people on": 2.1529156371910494,
-  "hires by the day": 3.0517962817320057
- },
- {
-  "seed": 18,
-  "costs": "words free, led 1.0",
-  "farm": "Dean",
-  "keeps people on": 3.8481726341920663,
-  "hires by the day": 5.486704137897777
- },
- {
-  "seed": 19,
-  "costs": "today",
-  "farm": "Cleo",
-  "keeps people on": 0.4567969349494563,
-  "hires by the day": 0.6058233192158647
- },
- {
-  "seed": 19,
-  "costs": "today",
-  "farm": "Cyrus",
-  "keeps people on": 6.429672276017473,
-  "hires by the day": 5.975523531489539
- },
- {
-  "seed": 19,
-  "costs": "today",
-  "farm": "Dora",
-  "keeps people on": 1.421120567472422,
-  "hires by the day": 1.5529134870064207
- },
- {
-  "seed": 19,
-  "costs": "today",
-  "farm": "Dean",
-  "keeps people on": 1.0725054360163435,
-  "hires by the day": 2.207486223716787
- },
- {
-  "seed": 19,
-  "costs": "words free",
-  "farm": "Cleo",
-  "keeps people on": 0.7110970610654619,
-  "hires by the day": 0.4235587116275375
- },
- {
-  "seed": 19,
-  "costs": "words free",
-  "farm": "Cyrus",
-  "keeps people on": 7.878930335672014,
-  "hires by the day": 8.093015497867938
- },
- {
-  "seed": 19,
-  "costs": "words free",
-  "farm": "Dora",
-  "keeps people on": 0.292362183255703,
-  "hires by the day": 1.1694453581191233
- },
- {
-  "seed": 19,
-  "costs": "words free",
-  "farm": "Dean",
-  "keeps people on": 2.147001995834333,
-  "hires by the day": 0.8178072318967496
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.25",
-  "farm": "Cleo",
-  "keeps people on": 0.39673065564668863,
-  "hires by the day": 1.1303151060998038
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.25",
-  "farm": "Cyrus",
-  "keeps people on": 8.327402328540506,
-  "hires by the day": 8.371544063801586
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.25",
-  "farm": "Dora",
-  "keeps people on": 0.6857367126743831,
-  "hires by the day": 1.1071234807191197
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.25",
-  "farm": "Dean",
-  "keeps people on": 1.900288476368105,
-  "hires by the day": 1.9660813934724042
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.5",
-  "farm": "Cleo",
-  "keeps people on": 0.5874899178342271,
-  "hires by the day": 0.7245425402165893
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.5",
-  "farm": "Cyrus",
-  "keeps people on": 8.062176498452933,
-  "hires by the day": 7.918487111127982
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.5",
-  "farm": "Dora",
-  "keeps people on": 0.5054464135124151,
-  "hires by the day": 1.0961181709029448
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.5",
-  "farm": "Dean",
-  "keeps people on": 2.1629742207089566,
-  "hires by the day": 2.1176963848163433
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.7",
-  "farm": "Cleo",
-  "keeps people on": 0.7110970610654619,
-  "hires by the day": 0.4235587116275375
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.7",
-  "farm": "Cyrus",
-  "keeps people on": 7.878930335672014,
-  "hires by the day": 8.093015497867938
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.7",
-  "farm": "Dora",
-  "keeps people on": 0.292362183255703,
-  "hires by the day": 1.1694453581191233
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.7",
-  "farm": "Dean",
-  "keeps people on": 2.147001995834333,
-  "hires by the day": 0.8178072318967496
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.85",
-  "farm": "Cleo",
-  "keeps people on": 0.5737427492938533,
-  "hires by the day": 0.665951444593605
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.85",
-  "farm": "Cyrus",
-  "keeps people on": 8.106717984691903,
-  "hires by the day": 7.999096320335369
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.85",
-  "farm": "Dora",
-  "keeps people on": 0.2741256972388594,
-  "hires by the day": 1.1550904138983058
- },
- {
-  "seed": 19,
-  "costs": "words free, led 0.85",
-  "farm": "Dean",
-  "keeps people on": 1.3672403207057373,
-  "hires by the day": 1.7074240090482882
- },
- {
-  "seed": 19,
-  "costs": "words free, led 1.0",
-  "farm": "Cleo",
-  "keeps people on": 0.431016274464011,
-  "hires by the day": 0.6656387772651275
- },
- {
-  "seed": 19,
-  "costs": "words free, led 1.0",
-  "farm": "Cyrus",
-  "keeps people on": 7.339610377430872,
-  "hires by the day": 7.990832381169357
- },
- {
-  "seed": 19,
-  "costs": "words free, led 1.0",
-  "farm": "Dora",
-  "keeps people on": 0.358780521706186,
-  "hires by the day": 1.1732422901461703
- },
- {
-  "seed": 19,
-  "costs": "words free, led 1.0",
-  "farm": "Dean",
-  "keeps people on": 1.1783434690303038,
-  "hires by the day": 1.856095499012646
- },
- {
-  "seed": 20,
-  "costs": "today",
-  "farm": "Cleo",
-  "keeps people on": 3.7862009172887316,
-  "hires by the day": 3.058487138929751
- },
- {
-  "seed": 20,
-  "costs": "today",
-  "farm": "Cyrus",
-  "keeps people on": 5.945245714678183,
-  "hires by the day": 4.412616775623856
- },
- {
-  "seed": 20,
-  "costs": "today",
-  "farm": "Dora",
-  "keeps people on": 1.7739772627111186,
-  "hires by the day": 1.8544079342066628
- },
- {
-  "seed": 20,
-  "costs": "today",
-  "farm": "Dean",
-  "keeps people on": 4.899256403039835,
-  "hires by the day": 4.957276372164201
- },
- {
-  "seed": 20,
-  "costs": "words free",
-  "farm": "Cleo",
-  "keeps people on": 4.7243338481543855,
-  "hires by the day": 4.177317873028842
- },
- {
-  "seed": 20,
-  "costs": "words free",
-  "farm": "Cyrus",
-  "keeps people on": 6.720621040506786,
-  "hires by the day": 6.470297548424656
- },
- {
-  "seed": 20,
-  "costs": "words free",
-  "farm": "Dora",
-  "keeps people on": 3.009579930938568,
-  "hires by the day": 2.266601658945227
- },
- {
-  "seed": 20,
-  "costs": "words free",
-  "farm": "Dean",
-  "keeps people on": 4.929218364901023,
-  "hires by the day": 5.4562824254624855
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.25",
-  "farm": "Cleo",
-  "keeps people on": 5.400688508644241,
-  "hires by the day": 4.686706498319368
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.25",
-  "farm": "Cyrus",
-  "keeps people on": 6.519121536342624,
-  "hires by the day": 5.475765657873678
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.25",
-  "farm": "Dora",
-  "keeps people on": 2.450894947774463,
-  "hires by the day": 1.9897225391395201
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.25",
-  "farm": "Dean",
-  "keeps people on": 5.823532024867712,
-  "hires by the day": 5.51478955060258
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.5",
-  "farm": "Cleo",
-  "keeps people on": 5.054592926799373,
-  "hires by the day": 4.367096120209278
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.5",
-  "farm": "Cyrus",
-  "keeps people on": 6.712179231980369,
-  "hires by the day": 6.459273544563211
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.5",
-  "farm": "Dora",
-  "keeps people on": 2.5637146124458394,
-  "hires by the day": 1.9421630904509268
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.5",
-  "farm": "Dean",
-  "keeps people on": 4.565512864515388,
-  "hires by the day": 5.342304642302757
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.7",
-  "farm": "Cleo",
-  "keeps people on": 4.7243338481543855,
-  "hires by the day": 4.177317873028842
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.7",
-  "farm": "Cyrus",
-  "keeps people on": 6.720621040506786,
-  "hires by the day": 6.470297548424656
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.7",
-  "farm": "Dora",
-  "keeps people on": 3.009579930938568,
-  "hires by the day": 2.266601658945227
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.7",
-  "farm": "Dean",
-  "keeps people on": 4.929218364901023,
-  "hires by the day": 5.4562824254624855
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.85",
-  "farm": "Cleo",
-  "keeps people on": 4.995387750008543,
-  "hires by the day": 4.287274588675804
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.85",
-  "farm": "Cyrus",
-  "keeps people on": 6.680870017556386,
-  "hires by the day": 6.360230582576835
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.85",
-  "farm": "Dora",
-  "keeps people on": 3.2390919514922083,
-  "hires by the day": 2.2170986805599404
- },
- {
-  "seed": 20,
-  "costs": "words free, led 0.85",
-  "farm": "Dean",
-  "keeps people on": 3.817947786597104,
-  "hires by the day": 5.26460153039481
- },
- {
-  "seed": 20,
-  "costs": "words free, led 1.0",
-  "farm": "Cleo",
-  "keeps people on": 4.900572212404157,
-  "hires by the day": 4.405818642272103
- },
- {
-  "seed": 20,
-  "costs": "words free, led 1.0",
-  "farm": "Cyrus",
-  "keeps people on": 6.387931838254943,
-  "hires by the day": 6.60981893433096
- },
- {
-  "seed": 20,
-  "costs": "words free, led 1.0",
-  "farm": "Dora",
-  "keeps people on": 2.104725953779372,
-  "hires by the day": 2.269811635771923
- },
- {
-  "seed": 20,
-  "costs": "words free, led 1.0",
-  "farm": "Dean",
-  "keeps people on": 5.284038242461286,
-  "hires by the day": 5.017263806427944
+  "keeps people on": 11.052401273173002,
+  "hires by the day": 10.066820654611071,
+  "weighs it": 10.638556909297106
  }
 ]

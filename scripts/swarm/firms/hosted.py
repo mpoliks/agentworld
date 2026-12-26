@@ -224,14 +224,19 @@ class Asker:
             return None, (float(after) if after.isdigit() else 0), f"HTTP {e.code}: {said[:200]}"
         except (OSError, HTTPException, ValueError) as e:
             return None, 0, type(e).__name__  # it may have been charged, so it stays counted
-        cost = (got.get("usage") or {}).get("cost")
-        if cost is not None:
+        if not isinstance(got, dict):
+            return None, 0, "the reply has no form"
+        usage = got.get("usage") if isinstance(got.get("usage"), dict) else {}
+        read, wrote, cost = (usage.get(k) for k in ("prompt_tokens", "completion_tokens", "cost"))
+        if cost is not None:  # if it is not said, the worst case stays counted: a run may stop early, and never spends more than it was allowed
             self.ledger.settle(call, cost)
-        choice = (got.get("choices") or [{}])[0]
+        choice = next(iter(got.get("choices") or ()), None) or {}
         if got.get("error") or choice.get("error") or choice.get("finish_reason") in (None, "error"):
             return None, 0, f"error in reply: {str(got.get('error') or choice)[:200]}"
         if got.get("provider") != self.host.provider:
             raise Refused(f"{self.name}: answered by {got.get('provider')}, not {self.host.provider}")
+        if not isinstance(read, int) or not isinstance(wrote, int) or not isinstance(choice.get("message"), dict):
+            return None, 0, "the reply lacks its text or its count"
         return got, 0, None
 
     def __call__(self, payload):

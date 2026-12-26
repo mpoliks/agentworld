@@ -7,8 +7,8 @@ Forty days that people lived come first, played by scripts. On the next morning 
 empty notebook and a tank of fuel. Each is asked twice a day, a few at a time: those see the same moment, and what they do
 is done in turn. What a turn burns is what the model really read and wrote. Who cannot pay is not asked. Governors go by rule.
 
-The world is the small one (pair.py), or with --world eight the first one, with eight nations and open ground. After five days
-a run of the small one is looked at, and goes no further if it is broken (trouble).
+The world is the small one (pair.py), or with --world eight the first one, with eight nations and open ground. After five
+days and after ten a run of the small one is looked at, and goes no further if it is broken (trouble).
 
 Every reply is kept, so a run that stops goes on from there when it is started again, without asking anything twice. If nobody
 answers a question, the run pauses before anything of that moment is done: a silence is a fault of the line and not a decision.
@@ -37,8 +37,8 @@ MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answ
 }
 TURNS, WIDE = 2, {"eight": 12, "pair": 3}  # looks a day, and how many are asked at the same moment
 REPLY, SHORTEST = 6000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
-LOOKED = 5  # days after which a run is looked at
-UNREAD, REFUSED, PRIVATE, FED, GONE = 0.1, 0.25, 5, 0.75, 0.25  # it stops there if more answers cannot be read; more acts are refused; there are fewer private deals in contracts; people had less of what they need; or more agents are not asked
+LOOKED = (5, 10)  # days after which a run is looked at. The second is when a tank that nobody ever filled runs dry
+UNREAD, REFUSED, FED, GONE, DRY = 0.1, 0.25, 0.75, 0.25, 3  # it stops there if more answers cannot be read; more acts are refused; people had less of what they need; or more agents are not asked, or have fuel for fewer days and never took any
 LETTERS = 3.7  # to a token, about: only to say beforehand whether somebody can pay for a turn
 
 
@@ -91,7 +91,7 @@ class Live:
         self.askers, self.keep, self.world = askers, keep, world
         self.words = words or {"eight": "lived", "pair": "lived known"}[world]
         self.w = w = copy.deepcopy(inherited(seed) if world == "eight" else pair.inherited(seed))
-        w.costs, w.dear = (COSTS if world == "eight" else pair.COSTS)[costs], dear
+        w.costs, w.dear = (COSTS if world == "eight" else pair.PLAYED)[costs], dear
         w.take_over()
         if world == "eight":
             w.open_ground()
@@ -197,30 +197,29 @@ class Live:
                 self.news.pop(r["by"], None)
 
     def trouble(self):
-        """Why a run should go no further, after its first days. Fixed before any model has played. An answer that came too late is no refusal."""
+        """Why a run should go no further, after its first days. Fixed before any model has played. An answer that came too late is no refusal.
+        Only what a model cannot do ends a run, and never what it chooses: that nobody lends, or sells, is something to find out."""
         w, came = self.w, [c for r in self.record for c in r["came"]]
         rows = [d for d in w.days if d["day"] >= self.since]
-        deals = [r for r in w.log if r["kind"] == "deal" and r["day"] >= self.since and r["layer"] in ("credit", "paper") and not any("governor" in x for x in (r["by"], r["taker"]))]
+        filled = {r["seat"] for r in self.record for a in r["acts"] or () if a.get("do") == "fuel"}
+        blind = [n for n, s in w.seats.items() if s.need and n not in filled and w.tank(n) < DRY * s.mind.last]
         need = [(d["ate"][n], s.need) for d in rows[-3:] for n, s in w.seats.items() if s.need and n in d["ate"]]
         out = []
         if (x := mean(r["acts"] is None for r in self.record) if self.record else 1.0) > UNREAD:
             out.append(f"{x:.0%} of all answers cannot be read")
         if came and (x := mean(": refused" in c for c in came)) > REFUSED:
             out.append(f"{x:.0%} of what they do is refused")
-        if len(deals) < PRIVATE:
-            out.append(f"{len(deals)} deals in contracts with nobody from a government in them, and it takes {PRIVATE}")
         if (x := sum(a for a, _ in need) / sum(b for _, b in need)) < FED:
             out.append(f"people eat {x:.0%} of what they need")
-        if (x := rows[-1]["agents not asked"] / len(w.seats)) > GONE:
-            out.append(f"{x:.0%} of the agents are not asked")
-        if not any(d.get("grain sold", 0) for d in rows[-3:]):
-            out.append("nobody sells grain")
+        if (x := (rows[-1]["agents not asked"] + len(blind)) / len(w.seats)) > GONE:
+            out.append(f"{x:.0%} of the agents are not asked, or let their tank run dry")
         return out
 
     def result(self):
         """By the same measures as scripted players (pair.score), once there is a day to read."""
         ready = self.world == "pair" and self.w.day > self.since + pair.SETTLE
-        return {"score": pair.score(self.w, self.since, self.start) if ready else None}
+        deals = [r for r in self.w.log if r["kind"] == "deal" and r["day"] >= self.since and r["layer"] in ("credit", "paper") and not any("governor" in x for x in (r["by"], r["taker"]))]
+        return {"score": pair.score(self.w, self.since, self.start) if ready else None, "private deals": len(deals), "of them new promises": sum(bool(r["made"]) for r in deals)}
 
     def report(self):
         """What a day came to, and what was done by whom."""
@@ -243,14 +242,14 @@ def main():
     parser.add_argument("--world", choices=list(WIDE), default="pair")
     parser.add_argument("--days", type=int, default=pair.LENGTH)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--costs", choices=[*pair.COSTS, *COSTS], default="words free")
+    parser.add_argument("--costs", choices=[*pair.PLAYED, *COSTS], default="words free")
     parser.add_argument("--dear", type=float, default=1.0, help="what thinking burns, in what it burns otherwise")
     parser.add_argument("--name", default="trial")
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
-    if a.costs not in (COSTS if a.world == "eight" else pair.COSTS):
+    if a.costs not in (COSTS if a.world == "eight" else pair.PLAYED):
         raise SystemExit(f"The world {a.world} has no costs called {a.costs}")
     if not a.dry and not (a.spend_approved and a.cap):
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
@@ -268,8 +267,13 @@ def main():
             low, high = ((size * k * h.price_in + out * h.price_out) * turns / 1e6 for k, out in ((1, 1200), (2, 3000)))
             print(f"{name}: {turns:.0f} turns of about {size:.0f} tokens read, ${low:.2f} to ${high:.2f}")
         return
-    out = OUT / a.name
-    out.mkdir(parents=True, exist_ok=True)
+    with hosted.alone(OUT / a.name):  # two runs in one folder would spoil each other's record, and could each spend up to the cap
+        run(a, OUT / a.name)
+
+
+def run(a, out):
+    from scripts.swarm.native import model_screen
+
     keep = out / "turns.jsonl"
     for f in (keep, keep.with_name("offers.jsonl")):
         f.write_text("")  # they are written again from the replies that were kept
@@ -286,8 +290,8 @@ def main():
             print(f"stopped on day {live.w.day}: {e}. Start it again to go on from here", flush=True)
             break
         print(json.dumps(live.report()) + f" ${ledger.total():.3f}", flush=True)
-        if a.world == "pair" and i + 1 == LOOKED and (trouble := live.trouble()):
-            print(f"stopped after {LOOKED} days: " + "; ".join(trouble), flush=True)
+        if a.world == "pair" and i + 1 in LOOKED and (trouble := live.trouble()):
+            print(f"stopped after {i + 1} days: " + "; ".join(trouble), flush=True)
             break
     (out / "world.json").write_text(json.dumps(live.result() | {"complete": not trouble and live.w.day == live.since + a.days == live.since + pair.LENGTH, "seed": a.seed, "costs": a.costs, "dear": a.dear, "world": a.world, "models": a.models, "trouble": trouble, "looks": live.slots, "since": live.since, "start": live.start, "end": {n: live.w.net(n) for n in live.w.seats}, "days": live.w.days, "jobs": [r for r in live.w.jobs if r["day"] >= live.since], "log": [r for r in live.w.log if r["day"] >= live.since]}, default=str))
     print("RUN DONE", flush=True)

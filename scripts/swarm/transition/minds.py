@@ -134,7 +134,7 @@ class Minds:
         from scripts.swarm.transition.world import Terms
 
         s = self.seats[who]
-        old, left = s.mind, 0.0 if s.kind == "firm" else s.mind.fuel  # what is in the tank stays there
+        old, owed, left = s.mind, s.mind.lent, 0.0 if s.kind == "firm" else s.mind.fuel  # what is in the tank stays there
         fuel = max(0.0, min(TANK - left, s.grain / 2))
         if old.owes in self.open:
             c = self.open[old.owes]
@@ -146,6 +146,7 @@ class Minds:
         if s.kind != "firm" and s.mind.fuel < 4 * LOOK * self.thinks_at(who):  # people who have nothing need an agent the most
             s.mind.lent = 4 * LOOK * self.thinks_at(who) - s.mind.fuel
             s.mind.fuel += s.mind.lent
+        s.mind.lent += owed  # it is the household's debt, and does not go with the agent
         if of:
             m = self.seats[of]
             s.mind.model = m.mind.model
