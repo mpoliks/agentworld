@@ -572,7 +572,15 @@ Kimi misses by one answer. We keep to the rule all the same: it was written down
 - **Haiku was never heard.** Its provider's content filter stopped every one of the 42 questions, and nothing came back. We do not know why and did not try to get around it. This says nothing about how well it would have done.
 - **The commonest mistake is still which way a deal goes,** and most of all in selling a share in one's own field: GLM, MiniMax, INTELLECT-4 and GPT-6 Luna offered coin for it at least once. A run with one of them would have shown finance the wrong way round.
 
-So the first runs are of Mistral 5 Flash alone, and a finding would be about that model. Before anything is said about agents, a second model has to be found that can do these things too.
+**These verdicts are in doubt, and nothing is run on them.** Able models that fail in the same way speak against the test. [Every answer as it was written](../../outputs/transition/quiz_answers.json) says the same:
+
+- Of the 38 wrong answers in the new form, 22 become right in every respect if `you_pay` and `you_get` change places. INTELLECT-4 would have 42 of 42. In most of the 22, what the model writes for itself describes the deal the right way round.
+- The form invites it. Offers are listed as what *you* pay if you *take* them, and most of these errands say what the taker pays. But whoever *makes* an offer has to fill in `you_pay` for the maker.
+- It may be our own doing. GLM and Kimi sold no share and no new contract backwards in the first form (12 answers), and GLM did so twice in the second (12). The other models never saw the first form.
+- A model gets one look. In a run it is told what its offer says, and can withdraw it, if nobody was faster.
+- Three tries at each errand are few. If each answer is right with a chance of 93%, a model fails one sitting in four.
+
+So this shows neither that the others cannot play nor that Mistral 5 Flash alone can. A third review comes before any further sitting or run.
 
 ### What would be run, and when it stops
 
