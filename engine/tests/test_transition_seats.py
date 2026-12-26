@@ -125,6 +125,16 @@ def test_a_whole_run_against_a_fake_service(tmp_path, ada, by):
     assert said["cost"] == pytest.approx(0.0008)
 
 
+def test_the_closer_look_tells_a_steady_push_from_none():
+    def reply(n):
+        return json.dumps({"acts": [{"do": "take"}] * n})
+
+    rows = [{"model": "m", "seed": 1, "seat": s, "way": way, "does": ["lends"], "reply": reply(5 if way == "other prices" else 1 + i % 2)} for s in "abcdef" for way in wording.WAYS for i in range(4)]
+    got = {(x["what"], x["way"]): x for x in wording.closer(rows, 300)}
+    assert got["deals tried", "other prices"]["moves"] == 3.5 and got["deals tried", "other prices"]["by chance"] < 0.01
+    assert got["deals tried", "other words"]["moves"] == 0 and got["lends", "other prices"]["by chance"] == 1
+
+
 def test_it_stops_paying_for_silence(tmp_path, ada):
     host = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
     empty = {"id": "x", "model": "some/model", "provider": "Some", "choices": [{"finish_reason": "length", "message": {"content": ""}}], "usage": {"completion_tokens": 3000, "prompt_tokens": 5, "cost": 0.0001}}

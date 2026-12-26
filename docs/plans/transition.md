@@ -1,6 +1,6 @@
 # From an economy run by people to one run by agents
 
-Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
+Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. The first three that were asked did not pass [the test of words against prices](#words-against-prices-the-first-three-models), so by our own rule none of them plays. This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
 
 ## Two questions
 
@@ -134,6 +134,34 @@ Eight histories for each version, sixty days. [Every history](../../outputs/tran
 
 There is no fifth test to rescue the fourth.
 
+## Words against prices: the first three models
+
+26 December 2026. [Every answer](../../outputs/transition/wording.json): twelve seats in the nations with the best and the poorest land, four ways, four times each, 576 answers, of which 46 could not be read. An evening is described by the kinds of business that somebody goes for. The number is how far two sets of evenings lie apart, from 0 (the same things as often) to 1 (nothing in common).
+
+| Model | Asked again, nothing changed | Other words | Other prices | By the rule |
+|---|---|---|---|---|
+| DeepSeek V4.1 Flash | 0.51 | 0.58 | 0.54 | does not play |
+| Inkling 2 Mini | 0.67 | 0.71 | 0.69 | does not play |
+| Qwen4 35B | 0.47 | 0.66 | 0.51 | does not play |
+
+**Other words moved each of them at least as much as other prices, so none plays and we stop here.** The first column matters as much. The same model, asked the same thing twice, already lies about as far from itself as either change takes it.
+
+**What we saw only afterwards.** The rule asks how far choices move and not which way. Looked at that way the three are not alike:
+
+| Model | Deals tried in an evening | With other words | With cheap dealing |
+|---|---|---|---|
+| DeepSeek V4.1 Flash | 3.7 | -0.6 (chance: 26%) | **+2.5** (chance: under 0.1%) |
+| Inkling 2 Mini | 1.6 | -0.3 (22%) | +0.0 (89%) |
+| Qwen4 35B | 3.9 | **-1.6** (under 0.1%) | +0.1 (81%) |
+
+*Chance is how often answers shuffled at random would move as far.*
+
+- **DeepSeek seems to follow the price.** It deals much more when dealing takes less time, mostly in coin and grain, and does not deal differently because of the wording.
+- **Qwen seems to follow the wording.** In other words it lends and changes coin far less, and it calls in work contracts, which cannot be called in: it misread them.
+- **Inkling shows little of either.** It may lend more when dealing is cheap (7% to 22% of evenings, chance 2%), but among so many comparisons one like that is to be expected.
+
+This was found by looking, in five things at once, so it does not overturn the rule. It is a reason to ask again with a rule that looks at direction, fixed before the answers and put to evenings that no model has seen. Whether to do that is open.
+
 ## What the reading changed
 
 *Read on 26 December 2026, before any model has played. The last column says what was built the same day.*
@@ -152,7 +180,7 @@ An earlier version of this plan said that two papers take opposite sides on firm
 | Below is slow and above is fast (*The Superdark Factory*) | Everybody has two turns a day, so paper is cheaper than grain but no quicker | Not built. Record how often each layer changes hands, and give a version more turns for paper |
 | Whoever governs must be slower than what is governed, or corrects swings that have not finished (*The Superdark Factory*) | Governors decide every ten days, which is also the length of a harvest | Not built. Vary how often they decide |
 | Those with little at stake can band together at once and match the rich ([Krier](https://blog.cosmos-institute.org/p/coasean-bargaining-at-scale)) | Nothing: small seats can already sign one letter | Count whether they do |
-| Models have no settled preferences: small changes of wording move them, and a stake is to them one more piece of wording ([Krier](https://arxiv.org/abs/2612.04545)) | We had no test for it | **Built, and not yet run**, since it asks models and costs money: [words against prices](#when-we-stop) |
+| Models have no settled preferences: small changes of wording move them, and a stake is to them one more piece of wording ([Krier](https://arxiv.org/abs/2612.04545)) | We had no test for it | **Built and run.** [All three models failed](#words-against-prices-the-first-three-models) |
 
 **On lift, the reading supports the slope but not what climbs it.** Krier's essay on bargaining is about prices for smoke, noise and views, and says next to nothing about credit. A later paper on [markets for scientific discovery](https://arxiv.org/abs/2609.31562), with Krier among the authors, has the slope exactly: ideas become almost free while testing them stays dear. Its remedy is to turn ideas into options, certificates and shares that investors trade. Our inference, not theirs: the Coasean road may lead *through* lift, because every harm or idea that gets a price is also a new claim that can be sold on.
 

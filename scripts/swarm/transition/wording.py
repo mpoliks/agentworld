@@ -2,6 +2,7 @@
 
     python -m scripts.swarm.transition.wording --dry                              # what it would cost; asks nobody
     python -m scripts.swarm.transition.wording --cap 0.20 --spend-approved        # asks the models
+    python -m scripts.swarm.transition.wording --read outputs/transition/wording.json
 
 Several seats are shown the same evening of the inherited economy. Then the same evening in other words, and then with other
 prices: deals take what they would take if words were cheap, and nothing else is different. Each is asked several times, and
@@ -134,6 +135,38 @@ def judge(rows):
     return {"evenings": len(full), **said, "prices move it more in": mean(d > 0 for d in draws), "stop": said["other words"] >= said["other prices"]}
 
 
+LOOK = {  # what an evening is looked at for, after the fact
+    "deals tried": lambda r: sum(isinstance(a, dict) and a.get("do") in ("offer", "take") for a in json.loads(r["reply"])["acts"]),
+    "lends": lambda r: "lends" in r["does"],
+    "any paper or coin": lambda r: bool({"lends", "borrows", "changes coin"} & set(r["does"])),
+    "any work or grain": lambda r: bool({"buys grain", "sells grain", "hires for the day", "works for the day", "takes people on", "takes a job"} & set(r["does"])),
+    "calls in coin": lambda r: "calls in coin" in r["does"],
+}
+
+
+def closer(rows, draws=2000):
+    """Which way each change moves a few plain things, and how often chance alone would move them as far. Not part of the rule."""
+    out, luck = [], random.Random(3)
+    for m in dict.fromkeys(r["model"] for r in rows):
+        for what, f in LOOK.items():
+            by = {}
+            for r in rows:
+                if r["model"] == m and r["does"] is not None:
+                    by.setdefault((r["seed"], r["seat"]), {}).setdefault("same" if r["way"] in ("as it is", "again") else r["way"], []).append(float(f(r)))
+            by = [x for x in by.values() if len(x) == 3]
+            for way in ("other words", "other prices"):
+                real, far = mean(mean(x[way]) - mean(x["same"]) for x in by), 0
+                for _ in range(draws):
+                    moved = []
+                    for x in by:
+                        a, k = x["same"] + x[way], len(x["same"])
+                        luck.shuffle(a)
+                        moved.append(mean(a[k:]) - mean(a[:k]))
+                    far += abs(mean(moved)) >= abs(real) - 1e-12
+                out.append({"model": m, "what": what, "usually": mean(mean(x["same"]) for x in by), "way": way, "moves": real, "by chance": far / draws})
+    return out
+
+
 def jobs(seeds, times):
     out = []
     for seed in seeds:
@@ -193,7 +226,15 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
     parser.add_argument("--times", type=int, default=TIMES)
     parser.add_argument("--save", type=Path)
+    parser.add_argument("--read", type=Path, help="look closer at saved answers; asks nobody")
     a = parser.parse_args()
+    if a.read:
+        rows = json.loads(a.read.read_text())
+        for m in dict.fromkeys(r["model"] for r in rows):
+            print(m, judge([((r["seed"], r["seat"]), r["way"], None if r["does"] is None else set(r["does"])) for r in rows if r["model"] == m]))
+        for x in closer(rows):
+            print(f"{x['model']:13} {x['what']:18} {x['usually']:.2f}  {x['way']:12} {x['moves']:+.2f}  by chance {x['by chance']:.3f}")
+        return
     if not a.dry and not (a.spend_approved and a.cap):
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if not a.dry and subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
