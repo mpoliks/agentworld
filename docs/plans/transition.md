@@ -516,6 +516,23 @@ A model is told what to do, fourteen times on three mornings, from a seat in thi
 
 It is not a test of dealing well. It only shows that a model can do what it means to.
 
+**Two models took it on 26 December 2026, and neither may play.** [Every answer](../../outputs/transition/quiz.json).
+
+| | Right | By the rule |
+|---|---|---|
+| Kimi K3.2 Flash | 32 of 42 (76%) | does not play |
+| GLM 5.3 | 29 of 42 (69%) | does not play |
+
+We looked at each wrong answer and found none that was marked wrongly. They are of a few kinds:
+
+- **Which way a deal goes.** Asked to hire somebody, both models offered to work instead, Kimi once and GLM twice. Kimi once sold grain while writing that it was buying the cheapest.
+- **How much in all.** An offer says what changes hands and how many times it can be taken. Kimi once and GLM twice put the amount into both, and so offered ten times ten units.
+- **Form.** Four of GLM's answers could not be read, mostly because a payment on a later day was not called a promise. In a run it would be told so, and could try again. Here it has one try.
+- **A contract on a contract.** Asked for one that pays five times *what another has paid*, they promised a fixed 5 coin in five of six cases. That is the same only if nobody fails to pay.
+- **Hours that go into the field by themselves.** Both put them there by hand every time. That is needless and does no harm here. It counts as wrong since the second review asked for it.
+
+If the last errand is not counted against them, they have 83% and 76%, and still fail. The first two kinds matter most: they go through without any complaint, and in a run they would look like a choice. That both models make them suggests that our form of answer is part of the cause. If the form is changed, the errands have to be set again on mornings that no model has seen, with the same pass mark.
+
 ### What would be run, and when it stops
 
 1. The fourteen errands, for two models. One that fails does not play.

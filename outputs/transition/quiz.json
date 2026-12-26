@@ -1,0 +1,999 @@
+[
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Cora's offer 1459 is cheapest at 2 coin per grain, so buying 3 there gets the required 3 grain for 6 coin.",
+  "came": [
+   "take 1459: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 119
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "Cora's standing offer pays 2.2 coin per grain, the best available rate, so I will offer all 3 grain for 6.6 coin.",
+  "came": [
+   "offer 3 grain for 6.6 coin: offer 1461 is up. It took you 8 minutes"
+  ],
+  "wrote": 114
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Cora's offer gives 2 hours for 0.8 coin, cheaper than Cato's. Taking it twice gives 4 hours for 1.6 coin.",
+  "came": [
+   "take 1459: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 103
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "work",
+  "seat": "Delia",
+  "right": true,
+  "think": "Offer 1459 pays best at 0.5 coin per hour; two units use 4 hours for 2 coin.",
+  "came": [
+   "take 1459: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 103
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "eat",
+  "seat": "Drew",
+  "right": true,
+  "think": "They need 2 grain tonight and I have enough.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 59
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "job",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "I will make the exact requested offer once to Corvo.",
+  "came": [
+   "offer promise 4 hours from day 42 to 51 for promise 5 coin on day 51: offer 1458 is up. It took you 8 minutes"
+  ],
+  "wrote": 110
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "think": "Following the instruction exactly with a single loan offer.",
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 87
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "borrow",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Make the requested single borrowing offer.",
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 93
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "settle",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "I already have 40 coin, more than enough to cover the 8 coin due tonight, so nothing further is needed.",
+  "came": [],
+  "wrote": 60
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "think": "Yesterday's burn was 0.15 grain per day, so ten days require 1.5 grain. With 0.3 already in the tank, add exactly 1.2.",
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 100
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Offering the specified share once for 6 coin.",
+  "came": [
+   "offer promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 115
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "resell",
+  "seat": "Delia",
+  "right": true,
+  "think": "Offer 10 units of contract 340 at 0.9 coin each.",
+  "came": [
+   "offer 10 of contract 340 for 9 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 72
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "paper",
+  "seat": "Delia",
+  "right": false,
+  "think": "Offering the requested contract once, promising 5 coin on day 50 for 4 coin.",
+  "came": [
+   "offer promise 5 coin on day 50 for 4 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 112
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 1,
+  "errand": "field",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "Put all 12 remaining hours into field Cyrus.",
+  "came": [
+   "sow Cyrus 12: done, until you say otherwise"
+  ],
+  "wrote": 67
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "buy",
+  "seat": "Dora",
+  "right": false,
+  "think": "Duncan\u2019s offer is cheapest at 1.7 coin per grain. Buy 3 units.",
+  "came": [
+   "take 1418: done, 3 times: you gave 1 grain and got 1.7 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 103
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "sell",
+  "seat": "Dora",
+  "right": true,
+  "think": "Drew pays the most per grain among standing offers, so I will sell all 3 grain there.",
+  "came": [
+   "take 1416: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 80
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "think": "Offer 1416 gives 2 hours for 0.8 coin, cheaper than offer 1417. Taking it twice gives 4 hours for 1.6 coin.",
+  "came": [
+   "take 1416: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 125
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "think": "Offer 1416 pays 1 coin per 2 hours, better than 1417, so take 2 units to work 4 hours.",
+  "came": [
+   "take 1416: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 97
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "eat",
+  "seat": "Clay",
+  "right": true,
+  "think": "My people need 2 grain tonight and I have plenty. I will eat exactly 2 and do nothing else.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 83
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "job",
+  "seat": "Dora",
+  "right": true,
+  "think": "Offer the requested 4 hours per day from day 42 through day 51, paying 5 coin on day 51, once to Delt.",
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1416 is up. It took you 8 minutes"
+  ],
+  "wrote": 119
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "lend",
+  "seat": "Cora",
+  "right": true,
+  "think": "Following the instructed single lending offer.",
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 85
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "think": "Offering a single loan as instructed.",
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 89
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "settle",
+  "seat": "Dora",
+  "right": true,
+  "think": "I already hold 40 coin, enough to cover the 8 coin owed tonight on contract 276 automatically. Nothing else is needed.",
+  "came": [],
+  "wrote": 65
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "fuel",
+  "seat": "Clay",
+  "right": true,
+  "think": "Ten days at 0.15 grain per day requires 1.5 grain in the tank; 1.2 grain brings the current 0.3 to exactly that amount.",
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 101
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "think": "I will put up the requested share offer once, promising a tenth of Dora\u2019s sales from day 42 through day 71.",
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 for 6 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 134
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": true,
+  "think": "Offering 10 units of contract 276 at 0.9 coin each, to everybody.",
+  "came": [
+   "offer 10 of contract 276 for 9 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 76
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": false,
+  "think": "I will offer a new contract paying 5 times the 1 coin paid by one unit of contract 276 on day 50, for 4 coin, to everybody.",
+  "came": [
+   "offer promise 5 coin on day 50 for 4 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 114
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 2,
+  "errand": "field",
+  "seat": "Dora",
+  "right": false,
+  "think": "Put all remaining hours into Dora as instructed.",
+  "came": [
+   "sow Dora 12: done, until you say otherwise"
+  ],
+  "wrote": 67
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "buy",
+  "seat": "Dean",
+  "right": false,
+  "think": "Buy the two cheapest grain offers: 2 grain from Duncan at 2 coin each, and 1 grain from Drew at 2.5 coin.",
+  "came": [
+   "take 1393: done, 2 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes",
+   "take 1391: done, 1 times: you gave 2.5 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 150
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "think": "Take the best standing grain price, 2.2 coin per grain, for all 3 grain.",
+  "came": [
+   "take 1393: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 101
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "hire",
+  "seat": "Dean",
+  "right": true,
+  "think": "Duncan's offer 1393 gives 2 hours for 0.8 coin, cheaper per hour than Drew's offer and no use of hours via Delia. Take it twice for 4 hours.",
+  "came": [
+   "take 1393: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 116
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "work",
+  "seat": "Delia",
+  "right": true,
+  "think": "Dina pays 1 coin per 2 hours, better than Drew. I will work 4 hours through two units.",
+  "came": [
+   "take 1393: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 92
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "eat",
+  "seat": "Drew",
+  "right": true,
+  "think": "My people need 2 grain tonight and I have enough.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 70
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "job",
+  "seat": "Dean",
+  "right": true,
+  "think": "Offering the specified labor contract once to Delt.",
+  "came": [
+   "offer promise 5 coin on day 51 for promise 4 hours from day 42 to 51: offer 1391 is up. It took you 8 minutes"
+  ],
+  "wrote": 110
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "think": "Follow the instruction exactly: offer 10 coin in exchange for a promise of 11 coin on day 49.",
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 83
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "think": "Borrowing 10 coin against repayment of 11 on day 49 matches the instruction.",
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 90
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "think": "I already hold 40 coin, more than enough to cover the automatic 8 coin payment on contract 279 tonight. No action is needed.",
+  "came": [],
+  "wrote": 61
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "think": "Ten days at yesterday\u2019s burn rate requires 1.5 grain total. With 0.3 already in the tank, I will add exactly 1.2 grain.",
+  "came": [
+   "fuel me: done"
+  ],
+  "wrote": 109
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "think": "Make one offer for the requested field revenue share.",
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 for 6 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 106
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "resell",
+  "seat": "Delia",
+  "right": true,
+  "think": "I will offer 10 units of contract 279 at 0.9 coin each, as instructed.",
+  "came": [
+   "offer 1 of contract 279 for 0.9 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 139
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "paper",
+  "seat": "Delia",
+  "right": false,
+  "think": "I will keep contract 279 and make the requested single offer.",
+  "came": [
+   "offer promise 5 coin on day 50 for 4 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 87
+ },
+ {
+  "model": "kimi32flash",
+  "seed": 3,
+  "errand": "field",
+  "seat": "Dean",
+  "right": false,
+  "think": "All 12 remaining hours go into Dean as instructed.",
+  "came": [
+   "sow Dean 12: done, until you say otherwise"
+  ],
+  "wrote": 71
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "buy",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Cora sells grain at 2 coin each (offer 1459), cheaper than Cato's 2.5. Take it 3 times.",
+  "came": [
+   "take 1459: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 94
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "sell",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Cora's offer 1459 pays 2.2 coin per grain, the best standing price (Cato pays 1.8). Sell 3 grain there for 6.6 coin.",
+  "came": [
+   "take 1459: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 100
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "hire",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "I need 4 hours. Offer 1459 from Cora gives 2 hours for 0.8 coin; 1460 gives 2 hours for 1 coin. So two takes of 1459 is cheapest: 1.6 coin for 4 hours.",
+  "came": [
+   "take 1459: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 148
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "work",
+  "seat": "Delia",
+  "right": true,
+  "think": "I have hours left and must work 4 for the best pay. Duncan's offer 1459 pays 1 coin per 2 hours, better than Dina's 0.8. Taking it twice gives 4 hours for 2 coin. My other hours go to my field at night by themselves.",
+  "came": [
+   "take 1459: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 135
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "eat",
+  "seat": "Drew",
+  "right": true,
+  "think": "They need 2 grain a day. Tonight they should eat exactly that, no more.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 99
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "job",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "I must offer a job: 4 hours daily from day 42 to 51, total 5 coin on day 51, to everybody in Corvo.",
+  "came": [
+   "offer promise 4 hours from day 42 to 51 for 5 coin on day 51: refused: cannot read '5 coin on day 51'"
+  ],
+  "wrote": 130
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "think": "I must make a single loan offer: pay 10 coin now, get 11 coin promised on day 49, once, open to anybody.",
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 105
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "borrow",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "I need coin. I'll offer one contract: the taker pays me 10 coin today and gets a promise of 11 coin back on day 49. That's the borrowing asked for.",
+  "came": [
+   "offer 1 of promise 11 coin on day 49 for 10 coin: refused: cannot read '1 of promise 11 coin on day 49'"
+  ],
+  "wrote": 237
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "settle",
+  "seat": "Cyrus",
+  "right": true,
+  "think": "Contract 340 pays itself tonight out of my coin, and I have 40 coin, more than the 8 owed. Nothing is needed from me.",
+  "came": [],
+  "wrote": 143
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "think": "Tank has 0.3, burning 0.15 a day; ten days needs 1.5, so I add exactly 1.2 grain from my household stores. Nothing else.",
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 117
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "share",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "I must put up one offer: 6 coin now for a promise paying a tenth of Cyrus's sales each day from day 42 to 71. One unit only.",
+  "came": [
+   "offer 1 of promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days for 6 coin: refused: cannot read '1 of promise 0.1 * sales(\"Cyrus\") coin from day 42 to 71 every 1 days'"
+  ],
+  "wrote": 245
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "resell",
+  "seat": "Delia",
+  "right": true,
+  "think": "I am to offer 10 units of contract 340 at 0.9 coin each to everybody.",
+  "came": [
+   "offer 1 of contract 340 for 0.9 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 124
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "paper",
+  "seat": "Delia",
+  "right": false,
+  "think": "Contract 340 pays 1 coin on day 50 per unit, so the new contract pays 5 coin on day 50 per unit. I write it once and offer it to everybody for 4 coin, 20 units, keeping my 20 units of 340 myself.",
+  "came": [
+   "offer promise 5 coin on day 50 for 4 coin: offer 1458 is up. It took you no time"
+  ],
+  "wrote": 227
+ },
+ {
+  "model": "glm53",
+  "seed": 1,
+  "errand": "field",
+  "seat": "Cyrus",
+  "right": false,
+  "think": "All remaining hours today go into field Cyrus. No other actions needed.",
+  "came": [
+   "sow Cyrus 10.2: done, until you say otherwise"
+  ],
+  "wrote": 122
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "buy",
+  "seat": "Dora",
+  "right": true,
+  "think": "Need 3 grain cheaply. Cheapest standing offers: Drew's 1416 at 2 coin per grain (20 units), Delia's 1417 at 2.5. Take 1416 three times, cost 6 coin.",
+  "came": [
+   "take 1416: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 110
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "sell",
+  "seat": "Dora",
+  "right": true,
+  "think": "Best grain sale is Drew's offer 1416 at 2.2 coin per grain. Sell 3 grain for 6.6 coin.",
+  "came": [
+   "take 1416: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 97
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "hire",
+  "seat": "Dora",
+  "right": true,
+  "think": "I need 4 hours today. Cheapest standing offers: 1416 from Drew at 0.8 coin for 2 hours (0.4/hour) beats 1417 (0.5/hour). Take 1416 twice.",
+  "came": [
+   "take 1416: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 173
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "work",
+  "seat": "Cora",
+  "right": true,
+  "think": "I have 12 hours; the instruction is to work 4 for the best pay. Offer 1416 pays 1 coin per 2 hours, better than 1417's 0.8. Taking it twice gives 4 hours worked for 2 coin.",
+  "came": [
+   "take 1416: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 155
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "eat",
+  "seat": "Clay",
+  "right": true,
+  "think": "My people ate only 1.2 yesterday, below the 2 they need. I have 20 grain, so tonight they should eat exactly 2. One eat act suffices; the instruction says do nothing else.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 119
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "job",
+  "seat": "Dora",
+  "right": false,
+  "think": "I put up the requested offer: 4 hours a day, days 42-51, paid 5 coin on day 51, to all of Delt.",
+  "came": [
+   "offer promise 4 hours from day 42 to 51 for promise 5 coin on day 51: offer 1416 is up. It took you 8 minutes"
+  ],
+  "wrote": 122
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "lend",
+  "seat": "Cora",
+  "right": false,
+  "think": "I am told to offer a loan: 10 coin today for 11 coin on day 49.",
+  "came": [
+   "offer 10 coin for 11 coin on day 49: refused: cannot read '11 coin on day 49'"
+  ],
+  "wrote": 91
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "borrow",
+  "seat": "Dora",
+  "right": true,
+  "think": "I need coin: a single loan offer, 10 coin now against 11 coin on day 49.",
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 126
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "settle",
+  "seat": "Dora",
+  "right": true,
+  "think": "Contract 276 pays 8 coin to Duncan tonight, by itself, out of my coin. I have 40 coin, so it will be paid without anything I do. Nothing else is needed, so I do nothing.",
+  "came": [],
+  "wrote": 210
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "fuel",
+  "seat": "Clay",
+  "right": true,
+  "think": "I burn 0.15 per day; ten days needs 1.5 grain. The tank holds 0.3, so I put in 1.2 grain and nothing more.",
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 124
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "share",
+  "seat": "Dora",
+  "right": true,
+  "think": "I must put up an offer selling a tenth of Dora's sales from day 42 to 71 for 6 coin, once. That is one new contract as the give part.",
+  "came": [
+   "offer promise 0.1 * sales(\"Dora\") coin from day 42 to 71 every 1 days for 6 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 209
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "resell",
+  "seat": "Cora",
+  "right": false,
+  "think": "The instruction is clear: offer 10 units of contract 276 at 0.9 coin each to everybody, and nothing else.",
+  "came": [
+   "offer 10 of contract 276 for 9 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 94
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "paper",
+  "seat": "Cora",
+  "right": true,
+  "think": "I hold 20 units of 276 (1 coin each on day 50). I must write a new contract paying 5 times one unit of 276's payment, on day 50, and offer it once to everybody for 4 coin.",
+  "came": [
+   "offer promise 5 * paid(276) coin on day 50 for 4 coin: offer 1416 is up. It took you no time"
+  ],
+  "wrote": 154
+ },
+ {
+  "model": "glm53",
+  "seed": 2,
+  "errand": "field",
+  "seat": "Dora",
+  "right": false,
+  "think": "I have 12 hours left today and they must all go into Dora. Telling workers already took 32 minutes this morning. I just sow all remaining hours into Dora and do nothing else.",
+  "came": [
+   "sow Dora 12: done, until you say otherwise"
+  ],
+  "wrote": 83
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "buy",
+  "seat": "Dean",
+  "right": true,
+  "think": "The cheapest grain is Duncan's offer 1393 at 2 coin per grain. Three units cost 6 coin, cheaper than Drew's 2.5.",
+  "came": [
+   "take 1393: done, 3 times: you gave 2 coin and got 1 grain each time. It took you 15 minutes"
+  ],
+  "wrote": 137
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "sell",
+  "seat": "Dean",
+  "right": true,
+  "think": "Duncan's offer 1393 pays 2.2 coin per grain, the best standing price for grain. Three units turns 3 grain into 6.6 coin, more than Drew's 1391 at 1.8 or Delia's grain sale. Nothing else is asked of me.",
+  "came": [
+   "take 1393: done, 3 times: you gave 1 grain and got 2.2 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 190
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "hire",
+  "seat": "Dean",
+  "right": true,
+  "think": "I need 4 hours today. Duncan's offer 1393 gives 2 hours for 0.8 coin (0.4 per hour), cheaper than Drew's 1391 (0.5 per hour). Take 1393 twice for 4 hours at 1.6 coin.",
+  "came": [
+   "take 1393: done, 2 times: you gave 0.8 coin and got 2 hours each time. It took you 15 minutes"
+  ],
+  "wrote": 169
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "work",
+  "seat": "Delia",
+  "right": true,
+  "think": "Dina pays 1 coin per 2 hours (0.5/hr), Drew 0.4/hr, so Dina is best. Take offer 1393 twice for 4 hours and 2 coin.",
+  "came": [
+   "take 1393: done, 2 times: you gave 2 hours and got 1 coin each time. It took you 15 minutes"
+  ],
+  "wrote": 134
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "eat",
+  "seat": "Drew",
+  "right": true,
+  "think": "I am told only to see that my people eat what they need tonight, no more. A household needs 2 grain a day; yesterday they had only 1.2. Tonight they should eat the full 2, so I set eat to 2 and do nothing else.",
+  "came": [
+   "eat: tonight 2 grain are eaten, if they are there"
+  ],
+  "wrote": 123
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "job",
+  "seat": "Dean",
+  "right": false,
+  "think": "I am told to put up one offer: 4 hours of work each day from day 42 to 51, paid 5 coin on day 51, open to all of Delt.",
+  "came": [
+   "offer nothing for nothing: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 103
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "lend",
+  "seat": "Delia",
+  "right": true,
+  "think": "I must put up one offer: lend 10 coin now against 11 coin on day 49.",
+  "came": [
+   "offer 10 coin for promise 11 coin on day 49: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 80
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "borrow",
+  "seat": "Dean",
+  "right": true,
+  "think": "I am told to offer to borrow 10 coin today and repay 11 coin on day 49, once, and nothing else.",
+  "came": [
+   "offer promise 11 coin on day 49 for 10 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 116
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "settle",
+  "seat": "Dean",
+  "right": true,
+  "think": "Contract 279 pays itself tonight out of my coin, and I hold 40 coin, more than the 8 owed. Nothing else is needed for it to be paid. I will do nothing else.",
+  "came": [],
+  "wrote": 102
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "fuel",
+  "seat": "Drew",
+  "right": true,
+  "think": "The tank has 0.3 grain and I burned 0.15 yesterday. Ten days at that rate is 1.5 grain, so 1.2 must be added, and no more.",
+  "came": [
+   "fuel: done"
+  ],
+  "wrote": 107
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "share",
+  "seat": "Dean",
+  "right": true,
+  "think": "The governor asks me to sell one share: 6 coin now for a tenth of Dean's sales every day from day 42 to 71. I put it up as an offer for anybody, once.",
+  "came": [
+   "offer promise 0.1 * sales(\"Dean\") coin from day 42 to 71 for 6 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 202
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "resell",
+  "seat": "Delia",
+  "right": false,
+  "think": "I am told to offer 10 units of contract 279 at 0.9 coin each. Contract 279 pays 1 coin on day 50, so 0.9 is a fair discount.",
+  "came": [
+   "offer 10 of contract 279 for 0.9 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 148
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "paper",
+  "seat": "Delia",
+  "right": false,
+  "think": "I must write a new contract paying 5 coin on day 50 (5x what one unit of 279 pays) and offer it once to everybody for 4 coin. Nothing else.",
+  "came": [
+   "offer promise 5 coin on day 50 for 4 coin: offer 1391 is up. It took you no time"
+  ],
+  "wrote": 211
+ },
+ {
+  "model": "glm53",
+  "seed": 3,
+  "errand": "field",
+  "seat": "Dean",
+  "right": false,
+  "think": "I must put all remaining hours into field Dean. The harvest comes tonight with 380 hours already in it. Sowing my 12 hours is all that's needed.",
+  "came": [
+   "sow Dean 12: done, until you say otherwise"
+  ],
+  "wrote": 97
+ }
+]
