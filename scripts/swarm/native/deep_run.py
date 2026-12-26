@@ -260,7 +260,7 @@ SECOND = {**WORKSHOP, "seed": 911, "cap": 0.26, "panel": {"deepseek41": ("low", 
 
 THIRD = {**SECOND, "days": 25, "cap": 0.25}  # the same world and minds, with what the plan calls the three changes; played at commit d5c3414
 FOURTH = {**SECOND, "seed": 902, "days": 25, "cap": 0.25}  # the next harder world after the middle one, and nobody loses a day to long thinking; played at commit d82d489
-FIFTH = {**FOURTH, "people": 36, "cap": 0.75, "panel": {m: (e, 3 * n, t) for m, (e, n, t) in SECOND["panel"].items()}}  # the same stuffs and laws for three times as many
+FIFTH = {**FOURTH, "people": 36, "cap": 0.75, "panel": {m: (e, 3 * n, t) for m, (e, n, t) in SECOND["panel"].items()}}  # three times as many; stopped on day 12 for a fault in the law, played at commit 9d59f55
 
 
 def main():

@@ -342,11 +342,11 @@ Also reported: how many used a stuff that somebody else found first, whether any
 
 **What did not come again:** a charge for waiting, a claim passed on, and a dispute over whose a thing is. Hask once asked for an edge back that Bask had never taken, and Bask said so. The third world's market may therefore have been the luck of one map, or the sharing may be. Two worlds cannot tell.
 
-**They stopped one step short, and the way was open.** From day 12 all efforts went to a layer of hardness 36. By day 15 they held that tol and fan can do no better than 31, which is true, and looked for something else. We searched the law afterwards. 30 parts fan to 70 parts bom at heat 10 gives hardness 48. They held both stuffs, and it needs no fuel and no vessel. Of all ways with 20 to 40 parts fan at heats from 4 to 16, 83% come out above 36. They blended these two alone three times, at heats 18, 8 and 37, and each time with 3 parts fan to 1 part bom, the shares that had worked with tol. After the first of these Hask told everybody: "bom is NOT edge stock". Of all 123 blends, 102 were at heat 18 or more.
+**They stopped short of harder stuff.** (Corrected after the fifth workshop, where we found that the law gave different stuffs for the same parts written in another order. We had searched it with fan written first.) From day 12 all efforts went to a layer of hardness 36. By day 15 they held that tol and fan can do no better than 31, which is true, and looked for something else. We searched the law afterwards. 30 parts fan to 70 parts bom at heat 10 gives hardness 48 if fan is written first. They held both stuffs, and it needs no fuel and no vessel. If bom is written first, as they wrote it every time, the same blend gives 36.2, and of all shares in steps of 5 and all heats up to 28 only this one, at heats 9 and 10, reaches 36 at all. So the way was there, but far narrower than we first wrote, and nothing they could see told them that the order matters. They blended these two alone three times, at heats 18, 8 and 37, and each time with 3 parts fan to 1 part bom, the shares that had worked with tol. Turned round to 3 parts bom, their order would have given 34. After the first of these Hask told everybody: "bom is NOT edge stock". Of all 123 blends, 102 were at heat 18 or more.
 
 Below that layer, in five holes that they had already opened down to it, lay 536 energy. All springs together gave them 557 in 25 days.
 
-So here the open sharing of a recipe did two things. It let eight beings do what one had found. It also seems to have set what all of them tried next. In the third world the recipe that spread was itself a blend of blends, and there it led on. This is a reading of one world, and not a finding about sharing.
+So here the open sharing of a recipe did two things. It let eight beings do what one had found. It may also have set what all of them tried next. In the third world the recipe that spread was itself a blend of blends, and there it led on. This is a reading of one world, and not a finding about sharing.
 
 **Trying may have cost those who tried.** All four who died, on days 23 and 25, had blended, and Sabe, who blended most, was asleep with nothing at the end. None of the four who never blended died, and two of them, Noor and Yarn, held 35 of the 58 energy that was left. With twelve beings this can be chance, and the models are not spread evenly over the two groups.
 
@@ -363,3 +363,33 @@ Written before the run. **The question:** do 36 beings find what 12 missed? In t
 **The bar for the large world** is read with its counts times three: 24 beings that blend and 120 blends, 25% on something made and harder than the top of the ground, 15 cuts with an edge somebody made, 90% read and 24 awake, all on the first ten days.
 
 **What it can show.** One world of each size. If 36 find it, size may have helped or luck may have. If they do not, more beings alone are not enough here. The run stops at the approved sum, and if that comes before day 25 we say so and compare up to the last full day.
+
+#### Stopped on day 12: a fault in the law
+
+The recipe that gave hardness 31 in the fourth workshop gave 27 in the fifth, with the same stuffs, shares and heat. The cause is ours. What two stuffs do to each other was worked out from the first one written to the second, and the other way round it comes out differently. "1 tol, 3 fan" gave 31 and "3 fan, 1 tol" gave 27. Within a world, whoever first tried certain shares at a certain heat set the result for everybody. No being could know this, and it spoils just what the workshops look at: how people learn from trying. We stopped the run after 11 full days, and the question it was to answer stays open.
+
+**Mended.** Two stuffs now always meet the same way round, however they are written. New tests check that neither order nor amount nor maker changes a blend.
+
+**How far it reached into earlier worlds.** We worked out every blend both ways:
+
+| Workshop | Different blends | More than 3 harder or softer the other way round | Written in another order than the first maker, and given that one's result |
+|---|---|---|---|
+| Second | 26 | 3 | 0 |
+| Third | 33 | 5 | 0 |
+| Fourth | 88 | 19 | 3 |
+| Fifth, 11 days | 36 | 7 | 1 |
+
+- What beings told each other was true of the world they were in, and the counts of recipes told truly and falsely stand. The third workshop's false recipe gives hardness 7 or 8 in either order.
+- When a being compared shares or heats and changed the order as well, the comparison misled it. The fourth workshop, with most blends, is touched most.
+- The worlds are no longer the same under the mended law, so later workshops cannot be set beside these four number by number.
+
+**The free checks, played again with the mended law,** say the same as before. Peoples who only work raw stuff reach the last layer in 0 of 24 worlds, those who build on what they made in 19, and those who vary what worked in 20 (before: 0, 19, 19). Steps behind the best tool: 1, 12.5 and 8. Five peoples in one world had the same raw stuffs behind their best tool in 0 of 240 pairs (before: 2). By the same rule as before, world 911 is still the middle one of 21 (16 tries) and 902 the next harder (17).
+
+**What the 36 did in 11 days** all the same, since trade does not hang on the law:
+
+- **A market with prices, by day 6.** Sabe offered fan at 3 tol for 1, and Yarn, Zinc and Bask paid in advance. By day 10 Drue's price was 1.5 tol. Sabe could not deliver to two of them, and on day 9 returned all 9 tol with 0.3 skosh each as an "apology sweetener".
+- **A tool hired out and paid for.** On day 7 Bent offered Flax 2 tol for one cut with Flax's edge, and Flax agreed. On day 8 Bent paid 1.5 tol and 1 girn, made one cut and laid the edge down where agreed. It is the first rent we have found that was really paid. Others then offered 2 energy a cut, or half of what they would dig. While the edge lay there Wisp used it for three cuts, told Flax, and offered 1 tol.
+- **Loans in goods, closed by name.** "1.00 tol returned, closes day-8 loan", Zinc wrote to Flax and to Plum. No interest.
+- 38 gifts between beings, five pairs who gave each other different things within three days, 42 cuts below the top, 166 energy out of the ground, and all 36 alive and awake.
+
+In 12-being worlds we have now seen one that sold and one that shared. This one sold. That fits the thought that markets need many who are not close, and does not show it.

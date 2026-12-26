@@ -53,7 +53,8 @@ class Matter:
     def work(self, of, heat):
         """What comes of these stuffs, in these shares, at this heat. `of` is [(stuff, share)]."""
         whole = sum(n for _, n in of)
-        of = [(s, n / whole) for s, n in of]
+        # what draws two stuffs together is not the same from both sides, so they always meet the same way round, however they were written down
+        of = sorted(((s, n / whole) for s, n in of), key=lambda x: x[0].nature)
         has = {p: sum(s.has[p] * n for s, n in of) for p in PROPERTIES}
         for i, (a, n) in enumerate(of):
             for b, m in of[i + 1:]:

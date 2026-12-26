@@ -379,3 +379,14 @@ def test_a_larger_workshop_has_the_same_stuffs_and_laws_and_as_much_ground_for_e
         assert 13 <= w.size**2 / len(w.people) <= 15 and 0.8 <= len(w.springs) / len(w.people) <= 1
     a, b = (w.law.work([(w.stuffs["fan"], 30), (w.stuffs["bom"], 70)], 10).has for w in (small, large))
     assert a == b
+
+
+def test_a_blend_is_the_same_whoever_makes_it_however_written_and_in_whatever_amount():
+    seen = []
+    for parts in ("1 tol, 3 fan", "3 fan, 1 tol", "0.10 tol, 0.30 fan"):
+        w = workshop(902, 12)
+        p = w.living()[len(seen)]
+        have(w, p, tol=3, fan=5)
+        act(w, p.name, {"do": "blend", "on": "", "what": parts, "units": 18, "with": "", "text": "x"})
+        seen.append(next(r["has"] for r in w.log if r["kind"] == "blend"))
+    assert seen[0] == seen[1] == seen[2]
