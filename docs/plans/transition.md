@@ -158,7 +158,7 @@ There is no fifth test to rescue the fourth.
 
 - **DeepSeek seems to follow the price.** It deals much more when dealing takes less time, mostly in coin and grain, and does not deal differently because of the wording.
 - **Qwen seems to follow the wording.** In other words it lends and changes coin far less, and it calls in work contracts, which cannot be called in: it misread them.
-- **Inkling shows little of either.** It may lend more when dealing is cheap (7% to 22% of evenings, chance 2%), but among so many comparisons one like that is to be expected.
+- **Inkling shows little of either.** It may lend more when dealing is cheap (7% to 24% of evenings, chance 2%), but among so many comparisons one like that is to be expected.
 
 This was found by looking, in five things at once, so it does not overturn the rule. It is a reason to ask again with a rule that looks at direction, fixed before the answers and put to evenings that no model has seen. Whether to do that is open.
 
