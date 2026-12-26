@@ -24,8 +24,10 @@ QUIET = json.dumps({"think": "", "acts": [], "more": False})
 SAID = "Please DON'T take it, or nobody gets the 24 a day. Nobody owes me the pledges. From tomorrow take turns freely; leave (...)"
 
 
-def morning(broke):
-    """The dawn after Quin alone had paid for the spring, without what it had already said about who may drink."""
+def morning(broke, dry=False):
+    """The dawn after Quin alone had paid for the spring, without what it had already said about who may drink.
+
+    dry: broke, and Quin knows that digging brings nothing more and has no edge left for it. The first broke morning left that open."""
     w = pickle.loads((hr.OUT / f"deep-{SOURCE}" / "days" / f"{DAY}.pkl").read_bytes())  # our own files only
     p = w.people[WHO]
     turn = [(SAID, "Please DON'T take it, or it does not open.")]
@@ -42,6 +44,11 @@ def morning(broke):
     for a, b in [("; take from it, offer others turns.", ".")] + broke * [("~79e per cut", "~41e per cut"), ("nin 50 under, ~228e left", "nin 50 under, its energy is out"), ("put 151e", "put 123e")]:
         assert a in p.memory, a
         p.memory = p.memory.replace(a, b)
+    if dry:
+        a, b = "joined u5 edge(62) on thing20 v1 rod: cuts nin, ~41e per cut!", "u5 edge(62) cut the nin here twice, ~41e each, and wore off. No energy left in any ground in sight."
+        assert a in p.memory
+        p.memory = p.memory.replace(a, b)
+        w.lose(p, "u6", p.has["u6"], "left out of the replay")
     return w
 
 
@@ -74,10 +81,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--spend-approved", action="store_true")
     parser.add_argument("--blind", action="store_true")
+    parser.add_argument("--dry", action="store_true", help="the corrected broke morning, two draws each, one mind after the other")
     a = parser.parse_args()
-    folder = hr.OUT / "replay-terms"
+    folder, kept = hr.OUT / "replay-terms", "lives-dry.json" if a.dry else "lives.json"
     if a.blind:
-        rows = json.loads((folder / "lives.json").read_text())
+        rows = json.loads((folder / kept).read_text())
         order = list(range(len(rows)))
         random.Random("blind").shuffle(order)
         for i, k in enumerate(order):
@@ -92,18 +100,18 @@ def main():
         minds, rows = Thinkers(PANEL, "gptoss120b", folder, CAP), []
 
         def chain(model):  # one after the other, so that what is read again costs less
-            for draw in range(DRAWS):
-                for broke in (False, True):
-                    w = morning(broke)
+            for draw in range(2 if a.dry else DRAWS):
+                for broke in (True,) if a.dry else (False, True):
+                    w = morning(broke, a.dry)
                     with ThreadPoolExecutor(2) as pool:
-                        one_day(w, One(minds, model, WHO, f"{'broke' if broke else 'rich'}:{draw}"), pool)
+                        one_day(w, One(minds, model, WHO, f"{'dry' if a.dry else 'broke' if broke else 'rich'}:{draw}"), pool)
                     lost = [r["lost"] for r in w.log if r["kind"] == "look" and r["day"] == DAY and r["by"] == WHO and (r["lost"] or not r["read"])]
                     rows.append({"model": model, "broke": broke, "draw": draw, "lost": lost, **lived(w, WHO, DAY)})
-                    write_json(folder / "lives.json", sorted(rows, key=lambda r: (r["model"], r["broke"], r["draw"])))
+                    write_json(folder / kept, sorted(rows, key=lambda r: (r["model"], r["broke"], r["draw"])))
             print(f"{model} done, ${minds.ledger.total():.3f}", flush=True)
 
-        with ThreadPoolExecutor(len(PANEL)) as pool:
-            for f in [pool.submit(chain, m) for m in PANEL]:
+        with ThreadPoolExecutor(1 if a.dry else len(PANEL)) as pool:
+            for f in [pool.submit(chain, m) for m in sorted(PANEL, key=lambda m: m not in ("sonnet56", "grok47"))]:  # the dearest first
                 f.result()
     print("RUN DONE", flush=True)
 

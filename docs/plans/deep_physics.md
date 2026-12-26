@@ -661,3 +661,9 @@ Written before the run. Quin paid 120 for the larger spring alone and let everyb
 **What it cannot show:** the morning was written by one Claude model, and so was Quin's voice up to then, which may draw the others towards its manners. It is one scene, and nobody answers.
 
 It stops at the approved sum.
+
+#### A mistake in the broke morning, and its correction before new answers
+
+Found after reading the 48 days: the broke morning was not broke in Quin's eyes. We had taken the energy out of the ground in sight, but left the words "cuts nin, ~41e per cut!" in its memory and a stuff of hardness 57 in its hands. More than half of the 24 went off to dig for some 80 energy that was not there. What they said about the spring was said by a Quin who thought itself about to be rich.
+
+So we ask once more, on a morning where the memory says that the edge wore off after two cuts and that no ground in sight has energy left, and where the hard stuff is gone from its hands. Everything else is as on the broke morning. Two draws for each of the six minds, twelve days, within the same approved sum. They are read in the same way, and the rule fixed above is applied to these twelve and no longer to the 24, which we report as what they are. Twelve days are few.
