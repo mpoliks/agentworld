@@ -13,3 +13,7 @@ Compare no replacement, replacement with blank initial rules, immediate best tut
 ## Outcomes
 
 Primary paired mean difference in net project output after costs, competing archives minus immediate tutor, generations 161–224. A two-sided paired 95% t interval entirely above zero supports added value from longer records, below zero harm, else unresolved. Secondary descriptive contrasts include competition versus local inheritance or blank, interruption versus uninterrupted competition in 225–256, 257–288 and 289–320. Count productive projects, excess inputs, record costs, fraction of functional markers (previous post-hoc definition), majority and candidate conflicts. Markers are a narrow diagnostic, not the objective. Report impact after restoration separately from disruption. No equivalence or permanence claims. Save the first history path. No inference and no changes to upstream engines.
+
+## Supplemental control before simulation
+
+Keep competition's eight-entry archives and prices, but draw one uniformly random school-generation entry among all 16 for each induction cohort. No outage in this arm. The same six recruits adopt it. The entries are still within-school winners. This separates ranking across archived winners from simply retaining one of them. Use an independent random stream. Secondary only.
