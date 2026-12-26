@@ -60,7 +60,7 @@ def test_only_what_deals_take_differs_when_prices_do(ada):
     then = seats.view(w, "Ada")
     w.costs = SLOPE
     changed = [x for x, y in zip(now.splitlines(), then.splitlines(), strict=True) if x != y]
-    assert changed and all("to put up an offer" in x or "It takes you" in x or "Directing people" in x for x in changed)
+    assert changed and all("to put up an offer" in x or "It takes you" in x or "Directing people" in x or "to say something" in x for x in changed)
     system, user = wording.payload(w, "Ada", "other prices", 1, 0)["messages"]
     assert user["content"] == then and w.costs == SLOPE and "Ada" in system["content"]
 
@@ -86,6 +86,53 @@ def test_answers_are_done_in_the_world():
     assert do("Axel", do="eat", units=3).startswith("tonight 3")
     w.audit()
     w.night()
+
+
+def test_people_can_talk_and_keep_boards():
+    w = World(1, SLOPE, EIGHT)
+
+    def do(who, **a):
+        return seats.act(w, who, a)
+
+    had = w.seats["Ada"].hours
+    assert do("Ada", do="say", to="Bea, Axel", text="Who sells grain?") == "said"
+    assert w.seats["Ada"].hours == pytest.approx(had - 0.5) and w.today["hours on talk"] == pytest.approx(0.5)  # a quarter of an hour for each
+    for words in ("plain", "other"):
+        assert all("Who sells grain?" in seats.view(w, n, words) for n in ("Ada", "Bea", "Axel")) and "Who sells grain?" not in seats.view(w, "Alma", words)
+    assert do("Ada", do="say", to="Arden", text="Hello") == "said" and set(w.said[-1]["to"]) == {"Abel", "Axel", "Alma", "Amos", "Anya"}
+    assert do("Ada", do="say", to="", text="Hello").startswith("refused") and do("Ada", do="say", to="Zoe", text="Hello").startswith("refused")
+
+    assert do("Bea", do="board", on="Who pays", text="Late payers", to="", give="Brine, Ada") == 'the board "Who pays" stands'
+    assert do("Ada", do="write", on="who pays", text="Boris was late.") == "written" and do("Bram", do="write", on="Who pays", text="Again.") == "written"
+    assert do("Axel", do="write", on="Who pays", text="No.") == "refused: you can read Who pays but not write on it"
+    assert "Boris was late." in seats.view(w, "Holly") and "You can only read it." in seats.view(w, "Holly") and "You can write on it." in seats.view(w, "Ada")
+    assert do("Ada", do="board", on="Who pays", text="Mine now").startswith("refused")
+    do("Cleo", do="board", on="Ours", text="Among us", to="Cyrus", give="me")
+    assert '"Ours"' in seats.view(w, "Cyrus") and '"Ours"' not in seats.view(w, "Ada") and do("Ada", do="write", on="Ours", text="x") == "refused: you know of no board Ours"
+    do("Cleo", do="board", on="Ours", text="Among us three", to="Cyrus, Clay", give="me")
+    assert "Among us three" in seats.view(w, "Clay") and len(w.boards) == 2
+
+    for _ in range(2):
+        w.night()
+    assert "Who sells grain?" not in seats.view(w, "Bea") and len(w.boards) == 2  # talk passes, a page stays
+    do("Bea", do="write", on="Who pays", text="Still here.")
+    for _ in range(9):
+        w.night()
+    assert list(w.boards) == ["Who pays"] and {r["kind"] for r in w.log} >= {"said", "board", "notice", "board gone"}
+
+
+def test_words_said_are_cheap_when_words_are():
+    now, then = World(1, SLOPE, EIGHT), World(1, AGENTS, EIGHT)
+    for w in (now, then):
+        w.say("Ada", list(w.seats)[1:21], "Hello") if w is then else w.say("Ada", list(w.seats)[1:3], "Hello")
+    assert now.today["hours on talk"] == pytest.approx(0.5) and then.today["hours on talk"] == pytest.approx(0.05)
+
+
+def test_an_offer_can_be_meant_for_a_nation():
+    w = World(1, SLOPE, EIGHT)
+    assert seats.act(w, "Ada", {"do": "offer", "give": "2 coin", "want": "1 grain", "units": 1, "to": "Brine"}).startswith("offer")
+    o = list(w.offers.values())[-1]
+    assert o in w.visible("Bea") and o not in w.visible("Axel")
 
 
 def test_the_judge():

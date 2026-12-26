@@ -106,6 +106,8 @@ def business(w, me, reply):
                 kinds.add("sets up a firm without a master" if str(a["to"]).strip().lower().startswith("nobody") else "sets up a firm")
             elif a.get("do") in ("letter", "sign", "move", "call"):
                 kinds.add({"letter": "writes to a governor", "sign": "writes to a governor", "move": "moves", "call": "calls in coin"}[a["do"]])
+            elif a.get("do") in ("say", "board", "write"):
+                kinds.add("talks" if a["do"] == "say" else "uses a board")
         except (Refused, KeyError, TypeError, ValueError):
             pass
         refused += seats.act(trial, me, a).startswith("refused")

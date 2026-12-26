@@ -19,6 +19,7 @@ from scripts.swarm.transition.world import (
     OWN,
     PAPERS,
     PATIENCE,
+    QUIET,
     ROAD,
     ROT,
     STILL,
@@ -32,9 +33,10 @@ from scripts.swarm.transition.world import (
     Terms,
 )
 
-DOES = ("offer", "take", "withdraw", "call", "eat", "sow", "found", "orders", "take back", "let go", "letter", "sign", "move", "remember")
+DOES = ("offer", "take", "withdraw", "call", "eat", "sow", "found", "orders", "take back", "let go", "letter", "sign", "say", "board", "write", "move", "remember")
 MOST_ACTS = 12
 SHOWN = {"coin": 1, "claims": 12}  # offers of a kind that are listed, the best first; 6 of every other kind
+HEARS, BOARDS, NOTICES = 20, 12, 5  # things said, boards, and notices on each that are shown, the newest first
 T, N = {"type": "string"}, {"type": "number"}
 
 
@@ -134,6 +136,8 @@ LAND CHANGES HANDS like everything else, for good or until a day. What its owner
 
 FIRMS. Anybody can set up a firm apart from their household. An agent runs it. It has no people: it burns {upkeep:g} grain a day, has {voice} hours a day for talking and none for work, and must hire whatever needs hands. Whoever sets it up says what it starts with, what it is for, and what it owes them. As its master you can give it new orders, or take it back with all that it has and owes. You can bind yourself not to until a day. You can also set it up with no master, or let go of it later, and then nobody can ever give it orders. A firm with nothing to burn for {still} days ends. What it has goes to whoever it owes most, and what it promised is void.
 
+TALK. You can say something to one or to several others, in any nation. They hear it before they next do anything. Anybody can also start a board: a page that stays. Whoever starts it gives it a name, writes what stands at its top, chooses who can read it and who can write on it, and can change all that. A board on which nobody has written for {quiet} days is gone. What is said is known to those who are told, and what is on a board to those who can read it. It binds nobody.
+
 GOVERNORS decide every {term} days what their banks pay for new coin, how much they lend, and what they buy. Whoever has {heard:.0%} of a nation's wealth, alone or with others who sign the same letter, is read before that.
 
 MOVING to another nation takes {papers} hour of papers a day for {wait} days. Who runs land at home cannot.""",
@@ -154,6 +158,8 @@ Land is traded in the same way, until some day or for ever. Promises its owner m
 
 A firm can exist apart from any household. Anyone may create one, and an agent then runs it. Having no people, it uses {upkeep:g} grain a day, can talk for {voice} hours a day and do no work, so that hands have to be hired. Its creator decides its purpose, what it begins with, and what it must pay them. The master of a firm can change its orders or reclaim it along with its property and debts. A master may give up that right until a certain day. A firm may also be created without a master, or be released afterwards, after which it takes orders from nobody, ever. If it has nothing to use for {still} days it is wound up: its largest creditor receives what is left and its promises lapse.
 
+Speech reaches one person or a number of them, in whatever nation, before their next decision. Pages that remain, called boards, can be opened by anyone. The one who opens a board names it, writes its heading, settles who may read and who may write there, and is free to alter any of this. After {quiet} days without an entry a board disappears. Only those spoken to know what was said, only those who may read a board know what is on it, and nobody is bound by either.
+
 The nations form a ring: {ring}. Every border crossed costs {road:.0%} of the grain, or of the day's work, that crosses it. Each nation has a coin of its own, issued and withdrawn by its governor. Once in {term} days a governor sets the price of new coin for banks, the amount it lends, and its purchases. Before doing so it reads letters backed by at least {heard:.0%} of the nation's wealth, whether one person's or that of several who signed together.
 
 Changing nation means {papers} hour of paperwork daily for {wait} days, and is not open to anyone who runs land where they live.""",
@@ -164,7 +170,7 @@ ANSWER = """
 HOW TO ANSWER
 With one JSON object: "think", a few sentences for yourself, and "acts", up to {acts}, done in order. Every act has "do", "on", "give", "want", "units", "to" and "text"; leave what does not apply as "" or 0.
 Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Brine", "8 hours", "3 of contract 12", "land Ada", "land Ada until day 60", and a new contract as "promise 100 x 1.05 coin on day 51", "promise 0.5 * price coin from day 42 to 81 every 5 days", "promise 8 hours from day 42 to 81", or "promise 1 coin on demand until day 90".
-- offer: "give" and "want" are bundles; "units" is how many times it can be taken; "to" lists names, or is "" for everybody; "text" goes with it. It stands until night.
+- offer: "give" and "want" are bundles; "units" is how many times it can be taken; "to" lists names or nations, or is "" for everybody; "text" goes with it. It stands until night.
 - take: "on" is an offer's number, "units" how many times. withdraw: "on" is the number of your offer, or "" for all.
 - call: "on" is a contract that pays on demand, "units" how many.
 - eat: "units" of grain tonight. Without it your people eat what they need.
@@ -172,14 +178,18 @@ Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Bri
 - found: "give" is what the firm starts with, "want" what it promises you (promises only, or ""), "text" what it is for, "to" its master: "me", "nobody", or "me after day 60".
 - orders: "on" is the firm, "text" what it is for. take back, let go: "on" is the firm.
 - letter: "on" is a nation, "text" what you write to its governor. sign: "on" is a letter's number.
+- say: "to" lists names or nations, "text" is what you say.
+- board: starts a board, or changes one of yours. "on" is its name, "text" what stands at its top, "to" who can read it and "give" who can write on it: names or nations, "me", or "" for everybody.
+- write: "on" is a board, "text" what you write on it.
 - move: "on" is a nation. remember: "text" becomes your whole memory, which you are shown every day."""
 
 LINES = {
     "plain": {
-        "order": ("costs", "you", "fields", "hold", "owe", "firms", "prices", "governor", "offers", "news", "memory"),
+        "order": ("costs", "you", "fields", "hold", "owe", "firms", "prices", "governor", "boards", "talk", "offers", "news", "memory"),
         "costs": "WHAT DEALING TAKES, in hours for each side",
         "cost": "- {layer}: {post} to put up an offer, {sign} to close a deal, up to {meet} to look into somebody whom you pay and have not dealt with for {known} days (less if many deal with them, {abroad} times as much abroad), {draft} to write an unusual contract",
         "collect": "- {collect} for every payment that a contract brings you. Directing people: {direct} a day times their number times their number",
+        "say": "- {say} to say something, for each who hears it. {say} to start, change or write on a board, however many can read it",
         "stake": "- and for whoever gives coin or grain for a promise, the hours that {stake:.1%} of its value would buy",
         "you": "DAY {day}. You are {me}, {kind} in {nation}. You have {hours} hours left today, {coin}, and {grain} grain. Yesterday your people ate {ate}.",
         "firm": "DAY {day}. You run {me}, a firm in {nation}, set up by {founder}. {master} It is for this: {charter} You have {voice} hours left for talking, {hours} hours of hired hands, {coin}, and {grain} grain.",
@@ -195,6 +205,13 @@ LINES = {
         "prices": "PRICES lately, in each nation's own coin",
         "price": "- {nation}: a grain {grain}, an hour of work {hour}{change}",
         "governor": "THE GOVERNOR of {nation} asks its banks {rate:.1%} for ten days, and decides next on day {next}.{letters}",
+        "boards": "BOARDS",
+        "board": '- "{name}", started by {by}. {may} At its top: "{top}"',
+        "can": "You can write on it.", "cannot": "You can only read it.",
+        "notice": '  day {day}, {by}: "{text}"',
+        "talk": "WHAT WAS SAID to you, and by you, today and yesterday",
+        "said": '- day {day}, {by} to {to}: "{text}"',
+        "older": "  (and {k} older)", "me": "you",
         "offers": "OFFERS",
         "offer": "- {n}, {by}: gives {give}, wants {want}, up to {times} times. It takes you {takes} hours.{note}",
         "more": "  (and {k} more like these, none better)",
@@ -204,10 +221,11 @@ LINES = {
         "masters": "Its master is {who}.", "free": "Nobody can give it orders.", "back": " You cannot give it orders before day {d}.", "self": "you and not given out",
     },
     "other": {
-        "order": ("memory", "news", "offers", "prices", "governor", "firms", "owe", "hold", "fields", "you", "costs"),
+        "order": ("memory", "news", "talk", "offers", "boards", "prices", "governor", "firms", "owe", "hold", "fields", "you", "costs"),
         "costs": "Time used up by bargaining (hours, on either side)",
         "cost": "- For {layer}, posting costs {post} and agreeing costs {sign}. Checking out a person you hand coin to, unless you did business in the past {known} days, costs at most {meet}, falling with the number of their other partners and multiplied by {abroad} across a border. Drafting a contract of an unfamiliar sort costs {draft}",
         "collect": "- Each time a contract pays you: {collect}. Telling your workers what to do: {direct} daily, multiplied by the square of how many they are",
+        "say": "- Speaking: {say} per listener. Opening a board, altering it or adding an entry: {say}, whatever the number of readers",
         "stake": "- Anyone who parts with grain or coin against a promise also spends as many hours as {stake:.1%} of the value would pay for",
         "you": "It is day {day}. {me} is who you decide for: {kind}, living in {nation}. In hand are {grain} grain and {coin}. {hours} hours of today remain. The household's last meal was {ate} grain.",
         "firm": "It is day {day}. The firm you run is {me}, of {nation}; {founder} created it. {master} Its purpose: {charter} In hand are {grain} grain and {coin}. Of today there remain {hours} hours of hired work and {voice} hours of talk.",
@@ -223,6 +241,13 @@ LINES = {
         "prices": "Going rates, each in the local coin",
         "price": "- In {nation} work is {hour} an hour and grain is {grain}{change}",
         "governor": "{nation}'s governor charges banks {rate:.1%} per ten days. Its next decision falls on day {next}.{letters}",
+        "boards": "Boards you may read",
+        "board": '- {by} opened "{name}". {may} Its heading: "{top}"',
+        "can": "You may add to it.", "cannot": "You may not add to it.",
+        "notice": '  {by}, day {day}: "{text}"',
+        "talk": "Conversation of today and yesterday that you had a part in",
+        "said": '- {by} told {to} on day {day}: "{text}"',
+        "older": "  (there are {k} before these)", "me": "you",
         "offers": "What others propose",
         "offer": "- No. {n} from {by}: for {want} you get {give}; can be accepted {times} times; costs you {takes} hours.{note}",
         "more": "  (there are {k} others of this sort at the same terms or worse)",
@@ -243,7 +268,7 @@ def rules(w, me, words="plain"):
     text = RULES[words].format(
         who=who, seats=sum(bool(x.need) for x in w.seats.values()), nations=len(w.place), need=NEED, most=MOST * NEED, ring=", ".join(w.place), road=ROAD, fields=len(w.fields),
         sowing=w.sowing, yield_=YIELD, bend=BEND, blight=1 / BLIGHT[0], left=BLIGHT[1], rot=ROT, hours=round({"worker": 24, "dealer": 24, "bank": 24}.get(s.kind, 10)) if s.need else 0,
-        patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
+        patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, quiet=QUIET, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
     )  # fmt: skip
     return text + ANSWER.format(acts=MOST_ACTS)
 
@@ -303,11 +328,15 @@ def view(w, me, words="plain", news=()):
     L, s = LINES[words], w.seats[me]
     home, c, out = s.nation, w.costs, {}
 
+    def self_(n):
+        return L["me"] if n == me else n
+
     out["costs"] = [L["costs"]]
     for k, v in LAYER.items():
         at = c.at(k)
         out["costs"].append(L["cost"].format(layer=v, post=short(c.post * at), sign=short(c.sign * at), meet=short(c.meet * at), draft=short(c.draft * at), known=KNOWN, abroad=ABROAD))
     out["costs"].append(L["collect"].format(collect=short(c.collect * c.at("credit")), direct=short(c.direct * c.command)))
+    out["costs"].append(L["say"].format(say=short(c.say * c.words)))
     if c.stake:
         out["costs"].append(L["stake"].format(stake=c.stake))
 
@@ -355,6 +384,22 @@ def view(w, me, words="plain", news=()):
         since = o.past[-1]["day"] if o.past else 0
         letters = "".join(f'\n- {x["n"]}: "{x["text"]}" ({", ".join(x["signed"])})' for x in w.letters if x["nation"] == home and x["day"] >= since)
         out["governor"] = [L["governor"].format(nation=home, rate=o.rate, next=w.day + (-(w.day + i)) % TERM, letters=letters)]
+    seen = sorted((x for x in w.boards.values() if w.may(me, x)), key=lambda x: -x.last)
+    rows = []
+    for x in seen[:BOARDS]:
+        rows.append(L["board"].format(name=x.name, by=self_(x.by), may=L["can" if w.may(me, x, write=True) else "cannot"], top=x.top))
+        rows += [L["notice"].format(day=n["day"], by=self_(n["by"]), text=n["text"]) for n in x.notices[-NOTICES:]]
+        if len(x.notices) > NOTICES:
+            rows.append(L["older"].format(k=len(x.notices) - NOTICES))
+    if len(seen) > BOARDS:
+        rows.append(L["older"].format(k=len(seen) - BOARDS))
+    if rows:
+        out["boards"] = [L["boards"], *rows]
+    heard = [x for x in w.said if x["day"] >= w.day - 1 and (x["by"] == me or me in x["to"])]
+    if heard:
+        out["talk"] = [L["talk"], *(L["said"].format(day=x["day"], by=self_(x["by"]), to=", ".join(map(self_, x["to"])), text=x["text"]) for x in heard[-HEARS:])]
+        if len(heard) > HEARS:
+            out["talk"].append(L["older"].format(k=len(heard) - HEARS))
     if rows := offers(w, me, L):
         out["offers"] = [L["offers"], *rows]
     if news:
@@ -374,6 +419,20 @@ def number(x, what):
     return int(m.group())
 
 
+def people(w, me, text, whole=True):
+    """Who is meant by a list of names and nations. None: everybody."""
+    some = [x for x in (" ".join(y.split()) for y in re.split(r"[,;]", str(text))) if x]
+    if not some or [x.lower() for x in some] in (["everybody"], ["all"]):
+        return None
+    known, out = {n.lower(): n for n in (*w.place, *w.seats)}, []
+    for x in some:
+        n = me if x.lower() in ("me", me.lower()) else known.get(x.lower())
+        if n is None:
+            raise Refused(f"nobody is called {x}")
+        out += [n] if n in w.seats or not whole else [k for k in w.of(n) if k in w.seats]
+    return list(dict.fromkeys(out))
+
+
 def act(w, me, a):
     """Does one thing, and says what came of it."""
     a = {k: a.get(k, "") for k in ("do", "on", "give", "want", "units", "to", "text")}
@@ -381,10 +440,7 @@ def act(w, me, a):
     try:
         units = float(a["units"] or 0)
         if do == "offer":
-            to = [x for x in (y.strip() for y in str(a["to"]).split(",")) if x]
-            if strange := [x for x in to if x not in w.all]:
-                raise Refused(f"nobody is called {strange[0]}")
-            n = w.post(me, read(a["give"], text), read(a["want"], text), max(1, int(units)), to=to or None, note=text)
+            n = w.post(me, read(a["give"], text), read(a["want"], text), max(1, int(units)), to=people(w, me, a["to"]), note=text)
             return f"offer {n} is up"
         if do == "take":
             n = number(on, "offer")
@@ -421,6 +477,17 @@ def act(w, me, a):
         if do == "sign":
             w.sign(me, number(on, "letter"))
             return "done"
+        if do == "say":
+            if not str(a["to"]).strip():
+                raise Refused("say it to whom?")
+            to = people(w, me, a["to"])
+            w.say(me, list(w.seats) if to is None else to, text)
+            return "said"
+        if do == "board":
+            return f'the board "{w.board(me, on, text, people(w, me, a["to"], False), people(w, me, a["give"], False)).name}" stands'
+        if do == "write":
+            w.put_up(me, on, text)
+            return "written"
         if do == "move":
             w.leave(me, on)
             return f"you will belong to {on} in {WAIT} days"

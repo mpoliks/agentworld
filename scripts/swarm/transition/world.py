@@ -43,6 +43,7 @@ TERM = 10  # days from one decision of a governor to the next
 HEARD = 0.25  # of a nation's wealth: whoever has as much, alone or together, is heard before the governor decides
 LETTER = 1200  # characters
 UPKEEP, VOICE = 0.5, 10  # grain a day that an agent burns to run a firm, and the hours that it has for words. Whatever is done with hands it must hire
+NOTICE, QUIET = 600, 10  # characters of what is said, or written on a board; and days without a word until a board is gone
 STILL = 10  # days without anything to burn until a firm is no more, and what it has goes to whoever it owes most
 
 
@@ -93,6 +94,7 @@ class Costs:
     meet: float = 5.0  # finding out about somebody that you pay and do not know; less when many others deal with them
     draft: float = 5.0  # writing a kind of contract that is not in common use
     collect: float = 0.5  # seeing to it that a contract pays, on each day that it does
+    say: float = 0.25  # saying something, for each who hears it; or writing it up once for all who can read it. Only words
 
     direct: float = 0.1  # a day, telling one person under you what to do, for each person under you: so it grows with the square
     layers: dict | None = None  # None: every kind of deal takes the same
@@ -101,7 +103,7 @@ class Costs:
     stake: float = 0.0  # of the coin that is given for a promise: somebody has to stand for what could be lost, and that is worth more the more it is
 
     def times(self, x):
-        return replace(self, **{k: getattr(self, k) * x for k in ("post", "sign", "meet", "draft", "collect", "direct")})
+        return replace(self, **{k: getattr(self, k) * x for k in ("post", "sign", "meet", "draft", "collect", "say", "direct")})
 
     def at(self, layer):
         if self.layers is None:
@@ -322,6 +324,19 @@ class Office:
     past: list = field(default_factory=list)  # every decision
 
 
+@dataclass
+class Board:
+    """A page that stays for as long as somebody writes on it."""
+
+    name: str
+    by: str
+    top: str
+    read: tuple | None  # names and nations; None: everybody. Whoever can write can read
+    write: tuple | None
+    last: int  # the day on which somebody last wrote on it
+    notices: list = field(default_factory=list)
+
+
 class World:
     def __init__(self, seed, costs=TODAY, place=VILLAGE):
         self.seed, self.costs, self.day = seed, costs, 1
@@ -335,6 +350,7 @@ class World:
         self.offices = {n: Office(Seat(f"the governor of {n}", "governor", n)) for n in self.place} if self.many else {}
         self.all = {**self.seats, **{o.seat.name: o.seat for o in self.offices.values()}}
         self.letters, self.staff = [], {}
+        self.said, self.boards = [], {}
         self.wages = set()  # contracts that pay for work
         self.pays = {}  # a contract to work: the one that pays for it
         self.away = Counter()  # a contract that pays for work: days on which nobody came, since it last paid
@@ -974,6 +990,59 @@ class World:
         self.note("letter", **{k: v for k, v in self.letters[-1].items() if k not in ("day", "signed")})
         return len(self.letters)
 
+    # talk: it moves nothing and binds nobody
+
+    def say(self, by, to, text):
+        to, text = [n for n in dict.fromkeys(to) if n != by], " ".join(str(text).split())[:NOTICE]
+        if strange := [n for n in to if n not in self.seats]:
+            raise Refused(f"{strange[0]} cannot be spoken to")
+        if not to or not text:
+            raise Refused("somebody has to be told something")
+        self.spend(by, self.costs.say * self.costs.words * len(to), "talk")
+        self.said.append({"day": self.day, "by": by, "to": to, "text": text})
+        self.today["things said"] += 1
+        self.note("said", by=by, to=to, text=text)
+
+    def named(self, name):
+        name = " ".join(str(name).split())[:60]
+        return next((x for x in self.boards.values() if x.name.lower() == name.lower()), None), name
+
+    def may(self, who, x, write=False):
+        def among(some):
+            return some is None or who in some or self.seats[who].nation in some
+
+        return who == x.by or among(x.write) or not write and among(x.read)
+
+    def board(self, by, name, top, read=None, write=None):
+        """Starts a board, or changes one of one's own. What others wrote on it stays."""
+        x, name = self.named(name)
+        if not name:
+            raise Refused("a board has a name")
+        if x and x.by != by:
+            raise Refused(f"there is a board {x.name} already, and it is not yours")
+        self.spend(by, self.costs.say * self.costs.words, "talk")
+        if not x:
+            x = self.boards[name] = Board(name, by, "", None, None, self.day)
+        x.top, x.read, x.write, x.last = str(top).strip()[:LETTER], None if read is None else tuple(read), None if write is None else tuple(write), self.day
+        self.note("board", by=by, name=x.name, top=x.top, read=x.read, write=x.write)
+        return x
+
+    def put_up(self, by, name, text):
+        """A notice on a board."""
+        x, name = self.named(name)
+        text = " ".join(str(text).split())[:NOTICE]
+        if not x or not self.may(by, x):
+            raise Refused(f"you know of no board {name}")
+        if not self.may(by, x, write=True):
+            raise Refused(f"you can read {x.name} but not write on it")
+        if not text:
+            raise Refused("nothing was written")
+        self.spend(by, self.costs.say * self.costs.words, "talk")
+        x.notices.append({"day": self.day, "by": by, "text": text})
+        x.last = self.day
+        self.today["notices"] += 1
+        self.note("notice", by=by, board=x.name, text=text)
+
     def sign(self, who, n):
         x = next((x for x in self.letters if x["n"] == n), None)
         if not x or who in x["signed"]:
@@ -1071,6 +1140,9 @@ class World:
         self.day += 1
         self.offers = {n: o for n, o in self.offers.items() if o.until >= self.day}
         self.coins = [o for o in self.coins if o.n in self.offers]
+        for x in [x for x in self.boards.values() if self.day - x.last > QUIET]:
+            self.note("board gone", name=x.name, by=x.by)
+            del self.boards[x.name]
         self.open = {n: c for n, c in self.open.items() if c.terms.last >= self.day or any(x > 1e-9 for x in c.owed.values())}
         self.rates.clear()
         self.trades = defaultdict(list, {k: v if len(v) < 40 else [x for x in v if x[0] > self.day - 6] or v[-5:] for k, v in self.trades.items()})
