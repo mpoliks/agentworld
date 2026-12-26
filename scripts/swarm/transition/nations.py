@@ -26,6 +26,7 @@ COSTS = {
     "today": SLOPE,
     "agents": AGENTS,  # words are cheap, to strangers and to one's own people
     "covered": COVERED,  # words are cheap, but somebody must stand for what a deal could lose
+    "half covered": replace(COVERED, stake=0.01),
     "deals only": replace(AGENTS, command=1.0),  # words to strangers only
     "directing only": replace(SLOPE, command=0.01),
     "matter too": replace(AGENTS.times(0.01), direct=AGENTS.direct, command=1.0),  # as if work could be seen and handed over like a letter, and directing people stays as it is
@@ -129,7 +130,7 @@ CORNERS = [
     ("spot", "agents"), ("spot tower", "agents"),
     ("direct", "deals only"), ("direct", "directing only"), ("direct", "matter too"),
 ]  # fmt: skip
-NEW = [("kept", "agents"), ("closed", "agents"), ("closed", "today"), ("giant", "agents"), ("closed giant", "agents"), ("direct", "covered"), ("tower", "covered"), ("debt", "covered")]
+NEW = [("kept", "agents"), ("closed", "agents"), ("closed", "today"), ("giant", "agents"), ("closed giant", "agents"), ("direct", "covered"), ("tower", "covered"), ("debt", "covered"), ("tower", "half covered"), ("debt", "half covered")]
 POLICY = [("direct", "agents", "easy", False), ("direct", "agents", "tight", False), ("tower", "agents", "easy", False), ("tower", "agents", "tight", False), ("direct", "agents", "swayed", True), ("tower", "agents", "swayed", True)]
 ALONE = [("kept", "spot"), ("spot", "kept"), ("kept", "closed"), ("closed", "kept")]
 SHOWN = ["in firms", "team", "largest", "land closed", "time on deals", "bottom", "top", "take", "claims", "layers", "harvest", "abroad", "claims abroad", "welfare", "poorest", "richest", "steady", "farmers eat", "moved", "rate", "heard"]

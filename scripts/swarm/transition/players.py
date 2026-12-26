@@ -171,13 +171,26 @@ class Player:
         kept = at * (c.post + 3 * lots * c.sign) / 40 + c.direct * c.command * lots**2
         if self.style.hire == "daily" or self.style.hire == "cheaper" and daily < kept:
             return
-        mine, own = w.runs(self.me), 0 if s.kind == "firm" else 10
-        have = sum(u * w.value(k) for k in w.open.values() if k.terms.what == "hours" and k.terms.last > w.day + 1 for u in [k.held.get(self.me, 0.0)] if u)
-        gap = 0.85 * (m.get("plan", FULL * len(mine)) / w.sowing - own) - have
-        pay = m["wage"]
-        if gap >= 4:
-            first, last = w.day + 1, w.day + 40
-            tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{20 * pay:.3f}", first + 4, last, 5), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=[n for x in dict.fromkeys(f.nation for f in mine) for n in w.of(x)])
+        mine = w.runs(self.me)
+        places = list(dict.fromkeys(f.nation for f in mine))
+        for place in places:
+            there = [f for f in mine if f.nation == place]
+            have = sum(u * w.value(k) for k in w.open.values() if k.terms.what == "hours" and k.terms.last > w.day + 1 and (len(places) == 1 or w.all[k.by].nation == place) for u in [k.held.get(self.me, 0.0)] if u)
+            own = 10 if s.kind != "firm" and place == places[0] else 0
+            gap = 0.85 * (sum(m.get("plans", {}).get(f.name, FULL) for f in there) / w.sowing - own) - have
+            pay = self.part(there[0])["wage"]
+            if gap >= 4:
+                first, last = w.day + 1, w.day + 40
+                tried(w.post, self.me, Bundle(promise=(1.0, Terms(f"{20 * pay:.3f}", first + 4, last, 5), "wages")), Bundle(promise=(1.0, Terms("4", first, last, what="hours"), "work")), int(gap / 4), to=w.of(place))
+
+    def part(self, f):
+        """What it knows about hiring for one field. Who farms several does for each what a small farm does for its one."""
+        m, names = self.m, [x.name for x in self.w.runs(self.me)]
+        if m.get("home") not in names:
+            m["home"] = names[0]
+        if f.name == m["home"]:
+            return m
+        return m.setdefault("parts", {}).setdefault(f.name, {"wage": self.w.rate("hours", f.nation) * self.w.change(f.nation, self.s.nation)})
 
     def job(self):
         """Work for forty days, if it pays nearly what the day does and there is time for it."""
@@ -281,7 +294,7 @@ class Player:
                 w.move(w.contracts[n], name, self.me, 1.0)
                 w.contracts[n].price = w.worth(n)
             if name:
-                w.seats[name].memo.update({k: v for k, v in self.m.items() if k in ("wage", "ask", "plan", "plans", "rate")})
+                w.seats[name].memo.update({k: v for k, v in self.m.items() if k in ("wage", "ask", "plan", "plans", "rate", "parts", "home")})
 
     def lives_on(self, fields, name=None):
         w = self.w
@@ -336,12 +349,12 @@ class Player:
     def work(self, turn):
         keep = 2 * self.w.costs.sign * self.w.costs.at("hours") if turn == 0 else 0
         def pay(o):
-            return o.give.coin or o.give.grain * self.rate("grain")
+            return self.gets(o.give.coin, o.give.of) or o.give.grain * self.rate("grain")
 
-        jobs = [o for o in self.seen() if o.want.only("hours") and (o.give.only("coin") and o.give.of == self.s.nation or o.give.only("grain"))]
+        jobs = [o for o in self.seen() if o.want.only("hours") and (o.give.only("coin") and (o.give.of == self.s.nation or not self.w.reach(self.me, o.by)) or o.give.only("grain"))]  # the coin of another nation too, from whoever has land here
         for o in sorted(jobs, key=lambda o: -(pay(o) / o.want.hours - self.fee(o) / 12)):
             left = self.s.hours - keep - self.w.price_of(self.me, o)[0]
-            times = min(o.times, int(left / o.want.hours), int(self.w.seats[o.by].coin / o.give.coin if o.give.coin else self.w.seats[o.by].grain / o.give.grain))
+            times = min(o.times, int(left / o.want.hours), int(self.w.seats[o.by].purse[o.give.of] / o.give.coin if o.give.coin else self.w.seats[o.by].grain / o.give.grain))
             if times >= 1 and pay(o) / o.want.hours > 0.5 * self.rate("hours"):
                 tried(self.w.take, self.me, o.n, times)
 
@@ -350,20 +363,19 @@ class Player:
     def farm(self, turn):
         w, s, m, mine = self.w, self.s, self.m, self.w.runs(self.me)
         p = max(w.phase(f.name) for f in mine)  # of what is harvested next
-        hands = sorted((o for o in self.seen() if o.give.only("hours") and o.want.only("coin")), key=lambda o: self.cost(o.want) / o.give.hours) if w.many else []
-        if hands:
-            much = m.get("plan", FULL) / w.sowing if len(mine) > 1 else 0  # who needs many looks at what the last of them asks, not the first
-            for o in hands:
-                much -= o.times * o.give.hours
-                if much <= 0 or o is hands[-1]:
-                    m["wage"] = min(m["wage"], 1.02 * self.cost(o.want) / o.give.hours)
-                    break
-        wage, price = m["wage"], self.rate("grain") * (0.88 if self.style.route == "dealers" else 0.97) / (1 + w.base(s.nation))
+        parts, one = {f.name: self.part(f) for f in mine}, len(mine) == 1
+        offered = sorted((o for o in self.seen() if o.give.only("hours") and o.want.only("coin")), key=lambda o: self.cost(o.want) / o.give.hours) if w.many else []
+        hands = {f.name: [o for o in offered if one or w.all[o.by].nation == f.nation] for f in mine}
+        price = self.rate("grain") * (0.88 if self.style.route == "dealers" else 0.97) / (1 + w.base(s.nation))
         if w.many:
             price *= 1 - w.rent  # it does not keep what goes to the owners
         plans = m.setdefault("plans", {})
         for f in mine:  # hours that pay for themselves, and what paid lately, not only today
-            best = min(700.0, (BEND * YIELD * w.land(f.name) * USUAL * price * (1 - ROAD * w.apart(f.nation, s.nation)) / wage) ** (1 / (1 - BEND)))
+            d = parts[f.name]
+            if hands[f.name]:
+                first = hands[f.name][0]
+                d["wage"] = min(d["wage"], 1.02 * self.cost(first.want) / first.give.hours)
+            best = min(700.0, (BEND * YIELD * w.land(f.name) * USUAL * price * (1 - ROAD * w.apart(f.nation, s.nation)) / d["wage"]) ** (1 / (1 - BEND)))
             if turn == 0:
                 plans[f.name] = 0.85 * plans.get(f.name, float(FULL)) + 0.15 * best
         if turn == 0:
@@ -371,31 +383,36 @@ class Player:
         sown = {f.name: f for f in mine if w.phase(f.name) < w.sowing}
         if sown:
             need = {n: max(0.0, plans.get(n, FULL) - f.ground) / (w.sowing - w.phase(n)) for n, f in sown.items()}
-            if len(mine) > 1:
-                s.sow = need if any(need.values()) else {}
-            today = max(0.0, sum(need.values()) - s.hours)
+            whole, had = sum(need.values()), s.hours
+            share = {n: x / whole if whole else 1 / len(sown) for n, x in need.items()}
+            if not one:
+                s.sow = need if whole else {}
             if turn == 0:
-                day, hoped = m.get("asked", (-9, {}))
-                before = {n: x for n, x in hoped.items() if n in sown}
-                if day == w.day - 1 and before:  # did yesterday's jobs find hands?
-                    m["wage"] = wage = min(1.5, max(0.05, wage * (1.08 if sum(sown[n].ground for n in before) < 0.8 * sum(before.values()) else 0.96)))
-                bill = sum(max(0.0, plans[n] - f.ground) for n, f in sown.items()) * wage
+                bill = 0.0
+                for n, f in sown.items():
+                    d = parts[n]
+                    if d.get("asked", (-9, 0))[0] == w.day - 1:  # did yesterday's jobs find hands?
+                        d["wage"] = min(1.5, max(0.05, d["wage"] * (1.08 if f.ground < 0.8 * d["asked"][1] else 0.96)))
+                    bill += max(0.0, plans[n] - f.ground) * d["wage"]
                 if s.coin < bill:
                     self.borrow(bill - s.coin, max(w.phase(n) for n in sown), price, mine)
-            for o in hands:
-                each = self.cost(o.want)
-                if each == math.inf:
-                    break
-                k = min(o.times, int(today / o.give.hours), int(s.coin / each), int(w.seats[o.by].hours / o.give.hours))
-                if each / o.give.hours <= 1.05 * wage and k * o.give.hours >= 4 and self.buy(o, k):
-                    today -= k * o.give.hours
-            lots = int(min(today, s.coin / wage) / 2)
-            if lots:
-                w.withdraw(self.me, m.pop("jobs", None) or -1)
-                m["jobs"] = tried(w.post, self.me, Bundle(coin=2 * wage), Bundle(hours=2.0), lots)
-                if turn == 0:
-                    whole = sum(need.values())
-                    m["asked"] = (w.day, {n: f.ground + s.hours * (part := need[n] / whole if whole else 1 / len(sown)) + 2 * lots * part for n, f in sown.items()})
+            for n, f in sown.items():
+                d, today, came = parts[n], max(0.0, need[n] - had * share[n]), 0.0
+                for o in hands[n]:
+                    each = self.cost(o.want)
+                    if each == math.inf or o.n not in w.offers:
+                        continue
+                    k = min(o.times, int(today / o.give.hours), int(s.coin / each), int(w.seats[o.by].hours / o.give.hours))
+                    if each / o.give.hours <= 1.05 * d["wage"] and k * o.give.hours >= 4 and self.buy(o, k):
+                        today -= k * o.give.hours
+                        came += k * o.give.hours
+                lots = int(min(today, s.coin / d["wage"]) / 2)
+                if lots:
+                    w.withdraw(self.me, d.pop("jobs", None) or -1)
+                    d["jobs"] = tried(w.post, self.me, Bundle(coin=2 * d["wage"]), Bundle(hours=2.0), lots, to=None if one else w.of(f.nation))
+                    if turn == 0:
+                        d["asked"] = (w.day, f.ground + (s.hours if one else had * share[n] + came) + 2 * lots)
+            wage = m["wage"]
             if s.kind == "firm" and s.hours < 2 and s.coin < 10 and s.grain > 6:  # no coin and nobody to carry anything: it pays with what is in the store
                 tried(w.post, self.me, Bundle(grain=2.2 * wage / self.rate("grain")), Bundle(hours=2.0), int(min(20, (s.grain - 5) / (2.2 * wage / self.rate("grain")))), to=w.of(s.nation))
         spare = s.grain - s.burns * 1.2 * (CYCLE - p + 1 if p != CYCLE - 1 else 2)

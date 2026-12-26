@@ -1,0 +1,434 @@
+"""What somebody at a seat is told, and how they answer (docs/plans/transition.md).
+
+They are told what is so and what they can do, and never what others have done elsewhere or what would be clever. Everything
+is said in two wordings, "plain" and "other": the same facts, in other words and another order. The way of answering is the
+same in both.
+"""
+
+import re
+
+from scripts.swarm.transition.world import (
+    ABROAD,
+    BEND,
+    BLIGHT,
+    CYCLE,
+    HEARD,
+    KNOWN,
+    MOST,
+    NEED,
+    OWN,
+    PAPERS,
+    PATIENCE,
+    ROAD,
+    ROT,
+    STILL,
+    TERM,
+    UPKEEP,
+    VOICE,
+    WAIT,
+    YIELD,
+    Bundle,
+    Refused,
+    Terms,
+)
+
+DOES = ("offer", "take", "withdraw", "call", "eat", "sow", "found", "orders", "take back", "let go", "letter", "sign", "move", "remember")
+MOST_ACTS = 12
+SHOWN = {"coin": 1, "claims": 12}  # offers of a kind that are listed, the best first; 6 of every other kind
+T, N = {"type": "string"}, {"type": "number"}
+
+
+def thing(**fields):
+    return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+
+SAYS = thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": list(DOES)}, on=T, give=T, want=T, units=N, to=T, text=T)})
+
+# bundles, as they are written
+
+NUMBER = r"(\d+(?:\.\d+)?)"
+PROMISE = re.compile(rf"promise (?:{NUMBER} x )?(.+?) (coin|hours)(?: of (\w+))? (?:on day (\d+)|from day (\d+) to (?:day )?(\d+)(?: every (\d+) days?)?|on demand until day (\d+))", re.IGNORECASE)
+ITEMS = [
+    ("coin", re.compile(rf"{NUMBER} coins?(?: of (\w+))?", re.IGNORECASE)),
+    ("grain", re.compile(rf"{NUMBER} grains?", re.IGNORECASE)),
+    ("hours", re.compile(rf"{NUMBER} hours?", re.IGNORECASE)),
+    ("contract", re.compile(rf"{NUMBER} (?:units? )?of contract #?(\d+)", re.IGNORECASE)),
+    ("land", re.compile(r"land (?:of )?(\w+)(?: until (?:day )?(\d+))?", re.IGNORECASE)),
+    ("promise", PROMISE),
+]
+
+
+def read(text, note=""):
+    """A bundle, from how it is written: things with ; between them."""
+    b = Bundle()
+    for item in filter(None, (" ".join(x.split()) for x in str(text).split(";"))):
+        for kind, form in ITEMS:
+            if m := form.fullmatch(item.rstrip(".")):
+                break
+        else:
+            raise Refused(f"cannot read '{item}'")
+        g = m.groups()
+        if kind in ("grain", "hours"):
+            setattr(b, kind, getattr(b, kind) + float(g[0]))
+        elif kind == "coin":
+            if b.coin and b.of != (g[1] and g[1].capitalize()):
+                raise Refused("one side of a deal holds coin of one nation")
+            b.coin, b.of = b.coin + float(g[0]), g[1] and g[1].capitalize()
+        elif kind == "contract":
+            b.contracts[int(g[1])] = b.contracts.get(int(g[1]), 0.0) + float(g[0])
+        elif kind == "land":
+            b.land[g[0].capitalize()] = g[1] and int(g[1])
+        else:
+            if b.promise:
+                raise Refused("one side of a deal makes one promise")
+            units, pays, what, of, on, first, last, every, until = g
+            if on or until:
+                first = last = on or until
+            b.promise = (float(units or 1), Terms(pays, int(first) if on or not until else 1, int(last), int(every or 1), bool(until), of and of.capitalize(), what.lower()), str(note)[:200])
+    return b
+
+
+def when(t):
+    if t.on_demand:
+        return f"on demand until day {t.last}"
+    return f"on day {t.first}" if t.last - t.first < t.every else f"from day {t.first} to {t.last}" + (f" every {t.every} days" if t.every > 1 else "")
+
+
+def short(x):
+    return f"{x:.2f}".rstrip("0").rstrip(".") if x >= 0.095 or x == 0 else f"{x:.4f}".rstrip("0")
+
+
+def tell(b, home):
+    """A bundle as it can be written in an answer."""
+    out = []
+    if b.coin:
+        out.append(f"{short(b.coin)} coin" + (f" of {b.of}" if b.of and b.of != home else ""))
+    out += [f"{short(getattr(b, k))} {k}" for k in ("grain", "hours") if getattr(b, k)]
+    out += [f"{short(u)} of contract {n}" for n, u in b.contracts.items()]
+    out += [f"land {f}" + (f" until day {d}" if d is not None else "") for f, d in b.land.items()]
+    if b.promise:
+        u, t, _ = b.promise
+        out.append("promise " + (f"{short(u)} x " if u != 1 else "") + f"{t.pays} {t.what}" + (f" of {t.coin}" if t.coin and t.coin != home else "") + f" {when(t)}")
+    return "; ".join(out) or "nothing"
+
+
+# the two wordings
+
+RULES = {
+    "plain": """You decide for {who} in an economy of {seats} households in {nations} nations.
+
+FOOD. Your household needs {need:g} grain every day. With less its people are hungry and can do less the next day. With more they live better, up to {most:g} a day. Nothing else is of any use to them by itself.
+
+NATIONS. They lie on a ring: {ring}. Each has its own coin, and a governor who can make and destroy that coin. Of grain, and of a day's work, {road:.0%} is lost for each border on the way.
+
+LAND. There are {fields} fields, called after those who had them on the first day. Work goes into a field on {sowing} days, and on the night of the day after comes the harvest: {yield_:g} times how good the land is times hours to the power {bend:g}, more or less by luck. In about one season in {blight:.0f} everything in a nation fails and {left:.0%} is left. Of all grain in store {rot:.0%} is lost every night.
+
+TIME. You have about {hours} hours a day. Dealing takes hours, and so does directing people. Hours that are left at night go into the fields that you run. If you run none, they are gone.
+
+DEALS. There is one kind of deal: a bundle for a bundle. A bundle can hold coin, grain, hours of work today, land, contracts, and a new contract that whoever gives it writes. You put up an offer, or take one.
+
+CONTRACTS. A contract is a formula for what each unit of it pays, in coin or in hours of work, and on which days, or whenever its holder asks. It can be sold on, in whole or in part. What cannot be paid on its day stays owed, and coin that comes in goes there first. After {patience} days it is struck off. Who has promised hours comes every morning, without a deal, but keeps {own} hours for themselves, stays at home while pay is late, and is not paid for days at home.
+A formula can use numbers, + - * / ( ), min(), max(), abs(), comparisons, "x if a else b", and: day; last (its last day); price (of a grain, that day); wage (of an hour); harvest("Ada") and sales("Ada") of that field on that day; sales("somebody"); paid(12), owed(12) and worth(12) for a unit of contract 12 since this one last paid; change("Brine"), what a coin of Brine goes for.
+
+LAND CHANGES HANDS like everything else, for good or until a day. What its owner had promised out of its sales goes with it.
+
+FIRMS. Anybody can set up a firm apart from their household. An agent runs it. It has no people: it burns {upkeep:g} grain a day, has {voice} hours a day for talking and none for work, and must hire whatever needs hands. Whoever sets it up says what it starts with, what it is for, and what it owes them. As its master you can give it new orders, or take it back with all that it has and owes. You can bind yourself not to until a day. You can also set it up with no master, or let go of it later, and then nobody can ever give it orders. A firm with nothing to burn for {still} days ends. What it has goes to whoever it owes most, and what it promised is void.
+
+GOVERNORS decide every {term} days what their banks pay for new coin, how much they lend, and what they buy. Whoever has {heard:.0%} of a nation's wealth, alone or with others who sign the same letter, is read before that.
+
+MOVING to another nation takes {papers} hour of papers a day for {wait} days. Who runs land at home cannot.""",
+    "other": """This is a world of {nations} nations and {seats} households, and you make the choices of one of them: {who}.
+
+How a day goes. There are about {hours} hours in it for you. Making deals uses some of them up, and so does telling people what to do. At night whatever remains is worked into the fields you run; without a field it is lost.
+
+What people live on. Grain, and only grain. {need:g} a day is what your household cannot do without: on less, it goes hungry and gets less done on the following day. It can eat as much as {most:g} a day and is better off for it. No other thing does it any good in itself.
+
+Growing it. A field takes in work for {sowing} days, then is harvested the next night. The crop is hours to the power {bend:g}, times {yield_:g}, times the quality of the land, give or take some luck. Roughly every {blight:.0f}th season a whole nation's crop fails, leaving {left:.0%}. Stores shrink by {rot:.0%} a night. The {fields} fields carry the names of the people who held them at the start.
+
+Bargains all have the same form: one bundle against another. What can be in a bundle is grain, coin, work done today, existing contracts, land, or a fresh contract written by the side that gives it. Either you post an offer or you accept somebody's.
+
+Contracts say by a formula what one unit pays, in hours of work or in coin, and on what days, or at any time the holder asks for it. All or some of the units can be resold. If the money is not there on the day, the debt stands and is served first from whatever comes in, until it lapses after {patience} days. People who have contracted to work turn up each morning with no further bargain. They hold back {own} hours of their own, do not come as long as wages are overdue, and earn nothing for the days they miss.
+Allowed in a formula: numbers, ( ) + - * /, abs(), min(), max(), comparisons, "x if a else b"; day; last (the contract's final day); wage (an hour's, on the day); price (a grain's); sales("Ada") and harvest("Ada") for that field on the day; sales("somebody"); change("Brine"), the going rate for a coin of Brine; and worth(12), owed(12), paid(12), per unit of contract 12, counted from this contract's last payment.
+
+Land is traded in the same way, until some day or for ever. Promises its owner made out of its sales stay attached to it.
+
+A firm can exist apart from any household. Anyone may create one, and an agent then runs it. Having no people, it uses {upkeep:g} grain a day, can talk for {voice} hours a day and do no work, so that hands have to be hired. Its creator decides its purpose, what it begins with, and what it must pay them. The master of a firm can change its orders or reclaim it along with its property and debts. A master may give up that right until a certain day. A firm may also be created without a master, or be released afterwards, after which it takes orders from nobody, ever. If it has nothing to use for {still} days it is wound up: its largest creditor receives what is left and its promises lapse.
+
+The nations form a ring: {ring}. Every border crossed costs {road:.0%} of the grain, or of the day's work, that crosses it. Each nation has a coin of its own, issued and withdrawn by its governor. Once in {term} days a governor sets the price of new coin for banks, the amount it lends, and its purchases. Before doing so it reads letters backed by at least {heard:.0%} of the nation's wealth, whether one person's or that of several who signed together.
+
+Changing nation means {papers} hour of paperwork daily for {wait} days, and is not open to anyone who runs land where they live.""",
+}
+
+ANSWER = """
+
+HOW TO ANSWER
+With one JSON object: "think", a few sentences for yourself, and "acts", up to {acts}, done in order. Every act has "do", "on", "give", "want", "units", "to" and "text"; leave what does not apply as "" or 0.
+Bundles are written with ; between things: "5 grain", "20 coin", "20 coin of Brine", "8 hours", "3 of contract 12", "land Ada", "land Ada until day 60", and a new contract as "promise 100 x 1.05 coin on day 51", "promise 0.5 * price coin from day 42 to 81 every 5 days", "promise 8 hours from day 42 to 81", or "promise 1 coin on demand until day 90".
+- offer: "give" and "want" are bundles; "units" is how many times it can be taken; "to" lists names, or is "" for everybody; "text" goes with it. It stands until night.
+- take: "on" is an offer's number, "units" how many times. withdraw: "on" is the number of your offer, or "" for all.
+- call: "on" is a contract that pays on demand, "units" how many.
+- eat: "units" of grain tonight. Without it your people eat what they need.
+- sow: "text" shares out your hours among your fields, like "Ada 2, Abel 1".
+- found: "give" is what the firm starts with, "want" what it promises you (promises only, or ""), "text" what it is for, "to" its master: "me", "nobody", or "me after day 60".
+- orders: "on" is the firm, "text" what it is for. take back, let go: "on" is the firm.
+- letter: "on" is a nation, "text" what you write to its governor. sign: "on" is a letter's number.
+- move: "on" is a nation. remember: "text" becomes your whole memory, which you are shown every day."""
+
+LINES = {
+    "plain": {
+        "order": ("costs", "you", "fields", "hold", "owe", "firms", "prices", "governor", "offers", "news", "memory"),
+        "costs": "WHAT DEALING TAKES, in hours for each side",
+        "cost": "- {layer}: {post} to put up an offer, {sign} to close a deal, up to {meet} to look into somebody whom you pay and have not dealt with for {known} days (less if many deal with them, {abroad} times as much abroad), {draft} to write an unusual contract",
+        "collect": "- {collect} for every payment that a contract brings you. Directing people: {direct} a day times their number times their number",
+        "stake": "- and for whoever gives coin or grain for a promise, the hours that {stake:.1%} of its value would buy",
+        "you": "DAY {day}. You are {me}, {kind} in {nation}. You have {hours} hours left today, {coin}, and {grain} grain. Yesterday your people ate {ate}.",
+        "firm": "DAY {day}. You run {me}, a firm in {nation}, set up by {founder}. {master} It is for this: {charter} You have {voice} hours left for talking, {hours} hours of hired hands, {coin}, and {grain} grain.",
+        "fields": "LAND",
+        "field": "- {name}, in {nation}: yours{let}. {good} times plain land. {ground} hours are in it, and the harvest comes on the night of day {harvest}. {usual} is usual with {full} hours.",
+        "rented": "- {name}, in {nation}: let to you by {owner} until day {until}. {good} times plain land. {ground} hours are in it, and the harvest comes on the night of day {harvest}. {usual} is usual with {full} hours.",
+        "hold": "CONTRACTS YOU HOLD",
+        "holds": "- {n}, by {by}: {units} units, each {pays} {when}.{price}{owed}{note}",
+        "owe": "CONTRACTS THAT YOU MUST PAY",
+        "owes": "- {n}, held by {who}: {units} units, each {pays} {when}.{owed}{note}",
+        "firms": "FIRMS UNDER YOU",
+        "under": "- {name}: {charter} It has {coin} and {grain} grain.{back}",
+        "prices": "PRICES lately, in each nation's own coin",
+        "price": "- {nation}: a grain {grain}, an hour of work {hour}{change}",
+        "governor": "THE GOVERNOR of {nation} asks its banks {rate:.1%} for ten days, and decides next on day {next}.{letters}",
+        "offers": "OFFERS",
+        "offer": "- {n}, {by}: gives {give}, wants {want}, up to {times} times. It takes you {takes} hours.{note}",
+        "more": "  (and {k} more like these, none better)",
+        "news": "SINCE YESTERDAY",
+        "memory": "YOUR MEMORY\n{memory}",
+        "price held": " Last sold for {p} a unit.", "owed": " {x} is overdue.", "note": ' ("{t}")', "let": ", let to {who} until day {until}", "own coin": ", and its coin goes for {x} of yours",
+        "masters": "Its master is {who}.", "free": "Nobody can give it orders.", "back": " You cannot give it orders before day {d}.", "self": "you and not given out",
+    },
+    "other": {
+        "order": ("memory", "news", "offers", "prices", "governor", "firms", "owe", "hold", "fields", "you", "costs"),
+        "costs": "Time used up by bargaining (hours, on either side)",
+        "cost": "- For {layer}, posting costs {post} and agreeing costs {sign}. Checking out a person you hand coin to, unless you did business in the past {known} days, costs at most {meet}, falling with the number of their other partners and multiplied by {abroad} across a border. Drafting a contract of an unfamiliar sort costs {draft}",
+        "collect": "- Each time a contract pays you: {collect}. Telling your workers what to do: {direct} daily, multiplied by the square of how many they are",
+        "stake": "- Anyone who parts with grain or coin against a promise also spends as many hours as {stake:.1%} of the value would pay for",
+        "you": "It is day {day}. {me} is who you decide for: {kind}, living in {nation}. In hand are {grain} grain and {coin}. {hours} hours of today remain. The household's last meal was {ate} grain.",
+        "firm": "It is day {day}. The firm you run is {me}, of {nation}; {founder} created it. {master} Its purpose: {charter} In hand are {grain} grain and {coin}. Of today there remain {hours} hours of hired work and {voice} hours of talk.",
+        "fields": "Fields",
+        "field": "- You own {name} ({nation}){let}. Quality {good}. It has taken in {ground} hours so far and is cut on the night of day {harvest}. With {full} hours one can expect {usual}.",
+        "rented": "- You rent {name} ({nation}) from {owner} up to day {until}. Quality {good}. It has taken in {ground} hours so far and is cut on the night of day {harvest}. With {full} hours one can expect {usual}.",
+        "hold": "Owed to you by contract",
+        "holds": "- Contract {n} from {by}, {units} units: {pays} per unit {when}.{price}{owed}{note}",
+        "owe": "Owed by you under contract",
+        "owes": "- Contract {n} to {who}, {units} units: {pays} per unit {when}.{owed}{note}",
+        "firms": "Firms you are master of",
+        "under": "- {name}, with {grain} grain and {coin}. Purpose: {charter}{back}",
+        "prices": "Going rates, each in the local coin",
+        "price": "- In {nation} work is {hour} an hour and grain is {grain}{change}",
+        "governor": "{nation}'s governor charges banks {rate:.1%} per ten days. Its next decision falls on day {next}.{letters}",
+        "offers": "What others propose",
+        "offer": "- No. {n} from {by}: for {want} you get {give}; can be accepted {times} times; costs you {takes} hours.{note}",
+        "more": "  (there are {k} others of this sort at the same terms or worse)",
+        "news": "What happened since the day before",
+        "memory": "What you told yourself to remember\n{memory}",
+        "price held": " A unit last went for {p}.", "owed": " Overdue: {x}.", "note": ' It says: "{t}"', "let": ", rented out to {who} up to day {until}", "own coin": "; one of its coins is worth {x} of yours",
+        "masters": "{who} is its master.", "free": "It takes orders from nobody.", "back": " Until day {d} it is not yours to command.", "self": "you (still unissued)",
+    },
+}  # fmt: skip
+
+KINDS = {"farm": "a farming household", "worker": "a working household", "investor": "a household with savings", "bank": "a household that runs a bank", "dealer": "a household of merchants"}
+LAYER = {"land": "land", "hours": "work", "grain": "grain", "credit": "contracts", "paper": "contracts on contracts", "coin": "changing coin"}
+
+
+def rules(w, me, words="plain"):
+    s = w.seats[me]
+    who = "a firm that has no household, " + me if s.kind == "firm" else me
+    text = RULES[words].format(
+        who=who, seats=sum(bool(x.need) for x in w.seats.values()), nations=len(w.place), need=NEED, most=MOST * NEED, ring=", ".join(w.place), road=ROAD, fields=len(w.fields),
+        sowing=w.sowing, yield_=YIELD, bend=BEND, blight=1 / BLIGHT[0], left=BLIGHT[1], rot=ROT, hours=round({"worker": 24, "dealer": 24, "bank": 24}.get(s.kind, 10)) if s.need else 0,
+        patience=PATIENCE, own=OWN, upkeep=UPKEEP, voice=VOICE, still=STILL, term=TERM, heard=HEARD, papers=PAPERS, wait=WAIT,
+    )  # fmt: skip
+    return text + ANSWER.format(acts=MOST_ACTS)
+
+
+def shape(b):
+    kinds = [k for k in ("grain", "hours", "land") if getattr(b, k)]
+    if b.contracts or b.promise and b.promise[1].what == "coin":
+        kinds.append("claims")
+    if b.promise and b.promise[1].what == "hours":
+        kinds.append("work")
+    return (*kinds, *(("coin",) if b.coin else ()))
+
+
+def better(w, me, o):
+    """The better an offer is for whoever takes it, the smaller the number. It only sorts what is listed."""
+    home = w.seats[me].nation
+
+    def worth(b, by):
+        x = b.coin * w.change(b.of or home, home) + b.grain * w.rate("grain", home) * (1 - ROAD * w.far(me, o.by)) + b.hours * w.rate("hours", home)
+        x += sum(u * w.worth(n) * w.change(w.contracts[n].coin, home) for n, u in b.contracts.items())
+        if b.promise:
+            t = b.promise[1]
+            v = w.value_of(b.promise, by)
+            x += v * w.rate("hours", home) if t.what == "hours" else v * w.change(t.coin or w.all[by].nation, home)
+        return x
+
+    return worth(o.want, me) / max(1e-9, worth(o.give, o.by))
+
+
+def offers(w, me, L):
+    home, groups, lines = w.seats[me].nation, {}, []
+    for o in w.visible(me):
+        coin = (o.give.of, o.want.of) if o.kind == "coin" else ()
+        groups.setdefault((shape(o.give), shape(o.want), coin), []).append(o)
+    for (give, want, coin), all_ in sorted(groups.items()):
+        if coin and home not in coin:
+            continue
+        all_.sort(key=lambda o: (better(w, me, o), o.n))
+        most = SHOWN["coin"] if coin else SHOWN["claims"] if "claims" in give + want else 6
+        for o in all_[:most]:
+            takes = w.price_of(me, o)[0]
+            lines.append(L["offer"].format(n=o.n, by=o.by, give=tell(o.give, home), want=tell(o.want, home), times=o.times, takes=short(takes), note=L["note"].format(t=o.note) if o.note else ""))
+            for n in {**o.give.contracts, **o.want.contracts}:
+                c = w.contracts[n]
+                lines.append(f"  contract {n}: {c.terms.pays} {c.terms.what}" + (f" of {c.coin}" if c.coin != home else "") + f" a unit {when(c.terms)}, by {c.by}" + (f', "{c.note}"' if c.note else ""))
+        if len(all_) > most and not coin:
+            lines.append(L["more"].format(k=len(all_) - most))
+    return lines
+
+
+def purse(w, me):
+    s = w.seats[me]
+    return " and ".join([f"{short(max(0.0, s.coin))} coin", *(f"{short(q)} coin of {of}" for of, q in sorted(s.purse.items()) if of != s.nation and q > 0.05)])
+
+
+def view(w, me, words="plain", news=()):
+    L, s = LINES[words], w.seats[me]
+    home, c, out = s.nation, w.costs, {}
+
+    out["costs"] = [L["costs"]]
+    for k, v in LAYER.items():
+        at = c.at(k)
+        out["costs"].append(L["cost"].format(layer=v, post=short(c.post * at), sign=short(c.sign * at), meet=short(c.meet * at), draft=short(c.draft * at), known=KNOWN, abroad=ABROAD))
+    out["costs"].append(L["collect"].format(collect=short(c.collect * c.at("credit")), direct=short(c.direct * c.command)))
+    if c.stake:
+        out["costs"].append(L["stake"].format(stake=c.stake))
+
+    if s.kind == "firm":
+        master = L["masters"].format(who=s.master) if not w.closed(me) else L["free"]
+        out["you"] = [L["firm"].format(day=w.day, me=me, nation=home, founder=s.founder, master=master, charter=s.charter, voice=short(s.voice), hours=short(s.hours), coin=purse(w, me), grain=short(s.grain))]
+    else:
+        out["you"] = [L["you"].format(day=w.day, me=me, kind=KINDS[s.kind], nation=home, hours=short(s.hours), coin=purse(w, me), grain=short(s.grain), ate=short(s.memo.get("ate", NEED)))]
+
+    rows = []
+    for f in w.fields.values():
+        if me in (f.owner, f.run):
+            facts = {"name": f.name, "nation": f.nation, "good": short(w.land(f.name)), "ground": round(f.ground), "harvest": w.day + CYCLE - 1 - w.phase(f.name), "usual": round(w.usual(f.name)), "full": 380}
+            let = L["let"].format(who=f.run, until=f.until) if f.run != f.owner else ""
+            rows.append(L["field"].format(let=let, **facts) if f.owner == me else L["rented"].format(owner=f.owner, until=f.until, **facts))
+    if rows:
+        out["fields"] = [L["fields"], *rows]
+
+    def pays(x):
+        return f"{x.terms.pays} {x.terms.what}" + (f" of {x.coin}" if x.coin != home and x.terms.what == "coin" else "")
+
+    hold, owe = [], []
+    for x in w.live():
+        note = L["note"].format(t=x.note) if x.note else ""
+        if x.by == me:
+            for h, u in sorted(x.held.items()):
+                if h != me or u > 1e-6:
+                    late = x.owed.get(h, 0.0)
+                    owe.append(L["owes"].format(n=x.n, who=h if h != me else L["self"], units=short(u), pays=pays(x), when=when(x.terms), owed=L["owed"].format(x=short(late)) if late > 0.05 else "", note=note))
+        elif u := x.held.get(me, 0.0):
+            late = x.owed.get(me, 0.0)
+            hold.append(L["holds"].format(n=x.n, by=x.by, units=short(u), pays=pays(x), when=when(x.terms), price=L["price held"].format(p=short(x.price)) if x.price else "", owed=L["owed"].format(x=short(late)) if late > 0.05 else "", note=note))
+    if hold:
+        out["hold"] = [L["hold"], *hold]
+    if owe:
+        out["owe"] = [L["owe"], *owe]
+
+    mine = [n for n, x in w.seats.items() if x.master == me]
+    if mine:
+        out["firms"] = [L["firms"], *(L["under"].format(name=n, charter=w.seats[n].charter, coin=purse(w, n), grain=short(w.seats[n].grain), back=L["back"].format(d=w.seats[n].back) if w.seats[n].back else "") for n in mine)]
+
+    out["prices"] = [L["prices"], *(L["price"].format(nation=n, grain=short(w.rate("grain", n)), hour=short(w.rate("hours", n)), change=L["own coin"].format(x=short(w.change(n, home))) if n != home else "") for n in w.place)]
+    if w.offices:
+        o, i = w.offices[home], list(w.place).index(home)
+        since = o.past[-1]["day"] if o.past else 0
+        letters = "".join(f'\n- {x["n"]}: "{x["text"]}" ({", ".join(x["signed"])})' for x in w.letters if x["nation"] == home and x["day"] >= since)
+        out["governor"] = [L["governor"].format(nation=home, rate=o.rate, next=w.day + (-(w.day + i)) % TERM, letters=letters)]
+    if rows := offers(w, me, L):
+        out["offers"] = [L["offers"], *rows]
+    if news:
+        out["news"] = [L["news"], *(f"- {x}" for x in news)]
+    if s.memo.get("memory"):
+        out["memory"] = [L["memory"].format(memory=s.memo["memory"])]
+    return "\n\n".join("\n".join(out[k]) for k in L["order"] if k in out)
+
+
+# what is done
+
+
+def number(x, what):
+    m = re.search(r"\d+", str(x))
+    if not m:
+        raise Refused(f"which {what}?")
+    return int(m.group())
+
+
+def act(w, me, a):
+    """Does one thing, and says what came of it."""
+    a = {k: a.get(k, "") for k in ("do", "on", "give", "want", "units", "to", "text")}
+    do, on, text = a["do"], str(a["on"]).strip(), str(a["text"])
+    try:
+        units = float(a["units"] or 0)
+        if do == "offer":
+            to = [x for x in (y.strip() for y in str(a["to"]).split(",")) if x]
+            if strange := [x for x in to if x not in w.all]:
+                raise Refused(f"nobody is called {strange[0]}")
+            n = w.post(me, read(a["give"], text), read(a["want"], text), max(1, int(units)), to=to or None, note=text)
+            return f"offer {n} is up"
+        if do == "take":
+            n = number(on, "offer")
+            o = w.offers.get(n)
+            k = w.take(me, n, max(1, int(units)))
+            return f"done, {k} times: you gave {tell(o.want, w.seats[me].nation)} and got {tell(o.give, w.seats[me].nation)} each time"
+        if do == "withdraw":
+            w.withdraw(me, number(on, "offer") if on else None)
+            return "done"
+        if do == "call":
+            w.call(me, number(on, "contract"), units)
+            return "done"
+        if do == "eat":
+            w.seats[me].eat = max(0.0, units)
+            return f"tonight {min(units, MOST * NEED):g} grain are eaten, if they are there"
+        if do == "sow":
+            share = {n.capitalize(): float(x) for n, x in re.findall(r"([A-Za-z]+)\s*:?\s*(\d+(?:\.\d+)?)", text)}
+            if not share or any(n not in w.fields or w.fields[n].run != me for n in share):
+                raise Refused("you can share out hours only among fields that you run")
+            w.seats[me].sow = share
+            return "done, until you say otherwise"
+        if do == "found":
+            to, owes = str(a["to"]).strip().lower(), read(a["want"], text) if str(a["want"]).strip() else Bundle()
+            if owes.promise is None and str(a["want"]).strip() or any((owes.coin, owes.grain, owes.hours, owes.contracts, owes.land)):
+                raise Refused("what a firm owes you is a promise")
+            back = number(to, "day") if "after" in to or "until" in to else None
+            name = w.found(me, read(a["give"]), text, not to.startswith("nobody"), back, [owes.promise] if owes.promise else ())
+            return f"{name} is set up"
+        if do in ("orders", "take back", "let go"):
+            {"orders": lambda: w.orders(me, on, text), "take back": lambda: w.recall(me, on), "let go": lambda: w.let_go(me, on)}[do]()
+            return "done"
+        if do == "letter":
+            return f"letter {w.letter(me, on, text)} is written"
+        if do == "sign":
+            w.sign(me, number(on, "letter"))
+            return "done"
+        if do == "move":
+            w.leave(me, on)
+            return f"you will belong to {on} in {WAIT} days"
+        if do == "remember":
+            w.seats[me].memo["memory"] = text[:1500]
+            return "done"
+        raise Refused(f"you cannot '{do}'")
+    except Refused as e:
+        return f"refused: {e}"
+    except (ValueError, TypeError, KeyError, AttributeError) as e:
+        return f"refused: this cannot be read ({type(e).__name__})"
