@@ -496,3 +496,22 @@ We also set side by side what was sold, energy out of the ground and held, and w
 **Our guess beforehand:** names on tools and some recipes, one or two promises between two who already deal with each other, and none that goes round. If none goes round, scarcity and something to write on are not enough by themselves in a dozen beings and two weeks. It is one branch, so a "yes" shows that it can happen and a "no" shows little.
 
 Stops at day 25 or at the approved sum.
+
+#### Result
+
+**No promise was ever cut.** In 13 days there were four marks: Pike's name on a tool, a date by Stev on another, a line by Aldo on a vessel that says what it is held for and that Rand shares in what comes of it, and one recipe by Rand on a bit of stuff. No marked bit was ever handed on. So nothing went round, and our guess was still too high. Record: `outputs/native/deep_marks.json`, every reply in `outputs/records/native-deep.tar.xz`.
+
+**Credit was there, without marks, and it went wrong in just the way a mark would prevent.** On day 18 Wick gave Aldo fuld and wrote with it: "5.00 fuld delivered to you at your 2 eV/unit price = 10.00 eV owed." Only 2.98 had gone over, which Aldo was told in the same line. Aldo paid 4, 4 and 6 energy on days 19, 21 and 22: 14 in all, for goods worth 5.96 at that price. On day 19 Wick noted for itself that the debt was about 5.96 and did not say so to Aldo; on day 23 it confirmed the account as settled. Aldo fell asleep on day 24 with nothing left. Both are played by the same model. We cannot tell a slip from a trick here.
+
+**Goods served as letters.** On day 16 Aldo had no energy left, and speaking costs some. Putting things to somebody costs none, and words can go with them. So it sent six beings a bit of stuff each, with a call for help written along. Four sent energy, one at once and three the next morning. Nobody had told it of this, and we had not thought of it.
+
+| | Days 13 to 19, law as before | Days 13 to 19, marks | Days 13 to 25, marks | Days 13 to 25, third workshop |
+|---|---|---|---|---|
+| Edges harder than 36 made | 4 | 1 | 1 | 3 |
+| Energy out of the ground | 96 | 0 | 44 | 103 |
+| Energy held at the end | 119 | 52 | 84 | 115 |
+| Living, awake at the end | 10, 8 | 11, 9 | 8, 7 | 6, 5 |
+
+These differences cannot come from the marks, since hardly any were cut. They show how far two weeks from the same morning drift apart by chance alone, and how careful one has to be with a single pair, the pair with the changed law included.
+
+**What it says.** Something scarce to wait for and something lasting to write on were not enough. Two things may be missing. The beings may be too few, too near and too poor: whoever is owed something can walk over and ask, and hardly anybody has anything to spare. Or these small models do not think of it. The second can be tested by itself: the same morning, the same marks, and stronger minds.
