@@ -641,13 +641,36 @@ The errands are not the same as before, so the scores cannot be held against eac
 
 **From here on nothing is changed.** All seven sit mornings 20 to 24, once.
 
+**All seven may play.** [Every answer](../../outputs/transition/quiz_passed.json) of 26 December 2026.
+
+| | Right | Deals that went through the wrong way round | By the rule |
+|---|---|---|---|
+| Mistral 5 Flash | 70 of 70 | 0 | may play |
+| GPT-6 Luna | 70 of 70 | 0 | may play |
+| DeepSeek V4.1 Flash | 69 of 70 | 0 | may play |
+| INTELLECT-4 | 69 of 70 | 0 | may play |
+| Kimi K3.2 Flash | 69 of 70 | 0 | may play |
+| MiniMax M4 | 68 of 70 | 0 | may play |
+| GLM 5.3 | 65 of 70 | 0 | may play |
+
+In the old quiz one of them passed. So it was the test that had failed, and what we wrote about able models being unable to deal was wrong.
+
+The ten that are wrong:
+
+- Four of GLM's five: it filled in both `i_get` and `taker_gives`, one as a word and one in full, and was told that they do not say the same. This is strict, and we leave it. In a run it would be told so and could try again.
+- INTELLECT-4 once wrote what the taker *gets* under `taker_gives`. It had put what it wanted under `i_get`, so the two did not agree, and nothing went up.
+- MiniMax and GLM each took an offer that pays coin for grain for the cheapest grain, and were stopped. That is the trap that is still stepped into most often.
+- DeepSeek hired half of the hours, MiniMax hired at the dearer price, and Kimi promised a share of sales in grain, which cannot be promised.
+
+This says that they can do what they mean to. It does not say that they deal well.
+
 **Where we do not follow the review.** It would bar a model for a single offer taken the wrong way round. With 20 to take, a model that slips once in a hundred would be barred 18% of the time, so we allow one. It would refuse offers of more than one has. Somebody may have it tomorrow, so they are told instead. It would give the old form and the new one to the same models, to see what the form did. That would cost money to learn about a form that nobody will use.
 
 **In a run,** what an agent wrote for itself is set beside every promise that it offered (`meant.md`), and offers that ask for what their maker's own land or contracts bring are marked. Before a run is read, somebody reads this. If more than one offer in twenty says something else than was meant, the run is not read. No measure can do this: a backwards offer is not refused, and may look like a choice.
 
 ### What would be run, and when it stops
 
-1. The fourteen errands. A model that fails does not play. *([It has been rebuilt](#the-quiz-is-rebuilt), and nobody has sat it yet.)*
+1. The fourteen errands. A model that fails does not play. *(Done: [seven may play](#the-quiz-is-rebuilt).)*
 2. One history, three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.
