@@ -687,6 +687,10 @@ Four histories of one model are few, so two models play from the start.
 
 **A run stops by itself after five days, or after ten,** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused (coming too late does not count); people eat less than three quarters of what they need; or more than a quarter of the agents are not asked, or have fuel for less than three days and have never taken any. That nobody lends, or sells, does not stop a run: it is something to find out. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
 
+### Watching a run
+
+`python -m scripts.swarm.transition.replay today=FOLDER free=FOLDER led=FOLDER` plays the runs again from the answers that were kept, and writes a page to watch them on: two islands, a base for each household and governor, and everything that changes hands moving between them. A click on a base, a vehicle or a line of the log opens what was signed, said and thought. It asks nobody and costs nothing, works while a run is still being played, and stops if a run does not come out as it was played. The forty days of people are in it too.
+
 ### What this cannot show
 
 - **Not what agents do in life.** Our number for directing decides what pays. A finding has to be put as "at this number".
