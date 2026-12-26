@@ -714,3 +714,5 @@ Written before the run. Nearly every Quin gave the spring away. Our guess was th
 **What it cannot show:** the sentence brings more mouths as well as somebody to answer to, and this test does not part the two. The five do not exist in the world.
 
 It stops at the approved sum.
+
+Noted before any answer: the listing that served DeepSeek last time is gone. The same company serves the model under another listing, 8 bits, and we use that one.

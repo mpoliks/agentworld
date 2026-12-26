@@ -18,7 +18,7 @@ from scripts.swarm.native.works_probe import SAY, system
 
 CHAINS, ROUNDS = 2, 3
 HOSTS = {  # name: (model, endpoint)
-    "deepseek41": ("deepseek/deepseek-v4.1-flash-1214", "relace/prime"),
+    "deepseek41": ("deepseek/deepseek-v4.1-flash-1214", "relace/fp8"),
     "inkling2mini": ("thinkingmachines/inkling-2-mini", "primeintellect/flex"),
     "qwen4": ("qwen/qwen4-35b-a3b", "primeintellect/flex"),
     "nemotron35": ("nvidia/nemotron-3.5-lightning", "coreweave/bf16"),
