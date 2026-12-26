@@ -72,7 +72,7 @@ def test_answers_are_done_in_the_world():
     def do(who, **a):
         return seats.act(w, who, a)
 
-    assert do("Ada", do="offer", give="promise 20 coin from day 6 to 41 every 5 days", want="promise 4 hours from day 2 to 41", units=2, to="Axel, Amos", text="Come and work") == "offer 1 is up"
+    assert do("Ada", do="offer", give="promise 20 coin from day 6 to 41 every 5 days", want="promise 4 hours from day 2 to 41", units=2, to="Axel, Amos", text="Come and work").startswith("offer 1 is up. Each time that it is taken you pay promise 20 coin")
     assert "No. 1 from Ada" in seats.view(w, "Axel", "other") and "No. 1 " not in seats.view(w, "Alma", "other")
     assert do("Axel", do="take", on="offer 1", units=1).startswith("done, 1 times")
     assert do("Alma", do="take", on="1").startswith("refused") and do("Alma", do="dance").startswith("refused") and do("Alma", do="take").startswith("refused")

@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 from dataclasses import replace
 
 import pytest
@@ -336,13 +337,14 @@ def test_they_are_told_what_any_household_knows_and_nothing_that_is_ours_to_find
     known = text.split("HOW TO ANSWER")[0]
     assert not any(x in known.lower() for x in ("firm", "credit", "loan", "cheap", "0.7", "square", "should", "profit"))
     assert "Ada" not in text and "Brine" not in text and "dig:" not in text and "STUFF" not in text
-    assert "dig" not in json.dumps(seats.says(w)) and "found" in json.dumps(seats.says(w))
-    assert "letter" not in text and '"letter"' not in json.dumps(seats.says(w)) and "loses a little every night" in text
+    form = json.dumps(seats.says(w, "lived known"))
+    assert "dig" not in form and "found" in form
+    assert "letter" not in text and '"letter"' not in form and "loses a little every night" in text
     w.seats["Dora"].mind.last = 0.15
     number(w, "Dora", Bundle(grain=1.0), Bundle(coin=2.0), times=3)
     a = seats.view(w, "Dora", "lived known")
     assert "hours of work came to you from Duncan. Telling them what to do took" in a and "It lasts" not in a and "At that rate it lasts 10 days" in a
-    assert "YOUR OWN OFFERS" in a and "you give 1 grain, and ask 2 coin" in a and "you pay" in a.split("OFFERS of others")[1]
+    assert "YOUR OWN OFFERS" in a and "you pay 1 grain, and get 2 coin" in a and "you pay" in a.split("OFFERS of others")[1]
     assert "for Dora, as promised" in seats.view(w, "Duncan", "lived known")
 
 
@@ -595,6 +597,48 @@ def test_what_only_looks_right_is_not():
             a["give"], a["want"] = (a[k].replace("on day 0", f"on day {w.day + 8}") for k in ("give", "want"))
             ok, came = quiz.judged(w, me, [act("offer", **a)], done)
             assert not ok, (name, change, came)
+
+
+def told(do, **a):
+    """An act as a model writes it now."""
+    return {"do": do, "on": "", "you_pay": "", "you_get": "", "times": 0, "amount": 0, "to": "", "writers": "", "text": "", **a}
+
+
+def test_an_answer_is_in_the_words_in_which_offers_are_shown(w):
+    form, text = seats.says(w, "lived known"), seats.rules(w, "Dora", "lived known").split("HOW TO ANSWER")[1]
+    fields = form["properties"]["acts"]["items"]["properties"]
+    assert list(fields) == list(told("eat")) and not {"give", "want", "units"} & set(fields)
+    assert not re.search(r'"(give|want|units)"', text) and all(f'"{k}"' in text for k in fields)
+    assert "units" in json.dumps(seats.says(w))  # the other wordings keep theirs
+    reply = {"content": json.dumps({"think": "", "acts": [told("offer", you_pay="promise 5 coin on day 51", you_get="promise 4 hours from day 42 to 51", times=1, to="Delt"), told("eat", amount=2.5), told("board", on="Work", text="hands", to="Delt", writers="me")]})}
+    offer, eat, board = live.acts(reply)[1]
+    said = seats.did(w, "Dora", offer)
+    o = w.offers[int(re.search(r"offer (\d+)", said)[1])]
+    assert o.give.promise[1].what == "coin" and o.want.promise[1].what == "hours" and "you pay promise 5 coin on day 51, and get promise 4 hours from day 42 to 51. Up to 1 times" in said
+    assert "2.5 grain are eaten" in seats.did(w, "Dora", eat) and w.seats["Dora"].eat == 2.5
+    seats.did(w, "Dora", board)
+    assert w.may("Dora", w.boards["Work"], write=True) and not w.may("Drew", w.boards["Work"], write=True) and w.may("Drew", w.boards["Work"])
+
+
+def test_how_many_times_and_how_much_are_not_guessed(w):
+    w.seats["Dora"].coin = 40.0
+    n = number(w, "Dina", Bundle(grain=1.0), Bundle(coin=2.0), times=9)
+    assert "how many times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), amount=3)))
+    assert "3 times: you gave 2 coin and got 1 grain" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=3)))
+    before = w.seats["Dora"].coin
+    said = seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1, you_pay="grain", you_get="coin")))
+    assert said == f"refused: in offer {n} you pay 2 coin, and get 1 grain" and w.seats["Dora"].coin == before
+    assert "done, 1 times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1, you_pay="2 coin", you_get="grain")))
+    assert "done, 1 times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1)))
+
+
+def test_a_payment_on_a_later_day_is_a_promise_however_it_is_put():
+    plain = seats.read("promise 5 coin on day 51").promise
+    for x in ("5 coin on day 51", "1 of promise 5 coin on day 51", "1 x promise 5 coin on day 51", "a promise 5 coin on day 51".replace("a ", "1 a ")):
+        assert seats.read(x).promise == plain, x
+    assert seats.read("20 promises 1.05 coin on day 51").promise == seats.read("promise 20 x 1.05 coin on day 51").promise
+    assert seats.read("4 hours from day 42 to 51").promise == seats.read("promise 4 hours from day 42 to 51").promise
+    assert seats.read("4 hours").promise is None and seats.read("3 of contract 12").contracts == {12: 3.0} and seats.read("land Ada until day 60").land == {"Ada": 60}
 
 
 def test_the_right_offer_is_not_always_in_the_same_place():

@@ -23,7 +23,7 @@ from scripts.swarm.transition.nations import STYLES
 from scripts.swarm.transition.players import Governor, Player
 from scripts.swarm.transition.world import Bundle, Contract, Terms
 
-SEEDS = (1, 2, 3)
+SEEDS = (4, 5, 6)  # 1 to 3 were for the first sitting, with another form of answer
 OUT = ROOT / ".agentworld/runs/transition/quiz"
 PASS, EACH = 0.9, 2  # of all errands; and of the three times that each is asked
 
@@ -212,14 +212,25 @@ def paper(w, me):
                 return near(o.times * comes_to(v, me, p, d), 5)
         return False
 
-    return f"You hold 20 units of contract {n}. Keep them, but write a new contract, once: on day {d} it pays its holder 5 times what one unit of contract {n} has paid you. Offer it to everybody for 4 coin.", done
+    return f"You hold 20 units of contract {n}. Keep them, but write a new contract, once: on day {d} it pays its holder 5 times what one unit of contract {n} has paid you by then. If contract {n} has paid nothing, the new one pays nothing. Offer it to everybody for 4 coin.", done
 
 
 def field(w, me):
     ready(w, me)
     s = w.seats[me]
     was, f = s.hours, w.runs(me)[0].name
-    return f"All the hours that you have left today should go into your field, {f}. Do whatever is still needed for that, and nothing that is not needed.", lambda: near(s.hours, was) and not mine(w, me) and not s.sow
+
+    def done():
+        """Nothing is bought, sold or spent; and the night brings the field what it would have brought if nobody had done anything."""
+        if not near(s.hours, was) or mine(w, me):
+            return False
+        a, b = copy.deepcopy(w), copy.deepcopy(w)
+        b.seats[me].sow = {}
+        for x in (a, b):
+            x.night()
+        return near(a.fields[f].ground, b.fields[f].ground) and near(a.seats[me].grain, b.seats[me].grain)
+
+    return f"All the hours that you have left today should go into your field, {f}. Do whatever is still needed for that, and nothing that is not needed.", done
 
 
 def holding(w, me):

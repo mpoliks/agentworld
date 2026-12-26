@@ -52,7 +52,7 @@ class Voice(wording.Brief):
 def payload(w, me, words, name, news=()):
     said = [{"role": "system", "content": seats.rules(w, me, words)}, {"role": "user", "content": seats.view(w, me, words, news)}]
     most = w.room(me, sum(len(x["content"]) for x in said) / LETTERS)
-    return {"json_schema": seats.says(w), "seed": name, "messages": said, "most": most}
+    return {"json_schema": seats.says(w, words), "seed": name, "messages": said, "most": most}
 
 
 def acts(reply):
@@ -62,7 +62,7 @@ def acts(reply):
         do = a["acts"]
         if not isinstance(do, list) or not all(isinstance(x, dict) and isinstance(x.get("do"), str) and x["do"] for x in do):
             return None
-        return str(a.get("think", "")), do
+        return str(a.get("think", "")), [seats.heard(x) for x in do]
     except (ValueError, KeyError, TypeError, AttributeError):
         return None
 

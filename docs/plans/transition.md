@@ -533,6 +533,15 @@ We looked at each wrong answer and found none that was marked wrongly. They are 
 
 If the last errand is not counted against them, they have 83% and 76%, and still fail. The first two kinds matter most: they go through without any complaint, and in a run they would look like a choice. That both models make them suggests that our form of answer is part of the cause. If the form is changed, the errands have to be set again on mornings that no model has seen, with the same pass mark.
 
+**The form was changed, and they sit again.** Written before the second sitting:
+
+- An answer now has the words in which offers are shown: `you_pay` and `you_get`, in place of `give` and `want`. How many *times* and how *much* have a place each, in place of one number for both. If only the wrong one is filled in, it is refused and not guessed.
+- Whoever takes an offer can say in a word what they mean to pay and get. If the offer says otherwise, nothing is done. Whoever makes one is told what it says: "each time that it is taken you pay this, and get that".
+- A payment on a later day is read as a promise, whether it is called one or not.
+- The errand for a contract on a contract now says that the new one pays nothing if the old one has paid nothing.
+- **One mark is changed.** Putting all hours by hand into one's only field counts as right, if the field and the household have the same on the next morning as if nothing had been done. They do.
+- Three new mornings (4 to 6), the same two models, and the same pass mark: nine in ten, and each errand two times out of three. **There will be no third form.** Whoever fails now does not play, and we look for other models.
+
 ### What would be run, and when it stops
 
 1. The fourteen errands, for two models. One that fails does not play.
