@@ -10,8 +10,8 @@ is done in turn. What a turn burns is what the model really read and wrote. Who 
 The world is the small one (pair.py), or with --world eight the first one, with eight nations and open ground. After five days
 a run of the small one is looked at, and goes no further if it is broken (trouble).
 
-Every reply is kept, and so is every silence, so a run that stops goes on from there when it is started again, without asking
-anything twice.
+Every reply is kept, so a run that stops goes on from there when it is started again, without asking anything twice. If nobody
+answers a question, the run pauses before anything of that moment is done: a silence is a fault of the line and not a decision.
 """
 
 import argparse
@@ -27,6 +27,7 @@ from scripts.swarm.firms import hosted
 from scripts.swarm.transition import pair, seats, wording
 from scripts.swarm.transition.nations import COSTS, inherited
 from scripts.swarm.transition.players import Governor
+from scripts.swarm.transition.world import plain
 
 OUT = ROOT / ".agentworld/runs/transition/live"
 MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answer)
@@ -55,12 +56,34 @@ def payload(w, me, words, name, news=()):
 
 
 def acts(reply):
-    """What it wants to do, or None if that cannot be read."""
+    """What it wants to do, or None if that cannot be read. To do nothing is a choice, and has to be said in the right form."""
     try:
         a = json.loads(reply["content"])
-        return str(a.get("think", "")), [x for x in a["acts"] if isinstance(x, dict)][: seats.MOST_ACTS]
+        do = a["acts"]
+        if not isinstance(do, list) or not all(isinstance(x, dict) and isinstance(x.get("do"), str) and x["do"] for x in do):
+            return None
+        return str(a.get("think", "")), do
     except (ValueError, KeyError, TypeError, AttributeError):
         return None
+
+
+class Paused(RuntimeError):
+    """A question that nobody answered."""
+
+
+def carry(w, who, reply, done):
+    """The agent burns what it read and wrote, and then does what it wants to."""
+    w.turn(who, reply["prompt_tokens"], reply["tokens"])
+    if done is None:
+        return ["Your answer could not be read, so nothing was done."]
+    came = [f"{seats.deed(a)}: {seats.did(w, who, a)}" for a in done[1][: seats.MOST_ACTS] if who in w.seats]
+    return came + [f"the last {len(done[1]) - seats.MOST_ACTS} things were left undone, since {seats.MOST_ACTS} are the most"] * (len(done[1]) > seats.MOST_ACTS)
+
+
+def late(before, who, reply, done, came):
+    """What was refused, but would have gone through if nobody had acted since this agent looked. That is no mistake of its own."""
+    alone = carry(copy.deepcopy(before), who, reply, done)
+    return [c.replace(": refused: ", ": too late, others were faster: ", 1) if ": refused: " in c and ": refused: " not in a else c for c, a in zip(came, alone, strict=False)] + came[len(alone) :]
 
 
 class Live:
@@ -73,8 +96,7 @@ class Live:
         if world == "eight":
             w.open_ground()
         self.start = {n: w.net(n) for n in w.seats}
-        self.silent = keep and keep.with_name("silent.jsonl")  # questions that nobody answered: they stay unanswered when a run is taken up again
-        self.silences = set(map(json.loads, self.silent.read_text().splitlines())) if self.silent and self.silent.exists() else set()
+        self.slots, self.catalogue = Counter(), set()  # what became of every look that was due; and the offers that somebody has been shown
         self.since, self.news, self.record = w.day, {}, []
         self.governors = [Governor(w, n, school) for n in w.place]
         names = sorted(askers)
@@ -100,44 +122,62 @@ class Live:
 
     def ask(self, job):
         who, x = job
-        if x["seed"] in self.silences:
-            return None
         try:
             return self.askers[self.w.seats[who].mind.model](x)
         except RuntimeError as e:
             if isinstance(e, hosted.OverBudget | hosted.Refused):
                 raise
-            return None  # nobody answered, and that is not the agent's doing
+            raise Paused(f"nobody answered {x['seed']}") from e
 
     def turn(self, t, pool):
         w, order = self.w, sorted(self.w.seats)
         w.luck("order", w.day, t).shuffle(order)
-        wide = WIDE[self.world]
+        wide, due = WIDE[self.world], self.slots.total() + len(order)
         for i in range(0, len(order), wide):
             jobs = []
             for who in order[i : i + wide]:
-                if who in w.seats and (x := self.look(who, t)):
-                    self.model(who)
-                    jobs.append((who, x))
-            for (who, x), reply in zip(jobs, list(pool.map(self.ask, jobs)), strict=True):
                 if who not in w.seats:
+                    self.slot(t, who, "gone")
+                elif x := self.look(who, t):
+                    self.model(who)
+                    book = seats.shown(w, x["messages"][1]["content"], self.words)
+                    self.list(book)
+                    jobs.append((who, x, book))
+                else:
+                    self.slot(t, who, "no fuel")
+            replies = list(pool.map(self.ask, [j[:2] for j in jobs]))  # all of them, or the run pauses here
+            before = copy.deepcopy(w) if len(jobs) > 1 else None
+            for k, ((who, _, book), reply) in enumerate(zip(jobs, replies, strict=True)):
+                if who not in w.seats:
+                    self.slot(t, who, "gone")
                     continue
-                if reply is None:
-                    if self.silent and x["seed"] not in self.silences:
-                        self.silences.add(x["seed"])
-                        with self.silent.open("a") as f:
-                            f.write(json.dumps(x["seed"]) + "\n")
-                    w.seats[who].mind.asked = True
-                    continue
-                n = w.seats[who].mind
-                w.turn(who, reply["prompt_tokens"], reply["tokens"])
-                done = acts(reply)
-                came = [f"{seats.deed(a)}: {seats.did(w, who, a)}" for a in done[1] if who in w.seats] if done else ["Your answer could not be read, so nothing was done."]
+                n, done, log = w.seats[who].mind, acts(reply), len(w.log)
+                still = {o["offer"]: w.offers[o["offer"]].times for o in book if o["offer"] in w.offers}
+                came = carry(w, who, reply, done)
+                if k and any(": refused: " in c for c in came):
+                    came = late(before, who, reply, done, came)
                 self.news[who] = came
-                self.write({"day": w.day, "turn": t, "seat": who, "agent": n.n, "line": n.line, "model": n.model, "think": done and done[0], "acts": done and done[1], "came": came, "read": reply["prompt_tokens"], "wrote": reply["tokens"]})
+                self.slot(t, who, "answered" if done else "unread", {
+                    "agent": n.n, "line": n.line, "model": n.model, "think": done and done[0], "acts": done and done[1], "came": came, "read": reply["prompt_tokens"], "wrote": reply["tokens"],
+                    "shown": [{**o, "left": still.get(o["offer"], 0)} for o in book], "log": [log, len(w.log)],
+                })  # fmt: skip
+        if self.slots.total() != due:
+            raise AssertionError(f"{due - self.slots.total()} looks are not accounted for")
 
-    def write(self, row):
-        self.record.append(row)
+    def list(self, book):
+        """What an offer was, the first time that somebody is shown it."""
+        new = [self.w.offers[o["offer"]] for o in book if o["offer"] not in self.catalogue]
+        self.catalogue.update(o.n for o in new)
+        if self.keep and new:
+            with self.keep.with_name("offers.jsonl").open("a") as f:
+                f.writelines(json.dumps({"offer": o.n, "day": self.w.day, "by": o.by, "to": o.to, "times": o.times, "until": o.until, "kind": o.kind, "give": plain(o.give), "want": plain(o.want), "note": o.note}) + "\n" for o in new)
+
+    def slot(self, turn, who, outcome, row=None):
+        """Every look that was due leaves one line: answered (which can be with nothing to do), unread, no fuel, or gone."""
+        self.slots[outcome] += 1
+        row = {"day": self.w.day, "turn": turn, "seat": who, "outcome": outcome, **(row or {})}
+        if outcome in ("answered", "unread"):
+            self.record.append(row)
         if self.keep:
             with self.keep.open("a") as f:
                 f.write(json.dumps(row) + "\n")
@@ -157,7 +197,7 @@ class Live:
                 self.news.pop(r["by"], None)
 
     def trouble(self):
-        """Why a run should go no further, after its first days. Fixed before any model has played."""
+        """Why a run should go no further, after its first days. Fixed before any model has played. An answer that came too late is no refusal."""
         w, came = self.w, [c for r in self.record for c in r["came"]]
         rows = [d for d in w.days if d["day"] >= self.since]
         deals = [r for r in w.log if r["kind"] == "deal" and r["day"] >= self.since and r["layer"] in ("credit", "paper") and not any("governor" in x for x in (r["by"], r["taker"]))]
@@ -193,7 +233,7 @@ class Live:
         return {
             "day": d["day"], "welfare": round(w.welfare(self.since)["welfare"], 3), "claims": round(d["claims"], 1), "kept on": round(d.get("hours of the employed", 0)), "by the day": round(d.get("hours by the day", 0)),
             "not asked": d["agents not asked"], "replaced": sum(r["kind"] == "replaced" for r in w.log), "largest line": round(d["largest line"], 3), "burnt": round(d.get("burnt by agents", 0), 2), "firms": d["firms apart"],
-            "unread": sum(r["acts"] is None for r in self.record), "turns": len(self.record), "stuffs": d.get("stuffs known", 0), "things": d.get("things", 0), "did": dict(did.most_common()), "ate": {k: round(mean(v), 2) for k, v in ate.items()},
+            "unread": sum(r["acts"] is None for r in self.record), "turns": len(self.record), "too late": sum(": too late, " in c for r in self.record for c in r["came"]), "stuffs": d.get("stuffs known", 0), "things": d.get("things", 0), "did": dict(did.most_common()), "ate": {k: round(mean(v), 2) for k, v in ate.items()},
         }  # fmt: skip
 
 
@@ -231,7 +271,8 @@ def main():
     out = OUT / a.name
     out.mkdir(parents=True, exist_ok=True)
     keep = out / "turns.jsonl"
-    keep.write_text("")  # it is written again from the replies that were kept
+    for f in (keep, keep.with_name("offers.jsonl")):
+        f.write_text("")  # they are written again from the replies that were kept
     ledger, askers = hosted.Ledger(out / "ledger.jsonl", a.cap), {}
     for name in a.models:
         askers[name] = Voice(name, ledger, out / name, host=model_screen.host(f"live {name}"))
@@ -241,14 +282,14 @@ def main():
     for i in range(a.days):
         try:
             live.day()
-        except (hosted.OverBudget, hosted.Refused) as e:
-            print(f"stopped on day {live.w.day}: {e}", flush=True)
+        except (hosted.OverBudget, hosted.Refused, Paused) as e:
+            print(f"stopped on day {live.w.day}: {e}. Start it again to go on from here", flush=True)
             break
         print(json.dumps(live.report()) + f" ${ledger.total():.3f}", flush=True)
         if a.world == "pair" and i + 1 == LOOKED and (trouble := live.trouble()):
             print(f"stopped after {LOOKED} days: " + "; ".join(trouble), flush=True)
             break
-    (out / "world.json").write_text(json.dumps(live.result() | {"complete": not trouble and live.w.day == live.since + a.days == live.since + pair.LENGTH, "seed": a.seed, "costs": a.costs, "dear": a.dear, "world": a.world, "models": a.models, "trouble": trouble, "since": live.since, "start": live.start, "end": {n: live.w.net(n) for n in live.w.seats}, "days": live.w.days, "log": [r for r in live.w.log if r["day"] >= live.since]}, default=str))
+    (out / "world.json").write_text(json.dumps(live.result() | {"complete": not trouble and live.w.day == live.since + a.days == live.since + pair.LENGTH, "seed": a.seed, "costs": a.costs, "dear": a.dear, "world": a.world, "models": a.models, "trouble": trouble, "looks": live.slots, "since": live.since, "start": live.start, "end": {n: live.w.net(n) for n in live.w.seats}, "days": live.w.days, "jobs": [r for r in live.w.jobs if r["day"] >= live.since], "log": [r for r in live.w.log if r["day"] >= live.since]}, default=str))
     print("RUN DONE", flush=True)
 
 

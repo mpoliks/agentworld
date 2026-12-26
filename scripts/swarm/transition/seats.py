@@ -581,6 +581,14 @@ def did(w, me, a):
     return said + (f". It took you {span(took)}" if took > 0.0001 and not said.startswith("refused") else "")
 
 
+def shown(w, text, words):
+    """The offers that a view had on it, in their order there: number, by whom, and how many times it could be taken."""
+    book = text.split(LINES[words]["offers"], 1)
+    lines = book[1].split("\n\n")[0].splitlines() if len(book) > 1 else []
+    found = [int(m[1]) for x in lines if (m := re.match(r"- (?:No\. )?(\d+)[, ]", x))]
+    return [{"offer": n, "by": w.offers[n].by, "times": w.offers[n].times} for n in found if n in w.offers]
+
+
 def view(w, me, words="plain", news=()):
     L, s = LINES[words], w.seats[me]
     home, c, out = s.nation, w.costs, {}

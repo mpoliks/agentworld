@@ -297,21 +297,91 @@ def test_the_command_from_the_first_question_to_the_reading(tmp_path, monkeypatc
     assert "not read, 1 of 4 pairs" in said and said.count("left out") == 2
 
 
-def test_a_silence_stays_a_silence_when_a_run_is_taken_up_again(tmp_path):
-    good, n = answer([act("eat", units=2)]), []
+def test_a_lost_answer_pauses_the_run_and_changes_nothing_in_it(tmp_path):
+    """Found by Roberto Alonso Trillo: with every answer lost, a run went on with nothing unread and nobody unasked."""
+    good, down = answer([act("eat", units=2)]), [True]
 
     def flaky(i, sent):
-        n.append(i)
-        return (500, {}) if "You are Drew," in sent["messages"][1]["content"] and len(n) < 60 else good(i, sent)
+        return (500, {}) if down[0] and "You are Drew," in sent["messages"][1]["content"] else good(i, sent)
 
+    with serving(good) as (url, _):
+        whole = play(tmp_path / "whole", url, 2)
     with serving(flaky) as (url, seen):
-        first = play(tmp_path, url, 1)
-        silent = [json.loads(x) for x in (tmp_path / "silent.jsonl").read_text().splitlines()]
-        assert silent and all(x.endswith(":Drew") for x in silent)
-        asked = len(seen)
-        n.extend([0] * 99)  # by now it would answer
-        again = play(tmp_path, url, 1)
-        assert len(seen) == asked and again.report() == {**first.report()}
+        with pytest.raises(live.Paused, match="Drew"):
+            play(tmp_path / "broken", url, 2)
+        down[0], failed = False, sum("You are Drew," in s[0]["messages"][1]["content"] for s in seen)
+        again = play(tmp_path / "broken", url, 2)
+        assert len(seen) == failed + 2 * 2 * 12  # what had been answered was not asked again
+    assert again.record == whole.record and again.report() == whole.report()  # the same history as if nothing had happened
+
+
+def test_every_look_that_was_due_is_accounted_for(tmp_path):
+    with serving(answer([act("eat", units=2)])) as (url, _):
+        x = play(tmp_path, url, 1)
+        assert x.slots == {"answered": 24}
+        for s in x.w.seats.values():
+            s.grain = s.mind.fuel = 0.0
+        x.day()
+    assert x.slots["answered"] == 24 and x.slots["no fuel"] == 24
+    rows = [json.loads(r) for r in (tmp_path / "turns.jsonl").read_text().splitlines()]
+    assert len(rows) == 48 and [r["outcome"] for r in rows[24:]] == ["no fuel"] * 24
+
+
+@pytest.mark.parametrize("said", ['"sell"', '{"do": "eat", "units": 2}', '["eat 2 grain"]', '[{"units": 2}]', '[{"do": 5}]', "null", '[{"do": "eat", "units": 2}, "and sell"]'])
+def test_a_garbled_answer_is_not_a_decision_to_do_nothing(said):
+    assert live.acts({"content": '{"think": "", "acts": ' + said + "}"}) is None
+    assert live.acts({"content": '{"think": "", "acts": []}'}) == ("", [])
+
+
+def test_who_comes_too_late_has_made_no_mistake(tmp_path):
+    """One offer, that can be taken once. Everybody who looks at the same moment wants it."""
+
+    def grab(user):
+        book = user.split("OFFERS of others")[-1]
+        mine = [x.split(",")[0][2:] for x in book.splitlines() if "the only one" in x]
+        return [act("take", on=n, units=1) for n in mine] + [act("take", on=99999, units=1)]
+
+    with serving(answer(grab)) as (url, _):
+        x = play(tmp_path, url, 0)
+        w = x.w
+        s = w.seats["Dora"]
+        s.grain, s.hours = 30.0, 20.0
+        n = number(w, "Dora", Bundle(grain=5.0), Bundle(coin=0.1), days=2, note="the only one")
+        x.day()
+    tried = [r for r in x.record if any(a["on"] == str(n) for a in r["acts"])]
+    came = [r["came"][0] for r in tried]
+    assert sum("done, 1 times" in c for c in came) == 1 and sum(": too late, others were faster" in c for c in came) == len(came) - 1 >= 1
+    assert all(": refused: offer 99999" in r["came"][-1] for r in x.record)  # what never could have worked is still refused
+    assert x.report()["too late"] == len(came) - 1
+    seen = [next(o for o in r["shown"] if o["offer"] == n) for r in tried]
+    assert all(o["by"] == "Dora" and o["times"] == 1 for o in seen) and sorted(o["left"] for o in seen) == [0] * (len(seen) - 1) + [1]
+    kept = [json.loads(r) for r in (tmp_path / "offers.jsonl").read_text().splitlines()]
+    assert len({o["offer"] for o in kept}) == len(kept) and next(o for o in kept if o["offer"] == n)["give"]["grain"] == 5.0
+    assert {o["offer"] for r in x.record for o in r["shown"]} <= {o["offer"] for o in kept}
+
+
+def test_a_view_says_which_offers_it_shows_and_in_which_order(w):
+    text = seats.view(w, "Dora", "lived known")
+    book = seats.shown(w, text, "lived known")
+    assert book and all(w.offers[o["offer"]].by == o["by"] != "Dora" for o in book)
+    at = [text.index(f"- {o['offer']}, from {o['by']}: ") for o in book]
+    assert at == sorted(at) and text.count(", from ") >= len(book)
+
+
+def test_a_job_can_be_followed_from_the_offer_to_the_hours_it_brought(w):
+    d = w.day + 1
+    w.open = {n: c for n, c in w.open.items() if c.terms.what != "hours"}
+    w.seats["Dora"].hours = w.seats["Drew"].hours = 20.0
+    n = number(w, "Dora", Bundle(promise=(1.0, Terms("9", d + 9, d + 9), "pay")), Bundle(promise=hours("4", d, d + 9)), to=["Drew"])
+    w.take("Drew", n)
+    deal = w.log[-1]
+    assert deal["offer"] == n and len(deal["made"]) == 2
+    for _ in range(2):
+        for s in w.seats.values():
+            s.memo["ate"], s.grain = 2.0, 20.0
+        w.night()
+    done = [r for r in w.jobs if r["contract"] in deal["made"]]
+    assert [(r["day"], r["by"], r["to"]) for r in done] == [(d, "Drew", "Dora"), (d + 1, "Drew", "Dora")] and done[0]["hours"] == pytest.approx(4, abs=0.8)
 
 
 def test_without_a_key_nothing_is_put_aside(tmp_path, monkeypatch):

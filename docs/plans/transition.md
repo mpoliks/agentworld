@@ -406,6 +406,16 @@ In both, agents burn for what they read and write. At today's costs they therefo
 
 **The older results.** All numbers further up were made before this. The corners were [played again](../../outputs/transition/nations_replay.json) on the mended engine. Averages move by up to about 9%, and ten of eleven versions read as before. The one that does not: paper on paper at today's costs now just counts as lift (layers 1.54 times those of people, where 1.5 is the line, and 1.43 before).
 
+**And what Roberto Alonso Trillo found.** Their [audit](https://github.com/mpoliks/agentworld/blob/e0b746a/docs/plans/h6_transition_audit.md) was of the version before this one. These held here too, and are mended:
+
+| What they found | Now |
+|---|---|
+| With every answer lost, nothing was unread and nobody was unasked | If nobody answers a question, the run pauses before anything of that moment is done. Started again, it is the same history as if nothing had happened. Every look that was due leaves a line: answered, unread, no fuel, or gone |
+| An answer in the wrong form was read as a choice to do nothing | It cannot be read, and counts as such |
+| Somebody who comes too late looks like somebody who was refused | What was refused is tried again on a copy of the world as it was when the agent looked. If it goes through there, it is noted as too late. That does not count towards stopping a run |
+| What somebody chose cannot be judged without what they could choose from | For each look, the offers that were shown, in their order, and how many of each were left when the agent's turn came. Offers are shown with the best price first |
+| A job that goes on is not a job that was chosen again | Each deal names its offer and the contracts that it made, and each contract the hours that it brought on each day. Renewals can be told from first jobs. The readings below do not do that yet |
+
 ### What an agent is told
 
 What anybody would know who has lived there for forty days, and no more: what people need to eat, that hours are for one day, that work left over goes into the fields, that more work brings more grain but each hour a little less, which way an offer goes, that contracts are paid by themselves, and that people who have promised work turn up for it. It is not told how long things take, what they cost, what pays, or that anybody is watching for firms or finance.
@@ -475,7 +485,7 @@ It is not a test of dealing well. It only shows that a model can do what it mean
 3. If neither run was stopped, three more pairs in other histories. Only four together are read.
 4. Two pairs with thinking at a quarter of its price. They are described and not read by the rules, since two are too few.
 
-**A run stops by itself after five days** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused; private people have made fewer than five deals in contracts that are not about work, not counting any with a governor; people eat less than three quarters of what they need; more than a quarter of the agents are not asked; or nobody sells grain. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
+**A run stops by itself after five days** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused (coming too late does not count); private people have made fewer than five deals in contracts that are not about work, not counting any with a governor; people eat less than three quarters of what they need; more than a quarter of the agents are not asked; or nobody sells grain. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
 
 ### What this cannot show
 

@@ -388,6 +388,7 @@ class World(Minds, Goods):
         self.away = Counter()  # a contract that pays for work: days on which nobody came, since it last paid
         self.coins = []  # offers to change money
         self.offers, self.contracts, self.log, self.days = {}, {}, [], []
+        self.jobs = []  # what each promise of work brought, day by day. Not in the log: scripted players draw their luck by its length
         self.open = {}  # contracts that can still pay
         self.next_offer = self.next_contract = 1
         self.met = {}  # a pair: the last day they closed a deal
@@ -862,7 +863,7 @@ class World(Minds, Goods):
         if not o.times:
             del self.offers[n]
         self.count(o, who, times, layer)
-        self.log[-1] |= {"took": {x: round(h, 4) for x, h in fees.items()}, "layer": layer}
+        self.log[-1] |= {"took": {x: round(h, 4) for x, h in fees.items()}, "layer": layer, "offer": n, "made": [k for k, _ in new]}
         return times
 
     def priced(self, b, of):
@@ -1408,6 +1409,7 @@ class World(Minds, Goods):
                 hands += came / LOT
                 if came > 0:
                     self.went[c.by][h] += came
+                    self.jobs.append({"day": self.day, "by": c.by, "to": h, "contract": c.n, "hours": round(came, 4)})
                 if c.terms.last - c.terms.first + 1 < STAY:  # work by the day, whatever it is written on
                     self.today["hours by the day"] += came
                     continue
