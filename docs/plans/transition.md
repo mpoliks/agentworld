@@ -584,7 +584,7 @@ So this shows neither that the others cannot play nor that Mistral 5 Flash alone
 
 ### What would be run, and when it stops
 
-1. The fourteen errands. A model that fails does not play. *(Done for eight models: [one may play](#before-a-model-plays-fourteen-errands).)*
+1. The fourteen errands. A model that fails does not play. *(Eight models sat, and [the verdicts are in doubt](#before-a-model-plays-fourteen-errands).)*
 2. One history, three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.
