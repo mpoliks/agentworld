@@ -1,0 +1,342 @@
+{
+  "981301": {
+    "kept": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 7494.0,
+        "hours": {
+          "continuation": 1315.06653,
+          "inherited": 6961.03233,
+          "overlap": 3288.93833,
+          "return": 1720.24158,
+          "spot": 7494.0,
+          "spot_conversion": 425.03133
+        },
+        "pairs": {
+          "continuation": 9,
+          "inherited": 35,
+          "overlap": 18,
+          "return": 9,
+          "spot": 66,
+          "spot_conversion": 5
+        },
+        "term_share": 0.646581
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 3656.0,
+        "hours": {
+          "continuation": 1545.62371,
+          "overlap": 2979.36754,
+          "return": 1047.57978,
+          "spot": 3656.0,
+          "spot_conversion": 708.69467
+        },
+        "pairs": {
+          "continuation": 15,
+          "overlap": 22,
+          "return": 19,
+          "spot": 56,
+          "spot_conversion": 6
+        },
+        "term_share": 0.632092
+      },
+      "continued_pairs": 15,
+      "continued_preexisting_pairs": 15,
+      "prior_spot_before_offer": 6,
+      "prior_spot_before_takeover": 3,
+      "starts": 6,
+      "ten_days": {
+        "sustained": 6
+      },
+      "welfare": 1.0648
+    },
+    "silent": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {
+          "inherited": 2943.95348
+        },
+        "pairs": {
+          "inherited": 34
+        },
+        "term_share": 1.0
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {},
+        "pairs": {},
+        "term_share": null
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 0.149822
+    },
+    "spot": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 13470.0,
+        "hours": {
+          "inherited": 7107.72067,
+          "spot": 13470.0
+        },
+        "pairs": {
+          "inherited": 35,
+          "spot": 64
+        },
+        "term_share": 0.345409
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 8668.0,
+        "hours": {
+          "spot": 8668.0
+        },
+        "pairs": {
+          "spot": 56
+        },
+        "term_share": 0.0
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 1.081171
+    }
+  },
+  "981302": {
+    "kept": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 7562.0,
+        "hours": {
+          "continuation": 1266.19789,
+          "inherited": 6383.59307,
+          "overlap": 2730.30282,
+          "return": 2403.78259,
+          "spot": 7562.0,
+          "spot_conversion": 732.5856
+        },
+        "pairs": {
+          "continuation": 8,
+          "inherited": 33,
+          "overlap": 17,
+          "return": 15,
+          "spot": 63,
+          "spot_conversion": 6
+        },
+        "term_share": 0.641245
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 3578.0,
+        "hours": {
+          "continuation": 1293.79176,
+          "overlap": 2652.40833,
+          "return": 1742.47021,
+          "spot": 3578.0,
+          "spot_conversion": 260.48843
+        },
+        "pairs": {
+          "continuation": 16,
+          "overlap": 24,
+          "return": 24,
+          "spot": 61,
+          "spot_conversion": 7
+        },
+        "term_share": 0.624442
+      },
+      "continued_pairs": 16,
+      "continued_preexisting_pairs": 16,
+      "prior_spot_before_offer": 6,
+      "prior_spot_before_takeover": 2,
+      "starts": 7,
+      "ten_days": {
+        "censored": 1,
+        "sustained": 6
+      },
+      "welfare": 0.984606
+    },
+    "silent": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {
+          "inherited": 3109.07368
+        },
+        "pairs": {
+          "inherited": 33
+        },
+        "term_share": 1.0
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {},
+        "pairs": {},
+        "term_share": null
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 0.148589
+    },
+    "spot": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 13664.0,
+        "hours": {
+          "inherited": 6330.80216,
+          "spot": 13664.0
+        },
+        "pairs": {
+          "inherited": 33,
+          "spot": 64
+        },
+        "term_share": 0.316622
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 8614.0,
+        "hours": {
+          "spot": 8614.0
+        },
+        "pairs": {
+          "spot": 55
+        },
+        "term_share": 0.0
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 0.974199
+    }
+  },
+  "981303": {
+    "kept": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 7402.0,
+        "hours": {
+          "continuation": 1039.09429,
+          "inherited": 7232.92928,
+          "overlap": 2484.69654,
+          "return": 2882.85748,
+          "spot": 7402.0,
+          "spot_conversion": 527.62182
+        },
+        "pairs": {
+          "continuation": 10,
+          "inherited": 34,
+          "overlap": 15,
+          "return": 17,
+          "spot": 67,
+          "spot_conversion": 5
+        },
+        "term_share": 0.656825
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 3438.0,
+        "hours": {
+          "continuation": 2309.37961,
+          "overlap": 2379.92506,
+          "return": 1321.08152,
+          "spot": 3438.0,
+          "spot_conversion": 484.85596
+        },
+        "pairs": {
+          "continuation": 21,
+          "overlap": 21,
+          "return": 21,
+          "spot": 55,
+          "spot_conversion": 6
+        },
+        "term_share": 0.653889
+      },
+      "continued_pairs": 21,
+      "continued_preexisting_pairs": 20,
+      "prior_spot_before_offer": 6,
+      "prior_spot_before_takeover": 3,
+      "starts": 6,
+      "ten_days": {
+        "sustained": 6
+      },
+      "welfare": 1.216731
+    },
+    "silent": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {
+          "inherited": 4137.09382
+        },
+        "pairs": {
+          "inherited": 34
+        },
+        "term_share": 1.0
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 0,
+        "hours": {},
+        "pairs": {},
+        "term_share": null
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 0.149606
+    },
+    "spot": {
+      "41-80": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 13826.0,
+        "hours": {
+          "inherited": 7317.10089,
+          "spot": 13826.0
+        },
+        "pairs": {
+          "inherited": 34,
+          "spot": 68
+        },
+        "term_share": 0.346075
+      },
+      "81-100": {
+        "changed_origin_hours_subset": 0,
+        "engine_spot": 9492.0,
+        "hours": {
+          "spot": 9492.0
+        },
+        "pairs": {
+          "spot": 57
+        },
+        "term_share": 0.0
+      },
+      "continued_pairs": 0,
+      "continued_preexisting_pairs": 0,
+      "prior_spot_before_offer": 0,
+      "prior_spot_before_takeover": 0,
+      "starts": 0,
+      "ten_days": {},
+      "welfare": 1.219194
+    }
+  }
+}
