@@ -178,7 +178,7 @@ def ask(name, asker, todo, wide=12):
     rows, acts, refused = [], 0, 0
     for (seed, me, way, i, w, _), reply in zip(todo, got, strict=True):
         kinds, n, no = business(w, me, reply)
-        rows.append({"model": name, "seed": seed, "seat": me, "way": way, "time": i, "does": kinds and sorted(kinds), "acts": n, "refused": no, "tokens": reply.get("tokens"), "reply": reply["content"]})
+        rows.append({"model": name, "seed": seed, "seat": me, "way": way, "time": i, "does": None if kinds is None else sorted(kinds), "acts": n, "refused": no, "tokens": reply.get("tokens"), "reply": reply["content"]})
         acts, refused = acts + n, refused + no
     said = judge([((r["seed"], r["seat"]), r["way"], None if r["does"] is None else set(r["does"])) for r in rows])
     return rows, {"model": name, **said, "replies": len(rows), "unread": sum(r["does"] is None for r in rows), "acts": acts, "refused": refused, "cost": sum(g.get("cost") or 0 for g in got)}

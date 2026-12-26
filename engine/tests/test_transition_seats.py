@@ -107,6 +107,8 @@ def test_a_whole_run_against_a_fake_service(tmp_path, ada, by):
     host = hosted.Host("some/model", "some/fp8", "Some", "fp8", 0.05, 0.2)
     lend = {"do": "offer", "on": "", "give": "5 coin", "want": "promise 5 x 1.1 coin on day 51", "units": 1, "to": "", "text": ""}
     eat = {"do": "offer", "on": "", "give": "2 coin", "want": "1 grain", "units": 1, "to": "", "text": ""}
+    rows, _ = wording.ask("m", lambda x: {"content": '{"think": "", "acts": []}', "tokens": 1, "cost": 0}, [(1, "Ada", "again", 0, ada, {})])
+    assert json.loads(json.dumps(rows))[0]["does"] == []  # to do nothing can be written down too
 
     def respond(n, sent):
         system, user = sent["messages"][0]["content"], sent["messages"][1]["content"]
