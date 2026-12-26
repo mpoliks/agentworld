@@ -696,6 +696,8 @@ class World(Minds, Goods):
         self.tries[by] += 1
         if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.stuff, give.things, give.pages, give.reading)) and not note:
             raise Refused("an offer gives something")
+        if replace(give, of=None) == Bundle() == replace(want, of=None):
+            raise Refused("nothing for nothing is no offer")
         for b in (give, want):
             if min(b.coin, b.grain, b.hours, *b.contracts.values(), *b.stuff.values(), 0) < 0:
                 raise Refused("less than nothing cannot be offered")
@@ -1650,4 +1652,4 @@ class World(Minds, Goods):
 
 
 def plain(b):
-    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last)), ("stuff", {k: round(v, 3) for k, v in b.stuff.items()}), ("things", dict(b.things)), ("words", b.words), ("pages", list(b.pages)), ("reading", dict(b.reading))) if v}
+    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last, b.promise[1].what, b.promise[1].first, b.promise[1].every, b.promise[1].on_demand, b.promise[1].coin)), ("stuff", {k: round(v, 3) for k, v in b.stuff.items()}), ("things", dict(b.things)), ("words", b.words), ("pages", list(b.pages)), ("reading", dict(b.reading))) if v}

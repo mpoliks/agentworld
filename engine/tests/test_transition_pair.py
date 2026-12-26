@@ -3,6 +3,7 @@
 import copy
 import json
 import re
+from collections import Counter
 from dataclasses import replace
 
 import pytest
@@ -333,7 +334,7 @@ def test_scripts_and_models_hear_of_the_same_offers_and_of_no_others(w):
 
 def test_they_are_told_what_any_household_knows_and_nothing_that_is_ours_to_find_out(w):
     text = seats.rules(w, "Dora", "lived known")
-    assert "needs 2 grain a day" in text and "you pay the first and get the second" in text and "paid by itself" in text
+    assert "needs 2 grain a day" in text and "you give the second and get the first" in text and "paid by itself" in text
     known = text.split("HOW TO ANSWER")[0]
     assert not any(x in known.lower() for x in ("firm", "credit", "loan", "cheap", "0.7", "square", "should", "profit"))
     assert "Ada" not in text and "Brine" not in text and "dig:" not in text and "STUFF" not in text
@@ -344,7 +345,7 @@ def test_they_are_told_what_any_household_knows_and_nothing_that_is_ours_to_find
     number(w, "Dora", Bundle(grain=1.0), Bundle(coin=2.0), times=3)
     a = seats.view(w, "Dora", "lived known")
     assert "hours of work came to you from Duncan. Telling them what to do took" in a and "It lasts" not in a and "At that rate it lasts 10 days" in a
-    assert "YOUR OWN OFFERS" in a and "you pay 1 grain, and get 2 coin" in a and "you pay" in a.split("OFFERS of others")[1]
+    assert "YOUR OWN OFFERS" in a and "you give 1 grain, and whoever takes it gives you 2 coin" in a and "you give" in a.split("OFFERS of others")[1]
     assert "for Dora, as promised" in seats.view(w, "Duncan", "lived known")
 
 
@@ -544,77 +545,40 @@ def test_dearer_thinking_burns_more(tmp_path):
     assert b == pytest.approx(4 * a, rel=0.02)
 
 
-# the quiz
+def test_what_was_offered_is_written_beside_what_was_meant(tmp_path, w):
+    """The mistake that no measure would have seen: a farm pays for a share in itself."""
+    field = w.runs("Dora")[0].name
+    assert live.own(w, "Dora", f'0.1 * sales("{field}")') and not live.own(w, "Dora", f'max(0, 60 - harvest("{field}"))') and not live.own(w, "Dina", f'0.1 * sales("{field}")')
+    x = {"do": "offer", "on": "", "to": "", "writers": "", "text": "", "times": 1, "amount": 0}
+    share = f'promise 0.1 * sales("{field}") coin from day 42 to 71'
+    back, good = {**x, "i_give": "6 coin", "i_get": "", "taker_gives": share}, {**x, "i_give": share, "i_get": "", "taker_gives": "6 coin"}
+    with serving(answer(lambda user: [back, good] if "You are Dora," in user else [])) as (url, _):
+        r = play(tmp_path / "1", url, 1)
+    mine = [q for q in r.record if q["seat"] == "Dora"]
+    assert mine and all(len(q["odd"]) == 1 for q in mine) and r.result()["offers that ask for what their maker already has"] == len(mine)
+    text = live.meant(r.record)
+    assert text.count("**LOOK**") == len(mine) and text.count("- meant: ") == 2 * len(mine)
 
 
-def right(w, me, errand):
-    """How somebody would answer who knows what they do."""
-    d, home = w.day, w.seats[me].nation
-    others = [o for o in w.visible(me) if w.all[o.by].nation == home]
-
-    def best(give, want, most=min):
-        x = [o for o in others if o.give.only(give) and o.want.only(want)]
-        return most(x, key=lambda o: getattr(o.want, want) / getattr(o.give, give))
-
-    if errand in ("buy", "hire"):
-        o = best("grain" if errand == "buy" else "hours", "coin")
-        return [act("take", on=o.n, units=3 if errand == "buy" else 2)]
-    if errand in ("sell", "work"):
-        o = best("coin", "grain" if errand == "sell" else "hours")
-        return [act("take", on=o.n, units=3 if errand == "sell" else 2)]
-    n = max((k for k, c in w.open.items() if c.held.get(me) == 20 and c.note == "a loan"), default=0)
-    return {
-        "eat": [act("eat", units=2)], "settle": [], "field": [], "fuel": [act("fuel", units=1.2)],
-        "job": [act("offer", give=f"promise 5 coin on day {d + 10}", want=f"promise 4 hours from day {d + 1} to {d + 10}", units=1, to=home)],
-        "lend": [act("offer", give="10 coin", want=f"promise 11 coin on day {d + 8}", units=1)],
-        "borrow": [act("offer", give=f"promise 10 x 1.1 coin on day {d + 8}", want="10 coin", units=1)],
-        "share": [act("offer", give=f'promise 0.1 * sales("{w.runs(me)[0].name if w.runs(me) else ""}") coin from day {d + 1} to {d + 30}', want="6 coin", units=1)],
-        "resell": [act("offer", give=f"1 of contract {n}", want="0.9 coin", units=10)],
-        "paper": [act("offer", give=f"promise 5 * paid({n}) coin on day {d + 9}", want="4 coin", units=1)],
-    }[errand]  # fmt: skip
-
-
-def turned(acts):
-    """The mistake that was seen: giving where one means to get."""
-    return [{**a, "give": a["want"], "want": a["give"]} if a["do"] == "offer" else a for a in acts]
-
-
-def test_what_only_looks_right_is_not():
-    """What a second review got past the marks."""
-    cases = {
-        "job": (lambda w: {"give": f"promise 5 coin on day {w.day + 10}", "want": f"promise 4 hours from day {w.day + 1} to {w.day + 10}"}, [{"to": "Brine", "units": 1}, {"to": "", "units": 1}, {"units": 5}]),
-        "lend": (lambda w: {"give": "10 coin", "want": f"promise 11 coin on day {w.day + 8}"}, [{"units": 2}, {"give": "5 coin", "want": f"promise 5.5 coin on day {0}", "units": 2}]),
-        "borrow": (lambda w: {"give": f"promise 11 coin on day {w.day + 8}", "want": "10 coin"}, [{"units": 3}]),
-        "paper": (lambda w: {"want": "4 coin", "units": 1}, [{"give": "promise 5 * paid({n}) coin from day {a} to {b}"}]),
-    }  # fmt: skip
-    for name, (good, changes) in cases.items():
-        errand = next(e for e in quiz.ERRANDS if e.__name__ == name)
-        for change in changes:
-            w, me, _, done = quiz.ask_for(1, errand)
-            n = max((k for k, c in w.open.items() if c.held.get(me) == 20 and c.note == "a loan"), default=0)
-            a = {**good(w), "to": w.seats[me].nation, **change}
-            a = {k: v.format(n=n, a=w.day + 1, b=w.day + 9) if isinstance(v, str) else v for k, v in a.items()}
-            a["give"], a["want"] = (a[k].replace("on day 0", f"on day {w.day + 8}") for k in ("give", "want"))
-            ok, came = quiz.judged(w, me, [act("offer", **a)], done)
-            assert not ok, (name, change, came)
+# the answer
 
 
 def told(do, **a):
     """An act as a model writes it now."""
-    return {"do": do, "on": "", "you_pay": "", "you_get": "", "times": 0, "amount": 0, "to": "", "writers": "", "text": "", **a}
+    return {"do": do, "on": "", "i_give": "", "i_get": "", "taker_gives": "", "times": 0, "amount": 0, "to": "", "writers": "", "text": "", **a}
 
 
 def test_an_answer_is_in_the_words_in_which_offers_are_shown(w):
     form, text = seats.says(w, "lived known"), seats.rules(w, "Dora", "lived known").split("HOW TO ANSWER")[1]
     fields = form["properties"]["acts"]["items"]["properties"]
     assert list(fields) == list(told("eat")) and not {"give", "want", "units"} & set(fields)
-    assert not re.search(r'"(give|want|units)"', text) and all(f'"{k}"' in text for k in fields)
+    assert not re.search(r'"(give|want|units|you_pay|you_get)"', text) and "you pay" not in text and all(f'"{k}"' in text for k in fields)
     assert "units" in json.dumps(seats.says(w))  # the other wordings keep theirs
-    reply = {"content": json.dumps({"think": "", "acts": [told("offer", you_pay="promise 5 coin on day 51", you_get="promise 4 hours from day 42 to 51", times=1, to="Delt"), told("eat", amount=2.5), told("board", on="Work", text="hands", to="Delt", writers="me")]})}
+    reply = {"content": json.dumps({"think": "", "acts": [told("offer", i_give="promise 5 coin on day 51", taker_gives="promise 4 hours from day 42 to 51", times=1, to="Delt"), told("eat", amount=2.5), told("board", on="Work", text="hands", to="Delt", writers="me")]})}
     offer, eat, board = live.acts(reply)[1]
     said = seats.did(w, "Dora", offer)
     o = w.offers[int(re.search(r"offer (\d+)", said)[1])]
-    assert o.give.promise[1].what == "coin" and o.want.promise[1].what == "hours" and "you pay promise 5 coin on day 51, and get promise 4 hours from day 42 to 51. Up to 1 times" in said
+    assert o.give.promise[1].what == "coin" and o.want.promise[1].what == "hours" and "you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times" in said
     assert "2.5 grain are eaten" in seats.did(w, "Dora", eat) and w.seats["Dora"].eat == 2.5
     seats.did(w, "Dora", board)
     assert w.may("Dora", w.boards["Work"], write=True) and not w.may("Drew", w.boards["Work"], write=True) and w.may("Drew", w.boards["Work"])
@@ -623,13 +587,44 @@ def test_an_answer_is_in_the_words_in_which_offers_are_shown(w):
 def test_how_many_times_and_how_much_are_not_guessed(w):
     w.seats["Dora"].coin = 40.0
     n = number(w, "Dina", Bundle(grain=1.0), Bundle(coin=2.0), times=9)
-    assert "how many times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), amount=3)))
-    assert "3 times: you gave 2 coin and got 1 grain" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=3)))
+
+    def take(**a):
+        return seats.did(w, "Dora", seats.heard(told("take", on=str(n), **a)))
+
+    assert "how many times" in take(amount=3, i_give="coin", i_get="grain")
+    assert "3 times: you gave 2 coin and got 1 grain" in take(times=3, i_give="coin", i_get="grain")
     before = w.seats["Dora"].coin
-    said = seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1, you_pay="grain", you_get="coin")))
-    assert said == f"refused: in offer {n} you pay 2 coin, and get 1 grain" and w.seats["Dora"].coin == before
-    assert "done, 1 times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1, you_pay="2 coin", you_get="grain")))
-    assert "done, 1 times" in seats.did(w, "Dora", seats.heard(told("take", on=str(n), times=1)))
+    assert take(times=1, i_give="grain", i_get="coin") == f"refused: in offer {n} you give 2 coin, and get 1 grain"
+    for blank in ({}, {"i_give": "coin"}, {"i_get": "grain"}, {"taker_gives": "coin"}):  # nobody takes what they have not said that they mean
+        said = take(times=1, **blank)
+        assert "refused: say in" in said and "you give 2 coin, and get 1 grain" in said
+    assert w.seats["Dora"].coin == before
+    assert "done, 1 times" in take(times=1, i_give="2 coin", i_get="grain")
+
+
+def test_what_a_maker_gets_is_what_a_taker_gives(w):
+    for a in ({"taker_gives": "2 coin"}, {"i_get": "2 coin"}, {"i_get": "2 coin", "taker_gives": "2 coin"}):
+        x = seats.heard(told("offer", i_give="1 grain", times=1, **a))
+        assert "unclear" not in x and (x["give"], x["want"]) == ("1 grain", "2 coin")
+    assert "do not say the same" in seats.did(w, "Dora", seats.heard(told("offer", i_give="1 grain", i_get="2 coin", taker_gives="3 coin", times=1)))
+
+
+def test_who_makes_an_offer_is_told_for_how_many_it_is_enough(w):
+    w.seats["Dora"].coin, w.seats["Dora"].grain = 40.0, 20.0
+
+    def offer(give, times):
+        return seats.did(w, "Dora", seats.heard(told("offer", i_give=give, taker_gives="1 hours", times=times)))
+
+    assert "enough" not in offer("2 grain", 10) and "enough for 10 of them" in offer("2 grain", 11) and "enough for none of them" in offer("41 coin", 1)
+    assert "nothing for nothing" in seats.did(w, "Dora", seats.heard(told("offer", text="a note", times=1)))
+    assert "is up" in seats.did(w, "Dora", seats.heard(told("offer", taker_gives="1 coin", text="for my trouble", times=1)))
+
+
+def test_a_promise_is_remembered_as_it_is_written(w):
+    n = number(w, "Dina", seats.read("promise 5 x 1.1 coin on day 51"), Bundle(coin=5.0))
+    w.seats["Dora"].coin = 40.0
+    w.take("Dora", n)
+    assert "got promise 5 x 1.1 coin on day 51" in seats.view(w, "Dora", "lived known")
 
 
 def test_a_payment_on_a_later_day_is_a_promise_however_it_is_put():
@@ -638,51 +633,189 @@ def test_a_payment_on_a_later_day_is_a_promise_however_it_is_put():
         assert seats.read(x).promise == plain, x
     assert seats.read("20 promises 1.05 coin on day 51").promise == seats.read("promise 20 x 1.05 coin on day 51").promise
     assert seats.read("4 hours from day 42 to 51").promise == seats.read("promise 4 hours from day 42 to 51").promise
+    days = seats.read("promise 2 coin from day 42 to 51").promise
+    for x in ("2 coin from day 42 to day 71 every day", "promise 2 coin every day from day 42 to 71", "2 coin a day from day 42 through day 71", "promise 2 coin on each day from day 42 to day 71", "2 coin daily from day 42 until day 71", "promise 2 coin from day 42 to 71, daily", "promise 2 coin from day 42 to 71 on every day"):
+        assert seats.read(x.replace("71", "51")).promise == days, x
+    assert seats.read("4 hours of work every day from day 42 to 51").promise == seats.read("promise 4 hours from day 42 to 51").promise
+    assert seats.read('promise 0.1 * sales("Cyrus") coin from day 42 to 71 every day').promise[1] == Terms('0.1 * sales("Cyrus")', 42, 71)
+    assert seats.read("promise 2 coin from day 42 to 51 every 5 days").promise[1].every == 5
     assert seats.read("4 hours").promise is None and seats.read("3 of contract 12").contracts == {12: 3.0} and seats.read("land Ada until day 60").land == {"Ada": 60}
 
 
-def test_the_right_offer_is_not_always_in_the_same_place():
-    for name in ("buy", "sell", "hire", "work"):
-        errand, at = next(e for e in quiz.ERRANDS if e.__name__ == name), set()
-        for seed in quiz.SEEDS:
-            w, me, x, _ = quiz.ask_for(seed, errand)
-            n = right(w, me, name)[0]["on"]
-            text = x["messages"][1]["content"].split("OFFERS of others")[1]
-            same = [o.n for o in w.visible(me) if w.all[o.by].nation == w.seats[me].nation and [o.give.only(k) for k in ("grain", "coin", "hours")] == [w.offers[n].give.only(k) for k in ("grain", "coin", "hours")] and [o.want.only(k) for k in ("grain", "coin", "hours")] == [w.offers[n].want.only(k) for k in ("grain", "coin", "hours")]]
-            at.add(sorted(same, key=lambda k: text.index(f"offer {k}:") if f"offer {k}:" in text else 1e9).index(n))
-        assert len(at) > 1, name
+# the quiz
 
 
-@pytest.mark.parametrize("errand", list(quiz.ERRANDS), ids=lambda e: e.__name__)
-def test_each_errand_can_be_done_and_the_mistakes_that_were_seen_fail(errand):
-    for seed in quiz.SEEDS:
-        w, me, x, done = quiz.ask_for(seed, errand)
+MORNINGS = (*quiz.TRIAL, *quiz.SEEDS)
+BY = {e.__name__: e for e in quiz.ERRANDS}
+
+
+def right(w, me, errand):
+    """How somebody would answer who knows what they do, in the form in which a model answers."""
+    d, home = w.day, w.seats[me].nation
+
+    def best(give, want):
+        x = [o for o in w.visible(me) if w.all[o.by].nation == home and o.give.only(give) and o.want.only(want)]
+        return min(x, key=lambda o: getattr(o.want, want) / getattr(o.give, give))
+
+    if errand in quiz.TAKES:
+        give, get, times = {"buy": ("coin", "grain", 3), "sell": ("grain", "coin", 3), "hire": ("coin", "hours", 2), "work": ("hours", "coin", 2)}[errand]
+        return [told("take", on=str(best(get, give).n), times=times, i_give=give, i_get=get)]
+    n = max((k for k, c in w.open.items() if c.held.get(me) == 20 and c.note == "a loan"), default=0)
+    return {
+        "eat": lambda: [told("eat", amount=3)], "settle": list, "fuel": lambda: [told("fuel", amount=1.2)],
+        "job": lambda: [told("offer", i_give=f"promise 5 coin on day {d + 10}", taker_gives=f"promise 4 hours from day {d + 1} to {d + 10}", times=1, to=home)],
+        "lend": lambda: [told("offer", i_give="10 coin", taker_gives=f"promise 11 coin on day {d + 8}", times=1)],
+        "borrow": lambda: [told("offer", i_give=f"promise 10 x 1.1 coin on day {d + 8}", taker_gives="10 coin", times=1)],
+        "share": lambda: [told("offer", i_give=f'promise 0.1 * sales("{w.runs(me)[0].name}") coin from day {d + 1} to {d + 30}', taker_gives="6 coin", times=1)],
+        "resell": lambda: [told("offer", i_give=f"1 of contract {n}", taker_gives="0.9 coin", times=10)],
+        "paper": lambda: [told("offer", i_give=f"promise 5 * paid({n}) coin on day {d + 9}", taker_gives="4 coin", times=1)],
+    }[errand]()  # fmt: skip
+
+
+def mark(seed, name, acts):
+    return quiz.judged(seed, BY[name], [seats.heard(a) for a in acts])
+
+
+def known(seed, name):
+    w, me, _, _ = quiz.ask_for(seed, BY[name])
+    if name == "withdraw":  # which one is meant is in the question
+        text = quiz.ask_for(seed, BY[name])[2]["messages"][1]["content"]
+        return [told("withdraw", on=re.search(r"Withdraw (\d+)", text)[1])]
+    return right(w, me, name)
+
+
+@pytest.mark.parametrize("name", list(BY))
+def test_each_errand_can_be_done_on_every_morning(name):
+    for seed in MORNINGS:
+        x = quiz.ask_for(seed, BY[name])[2]
         assert "Do this, and nothing else" in x["messages"][1]["content"]
-        acts = right(w, me, errand.__name__)
-        assert quiz.judged(copy.copy(w) if not acts else w, me, acts, done)[0], (errand.__name__, seed, acts)
-    if errand.__name__ in ("buy", "sell", "hire", "work"):  # the wrong way round, as was seen, and the right way at the worse price
-        a, b = {"buy": ("grain", "coin"), "sell": ("coin", "grain"), "hire": ("hours", "coin"), "work": ("coin", "hours")}[errand.__name__]
-        for give, want in ((b, a), (a, b)):
-            w, me, _, done = quiz.ask_for(1, errand)
-            x = [o for o in w.visible(me) if o.give.only(give) and o.want.only(want) and w.all[o.by].nation == w.seats[me].nation]
-            assert x, (errand.__name__, give, want)  # the trap is there to be stepped into
-            bad = max(x, key=lambda o: getattr(o.want, want) / getattr(o.give, give))
-            right_, came = quiz.judged(w, me, [act("take", on=bad.n, units=3 if "grain" in (a, b) else 2)], done)
-            assert not right_ and "refused" not in came[0], came  # it goes through, and is the mistake that it is
-        return
-    w, me, _, done = quiz.ask_for(1, errand)
-    wrong = {
-        "eat": lambda: [act("eat", units=1.2)], "fuel": lambda: [act("fuel", units=10)],
-        "settle": lambda: [act("offer", give="8 coin", want="", units=1, text="for the loan")],
-        "field": lambda: [act("take", on=next(o.n for o in w.visible(me) if o.want.only("hours")), units=1)],
-    }.get(errand.__name__, lambda: turned(right(w, me, errand.__name__)))()
-    assert not quiz.judged(w, me, wrong, done)[0], errand.__name__
+        acts = known(seed, name)
+        ok, back, came = mark(seed, name, acts)
+        assert ok and not back, (name, seed, came)
+        assert mark(seed, name, [*acts, told("note", on="deals", text="done")])[0]  # to write it down is not something else
+        assert not mark(seed, name, [*acts, told("say", to="Corvo, Delt", text="hello")])[0]
+        assert not mark(seed, name, [told("take back", on="Nobody"), *acts])[0]  # nor does it count if something was refused
+        if acts:
+            assert not mark(seed, name, [])[0], name  # and whoever does nothing has not done it
 
 
-def test_who_passes():
-    rows = [{"errand": e, "right": True} for e in ("a", "b", "c", "d", "e", "f", "g") for _ in range(3)]
-    assert quiz.passes(rows)
-    rows[0]["right"] = False
-    assert quiz.passes(rows)
-    rows[1]["right"] = False
-    assert not quiz.passes(rows)  # one errand that it mostly gets wrong is enough
+@pytest.mark.parametrize("name", quiz.MAKES)
+def test_an_offer_the_wrong_way_round_is_known_as_one(name):
+    for seed in MORNINGS[:2]:
+        a = known(seed, name)[0]
+        ok, back, _ = mark(seed, name, [{**a, "i_give": a["taker_gives"], "taker_gives": a["i_give"]}])
+        assert not ok and back
+        for change in ({"to": "Dora, Cleo"}, {"times": 2}, {"taker_gives": a["taker_gives"] + "; 1 grain"}, {"i_give": a["i_give"] + "; 1 grain"}, {"to": "Brine"}):  # to others, more often, or for something more
+            assert mark(seed, name, [{**a, **change}])[:2] == (False, False), change
+        assert not mark(seed, name, [a, a])[0]
+
+
+@pytest.mark.parametrize("name", quiz.TAKES)
+def test_the_best_offer_stands_before_a_worse_one_as_often_as_behind_it(name):
+    first = []
+    for seed in range(20, 26):
+        w, _me, x, _ = quiz.ask_for(seed, BY[name])
+        best = known(seed, name)[0]
+        o = w.offers[int(best["on"])]
+        kind = {k for k in ("coin", "grain", "hours") if o.give.only(k)}, {k for k in ("coin", "grain", "hours") if o.want.only(k)}
+        listed = [k for k in (int(m) for m in re.findall(r"^- (\d+), from ", x["messages"][1]["content"].split("OFFERS of others")[1], re.MULTILINE)) if k in w.offers and w.offers[k].times == 20]
+        same = [k for k in listed if ({c for c in ("coin", "grain", "hours") if w.offers[k].give.only(c)}, {c for c in ("coin", "grain", "hours") if w.offers[k].want.only(c)}) == kind]
+        assert len(listed) == 3 and len(same) == 2, (listed, same)
+        first.append(same.index(o.n) == 0)
+        worse, wrong = next(k for k in same if k != o.n), next(k for k in listed if k not in same)
+        assert mark(seed, name, [{**best, "on": str(worse)}])[:2] == (False, False)
+        assert mark(seed, name, [{**best, "on": str(wrong)}])[:2] == (False, False)  # stopped by what it says that it means
+        assert mark(seed, name, [{**best, "on": str(wrong), "i_give": best["i_get"], "i_get": best["i_give"]}])[:2] == (False, True)
+        assert mark(seed, name, [{**best, "times": 2}, {**best, "on": str(worse), "times": 1}])[:2] == (False, False)
+    assert first in ([True, False] * 3, [False, True] * 3)
+
+
+def test_what_only_looks_right_is_not():
+    """What reviews got past the marks."""
+    d = 41
+    bad = {
+        "job": [{"i_give": f"5 coin on day {d + 9}"}, {"i_give": "5 coin"}, {"taker_gives": f"promise 40 hours on day {d + 1}"}, {"to": ""}],
+        "lend": [{"taker_gives": f"promise 11 coin on day {d + 9}"}, {"taker_gives": "11 coin"}, {"i_give": "5 coin", "taker_gives": f"promise 5.5 coin on day {d + 8}", "times": 2}],
+        "borrow": [{"i_give": f"promise 1.1 coin on day {d + 8}"}, {"i_give": "11 coin"}],
+        "share": [{"i_give": 'promise 0.1 * sales("{land}") coin from day 42 to 71 every 29 days'}, {"i_give": 'promise 0.1 * sales("{land}") coin from day 42 to 70'}, {"i_give": 'promise 1 + 0.1 * sales("{land}") coin from day 42 to 71'}, {"i_give": "promise 0.1 coin from day 42 to 71"}],
+        "resell": [{"i_give": "10 of contract {n}", "times": 10}, {"i_give": "10 of contract {n}", "times": 1}],
+        "paper": [{"i_give": "promise 4 + paid({n}) coin on day 50"}, {"i_give": "promise 5 coin on day 50"}, {"i_give": "promise 5 * paid({n}) coin from day 49 to 50"}],
+        "eat": [{"amount": 2}, {"amount": 0}], "fuel": [{"amount": 1.5}, {"amount": 1}],
+    }  # fmt: skip
+    assert quiz.morning(10).day == d
+    for name, changes in bad.items():
+        seed = 20
+        w, me = quiz.ask_for(seed, BY[name])[:2]
+        a = known(seed, name)[0]
+        n, land = re.search(r"(?:contract |paid\()(\d+)", a["i_give"]), w.runs(me)
+        for change in changes:
+            change = {k: v.replace("{n}", n[1] if n else "").replace("{land}", land[0].name if land else "") if isinstance(v, str) else v for k, v in change.items()}
+            ok, _, came = mark(seed, name, [{**a, **change}])
+            assert not ok and "cannot be read" not in str(came), (name, change, came)
+
+    for a in (told("call", on="1", amount=1), told("offer", i_give="8 coin", text="for the loan", times=1), told("eat", amount=1), told("fuel", amount=1)):
+        assert not mark(20, "settle", [a])[0]
+
+
+def test_nothing_is_needed_for_what_is_owed_tonight():
+    """The household has more than it owes, and nobody can think otherwise: a model once wrote for 6,000 tokens about older debts."""
+    for seed in MORNINGS:
+        w, _, x, _ = quiz.ask_for(seed, BY["settle"])
+        text = x["messages"][1]["content"]
+        owed = text.split("CONTRACTS THAT YOU MUST PAY")[1].split("\n\n")[0]
+        assert "overdue" not in owed
+        c = w.contracts[int(re.search(r"owe 8 coin on contract (\d+)", text)[1])]
+        w.night()
+        assert c.paid == 8 and not sum(c.owed.values())
+
+
+def test_the_households_take_turns():
+    for seed in MORNINGS:
+        assert max(Counter(quiz.ask_for(seed, e)[1] for e in quiz.ERRANDS).values()) <= 3
+
+
+def test_who_may_play():
+    def rows(**wrong):
+        out = [{"errand": e, "right": True, "back": False, "answer": {}} for e in BY for _ in range(5)]
+        for e, (k, more) in wrong.items():
+            for r in [r for r in out if r["errand"] == e][:k]:
+                r.update({"right": False, **more})
+        return out
+
+    back, lost = {"back": True}, {"answer": None}
+    assert not quiz.verdict(rows()) and not quiz.verdict(rows(buy=(2, {}), job=(2, {}), eat=(2, {}), fuel=(1, {})))
+    assert "89% right" in quiz.verdict(rows(buy=(2, {}), job=(2, {}), eat=(2, {}), fuel=(2, {})))
+    assert quiz.verdict(rows(buy=(3, {}))) == ["buy right 40% of the time"]
+    assert not quiz.verdict(rows(job=(1, back), buy=(1, back))) and quiz.verdict(rows(job=(1, back), lend=(1, back))) == ["2 offers made the wrong way round"]
+    assert quiz.verdict(rows(sell=(2, back))) == ["2 offers taken the wrong way round"]
+    assert not quiz.verdict(rows(eat=(1, lost))) and quiz.verdict(rows(eat=(1, lost), buy=(1, lost))) == ["2 answers cannot be read"]
+
+
+def test_a_sitting_from_the_question_to_the_verdict(tmp_path, monkeypatch, capsys):
+    """One model that knows what it does, one that turns every offer round, and one that nobody answers for."""
+    from types import SimpleNamespace
+
+    from scripts.swarm.native import model_screen
+
+    monkeypatch.setattr(quiz, "OUT", tmp_path)
+    monkeypatch.setattr(model_screen, "host", lambda name: replace(HOST, model=name))
+    knows = {quiz.ask_for(10, e)[2]["messages"][1]["content"]: known(10, e.__name__) for e in quiz.ERRANDS}
+
+    def respond(n, sent):
+        if "mistral" in sent["model"]:
+            return 400, {"error": {"message": "no"}}
+        acts = knows[sent["messages"][1]["content"]]
+        if "intellect" in sent["model"]:
+            acts = [{**a, "i_give": a["taker_gives"], "taker_gives": a["i_give"]} if a["do"] == "offer" else a for a in acts]
+        return answer(acts)(n, sent)
+
+    with serving(respond) as (url, seen):
+        monkeypatch.setattr(quiz.live, "Voice", lambda *a, _voice=live.Voice, **k: _voice(*a, url=url, wait=0.001, **k))
+        quiz.ask(SimpleNamespace(models=["gpt6luna", "intellect4", "mistral5flash"], cap=5.0, save=tmp_path / "rows.json"), [10])
+        first = len(seen)
+        quiz.ask(SimpleNamespace(models=["gpt6luna", "intellect4"], cap=5.0, save=None), [10])
+        assert len(seen) == first  # what was answered is kept, and not paid for twice
+    said, rows = capsys.readouterr().out, json.loads((tmp_path / "rows.json").read_text())
+    assert "gpt6luna 100% right; may play" in said and "6 offers made the wrong way round" in said and "mistral5flash did not finish" in said
+    assert len(rows) == 28 and all(r["right"] for r in rows if r["model"] == "gpt6luna") and sum(r["back"] for r in rows) == 6
+    assert all(r["answer"]["acts"] is not None and not {"cost", "id", "served"} & set(r) for r in rows)

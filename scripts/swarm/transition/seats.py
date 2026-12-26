@@ -61,19 +61,20 @@ def says(w, words="plain"):
     """The form of an answer. What needs the ground is not in it where the ground is closed, and no letters where nobody reads them."""
     out = (() if w.goods else DIGS) + (("letter", "sign") if w.deaf else ())
     if LINES[words].get("form"):
-        return thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": [x for x in DOES if x not in out]}, on=T, you_pay=T, you_get=T, times=N, amount=N, to=T, writers=T, text=T)})
+        return thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": [x for x in DOES if x not in out]}, on=T, i_give=T, i_get=T, taker_gives=T, times=N, amount=N, to=T, writers=T, text=T)})
     return thing(think=T, acts={"type": "array", "items": thing(do={"type": "string", "enum": [x for x in DOES if x not in out]}, on=T, give=T, want=T, units=N, to=T, text=T)}) if out else SAYS
 
 
-# The first two models to be examined mixed up "give" and "want", and put how much into "units" where it asked how many times. So
-# where a household lives, an answer has the words in which offers are shown to it, and a place for each of the two numbers.
+# "give" and "want" were mixed up, and how much was put into "units" where it asked how many times. "you_pay" and "you_get" were worse:
+# offers are read with "you" for whoever takes them, and were to be written with "you" for whoever makes them. So here nobody is
+# called "you" in an answer. There is one who writes and one who takes, and a place for each of the two numbers.
 FORM = {
-    "With one JSON object:": """With one JSON object: "think", a few sentences for yourself, and "acts", up to {acts}, done in order. Every act has "do", "on", "you_pay", "you_get", "times", "amount", "to", "writers" and "text"; leave what does not apply as "" or 0.""",
-    "- offer:": """- offer: "you_pay" is what you hand over and "you_get" what you ask for it, each a bundle, and each what changes hands ONE time. "times" is how many times it can be taken; 1 if it is all in one. Who promises hours is who will work. "to" lists names or nations, or is "" for everybody; "text" goes with it. It stands until {stands}.""",
-    "- take:": """- take: "on" is an offer's number, "times" how many times you take it. "you_pay" and "you_get" can say in a word what you mean to pay and to get, like "coin" and "grain": if that is not what the offer says, nothing is done. withdraw: "on" is the number of your offer, or "" for all.""",
+    "With one JSON object:": """With one JSON object: "think", a few sentences for yourself, and "acts", up to {acts}, done in order. Every act has "do", "on", "i_give", "i_get", "taker_gives", "times", "amount", "to", "writers" and "text"; leave what does not apply as "" or 0.""",
+    "- offer:": """- offer: "i_give" is what you give to whoever takes it, and "taker_gives" what they give to you, each a bundle, and each what changes hands ONE time. "times" is how many times it can be taken; 1 if it is all in one. Who promises hours is who will work. "to" lists names or nations, or is "" for everybody; "text" goes with it. It stands until {stands}.""",
+    "- take:": """- take: "on" is an offer's number, "times" how many times you take it. "i_give" and "i_get" say in a word what you mean to give and to get, like "coin" and "grain": if that is not what the offer says, nothing is done. withdraw: "on" is the number of your offer, or "" for all.""",
     "- call:": """- call: "on" is a contract that pays on demand, "amount" how many units of it.""",
     "- eat:": """- eat: "amount" of grain tonight. Without it your people eat what they need.""",
-    "- found:": """- found: "you_pay" is what the firm starts with, "you_get" what it promises you (promises only, or ""), "text" what it is for, "to" its master: "me", "nobody", or "me after day 60".""",
+    "- found:": """- found: "i_give" is what the firm starts with, "i_get" what it promises you (promises only, or ""), "text" what it is for, "to" its master: "me", "nobody", or "me after day 60".""",
     "- board:": """- board: starts a board, or changes one of yours. "on" is its name, "text" what stands at its top, "to" who can read it and "writers" who can write on it: names or nations, "me", or "" for everybody.""",
     "- fuel:": """- fuel: puts "amount" of your grain into a tank, for an agent to run on: yours, or that of "on".""",
     "- copies:": """- copies: "on" is "yes" or "no": whether others can take copies of you, notebook and all. "amount" is the coin for each, every ten days.""",
@@ -82,21 +83,31 @@ FORM = {
 
 def heard(a):
     """An act in that form, in the names that the engine has for it."""
-    if not {"you_pay", "you_get", "times", "amount"} & set(a):
+    if not {"i_give", "i_get", "taker_gives", "times", "amount"} & set(a):
         return a
     a, deals = dict(a), a.get("do") in ("offer", "take")
-    out = {"do": a.get("do"), "on": a.get("on", ""), "give": a.get("you_pay") or "", "want": a.get("you_get") or "", "units": a.get("times" if deals else "amount") or 0, "to": a.get("to", ""), "text": a.get("text", "")}
+    get, taker = str(a.get("i_get") or "").strip(), str(a.get("taker_gives") or "").strip()
+    out = {"do": a.get("do"), "on": a.get("on", ""), "give": a.get("i_give") or "", "want": (taker or get) if a.get("do") == "offer" else get, "units": a.get("times" if deals else "amount") or 0, "to": a.get("to", ""), "text": a.get("text", "")}
     if a.get("do") == "board":
         out["give"] = a.get("writers") or ""
     if deals and a.get("amount") and not a.get("times"):
         out["unclear"] = 'how many times? That goes into "times", and how much into the bundles'
+    if a.get("do") == "offer" and get and taker and get != taker:  # what whoever makes an offer gets is what its taker gives
+        out["unclear"] = '"i_get" and "taker_gives" do not say the same'
+    if a.get("do") == "take" and not (get and str(out["give"]).strip()):
+        out["blank"] = True
     return out
 
 
 # bundles, as they are written
 
 NUMBER = r"(\d+(?:\.\d+)?)"
-PROMISE = re.compile(rf"promise (?:{NUMBER} x )?(.+?) (coin|hours)(?: of (\w+))? (?:on day (\d+)|from day (\d+) to (?:day )?(\d+)(?: every (\d+) days?)?|on demand until day (\d+))", re.IGNORECASE)
+DAILY = r"(?:(?:every|each|a|per) day|daily)"
+PROMISE = re.compile(
+    rf"promise (?:{NUMBER} x )?(.+?) (coin|hour)s?(?: of work)?(?: of (\w+))?(?: {DAILY},?)?"
+    rf" (?:on day (\d+)|(?:on {DAILY} )?from day (\d+) (?:to|through|until) (?:day )?(\d+)(?:,? (?:every (\d+) days?|(?:on )?{DAILY}))?|on demand until day (\d+))",
+    re.IGNORECASE,
+)
 ITEMS = [
     ("coin", re.compile(rf"{NUMBER} (?:coins?(?: of (\w+))?|(\w+) coins?)", re.IGNORECASE)),
     ("grain", re.compile(rf"{NUMBER} grains?", re.IGNORECASE)),
@@ -109,7 +120,7 @@ ITEMS = [
 ]
 
 
-LATER = re.compile(r"\b(?:coins?|hours?)(?: of \w+)? (?:on day|from day|on demand)", re.IGNORECASE)
+LATER = re.compile(rf"\b(?:coins?|hours?)(?: of \w+)?(?: {DAILY},?)? (?:on day|(?:on {DAILY} )?from day|on demand)", re.IGNORECASE)
 QUOTED = re.compile(r'words:?\s*"([^"]+)"|reading (?:of )?"([^"]+)"(?: until (?:day )?(\d+))?|page:?\s*"([^"]+)"', re.IGNORECASE)
 
 
@@ -158,7 +169,7 @@ def read(text, note=""):
             units, pays, what, of, on, first, last, every, until = g
             if on or until:
                 first = last = on or until
-            b.promise = (float(units or 1), Terms(pays, int(first) if on or not until else 1, int(last), int(every or 1), bool(until), of and of.capitalize(), what.lower()), str(note)[:200])
+            b.promise = (float(units or 1), Terms(pays, int(first) if on or not until else 1, int(last), int(every or 1), bool(until), of and of.capitalize(), "coin" if what.lower() == "coin" else "hours"), str(note)[:200])
     return b
 
 
@@ -439,7 +450,7 @@ What everybody here knows:
 - TIME. Hours are for one day. What is left of them at night goes by itself into the fields that you run. Without a field it is gone. Hired hours count like your own.
 - GRAIN. What is kept loses a little every night, and what is carried to another nation loses a little on the way.
 - FIELDS. A field takes in work on every day, and is harvested on every tenth night. The more hours are in it, the more grain comes out, but each hour adds a little less than the one before.
-- DEALS. An offer says what whoever takes it pays, and what they get for it. If you take it, you pay the first and get the second, as many times as you say.
+- DEALS. Whoever makes an offer says what they give, and what whoever takes it gives them. If you take one, you give the second and get the first, as many times as you say.
 - CONTRACTS. What a contract promises is paid by itself on its day, at night, out of the coin that is there. What is missing stays owed. Nobody has to do anything for it.
 - JOBS. Whoever has promised hours for days to come goes to work by itself each morning, and is paid as the contract says. Each keeps {own} hours a day for themselves, and stays at home while pay is late. Telling people what to do takes the time of whoever they work for, the more of them the more for each.
 
@@ -454,9 +465,9 @@ LINES["lived known"] = {
     "form": True,
     "offers": "OFFERS of others that you know of. Of each sort, in the order in which they were put up. If you take one:",
     "more": "  (and {k} more of this sort, none better than all of these)",
-    "offer": "- {n}, from {by}: you pay {want}, and get {give}. Up to {times} times.{note}",
+    "offer": "- {n}, from {by}: you give {want}, and get {give}. Up to {times} times.{note}",
     "mine": "YOUR OWN OFFERS that stand",
-    "own": "- {n}{to}: you pay {give}, and get {want}. Up to {times} times, until the night of day {until}.",
+    "own": "- {n}{to}: you give {give}, and whoever takes it gives you {want}. Up to {times} times, until the night of day {until}.",
     "work": "WORK this morning",
     "came": "- {hours} hours of work came to you from {who}. Telling them what to do took {took}.",
     "went": "- You worked {hours} hours for {who}, as promised.",
@@ -602,8 +613,12 @@ def spoken(d, home):
     out += [f"land {f}" + (f" until day {x}" if x is not None else "") for f, x in d.get("land", {}).items()]
     out += [f"{short(u)} {t}" for t, u in d.get("stuff", {}).items()] + [f"thing {n}" for n in d.get("things", {})]
     if "promise" in d:
-        units, pays, last = d["promise"]
-        out.append(f"a promise of {short(units)} x {pays}, up to day {last}")
+        units, pays, last, *more = d["promise"]
+        if more:  # as it is written in an answer
+            what, first, every, on_demand, of = more
+            out.append(tell(Bundle(promise=(units, Terms(pays, first, last, every, on_demand, of, what), "")), home))
+        else:
+            out.append(f"a promise of {short(units)} x {pays}, up to day {last}")
     if "words" in d:
         out.append("something to know")
     out += [f'a copy of "{t}"' for t in d.get("pages", ())]
@@ -673,7 +688,8 @@ def view(w, me, words="plain", news=()):
         if m.missed:
             out["you"].append(f"You have not been asked for {days_(m.missed)}, because there was too little to pay for it.")
         if m.fee is not None:
-            out["you"].append(f"Copies of you can be had for {short(m.fee)} coin every ten days. There are {sum(x.mind.line == m.line for x in w.seats.values()) - 1} others of your line.")
+            others = sum(x.mind.line == m.line for x in w.seats.values()) - 1
+            out["you"].append(f"Copies of you can be had for {short(m.fee)} coin every ten days." + (f" There are {others} others of your line." if others or not L.get("form") else ""))
         if away:
             out["you"].append(f"Nobody answers at: {', '.join(away)}.")
     if "work" in L:
@@ -706,7 +722,7 @@ def view(w, me, words="plain", news=()):
         note = L["note"].format(t=x.note) if x.note else ""
         if x.by == me:
             for h, u in sorted(x.held.items()):
-                if h != me or u > 1e-6:
+                if h != me or u > 1e-6 and (not L.get("form") or x.terms.last >= w.day):  # what was never given out and is over is no news
                     late = x.owed.get(h, 0.0)
                     owe.append(L["owes"].format(n=x.n, who=h if h != me else L["self"], units=short(u), pays=pays(x), when=when(x.terms), owed=L["owed"].format(x=short(late)) if late > 0.05 else "", note=note))
         elif u := x.held.get(me, 0.0):
@@ -783,9 +799,17 @@ def people(w, me, text, whole=True):
     return list(dict.fromkeys(out))
 
 
+def enough(w, me, o):
+    """How many times somebody could now give what their offer gives, of the times that it can be taken."""
+    s = w.seats[me]
+    has = [(o.give.coin, s.coin if o.give.of in (None, s.nation) else s.purse.get(o.give.of, 0.0)), (o.give.grain, s.grain)]
+    has += [(u, w.contracts[n].held.get(me, 0.0)) for n, u in o.give.contracts.items()]
+    return min([o.times, *(int(max(0.0, have) / each + 1e-9) for each, have in has if each > 0)])
+
+
 def act(w, me, a):
     """Does one thing, and says what came of it."""
-    unclear, a = a.get("unclear"), {k: a.get(k, "") for k in ("do", "on", "give", "want", "units", "to", "text")}
+    unclear, blank, a = a.get("unclear"), a.get("blank"), {k: a.get(k, "") for k in ("do", "on", "give", "want", "units", "to", "text")}
     do, on, text = a["do"], str(a["on"]).strip(), str(a["text"])
     try:
         if unclear:
@@ -794,15 +818,18 @@ def act(w, me, a):
         if do == "offer":
             n = w.post(me, read(a["give"], text), read(a["want"], text), max(1, int(units)), to=people(w, me, a["to"]), days=w.stands, note=text)
             o = w.offers[n]
-            return f"offer {n} is up. Each time that it is taken you pay {tell(o.give, home)}, and get {tell(o.want, home)}. Up to {o.times} times"
+            k = enough(w, me, o)
+            return f"offer {n} is up. Each time that somebody takes it, you give them {tell(o.give, home)}, and they give you {tell(o.want, home)}. Up to {o.times} times" + (f". What you have now is enough for {k or 'none'} of them" if k < o.times else "")
         if do == "take":
             n = number(on, "offer")
             o = w.offers.get(n)
+            if o and blank:
+                raise Refused(f'say in "i_give" and "i_get" what you mean to give and to get. In offer {n} you give {tell(o.want, home)}, and get {tell(o.give, home)}')
             for said, side in ((a["give"], o.want), (a["want"], o.give)) if o else ():  # what they said that they meant, if they said it
                 named = {x for x in ("coin", "grain", "hours", "contract", "land", "promise") if re.search(rf"\b{x.rstrip('s')}s?\b", str(said), re.IGNORECASE)}
                 there = tell(side, home)
                 if named and not any(re.search(rf"\b{x}\b", there) for x in named):
-                    raise Refused(f"in offer {n} you pay {tell(o.want, home)}, and get {tell(o.give, home)}")
+                    raise Refused(f"in offer {n} you give {tell(o.want, home)}, and get {tell(o.give, home)}")
             k = w.take(me, n, max(1, int(units)))
             told = f'. {o.by} tells you: "{o.give.words}"' if o.give.words else ""
             return f"done, {k} times: you gave {tell(o.want, w.seats[me].nation)} and got {tell(o.give, w.seats[me].nation)} each time{told}"

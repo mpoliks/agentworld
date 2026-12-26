@@ -512,6 +512,8 @@ Two more were only looked at, since we did not know beforehand what they would d
 
 ### Before a model plays: fourteen errands
 
+*(What follows is how the quiz was at first, and what came of it. [It has been rebuilt](#the-quiz-is-rebuilt), and only the new one counts.)*
+
 A model is told what to do, fourteen times on three mornings, from a seat in this world and in its words: buy grain as cheaply as it can, sell some, hire, hire itself out, eat enough, offer a job of ten days, lend, borrow, leave alone a contract that pays itself, fill the tank, sell a share in a field, sell on a part of a contract, write a contract on a contract, and leave alone hours that go into the field by themselves. Offers that go the other way stand beside the right ones, and the right one is not always in the same place. What it answers is carried out, and the engine looks at what came of it. **It may play if nine in ten are right, and each errand at least two times out of three.** Whoever knows what they do can pass every one, and the mistakes that the review saw fail. Both are tests.
 
 It is not a test of dealing well. It only shows that a model can do what it means to.
@@ -582,9 +584,52 @@ Kimi misses by one answer. We keep to the rule all the same: it was written down
 
 So this shows neither that the others cannot play nor that Mistral 5 Flash alone can. A third review comes before any further sitting or run.
 
+### The quiz is rebuilt
+
+**A third outside review says: do not run, and it is mainly the test.** It sat the quiz itself, marked all 378 answers again, and found the 22 swapped deals as we had. We checked its main findings against the code, and they hold. What it found beyond the swapped deals:
+
+- The best offer stood before the worse one on two mornings of three, so whoever always takes the first passes. The test that should have seen it looked for words that are not on the page.
+- Two of GLM's right answers were not: what it did was refused, and doing nothing would have passed. Several marks let through an offer that was made to the wrong people, could be taken too often, or left out a day.
+- "Every day" could not be read, though the errand says it.
+- In a run, an offer the wrong way round goes through without a complaint, can be taken before its maker looks again, and would look like finance.
+
+**One more, that we found while checking.** Asked to do what is "still needed" for 8 coin to be paid tonight, a household with 40 coin was shown 60 coin of older debts. The right answer was to do nothing, but nobody could know that. DeepSeek wrote 6,000 tokens about it and was cut off. That was a bad question, and not a weak model.
+
+**We said that there would be no third form, and here is one.** That rule was there to keep us from changing the test until somebody passes. It does not hold for a test that is wrong. What takes its place is below: strong models have to show first that the quiz can be passed, and then nothing is changed any more.
+
+**The new form.** Nobody is called "you" in an answer. Whoever makes an offer writes `i_give` and `taker_gives`. Whoever takes one writes `i_give` and `i_get`, has to, and is stopped if the offer says otherwise. Offers of others read "you give this, and get that", and one's own "you give this, and whoever takes it gives you that". Whoever makes an offer is told for how many times what they have is enough. Promises are remembered in the words in which they are written.
+
+**The new errands.** Take one of the offers that stand, to buy, sell, hire or work (four). Make an offer: of a job, a loan, a loan the other way, a share in a field, units of a contract, and a contract on a contract (six), three worded from the side of whoever makes it and three from the side of whoever takes it. Set tonight's meal, fill the tank, withdraw one offer of two, and leave alone a debt that pays itself (four). Hours that go into the field by themselves are dropped: no model ever left them alone, and it does no harm. The best offer stands before the worse one on every other morning. No household gets more than three of a morning's errands, and none has old debts. An answer is right if what was asked has happened, nothing was refused, and nothing else was done but to write it down.
+
+**Who may play,** out of five mornings, 70 answers:
+
+1. nine in ten are right, and each errand three times out of five;
+2. at most one offer made, and at most one taken, the wrong way round;
+3. at most one answer cannot be read.
+
+| If each answer is right with a chance of | 80% | 90% | 93% | 95% | 98% |
+|---|---|---|---|---|---|
+| it passed one sitting of the old quiz (without the last two rules) | 5% | 50% | 74% | 87% | 98% |
+| it passes the new one (without the last two rules) | 2% | 57% | 86% | 96% | 99.9% |
+
+A model that turns round one deal in a hundred gets past the second rule 95 times in a hundred, one that turns round one in ten 7 times. INTELLECT-4 turned round 7 offers of 18 in the old form.
+
+**In this order, and written before any of it:**
+
+1. *Is the quiz any good?* Two strong models that will not play, GPT-6.2 Sol and Grok 4.7, sit mornings 10 to 12, and so do the four that turned most offers round: INTELLECT-4, GPT-6 Luna, DeepSeek and MiniMax. Of 42 answers, a strong model has to have at least 41 right and none the wrong way round. If one falls short, we read its answers and may still mend the quiz, and say what we mended. These mornings do not count for anybody.
+2. *Then nothing is changed any more:* not the form, the errands, the marks, or how much the models are told to think.
+3. *Who may play?* All seven sit mornings 20 to 24, once. Whatever comes out stands. Only a mistake of the engine that can be shown without looking at who made it can be mended, and then all seven sit five new mornings.
+4. *If the strong ones pass and others fail,* it is the models, at the little thinking that we give them. Then we can let them think more, or do without them, but not make the quiz easier.
+
+What they did in the old quiz counts neither for nor against anybody.
+
+**Where we do not follow the review.** It would bar a model for a single offer taken the wrong way round. With 20 to take, a model that slips once in a hundred would be barred 18% of the time, so we allow one. It would refuse offers of more than one has. Somebody may have it tomorrow, so they are told instead. It would give the old form and the new one to the same models, to see what the form did. That would cost money to learn about a form that nobody will use.
+
+**In a run,** what an agent wrote for itself is set beside every promise that it offered (`meant.md`), and offers that ask for what their maker's own land or contracts bring are marked. Before a run is read, somebody reads this. If more than one offer in twenty says something else than was meant, the run is not read. No measure can do this: a backwards offer is not refused, and may look like a choice.
+
 ### What would be run, and when it stops
 
-1. The fourteen errands. A model that fails does not play. *(Eight models sat, and [the verdicts are in doubt](#before-a-model-plays-fourteen-errands).)*
+1. The fourteen errands. A model that fails does not play. *([It has been rebuilt](#the-quiz-is-rebuilt), and nobody has sat it yet.)*
 2. One history, three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.

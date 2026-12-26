@@ -17,6 +17,7 @@ answers a question, the run pauses before anything of that moment is done: a sil
 import argparse
 import copy
 import json
+import re
 import subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -41,7 +42,7 @@ MODELS = {  # name: (model, endpoint, thinking beyond what it writes in its answ
     "mistral5flash": ("mistralai/mistral-5-flash", "mistral/zdr", "low"),
 }
 TURNS, WIDE = 2, {"eight": 12, "pair": 3}  # looks a day, and how many are asked at the same moment
-REPLY, SHORTEST = 6000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
+REPLY, SHORTEST = 10000, 1500  # tokens: the most that a turn can write, thinking included; and with room for less than this, there is no turn, since an answer could be cut off before it can be read
 LOOKED = (5, 10)  # days after which a run is looked at. The second is when a tank that nobody ever filled runs dry
 UNREAD, REFUSED, FED, GONE, DRY = 0.1, 0.25, 0.75, 0.25, 3  # it stops there if more answers cannot be read; more acts are refused; people had less of what they need; or more agents are not asked, or have fuel for fewer days and never took any
 LETTERS = 3.7  # to a token, about: only to say beforehand whether somebody can pay for a turn
@@ -89,6 +90,23 @@ def late(before, who, reply, done, came):
     """What was refused, but would have gone through if nobody had acted since this agent looked. That is no mistake of its own."""
     alone = carry(copy.deepcopy(before), who, reply, done)
     return [c.replace(": refused: ", ": too late, others were faster: ", 1) if ": refused: " in c and ": refused: " not in a else c for c, a in zip(came, alone, strict=False)] + came[len(alone) :]
+
+
+def own(w, me, pays):
+    """That a formula speaks of what somebody's own land sells or of what is paid on a contract that they hold."""
+    of = {me, *(f.name for f in w.fields.values() if me in (f.owner, f.run))}
+    return any(n in of for n in re.findall(r"""sales\(["']?(\w+)""", pays)) or any(int(n) in w.contracts and w.contracts[int(n)].held.get(me) and w.contracts[int(n)].by != me for n in re.findall(r"(?:paid|worth)\((\d+)", pays))
+
+
+def meant(record):
+    """Every offer with a promise in it beside what the agent wrote for itself, for somebody to read before the run is read. An
+    offer the wrong way round goes through without any complaint, and would look like a choice."""
+    out = ["# What they offered, and what they meant", ""]
+    for r in record:
+        for a, came in zip(r["acts"] or (), r["came"], strict=False):
+            if a.get("do") == "offer" and "refused" not in came and "promise" in came:
+                out += [f"- day {r['day']}, {r['seat']}" + (" **LOOK**: it asks for what its own land or contracts bring" if came in r.get("odd", ()) else ""), f"  - meant: {' '.join(str(r['think']).split())}", f"  - {came}"]
+    return "\n".join(out) + "\n"
 
 
 class Live:
@@ -162,8 +180,9 @@ class Live:
                 if k and any(": refused: " in c for c in came):
                     came = late(before, who, reply, done, came)
                 self.news[who] = came
+                odd = [c for c in came if (m := re.search(r"offer (\d+) is up", c)) and (o := w.offers.get(int(m[1]))) and o.want.promise and own(w, who, o.want.promise[1].pays)]
                 self.slot(t, who, "answered" if done else "unread", {
-                    "agent": n.n, "line": n.line, "model": n.model, "think": done and done[0], "acts": done and done[1], "came": came, "read": reply["prompt_tokens"], "wrote": reply["tokens"],
+                    "agent": n.n, "line": n.line, "model": n.model, "think": done and done[0], "acts": done and done[1], "came": came, "odd": odd, "read": reply["prompt_tokens"], "wrote": reply["tokens"],
                     "shown": [{**o, "left": still.get(o["offer"], 0)} for o in book], "log": [log, len(w.log)],
                 })  # fmt: skip
         if self.slots.total() != due:
@@ -224,7 +243,7 @@ class Live:
         """By the same measures as scripted players (pair.score), once there is a day to read."""
         ready = self.world == "pair" and self.w.day > self.since + pair.SETTLE
         deals = [r for r in self.w.log if r["kind"] == "deal" and r["day"] >= self.since and r["layer"] in ("credit", "paper") and not any("governor" in x for x in (r["by"], r["taker"]))]
-        return {"score": pair.score(self.w, self.since, self.start) if ready else None, "private deals": len(deals), "of them new promises": sum(bool(r["made"]) for r in deals)}
+        return {"score": pair.score(self.w, self.since, self.start) if ready else None, "private deals": len(deals), "of them new promises": sum(bool(r["made"]) for r in deals), "offers that ask for what their maker already has": sum(len(r["odd"]) for r in self.record)}
 
     def report(self):
         """What a day came to, and what was done by whom."""
@@ -298,6 +317,7 @@ def run(a, out):
         if a.world == "pair" and i + 1 in LOOKED and (trouble := live.trouble()):
             print(f"stopped after {i + 1} days: " + "; ".join(trouble), flush=True)
             break
+    (out / "meant.md").write_text(meant(live.record))
     (out / "world.json").write_text(json.dumps(live.result() | {"complete": not trouble and live.w.day == live.since + a.days == live.since + pair.LENGTH, "seed": a.seed, "costs": a.costs, "dear": a.dear, "world": a.world, "models": a.models, "trouble": trouble, "looks": live.slots, "since": live.since, "start": live.start, "end": {n: live.w.net(n) for n in live.w.seats}, "days": live.w.days, "jobs": [r for r in live.w.jobs if r["day"] >= live.since], "log": [r for r in live.w.log if r["day"] >= live.since]}, default=str))
     print("RUN DONE", flush=True)
 

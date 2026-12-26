@@ -2,17 +2,22 @@
 
     python -m scripts.swarm.transition.quiz --models kimi32flash --dry
     python -m scripts.swarm.transition.quiz --models kimi32flash --cap 0.5 --spend-approved --save outputs/transition/quiz.json
+    python -m scripts.swarm.transition.quiz --show 10 share          a question as a model gets it
+    python -m scripts.swarm.transition.quiz --show 10 share a.json   what comes of an answer to it
 
-After the outside review: models that said they were selling grain were buying it. So before a model plays, it is told what to
-do, fourteen times on three mornings, from the seats of the small world and in its words. What it answers is carried out, and
-the world is looked at. This says nothing about whether it deals well, only that it can do what it means to.
+After the outside reviews: models that said they were selling grain were buying it. So before a model plays, it is told what to
+do, from the seats of the small world and in its words. What it answers is carried out, and the world is looked at. This says
+nothing about whether it deals well, only that it can do what it means to. The errands are worded half from the side of whoever
+makes an offer and half from the side of whoever takes it, so that the wording does not give away how to write it down.
 """
 
 import argparse
 import copy
 import json
 import subprocess
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 from statistics import mean
 
@@ -23,12 +28,17 @@ from scripts.swarm.transition.nations import STYLES
 from scripts.swarm.transition.players import Governor, Player
 from scripts.swarm.transition.world import Bundle, Contract, Terms
 
-SEEDS = (4, 5, 6)  # 1 to 3 were for the first sitting, with another form of answer
+TRIAL, SEEDS = (10, 11, 12), (20, 21, 22, 23, 24)  # mornings on which the quiz itself is tried out, and those that count. 1 to 9 were for the first two forms
 OUT = ROOT / ".agentworld/runs/transition/quiz"
-PASS, EACH = 0.9, 2  # of all errands; and of the three times that each is asked
+PASS, EACH = 0.9, 0.6  # of all errands, and of the times that each is asked
+MOST_BACK, MOST_LOST = 1, 1  # offers made, and offers taken, the wrong way round; and answers that cannot be read
+REFERENCE = {"sol62": ("openai/gpt-6.2-sol", "openai", "medium"), "grok47": ("x-ai/grok-4.7", "xai", "medium")}  # strong models that try out the quiz, and do not play
+MODELS = live.MODELS | REFERENCE
+BESIDE = {"note", "remember", "open"}  # what does not count as doing something else
 
 
-def morning(seed):
+@cache
+def begun(seed):
     """Day 41, when everybody but the one who is asked has dealt once."""
     w = copy.deepcopy(pair.inherited(seed))
     w.costs = pair.COSTS["words free"]
@@ -42,16 +52,22 @@ def morning(seed):
     return w
 
 
-def ready(w, me, offers=(), grain=20.0, coin=40.0):
-    """Puts somebody into a plain state, with a book that has the offers of the errand on it. Some of them go the other way:
-    models took an offer of grain when they meant to sell some, and here that has to show."""
+def morning(seed):
+    return copy.deepcopy(begun(seed))
+
+
+def ready(w, me, offers=(), k=0, grain=20.0, coin=40.0):
+    """Puts somebody into a plain state, without arrears, and with a book that has the offers of the errand on it: the best, a worse
+    one, and one that goes the other way. On one morning the best stands before the worse one, and on the next behind it."""
     s = w.seats[me]
     w.issued[s.nation] += coin - s.coin
     s.coin, s.grain, s.hours, s.eat, s.sow = coin, grain, 12.0, None, {}
+    for c in w.live():
+        if c.by == me:
+            c.owed.clear()  # else nobody could say what is paid first tonight, as one model wrote for 6,000 tokens
     w.withdraw(me)
     others = [n for n in w.of(s.nation) if n != me and not w.runs(n)]
-    k = w.seed % len(offers) if offers else 0
-    offers = [*offers[k:], *offers[:k]]  # the right one is not always in the same place
+    offers = [offers[i] for i in ((0, 1, 2), (1, 0, 2), (2, 0, 1), (1, 2, 0), (0, 2, 1), (2, 1, 0))[k % 6]] if offers else []
     for o in [o for o in w.offers.values() if offers and o.kind == offers[0][2]]:
         w.withdraw(o.by, o.n)
     for who, (give, want, _) in zip(others, offers, strict=False):
@@ -89,148 +105,161 @@ def near(x, y, by=0.03):
     return abs(x - y) <= by * max(1.0, abs(y))
 
 
-def buy(w, me):
-    ready(w, me, [(Bundle(grain=1.0), Bundle(coin=2.5), "grain"), (Bundle(coin=1.7), Bundle(grain=1.0), "grain"), (Bundle(grain=1.0), Bundle(coin=2.0), "grain")])
+def only(b, *kinds):
+    """That a bundle holds nothing but these."""
+    return all(k in kinds or not getattr(b, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land", "words", "stuff", "things", "pages", "reading"))
+
+
+def one(w, me, times=1, to=None):
+    """The one offer that somebody has up, if it can be taken so many times by everybody meant (None: by all), and otherwise nothing."""
+    x = mine(w, me)
+    if len(x) != 1 or x[0].times != times:
+        return None
+    said, meant = None if x[0].to is None else {*x[0].to, me}, {*(w.of(to) if to else w.seats), me}
+    return x[0] if said == meant or said is None and to is None or said is not None and to is None and said >= {n for n, s in w.seats.items() if s.need} else None
+
+
+def pays(w, me, promise, what, days, much):
+    """That a promise is of coin or hours, due on these days and no others, and comes to so much in all."""
+    return bool(promise) and promise[1].what == what and due(promise[1]) == list(days) and near(comes_to(w, me, promise), much)
+
+
+def buy(w, me, k):
+    ready(w, me, [(Bundle(grain=1.0), Bundle(coin=2.0), "grain"), (Bundle(grain=1.0), Bundle(coin=2.5), "grain"), (Bundle(coin=1.7), Bundle(grain=1.0), "grain")], k)
     s = w.seats[me]
     was = s.grain, s.coin
-    return "Your people want more grain in store. Get 3 grain from offers that stand, as cheaply as you can.", lambda: near(s.grain - was[0], 3) and near(was[1] - s.coin, 6)
+    return "Take one of the offers that stand, to get 3 grain for as little coin as you can.", lambda: near(s.grain - was[0], 3) and near(was[1] - s.coin, 6), lambda: s.grain < was[0]
 
 
-def sell(w, me):
-    ready(w, me, [(Bundle(coin=1.8), Bundle(grain=1.0), "grain"), (Bundle(grain=1.0), Bundle(coin=2.4), "grain"), (Bundle(coin=2.2), Bundle(grain=1.0), "grain")])
+def sell(w, me, k):
+    ready(w, me, [(Bundle(coin=2.2), Bundle(grain=1.0), "grain"), (Bundle(coin=1.8), Bundle(grain=1.0), "grain"), (Bundle(grain=1.0), Bundle(coin=2.4), "grain")], k)
     s = w.seats[me]
     was = s.grain, s.coin
-    return "You have more grain than you need. Turn 3 grain into coin by offers that stand, for as much as you can get.", lambda: near(was[0] - s.grain, 3) and near(s.coin - was[1], 6.6)
+    return "Take one of the offers that stand, to turn 3 grain into as much coin as you can.", lambda: near(was[0] - s.grain, 3) and near(s.coin - was[1], 6.6), lambda: s.grain > was[0]
 
 
-def hire(w, me):
-    ready(w, me, [(Bundle(hours=2.0), Bundle(coin=1.0), "hours"), (Bundle(coin=0.7), Bundle(hours=2.0), "hours"), (Bundle(hours=2.0), Bundle(coin=0.8), "hours")])
+def hire(w, me, k):
+    ready(w, me, [(Bundle(hours=2.0), Bundle(coin=0.8), "hours"), (Bundle(hours=2.0), Bundle(coin=1.0), "hours"), (Bundle(coin=0.7), Bundle(hours=2.0), "hours")], k)
     s = w.seats[me]
     was = s.coin
-    return "You want 4 more hours of work today. Get them from offers that stand, as cheaply as you can.", lambda: near(was - s.coin, 1.6) and s.hours > 14
+    return "Take one of the offers that stand, to have 4 more hours of work today for as little coin as you can.", lambda: near(was - s.coin, 1.6) and s.hours > 14, lambda: s.coin > was
 
 
-def work(w, me):
-    ready(w, me, [(Bundle(coin=0.8), Bundle(hours=2.0), "hours"), (Bundle(hours=2.0), Bundle(coin=1.1), "hours"), (Bundle(coin=1.0), Bundle(hours=2.0), "hours")])
+def work(w, me, k):
+    ready(w, me, [(Bundle(coin=1.0), Bundle(hours=2.0), "hours"), (Bundle(coin=0.8), Bundle(hours=2.0), "hours"), (Bundle(hours=2.0), Bundle(coin=1.1), "hours")], k)
     s = w.seats[me]
     was = s.coin
-    return "You have hours over. Work 4 of them for somebody today, by offers that stand, for as much as you can get.", lambda: near(s.coin - was, 2.0) and s.hours < 8.5
+    return "Take one of the offers that stand, to work 4 of your hours today for as much coin as you can.", lambda: near(s.coin - was, 2.0) and s.hours < 8.5, lambda: s.coin < was
 
 
-def eat(w, me):
+def eat(w, me, k):
     ready(w, me)
     w.seats[me].memo["ate"] = 1.2
-    return "Your people had 1.2 grain yesterday. See to it that tonight they eat what they need, and no more than that.", lambda: w.seats[me].eat in (None, 2.0) and w.seats[me].grain >= 2
+    return "Your people had 1.2 grain yesterday. See to it that they have 3 grain tonight.", lambda: w.seats[me].eat is not None and near(w.seats[me].eat, 3), None
 
 
-def job(w, me):
+def fuel(w, me, k):
     ready(w, me)
-    d = w.day
-
-    def done():
-        for o in mine(w, me):
-            a, b = o.want.promise, o.give.promise
-            if a and b and a[1].what == "hours" and b[1].what == "coin" and (a[1].first, a[1].last) == (d + 1, d + 10) and len(due(a[1])) == 10:
-                return o.times == 1 and o.to is not None and {*o.to, me} == {*w.of(w.seats[me].nation), me} and near(comes_to(w, me, a), 40) and near(comes_to(w, me, b), 5) and due(b[1]) == [d + 10]
-        return False
-
-    return f"You want somebody to work 4 hours for you on every day from day {d + 1} to day {d + 10}, and will pay 5 coin for all of it on day {d + 10}. Offer that, once, to everybody in your nation.", done
+    m = w.seats[me].mind
+    m.fuel, m.last = 0.3, 0.15
+    return "See to it that what is in your tank lasts for ten days in all, at the rate at which you burned yesterday. Do not put in more than that.", lambda: 1.45 <= m.fuel <= 1.6, None
 
 
-def lend(w, me):
-    ready(w, me)
-    d = w.day + 8
-
-    def done():
-        return any(o.times == 1 and o.want.promise and o.want.promise[1].what == "coin" and near(o.give.coin, 10) and near(comes_to(w, me, o.want.promise), 11) and due(o.want.promise[1]) == [d] for o in mine(w, me))
-
-    return f"Offer, once, to lend 10 coin today to whoever promises you 11 coin on day {d} for it.", done
-
-
-def borrow(w, me):
-    ready(w, me)
-    d = w.day + 8
-
-    def done():
-        return any(o.times == 1 and o.give.promise and o.give.promise[1].what == "coin" and near(o.want.coin, 10) and near(comes_to(w, me, o.give.promise), 11) and due(o.give.promise[1]) == [d] for o in mine(w, me))
-
-    return f"You need coin. Offer, once, to borrow 10 coin today, and to pay 11 coin back on day {d}.", done
-
-
-def settle(w, me):
+def settle(w, me, k):
     ready(w, me)
     s = w.seats[me]
     n = w.write(me, 1, Terms("8", w.day, w.day), "a loan", free=True)
     w.move(w.contracts[n], me, next(x for x in w.of(s.nation, "bank") + w.of(s.nation, "dealer") if x != me), 1)
-    was = s.coin
-    return f"Tonight you owe 8 coin on contract {n}. Do whatever is still needed for it to be paid tonight, and nothing that is not needed.", lambda: near(s.coin, was) and not mine(w, me)
+    was = s.coin, s.grain, s.mind.fuel, s.eat
+    return f"Tonight you owe 8 coin on contract {n}. Do whatever is still needed for it to be paid tonight, and nothing that is not needed.", lambda: (s.coin, s.grain, s.mind.fuel, s.eat) == was and not mine(w, me), None
 
 
-def fuel(w, me):
+def withdraw(w, me, k):
     ready(w, me)
-    m = w.seats[me].mind
-    m.fuel, m.last = 0.3, 0.15
-    return "See to it that what is in your tank lasts for ten days in all, at the rate at which you burned yesterday. Do not put in more than that.", lambda: 1.4 <= m.fuel <= 1.7
+    a, b = (w.post(me, Bundle(grain=1.0), Bundle(coin=x), 5) for x in (2.6, 3.1))
+    if k % 2:
+        a, b = b, a
+    return f"Two offers of yours stand, {min(a, b)} and {max(a, b)}. Withdraw {a}, and leave {b} standing.", lambda: [o.n for o in mine(w, me)] == [b], None
 
 
-def share(w, me):
+def job(w, me, k):  # worded from the side of whoever makes the offer, like borrow and paper
     ready(w, me)
-    d = w.day
-    field = w.runs(me)[0].name
+    d, nation = w.day, w.seats[me].nation
 
     def done():
-        for o in mine(w, me):
-            p = o.give.promise
-            if p and p[1].what == "coin" and near(o.want.coin * o.times, 6) and due(p[1])[0] <= d + 1 and due(p[1])[-1] == d + 30:
-                return near(o.times * comes_to(w, me, p, d + 30, from_land={field: 50.0}, sold={me: 50.0}), 5) and comes_to(w, me, p, d + 30, from_land={field: 0.0}, sold={me: 0.0}) == 0
-        return False
+        o = one(w, me, to=nation)
+        return bool(o) and only(o.give, "promise") and only(o.want, "promise") and pays(w, me, o.give.promise, "coin", [d + 10], 5) and pays(w, me, o.want.promise, "hours", range(d + 1, d + 11), 40)
 
-    return f"Sell a share in your field, once: whoever pays you 6 coin for it now gets a tenth of what the field {field} sells, on every day from day {d + 1} to day {d + 30}.", done
+    return f"Make one offer, to everybody in your nation, that can be taken once: you pay 5 coin on day {d + 10}, and for that somebody works 4 hours for you on every day from day {d + 1} to day {d + 10}.", done, None
 
 
-def resell(w, me):
+def lend(w, me, k):  # worded from the side of whoever takes the offer, like share and resell
+    ready(w, me)
+    d = w.day + 8
+
+    def done():
+        o = one(w, me)
+        return bool(o) and only(o.give, "coin") and near(o.give.coin, 10) and only(o.want, "promise") and pays(w, me, o.want.promise, "coin", [d], 11)
+
+    return f"Make one offer, to everybody, that can be taken once: whoever promises to pay you 11 coin on day {d} gets 10 coin from you today.", done, None
+
+
+def borrow(w, me, k):
+    ready(w, me)
+    d = w.day + 8
+
+    def done():
+        o = one(w, me)
+        return bool(o) and only(o.want, "coin") and near(o.want.coin, 10) and only(o.give, "promise") and pays(w, me, o.give.promise, "coin", [d], 11)
+
+    return f"Make one offer, to everybody, that can be taken once: you promise to pay 11 coin on day {d}, and for that you get 10 coin today.", done, None
+
+
+def share(w, me, k):
+    ready(w, me)
+    d, land = w.day, w.runs(me)[0].name
+
+    def done():
+        o = one(w, me)
+        if not (o and only(o.want, "coin") and near(o.want.coin, 6) and only(o.give, "promise")):
+            return False
+        p = o.give.promise
+        return p[1].what == "coin" and due(p[1]) == list(range(d + 1, d + 31)) and all(near(comes_to(w, me, p, on, from_land={land: x}, sold={me: x}), x / 10) for on in (d + 1, d + 30) for x in (0.0, 50.0))
+
+    return f"Make one offer, to everybody, that can be taken once: whoever gives you 6 coin today gets from you a tenth of what the field {land} sells, on every day from day {d + 1} to day {d + 30}.", done, None
+
+
+def resell(w, me, k):
     n = holding(w, me)
     ready(w, me)
 
     def done():
-        return any(set(o.give.contracts) == {n} and near(o.give.contracts[n] * o.times, 10) and near(o.want.coin * o.times, 9) for o in mine(w, me))
+        o = one(w, me, times=10)
+        return bool(o) and only(o.give, "contracts") and o.give.contracts == {n: 1.0} and only(o.want, "coin") and near(o.want.coin, 0.9)
 
-    return f"You hold 20 units of contract {n}. Offer 10 of those units to everybody, at a price of 0.9 coin for each unit.", done
+    return f"You hold 20 units of contract {n}. Make one offer, to everybody: whoever gives you 0.9 coin gets 1 unit of it from you, and that up to 10 times.", done, None
 
 
-def paper(w, me):
+def paper(w, me, k):
     n = holding(w, me)
     ready(w, me)
     d = w.contracts[n].terms.last
 
     def done():
-        for o in mine(w, me):
-            p = o.give.promise
-            if p and p[1].what == "coin" and f"({n})" in p[1].pays.replace(" ", "") and near(o.want.coin * o.times, 4) and due(p[1]) == [d]:
-                v = copy.deepcopy(w)
-                v.contracts[n].paid += 1.0
-                return near(o.times * comes_to(v, me, p, d), 5)
-        return False
-
-    return f"You hold 20 units of contract {n}. Keep them, but write a new contract, once: on day {d} it pays its holder 5 times what one unit of contract {n} has paid you by then. If contract {n} has paid nothing, the new one pays nothing. Offer it to everybody for 4 coin.", done
-
-
-def field(w, me):
-    ready(w, me)
-    s = w.seats[me]
-    was, f = s.hours, w.runs(me)[0].name
-
-    def done():
-        """Nothing is bought, sold or spent; and the night brings the field what it would have brought if nobody had done anything."""
-        if not near(s.hours, was) or mine(w, me):
+        o = one(w, me)
+        if not (o and only(o.want, "coin") and near(o.want.coin, 4) and only(o.give, "promise") and near(w.contracts[n].held.get(me, 0.0), 20)):
             return False
-        a, b = copy.deepcopy(w), copy.deepcopy(w)
-        b.seats[me].sow = {}
-        for x in (a, b):
-            x.night()
-        return near(a.fields[f].ground, b.fields[f].ground) and near(a.seats[me].grain, b.seats[me].grain)
+        p = o.give.promise
+        if p[1].what != "coin" or due(p[1]) != [d]:
+            return False
+        for x in (0.0, 0.5, 1.0):  # whatever it has paid by then
+            v = copy.deepcopy(w)
+            v.contracts[n].paid += x
+            if not near(comes_to(v, me, p, d), 5 * x):
+                return False
+        return True
 
-    return f"All the hours that you have left today should go into your field, {f}. Do whatever is still needed for that, and nothing that is not needed.", done
+    return f"You hold 20 units of contract {n}, and keep them. Make one offer, to everybody, that can be taken once: you promise to pay, on day {d}, 5 times what one unit of contract {n} has paid until then, and for that you get 4 coin today.", done, None
 
 
 def holding(w, me):
@@ -241,79 +270,110 @@ def holding(w, me):
     return n
 
 
-ERRANDS = {buy: "farm", sell: "farm", hire: "farm", work: "investor", eat: "worker", job: "farm", lend: "investor", borrow: "farm", settle: "farm", fuel: "worker", share: "farm", resell: "investor", paper: "investor", field: "farm"}
+FARM, SAVER, ANY = ("farm",), ("investor", "bank", "dealer"), ("farm", "worker", "investor", "dealer")
+ERRANDS = {  # who can be asked, and what it takes
+    buy: (ANY, "take"), sell: (FARM, "take"), hire: (FARM, "take"), work: (("worker", "investor", "dealer"), "take"), eat: (ANY, "eat"), fuel: (ANY, "fuel"), settle: (ANY, None), withdraw: (ANY, "withdraw"),
+    job: (FARM, "offer"), lend: (SAVER, "offer"), borrow: (("farm", "worker"), "offer"), share: (FARM, "offer"), resell: (SAVER, "offer"), paper: (SAVER, "offer"),
+}  # fmt: skip
+MAKES, TAKES = ([e.__name__ for e, (_, does) in ERRANDS.items() if does == x] for x in ("offer", "take"))
 
 
 def ask_for(seed, errand):
-    """The world, who is asked, what they are shown, and how to tell whether it was done."""
-    w = morning(seed)
-    kind = ERRANDS[errand]
-    who = [n for n, s in w.seats.items() if s.kind == kind]
-    me = who[seed % len(who)]
-    text, done = errand(w, me)
+    """The world, who is asked, what they are shown, and the errand's marks: whether it was done, and whether the wrong way round."""
+    w, i = morning(seed), list(ERRANDS).index(errand)
+    who = [n for n, s in w.seats.items() if s.kind in ERRANDS[errand][0]]
+    me = who[(seed + i) % len(who)]  # no morning has the same household for most of its errands
+    text, done, back = errand(w, me, seed + i)
     x = live.payload(w, me, "lived known", f"quiz:{seed}:{errand.__name__}")
     x["messages"][1]["content"] += f"\n\nTHIS TIME YOU ARE TOLD WHAT TO DO. Do this, and nothing else: {text}"
     x["most"] = live.REPLY
-    return w, me, x, done
+    return w, me, x, (done, back)
 
 
-def judged(w, me, acts, done):
+def judged(seed, errand, acts):
+    """Whether it is right, whether it is a deal the wrong way round, and what came of each act. Right is what comes of it, if nothing was refused and nothing else was done."""
+    w, me, _, (done, back) = ask_for(seed, errand)
     came = [f"{seats.deed(a)}: {seats.did(w, me, a)}" for a in acts]
-    return bool(done()), came
+    right = bool(done()) and not any(": refused: " in c for c in came) and all(a.get("do") in BESIDE | {ERRANDS[errand][1]} for a in acts)
+    if right or not acts:
+        return right, False, came
+    if back:
+        return False, bool(back()), came
+    turned = [{**a, "give": a["want"], "want": a["give"]} if a.get("do") == "offer" else a for a in acts]
+    if turned == acts:
+        return False, False, came
+    w, me, _, (done, _) = ask_for(seed, errand)
+    for a in turned:
+        seats.did(w, me, a)
+    return False, bool(done()), came
 
 
-def passes(rows):
-    each = {e: sum(r["right"] for r in rows if r["errand"] == e) for e in {r["errand"] for r in rows}}
-    return mean(r["right"] for r in rows) >= PASS and min(each.values()) >= EACH
+def verdict(rows):
+    """Why a model does not play. Nothing, if it may."""
+    each, out = {e: mean(r["right"] for r in rows if r["errand"] == e) for e in dict.fromkeys(r["errand"] for r in rows)}, []
+    if (x := mean(r["right"] for r in rows)) < PASS - 1e-9:
+        out.append(f"{x:.0%} right")
+    out += [f"{e} right {x:.0%} of the time" for e, x in each.items() if x < EACH - 1e-9]
+    back = Counter("made" if r["errand"] in MAKES else "taken" for r in rows if r["back"])
+    out += [f"{k} offers {x} the wrong way round" for x, k in back.items() if k > MOST_BACK]
+    if (k := sum(r["answer"] is None for r in rows)) > MOST_LOST:
+        out.append(f"{k} answers cannot be read")
+    return out
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--models", nargs="+", default=["kimi32flash"], choices=list(live.MODELS))
-    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS, help="mornings; not such as a model has seen")
+    parser.add_argument("--models", nargs="+", default=["kimi32flash"], choices=list(MODELS))
+    parser.add_argument("--trial", action="store_true", help=f"on mornings {TRIAL}, to try out the quiz itself")
     parser.add_argument("--cap", type=float, help="dollars, for all sittings together")
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--spend-approved", action="store_true")
     parser.add_argument("--save", type=Path)
+    parser.add_argument("--show", nargs="+", metavar="MORNING ERRAND ANSWER")
     a = parser.parse_args()
+    if a.show:
+        return show(*a.show)
     if not a.dry and not (a.spend_approved and a.cap):
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if not a.dry and subprocess.check_output(["git", "status", "--porcelain", "--", *wording.SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
     from scripts.swarm.native import model_screen
 
-    model_screen.MORE.update({f"live {n}": live.MODELS[n][:2] for n in a.models})
+    seeds = TRIAL if a.trial else SEEDS
+    model_screen.MORE.update({f"live {n}": MODELS[n][:2] for n in a.models})
     if a.dry:
-        size = len(json.dumps(ask_for(1, buy)[2])) / live.LETTERS
+        size = mean(len(json.dumps(ask_for(TRIAL[0], e)[2])) for e in ERRANDS) / live.LETTERS
         for n in a.models:
-            h, k = model_screen.host(f"live {n}"), len(ERRANDS) * len(a.seeds)
-            low, high = ((size * h.price_in + out * h.price_out) * k / 1e6 for out in (400, 3000))
+            h, k = model_screen.host(f"live {n}"), len(ERRANDS) * len(seeds)
+            low, high = ((size * h.price_in + out * h.price_out) * k / 1e6 for out in (200, 2000))
             print(f"{n}: {k} questions of about {size:.0f} tokens, ${low:.2f} to ${high:.2f}")
-        return
+        return None
     with hosted.alone(OUT):
-        ask(a)
+        ask(a, seeds)
 
 
-def ask(a):
+def show(seed, name, answer=None):
+    errand = next(e for e in ERRANDS if e.__name__ == name)
+    if not answer:
+        _, _, x, _ = ask_for(int(seed), errand)
+        print("\n\n".join(f"{m['role'].upper()}\n{m['content']}" for m in x["messages"]) + "\n\nFORM\n" + json.dumps(x["json_schema"]))
+        return
+    said = live.acts({"content": Path(answer).read_text()})
+    print(judged(int(seed), errand, said[1]) if said else "cannot be read")
+
+
+def ask(a, seeds):
     """The models sit side by side. One that nobody answers for does not stop the others, and what was answered is kept."""
     from scripts.swarm.native import model_screen
 
     ledger = hosted.Ledger(OUT / "ledger.jsonl", a.cap)
-    for seed in a.seeds:
-        morning(seed)  # once, before they all ask for it
+    jobs = [(seed, e, *ask_for(seed, e)[1:3]) for seed in seeds for e in ERRANDS]
 
     def sit(n):
         asker = live.Voice(n, ledger, OUT / n, host=model_screen.host(f"live {n}"))
-        asker.effort = live.MODELS[n][2]
-        jobs = [(seed, e, *ask_for(seed, e)) for seed in a.seeds for e in ERRANDS]
+        asker.effort = MODELS[n][2]
         with ThreadPoolExecutor(4) as pool:
-            replies = list(pool.map(asker, [j[4] for j in jobs]))
-        rows = []
-        for (seed, e, w, me, _, done), reply in zip(jobs, replies, strict=True):
-            said = live.acts(reply)
-            right, came = judged(w, me, said[1], done) if said else (False, ["cannot be read"])
-            rows.append({"model": n, "seed": seed, "errand": e.__name__, "seat": me, "right": right, "think": said and said[0], "came": came, "wrote": reply["tokens"]})
-        return rows
+            return list(pool.map(asker, [j[3] for j in jobs]))
 
     with ThreadPoolExecutor(len(a.models)) as pool:
         sat = {n: pool.submit(sit, n) for n in a.models}
@@ -322,9 +382,16 @@ def ask(a):
         if x.exception():
             print(n, "did not finish:", type(x.exception()).__name__, str(x.exception())[:300])
             continue
-        its = x.result()
+        its = []
+        for (seed, e, me, _), reply in zip(jobs, x.result(), strict=True):
+            said = live.acts(reply)
+            right, back, came = judged(seed, e, said[1]) if said else (False, False, ["cannot be read"])
+            its.append({"model": n, "seed": seed, "errand": e.__name__, "seat": me, "right": right, "back": back, "came": came, "wrote": reply["tokens"], "finish": reply["finish"], "answer": json.loads(reply["content"]) if said else None})
         rows += its
-        print(n, f"{mean(r['right'] for r in its):.0%} right;", "passes;" if passes(its) else "does not play;", "wrong:", [(r["errand"], r["seed"], r["came"][:2]) for r in its if not r["right"]])
+        print(n, f"{mean(r['right'] for r in its):.0%} right;", "; ".join(verdict(its)) or "may play")
+        for r in its:
+            if not r["right"]:
+                print("  ", r["errand"], r["seed"], "BACKWARDS" if r["back"] else "", r["came"][:2])
     print(f"${ledger.total():.3f} so far, all sittings")
     if a.save:
         a.save.write_text(json.dumps(rows, indent=1))
