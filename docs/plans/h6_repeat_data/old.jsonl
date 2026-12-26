@@ -1,0 +1,3 @@
+{"own": {"expected": 6.0, "menus": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]], "mixed": 0, "mixed_prior": 0, "prior": 6, "single": 6, "starts": 6}, "seed": 981301}
+{"own": {"expected": 6.0, "menus": [[1, 0, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]], "mixed": 0, "mixed_prior": 0, "prior": 6, "single": 7, "starts": 7}, "seed": 981302}
+{"own": {"expected": 6.0, "menus": [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [2, 2, 1]], "mixed": 0, "mixed_prior": 0, "prior": 6, "single": 5, "starts": 6}, "seed": 981303}

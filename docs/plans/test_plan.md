@@ -399,7 +399,7 @@ Update this table in the same pull request as the work.
 | H4 | Marek | partial | | | Archived on the Tensorbook with checksums: Stages 1–2 on 2026-12-16; Stages 3–5, F5 and M1 on 2026-12-22, restore-tested. Still to do: archive the 2026-12-22 model checks, and copy everything to shared storage |
 | H5 | Collaborator | not started | | | |
 | H6 | Collaborator | ready for review | `ws/H6-agent-instructions` | | Not merged |
-| H6 Repeat exchange | Roberto | diagnostic | `ws/H6-repeat-exchange` | acb1165 | [Partner choice and authority](h6_repeat_exchange.md) |
+| H6 Repeat exchange | Roberto | diagnostic | `ws/H6-repeat-exchange` | acb1165 | [Plan](h6_repeat_exchange.md), [choice sets](h6_repeat_results.md) and [authority](h6_authority.md) |
 | H6 Lineage | Roberto | diagnostic | `ws/H6-institution-lineage` | d72808d | [Method](h6_lineage.md) and [diagnostic results](h6_lineage_results.md) |
 | H6 Transition | Roberto | review | `ws/H6-transition-audit` | d72808d | [Offline runner audit](h6_transition_audit.md) |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
