@@ -1,7 +1,10 @@
 """The daily runner, against a service that is not real."""
 
+import itertools
 import json
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -142,3 +145,14 @@ def test_the_dearer_thinking_is_the_sooner_a_farm_keeps_people_on():
     crew = players.seat(w, players.Style(hire="weighs"))
     players.day(w, crew, turns=1)
     assert w.tries["Ada"] > tries and w.seats["Ada"].mind.last >= 0.07 + DEAL * (w.tries["Ada"] - tries) - 1e-6 and fuel > 0
+
+
+def test_a_paced_model_is_not_asked_more_often_than_that():
+    class Asker:
+        def send(self, sent):
+            return time.monotonic()
+
+    x = live.paced(Asker(), 0.05)
+    with ThreadPoolExecutor(4) as pool:
+        at = sorted(pool.map(x.send, range(6)))
+    assert all(b - a > 0.035 for a, b in itertools.pairwise(at)) and at[-1] - at[0] < 1

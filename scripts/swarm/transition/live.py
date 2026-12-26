@@ -19,6 +19,8 @@ import copy
 import json
 import re
 import subprocess
+import threading
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean
@@ -53,6 +55,21 @@ class Voice(wording.Brief):
 
     def body(self, x):
         return {**super().body(x), "max_tokens": min(REPLY, x.get("most", REPLY))}
+
+
+def paced(asker, gap):
+    """No more than one question in so many seconds. Only what is really sent waits, and not what was answered before."""
+    lock, send, free = threading.Lock(), asker.send, [0.0]
+
+    def later(sent):
+        with lock:
+            at = max(time.monotonic(), free[0])
+            free[0] = at + gap
+        time.sleep(max(0.0, at - time.monotonic()))
+        return send(sent)
+
+    asker.send = later
+    return asker
 
 
 def payload(w, me, words, name, news=()):
@@ -267,6 +284,7 @@ def main():
     parser.add_argument("--days", type=int, default=pair.LENGTH)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--costs", choices=[*pair.PLAYED, *COSTS], default="words free")
+    parser.add_argument("--pace", type=float, default=0.0, help="seconds between two questions to a model: new accounts may ask some of them 20 times a minute, in all runs together")
     parser.add_argument("--dear", type=float, default=1.0, help="what thinking burns, in what it burns otherwise")
     parser.add_argument("--name", default="trial")
     parser.add_argument("--cap", type=float, help="dollars")
@@ -303,7 +321,7 @@ def run(a, out):
         f.write_text("")  # they are written again from the replies that were kept
     ledger, askers = hosted.Ledger(out / "ledger.jsonl", a.cap), {}
     for name in a.models:
-        askers[name] = Voice(name, ledger, out / name, host=model_screen.host(f"live {name}"))
+        askers[name] = paced(Voice(name, ledger, out / name, host=model_screen.host(f"live {name}")), a.pace)
         askers[name].effort = MODELS[name][2]
     live = Live(askers, a.seed, a.costs, keep=keep, world=a.world, dear=a.dear)
     trouble = []

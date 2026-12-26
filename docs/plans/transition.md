@@ -683,6 +683,8 @@ Thinking at a second price is dropped: two pairs could never have been read.
 - *An answer can be 16,000 tokens long* and not 10,000. One of the twelve was cut off in the middle of a thought.
 - *INTELLECT-4 plays its three runs first*, and Mistral after that, since each run takes more than was planned. The twelve turns are thrown away.
 
+**Mistral was stopped after 16 answers, on the same day.** With more room it thinks longer still: 11,000 tokens a turn, and three of the sixteen were cut off at 16,000. It does not go in circles. It doubts every number a hundred times ("I keep going back and forth"). By our own rule a run stops if more than a tenth of its answers cannot be read, and with room for all it wants to think it would cost more than a second model is worth here. It passed the quiz, where it had one errand; with a whole morning to decide on it does not come to an end. Another model that passed has to take its place, and which one is decided before it plays.
+
 Four histories of one model are few, so two models play from the start.
 
 **A run stops by itself after five days, or after ten,** if more than a tenth of all answers cannot be read; more than a quarter of what they do is refused (coming too late does not count); people eat less than three quarters of what they need; or more than a quarter of the agents are not asked, or have fuel for less than three days and have never taken any. That nobody lends, or sells, does not stop a run: it is something to find out. A pair with a stopped run is not read, and is reported as stopped. The reading is done by a command (`pair.py --read`), which refuses fewer than four pairs and names every run that it leaves out.
