@@ -35,6 +35,7 @@ class Mind:
     fee: float | None = None  # coin every ten days for a copy of it; None is that it does not let itself be copied
     used: float = 0.0  # burnt today, and the day before
     last: float = 0.0
+    model: str | None = None  # what it runs on, where models are asked
     owes: int | None = None  # the contract by which its people pay for it
 
 
@@ -139,6 +140,7 @@ class Minds:
         self.begin(who, fuel, of and self.seats[of].mind.line)
         if of:
             m = self.seats[of]
+            s.mind.model = m.mind.model
             s.book, s.front = copy.deepcopy(m.book), m.front
             if m.mind.fee:
                 s.mind.owes = self.write(who, 1, Terms(f"{m.mind.fee:g}", self.day + REVIEW, self.day + 390, REVIEW, coin=m.nation), f"for a copy of the agent of {of}", free=True)

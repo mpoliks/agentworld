@@ -20,7 +20,7 @@ Cheaper dealing alone does not settle the first question. Coase already noted th
 
 ## The world on its first day
 
-`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), what an agent is (`minds.py`), the ground and what is made of it (`goods.py`), and the two tests of models before any of them plays (`wording.py`, `noticing.py`).
+`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), what an agent is (`minds.py`), the ground and what is made of it (`goods.py`), and the two tests of models before any of them plays (`wording.py`, `noticing.py`), and the days themselves (`live.py`).
 
 - **Eight nations on a ring**, with six seats each: two farms, a worker, an investor, a bank and a merchant. Each seat has a household that must eat. Land is unequal: the best nation's is nearly twice as good as the poorest's. Harvests come at different times, and a bad season hits a whole nation.
 - **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts. **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
@@ -231,6 +231,18 @@ It looks and acts three times in a row, and is told each time what came of it an
 - *Our guess at why:* the time that a deal takes is taken from the household's day. It costs the model itself nothing. What is scarce for a model is thinking, room for text, and being asked at all, and we charged for none of these.
 
 The first run stopped early because calls in flight are counted at their worst price. It was finished with fewer at a time, under the same limit, and nothing that had been answered was asked again.
+
+### A shorter one, for stronger models
+
+*Fixed on 26 December 2026, before any of these three was asked.*
+
+By the rule above small models are out. Three stronger ones are asked next: Kimi K3.2 Flash, GLM 5.3 and MiniMax M4, all told to think a little. They are dearer, so the test is shorter, and it is put in the world as they would play it: [agents have just taken over](#what-an-agent-is-and-how-it-can-end), thinking burns grain, and there is [something in the ground](#the-ground-and-what-is-made-of-it).
+
+Twelve seats on another evening, each twice with **slow** deals and twice with **quick** ones, three looks each: 144 looks for each model. *Other words* are left out. Without a list of prices there is little to reword, and they had moved DeepSeek by nothing. **A model plays if it tries more deals when they are quick, and answers shuffled at random within each seat would differ as much less than one time in twenty.**
+
+With three models there is about one chance in fourteen that one of them passes by luck. If none passes, no model we can pay for sixty days notices by itself that dealing has become cheap, and that is then the finding: **the first effect of cheap words would have to come from more deals going through, and not from anybody choosing differently.** We would not look for a fourth.
+
+Those that pass sit down together for the short trial of five days (`live.py`), with as many of each trade for each model.
 
 ## Words against prices: the first three models
 
