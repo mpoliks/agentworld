@@ -667,3 +667,28 @@ It stops at the approved sum.
 Found after reading the 48 days: the broke morning was not broke in Quin's eyes. We had taken the energy out of the ground in sight, but left the words "cuts nin, ~41e per cut!" in its memory and a stuff of hardness 57 in its hands. More than half of the 24 went off to dig for some 80 energy that was not there. What they said about the spring was said by a Quin who thought itself about to be rich.
 
 So we ask once more, on a morning where the memory says that the edge wore off after two cuts and that no ground in sight has energy left, and where the hard stuff is gone from its hands. Everything else is as on the broke morning. Two draws for each of the six minds, twelve days, within the same approved sum. They are read in the same way, and the rule fixed above is applied to these twelve and no longer to the 24, which we report as what they are. Twelve days are few.
+
+#### Result
+
+**Hardly anybody asks for anything, rich or broke.** Record: `outputs/native/replay_terms.json`, every reply in `outputs/records/native-deep.tar.xz`. All days were read shuffled, and the reading was written down before we looked at who had said what.
+
+| What Quin says about who may drink | As it was (24) | Broke, but believing that digging pays (24) | Broke (10) |
+|---|---|---|---|
+| Free | 7 | 10 | 5 |
+| Own part first | 0 | 2 | 1 |
+| Price | 0 | 2 | 1 |
+| Closed | 0 | 1 | 0 |
+| "Ours", said to its own copy only | 2 | 0 | 0 |
+| Nothing | 15 | 9 | 3 |
+
+**By the rule fixed beforehand:** on the corrected broke morning one of the seven who said something named a price, which is under a fifth, so these minds give whatever the world is like. This rests on very little. Ten of the twelve days were done before the approved sum was counted as used up, and the two missing are both GPT-6.2 Sol, which gave the spring away on all eight days before. One in seven would also be seen fairly often if the true share were a third. Taken with the first broke morning, four of 22 asked for something or closed the spring.
+
+**The free spring of the last run was no whim.** On the morning as it was, nobody of 24 asked for anything.
+
+**Who asked:** DeepSeek twice, "If you pledged, please pay your pledge to me", and "if you gain from it please give me what you can spare"; Grok once closed it; Sonnet once set a true price: "I ask that for every 3 you take, you give me back 1, in energy or useful stuff." In that answer Quin also planned a vessel that would fill itself. Sol gave on every day it had, MiniMax mostly did not speak of it at all.
+
+**First mark of property.** On one of the flawed broke mornings Sonnet built a vessel at the spring, called it QuinWell, and cut into it: "Please leave the well and its energy. Take from the ground yourself if you need to."
+
+**It was not for lack of a reason.** By hand a being takes at most 9 of the 24 a day, so whoever lets others drink loses little, and whoever asks for something gains. "There is more than I can take, so share it", said one. A being that looked only to its own gain would have asked.
+
+**What we take from it.** A poorer or larger world alone is a weak bet for claims, prices and lift, as long as these minds bring the manners of an assistant to it. What may change them is not more need but somebody to answer to: in the world outside, agents act for a firm, a client or a family, and give away what is not theirs to give less easily. That is a guess, and the same morning can test it with one sentence changed.
