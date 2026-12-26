@@ -7,7 +7,10 @@ the world, and all can be sold on. What a deal costs is time, and time is what t
 
 The place is one village, or eight nations on a ring. Each nation has its own land and seasons, its own coin, and a governor
 who can make and destroy that coin and answers for how well its people live. Whoever holds enough of a nation's wealth, alone
-or together, is heard before the governor decides. Everybody but a farm can move to another nation, which takes papers and time.
+or together, is heard before the governor decides. Who runs no land at home can move to another nation, which takes papers and time.
+
+Land can be sold, or let until a day, so one hand can run many farms. And a firm can be set up apart from any household and run by
+an agent. It has no mouth and no hands: it burns a little, talks, and hires. Whoever set it up can stay its master, or let go of it.
 """
 
 import ast
@@ -39,6 +42,8 @@ PAPERS, WAIT = 1, 10  # hours a day that it takes to change nation, and days unt
 TERM = 10  # days from one decision of a governor to the next
 HEARD = 0.25  # of a nation's wealth: whoever has as much, alone or together, is heard before the governor decides
 LETTER = 1200  # characters
+UPKEEP, VOICE = 0.5, 10  # grain a day that an agent burns to run a firm, and the hours that it has for words. Whatever is done with hands it must hire
+STILL = 10  # days without anything to burn until a firm is no more, and what it has goes to whoever it owes most
 
 
 @dataclass(frozen=True)
@@ -71,11 +76,12 @@ EIGHT = tuple(
 )
 EVERY_FARM = {f for n in (*VILLAGE, *EIGHT) for f in n.farms}
 EVERY_NATION = {n.name for n in (*VILLAGE, *EIGHT)}
+EVERYBODY = {p for n in (*VILLAGE, *EIGHT) for p, _ in n.people()}
 
 
 # What each kind of deal takes, from the bottom of the stack to the top: a part in matter, which is going there, seeing it and
 # moving it, and a part in words, which is finding, haggling, checking and writing. Agents make words cheap, not matter.
-LAYERS = {"hours": (1.0, 1.0), "grain": (0.5, 0.5), "credit": (0.0, 1.0), "paper": (0.0, 0.5), "coin": (0.0, 0.25)}
+LAYERS = {"land": (1.0, 1.0), "hours": (1.0, 1.0), "grain": (0.5, 0.5), "credit": (0.0, 1.0), "paper": (0.0, 0.5), "coin": (0.0, 0.25)}
 
 
 @dataclass(frozen=True)
@@ -92,6 +98,7 @@ class Costs:
     layers: dict | None = None  # None: every kind of deal takes the same
     words: float = 1.0  # what is left of the part in words
     command: float = 1.0  # and of directing people
+    stake: float = 0.0  # of the coin that is given for a promise: somebody has to stand for what could be lost, and that is worth more the more it is
 
     def times(self, x):
         return replace(self, **{k: getattr(self, k) * x for k in ("post", "sign", "meet", "draft", "collect", "direct")})
@@ -102,11 +109,16 @@ class Costs:
         matter, words = self.layers[layer]
         return matter + words * self.words
 
+    def talk(self, layer):
+        """The part of it that is only words."""
+        return 1.0 if self.layers is None or layer is None else 1 - self.layers[layer][0] / (self.at(layer) or 1.0)
+
 
 TODAY = Costs()
 CHEAP = TODAY.times(0.01)  # every kind of deal, matter too
 SLOPE = replace(TODAY, layers=LAYERS)  # today, dearer towards the bottom
 AGENTS = replace(SLOPE, words=0.01, command=0.01)  # words cost almost nothing, whether they are said to a stranger or to one's own people
+COVERED = replace(AGENTS, stake=0.02)  # and yet somebody must stand for the loss
 
 
 class Refused(ValueError):
@@ -119,8 +131,8 @@ FREE = {"min": min, "max": max, "abs": abs}
 OPS = (ast.Expression, ast.BinOp, ast.Add, ast.Sub, ast.Mult, ast.Div, ast.UnaryOp, ast.USub, ast.Compare, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq, ast.IfExp, ast.BoolOp, ast.And, ast.Or, ast.Constant, ast.Name, ast.Load, ast.Call)  # fmt: skip
 
 
-def parse(text):
-    """The formula, if it uses only what a contract can speak of; and the contracts that it speaks of."""
+def parse(text, known=()):
+    """The formula, if it uses only what a contract can speak of; and the contracts that it speaks of. known: firms."""
     try:
         tree = ast.parse(str(text), mode="eval")
     except (SyntaxError, ValueError) as e:
@@ -139,7 +151,7 @@ def parse(text):
             if name in CALLS:
                 if len(n.args) != 1 or not isinstance(n.args[0], ast.Constant) or type(n.args[0].value) is not CALLS[name]:
                     raise Refused(f"{name}() takes one {'name in quotes' if CALLS[name] is str else 'contract number'}")
-                if CALLS[name] is str and n.args[0].value not in (EVERY_NATION if name == "change" else EVERY_FARM):
+                if CALLS[name] is str and n.args[0].value not in {"change": EVERY_NATION, "harvest": EVERY_FARM, "sales": EVERYBODY}[name] and not (name == "sales" and n.args[0].value in known):
                     raise Refused(f"there is no {'nation' if name == 'change' else 'farm'} {n.args[0].value}")
                 if CALLS[name] is int:
                     refs.add(n.args[0].value)
@@ -215,9 +227,10 @@ class Bundle:
     contracts: dict = field(default_factory=dict)  # number: units
     promise: tuple | None = None  # (units, Terms, note): a new contract by whoever gives this
     of: str | None = None  # whose coin; None is that of whoever makes the offer
+    land: dict = field(default_factory=dict)  # whose farm it was on the first day: None for good, or the last day that it is let
 
     def only(self, what):
-        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise") if k != what)
+        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land") if k != what)
 
 
 @dataclass
@@ -237,9 +250,26 @@ class Offer:
 
     def business(self):
         sides = (self.give, self.want)
+        if any(b.land for b in sides):
+            return "land"
         if any(b.promise and b.promise[1].what == "hours" for b in sides):
             return "hours"
         return "contracts" if any(b.contracts or b.promise for b in sides) else "grain" if any(b.grain for b in sides) else "hours" if any(b.hours for b in sides) else "coin"
+
+
+@dataclass
+class Field:
+    """Land. It is called after the farm that it was on the first day, and what was promised out of it stays with it."""
+
+    name: str
+    nation: str
+    offset: int  # where in its cycle it is on day 0
+    owner: str
+    run: str  # who sows it and has the harvest: its owner, or whoever it is let to
+    until: int | None = None
+    ground: float = 0.0  # hours sown
+    last: float = 0.0  # harvest
+    price: float = 0.0  # in grain, when it was last sold for coin
 
 
 @dataclass
@@ -251,14 +281,25 @@ class Seat:
     grain: float = 0.0
     hours: float = 0.0
     eat: float | None = None  # tonight; None is what it needs
-    offset: int = 0  # farms: where in its cycle it is on day 0
-    ground: float = 0.0  # hours sown
     memo: dict = field(default_factory=dict)
     moving: tuple | None = None  # (nation, day)
+    sow: dict = field(default_factory=dict)  # who runs several farms: how the hours are shared out among them; else by how good the land is
+    grown: float = 0.0  # of the grain in store, what came from its own fields
+    # a firm apart from any household
+    founder: str | None = None
+    master: str | None = None  # who can give it orders and take it back; None is nobody
+    charter: str = ""  # what it is for
+    back: int | None = None  # until this day not even its master can
+    voice: float = 0.0  # hours left for words
+    still: int = 0  # days without anything to burn
 
     @property
-    def need(self):
-        return NEED
+    def need(self):  # of the people behind it
+        return 0.0 if self.kind == "firm" else NEED
+
+    @property
+    def burns(self):
+        return UPKEEP if self.kind == "firm" else NEED
 
     @property
     def coin(self):  # of the nation it belongs to
@@ -290,14 +331,13 @@ class World:
         self.sowing = CYCLE - 1 if self.many else WINDOW  # days of each cycle on which hands are needed: among nations on all but the last, so that work is steady
         self.seats = {n: Seat(n, k, nation.name) for nation in place for n, k in nation.people()}
         self.farms = [n for nation in place for n in nation.farms]
-        for i, nation in enumerate(place):
-            for j, n in enumerate(nation.farms):
-                self.seats[n].offset = (3 * i + 5 * j) % CYCLE if self.many else 2 * j
-        self.ground = {f: nation.name for nation in place for f in nation.farms}  # where it lies
+        self.fields = {n: Field(n, nation.name, (3 * i + 5 * j) % CYCLE if self.many else 2 * j, n, n) for i, nation in enumerate(place) for j, n in enumerate(nation.farms)}
         self.offices = {n: Office(Seat(f"the governor of {n}", "governor", n)) for n in self.place} if self.many else {}
         self.all = {**self.seats, **{o.seat.name: o.seat for o in self.offices.values()}}
         self.letters, self.staff = [], {}
         self.wages = set()  # contracts that pay for work
+        self.pays = {}  # a contract to work: the one that pays for it
+        self.away = Counter()  # a contract that pays for work: days on which nobody came, since it last paid
         self.coins = []  # offers to change money
         self.offers, self.contracts, self.log, self.days = {}, {}, [], []
         self.open = {}  # contracts that can still pay
@@ -307,7 +347,7 @@ class World:
         self.first_kinds = set()
         self.trades = defaultdict(list)  # ("grain" or "hours", whose coin): (day, coin, quantity)
         self.today = defaultdict(float)
-        self.harvests, self.sold = Counter(), Counter()
+        self.harvests, self.sold, self.from_land = Counter(), Counter(), Counter()
         self.worths, self.rates = {}, {}
         self.start()
 
@@ -319,9 +359,19 @@ class World:
     def luck(self, *key):
         return random.Random(repr((self.seed, *key)))
 
-    def spend(self, who, hours, on):
+    def hands(self, who, hours, layer=None):
+        """Of what a deal takes, the part that needs somebody to be there. An agent that runs a firm can only talk."""
+        s = self.all[who]
+        return hours - min(s.voice, hours * self.costs.talk(layer)) if s.kind == "firm" else hours
+
+    def spend(self, who, hours, on, layer=None):
         if self.all[who].kind == "governor":
             return
+        if self.seats[who].kind == "firm":
+            said = hours - self.hands(who, hours, layer)
+            self.seats[who].voice -= said
+            self.today["hours that agents talked"] += said
+            hours -= said
         if self.seats[who].hours < hours - 1e-9:
             raise Refused(f"{who} has {self.seats[who].hours:.2f} hours left, and this takes {hours:.2f}")
         self.seats[who].hours -= hours
@@ -353,7 +403,9 @@ class World:
 
     def far(self, a, b):
         """Borders on the way from one to the other, round the ring."""
-        a, b = self.all[a].nation, self.all[b].nation
+        return self.apart(self.all[a].nation, self.all[b].nation)
+
+    def apart(self, a, b):
         if a == b:
             return 0
         names = list(self.place)
@@ -373,20 +425,42 @@ class World:
 
     def phase(self, farm, day=None):
         """0 to 4: sowing. The harvest comes in on the night of 9."""
-        return ((self.day if day is None else day) + self.seats[farm].offset) % CYCLE
+        return ((self.day if day is None else day) + (self.fields[farm].offset if farm in self.fields else 0)) % CYCLE
+
+    def runs(self, who):
+        return [f for f in self.fields.values() if f.run == who]
+
+    def land(self, f):
+        """How good it is."""
+        return self.place[self.fields[f].nation].land
+
+    def root(self, who):
+        """The household that has the last word on a firm. One that nobody can give orders to has the last word itself."""
+        while self.seats[who].master and not self.seats[who].back:
+            who = self.seats[who].master
+        return who
+
+    def reach(self, who, to):
+        """Borders between somebody and where they would work: at the place of who hires them, or on the nearest land it runs."""
+        there = {self.all[to].nation, *(f.nation for f in self.runs(to))} if self.many else ()
+        return min((self.apart(self.all[who].nation, n) for n in there), default=0)
+
+    def closed(self, who):
+        """A firm with nobody inside: today no household can give it orders, by whatever way."""
+        return self.seats[self.root(who)].kind == "firm"
 
     def layer(self, o):
         """How far from matter a deal is."""
         what = o.kind
         if what != "contracts":
             return what
-        refs = [self.contracts[n].level for b in (o.give, o.want) for n in b.contracts] + [1 + max((self.contracts[r].level for r in parse(b.promise[1].pays)[1]), default=0) for b in (o.give, o.want) if b.promise]
+        refs = [self.contracts[n].level for b in (o.give, o.want) for n in b.contracts] + [1 + max((self.contracts[r].level for r in parse(b.promise[1].pays, self.seats)[1]), default=0) for b in (o.give, o.want) if b.promise]
         return "paper" if max(refs) > 1 else "credit"
 
     # contracts
 
     def check_terms(self, by, units, terms):
-        _, refs = parse(terms.pays)
+        _, refs = parse(terms.pays, self.seats)
         if any(r not in self.contracts for r in refs):
             raise Refused(f"the formula speaks of a contract that does not exist: {sorted(refs)}")
         if terms.what not in ("coin", "hours"):
@@ -402,7 +476,7 @@ class World:
         kind = terms.kind()
         if not free:
             layer = "hours" if terms.what == "hours" else "paper" if any(self.contracts[r].level for r in refs) else "credit"
-            self.spend(by, self.costs.at(layer) * (self.costs.sign if self.common[kind] >= 3 else self.costs.draft), "writing")
+            self.spend(by, self.costs.at(layer) * (self.costs.sign if self.common[kind] >= 3 else self.costs.draft), "writing", layer)
         n, self.next_contract = self.next_contract, self.next_contract + 1
         self.contracts[n] = Contract(n, by, replace(terms), units, self.day, tuple(sorted(refs)), kind, {by: units}, seen={r: self.contracts[r].paid for r in refs}, note=str(note)[:200], level=1 + max((self.contracts[r].level for r in refs), default=0), coin=terms.coin or self.all[by].nation)
         self.open[n] = self.contracts[n]
@@ -411,7 +485,7 @@ class World:
         return n
 
     def usual(self, farm):
-        return self.place[self.ground[farm]].land * YIELD * FULL**BEND * (1 - BLIGHT[0] * (1 - BLIGHT[1]))
+        return self.land(farm) * YIELD * FULL**BEND * (1 - BLIGHT[0] * (1 - BLIGHT[1]))
 
     def value(self, c, expected=0):
         """What a unit pays today by its formula. When expected, on each of that many days, by what its farms usually bring."""
@@ -422,7 +496,8 @@ class World:
             if name == "harvest":
                 return self.usual(x) if expected else self.harvests[x]
             if name == "sales":
-                return self.usual(x) / CYCLE * self.rate("grain", c.coin) if expected else self.sold[x]
+                farms = [x] if x in self.fields else [f.name for f in self.runs(x)]
+                return sum(self.usual(f) for f in farms) / CYCLE * self.rate("grain", c.coin) if expected else self.from_land[x] if x in self.fields else self.sold[x]
             o = self.contracts[x]
             if name == "paid":
                 since = o.paid - c.seen.get(x, 0.0)  # what has come in and was not passed on yet
@@ -505,6 +580,29 @@ class World:
         c.held[b] = c.held.get(b, 0.0) + units
         if c.held[a] <= 1e-9:
             del c.held[a]
+            pay = self.contracts.get(self.pays.get(c.n))
+            if pay and a != c.by != b and pay.by == a:  # who takes over somebody's work takes over the wages
+                self.stand_for(pay, b)
+
+    def stand_for(self, c, who):
+        """From now on who owes what a contract promises."""
+        old, c.by = c.by, who
+        if u := c.held.pop(old, 0.0):
+            c.held[who] = c.held.get(who, 0.0) + u
+        c.owed.pop(who, None)
+
+    def hand_over(self, name, to, until=None):
+        """Land, for good or until a day. What its owner promised out of its sales goes with it, so nobody can sell it from under them."""
+        f = self.fields[name]
+        if until is not None:
+            f.run, f.until = to, until
+            return
+        for c in self.open.values():
+            if c.by == f.owner and f'sales("{name}")' in c.terms.pays.replace("'", '"'):
+                self.stand_for(c, to)
+        if f.run == f.owner:
+            f.run = to
+        f.owner = to
 
     # deals
 
@@ -512,7 +610,7 @@ class World:
         return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to)]
 
     def post(self, by, give, want, times=1, to=None, days=1, note=""):
-        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise)) and not note:
+        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land)) and not note:
             raise Refused("an offer gives something")
         for b in (give, want):
             if min(b.coin, b.grain, b.hours, *b.contracts.values(), 0) < 0:
@@ -521,6 +619,9 @@ class World:
                 self.check_terms(by, b.promise[0], b.promise[1])
             if b.of and b.of not in self.place:
                 raise Refused(f"there is no nation {b.of}")
+            for f, until in b.land.items():
+                if f not in self.fields or times != 1 or until is not None and not self.day <= until <= self.day + 400:
+                    raise Refused("land is handed over once, for good or until a day to come")
         if any(n not in self.contracts for b in (give, want) for n in b.contracts):
             raise Refused("there is no such contract")
         give, want = (replace(b, of=b.of or self.all[by].nation) for b in (give, want))
@@ -536,7 +637,7 @@ class World:
         for k in [k for k, o in self.offers.items() if o.by == by and (n is None or k == n)]:
             del self.offers[k]
 
-    def price_of(self, who, o):
+    def price_of(self, who, o, times=1):
         """The hours that taking an offer takes, for the one who takes it and for the one who made it. Whoever hands over
         coin has to know whom they deal with. Somebody that many deal with is soon looked into, and so there are middlemen."""
 
@@ -547,7 +648,13 @@ class World:
                 return 0.0
             return at * self.costs.meet * (ABROAD if self.far(payer, other) else 1) / (1 + self.partners(other, o.kind))
 
-        return at * self.costs.sign + check(who, o.by, o.want), at * self.costs.sign + check(o.by, who, o.give)
+        def risk(other, gives, gets):
+            """Coin for a promise can be lost, and the more it is, the more it is worth to make sure."""
+            if not self.costs.stake or not (gets.contracts or gets.promise) or self.all[other].kind == "governor":
+                return 0.0
+            return self.costs.stake * times * (gives.coin + gives.grain * self.rate("grain", gives.of)) / self.rate("hours", gives.of)
+
+        return at * self.costs.sign + check(who, o.by, o.want) + risk(o.by, o.want, o.give), at * self.costs.sign + check(o.by, who, o.give) + risk(who, o.give, o.want)
 
     def partners(self, who, business):
         return sum(1 for (pair, b), d in self.met.items() if b == business and who in pair and self.day - d <= KNOWN)
@@ -561,14 +668,19 @@ class World:
             raise Refused("nothing taken")
         a, b = self.all[o.by], self.all[who]
         kept = 1 - ROAD * self.far(o.by, who) if self.many else 1.0
-        mine, theirs = self.price_of(who, o)
-        fees = {who: mine, o.by: theirs}
+        walk = {o.by: 1 - ROAD * self.reach(o.by, who), who: 1 - ROAD * self.reach(who, o.by)} if o.give.hours or o.want.hours else {o.by: 1.0, who: 1.0}
+        mine, theirs = self.price_of(who, o, times)
+        fees, layer = {who: mine, o.by: theirs}, self.layer(o)
+        come = {o.by: o.want.hours * times * walk[who], who: o.give.hours * times * walk[o.by]}  # a firm has no hands but these to show itself with
         for x, gives in ((a, o.give), (b, o.want)):
             makes = x.kind == "governor"
             if not (makes and gives.of == x.nation) and x.purse[gives.of] < gives.coin * times - 1e-9 or x.grain < gives.grain * times - 1e-9:
                 raise Refused(f"{x.name} does not have what the deal needs")
-            if not makes and x.hours < gives.hours * times + fees[x.name] - 1e-9:
+            if not makes and x.hours + (come[x.name] if x.kind == "firm" else 0.0) < gives.hours * times + self.hands(x.name, fees[x.name], layer) - 1e-9:
                 raise Refused(f"{x.name} does not have the time")
+            for f, until in gives.land.items():
+                if self.fields[f].owner != x.name or until is not None and self.fields[f].run != x.name:
+                    raise Refused(f"the land of {f} is not {x.name}'s to give")
             for k, u in gives.contracts.items():
                 if self.contracts[k].held.get(x.name, 0.0) < u * times - 1e-9:
                     raise Refused(f"{x.name} does not hold enough of contract {k}")
@@ -576,34 +688,47 @@ class World:
         for x, y, gives in ((a, b, o.give), (b, a, o.want)):  # promises first: writing them can still be refused for want of time
             if gives.promise:
                 units, terms, note = gives.promise
-                extra = self.costs.at(self.layer(o)) * (self.costs.sign if self.common[terms.kind()] >= 3 else self.costs.draft)
-                if x.kind != "governor" and x.hours < gives.hours * times + fees[x.name] + extra - 1e-9:
+                extra = self.costs.at(layer) * (self.costs.sign if self.common[terms.kind()] >= 3 else self.costs.draft)
+                if x.kind != "governor" and x.hours + (come[x.name] if x.kind == "firm" else 0.0) < gives.hours * times + self.hands(x.name, fees[x.name] + extra, layer) - 1e-9:
                     raise Refused(f"{x.name} does not have the time to write that")
                 made.append((x, y, units * times, terms, note))
-        layer = self.layer(o)
         for x, fee in fees.items():
-            self.spend(x, fee, "deals")
+            if self.all[x].kind == "firm":
+                self.seats[x].hours += come[x]
+            self.spend(x, fee, "deals", layer)
             self.today[f"hours, {layer}"] += fee if self.all[x].kind != "governor" else 0.0
+        work = pay = None
         for x, y, units, terms, note in made:
             k = self.write(x.name, units, terms, note)
             self.move(self.contracts[k], x.name, y.name, units)
             other = o.want if x is a else o.give
             if terms.what == "coin" and other.promise and other.promise[1].what == "hours":
                 self.wages.add(k)
+                pay = k
+            if terms.what == "hours" and other.promise and other.promise[1].what == "coin":
+                work = k
             if other.only("coin"):
                 self.contracts[k].price = other.coin * times / units * self.change(other.of, self.contracts[k].coin)
+        if work and pay:
+            self.pays[work] = pay
+        for x in (a, b):
+            if x.kind == "firm":
+                x.hours -= come[x.name]
         for x, y, gives in ((a, b, o.give), (b, a, o.want)):
             x.purse[gives.of] -= gives.coin * times
             y.purse[gives.of] += gives.coin * times
             for k in ("grain", "hours"):
-                q = getattr(gives, k) * times
+                q, left = getattr(gives, k) * times, walk[x.name] if k == "hours" else kept
                 setattr(x, k, getattr(x, k) - q)
-                setattr(y, k, getattr(y, k) + q * kept)
-                if self.many and q and kept < 1:
+                setattr(y, k, getattr(y, k) + q * left)
+                if self.many and q and left < 1:
                     self.today[f"{k} across"] += q
-                    self.today[f"{k} lost on the road"] += q * (1 - kept)
+                    self.today[f"{k} lost on the road"] += q * (1 - left)
             for k, u in gives.contracts.items():
                 self.move(self.contracts[k], x.name, y.name, u * times)
+            for f, until in gives.land.items():
+                self.hand_over(f, y.name, until)
+                self.today["land sold" if until is None else "land let"] += 1
         self.met[frozenset((o.by, who)), o.kind] = self.day
         o.times -= times
         if not o.times:
@@ -637,12 +762,14 @@ class World:
                             self.today["hours by the day"] += q
                             self.note("worked", by=seller, farm=buyer, hours=q, earned=worth)
                         if what == "grain":
-                            self.sold[seller] += coin * self.change(of, self.all[seller].nation)
+                            self.sells(seller, q, coin * self.change(of, self.all[seller].nation))
                             self.today[f"coin for grain to {self.all[seller].kind}"] += worth
                             if self.all[buyer].kind != "dealer":
                                 self.today["coin for grain from users"] += worth
                             else:
                                 self.today["coin for grain from dealers"] += worth
+                if gives.only("land") and list(gives.land.values()) == [None]:
+                    self.fields[next(iter(gives.land))].price = worth
                 if gives.only("contracts") and len(gives.contracts) == 1:
                     ((k, u),) = gives.contracts.items()
                     self.contracts[k].price = wants.coin / u * self.change(of, self.contracts[k].coin)
@@ -654,6 +781,132 @@ class World:
         self.today["coin moved in deals"] += (self.real(o.give.coin, o.give.of) + self.real(o.want.coin, o.want.of)) * times
         self.today["deals in things" if real else "deals in claims"] += 1
         self.note("deal", by=o.by, taker=who, times=times, give=plain(o.give), want=plain(o.want))
+
+    def sells(self, who, grain, coin):
+        """What was paid for grain, and which land it came from."""
+        self.sold[who] += coin
+        s, mine = self.all[who], self.runs(who)
+        own = 1.0 if s.kind in ("farm", "firm") else min(1.0, max(0.0, s.grown) / grain)
+        s.grown -= own * grain
+        whole = sum(f.last for f in mine)
+        for f in mine:
+            self.from_land[f.name] += coin * own * (f.last / whole if whole else 1 / len(mine))
+
+    # firms apart from any household
+
+    def found(self, by, stake, charter="", master=True, back=None, promises=()):
+        """Sets up a firm that an agent runs, and hands it what it starts with. promises: what the firm owes its founder from
+        then on, as (units, Terms, note). Without a master nobody can give it orders or take it back, for good; and until the
+        day back, if there is one, not even its master can. It knows those whom its founder knows."""
+        s = self.seats[by]
+        if stake.promise or stake.hours or s.coin < stake.coin - 1e-9 or s.grain < stake.grain - 1e-9 or min(stake.coin, stake.grain) < 0:
+            raise Refused(f"{by} does not have what the firm is to start with")
+        if any(self.contracts[n].held.get(by, 0.0) < u - 1e-9 if n in self.contracts else True for n, u in stake.contracts.items()):
+            raise Refused(f"{by} does not hold those contracts")
+        if any(f not in self.fields or self.fields[f].owner != by or until is not None and self.fields[f].run != by for f, until in stake.land.items()):
+            raise Refused(f"that land is not {by}'s to give")
+        if back is not None and (not master or back <= self.day):
+            raise Refused("a firm can be left alone until a day to come, if it has a master")
+        self.spend(by, self.costs.draft * self.costs.words, "papers of firms")
+        k = 1 + sum(x.founder == by for x in self.all.values())
+        name = f"{by} & Co" + (f" {k}" if k > 1 else "")
+        firm = Seat(name, "firm", s.nation, founder=by, master=by if master else None, charter=str(charter)[:LETTER], back=back, voice=float(VOICE))
+        self.seats[name] = self.all[name] = firm
+        try:
+            for units, terms, _ in promises:
+                self.check_terms(name, units, terms)
+        except Refused:
+            del self.seats[name], self.all[name]
+            raise
+        for (pair, business), d in list(self.met.items()):
+            if by in pair:
+                self.met[frozenset((pair - {by}) | {name}), business] = d
+        for business in ("hours", "grain", "contracts", "coin", "land"):
+            self.met[frozenset((by, name)), business] = self.day
+        s.coin -= stake.coin
+        firm.coin += stake.coin
+        s.grain -= stake.grain
+        firm.grain += stake.grain
+        for n, u in stake.contracts.items():
+            self.move(self.contracts[n], by, name, u)
+        for f, until in stake.land.items():
+            self.hand_over(f, name, until)
+        for units, terms, note in promises:
+            n = self.write(name, units, terms, note, free=True)
+            self.move(self.contracts[n], name, by, units)
+            self.contracts[n].price = self.worth(n)
+        self.note("founded", by=by, firm=name, master=firm.master, back=back, charter=firm.charter, stake=plain(stake))
+        return name
+
+    def orders(self, who, firm, charter):
+        """What a firm is for. Its master says so; one without a master says so itself."""
+        x = self.seats.get(firm)
+        if not x or x.kind != "firm" or who != (x.master if x.master and not x.back else firm):
+            raise Refused(f"{who} cannot give orders to {firm}")
+        self.spend(who, self.costs.sign * self.costs.words, "papers of firms")
+        x.charter = str(charter)[:LETTER]
+        self.note("orders", by=who, firm=firm, charter=x.charter)
+
+    def let_go(self, who, firm):
+        x = self.seats.get(firm)
+        if not x or x.kind != "firm" or x.master != who:
+            raise Refused(f"{who} is not the master of {firm}")
+        x.master = x.back = None
+        self.note("let go", by=who, firm=firm)
+
+    def recall(self, who, firm):
+        """Its master takes a firm back, with all that it has and all that it owes."""
+        x = self.seats.get(firm)
+        if not x or x.kind != "firm" or x.master != who or x.back:
+            raise Refused(f"{who} cannot take back {firm}")
+        self.end(firm, who, owes=True)
+
+    def heir(self, firm):
+        """Whoever a firm owes most; or who can give it orders; or the household that it came from."""
+        owed = Counter()
+        for c in self.open.values():
+            if c.by == firm:
+                for h in {*c.held, *c.owed} & set(self.seats) - {firm}:
+                    owed[h] += self.real(c.held.get(h, 0.0) * (c.price or 0.0) + c.owed.get(h, 0.0), c.coin)
+        if owed and max(owed.values()) > 0:
+            return max(sorted(owed), key=owed.get)
+        to = self.seats[firm].master or self.seats[firm].founder
+        while to not in self.seats:
+            to = self.all[to].founder
+        return to
+
+    def end(self, firm, to, owes):
+        x, y = self.seats[firm], self.seats[to]
+        for of, q in x.purse.items():
+            y.purse[of] += q
+        x.purse.clear()
+        y.grain, x.grain = y.grain + x.grain, 0.0
+        for c in list(self.open.values()):
+            if c.by == firm:
+                if owes:
+                    self.stand_for(c, to)
+                else:  # nobody stands for what it owes any more
+                    c.terms, c.owed = replace(c.terms, last=self.day - 1), defaultdict(float)
+        for c in list(self.contracts.values()):
+            if not owes and c.terms.what == "hours" and firm in c.held and c.n in self.open:
+                c.terms = replace(c.terms, last=self.day - 1)  # nobody pays them, so they go home
+            if c.by != firm and (u := c.held.get(firm, 0.0)) > 1e-9:
+                self.move(c, firm, to, u)
+            if firm in c.owed:
+                c.owed[to] += c.owed.pop(firm)
+        for f in self.fields.values():
+            if f.owner == firm:
+                self.hand_over(f.name, to)
+            if f.run == firm:
+                f.run, f.until = f.owner, None
+        for z in self.seats.values():
+            if z.master == firm:
+                z.master = to
+        self.withdraw(firm)
+        self.worths.clear()
+        x.voice, x.hours, x.kind = 0.0, 0.0, "gone"
+        del self.seats[firm]
+        self.note("ended", firm=firm, to=to, taken_back=owes)
 
     # governors
 
@@ -692,7 +945,7 @@ class World:
     def figures(self, nation, back=TERM):
         """What a governor is told of its nation, over the days since it last decided and the ones before."""
         now, then = self.days[-back:], self.days[-2 * back : -back]
-        here = set(self.of(nation))
+        here = {n for n in self.of(nation) if self.seats[n].kind != "firm"}
 
         def over(rows):
             if not rows:
@@ -734,11 +987,11 @@ class World:
         since = self.offices[nation].past[-1]["day"] if self.offices[nation].past else 0
         mine = [x for x in self.letters if x["nation"] == nation and x["day"] >= since]
         share = self.shares(nation) if mine else {}
-        return sorted(((x, h) for x in mine if (h := sum(share[n] for n in x["signed"])) >= HEARD), key=lambda t: -t[1])
+        return sorted(((x, h) for x in mine if (h := sum(share.get(n, 0.0) for n in x["signed"])) >= HEARD), key=lambda t: -t[1])
 
     def leave(self, who, nation):
         s = self.seats[who]
-        if s.kind == "farm":
+        if any(f.nation == s.nation for f in self.runs(who)):
             raise Refused("land stays where it is")
         if nation not in self.place or nation == s.nation or s.moving:
             raise Refused(f"you cannot move to {nation} now")
@@ -750,23 +1003,31 @@ class World:
 
     def night(self):
         self.harvests.clear()
-        for name in self.farms:
-            f, p = self.seats[name], self.phase(name)
-            if p < self.sowing:
-                f.ground += max(f.hours, 0.0)
-                self.today["hours in the fields"] += max(f.hours, 0.0)
-                f.hours = 0.0
-            if p == CYCLE - 1:
+        for who in dict.fromkeys(f.run for f in self.fields.values()):
+            s, open_ = self.seats[who], [f for f in self.runs(who) if self.phase(f.name) < self.sowing]
+            share = {f.name: max(0.0, s.sow.get(f.name, 0.0)) if s.sow else self.land(f.name) ** (1 / (1 - BEND)) for f in open_}
+            if sum(share.values()) > 0:
+                for f in open_:
+                    f.ground += max(s.hours, 0.0) * share[f.name] / sum(share.values())
+                self.today["hours in the fields"] += max(s.hours, 0.0)
+                s.hours = 0.0
+        for name, f in self.fields.items():
+            if self.phase(name) == CYCLE - 1:
                 luck = self.luck("harvest", name, self.day)
                 bad = (self.luck("blight", f.nation, self.day // CYCLE) if self.many else luck).random() < BLIGHT[0]  # a bad season is bad in all of a nation
                 got = self.place[f.nation].land * YIELD * f.ground**BEND * math.exp(luck.gauss(0, 0.15)) * (BLIGHT[1] if bad else 1)
-                f.grain, f.ground, self.harvests[name] = f.grain + got, 0.0, got
+                who, f.ground, f.last, self.harvests[name] = self.seats[f.run], 0.0, got, got
+                home = got * (1 - ROAD * self.apart(f.nation, who.nation)) if self.many else got
+                who.grain += home
+                who.grown += home
                 self.today["harvested"] += got
-                self.note("harvest", by=name, grain=got, blight=bad)
+                if self.closed(f.run):
+                    self.today["harvested, closed"] += got
+                self.note("harvest", by=name, grain=got, blight=bad, **({"to": f.run} if f.run != name else {}))
         hours = Counter()
         for c in list(self.open.values()):
             if c.terms.what == "coin" and c.terms.due(self.day) and c.out() > 0:
-                each = self.value(c)
+                each = self.value(c) * max(0.0, 1 - self.away.pop(c.n, 0) / max(1, c.terms.every))  # no work, no pay
                 for h, u in [(h, u) for h, u in c.held.items() if h != c.by]:
                     if each > 0:
                         self.paid_out(c, self.pay(c, h, each * u), h)
@@ -791,12 +1052,19 @@ class World:
                 c.owed.clear()
                 c.late = 0
         for s in self.seats.values():
+            if s.kind == "firm":
+                burnt = min(s.grain, s.burns)
+                s.grain, s.still = (s.grain - burnt) * (1 - ROT), 0 if burnt >= s.burns - 1e-9 else s.still + 1
+                self.today["burnt"] += burnt
+                continue
             ate = min(s.grain, s.need if s.eat is None else max(0.0, min(s.eat, MOST * s.need)))
             s.grain, s.eat, s.memo["ate"] = (s.grain - ate) * (1 - ROT), None, ate
+            s.grown = min(s.grown, s.grain)
             self.today["eaten"] += ate
             self.today["short"] += max(0.0, s.need - ate)
         self.measure()
         self.sold.clear()
+        self.from_land.clear()
         self.worths.clear()
         self.day += 1
         self.offers = {n: o for n, o in self.offers.items() if o.until >= self.day}
@@ -808,8 +1076,18 @@ class World:
             if s.moving and s.moving[1] <= self.day:
                 self.note("arrives", by=s.name, of=s.nation, to=s.moving[0])
                 s.nation, s.moving = s.moving[0], None
+            if s.back and s.back <= self.day:
+                s.back = None
+        for f in self.fields.values():
+            if f.until is not None and f.until < self.day:
+                f.run, f.until = f.owner, None
+        for name in [n for n, s in self.seats.items() if s.still >= STILL]:
+            self.end(name, self.heir(name), owes=False)
         self.today = defaultdict(float)
         for s in self.seats.values():
+            if s.kind == "firm":
+                s.hours, s.voice = 0.0, 0.0 if s.still else VOICE - min(VOICE, hours[s.name] + PAPERS * bool(s.moving))
+                continue
             s.hours = HOURS.get(s.kind, 10) * (0.7 + 0.3 * min(1.0, s.memo["ate"] / s.need))
             on = min(s.hours, hours[s.name])
             s.hours -= on
@@ -821,33 +1099,41 @@ class World:
         self.dawn()
 
     def dawn(self):
-        """Who is employed goes to work, unless the wages are late. No deal is made and nobody is looked into. But each has to
+        """Who is employed goes to work, unless the wages are late, and is not paid for the days at home. No deal is made and nobody is looked into. But each has to
         be told what to do, and the more there are, the more each one takes."""
-        staff = defaultdict(list)
+        staff, under = defaultdict(list), Counter()
         for c in self.open.values():
             if c.terms.what == "hours" and c.terms.due(self.day):
                 for h, u in [(h, u) for h, u in c.held.items() if h != c.by and h in self.seats]:
                     if not any(x.owed.get(c.by, 0.0) > 1 for x in self.open.values() if x.by == h):
                         staff[h].append((c, u))
+                    elif c.n in self.pays:
+                        self.away[self.pays[c.n]] += 1
         self.staff = {h: sorted({c.by for c, _ in team}) for h, team in staff.items()}
         for h, team in staff.items():
             for c, u in team:
                 w = self.seats[c.by]
-                due = u * self.value(c) * (0.7 + 0.3 * min(1.0, w.memo.get("ate", w.need) / w.need))  # the hungry are not blamed
+                due = u * self.value(c) * (0.7 + 0.3 * min(1.0, w.memo.get("ate", w.need) / w.need) if w.need else 1.0)  # the hungry are not blamed
                 came = min(max(0.0, w.hours - OWN), due)
                 w.hours -= came
-                got = came * (1 - ROAD * self.far(c.by, h))
+                got = came * (1 - ROAD * self.reach(c.by, h))
                 self.seats[h].hours += got
                 self.today["hours of the employed"] += came
+                if self.closed(h):
+                    self.today["hours of the employed, closed"] += came
                 if due - came > 0.01:
                     c.owed[h] += (due - came) * self.rate("hours", c.coin)
                     c.late = c.late or self.day
             hands = len(self.staff[h])
-            on = min(self.seats[h].hours, self.costs.direct * self.costs.command * hands**2)
-            self.seats[h].hours -= on
+            boss = self.seats[h]
+            on = min(boss.hours + boss.voice, self.costs.direct * self.costs.command * hands**2)
+            said = min(boss.voice, on)
+            boss.voice -= said
+            boss.hours -= on - said
             self.today["hours directing"] += on
             self.today["people under others"] += hands
-            self.today["employers"] += 1
+            under[self.root(h)] += hands
+        self.today["employers"] += len(under)  # firms with the same master are one
 
     # what we look at
 
@@ -863,7 +1149,7 @@ class World:
             coin = s.coin
             if self.many:  # all in grain
                 coin, price, wage = sum(max(0.0, self.real(q, of)) for of, q in s.purse.items()), 1.0, wage / price
-            real[s.name] = coin + s.grain * price + (HOURS.get(s.kind, 10) * wage * CYCLE) + (s.ground + (100 if s.kind == "farm" else 0)) * wage
+            real[s.name] = coin + s.grain * price + (HOURS.get(s.kind, 10) * wage * CYCLE) + (sum(f.ground for f in self.runs(s.name)) + 100 * sum(f.owner == s.name for f in self.fields.values())) * wage
         own = {s: [(c, self.real(u * (c.price or 0.0), c.coin)) for c in live if (u := c.held.get(s, 0.0)) and s != c.by] for s in self.all}
         depth = {c.n: 1.0 for c in live}
         for _ in range(60):
@@ -878,7 +1164,8 @@ class World:
         self.audit()
         t, live = self.today, self.live()
         depth = self.layers(live)
-        size = {c.n: self.real(c.out() * (c.price or 0.0), c.coin) for c in live if c.by in self.seats}  # what a governor promises is coin by another name
+        # what a governor promises is coin by another name; and what a founder has in its own firm is a firm, not a claim on somebody
+        size = {c.n: self.real((c.out() - c.held.get(self.seats[c.by].founder, 0.0)) * (c.price or 0.0), c.coin) for c in live if c.by in self.seats}
         wages = [self.rate("hours", n) / self.rate("grain", n) for n in self.place]
         total = sum(size.values())
         self.days.append({
@@ -887,12 +1174,16 @@ class World:
             "claims": total, "layers": sum(v * depth[n] for n, v in size.items()) / total if total else 0.0, "deepest": max((depth[n] for n, v in size.items() if v > 1), default=0.0),
             "new kinds out": sum(size[c.n] for c in live if c.n in size and self.first_kinds and c.kind not in self.first_kinds),
             "owed": sum(self.real(sum(c.owed.values()), c.coin) for c in live), "live contracts": len(live),
-            "stock": sum(s.grain for s in self.seats.values()), "coin": {s.name: round(s.coin, 2) for s in self.seats.values()}, "ate": {s.name: round(s.memo["ate"], 3) for s in self.seats.values()},
+            "stock": sum(s.grain for s in self.seats.values()), "coin": {s.name: round(s.coin, 2) for s in self.seats.values()}, "ate": {s.name: round(s.memo["ate"], 3) for s in self.seats.values() if s.need},
         })  # fmt: skip
+        whole, by = sum(self.land(f) for f in self.fields), Counter()
+        for n, f in self.fields.items():
+            by[self.root(f.run)] += self.land(n) / whole
+        self.days[-1].update({"largest": round(max(by.values()), 4), "land closed": round(sum(v for k, v in by.items() if self.seats[k].kind == "firm"), 4), "firms apart": sum(s.kind == "firm" for s in self.seats.values()), "firms closed": sum(s.kind == "firm" and self.closed(n) for n, s in self.seats.items())})
         if self.many:
             self.days[-1]["nations"] = {n: {
                 "price": round(self.rate("grain", n), 4), "wage": round(self.rate("hours", n), 4), "rate": o.rate, "coin out": round(-o.seat.purse[n], 2),
-                "claims": round(sum(v for k, v in size.items() if self.seats[self.contracts[k].by].nation == n), 2), "people": self.of(n),
+                "claims": round(sum(v for k, v in size.items() if self.seats[self.contracts[k].by].nation == n), 2), "people": [x for x in self.of(n) if self.seats[x].need],
             } for n, o in self.offices.items()}  # fmt: skip
 
     def welfare(self, since=1, who=None):
@@ -900,7 +1191,7 @@ class World:
         A meal missed costs more than an extra one brings, so what evens out bad days is worth something by itself. The
         whole is a daily meal that, had by all alike every day, would be as good; and it is the product of three parts."""
         days = [d["ate"] for d in self.days if d["day"] >= since]
-        size = {n: s.need for n, s in self.seats.items() if who is None or n in who}  # people behind a seat
+        size = {n: s.need for n, s in self.seats.items() if s.need and (who is None or n in who)}  # people behind a seat
         rows = {n: [max(LEAST, d[n] / size[n]) for d in days] for n in size}
         people = sum(size.values())
         mean = {n: sum(v) / len(v) for n, v in rows.items()}
@@ -911,6 +1202,9 @@ class World:
         return {"welfare": whole, "food": food, "shared evenly": between / food, "steady": whole / between}
 
     def audit(self):
+        for f in self.fields.values():
+            if f.owner not in self.seats or f.run not in self.seats or f.until is None and f.run != f.owner:
+                raise RuntimeError(f"the land of {f.name} is nobody's")
         for of in self.place:
             coin = sum(s.purse[of] for s in self.all.values())
             if abs(coin - self.issued[of]) > 1e-4:
@@ -923,15 +1217,16 @@ class World:
                 raise RuntimeError(f"contract {c.n} does not balance")
 
     def net(self, who, of=None):
-        """Coin, grain and contracts held at their last price, less what its own contracts are priced at. Among nations in
+        """Coin, grain, and land and contracts at their last price, less what its own contracts are priced at. Among nations in
         grain, or in the coin of one."""
         s = self.all[who]
         live = self.live()
         held = sum(self.real(c.held.get(who, 0.0) * (c.price or 0.0) + c.owed.get(who, 0.0), c.coin) for c in live if c.by != who)
         owes = sum(self.real(c.out() * (c.price or 0.0) + sum(c.owed.values()), c.coin) for c in live if c.by == who)
+        land = sum(f.price for f in self.fields.values() if f.owner == who)
         if self.many:
-            return (sum(self.real(q, x) for x, q in s.purse.items()) + s.grain + held - owes) * (self.rate("grain", of) if of else 1.0)
-        return s.coin + s.grain * self.rate("grain") + held - owes
+            return (sum(self.real(q, x) for x, q in s.purse.items()) + s.grain + land + held - owes) * (self.rate("grain", of) if of else 1.0)
+        return s.coin + s.grain * self.rate("grain") + land + held - owes
 
     # the first day
 
@@ -969,7 +1264,7 @@ class World:
         bank = nation.banks[0]
         for i, n in enumerate(nation.farms):
             p = self.phase(n)
-            self.seats[n].ground = FULL / self.sowing * min(p, self.sowing)
+            self.fields[n].ground = FULL / self.sowing * min(p, self.sowing)
             if p < 1:
                 self.seats[n].grain += 30.0
             share = self.write(n, 100, Terms(f'{self.rent / 100} * sales("{n}")', 1, 400), f"a share in {n}", free=True)
@@ -991,6 +1286,7 @@ class World:
                 self.move(self.contracts[k], farm, who, 1)
                 self.contracts[k].price = 0.0
                 self.wages.add(k)
+                self.pays[k - 1] = k
         insurer = nation.investors[0]
         for name in nation.farms[:1] if self.many else ("Ash", "Dune"):
             day = next(d for d in range(1, 11) if self.phase(name, d) == CYCLE - 1)
@@ -1000,4 +1296,4 @@ class World:
 
 
 def plain(b):
-    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last))) if v}
+    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last))) if v}

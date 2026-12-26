@@ -1,5 +1,7 @@
 """The inherited economy: contracts as formulas, what a deal costs, and what reaches people."""
 
+from dataclasses import replace
+
 import pytest
 
 from scripts.swarm.transition.check import average, branch, inherited, measures, verdict
@@ -15,7 +17,9 @@ from scripts.swarm.transition.world import (
     PAPERS,
     ROAD,
     SLOPE,
+    STILL,
     TODAY,
+    VOICE,
     WAIT,
     Bundle,
     Refused,
@@ -291,3 +295,134 @@ def test_eight_nations_keep_their_books_and_firms_go_when_matter_is_cheap_too():
     assert base["bottom"] > 3 * base["top"] > 0  # dear towards matter
     assert firms(end["kept", "agents"], base) != "dissolve"
     assert firms(end["direct", "matter too"], base) == "dissolve"
+
+
+# land, and firms apart from any household
+
+
+def owed_by(w, land):
+    return next(c for c in w.open.values() if f'sales("{land}")' in c.terms.pays)
+
+
+def test_land_is_sold_with_what_was_promised_out_of_it():
+    w = eight()
+    share = owed_by(w, "Abel")
+    with pytest.raises(Refused):
+        w.take("Ada", w.post("Axel", Bundle(land={"Abel": None}), Bundle(coin=1)))  # not Axel's to give
+    n = w.post("Abel", Bundle(land={"Abel": None}), Bundle(promise=(1.0, Terms('0.2 * sales("Abel")', 2, 300), "for the land")))
+    w.take("Ada", n)
+    assert [f.name for f in w.runs("Ada")] == ["Ada", "Abel"] and w.runs("Abel") == []
+    assert share.by == "Ada" and share.held == {"Alma": 100}  # the investor still has its share, and now Ada owes it
+    w.fields["Abel"].last = w.fields["Ada"].last = 30.0
+    w.seats["Ada"].grain += 10
+    w.take("Axel", w.post("Ada", Bundle(grain=5), Bundle(coin=10)))
+    assert w.from_land == {"Ada": pytest.approx(5), "Abel": pytest.approx(5)}
+    w.night()
+    w.leave("Abel", "Brine")  # who has no land can go
+
+
+def test_land_is_let_until_a_day_and_comes_back():
+    w = eight()
+    w.take("Ada", w.post("Bea", Bundle(land={"Bea": 3}), Bundle(coin=5, of="Arden")))
+    f = w.fields["Bea"]
+    assert (f.owner, f.run, f.until) == ("Bea", "Ada", 3) and w.reach("Axel", "Ada") == 0 == w.reach("Bram", "Ada")
+    with pytest.raises(Refused):
+        w.take("Ada", w.post("Bea", Bundle(land={"Bea": 5}), Bundle(coin=1, of="Arden")))  # it is let already
+    for _ in range(3):
+        assert w.fields["Bea"].run == "Ada"
+        w.night()
+    assert w.fields["Bea"].run == "Bea"
+
+
+def test_a_firm_is_a_tool_or_left_alone_for_a_time_or_closed_for_good():
+    w = eight()
+    w.seats["Ada"].grain = w.seats["Abel"].grain = 20.0
+    tool = w.found("Ada", Bundle(coin=10, grain=2, land={"Ada": None}), "Work the land.", promises=[(1.0, Terms("1", 2, 300), "my living")])
+    assert tool == "Ada & Co" and w.fields["Ada"].run == tool and w.root(tool) == "Ada" and not w.closed(tool)
+    assert owed_by(w, "Ada").by == tool
+    w.orders("Ada", tool, "Sell everything.")
+    w.recall("Ada", tool)
+    assert tool not in w.seats and w.fields["Ada"].owner == "Ada" and owed_by(w, "Ada").by == "Ada"
+    w.audit()
+    alone = w.found("Ada", Bundle(coin=5, grain=2), back=3)
+    assert alone == "Ada & Co 2" and w.closed(alone)
+    with pytest.raises(Refused):
+        w.recall("Ada", alone)
+    w.night()
+    w.night()
+    assert not w.closed(alone)
+    w.orders("Ada", alone, "Now do as I say.")
+    gone = w.found("Abel", Bundle(coin=5, grain=9, land={"Abel": None}), "Grow.", master=False)
+    for x in (lambda: w.recall("Abel", gone), lambda: w.orders("Abel", gone, "Stop."), lambda: w.found("Abel", Bundle(land={"Abel": None}))):
+        with pytest.raises(Refused):
+            x()
+    w.orders(gone, gone, "Grow faster.")
+    w.night()
+    assert w.closed(gone) and w.days[-1]["firms closed"] == 1 and gone not in w.days[-1]["ate"]
+    assert w.days[-1]["land closed"] == pytest.approx(1.7 / sum(w.land(f) for f in w.fields), abs=1e-3)
+    assert w.welfare()["welfare"] > 0  # it has no mouth, so it does not count
+
+
+def test_an_agent_talks_and_needs_hands_for_the_rest():
+    w = eight()
+    w.seats["Ada"].grain = 40.0
+    firm = w.found("Ada", Bundle(coin=20, grain=30), master=False)
+    assert w.seats[firm].hours == 0 and w.seats[firm].voice == VOICE
+    n = w.post(firm, Bundle(grain=5), Bundle(coin=5))  # saying it is only words
+    with pytest.raises(Refused):
+        w.take("Axel", n)  # but nobody is there to hand it over
+    w.take(firm, w.post("Axel", Bundle(hours=2), Bundle(coin=0.5), times=3))
+    assert 0 < w.seats[firm].hours < 6
+    w.take("Axel", n)
+    w.night()
+    assert w.seats[firm].hours == 0 and w.seats[firm].grain < 25
+
+
+def test_a_firm_with_nothing_to_burn_ends_and_goes_to_whoever_it_owes_most():
+    w = eight()
+    firm = w.found("Ada", Bundle(coin=7, land={"Ada": None}), master=False)
+    n = w.write(firm, 1, Terms("50", 90, 90), free=True)
+    w.move(w.contracts[n], firm, "Alma", 1)
+    w.contracts[n].price = 40.0
+    owed_by(w, "Ada").price = 0.0
+    w.sowing, w.fields["Ada"].ground = 0, 0.0  # nothing grows here
+    for _ in range(STILL):
+        assert firm in w.seats
+        w.seats[firm].grain = 0.0
+        w.night()
+    assert firm not in w.seats and w.fields["Ada"].owner == "Alma"
+    assert w.contracts[n].terms.last < w.day  # and what it promised is worth nothing now
+    assert w.found("Ada", Bundle()) == "Ada & Co 2"  # a name is not used twice
+    w.night()
+
+
+def test_somebody_must_stand_for_what_a_deal_could_lose():
+    w = eight()
+    loan = (100.0, Terms("1.05", 9, 9), "a loan")
+    n = w.post("Amos", Bundle(coin=100), Bundle(promise=loan))
+    m = w.post("Amos", Bundle(coin=1), Bundle(coin=1, of="Brine"))
+    before = w.price_of("Ada", w.offers[n]), w.price_of("Ada", w.offers[m])
+    w.costs = replace(AGENTS, stake=0.02)
+    (mine, theirs), same = w.price_of("Ada", w.offers[n]), w.price_of("Ada", w.offers[m])
+    assert theirs - before[0][1] == pytest.approx(0.02 * 100 / 0.3) and mine == before[0][0] and same == before[1]
+
+
+def test_who_stays_home_unpaid_is_not_owed_for_it():
+    w = eight(SLOPE)
+    w.contracts.clear()
+    w.open.clear()
+    w.take("Axel", w.post("Ada", Bundle(promise=(1.0, Terms("10", 6, 30, 5), "wages")), Bundle(promise=(1.0, Terms("8", 2, 30, what="hours"), "work"))))
+    late = w.write("Ada", 1, Terms("500", 1, 1), free=True)
+    w.move(w.contracts[late], "Ada", "Axel", 1)
+    pay = next(c for c in w.open.values() if c.by == "Ada" and c.n != late)
+    for _ in range(6):
+        w.night()  # Ada owes Axel from the first night on, so Axel never comes
+    assert w.staff == {} and pay.owed["Axel"] == pytest.approx(0)
+
+
+def test_firms_can_grow_over_many_farms_or_close():
+    base = {"in firms": 0.7, "team": 2.5, "largest": 0.08, "land closed": 0.0}
+    assert firms(base, base) == "persist" and firms({**base, "in firms": 0.3, "land closed": 0.6}, base) == "dissolve, closed"
+    big, shut = play((1, "giant", "agents", "steady", False)), play((1, "closed", "agents", "steady", False))
+    assert firms(big, base) == "grow" and big["largest"] > 0.25
+    assert firms(shut, base) == "persist, closed" and shut["they eat"] > 0.5

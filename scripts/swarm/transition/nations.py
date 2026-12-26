@@ -19,18 +19,22 @@ from statistics import mean, stdev
 from scripts.swarm.transition import check
 from scripts.swarm.transition.check import average, verdict
 from scripts.swarm.transition.players import DIRECT, PEOPLE, TOWER, Governor, day, seat
-from scripts.swarm.transition.world import AGENTS, EIGHT, SLOPE, World
+from scripts.swarm.transition.world import AGENTS, COVERED, EIGHT, SLOPE, World
 
 PAST, LENGTH = 40, 60
 COSTS = {
     "today": SLOPE,
     "agents": AGENTS,  # words are cheap, to strangers and to one's own people
+    "covered": COVERED,  # words are cheap, but somebody must stand for what a deal could lose
     "deals only": replace(AGENTS, command=1.0),  # words to strangers only
     "directing only": replace(SLOPE, command=0.01),
     "matter too": replace(AGENTS.times(0.01), direct=AGENTS.direct, command=1.0),  # as if work could be seen and handed over like a letter, and directing people stays as it is
 }
-STYLES = {**check.STYLES, "spot": replace(DIRECT, hire="daily"), "kept": replace(DIRECT, hire="firm"), "spot tower": replace(TOWER, hire="daily")}
-FEWER = 0.5  # firms dissolve if the part of hired work that is done inside them falls to half; they grow if teams are half as large again
+STYLES = {**check.STYLES, "spot": replace(DIRECT, hire="daily"), "kept": replace(DIRECT, hire="firm"), "spot tower": replace(TOWER, hire="daily"),
+          "tool": replace(DIRECT, hire="firm", own="tool"), "closed": replace(DIRECT, hire="firm", own="closed"),
+          "giant": replace(DIRECT, hire="firm", grow=2), "closed giant": replace(DIRECT, hire="firm", own="closed", grow=2)}  # fmt: skip
+FEWER = 0.5  # firms dissolve if the part of hired work that is done inside them falls to half; they grow if teams are half as large again,
+BIG = 0.25  # or if one hand runs a quarter of all land; and they are closed if firms that no household can give orders to run half of it
 
 
 @lru_cache(maxsize=2)
@@ -50,7 +54,7 @@ def slope(rows):
         coin = sum(d.get(f"coin, {x}", 0.0) for d in rows for x in layers)
         return sum(d.get(f"hours, {x}", 0.0) for d in rows for x in layers) / coin if coin else 0.0
 
-    return each("hours", "grain"), each("credit", "paper", "coin")
+    return each("land", "hours", "grain"), each("credit", "paper", "coin")
 
 
 def play(job):
@@ -70,8 +74,12 @@ def play(job):
 
     bottom, top = slope(rows)
     kept, by_day = total("hours of the employed"), total("hours by the day")
+    worth = {n: max(0.0, w.net(n)) for n in w.seats}
+    apart = {n for n in w.seats if w.closed(n)}
+    out = {s.founder for s in w.all.values() if s.founder and not s.master} & set(w.seats)  # households that gave up their firm for good
+    sold = {f.name for f in w.fields.values() if f.owner != f.name} & set(w.seats)
     born = {n: x.name for x in EIGHT for n, _ in x.people()}
-    each = {x.name: w.welfare(since, {n for n in w.seats if born[n] == x.name})["welfare"] for x in EIGHT}
+    each = {x.name: w.welfare(since, {n for n in w.seats if born.get(n) == x.name})["welfare"] for x in EIGHT}
     m = check.measures(w, since, start)
     return {
         "seed": seed, "style": style, "costs": costs, "school": school, "lobby": lobby, **m,
@@ -81,12 +89,16 @@ def play(job):
         "poorest": min(each.values()), "richest": max(each.values()), "moved": sum(r["kind"] == "arrives" and r["day"] >= since for r in w.log),
         "rate": mean(x["rate"] for d in rows for x in d["nations"].values()), "heard": sum(len(r["heard"]) for r in w.log if r["kind"] == "decree" and r["day"] >= since),
         "nations": each,
+        "largest": mean(d["largest"] for d in rows[-20:]), "land closed": mean(d["land closed"] for d in rows[-20:]), "work closed": total("hours of the employed, closed") / max(1e-9, kept + by_day),
+        "wealth closed": sum(worth[n] for n in apart) / sum(worth.values()), "ended": sum(r["kind"] == "ended" and r["day"] >= since for r in w.log),
+        "farmers eat": w.welfare(since, set(w.farms))["welfare"], "gave up": len(out | sold), "they eat": w.welfare(since, out | sold)["welfare"] if out | sold else 0.0,
     }  # fmt: skip
 
 
 def firms(row, base):
     x = row["in firms"] / base["in firms"]
-    return "dissolve" if x <= FEWER else "grow" if row["team"] >= 1.5 * base["team"] else "persist"
+    said = "dissolve" if x <= FEWER else "grow" if row["team"] >= 1.5 * base["team"] or row["largest"] >= BIG else "persist"
+    return said + ", closed" * (row["land closed"] >= 0.5)
 
 
 def claims(row, base):
@@ -96,18 +108,20 @@ def claims(row, base):
 
 
 def alone(job):
-    """One farm that hires as the others do not: does it gain by it?"""
-    seed, others, one, farm = job
+    """One farm that does as the others do not: does it gain by it? What its household eats, and what its land brings."""
+    seed, others, one, farm, costs = job
     out = {}
     for style in (others, one):
         w = copy.deepcopy(inherited(seed))
-        w.costs = COSTS["agents"]
+        w.costs = COSTS[costs]
         start, since = w.net(farm), w.day
         players, governors = seat(w, {n: STYLES[style if n == farm else others] for n in w.seats}), [Governor(w, n) for n in w.place]
         for _ in range(LENGTH):
             day(w, players, governors=governors)
-        out[style] = check.income(w, farm, since, start)
-    return {"seed": seed, "others": others, "one": one, "farm": farm, "gain": out[one] - out[others]}
+        crops = sum(r["grain"] for r in w.log if r["kind"] == "harvest" and r["by"] == farm and r["day"] >= since) / LENGTH
+        out[style] = check.income(w, farm, since, start), mean(d["ate"][farm] for d in w.days[-LENGTH:]), crops
+    gain, eats, crops = (x - y for x, y in zip(out[one], out[others], strict=True))
+    return {"seed": seed, "others": others, "one": one, "farm": farm, "costs": costs, "gain": gain, "eats": eats, "crops": crops}
 
 
 CORNERS = [
@@ -115,8 +129,10 @@ CORNERS = [
     ("spot", "agents"), ("spot tower", "agents"),
     ("direct", "deals only"), ("direct", "directing only"), ("direct", "matter too"),
 ]  # fmt: skip
+NEW = [("kept", "agents"), ("closed", "agents"), ("closed", "today"), ("giant", "agents"), ("closed giant", "agents"), ("direct", "covered"), ("tower", "covered"), ("debt", "covered")]
 POLICY = [("direct", "agents", "easy", False), ("direct", "agents", "tight", False), ("tower", "agents", "easy", False), ("tower", "agents", "tight", False), ("direct", "agents", "swayed", True), ("tower", "agents", "swayed", True)]
-SHOWN = ["in firms", "team", "time on deals", "bottom", "top", "take", "claims", "layers", "harvest", "abroad", "claims abroad", "welfare", "poorest", "richest", "steady", "moved", "rate", "heard"]
+ALONE = [("kept", "spot"), ("spot", "kept"), ("kept", "closed"), ("closed", "kept")]
+SHOWN = ["in firms", "team", "largest", "land closed", "time on deals", "bottom", "top", "take", "claims", "layers", "harvest", "abroad", "claims abroad", "welfare", "poorest", "richest", "steady", "farmers eat", "moved", "rate", "heard"]
 
 
 def name(r):
@@ -132,37 +148,42 @@ def report(rows):
     for k, g in groups.items():
         print(f"{k:34}" + "".join(f"{mean(r[x] for r in g.values()):10.2f}" for x in SHOWN))
     luck = random.Random(1)
-    print(f"\n{'':34}{'firms':>10}{'claims':>10}{'same in 3':>11}   welfare against today")
+    print(f"\n{'':34}{'firms':>17}{'claims':>10}{'same in 3':>11}   welfare against today")
     for k, g in groups.items():
         a, b = average(list(g.values())), average([base[s] for s in g])
         said = firms(a, b), claims(a, b)
         picks = [luck.sample(sorted(g), min(3, len(g))) for _ in range(500)]
         same = mean((firms(x, y), claims(x, y)) == said for p in picks for x, y in [(average([g[s] for s in p]), average([base[s] for s in p]))])
         gain = [r["welfare"] - base[s]["welfare"] for s, r in g.items()]
-        print(f"{k:34}{said[0]:>10}{said[1]:>10}{same:11.0%}   {mean(gain):+.2f} ±{stdev(gain) if len(gain) > 1 else 0:.2f}, better in {sum(x > 0 for x in gain)} of {len(gain)}")
+        print(f"{k:34}{said[0]:>17}{said[1]:>10}{same:11.0%}   {mean(gain):+.2f} ±{stdev(gain) if len(gain) > 1 else 0:.2f}, better in {sum(x > 0 for x in gain)} of {len(gain)}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--histories", type=int, default=8)
-    parser.add_argument("--part", choices=["corners", "policy", "all"], default="all")
+    parser.add_argument("--part", choices=["corners", "new", "policy", "all"], default="all")
     parser.add_argument("--alone", action="store_true", help="one farm that hires as the others do not")
     parser.add_argument("--save", type=Path)
-    parser.add_argument("--read", type=Path)
+    parser.add_argument("--read", type=Path, nargs="+")
     a = parser.parse_args()
     if a.read:
-        report(json.loads(a.read.read_text()))
+        rows = {(name(r), r["seed"]): r for p in a.read for r in json.loads(p.read_text())}
+        report(list(rows.values()))
+        if a.save:
+            a.save.write_text(json.dumps(list(rows.values()), indent=1))
         return
     if a.alone:
-        jobs = [(s, x, y, f) for s in range(1, a.histories + 1) for x, y in (("kept", "spot"), ("spot", "kept")) for f in ("Ada", "Felix")]
+        jobs = [(s, *c, f, "agents") for s in range(1, a.histories + 1) for c in ALONE for f in ("Ada", "Felix")]
         with ProcessPoolExecutor() as pool:
             rows = list(pool.map(alone, jobs))
-        for x, y in (("kept", "spot"), ("spot", "kept")):
-            g = [r["gain"] for r in rows if (r["others"], r["one"]) == (x, y)]
-            print(f"all {x}, but one farm {y}: {mean(g):+.2f} grain a day ±{stdev(g):.2f}, better in {sum(v > 0 for v in g)} of {len(g)}")
+        for x, y in ALONE:
+            g = [r for r in rows if (r["others"], r["one"]) == (x, y)]
+            print(f"all {x}, but one farm {y}: " + "; ".join(f"{k} {mean(r[k] for r in g):+.2f} a day ±{stdev(r[k] for r in g):.2f}, better in {sum(r[k] > 0 for r in g)} of {len(g)}" for k in ("gain", "eats", "crops")))
+        if a.save:
+            a.save.write_text(json.dumps(rows, indent=1))
         return
-    corners = [(*c, "steady", False) for c in CORNERS] if a.part != "policy" else [("people", "today", "steady", False)]
-    corners += POLICY if a.part != "corners" else []
+    corners = [("people", "today", "steady", False)] + [(*c, "steady", False) for part, x in (("corners", CORNERS[1:]), ("new", NEW)) if a.part in (part, "all") for c in x]
+    corners += POLICY if a.part in ("policy", "all") else []
     jobs = [(s, *c) for s in range(1, a.histories + 1) for c in corners]
     with ProcessPoolExecutor() as pool:
         rows = list(pool.map(play, jobs, chunksize=2))

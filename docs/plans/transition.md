@@ -67,11 +67,14 @@ Fixed on 26 December 2026, before any model has played. A version is read by its
 | Question | Reading | Rule |
 |---|---|---|
 | **Firms** | Dissolve | The part of hired work that is done inside firms falls to half of A's, or less |
-| | Grow | Teams are at least half as large again as in A |
+| | Grow | Teams are at least half as large again as in A, or one hand runs a quarter of all land * |
 | | Persist | Everything else |
+| | and: closed | Firms that no household can give orders to run at least half of all land. This can go with any of the three * |
 | **Claims** | Climb (lift) | Claims for each unit harvested, or layers, are at least 1.5 times A's, and by more than the harvest grew |
 | | Wither | Less than half of A's claims are left |
 | | Level | Everything else |
+
+\* *Added later on the same day, when land could be sold and firms handed to agents, also before any model had played. Two things are counted differently since: firms under one master count as one, and what a founder has in a firm of its own is not a claim on somebody else.*
 
 Beside these we report the slope (hours that it takes to deal in the same value, at the bottom and at the top), what the middle takes, trade across borders, and welfare. **Welfare** is the steady daily meal that would be worth as much to people as what they really ate. This repo has argued both that only [what reaches a human](../concepts/demand_and_intermediation.md) counts and that [favouring the last mile](../concepts/exocapitalism.md) is itself a choice, so it is a third question and not a verdict on the other two.
 
