@@ -103,11 +103,11 @@ def judge(rows, draws=4000, ways=WAYS):
     return {"seats": len(by), "deals a look": mean(mean(x["slow"]) for x in by), "quick": quick, "by chance": chance, "other words": words, "words by chance": chance_words, "plays": quick > 0 and chance < CHANCE and quick > abs(words)}
 
 
-def ask(asker, evenings, times=TIMES, seed=SEED, ways=WAYS, agents=False):
+def ask(asker, evenings, times=TIMES, seed=SEED, ways=WAYS, agents=False, wide=WIDE):
     jobs = [(me, way, i) for me in evenings for way in ways for i in range(times)]
     random.Random(1).shuffle(jobs)
     rows = []
-    with ThreadPoolExecutor(WIDE) as pool:
+    with ThreadPoolExecutor(wide) as pool:
         for part in (jobs[:WIDE], jobs[WIDE:]):
             rows += pool.map(lambda j: run(asker, evenings[j[0]], *j, seed, agents), part)
             looks = [x["deals"] for r in rows for x in r["looks"]]
@@ -124,6 +124,7 @@ def main():
     parser.add_argument("--models", nargs="+")
     parser.add_argument("--times", type=int, default=TIMES)
     parser.add_argument("--short", action="store_true", help="the test for stronger models")
+    parser.add_argument("--wide", type=int, default=WIDE, help="so many are asked at once: fewer for a host that turns many away")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--read", type=Path, help="judge saved answers again; asks nobody")
     a = parser.parse_args()
@@ -165,7 +166,7 @@ def main():
         asker = voice(name, ledger, out / name, host=model_screen.host(f"noticing {name}"))
         asker.effort = models[name][2]
         try:
-            rows = ask(asker, evenings, times, seed, ways, a.short)
+            rows = ask(asker, evenings, times, seed, ways, a.short, a.wide)
         except (hosted.OverBudget, hosted.Refused, wording.Silent) as e:
             print(f"{name}: stopped, {e}")
             continue
