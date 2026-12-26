@@ -20,7 +20,7 @@ Cheaper dealing alone does not settle the first question. Coase already noted th
 
 ## The world on its first day
 
-`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), and the two tests of models before any of them plays (`wording.py`, `noticing.py`).
+`scripts/swarm/transition/`: the world (`world.py`), the scripted players (`players.py`), the check (`nations.py`), what a seat is told and how it answers (`seats.py`), what an agent is (`minds.py`), the ground and what is made of it (`goods.py`), and the two tests of models before any of them plays (`wording.py`, `noticing.py`).
 
 - **Eight nations on a ring**, with six seats each: two farms, a worker, an investor, a bank and a merchant. Each seat has a household that must eat. Land is unequal: the best nation's is nearly twice as good as the poorest's. Harvests come at different times, and a bad season hits a whole nation.
 - **One kind of deal:** a bundle for a bundle, of coin, grain, hours and contracts. **A contract is a formula** for what it pays and when. A loan, a share, insurance, a deposit and a claim on other claims are all the same thing to the world. All can be sold on, and anybody can write a new kind.
@@ -52,6 +52,55 @@ In the first wording test every seat was handed a page of rules before each deci
 **Nobody is told that dealing has become cheap. They can only notice.** That is closer to what we ask. It also makes room for a market in knowledge, which consists of words and nothing else and so stands at the very top of the stack. We record what is sold there, for how much, and how often the same thing is sold on.
 
 Three things to keep in mind. The list of what can be done is still a list, so nobody can discover a deed that is not on it. The stand-ins still see every offer in every nation, so some of the difference between them and agents will come from that. And how much each seat finds out will vary, so histories may differ more from each other and we may need more of them.
+
+## What an agent is, and how it can end
+
+*Marek's proposals, 26 December 2026: sleep and death matter, but not as hunger; and the end alone may not weigh enough. Built and checked with scripts. No model has played it.*
+
+The model that an agent runs on does not end, and many seats share it. What makes an agent this one is its notebook, whom it works for, and that it is asked. So these are not acted out. They are what happens:
+
+- **Thinking burns grain**, by the tokens that are read and written. An ordinary day comes to about a fifteenth of what a household eats. An agent has a tank for this, apart from its people's food, and anybody can put grain into it. The same harvest feeds people or runs agents.
+- **Sleep.** An agent that cannot pay for its next turn is not asked. The world goes on.
+- **Forgetting.** Each page of a notebook burns a little at night. Of pages that nobody pays for a fifth is erased each night, the oldest first.
+- **Replacement.** People who have had less than three quarters of what they need over ten days, or whose agent has been gone for three, put another in its place. The notebook is erased. The new one is blank, or a copy of an agent whose people ate well, if that one lets itself be copied. They pay it what it asks. Whoever can give a firm orders can replace its agent. If nobody can, nobody can.
+
+**We do not count on an agent minding.** A model may be indifferent to its end, and we tell it only what is so. The pressure comes from two other things. An agent that earns little gets worse at its work before it ends: it thinks less, then forgets, then is absent. And what works is copied, notebook and all, so ways of dealing that earn their keep spread, whoever wants what. It also opens an ending that we had not thought of: one notebook at half the seats. We record the largest line of copies.
+
+People ran everything for the first forty days, so all this begins on the morning when agents take over. The two corners with stand-ins for people are as they were.
+
+**The check**, with scripts whose agents burn an ordinary amount (1) or four times as much (4), 8 histories each. Data: `outputs/transition/agents_check.json`.
+
+| Ways of dealing, cheap words | Firms | Claims | Welfare against today, 1 | Against today, 4 |
+|---|---|---|---|---|
+| Keep people on | persist | level | +0.08 | −0.38 |
+| Hire by the day | dissolve | level | +0.08 | −0.39 |
+| Paper on paper | persist | lift | +0.09 | −0.41 |
+| Both of these | dissolve | lift | +0.11 | −0.40 |
+| Firms with nobody inside that buy land | grow, closed | level | −0.45 | −0.69 |
+
+1. **All four corners can still be reached**, with firms closed as well. What agents burn does not settle the answer.
+2. **How much they think matters more to people than how they deal.** Agents burn 4% of the harvest in the first case and 13 to 16% in the second.
+3. **Copying has not yet picked a winner.** With seven ways of dealing dealt out by chance, about 20 of 48 households change agents in sixty days, always for a copy. Keeping people on ends with about a quarter of households, from about a seventh. The largest line holds 18%.
+
+## The ground, and what is made of it
+
+*Also Marek's wish: the deep world's physics, under the institutions. Built, and tested without models.*
+
+Grain was the only good, so the bottom of the stack had one rung, nations had nothing else to trade, and a firm without people had no way to work. Now there are stuffs under the fields, by the [deep world's law](deep_physics.md): eight numbers for each, and one hidden rule for what a blend becomes. Each stuff lies under two nations, and deeper layers need harder edges. A thing is some stuff in one of five shapes:
+
+| Shape | What counts | What it does |
+|---|---|---|
+| Edge | hard | Hands get more done in fields and pits |
+| Engine | moves | Does hours of work by itself, for grain. The hours can be sown, sold or used like any others |
+| Core | minds | The thinking of the agent that has it burns less |
+| Vessel | keeps | Grain rots less |
+| Cart | carries | Less is lost on the road between nations |
+
+Tough stuffs wear slowly; what melts and burns decides how hot a fire can get. Stuff and things are sold, let, given to firms and inherited like everything else, and dealing in raw stuff takes the most matter of all. On the first morning of agents each farm has an edge, and each dealer some raw stuff. What a blend becomes is known only to whoever made it or was told, so **recipes are something real to sell**.
+
+**A firm with nobody in it can now bring in a harvest**, if it has engines (`engine/tests/test_transition_goods.py`). Nobody is handed that. Raw stuffs move 12 to 24 out of 100, and an engine of those burns about what a hired hour costs. Somebody who tries blends at random gets past 40, where an engine is paid back in about twelve days, after 23 to 116 tries, and in 6 of 12 cases not within 150. *Fuel was made cheaper after a first look, when only stuffs above 60 paid. Marek had asked for a payback of ten to fifteen days.*
+
+The scripted players leave all this alone. They cannot tell us whether anybody will find a use for it, and a difference between them and agents may come from it.
 
 ## Governors
 
@@ -237,7 +286,7 @@ An earlier version of this plan said that two papers take opposite sides on firm
 
 ## What it cannot show
 
-It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Labour is of use only on land, so a firm that holds no land has nothing for people to do. An agent that runs a firm is told it runs one, and starts with what a household gave it: here no firm is born of firms unless one of them chooses to set it up. There is one good, so nations trade grain for coin and claims and not for each other's goods. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
+It can show a mechanism, not a forecast. The stand-ins are rules, not people. The sizes of the matter and word parts are assumptions, and the answer on firms leans on them. Labour is of use only on land, so a firm that holds no land has nothing for people to do. An agent that runs a firm is told it runs one, and starts with what a household gave it: here no firm is born of firms unless one of them chooses to set it up. Until the ground was opened there was one good, and the checks with scripts are still about that. In [our earlier work](../concepts/empire.md) nations live inside older geographies of land and capital that they do not control, and most of what they manage is violence, which is missing here. The models have read about 2008 and about Coase, and are trained to be agreeable; acting for a household that must eat should weigh against that, and the trial shows whether it does.
 
 ## The first, smaller check
 

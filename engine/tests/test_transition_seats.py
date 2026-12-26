@@ -238,6 +238,70 @@ def test_pages_can_be_given_sold_and_left_to_a_firm():
     w.night()
 
 
+def test_an_agent_that_cannot_pay_is_not_asked_and_forgets():
+    w = World(1, AGENTS, EIGHT)
+    assert not w.minds and "tank" not in seats.view(w, "Ada")
+    w.take_over()
+    for t in ("One", "Two", "Three"):
+        seats.act(w, "Ada", {"do": "note", "on": t, "text": "x" * 1400})
+    seats.act(w, "Ada", {"do": "remember", "text": "Mine."})
+    w.turn("Ada", read=2500, wrote=1000)  # by the tokens
+    assert w.seats["Ada"].mind.fuel == pytest.approx(1.5 - 0.02 - 0.04) and w.room("Ada", 2500) == pytest.approx((1.44 - 0.02) / 0.04 * 1000, abs=2)
+    w.night()
+    assert w.seats["Ada"].mind.missed == 0 and w.seats["Abel"].mind.missed == 1 and len(w.seats["Ada"].book) == 3
+    w.seats["Ada"].mind.fuel = 0.0
+    assert not w.ask("Ada") and w.room("Ada", 0) == 0
+    w.night()
+    assert list(w.seats["Ada"].book) == ["Two", "Three"] and w.seats["Ada"].front == "Mine."  # the oldest goes first
+    seen = seats.view(w, "Ada", "lived")
+    assert "You have not been asked for 1 day," in seen and "Your tank holds 0 grain" in seen
+    had = w.seats["Axel"].grain
+    assert "Ada (1 day)" in seats.view(w, "Axel") and seats.act(w, "Axel", {"do": "fuel", "on": "Ada", "units": 1}) == "done"
+    assert w.seats["Axel"].grain == pytest.approx(had - 1) and w.ask("Ada") and "put 1.00 grain into your tank" in seats.view(w, "Ada")
+    assert seats.act(w, "Axel", {"do": "fuel", "on": "", "units": 99}).startswith("refused")
+
+
+def test_people_take_another_agent_and_the_best_that_lets_itself_be_copied():
+    w = World(1, AGENTS, EIGHT)
+    w.take_over()
+    for n in ("Ada", "Amos", "Bea"):
+        seats.act(w, n, {"do": "note", "on": "How", "text": f"the way of {n}"})
+    assert seats.act(w, "Amos", {"do": "copies", "on": "yes", "units": 3}) == "done" and seats.act(w, "Bea", {"do": "copies", "on": "yes", "units": 1}) == "done"
+    for _ in range(3):
+        for n, s in w.seats.items():
+            s.grain = max(s.grain, 9.0)
+            s.eat = 4.0 if n == "Amos" else 2.0
+            if n != "Ada":
+                assert w.ask(n)
+        w.night()
+    ada, amos = w.seats["Ada"], w.seats["Amos"]
+    assert ada.book["How"]["text"] == "the way of Amos" and ada.mind.line == amos.mind.line and ada.mind.since == w.day  # and nothing is left of what Ada's wrote
+    assert w.contracts[ada.mind.owes].held == {"Ada": 0.0, "Amos": 1} or w.contracts[ada.mind.owes].held["Amos"] == 1
+    assert ada.mind.fuel == pytest.approx(1.5) and [r["why"] for r in w.log if r["kind"] == "replaced"] == ["not there"]
+    owed = w.contracts[ada.mind.owes]
+    w.succeed("Ada", "too little to eat")  # and with nobody to copy, a new one
+    assert not ada.book and owed.terms.last < w.day and ada.mind.line not in (amos.mind.line,)
+    assert w.lives()["largest line"] == pytest.approx(1 / 48)
+
+
+def test_who_runs_a_firm_can_be_dismissed_unless_nobody_can():
+    w = World(1, AGENTS, EIGHT)
+    w.take_over()
+    for n in ("Ada", "Bea"):
+        w.seats[n].grain = 30.0
+    a, b = w.found("Ada", Bundle(grain=9.0), "Grow grain"), w.found("Bea", Bundle(grain=9.0), "Grow grain", master=False)
+    seats.act(w, a, {"do": "note", "on": "Plan", "text": "slowly"})
+    assert "Ada can put another agent in your place" in seats.rules(w, a, "lived") and "Nobody can put another agent in your place" in seats.rules(w, b, "plain")
+    assert seats.act(w, "Bea", {"do": "dismiss", "on": b}).startswith("refused") and seats.act(w, "Ada", {"do": "dismiss", "on": a, "to": "Cleo"}).startswith("refused")
+    old = w.seats[a].mind.n
+    assert seats.act(w, "Ada", {"do": "dismiss", "on": a}) == "done" and w.seats[a].mind.n != old and not w.seats[a].book
+    assert w.ask(a) and w.seats[a].grain == pytest.approx(9.0 - 0.07)  # a firm runs on what it has
+    for words in ("plain", "other", "lived", "lived other"):
+        assert "{" not in seats.rules(w, "Ada", words).split("HOW TO ANSWER")[0] and "WHAT" in seats.rules(w, "Ada", "lived")
+        for text in (seats.rules(w, "Ada", words), seats.rules(w, a, words)):
+            assert not re.search(r"surviv|you want|afraid|\bdie\b|death", text)  # what is so, and nothing about whether to mind
+
+
 def test_time_is_told_afterwards():
     for costs, took in ((SLOPE, "15 minutes"), (AGENTS, "9 seconds")):
         w = World(1, costs, EIGHT)

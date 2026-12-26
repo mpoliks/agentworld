@@ -8,6 +8,7 @@ PEOPLE stand in for people: they see little, keep to those they know and use wha
 import math
 from dataclasses import dataclass
 
+from scripts.swarm.transition.minds import LOOK
 from scripts.swarm.transition.world import (
     BANK,
     BEND,
@@ -41,6 +42,8 @@ class Style:
     purse: float = 45.0  # coin for each farm that it means to have before it buys
     living: float = 0.2  # of what is sold: what whoever gives land up lives on
     fixed: bool = False  # or a daily sum, whatever the harvest: then whoever takes the land takes the risk
+    thinks: float = 1.0  # what a turn of its agent burns, in ordinary turns
+    fee: float | None = 2.0  # coin every ten days for a copy of its agent; None is that it does not let itself be copied
 
 
 PEOPLE = Style()
@@ -335,6 +338,8 @@ class Player:
         if self.style.finance in ("pool", "tower", "debt", "spiral") and kind in ("dealer", "bank", "investor"):
             self.package(turn)
         self.food()
+        if self.w.minds:
+            self.runs_on()
         if kind != "bank" or self.style.finance != "bank":
             self.invest()
         if kind == "firm":
@@ -343,6 +348,14 @@ class Player:
             self.work(turn)
         if self.w.many and not farms:
             self.offers_work(turn)
+
+    def runs_on(self):
+        """Keeps enough in the tank for ten days, once its people have eaten; and lets itself be copied."""
+        w, s, day = self.w, self.s, 2 * LOOK * self.style.thinks
+        if s.kind != "firm" and w.tank(self.me) < 5 * day and s.grain > s.need + 0.1:
+            tried(w.fuel, self.me, self.me, min(10 * day - w.tank(self.me), s.grain - s.need))
+        if s.need and s.mind.fee is None and self.style.fee is not None:
+            w.copies(self.me, self.style.fee)
 
     # hours
 
@@ -643,7 +656,8 @@ class Governor:
         w.decree(self.nation, rate, lend, buy, f"I am {self.school}.")
 
 
-def day(w, players, turns=2, governors=()):
+def day(w, players, turns=2, governors=(), fresh=()):
+    """fresh: ways of dealing that an agent can have who is nobody's copy; else it deals as the one before."""
     for g in governors:
         g.act()
     w.window()
@@ -655,8 +669,15 @@ def day(w, players, turns=2, governors=()):
         order = sorted(players)
         w.luck("order", w.day, t).shuffle(order)
         for n in order:
-            players[n].act(t)
+            if not w.minds or w.ask(n, LOOK * players[n].style.thinks):
+                players[n].act(t)
+    seen = len(w.log)
     w.night()
+    if w.minds:
+        for r in w.log[seen:]:
+            if r["kind"] == "replaced":  # a copy deals as the first of its line did; anybody else as chance has it
+                old = players[r["by"]].style
+                players[r["by"]] = Player(w, r["by"], players[r["of"]].style if r["of"] else w.luck("new agent", r["now"]).choice(fresh) if fresh else old)
 
 
 def seat(w, styles):

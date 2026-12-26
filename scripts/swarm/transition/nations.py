@@ -34,6 +34,8 @@ COSTS = {
 STYLES = {**check.STYLES, "spot": replace(DIRECT, hire="daily"), "kept": replace(DIRECT, hire="firm"), "spot tower": replace(TOWER, hire="daily"),
           "tool": replace(DIRECT, hire="firm", own="tool"), "closed": replace(DIRECT, hire="firm", own="closed"),
           "giant": replace(DIRECT, hire="firm", grow=2), "closed giant": replace(DIRECT, hire="firm", own="closed", grow=2)}  # fmt: skip
+THINKS = [(*c, "steady", False, x) for x in (1.0, 4.0) for c in (("kept", "agents"), ("spot", "agents"), ("tower", "agents"), ("spot tower", "agents"), ("closed giant", "agents"), ("mixed", "today"), ("mixed", "agents"))]
+MIXED = ("people", "kept", "spot", "tower", "spot tower", "tool", "closed")
 FEWER = 0.5  # firms dissolve if the part of hired work that is done inside them falls to half; they grow if teams are half as large again,
 BIG = 0.25  # or if one hand runs a quarter of all land; and they are closed if firms that no household can give orders to run half of it
 
@@ -58,16 +60,35 @@ def slope(rows):
     return each("land", "hours", "grain"), each("credit", "paper", "coin")
 
 
+def lives(w, players, since):
+    """What became of the agents, and which ways of dealing are left."""
+    rows, by = [d for d in w.days if d["day"] >= since], {replace(STYLES[k], moves=2.0): k for k in MIXED}
+    ways = [by.get(replace(p.style, thinks=1.0), "") for n, p in players.items() if n in w.seats and w.seats[n].need]
+    gone = [r for r in w.log if r["kind"] == "replaced"]
+    return {
+        "not asked": mean(d["agents not asked"] / len(w.seats) for d in rows), "replaced": len(gone), "by a copy": sum(bool(r["of"]) for r in gone), "why": {k: sum(r["why"] == k for r in gone) for k in {r["why"] for r in gone}},
+        "largest line": rows[-1]["largest line"], "burnt by agents": sum(d.get("burnt by agents", 0.0) for d in rows) / sum(d.get("harvested", 0.0) for d in rows), "ways": {k: ways.count(k) / len(ways) for k in MIXED if k in ways},
+    }  # fmt: skip
+
+
 def play(job):
-    seed, style, costs, school, lobby = job
+    seed, style, costs, school, lobby, *thinks = job  # thinks: agents take over on the first morning, and their turns burn so much; and is there anything in the ground?
+    thinks, ground = thinks[:1], any(thinks[1:])
     w = copy.deepcopy(inherited(seed))
     w.costs = COSTS[costs]
     start, since = {n: w.net(n) for n in w.seats}, w.day
-    how = STYLES[style]
+    how = STYLES.get(style, DIRECT)
     how = replace(how, lobby=lobby, moves=3.0 if style == "people" else 2.0)
+    if thinks:
+        w.take_over()
+        if ground:
+            w.open_ground()
+        how, fresh = replace(how, thinks=thinks[0]), [replace(STYLES[k], moves=2.0, thinks=thinks[0]) for k in MIXED]
+        if style == "mixed":  # every way of dealing at once, dealt out by chance
+            how = {n: w.luck("style", n).choice(fresh) for n in w.seats}
     players, governors = seat(w, how), [Governor(w, n, school) for n in w.place]
     for _ in range(LENGTH):
-        day(w, players, governors=governors)
+        day(w, players, governors=governors, fresh=fresh if style == "mixed" else ())
     rows = [d for d in w.days if d["day"] >= since]
 
     def total(k):
@@ -82,8 +103,9 @@ def play(job):
     born = {n: x.name for x in EIGHT for n, _ in x.people()}
     each = {x.name: w.welfare(since, {n for n in w.seats if born.get(n) == x.name})["welfare"] for x in EIGHT}
     m = check.measures(w, since, start)
+    alive = {"thinks": thinks[0], **lives(w, players, since)} if thinks else {}
     return {
-        "seed": seed, "style": style, "costs": costs, "school": school, "lobby": lobby, **m,
+        "seed": seed, "style": style, "costs": costs, "school": school, "lobby": lobby, **m, **alive,
         "in firms": kept / (kept + by_day), "team": total("people under others") / max(1, total("employers")),
         "time on deals": total("hours on deals") / len(rows) / 820, "bottom": bottom, "top": top,
         "abroad": total("grain across") / total("harvested"), "claims abroad": total("claims across") / len(rows),
@@ -137,7 +159,7 @@ SHOWN = ["in firms", "team", "largest", "land closed", "time on deals", "bottom"
 
 
 def name(r):
-    return ", ".join(str(r[k]) for k in ("style", "costs", "school")) + (", lobby" if r["lobby"] else "")
+    return ", ".join(str(r[k]) for k in ("style", "costs", "school")) + (", lobby" if r["lobby"] else "") + (f", thinks {r['thinks']:g}" if "thinks" in r else "")
 
 
 def report(rows):
@@ -157,12 +179,17 @@ def report(rows):
         same = mean((firms(x, y), claims(x, y)) == said for p in picks for x, y in [(average([g[s] for s in p]), average([base[s] for s in p]))])
         gain = [r["welfare"] - base[s]["welfare"] for s, r in g.items()]
         print(f"{k:34}{said[0]:>17}{said[1]:>10}{same:11.0%}   {mean(gain):+.2f} ±{stdev(gain) if len(gain) > 1 else 0:.2f}, better in {sum(x > 0 for x in gain)} of {len(gain)}")
+    for k, g in groups.items():
+        if "thinks" in next(iter(g.values())):
+            rows = list(g.values())
+            ways = {x: mean(r["ways"].get(x, 0.0) for r in rows) for x in MIXED} if "mixed" in k else {}
+            print(f"{k:34}" + ", ".join(f"{x} {mean(r[x] for r in rows):.2f}" for x in ("burnt by agents", "not asked", "replaced", "by a copy", "largest line")) + "".join(f"; {x} {v:.0%}" for x, v in ways.items()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--histories", type=int, default=8)
-    parser.add_argument("--part", choices=["corners", "new", "policy", "all"], default="all")
+    parser.add_argument("--part", choices=["corners", "new", "policy", "all", "agents"], default="all")
     parser.add_argument("--alone", action="store_true", help="one farm that hires as the others do not")
     parser.add_argument("--save", type=Path)
     parser.add_argument("--read", type=Path, nargs="+")
@@ -185,6 +212,7 @@ def main():
         return
     corners = [("people", "today", "steady", False)] + [(*c, "steady", False) for part, x in (("corners", CORNERS[1:]), ("new", NEW)) if a.part in (part, "all") for c in x]
     corners += POLICY if a.part in ("policy", "all") else []
+    corners += THINKS if a.part == "agents" else []
     jobs = [(s, *c) for s in range(1, a.histories + 1) for c in corners]
     with ProcessPoolExecutor() as pool:
         rows = list(pool.map(play, jobs, chunksize=2))

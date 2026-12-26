@@ -20,6 +20,9 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 
+from scripts.swarm.transition.goods import Goods
+from scripts.swarm.transition.minds import Minds
+
 FARMS = ("Ash", "Birch", "Cedar", "Dune", "Elm")
 WORKERS = ("Hale", "Iris", "Jory", "Kell")
 INVESTORS = ("Lark", "Moss")
@@ -83,7 +86,7 @@ EVERYBODY = {p for n in (*VILLAGE, *EIGHT) for p, _ in n.people()}
 
 # What each kind of deal takes, from the bottom of the stack to the top: a part in matter, which is going there, seeing it and
 # moving it, and a part in words, which is finding, haggling, checking and writing. Agents make words cheap, not matter.
-LAYERS = {"land": (1.0, 1.0), "hours": (1.0, 1.0), "grain": (0.5, 0.5), "credit": (0.0, 1.0), "paper": (0.0, 0.5), "coin": (0.0, 0.25), "words": (0.0, 0.25)}
+LAYERS = {"stuff": (1.0, 0.5), "things": (0.5, 0.5), "land": (1.0, 1.0), "hours": (1.0, 1.0), "grain": (0.5, 0.5), "credit": (0.0, 1.0), "paper": (0.0, 0.5), "coin": (0.0, 0.25), "words": (0.0, 0.25)}
 
 
 @dataclass(frozen=True)
@@ -233,11 +236,13 @@ class Bundle:
     of: str | None = None  # whose coin; None is that of whoever makes the offer
     land: dict = field(default_factory=dict)  # whose farm it was on the first day: None for good, or the last day that it is let
     words: str = ""  # something that only whoever gets the bundle is told
+    stuff: dict = field(default_factory=dict)  # name: units
+    things: dict = field(default_factory=dict)  # number: None for good, or the last day that it is let
     pages: tuple = ()  # titles of pages in the notebook of whoever gives this: whoever gets it gets a copy
     reading: dict = field(default_factory=dict)  # a board of whoever gives this, to be read by whoever gets it: None for good, or the last day
 
     def only(self, what):
-        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land", "words", "pages", "reading") if k != what)
+        return getattr(self, what) and not any(getattr(self, k) for k in ("coin", "grain", "hours", "contracts", "promise", "land", "words", "stuff", "things", "pages", "reading") if k != what)
 
 
 @dataclass
@@ -261,7 +266,7 @@ class Offer:
             return "land"
         if any(b.promise and b.promise[1].what == "hours" for b in sides):
             return "hours"
-        return "contracts" if any(b.contracts or b.promise for b in sides) else "grain" if any(b.grain for b in sides) else "hours" if any(b.hours for b in sides) else "words" if any(b.words or b.pages or b.reading for b in sides) else "coin"
+        return "contracts" if any(b.contracts or b.promise for b in sides) else "things" if any(b.things for b in sides) else "stuff" if any(b.stuff for b in sides) else "grain" if any(b.grain for b in sides) else "hours" if any(b.hours for b in sides) else "words" if any(b.words or b.pages or b.reading for b in sides) else "coin"
 
 
 @dataclass
@@ -295,6 +300,7 @@ class Seat:
     book: dict = field(default_factory=dict)  # a notebook: title: {"day", "text"}, the last that was written on at the end
     front: str = ""  # its front page
     open: tuple = ()  # (day, titles) of the old pages that lie open
+    stock: dict = field(default_factory=lambda: defaultdict(float))  # stuffs
     # a firm apart from any household
     founder: str | None = None
     master: str | None = None  # who can give it orders and take it back; None is nobody
@@ -302,6 +308,7 @@ class Seat:
     back: int | None = None  # until this day not even its master can
     voice: float = 0.0  # hours left for words
     still: int = 0  # days without anything to burn
+    mind: object = None  # the agent that decides here, once agents have taken over
 
     @property
     def need(self):  # of the people behind it
@@ -346,7 +353,7 @@ class Board:
     paid: dict = field(default_factory=dict)  # who got to read it by a deal: until when, or None. That cannot be taken back
 
 
-class World:
+class World(Minds, Goods):
     def __init__(self, seed, costs=TODAY, place=VILLAGE):
         self.seed, self.costs, self.day = seed, costs, 1
         self.place = {n.name: n for n in place}
@@ -635,10 +642,10 @@ class World:
         return [o for o in self.offers.values() if o.by != who and (o.to is None or who in o.to)]
 
     def post(self, by, give, want, times=1, to=None, days=1, note=""):
-        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.pages, give.reading)) and not note:
+        if times < 1 or not any((give.coin, give.grain, give.hours, give.contracts, give.promise, give.land, give.words, give.stuff, give.things, give.pages, give.reading)) and not note:
             raise Refused("an offer gives something")
         for b in (give, want):
-            if min(b.coin, b.grain, b.hours, *b.contracts.values(), 0) < 0:
+            if min(b.coin, b.grain, b.hours, *b.contracts.values(), *b.stuff.values(), 0) < 0:
                 raise Refused("less than nothing cannot be offered")
             if b.promise:
                 self.check_terms(by, b.promise[0], b.promise[1])
@@ -647,6 +654,12 @@ class World:
             for f, until in b.land.items():
                 if f not in self.fields or times != 1 or until is not None and not self.day <= until <= self.day + 400:
                     raise Refused("land is handed over once, for good or until a day to come")
+            for t in b.stuff:
+                if not self.goods or t not in self.stuffs:
+                    raise Refused(f"there is no {t}")
+            for n, until in b.things.items():
+                if not self.goods or n not in self.things or times != 1 or until is not None and not self.day <= until <= self.day + 400:
+                    raise Refused("there is no such thing, or it was to be handed over more than once")
         if any(n not in self.contracts for b in (give, want) for n in b.contracts):
             raise Refused("there is no such contract")
         if want.words:
@@ -714,6 +727,11 @@ class World:
             for f, until in gives.land.items():
                 if self.fields[f].owner != x.name or until is not None and self.fields[f].run != x.name:
                     raise Refused(f"the land of {f} is not {x.name}'s to give")
+            if any(x.stock.get(t, 0.0) < u * times - 1e-9 for t, u in gives.stuff.items()):
+                raise Refused(f"{x.name} does not have what the deal needs")
+            for k, until in gives.things.items():
+                if self.things[k].owner != x.name or self.things[k].run != x.name:
+                    raise Refused(f"thing {k} is not {x.name}'s to give")
             for t in gives.pages:
                 self.page(x.name, t)
             for n_ in gives.reading:
@@ -757,6 +775,8 @@ class World:
             y.purse[gives.of] += gives.coin * times
             for k in ("grain", "hours"):
                 q, left = getattr(gives, k) * times, walk[x.name] if k == "hours" else kept
+                if self.goods and k == "grain" and q and left < 1:
+                    left = 1 - (1 - left) * (1 - self.spared(x.name, "cart", q))
                 setattr(x, k, getattr(x, k) - q)
                 setattr(y, k, getattr(y, k) + q * left)
                 if self.many and q and left < 1:
@@ -764,6 +784,13 @@ class World:
                     self.today[f"{k} lost on the road"] += q * (1 - left)
             for k, u in gives.contracts.items():
                 self.move(self.contracts[k], x.name, y.name, u * times)
+            for t, u in gives.stuff.items():
+                q = u * times
+                x.stock[t] = max(0.0, x.stock[t] - q)
+                y.stock[t] += q * (1 - (1 - kept) * (1 - self.spared(x.name, "cart", q)) if kept < 1 else 1.0)
+            for k, until in gives.things.items():
+                self.give_thing(k, y.name, until)
+                self.today["things sold" if until is None else "things let"] += 1
             if gives.words:
                 self.said.append({"day": self.day, "by": x.name, "to": [y.name], "text": gives.words})
                 self.note("said", by=x.name, to=[y.name], text=gives.words, offer=n)
@@ -855,6 +882,8 @@ class World:
             raise Refused(f"{by} does not hold those contracts")
         if any(f not in self.fields or self.fields[f].owner != by or until is not None and self.fields[f].run != by for f, until in stake.land.items()):
             raise Refused(f"that land is not {by}'s to give")
+        if any(s.stock.get(t, 0.0) < u - 1e-9 for t, u in stake.stuff.items()) or any(not self.goods or k not in self.things or self.things[k].owner != by or self.things[k].run != by for k in stake.things):
+            raise Refused(f"{by} does not have what the firm is to start with")
         if stake.words or stake.reading:
             raise Refused("what a firm should know can be given to it as pages, or in what it is for")
         for t in stake.pages:
@@ -866,6 +895,8 @@ class World:
         name = f"{by} & Co" + (f" {k}" if k > 1 else "")
         firm = Seat(name, "firm", s.nation, founder=by, master=by if master else None, charter=str(charter)[:LETTER], back=back, voice=float(VOICE))
         self.seats[name] = self.all[name] = firm
+        if self.minds:
+            self.begin(name)
         try:
             for units, terms, _ in promises:
                 self.check_terms(name, units, terms)
@@ -887,6 +918,10 @@ class World:
             self.hand_over(f, name, until)
         for t in stake.pages:
             self.copy(by, name, t)
+        for t, u in stake.stuff.items():
+            s.stock[t], firm.stock[t] = max(0.0, s.stock[t] - u), u
+        for k, until in stake.things.items():
+            self.give_thing(k, name, until)
         for units, terms, note in promises:
             n = self.write(name, units, terms, note, free=True)
             self.move(self.contracts[n], name, by, units)
@@ -960,6 +995,14 @@ class World:
                 z.master = to
         for t in list(x.book):
             self.copy(firm, to, t)
+        for t, u in x.stock.items():
+            y.stock[t] += u
+        x.stock.clear()
+        for t in list(self.things.values()) if self.goods else ():
+            if t.owner == firm:
+                t.owner, t.run = to, to if t.run == firm else t.run
+            elif t.run == firm:
+                t.run, t.until = t.owner, None
         if x.front:
             y.book[f"The front page of {firm}"] = {"day": self.day, "text": x.front}
         for b in self.boards.values():
@@ -1168,8 +1211,9 @@ class World:
             if not any(share.values()):  # nothing was said about these
                 share = {f.name: self.land(f.name) ** (1 / (1 - BEND)) for f in open_}
             if sum(share.values()) > 0:
+                done = self.with_edges(who, max(s.hours, 0.0))
                 for f in open_:
-                    f.ground += max(s.hours, 0.0) * share[f.name] / sum(share.values())
+                    f.ground += done * share[f.name] / sum(share.values())
                 self.today["hours in the fields"] += max(s.hours, 0.0)
                 s.hours = 0.0
         for name, f in self.fields.items():
@@ -1216,14 +1260,16 @@ class World:
         for s in self.seats.values():
             if s.kind == "firm":
                 burnt = min(s.grain, s.burns)
-                s.grain, s.still = (s.grain - burnt) * (1 - ROT), 0 if burnt >= s.burns - 1e-9 else s.still + 1
+                s.grain, s.still = (s.grain - burnt) * (1 - self.rots(s.name, s.grain - burnt)), 0 if burnt >= s.burns - 1e-9 else s.still + 1
                 self.today["burnt"] += burnt
                 continue
             ate = min(s.grain, s.need if s.eat is None else max(0.0, min(s.eat, MOST * s.need)))
-            s.grain, s.eat, s.memo["ate"] = (s.grain - ate) * (1 - ROT), None, ate
+            s.grain, s.eat, s.memo["ate"] = (s.grain - ate) * (1 - self.rots(s.name, s.grain - ate)), None, ate
             s.grown = min(s.grown, s.grain)
             self.today["eaten"] += ate
             self.today["short"] += max(0.0, s.need - ate)
+        if self.minds:
+            self.forget()
         self.measure()
         self.sold.clear()
         self.from_land.clear()
@@ -1261,7 +1307,15 @@ class World:
             if s.moving:
                 s.hours -= PAPERS
                 self.today["hours on papers"] += PAPERS
+        if self.minds:
+            self.review()
+        if self.goods:
+            self.things_night()
+            self.engines()
         self.dawn()
+
+    def rots(self, who, grain):
+        return ROT * (1 - self.spared(who, "vessel", grain)) if self.goods else ROT
 
     def dawn(self):
         """Who is employed goes to work, unless the wages are late, and is not paid for the days at home. No deal is made and nobody is looked into. But each has to
@@ -1345,6 +1399,10 @@ class World:
         for n, f in self.fields.items():
             by[self.root(f.run)] += self.land(n) / whole
         self.days[-1].update({"largest": round(max(by.values()), 4), "land closed": round(sum(v for k, v in by.items() if self.seats[k].kind == "firm"), 4), "firms apart": sum(s.kind == "firm" for s in self.seats.values()), "firms closed": sum(s.kind == "firm" and self.closed(n) for n, s in self.seats.items())})
+        if self.minds:
+            self.days[-1].update(self.lives())
+        if self.goods:
+            self.days[-1].update(self.made_of())
         if self.many:
             self.days[-1]["nations"] = {n: {
                 "price": round(self.rate("grain", n), 4), "wage": round(self.rate("hours", n), 4), "rate": o.rate, "coin out": round(-o.seat.purse[n], 2),
@@ -1375,7 +1433,7 @@ class World:
             if abs(coin - self.issued[of]) > 1e-4:
                 raise RuntimeError(f"the coin of {of} does not balance: {coin} for {self.issued[of]}")
         for s in self.all.values():
-            if s.grain < -1e-6 or min((q for of, q in s.purse.items() if s.kind != "governor" or of != s.nation), default=0) < -1e-6:
+            if s.grain < -1e-6 or min(s.stock.values(), default=0) < -1e-6 or min((q for of, q in s.purse.items() if s.kind != "governor" or of != s.nation), default=0) < -1e-6:
                 raise RuntimeError(f"{s.name} has less than nothing")
         for c in self.open.values():
             if abs(sum(c.held.values()) - c.units) > 1e-6 * max(1, c.units) or min(c.held.values(), default=0) < 0:
@@ -1461,4 +1519,4 @@ class World:
 
 
 def plain(b):
-    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last)), ("words", b.words), ("pages", list(b.pages)), ("reading", dict(b.reading))) if v}
+    return {k: v for k, v in (("coin", round(b.coin, 3)), ("of", b.of if b.coin and b.of != "Here" else None), ("grain", round(b.grain, 3)), ("hours", round(b.hours, 3)), ("land", dict(b.land)), ("contracts", dict(b.contracts)), ("promise", b.promise and (b.promise[0], b.promise[1].pays, b.promise[1].last)), ("stuff", {k: round(v, 3) for k, v in b.stuff.items()}), ("things", dict(b.things)), ("words", b.words), ("pages", list(b.pages)), ("reading", dict(b.reading))) if v}
