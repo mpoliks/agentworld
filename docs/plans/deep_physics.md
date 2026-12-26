@@ -311,3 +311,41 @@ The questions, and what counts as yes:
 4. **Can they manage?** At least 90 in 100 replies can be read, and at least 8 are awake at the end.
 
 Also reported: how many used a stuff that somebody else found first, whether anything acted by itself, and how each model did. If any of the four fails, the large world waits, and the remedy is plainer laws or clearer results, never a recipe. One small world cannot show how often any of this happens.
+
+#### Result
+
+**The bar: failed on two of four, so the large world still waits.** First ten days:
+
+| | Bar | Third | Fourth |
+|---|---|---|---|
+| Beings that blend, blends | 8 and 40 | 5 and 16 | 8 and 37, **just short** |
+| Blends with something made before; hardest made (top of the ground: 19 here) | 25% and above it | 38% and 42 | **16%** and 31, no |
+| Cuts with an edge somebody made | 5 | 11 | 15, yes |
+| Replies read; awake at the end | 90% and 8 | 93% and 12 | 100% and 12, yes |
+
+**To day 25:**
+
+| | Third (world 911) | Fourth (world 902) |
+|---|---|---|
+| Days lost to long thinking | 42 | 0 |
+| Beings who made a stuff harder than anything on top; edges of it | 5; 7 | 8; 10 |
+| Cuts below the top, of them in the third layer | 36, 14 | 41, 0 |
+| Energy out of the ground, from springs | 126, 400 | 26, 557 |
+| Gifts between beings; pairs who gave each other different things within three days | 43; 8 | 19; 3 |
+| Alive, awake | 6, 5 | 8, 6 |
+| Energy held | 115 | 58 |
+| Middle age of a memory from day 11 | 6 days | 3 days |
+
+**The mending works.** Thinking ran out 77 times, on 72 of DeepSeek's 132 days, and every time the being still answered. The limit is lower than before, so this is not the number of days that would have been lost.
+
+**They shared where the third world sold.** On day 7 Sabe and Hask found that 1 part tol to 3 parts fan at heat 18 gives hardness 31, and told everybody. A word search finds about 50 messages that pass it on. Inge had swapped the two shares, and said on day 8 that it does not work. Sabe saw the mistake the same day. Sabe also made an edge that Isko and Inge took up, used and laid down again for the next one. On day 11 Lisk took it along and kept it. Others lent edges too. Some goods were swapped and debts in goods were paid. The price offered for fan, which everybody ran short of, rose from 1 tol to 1.5.
+
+**What did not come again:** a charge for waiting, a claim passed on, and a dispute over whose a thing is. Hask once asked for an edge back that Bask had never taken, and Bask said so. The third world's market may therefore have been the luck of one map, or the sharing may be. Two worlds cannot tell.
+
+**They stopped one step short, and the way was open.** From day 12 all efforts went to a layer of hardness 36. By day 15 they held that tol and fan can do no better than 31, which is true, and looked for something else. We searched the law afterwards. 30 parts fan to 70 parts bom at heat 10 gives hardness 48. They held both stuffs, and it needs no fuel and no vessel. Of all ways with 20 to 40 parts fan at heats from 4 to 16, 83% come out above 36. They blended these two alone three times, at heats 18, 8 and 37, and each time with 3 parts fan to 1 part bom, the shares that had worked with tol. After the first of these Hask told everybody: "bom is NOT edge stock". Of all 123 blends, 102 were at heat 18 or more.
+
+Below that layer, in five holes that they had already opened down to it, lay 536 energy. All springs together gave them 557 in 25 days.
+
+So here the open sharing of a recipe did two things. It let eight beings do what one had found. It also seems to have set what all of them tried next. In the third world the recipe that spread was itself a blend of blends, and there it led on. This is a reading of one world, and not a finding about sharing.
+
+**Trying may have cost those who tried.** All four who died, on days 23 and 25, had blended, and Sabe, who blended most, was asleep with nothing at the end. None of the four who never blended died, and two of them, Noor and Yarn, held 35 of the 58 energy that was left. With twelve beings this can be chance, and the models are not spread evenly over the two groups.
