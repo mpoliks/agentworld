@@ -1,0 +1,11 @@
+# Ownership pilot operational checks
+
+26 December 2026. [Protocol](h6_permission.md) merged in 70484a830466751415fe84222978dd7c0d72fe18. Gate, manifest, scorer and summary unchanged. No paid launch or model response. This adapter is separate from the protocol.
+
+* Checked GitHub activity, operator queue and local attempt files. No competing assignment identified for 919000–919003 or 919010–919027. Local response IDs have no connection to provider seeds.
+* Read-only metadata showed thinkingmachines/inkling-2-mini at primeintellect/fp4, advertised USD 0.06 and 0.24 per million input and output tokens. Independent allowance covered USD 0.25 at check time. Listing does not establish a successful inference. No fallback.
+* [Runner](../../scripts/astra/permission/runner.py) requires 22 × USD .01 in verified funds upfront. At the pinned prices even 4096 input tokens and 256 output tokens cost under USD .00031. The 4096 check limits serialized characters, a conservative proxy for these fixed short inputs, not a provider tokenizer. The runner reserves before sending and halts on unknown charges or provider mismatch. The API response provider name alone cannot independently verify quantization.
+* [Transport](../../scripts/astra/permission/transport.py) accepts only the fixed prompt set and request settings. Use through the runner only. It has no launch command. A mock exercises the four checks and eighteen decision messages. Tests cover refusal to redirect, timeout, malformed metadata, no retries and stopping on a failed gate. An initial test patched a second module alias and reached DNS resolution with dummy credentials. Resolution failed before transmission. The corrected tests patch the imported object directly and block real socket creation and DNS lookup. No provider requests or IDs consumed by those tests.
+* Run `python -m pytest -q scripts/astra/permission` (13 passed). No experimental interpretation of fixtures.
+
+Before dispatch refresh reservations, private attempt ledger, route, account expiry, balance and spending caps. Use a single private root, record protocol and adapter revisions and refuse any previous attempt across roots. The directory lock guards only that root. Keep raw replies and charges private. Stop on any ambiguous attempt. No Transition model play is part of this pilot.
