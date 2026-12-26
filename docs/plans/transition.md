@@ -305,6 +305,15 @@ For models these numbers are a thumb on the scale. Before any main run, what age
 
 *Built on 26 December 2026, before any model has played a day. Scripted players only (`control.py --even`, `outputs/transition/even_control.json`).*
 
+**Withdrawn on the same day, after an outside review: the 46%, and that the price of thinking decides.** The scripted farm that weighs keeping people on against hiring by the day overrates what directing them costs. The world charges for the square of how many *different people* there are, three at most. The farm (`players.py`, `keeps`) squares how many *lots of four hours* it needs, up to seven, and so expects about six times what it pays. We have checked it on three histories:
+
+| Hired work inside firms, for players that weigh it | Thinking at a quarter of its price | At its price | At four times |
+|---|---|---|---|
+| With the mistake | 30% | 42% | 65% |
+| With what directing really costs | 66% | 67% | 69% |
+
+So in this world keeping people on is always the cheaper way, whatever thinking costs, and **the answer to the first question is still built in.** What follows is kept as it was written.
+
 **For people nothing changes.** Every kind of deal takes the hours that it did, and so does directing people.
 
 **For agents words take no hours at all.** Finding, haggling, checking, writing and telling people what to do cost what they burn: what is read and written, thinking included, comes out of the agent's own tank. A model pays for what it really used, and is told after each turn how much that was. Scripted agents burn 0.0077 grain for every deal that they try. That is measured: in the answers that we have, one more deal came with 74, 191 and 274 more tokens for the three models, and this is the middle one.
@@ -330,7 +339,16 @@ Finance behaves as before. Among players that write paper on paper it stacks 2.6
 
 ## The first run with models
 
-*Proposed on 26 December 2026 and open for review. It has not been started, and no model has played a day of this world.*
+*Proposed on 26 December 2026. **Reviewed on the same day by a model from outside, whose verdict was not to run it. We agree, and it was not started.*** We checked the main points of the review against the code before accepting them. These hold:
+
+- **Firms are built in,** as [above](#costs-that-nobody-typed-in). And an agent is never shown what directing its people took.
+- **A world where nobody does anything reads as "firms persist".** The work contracts that are inherited run to day 80. With no act by anybody for sixty days, 100% of hired work is done inside firms, while welfare falls to 0.15.
+- **The measures miss things.** Work that is paid for in grain is not counted as hired by the day. A promise that is paid for in grain counts as worth nothing. Claims are divided by the harvest, so a poor harvest looks like lift. And at the agents' costs the slope is zero at the top by definition.
+- **It cannot tell agents from cheap words.** The same model has to play at today's costs too. The scripted players that it would be held against also see every offer in the world, and have no tools.
+- **The models we asked mix up buying and selling.** In the answers that we have, all three sometimes take an offer to sell when they say that they want to sell. They are not told what a household needs to eat, and 12 of Kimi's 23 orders to eat were for less than that.
+- **The stop after day 5 is not in the runner,** and buying ten deposits from governors would be enough to pass it.
+- **There are mistakes in the accounts:** a household without grain cannot replace an agent that is gone; a firm can end up with less than no hours; a firm without hands can offer grain; and one founded with foreign coin takes coin of its own nation instead.
+
 
 **What is run.** One history (seed 1). Scripted people live forty days at today's costs. On the morning of day 41 an agent takes over each of the 48 households, with an empty notebook and 1.5 grain in its tank, and from then on [agents pay for words with what they think](#costs-that-nobody-typed-in). They play sixty days, two turns a day, and firms that they found are asked too. Every seat runs on one model, Kimi K3.2 Flash, told to think a little. Nobody is given a rulebook. Governors go by a fixed rule. The ground is open. The command is `python -m scripts.swarm.transition.live --models kimi32flash --days 60 --name first`, with a limit on what it may spend.
 
