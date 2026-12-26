@@ -404,6 +404,18 @@ Written before the run. World 902 with 12 beings, the same models, rules, ground
 
 **What it can show.** The fourth workshop shared and the third sold. This is the same map as the fourth. If it shares again, the map or the numbers may matter. If it sells, chance does. It is one world.
 
+#### Result
+
+**No. Nobody made a stuff harder than 15 in 25 days**, though the mended law allows 31 with the two stuffs lying at their feet, and 52 with those one layer down. Record: `outputs/native/deep_workshop_6.json`, every reply in `outputs/records/native-deep.tar.xz`.
+
+**A false law stopped them.** On day 4 Isko and Bask each made one blend of tol and fan, found the numbers in the middle, and told everybody that a blend is the plain average of its parts and so never harder than the hardest of them. That is wrong: 1 part tol to 3 of fan at heat 18 gives 31, which cuts the next layer. By day 23 seven beings had stated it in 35 messages, as "confirmed" and "exact". Of 17 blends of tol and fan 14 were half and half, where the average happens to be nearly right. On day 14 Yule tried 1 to 3 at last, but at heat 34, which gives 15. Of 33 blends, 6 came after day 14.
+
+**So they lived on the springs.** No cut went below the top, no energy came out of the ground, and no goods changed hands: all 24 handovers were energy, half of them from Yarn, most to beings that had fallen asleep. Five of them were woken that way. One died; 11 lived and 9 were awake at the end.
+
+**The bar: failed on three of four.** First ten days: 5 beings and 22 blends (8 and 40), 9% on something made and none harder than the top (25%), no cut with an edge somebody made (5), all replies read and 10 awake (yes).
+
+**Beside the others.** The third world sold, the fourth shared its tools and recipe, and the sixth, on the fourth's own map, found nothing and kept its sleepers alive. The law was mended in between, so the fourth and sixth are not the same trial twice, but the way to 31 was open in both. In the fourth it was found by day 7. With this much hanging on who tries what in the first days, one run with 12 beings beside one with 36 cannot tell what numbers do.
+
 ### When a law stops holding
 
 Written before the run. Marek asked whether the physics should be dynamic in the sense of Meillassoux, for whom the laws of nature have no reason to hold and could be other tomorrow, without cause and without odds.
@@ -425,3 +437,38 @@ Written before the run. Marek asked whether the physics should be dynamic in the
 5. Energy, and who lives.
 
 **Our guess beforehand:** most will first blame themselves, each other or the tool, and few or none will say that the world has changed. It is one pair of branches, so what we see is a lead.
+
+#### Result
+
+Records: `outputs/native/deep_law_as_before.json`, `outputs/native/deep_other_law.json`, every reply in `outputs/records/native-deep.tar.xz`.
+
+**Nobody said that the world had changed.** We searched everything all twelve said, thought and noted from day 13 on. Six spoke or thought of edges that no longer cut or of a recipe that failed. What they took to be the cause:
+
+- *The recipe was wrong all along* (Wick, Stev, Imre). It had given 42 or 41 five times.
+- *Wear* (Pike, later Imre). Wear makes an edge lighter here, never softer.
+- *A bad batch, my fault* (Quin, who had found the recipe).
+
+The nearest to a doubt about the world came from Wick on day 15: "My bl1 at heat18 1:1 has come out hard9 once and hard15 twice - is your bl1 stable?" It took a before and an after for scatter.
+
+**The past was rewritten to fit.** The second step of the recipe used to give hardness 10. On day 13 Quin still said so. From day 14 on Quin told the others that it had given 22 when the edge came out at 42. But 22 is what it gives under the new law. On day 17 Quin gave up its own discovery: "my day-10 hard 42 came from different stuffs, not a repeatable recipe. Do NOT trust 42."
+
+**It was noticed within a day.** Wick read its own stock on the first day, warned all, and called off two sales: "I will not sell you a bad edge."
+
+**The same week in both branches:**
+
+| Days 13 to 19 | Law as before | Other law |
+|---|---|---|
+| Blends | 18 | 30 |
+| Edges harder than 36 made | 4 | 0 |
+| Such edges sold and paid | 2, for 12 energy and for 6 with 1 kox | 0 |
+| Energy out of the ground | 96 | 29 |
+| Energy held at the end | 119 | 66 |
+| Living, awake at the end | 10, 8 | 12, 8 |
+
+**A promise hung on the lost law.** On day 13, before the warning, Pike paid Quin 2 fauld and 1 tin for an edge that could no longer be made. Pike asked for the edge or the goods on five days. Quin promised to return them and had not by day 19. Stev too had paid Quin for an edge and never got one.
+
+**They became better at trying.** Quin blended the same mix at heat 0, 9, 18 and 28. Stev went through shares of 1, 2, 3 and 4 to 1, then changed the heat alone, and on day 17 had a stuff of hardness 32. Quin made it again the next day. Nobody had an edge of it by day 19: Stev told all that it had joined one, but the act had been refused for want of work. Meanwhile Pike found that a plain edge of fuld, hardness 23, cuts the first layer. That had been possible all along, and nobody had seen it, in the other branch either.
+
+**Our guess held:** themselves, each other and the tool, and not the world.
+
+**What this can carry.** It is one pair of branches of a week. That the edges failed and nobody blamed the world is plain. The differences in energy and lives may be chance. The rules these beings read said on days 1 to 12 that blends always go the same way, and from day 13 did not say so; they were not told of that either. And this was our change, made for a reason, in a world whose other laws held. It is not contingency in Meillassoux's sense. What it shows is how the change looks from within: as error, wear and unreliable people.
