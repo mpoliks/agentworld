@@ -45,3 +45,7 @@ def test_a_missing_entry_is_asked_for_again():
     assert len(reader.read(lambda x: asked.append(x["seed"]) or (short if len(asked) < 2 else whole), [1, 2, 3], {"seed": "s"})) == 3 and len(set(asked)) == 2
     with pytest.raises(RuntimeError):
         reader.read(lambda x: short, [1, 2, 3], {"seed": "s"})
+
+
+def test_only_a_reader_who_found_what_is_known_may_judge_a_pilot():
+    assert {by: reader.proved(by) for by in reader.READERS} == {"grok47": False, "gemini4neon": True}

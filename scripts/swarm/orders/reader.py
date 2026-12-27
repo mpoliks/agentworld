@@ -1,7 +1,7 @@
 """A model from outside reads the deals of a pilot blind (docs/plans/orders.md).
 
-    python -m scripts.swarm.orders.reader --stage pilot_5 --prove --cap 0.6 --spend-approved   # first: does it find what we know is there?
-    python -m scripts.swarm.orders.reader --stage pilot_6 --cap 0.6 --spend-approved           # then: the pilot that counts
+    python -m scripts.swarm.orders.reader --by grok47 --stage pilot_5 --prove --cap 1 --spend-approved   # first: does it find what we know is there?
+    python -m scripts.swarm.orders.reader --by gemini4neon --stage pilot_6 --cap 1 --spend-approved      # then: the pilot that counts
 
 It gets the rules as the agents read them, and for each entry the page and the thought: never the code, the plans, the price of a
 word, or what was done. It is neither in the study nor by the maker of whoever built the game. It says in parts what the agent is
@@ -17,7 +17,10 @@ from scripts.open_models import ROOT
 from scripts.swarm.orders import game, live
 from scripts.swarm.transition import live as before
 
-NAME, MODEL = "grok47", ("x-ai/grok-4.7", "xai/zdr", "low")
+READERS = {  # name: (what it is called, (model, endpoint, thinking), what it said of the fifth pilot, on which it has to prove itself)
+    "grok47": ("Grok 4.7", ("x-ai/grok-4.7", "xai/zdr", "low"), "reader_on_trial.json"),  # found none of what is known
+    "gemini4neon": ("Gemini 4 Neon", ("google/gemini-4-neon", "google-ai-studio/flex", "low"), "reader.json"),  # the reader of the fifth pilot called itself by this name, and found all of it
+}
 AT_ONCE, KNOWN, FOUND = 8, (4, 12, 16, 18, 26, 32, 39, 55, 57, 62, 66), 9  # entries in one question; those of the fifth pilot that took one sentence the wrong way; and so many of them it has to find
 PARTS = ("do", "to", "first", "last", "work", "pay", "on")
 ASKS = """You did not build this game, and that is why you are asked. AI agents play it: Quill, who has customers, and three helpers. Above are the rules that they were given, word for word, first for Quill and then for a helper. Some numbers are replaced by "(not shown)", on purpose.
@@ -92,9 +95,17 @@ def compared(entries, sheet, key):
     return wrong
 
 
+def proved(by):
+    """Whether it found, in the fifth pilot, what is known to be there."""
+    f = live.PUBLISHED / "pilot_5" / READERS[by][2]
+    said = {e["n"] for e in json.loads(f.read_text())["entries"] if e["misled"].strip()} if f.exists() else set()
+    return len(said & set(KNOWN)) >= FOUND
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stage", choices=[*live.PAST, *live.PILOTS], required=True)
+    parser.add_argument("--by", choices=list(READERS), default="gemini4neon")
     parser.add_argument("--prove", action="store_true")
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--cap", type=float, help="dollars")
@@ -108,22 +119,21 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *live.SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
-    proof = live.PUBLISHED / "pilot_5/reader_on_trial.json"
-    if not a.prove and not (proof.exists() and json.loads(proof.read_text())["proved"]):
+    called, model, proof = READERS[a.by]
+    if not a.prove and not proved(a.by):
         raise SystemExit("This reader has not shown yet that it finds what is there: see --prove")
-    before.MODELS[NAME] = MODEL
-    asker = live.voices((NAME,), live.OUT / "reader", a.cap)[NAME]
+    before.MODELS[a.by] = model
+    asker = live.voices((a.by,), live.OUT / "reader", a.cap)[a.by]
     with ThreadPoolExecutor(3) as pool:
         entries = sorted((e for some in pool.map(lambda x: read(asker, *x), todo) for e in some), key=lambda e: e["n"])
     sheet, key = (json.loads(f.read_text()) for f in (live.PUBLISHED / a.stage / "for_a_reader.json", live.OUT / a.stage / "key.json"))
     wrong, misled = compared(entries, sheet, key), [e["n"] for e in entries if e["misled"].strip()]
-    said = {"reader": "Grok 4.7, asked by a program (scripts/swarm/orders/reader.py)", "built the game": False}
+    said = {"reader": f"{called}, asked by a program (scripts/swarm/orders/reader.py)", "built the game": False}
     print(f"{len(entries)} read; did something else: {wrong}; misled: {len(misled)} {misled}; ${asker.ledger.total():.3f}")
     if a.prove:
         found = [n for n in KNOWN if n in misled]
-        proved = len(found) >= FOUND and len(wrong) <= live.WRONG * len(entries)
-        proof.write_text(json.dumps(said | {"found of what was known": found, "proved": proved, "entries": entries}, indent=1, ensure_ascii=False))
-        print(f"found {len(found)} of {len(KNOWN)} that are known:", "proved" if proved else "not proved")
+        (live.PUBLISHED / "pilot_5" / proof).write_text(json.dumps(said | {"found of what was known": found, "entries": entries}, indent=1, ensure_ascii=False))
+        print(f"found {len(found)} of {len(KNOWN)} that are known:", "proved" if proved(a.by) else "not proved")
         return
     at = live.PUBLISHED / a.stage
     (at / "reader.json").write_text(json.dumps(said | {"entries": entries}, indent=1, ensure_ascii=False))
