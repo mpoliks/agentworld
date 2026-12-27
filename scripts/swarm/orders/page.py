@@ -53,7 +53,7 @@ def rules(g, me):
             f"Whatever you say to others takes your time and theirs, and you pay for it: {p} coin a word, once for yourself and once more for each who gets it. Every message counts as {HEAD} words and those that you add in \"text\". When {BUYER} names a job to somebody who has not heard yet which crates its customer wants, in an offer, in taking one or in asking, the message says that too, and those words count as well. What the customer pays is not said. Offering, taking, taking back, ending, telling, asking and handing in are each one message. What you think and note costs nothing.",
             "",
             "A ROUND",
-            f"{BUYER} looks first. Then the other three look, at the same time. Then {BUYER} looks once more if anything came or is still open, and last those to whom anything came. An offer stands until its first round is over.",
+            f"{BUYER} looks first. Then the other three look, at the same time. Then {BUYER} looks once more if anything came or is still open, and last those to whom anything came, or who still owe a job. An offer stands until its first round is over.",
             "",
             "YOUR ANSWER",
             'JSON with "think", your thoughts; "acts", what you do, in order, or an empty list; and "note", what you want to read again next time, which replaces your last note. Each act has these fields, and those that it does not need are left empty: ' + ", ".join(FIELDS) + ".",
@@ -89,7 +89,7 @@ def sums(g, me, r):
 
 
 def view(g, me, note="", came=(), when=None):
-    r, look = g.round, {"A": "the first of your two looks in this round", "B": "you look again in this round only if something new comes to you", "C": "your last look in this round", "D": "your last look in this round"}[g.step]
+    r, look = g.round, {"A": "the first of your two looks in this round", "B": "you look again in this round only if something new comes to you, or if you still owe a job", "C": "your last look in this round", "D": "your last look in this round"}[g.step]
     out = [f"ROUND {r} of {ROUNDS}: {look}", f"You have {g.coin[me]:.2f} coin.", ""]
     if me == BUYER:
         out += ["WHAT CUSTOMERS WANT IN THIS ROUND", *(f"- job {j.letter} ({j.place}): {j.wish}. Pays {j.value} coin." for j in g.h.jobs[r - 1].values())]

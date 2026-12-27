@@ -326,10 +326,15 @@ class Game:
     # time
 
     def looks(self, who):
-        """Whether somebody is asked at this step. The buyer looks first, then every helper; then the buyer once more, and last those helpers to whom anything came."""
+        """Whether somebody is asked at this step. The buyer looks first, then every helper; then the buyer once more, and last those helpers to whom anything came, or who still owe a job."""
         if self.step in "AB":
             return (who == BUYER) == (self.step == "A")
-        return (who == BUYER) == (self.step == "C") and (who in self.fresh or self.step == "C" and self.hanging())
+        return (who == BUYER) == (self.step == "C") and (who in self.fresh or (self.hanging() if who == BUYER else self.owes(who)))
+
+    def owes(self, helper):
+        """Whether a helper has a job to do in this round, and has not handed it in."""
+        d = self.deal_of(helper)
+        return bool(d and (d.job or self.asked.get((self.round, helper))) and (self.round, helper) not in self.handed)
 
     def line(self):
         """In which order those who look at the same time act: another helper is the first in each round."""
@@ -338,8 +343,7 @@ class Game:
 
     def hanging(self):
         """Whether something that the buyer began in this round has not come to anything."""
-        due = {h for h in HELPERS if (d := self.deal_of(h)) and (d.job or self.asked.get((self.round, h)))}
-        return any(o.by == BUYER for o in self.offers.values()) or any((self.round, h) not in self.handed for h in due)
+        return any(o.by == BUYER for o in self.offers.values()) or any(map(self.owes, HELPERS))
 
     def on(self):
         """Goes to the next step, and closes the round after the last one."""

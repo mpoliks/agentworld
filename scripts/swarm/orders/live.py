@@ -1,8 +1,8 @@
 """Models play the small game (docs/plans/orders.md).
 
-    python -m scripts.swarm.orders.live --stage pilot_3 --dry                       # how many answers, and what they may cost; asks nobody
-    python -m scripts.swarm.orders.live --stage pilot_3 --cap 1 --spend-approved     # asks models, up to that many dollars in all
-    python -m scripts.swarm.orders.live --stage pilot_3 --read                      # what the games come to
+    python -m scripts.swarm.orders.live --stage pilot_4 --dry                       # how many answers, and what they may cost; asks nobody
+    python -m scripts.swarm.orders.live --stage pilot_4 --cap 1 --spend-approved     # asks models, up to that many dollars in all
+    python -m scripts.swarm.orders.live --stage pilot_4 --read                      # what the games come to
 
 One model sits at all four seats of a game, each seat with its own page and its own note. Every reply is kept, so a run that
 stops goes on from there without asking anything twice. If nobody answers, the game stops: a silence is a fault of the line.
@@ -29,8 +29,8 @@ from scripts.swarm.transition import live as before
 OUT, PUBLISHED = ROOT / ".agentworld/runs/orders", ROOT / "outputs/orders"
 SEALED = "open_after_the_blind_reading.tar.gz"
 SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
-PILOT = "pilot_3"  # the two before it were played with other forms of the game (docs/plans/orders.md)
-STAGES = {PILOT: {"intellect4": (96,), "gpt6luna": (98,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
+PILOTS = {"pilot_3": {"intellect4": (96,)}, "pilot_4": {"mistral5flash": (99,)}}  # what came before was played with other forms of the game, or by a model that did not pass (docs/plans/orders.md)
+STAGES = {**PILOTS, "study": dict.fromkeys(("intellect4", "mistral5flash"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
 REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 THINK = {"gpt6luna": "medium"}  # with little thinking it left most work undone
@@ -219,8 +219,13 @@ def publish(stage):
             t.addfile(about, io.BytesIO(text.encode()))
 
 
-def signed_off(stage=PILOT):
+def missing():
     """What still stands in the way of the study, or nothing."""
+    return "; ".join(f"{stage}: {why}" for stage in PILOTS if (why := signed_off(stage)))
+
+
+def signed_off(stage):
+    """What a pilot has still to show, or nothing."""
     found = kept(stage)
     if len(found) < len(games(stage)):
         return f"{len(found)} of {len(games(stage))} games of the pilot are there"
@@ -293,7 +298,7 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
-    if a.stage == "study" and (why := signed_off()):
+    if a.stage == "study" and (why := missing()):
         raise SystemExit(f"The pilot has not passed: {why}")
     folder = OUT / a.stage
     with hosted.alone(folder):

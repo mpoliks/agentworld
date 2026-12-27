@@ -89,7 +89,7 @@ All shares and differences are always shown, whatever the answer.
 
 ## What was checked for nothing
 
-`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (156 tests):
+`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (157 tests):
 
 - **The reading knows players whose ways we know.** Eight kinds, two questions, 20 sets of 12 histories each, and no mistake.
 - **It seldom sees what is not there.** Of a model that tosses a coin in each game it says "cheap words end them" in 1.5% of cases, and "cannot tell" in 97%.
@@ -135,9 +135,9 @@ The mended game, on 27 December. All answers could be read, and **every job hand
 
 - **With little thinking** GPT-6 Luna bid too low, heard nothing, and waited, whatever words cost. [Those four games](../../outputs/orders/pilot_3_little_thinking) are kept.
 - **With more thinking** it does as well as the best player by rule while words are cheap. While they are dear, it makes one offer to one helper, does not know who has it easiest, and lets the job go when nothing comes back. This is what dear words are supposed to do. But where hardly anything is finished, there is no share to read. So as it stands this model cannot be used for the study.
-- **One more fault, not mended yet.** A helper who takes a job and does not hand it in at once gets no other look in that round, unless something new comes. It happened once in these twelve games, and cost GPT-6 Luna a job worth 41. A helper who still owes a job will look again.
+- **One more fault, mended since.** A helper who takes a job and does not hand it in at once gets no other look in that round, unless something new comes. It happened once in these twelve games, and cost GPT-6 Luna a job worth 41. A helper who still owes a job now looks again, and the page says so. The four games of INTELLECT-4 would have gone the same way, look by look, so they stand.
 
-**Open: the second model.** It will be chosen by whether it gets enough done in a pilot, not by what it does with firms. The study does not start before that, and not before the blind reading.
+**The second model is now Mistral 5 Flash,** if it passes a pilot of its own: history 99, the same limits, and a sheet of its own to be read blind. It was picked before it played, because it did best in [an earlier quiz](../../outputs/transition/quiz_passed.json) on whether models understand deals. Whether a model stays is decided by how much gets done, not by what it does with firms.
 
 **What was seen.** Whoever wrote this has read thoughts and acts of the games of GPT-6 Luna with little thinking, of its two games with dear words, and of one round of INTELLECT-4. The shares have not been looked at. The games are packed until the sheet has been read.
 
