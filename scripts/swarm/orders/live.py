@@ -204,6 +204,9 @@ def publish(stage):
     to.mkdir(parents=True, exist_ok=True)
     if (f := OUT / stage / "for_a_reader.json").exists():
         (to / f.name).write_text(f.read_text())
+    if stage in PILOTS:  # what the agents were told, for whoever reads it blind
+        for who, name in ((BUYER, "Quill_reads"), (HELPERS[0], "a_helper_reads")):
+            (to / f"rules_that_{name}.txt").write_text(masked(page.rules(Game(1, DEAR, False), who)))
     out = {}
     for (m, v, n), x in kept(stage).items():
         name = f"{m}-{v.replace(', ', '-')}-{n}"

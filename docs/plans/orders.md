@@ -123,6 +123,8 @@ So "cannot tell" would not mean that there is no effect.
 
 or if in more than 5% of the deals an agent did something other than it meant, or took the page for something that it does not say. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do, and what it has got wrong about the rules. What it did is compared afterwards. The program does not start the study without that.
 
+**From the sixth pilot on that reader is a model from outside,** Grok 4.7, asked by [a program](../../scripts/swarm/orders/reader.py). It is not in the study, and its maker made neither the two models that are nor the one that built this game. It gets what the last reader got: the rules, the pages and the thoughts, and not the code, the plans or what was done. **It has to prove itself first,** on the sheet of the fifth pilot: find at least 9 of the 11 entries in which INTELLECT-4 took one sentence the wrong way, without being told what to look for, and say of no more than 5% of the entries that an agent meant something other than what it did.
+
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
 
 ## What the second blind reading showed
