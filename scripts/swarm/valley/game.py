@@ -433,8 +433,8 @@ class Valley(Earth):
         if n not in self.offers or self.offers[n].by != by:
             raise Refused(f"{by} has no offer {n} that still stands")
         self.talk(by, HEAD, len(self.offers[n].heard), "withdrawn")
+        self.note("withdrawn", by=by, n=n, to=self.offers[n].heard)
         del self.offers[n]
-        self.note("withdrawn", by=by, n=n)
 
     @act
     def end(self, by, n):
@@ -827,9 +827,13 @@ class Valley(Earth):
         self.day += 1
 
     @act
-    def turn(self, word, flat=False):
-        """What a word costs from now on, and whether what one gets from a deal can be given on. Nothing else differs between the versions."""
+    def turn(self, word, flat=False, least=0.0):
+        """What a word costs from now on, and whether what one gets from a deal can be given on. Nothing else differs between the versions.
+        least: grain that everybody has at least on this morning, so that nobody is too poor to speak."""
         self.word, self.flat = word, flat
+        for n in self.seats:
+            if (short := least - self.stock(n, "grain")) > 0:
+                self.move("grain", "*before", n, short, "start")
 
     @act
     def set(self, by, table=None, away=None, note=None):
@@ -841,6 +845,10 @@ class Valley(Earth):
             s.away = bool(away)
         if note:
             s.notes[str(note[0])[:60]] = str(note[1])[:4000]
+
+    @act
+    def forget(self, by, title):
+        self.seats[by].notes.pop(title, None)
 
     def audit(self):
         """Every grain, coin and unit is somewhere. Nobody has less than nothing, but for grain, down to the floor."""

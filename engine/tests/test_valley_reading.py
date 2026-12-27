@@ -38,6 +38,7 @@ def test_every_version_starts_from_the_same_morning_and_nobody_is_ruined_on_it(s
     a, b, c = (first.morning(seed, v).g for v in first.VERSIONS)
     assert state(a) == state(b) == state(c) and a.day == first.BEFORE + 1 and (a.word, b.word) == (DEAR, CHEAP) and c.flat and not b.flat
     a.audit()
+    assert min(a.stock(n, "grain") for n in a.seats) >= first.LEAST
     now = first.alive(a)
     bank = [d for d in now.values() if any(l.kind == "amount" and l.who == "Nye" and l.asks for l in d.lines)]
     due = sum(d.paid[1] - d.paid[2] for d in bank)

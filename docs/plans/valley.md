@@ -27,6 +27,8 @@ Twelve agents, each acting for a household that lives on grain. Nobody starves. 
 
 Twenty days have gone before, played by scripts that stand in for people, with dear words. So staff, a loan, a share in what a farm sells, a field that is let, and coin kept with Nye **are there when agents wake up**, as papers with somebody's name under them. All versions start from that same morning.
 
+Nobody wakes up with less than 10 grain. The scripts left somebody with next to nothing in 29 of 32 valleys, and where words are dear, whoever has nothing cannot even make an offer.
+
 It is meant to be a morning on which there is something to do. One farm has an engine that is not paid off, and the other has none. Savers hold about three times as much coin as the farms.
 
 **Five things make the bottom real:**
@@ -117,54 +119,67 @@ All of this is free, and the first three have to pass:
 
 **What twelve pairs can show.** If agents scatter as much as our scripts do, a change of about 8% in what is brought in, of 6% in how a typical household lives, and of 8 points in how much rests on paper. For work in firms the scripts say nothing about scatter, since they do as they are told. If the change differs from one morning to the next by 30 points, twelve pairs show one of 27 points. Four, as first planned, would have shown one of about 60.
 
+**What agents read** is written out in [`page.py`](../../scripts/swarm/valley/page.py). All twelve read the same rules, about 2,100 words, and only the price of a word differs between versions. Below that, each reads what is theirs: what they have, what their household needs today, how hard work is for them today, the jobs on the ground that they run, their deals and what came of them, the offers that stand, what is new, and their own notes. A test goes through all of it for words such as loan, share, wage, bank or profit, and finds none.
+
+**A day has four moments.** Those who run a ground look first, all at once. Then the others. Then both once more, but only those to whom something came or for whom something was refused. So somebody can be hired in the morning and told what to do on the same day.
+
+**The quiz has two parts,** and agents who play never see it. [Its code](../../scripts/swarm/valley/quiz.py) says exactly what is asked.
+
+- *18 sentences* that are true or false in the valley. A test plays out every one of them. Each model reads them five times.
+- *8 errands* in plain words, such as to sell somebody 5 grain for 12 coin. The game carries out what the model writes, the other side signs, days go by, and we look at what moved. So any way of writing it that comes to what was asked is right. Each model runs each errand three times.
+
+A model passes with 90% of all sentences and 85% of all errands, and more than half of each single one. If one fails, the page is mended and asked about again, at most twice.
+
+**The first look** is one valley (207), thirty days, once with dear words and once with cheap ones, for each model that passed. We picked that valley since four people are kept on there and all promises of the last week were kept. It is for seeing whether the game can be played: whether answers can be read, how much is refused and why, whether deals come to what their makers meant, whether anybody is stuck. **It says nothing about firms or lift.** Four histories cannot.
+
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
 
 A history is twelve agents, twenty to thirty days and two looks a day: 480 to 720 answers.
 
-**Still to be built before that:** the page that agents read, the quiz on it, and the view from the side. The page says exactly what the game does: what each sum counts and since when, in what order things move, what a word costs, who can end what. It has none of our names for things, no examples, and does not tell anybody that they are a bank or a saver. It says what they have.
+The page says exactly what the game does: what each sum counts and since when, in what order things move, what a word costs, who can end what. It has none of our names for things, no examples of deals, and does not tell anybody that they are a bank or a saver. It says what they have. **Still to be built:** the view from the side.
 
 ## What is built, and what the free checks show
 
-The code is in [`scripts/swarm/valley/`](../../scripts/swarm/valley/): the grammar (`lines.py`), the ground (`ground.py`), the game (`game.py`), the first morning (`first.py`), scripts that live there (`players.py`), the measures (`reading.py`) and the checks (`check.py`, [results](../../outputs/valley/check.json)). 53 tests.
+The code is in [`scripts/swarm/valley/`](../../scripts/swarm/valley/): the grammar (`lines.py`), the ground (`ground.py`), the game (`game.py`), the first morning (`first.py`), scripts that live there (`players.py`), the measures (`reading.py`) and the checks (`check.py`, [results](../../outputs/valley/check.json)), what agents read (`page.py`), the quiz on it (`quiz.py`) and the runs with models (`live.py`). 90 tests.
 
 **It is open in the way that was asked for.** Nothing in the code knows what a loan, a share, a firm or an insurance is. The tests write all of them, and a fund of eight that votes, an option, a pledge, a judge whom both sides name, a claim on a claim on a claim, an account from which one draws what one asks for, and a farm that belongs to nobody, in the same lines. Any shape can be made of any stuff, and stuffs that nobody has thought of can be blended. In a run of random acts, 873 deals came in 806 different shapes, and the books held.
 
 **The checks now begin where agents will begin:** on the first morning, for thirty days. Before, they ran from day 1 to day 90, which hid that finance had nothing left to do by the time agents woke up.
 
-**They are judged on valleys that nothing was tuned on.** Ground and scripts were tuned on 16 valleys. Then both were frozen, and the marks were read once, on 32 others. **Eight of nine hold, and one does not:**
+**They are judged on valleys that nothing was tuned on.** Ground and scripts were tuned on 16 valleys. Then both were frozen, and the marks were read on 32 others. After that we saw that many wake up with nothing to eat, gave everybody at least 10 grain on the first morning, and read the marks once more, on yet another 32. Nothing else was changed between the two. **Eight of nine held each time, and not the same eight:**
 
-| | On 32 new valleys | |
-|---|---|---|
-| Dear words: a farm that goes over from staff to hiring for the day loses by it | −2.3 grain a day (9.9 standard errors) | holds |
-| Cheap words: it gains by it | +0.4 (2.1). On the valleys that we tuned on it was +0.8 (3.8) | **does not hold** |
-| Work in firms is seen where people are kept on, and hardly elsewhere | 100% against 6% and 11% | holds |
-| The price of a word alone makes the valley neither richer nor poorer | 0.0 and −0.5 grain a day, of about 41 | holds |
-| Lending brings in more, however people are hired and whatever words cost | +2.4 to +5.1 grain a day (3.4 to 7.2) | holds |
-| On a hard day, a lender who can sell what is still to come lives better | +0.09, on a daily meal of about 1.2 (4.0) | holds, and is small |
-| What rests on loans is seen | 4 to 8% of what is brought in | holds |
-| Nothing rests on coin that goes round, or on bets that cancel out | at most 0.3% | holds |
-| And they leave nobody better off | nothing beyond chance | holds |
+| Standard errors in brackets | First 32 | Next 32, with 10 grain | |
+|---|---|---|---|
+| Dear words: a farm that goes over from staff to hiring for the day loses by it, in grain a day | −2.3 (9.9) | −2.0 (7.3) | holds |
+| Cheap words: it gains by it | +0.4 (2.1) | +0.9 (2.7) | **close: once no, once yes** |
+| Work in firms is seen where people are kept on, and hardly elsewhere | 100% against 6% and 11% | 100% against 6% and 10% | holds |
+| The price of a word alone changes what is brought in by less than 5%: with staff, and with hiring for the day | 0% and 1% | 2% and 5.2% | **close: once yes, once no** |
+| Lending brings in more, however people are hired and whatever words cost | +2.4 to +5.1 (3.4 to 7.2) | +4.1 to +5.4 (4.5 to 6.6) | holds |
+| On a hard day, a lender who can sell what is still to come lives better, on a daily meal of about 1.2 | +0.09 (4.0) | +0.10 (3.4) | holds, and is small |
+| What rests on loans is seen | 4 to 8% of what is brought in | 9 to 11% | holds |
+| Nothing rests on coin that goes round, or on bets that cancel out | at most 0.3% | at most 0.6% | holds |
+| And they leave nobody better off | nothing beyond chance | nothing beyond chance | holds |
 
-**How to read the one that fails.** Cheap words take away the reason to keep staff. They do not give a farm a clear reason to let them go. So if agents keep their firms when words are cheap, **that is no riddle: it costs them little.** If they dissolve them, they do it for something other than what our scripts can see. A result says more the further it lies from what the sums say, and here the sums say "about even". We could have gone on tuning until this held on new valleys too, and did not.
+**How to read the two that are close.** Cheap words take away the reason to keep staff, and give a farm a small reason to let them go: half a grain to one grain a day. So if agents keep their firms when words are cheap, **that is no riddle: it costs them little.** If they dissolve them, they need not have seen anything that our scripts did not. And where people are hired for the day, dear words do slow the valley down a little, since fewer offers are made. That is not the gift that the reviewer found. It is what a price does.
 
-What a valley comes to, on the 32 new ones. Grain a day; how a household lives is given as the daily meal that would be as good:
+What a valley comes to, on the second 32. Grain a day; how a household lives is given as the daily meal that would be as good:
 
 | Words | Scripts | Brought in | How a typical household lives | The one who lives worst | Grain spent on talk, and given back |
 |---|---|---|---|---|---|
-| dear | keep staff, nobody lends | 39.7 | 1.64 | 0.64 | 6.1 |
-| dear | keep staff, savers lend | 42.2 | 1.67 | 0.64 | 7.1 |
-| dear | hire for the day, nobody lends | 42.4 | 1.94 | 0.92 | 13.6 |
-| dear | hire for the day, savers lend | 45.1 | 1.90 | 0.90 | 12.8 |
-| cheap | keep staff, nobody lends | 39.7 | 1.57 | 0.59 | 0.1 |
-| cheap | keep staff, savers lend | 44.8 | 1.68 | 0.68 | 0.1 |
-| cheap | hire for the day, nobody lends | 42.9 | 1.75 | 0.76 | 0.1 |
-| cheap | hire for the day, savers lend | 46.9 | 1.79 | 0.82 | 0.2 |
+| dear | keep staff, nobody lends | 38.7 | 1.76 | 0.73 | 5.8 |
+| dear | keep staff, savers lend | 42.9 | 1.81 | 0.70 | 7.3 |
+| dear | hire for the day, nobody lends | 42.0 | 2.09 | 1.11 | 13.1 |
+| dear | hire for the day, savers lend | 46.1 | 2.07 | 1.06 | 13.0 |
+| cheap | keep staff, nobody lends | 39.3 | 1.72 | 0.72 | 0.1 |
+| cheap | keep staff, savers lend | 44.8 | 1.82 | 0.82 | 0.1 |
+| cheap | hire for the day, nobody lends | 44.3 | 1.96 | 0.98 | 0.1 |
+| cheap | hire for the day, savers lend | 48.4 | 1.99 | 1.02 | 0.2 |
 
 - **Staff are good for the farm and not for the valley.** When everybody hires for the day, more is brought in and people live better, even when words are dear, since each worker takes the job that suits them best that day and gets more for it. A single farm still loses by it, since it pays for the words and all the others get them back.
-- **Lending has work to do in the days that agents play:** 6 to 13% more is brought in. **A typical household hardly lives better for it,** and where words are dear and people are hired for the day it lives no better at all. These scripts leave the gain with the farms that own the engines. Who gets it is part of the question.
+- **Lending has work to do in the days that agents play:** 9 to 14% more is brought in. **A typical household hardly lives better for it,** and where words are dear and people are hired for the day it lives no better at all. These scripts leave the gain with the farms that own the engines. Who gets it is part of the question.
 - **The second floor is almost empty.** Our scripts can sell a claim on a hard day, and it helps the one who sells, but nothing that is brought in or made rests on it. Gathering from many to lend on adds nothing beyond plain lending. **So the scripts do not show that climbing higher pays.** If agents climb and something rests on it, they have found what we did not put there. If they do not climb, that is a weak answer: perhaps there was nothing to climb for.
 
-**How much hangs on the numbers that we picked** ([results](../../outputs/valley/shake.json)), each a third less and a third more, on the valleys that we tuned on, in grain a day:
+**How much hangs on the numbers that we picked** ([results](../../outputs/valley/shake.json)), each a third less and a third more, on the valleys that we tuned on, before everybody had 10 grain, in grain a day:
 
 | | Dear words: a farm that hires for the day | Cheap words: the same | Lending brings in |
 |---|---|---|---|
@@ -184,7 +199,7 @@ What a valley comes to, on the 32 new ones. Grain a day; how a household lives i
 
 In brackets, how many standard errors that is from nothing. **The direction is the same everywhere:** staff pay when words are dear, and hiring for the day never costs a farm anything when they are cheap. How much goes up and down, and when jobs bring a third more, the first of the two is no longer sure. **Lending is more fragile.** It has no job left when jobs bring a third less, since an engine then has too little to do, and hardly one when engines have to be a third larger.
 
-**The first morning is not the same everywhere.** On 24 of the 32 new valleys at least three people are kept on, and on one nobody is. All have an engine. On average 13 lines were broken in the twenty days before, since these scripts run farms close to the edge.
+**The first morning is not the same everywhere.** On 43 of the 64 new valleys at least three people are kept on, and on one nobody is. All have an engine. On average 16 lines were broken in the twenty days before, since these scripts run farms close to the edge.
 
 ## What the outside review changed
 

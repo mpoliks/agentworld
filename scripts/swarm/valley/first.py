@@ -11,6 +11,7 @@ from scripts.swarm.valley.game import CHEAP, DEAR, Valley
 from scripts.swarm.valley.players import Script, Style
 
 BEFORE = 20
+LEAST = 10.0  # grain that everybody has at least on the first morning. The scripts left somebody with next to nothing in 29 of 32 valleys, and whoever has nothing cannot pay for a word
 VERSIONS = {"dear": (DEAR, False), "cheap": (CHEAP, False), "cheap and flat": (CHEAP, True)}
 PEOPLE = Style("keep", "pool", most=1)  # one farm has got as far as an engine, and it is not paid off
 
@@ -33,7 +34,7 @@ def morning(seed, version="dear"):
     papers(s)
     for _ in range(BEFORE):
         s.day()
-    s.g.turn(*VERSIONS[version])
+    s.g.turn(*VERSIONS[version], LEAST)
     return s
 
 

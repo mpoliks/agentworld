@@ -18,7 +18,7 @@ from scripts.swarm.valley.game import NEED, again
 from scripts.swarm.valley.players import FARMS, Style
 
 OUT = Path("outputs/valley")
-SEEDS, FRESH = range(1, 17), range(101, 133)  # valleys to tune on, and valleys to judge by
+SEEDS, FRESH = range(1, 17), range(133, 165)  # valleys to tune on, and valleys to judge by. 101 to 132 were judged before everybody had something to eat on the first morning
 DAYS, SURE = 30, 2.5  # days that agents play, standard errors
 A, B = first.BEFORE + 1, first.BEFORE + DAYS
 WAYS = [(w, h) for w in ("dear", "cheap") for h in ("keep", "job")]
