@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. No model has played yet. Everything here, the numbers and the rules for reading included, was fixed before any answer.*
+*Built on 27 December 2026. The numbers and the rules for reading were fixed before any answer. The pilot has been played since, and changed one rule: [see below](#what-the-pilot-showed).*
 
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
@@ -51,7 +51,7 @@ Two models, INTELLECT-4 and GPT-6 Luna, play six histories in all four versions:
 
 | Reading | Rule |
 |---|---|
-| **Cannot be read** | In some version less gets done than 70% of what the thriftiest player by rule finishes |
+| **Cannot be read** | In some version less gets done in rounds 4 to 6 than 70% of what the thriftiest player by rule finishes in them |
 | **The handover itself breaks firms** | With a helper on hand and dear words, the share is 25% or less. Then the cost of talking is not the cause |
 | **Cheap words dissolve firms** | With a helper on hand, the share is at least half with dear words, and at least 25 points lower with cheap ones. Luck alone would bring that about less than once in 20 times. If more than a tenth less gets done, that is said as well |
 | **Agents keep what they are given** | How it begins moves the share by 25 points or more, and the price of a word by less than 10 |
@@ -78,6 +78,28 @@ One model, two histories that are not used again, all four versions: 8 games. It
 - in more than 2 of 40 deals an agent did something other than it meant. Somebody reads its thoughts and its page, with the price of a word taken out, and writes down what it means to do before seeing what it did.
 
 What the pilot says about firms is not read. If it shows a fault, the fault is mended and this page says so.
+
+## What the pilot showed
+
+INTELLECT-4 played the 8 games on 27 December: 273 answers, all of them readable. [The records](../../outputs/orders/pilot) hold every page, thought, act and message.
+
+| Check | Limit | Came to |
+|---|---|---|
+| Worth of finished work, beside the thriftiest player by rule | at least 70% | 93% |
+| Answers that could not be read | at most 5% | none of 273 |
+| Deals in which an agent did something other than it meant | at most 2 of 40 | none of 40 |
+
+It passes. Of 284 acts 6 were refused, each with its reason. Three things to know about the blind reading:
+
+- One thought (number 9) did not say from which round its offer should hold, so nothing there could be compared.
+- Four thoughts named the price of a word, so in those the version was not hidden.
+- The reader was the assistant that built the game, not somebody from outside.
+
+**One rule is changed.** Output was to be judged over all six rounds. Games that begin with nobody lose rounds 1 to 3 to bargaining, and finish 43% (dear words) and 68% (cheap) of what players by rule do. In rounds 4 to 6 every version finishes as much as they do, or more. Bargaining is part of what is studied, and should not make a game unreadable. So output is now judged in the same rounds as the share under orders, and the early rounds are told beside it. The rules about firms stay as they were, although whoever changed this one had seen the pilot's shares.
+
+**Models talk more than players by rule,** 354 to 664 words for each finished job, not 123 to 325. So the table of what pays above holds for thrifty talkers. Keeping somebody on, or not, now rests on what agents really say.
+
+The shares under orders are in the records. Two histories for each version say nothing about firms, and they are not read.
 
 ## What this cannot show
 

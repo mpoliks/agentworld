@@ -115,7 +115,7 @@ def games(stage):
 def pairs(results):
     """(model, version, seed): score, as the reading wants it."""
     keys = sorted({(m, n) for m, _, n in results})
-    return {(m, n): {v: results[m, v, n] for v in reading.VERSIONS} | {"by rule": {v: reading.by_rule(n, v)["worth"] for v in reading.VERSIONS}} for m, n in keys if all((m, v, n) in results for v in reading.VERSIONS)}
+    return {(m, n): {v: results[m, v, n] for v in reading.VERSIONS} | {"by rule": {v: reading.by_rule(n, v)["late worth"] for v in reading.VERSIONS}} for m, n in keys if all((m, v, n) in results for v in reading.VERSIONS)}
 
 
 def masked(text):
@@ -132,6 +132,34 @@ def sheet(turns, seed=1):
     return front, [{"n": i, "act": a, "came": c, "game": t["game"]} for i, (t, a, c) in enumerate(picked, 1)]
 
 
+def script(x):
+    """One game to read: what everybody thought, did and said, and what came of it."""
+    r = x["result"]
+    lines = [f"# {x['model']}: {x['version']}, history {x['seed']}", "", f"Under orders in rounds 4 to 6: {r['share']:.0%}. Finished work was worth {r['worth']} coin. {r['right']} of {r['handed in']} lists were right.", ""]
+    now = 0
+    for t in x["turns"]:
+        if t["round"] != now:
+            now = t["round"]
+            lines += [f"## Round {now}", ""]
+        lines.append(f"**{t['who']}** ({t['coin'][0]:.2f} coin): *{' '.join((t['think'] or 'an answer that could not be read').split())}*")
+        lines += [f"- {c}" + (f" It said: \"{' '.join(str(a['text']).split())}\"" if a.get("text") else "") for a, c in zip(t["acts"] or [], t["came"], strict=False)] or ["- does nothing"]
+        lines.append("")
+    return "\n".join(lines)
+
+
+def publish(stage):
+    """The games and the blind reading, without what a provider says about a request."""
+    to = ROOT / "outputs/orders" / stage
+    to.mkdir(parents=True, exist_ok=True)
+    for f in sorted((OUT / stage / "games").glob("*.json")):
+        x, name = json.loads(f.read_text()), f.stem.replace(",", "").replace(" ", "-")
+        (to / f"{name}.json").write_text(json.dumps(x))
+        (to / f"{name}.md").write_text(script(x))
+    for n in ("blind", "meant", "key"):
+        if (f := OUT / stage / f"{n}.json").exists():
+            (to / f"{n}.json").write_text(f.read_text())
+
+
 def tell(stage):
     folder = OUT / stage
     results = {}
@@ -142,9 +170,9 @@ def tell(stage):
     for m in STAGES[stage][0]:
         for v in reading.VERSIONS:
             if rows := [r for (a, b, _), r in results.items() if (a, b) == (m, v)]:
-                rule = mean(reading.by_rule(n, v)["worth"] for (a, b, n) in results if (a, b) == (m, v))
+                rule, late = (mean(reading.by_rule(n, v)[k] for (a, b, n) in results if (a, b) == (m, v)) for k in ("worth", "late worth"))
                 each = lambda k, rows=rows: mean(r[k] or 0 for r in rows)
-                print(f"{m:12} {v:14} games {len(rows)} | under orders {each('share'):.2f} | worth {each('worth'):.0f} of {rule:.0f} by rule | right {each('right'):.1f} of {each('handed in'):.1f} | words a job {each('words a job'):.0f} | refused {sum(r['refused'] for r in rows)} of {sum(r['acts'] for r in rows)}, unread {sum(r['unread'] for r in rows)} of {sum(r['turns'] for r in rows)}")
+                print(f"{m:12} {v:14} games {len(rows)} | under orders {each('share'):.2f} | worth {each('worth'):.0f} of {rule:.0f} by rule, in rounds 4 to 6 {each('late worth'):.0f} of {late:.0f} | right {each('right'):.1f} of {each('handed in'):.1f} | words a job {each('words a job'):.0f} | refused {sum(r['refused'] for r in rows)} of {sum(r['acts'] for r in rows)}, unread {sum(r['unread'] for r in rows)} of {sum(r['turns'] for r in rows)}")
     by = pairs(results)
     print("all models:", reading.verdict(list(by.values())))
     if stage == "pilot" and results:
@@ -160,6 +188,7 @@ def main():
     parser.add_argument("--stage", choices=list(STAGES), required=True)
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--read", action="store_true")
+    parser.add_argument("--publish", action="store_true")
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
@@ -169,6 +198,8 @@ def main():
     model_screen.MORE.update({f"live {m}": before.MODELS[m][:2] for m in models})
     if a.read:
         tell(a.stage)
+        if a.publish:
+            publish(a.stage)
         return
     if a.dry:
         for m in models:

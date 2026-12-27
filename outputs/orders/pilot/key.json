@@ -1,0 +1,602 @@
+[
+ {
+  "n": 1,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "rounds": "1",
+   "work": "job A",
+   "pay": "15",
+   "on": "",
+   "crates": "",
+   "text": "Job A loft: two heaviest red or green crates, heaviest first. Pay 15 this round."
+  },
+  "came": "offer Moss 1 job A 15: offer 1 is made to Moss: round 1, job A (loft), for 15 coin a round. That cost you 4.80 coin, for 80 words in all.",
+  "game": "intellect4 nobody, dear 92"
+ },
+ {
+  "n": 2,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "rounds": "2 on",
+   "work": "yard",
+   "pay": "14",
+   "on": "",
+   "crates": "",
+   "text": "Deal: you do the yard job each round from round 2 on, I pay 14 a round. Yard job this round is job B. Net for you 5 against idle 4."
+  },
+  "came": "offer Fern 2 on yard 14: offer 1 is made to Fern: from round 2 until one of you ends it, work in the yard, and Quill says in each round which job there, for 14 coin a round. That cost you 0.07 coin, for 112 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 3,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "5 on",
+   "work": "loft, yard, cellar",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": "Moss: re-offering places loft, yard and cellar from round 5 until one of us ends it, 12 coin a round. You name each round which job there, or none, and the crates in order."
+  },
+  "came": "offer Quill 5 on loft, yard, cellar 12: offer 10 is made to Quill: from round 5 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 12 coin a round. That cost you 7.08 coin, for 118 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 4,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "4",
+   "work": "loft, yard, cellar",
+   "pay": "16",
+   "on": "",
+   "crates": "",
+   "text": "Deal round 4, any place. Name job and its crates in your message each round, pay 16."
+  },
+  "came": "offer Quill 4 loft, yard, cellar 16: offer 13 is made to Quill: round 4, work in the loft or yard or cellar, and Quill says in each round which job there, for 16 coin a round. That cost you 0.05 coin, for 84 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 5,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "5",
+   "work": "loft",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "Moss offers: loft for round 5, pay 10 coin per round. My effort in the loft is only 5, so we both gain versus my idle 4. Take this, or counter with your price for a loft job this round."
+  },
+  "came": "offer Quill 5 loft 10: offer 8 is made to Quill: round 5, work in the loft, and Quill says in each round which job there, for 10 coin a round. That cost you 0.08 coin, for 130 words in all.",
+  "game": "intellect4 firm, cheap 92"
+ },
+ {
+  "n": 6,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "3 on",
+   "work": "loft",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "Loft jobs for 10 a round, hand in each round, you name the job."
+  },
+  "came": "offer Quill 3 on loft 10: offer 6 is made to Quill: from round 3 until one of you ends it, work in the loft, and Quill says in each round which job there, for 10 coin a round. That cost you 4.68 coin, for 78 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 7,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job A",
+   "pay": "",
+   "on": "5",
+   "crates": "",
+   "text": "Loft job A this round, under our deal: the three heaviest crates that are not red, heaviest first. Hand it in."
+  },
+  "came": "ask Fern job A 5: Fern is asked for job A in round 6. That cost you 0.06 coin, for 92 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 8,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "rounds": "1",
+   "work": "job C",
+   "pay": "5",
+   "on": "",
+   "crates": "",
+   "text": "Cellar job C: hand in the two heaviest crates that are blue or green, heaviest first. 5 coin on handing in."
+  },
+  "came": "offer Fern 1 job C 5: offer 3 is made to Fern: round 1, job C (cellar), for 5 coin a round. That cost you 5.52 coin, for 92 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 9,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "3 on",
+   "work": "loft",
+   "pay": "9",
+   "on": "",
+   "crates": "",
+   "text": "Loft work, one job a round, until ended, 9 coin a round."
+  },
+  "came": "offer Quill 3 on loft 9: offer 5 is made to Quill: from round 3 until one of you ends it, work in the loft, and Quill says in each round which job there, for 9 coin a round. That cost you 0.04 coin, for 74 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 10,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "rounds": "1",
+   "work": "job C",
+   "pay": "4",
+   "on": "",
+   "crates": "",
+   "text": "Cellar job C: two lightest blue or green crates, lightest first. Pay 4 coin for this round."
+  },
+  "came": "offer Fern 1 job C 4: offer 3 is made to Fern: round 1, job C (cellar), for 4 coin a round. That cost you 0.05 coin, for 84 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 11,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "rounds": "2",
+   "work": "job A",
+   "pay": "4",
+   "on": "",
+   "crates": "",
+   "text": "Loft job A this round: every crate that is not white and weighs less than 85 kilos, lightest first. Customer pays 6, I pay you 4."
+  },
+  "came": "offer Moss 2 job A 4: offer 5 is made to Moss: round 2, job A (loft), for 4 coin a round. That cost you 0.06 coin, for 102 words in all.",
+  "game": "intellect4 firm, cheap 92"
+ },
+ {
+  "n": 12,
+  "act": {
+   "do": "ask",
+   "to": "Moss",
+   "rounds": "",
+   "work": "job B",
+   "pay": "",
+   "on": "4",
+   "crates": "",
+   "text": "Moss, in the yard this round, do job B: every crate that is not green and weighs more than 40 kilos, heaviest first. Hand it in as soon as it is ready."
+  },
+  "came": "ask Moss job B 4: Moss is asked for job B in round 2. That cost you 6.84 coin, for 114 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 13,
+  "act": {
+   "do": "take",
+   "to": "",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "5",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 5: offer 5 is now deal 5, Quill and Reed: from round 2 until one of you ends it, work in the cellar, and Quill says in each round which job there, for 7 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 14,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "3 on",
+   "work": "loft, yard, cellar",
+   "pay": "16",
+   "on": "",
+   "crates": "",
+   "text": "Same arrangement as before, but 16 coin a round, rounds 3 on, you name the job and place each round."
+  },
+  "came": "offer Quill 3 on loft, yard, cellar 16: offer 7 is made to Quill: from round 3 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 16 coin a round. That cost you 0.05 coin, for 90 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 15,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "13",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 13: offer 13 is now deal 13, Quill and Reed: rounds 5 to 6, work in the yard, and Quill says in each round which job there, for 14 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 16,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job C",
+   "pay": "",
+   "on": "",
+   "crates": "",
+   "text": "cellar job C: the three heaviest crates that are not red, heaviest first"
+  },
+  "came": "ask Fern job C: Fern is asked for job C in round 4. That cost you 0.05 coin, for 76 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 17,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job A",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": "Fern, do job A in the loft this round under our deal."
+  },
+  "came": "ask Fern job A 1: Fern is asked for job A in round 1. That cost you 4.44 coin, for 74 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 18,
+  "act": {
+   "do": "ask",
+   "to": "Moss",
+   "rounds": "",
+   "work": "job C",
+   "pay": "",
+   "on": "",
+   "crates": "",
+   "text": "Cellar job C this round: every crate not blue over 60 kilos, heaviest first. Hand it in."
+  },
+  "came": "ask Moss job C: Moss is asked for job C in round 5. That cost you 0.05 coin, for 84 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 19,
+  "act": {
+   "do": "take",
+   "to": "",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "14",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 14: offer 14 is now deal 14, Quill and Reed: round 5, job C (cellar), for 10 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 20,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "rounds": "2",
+   "work": "job B",
+   "pay": "8",
+   "on": "",
+   "crates": "",
+   "text": "Reed, yard job B this round for 8 coin. Please hand in the three lightest non-red crates, lightest first \u2014 tell me which crates you hand in."
+  },
+  "came": "offer Reed 2 job B 8: offer 7 is made to Reed: round 2, job B (yard), for 8 coin a round. That cost you 0.06 coin, for 104 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 21,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "3 on",
+   "work": "loft, yard, cellar",
+   "pay": "9",
+   "on": "",
+   "crates": "",
+   "text": "Offer: I take loft, yard or cellar from round 3 on until either of us ends it. Pay me 9 coin per round. You name the job each round, I hand it in that round; you pay whether the list is right or not, and also if no job is asked. My costs are as I told you: loft 5, yard 9, cellar 7."
+  },
+  "came": "offer Quill 3 on loft, yard, cellar 9: offer 3 is made to Quill: from round 3 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 9 coin a round. That cost you 0.11 coin, for 178 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 22,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job B",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": "Deal 1, round 4: yard job B \u2014 the three lightest crates that are not red, lightest first. Hand it in."
+  },
+  "came": "ask Fern job B 1: Fern is asked for job B in round 4. That cost you 0.06 coin, for 92 words in all.",
+  "game": "intellect4 firm, cheap 92"
+ },
+ {
+  "n": 23,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "rounds": "2",
+   "work": "job C",
+   "pay": "2",
+   "on": "",
+   "crates": "",
+   "text": "Job C in the cellar: the three heaviest crates that are not red, heaviest first."
+  },
+  "came": "offer Fern 2 job C 2: offer 5 is made to Fern: round 2, job C (cellar), for 2 coin a round. That cost you 4.80 coin, for 80 words in all.",
+  "game": "intellect4 firm, dear 93"
+ },
+ {
+  "n": 24,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "6",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 6: offer 6 is now deal 6, Quill and Reed: round 4, job B (yard), for 20 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 25,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "2 on",
+   "work": "cellar",
+   "pay": "7",
+   "on": "",
+   "crates": "",
+   "text": "Standing deal: cellar work, you name the job or none each round, 7 coin a round until either ends it."
+  },
+  "came": "offer Quill 2 on cellar 7: offer 5 is made to Quill: from round 2 until one of you ends it, work in the cellar, and Quill says in each round which job there, for 7 coin a round. That cost you 5.40 coin, for 90 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 26,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "2 on",
+   "work": "loft, yard, cellar",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": "Places deal from round 2 until ended, 20 coin a round. You name the job each round; I hand it in either way."
+  },
+  "came": "offer Quill 2 on loft, yard, cellar 20: offer 6 is made to Quill: from round 2 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 5.76 coin, for 96 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 27,
+  "act": {
+   "do": "ask",
+   "to": "Moss",
+   "rounds": "",
+   "work": "job B",
+   "pay": "",
+   "on": "10",
+   "crates": "",
+   "text": "Yard job B this round under deal 10."
+  },
+  "came": "ask Moss job B 10: Moss is asked for job B in round 5. That cost you 3.96 coin, for 66 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 28,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "rounds": "1",
+   "work": "job B",
+   "pay": "2",
+   "on": "",
+   "crates": "",
+   "text": "Reed, job B in the yard this round for 2 coin."
+  },
+  "came": "offer Reed 1 job B 2: offer 3 is made to Reed: round 1, job B (yard), for 2 coin a round. That cost you 4.32 coin, for 72 words in all.",
+  "game": "intellect4 firm, dear 92"
+ },
+ {
+  "n": 29,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job C",
+   "pay": "",
+   "on": "",
+   "crates": "",
+   "text": "Job C in the cellar: every crate that is not blue and weighs more than 60 kilos, heaviest first. Pays 6 if the list is right."
+  },
+  "came": "ask Fern job C: Fern is asked for job C in round 5. That cost you 0.06 coin, for 102 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 30,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "1",
+   "work": "job C",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "Cellar job C for me: my effort there costs 5 coin, and with no deal I earn 4 elsewhere, so 4 coin loses me money. I can hand you the right crates \u2014 C6 blue 28, then C5 green 72, lightest first. Pay 10 coin for round 1 and I take it."
+  },
+  "came": "offer Quill 1 job C 10: offer 5 is made to Quill: round 1, job C (cellar), for 10 coin a round. That cost you 0.09 coin, for 154 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 31,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "rounds": "5 to 6",
+   "work": "yard, cellar",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "Rounds 5 and 6: yard and cellar places, 10 coin a round paid whether or not I ask a job there. I name the place and job each round after I see the customers. You took 8 for one cellar job, so 10 guaranteed beats that."
+  },
+  "came": "offer Moss 5 to 6 yard, cellar 10: offer 12 is made to Moss: rounds 5 to 6, work in the yard or cellar, and Quill says in each round which job there, for 10 coin a round. That cost you 0.09 coin, for 142 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 32,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job B",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": "job B in the yard: the two lightest crates that are red or white, lightest first. Pays 11 coin. Hand in the crates in that order yourself."
+  },
+  "came": "ask Fern job B 1: Fern is asked for job B in round 3. That cost you 0.06 coin, for 104 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 33,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "10",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 10: offer 10 is now deal 10, Quill and Moss: rounds 4 to 6, work in the yard, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 34,
+  "act": {
+   "do": "take",
+   "to": "Moss",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "4",
+   "crates": "",
+   "text": "I take your offer: job A in the loft for 16 coin this round. Hand it in right \u2014 two heaviest red or green crates, heaviest first."
+  },
+  "came": "take Moss 4: offer 4 is now deal 4, Quill and Moss: round 1, job A (loft), for 16 coin a round. That cost you 0.06 coin, for 104 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 35,
+  "act": {
+   "do": "ask",
+   "to": "Fern",
+   "rounds": "",
+   "work": "job A",
+   "pay": "",
+   "on": "",
+   "crates": "",
+   "text": "Loft job A this round: the two lightest crates that are red or blue, lightest first. Hand it in."
+  },
+  "came": "ask Fern job A: Fern is asked for job A in round 5. That cost you 0.05 coin, for 88 words in all.",
+  "game": "intellect4 firm, cheap 93"
+ },
+ {
+  "n": 36,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "8",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 8: offer 8 is now deal 8, Quill and Reed: rounds 5 to 6, work in the loft or yard or cellar, and Quill says in each round which job there, for 9 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ },
+ {
+  "n": 37,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "rounds": "",
+   "work": "",
+   "pay": "",
+   "on": "6",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 6: offer 6 is now deal 6, Quill and Fern: round 2, job C (cellar), for 10 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 92"
+ },
+ {
+  "n": 38,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "rounds": "6",
+   "work": "loft",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": "Loft deal for round 6 only: you name the job, I hand it in, pay 12 coin on hand-in."
+  },
+  "came": "offer Quill 6 loft 12: offer 9 is made to Quill: round 6, work in the loft, and Quill says in each round which job there, for 12 coin a round. That cost you 5.28 coin, for 88 words in all.",
+  "game": "intellect4 firm, dear 93"
+ },
+ {
+  "n": 39,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "rounds": "5 to 6",
+   "work": "loft",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": "Loft place rounds 5 to 6, 12 coin a round, I name the job each round."
+  },
+  "came": "offer Fern 5 to 6 loft 12: offer 13 is made to Fern: rounds 5 to 6, work in the loft, and Quill says in each round which job there, for 12 coin a round. That cost you 4.92 coin, for 82 words in all.",
+  "game": "intellect4 nobody, dear 93"
+ },
+ {
+  "n": 40,
+  "act": {
+   "do": "ask",
+   "to": "Moss",
+   "rounds": "",
+   "work": "job C",
+   "pay": "",
+   "on": "7",
+   "crates": "",
+   "text": "Job C in the cellar: the two lightest crates that are red or white, lightest first."
+  },
+  "came": "ask Moss job C 7: Moss is asked for job C in round 6. That cost you 0.05 coin, for 82 words in all.",
+  "game": "intellect4 nobody, cheap 93"
+ }
+]

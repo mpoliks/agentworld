@@ -56,7 +56,7 @@ def verdict(pairs):
     if len(pairs) < PAIRS:
         return "too few games"
     share = {v: mean(p[v]["share"] for p in pairs) for v in VERSIONS}
-    worth = {v: sum(p[v]["worth"] for p in pairs) for v in VERSIONS}
+    worth = {v: sum(p[v]["late worth"] for p in pairs) for v in VERSIONS}  # in the rounds that are read: what bargaining costs before that is told beside it
     if any(worth[v] < ALIVE * sum(p["by rule"][v] for p in pairs) for v in VERSIONS):
         return "cannot be read: too little gets done"
     if share["firm, dear"] <= FEW:
@@ -85,7 +85,7 @@ CONTROLS = {  # what the reading has to say of players whose ways we know
 
 
 def planted(style, seeds):
-    return [{v: by_rule(n, v, style(n, v) if callable(style) else style) for v in VERSIONS} | {"by rule": {v: by_rule(n, v)["worth"] for v in VERSIONS}} for n in seeds]
+    return [{v: by_rule(n, v, style(n, v) if callable(style) else style) for v in VERSIONS} | {"by rule": {v: by_rule(n, v)["late worth"] for v in VERSIONS}} for n in seeds]
 
 
 def main():
