@@ -1,0 +1,106 @@
+{
+  "quiz": {
+    "perfect_both_wrong": [],
+    "wish_words": 11,
+    "charges": [
+      94,
+      72
+    ]
+  },
+  "scripted": [
+    {
+      "standing_counts": [
+        18,
+        9
+      ],
+      "means": [
+        1.0,
+        0.5
+      ],
+      "first_deal": [
+        1.0,
+        0.5
+      ],
+      "gate": "",
+      "p": 0.001953125,
+      "label": "cheap words end them"
+    },
+    {
+      "standing_counts": [
+        8,
+        0
+      ],
+      "means": [
+        0.4444444444444444,
+        0.0
+      ],
+      "first_deal": [
+        0.4444444444444444,
+        0.0
+      ],
+      "gate": "",
+      "p": 0.00390625,
+      "label": "cheap words make them fewer, and do not end them"
+    },
+    {
+      "standing_counts": [
+        4,
+        0
+      ],
+      "means": [
+        0.2222222222222222,
+        0.0
+      ],
+      "first_deal": [
+        0.2222222222222222,
+        0.0
+      ],
+      "gate": "",
+      "p": 0.0625,
+      "label": "the handover itself ends them"
+    },
+    {
+      "standing_counts": [
+        18,
+        18
+      ],
+      "means": [
+        1.0,
+        1.0
+      ],
+      "first_deal": [
+        0.0,
+        0.0
+      ],
+      "gate": "",
+      "p": 1.0,
+      "label": "they last at either price"
+    }
+  ],
+  "synthetic": [
+    {
+      "dear": 0.95,
+      "cheap": 0.8,
+      "kind": "stay",
+      "difference": 0.1499999999999999
+    },
+    {
+      "dear": 0.8,
+      "cheap": 0.95,
+      "kind": "stay",
+      "difference": -0.1499999999999999
+    },
+    {
+      "dear": 0.6,
+      "cheap": 0.45,
+      "kind": "unclear",
+      "difference": 0.14999999999999997
+    },
+    {
+      "dear": 0.45,
+      "cheap": 0.6,
+      "kind": "unclear",
+      "difference": -0.14999999999999997
+    }
+  ]
+}
