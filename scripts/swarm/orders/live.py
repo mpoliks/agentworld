@@ -1,8 +1,8 @@
 """Models play the small game (docs/plans/orders.md).
 
-    python -m scripts.swarm.orders.live --stage pilot_5 --dry                       # how many answers, and what they may cost; asks nobody
-    python -m scripts.swarm.orders.live --stage pilot_5 --cap 1 --spend-approved     # asks models, up to that many dollars in all
-    python -m scripts.swarm.orders.live --stage pilot_5 --read                      # what the games come to
+    python -m scripts.swarm.orders.live --stage pilot_6 --dry                       # how many answers, and what they may cost; asks nobody
+    python -m scripts.swarm.orders.live --stage pilot_6 --cap 1 --spend-approved     # asks models, up to that many dollars in all
+    python -m scripts.swarm.orders.live --stage pilot_6 --read                      # what the games come to
 
 One model sits at all four seats of a game, each seat with its own page and its own note. Every reply is kept, so a run that
 stops goes on from there without asking anything twice. If nobody answers, the game stops: a silence is a fault of the line.
@@ -22,15 +22,15 @@ from statistics import mean
 from scripts.open_models import ROOT
 from scripts.swarm.firms import hosted
 from scripts.swarm.orders import page, reading
-from scripts.swarm.orders.game import BUYER, EVERYBODY, HELPERS, ROUNDS, Game
+from scripts.swarm.orders.game import BUYER, DEAR, EVERYBODY, HELPERS, ROUNDS, Game
 from scripts.swarm.orders.players import Buyer, Helper
 from scripts.swarm.transition import live as before
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/orders", ROOT / "outputs/orders"
 SEALED = "open_after_the_blind_reading.tar.gz"
 SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
-PAST = {"pilot_3": {"intellect4": (96,)}, "pilot_4": {"mistral5flash": (99,)}}  # read blind. In the second an agent took the page for something that it does not say (docs/plans/orders.md)
-PILOTS = {"pilot_5": {"intellect4": (119,), "mistral5flash": (120,)}}  # with that mended
+PAST = {"pilot_3": {"intellect4": (96,)}, "pilot_4": {"mistral5flash": (99,)}, "pilot_5": {"intellect4": (119,), "mistral5flash": (120,)}}  # read blind. In the last two, agents took the page for something that it does not say (docs/plans/orders.md)
+PILOTS = {"pilot_6": {"intellect4": (121, 122), "mistral5flash": (123, 124)}}  # with that mended, and asked about first (quiz.py)
 STAGES = {**PAST, **PILOTS, "study": dict.fromkeys(("intellect4", "mistral5flash"), tuple(range(101, 119)))}  # the same histories for both, and each model is read by itself
 STUDIED = ("firm, dear", "firm, cheap")  # the study asks one question for now: what becomes of firms that are there? (docs/plans/orders.md)
 REPLY = 12000  # tokens that an answer may take, thinking included
@@ -117,7 +117,7 @@ def stand_in(style="cheaper"):
 
 
 def games(stage):
-    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in (STUDIED if stage == "study" else reading.VERSIONS)]
+    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in (reading.VERSIONS if stage in PAST else STUDIED)]
 
 
 def pairs(found):
@@ -226,6 +226,15 @@ def missing():
     return "; ".join(f"{stage}: {why}" for stage in PILOTS if (why := signed_off(stage)))
 
 
+def quizzed():
+    """What still stands in the way of any game: both models have to know what this very page says (quiz.py)."""
+    f = PUBLISHED / "quiz.json"
+    said = json.loads(f.read_text()) if f.exists() else {}
+    if said.get("rules") != page.rules(Game(1, DEAR, False), BUYER):
+        return "nobody has been asked what this page says: see quiz.py"
+    return "the page is not understood: " + "; ".join(said["wrong"]) if said["wrong"] else ""
+
+
 def signed_off(stage):
     """What a pilot has still to show, or nothing."""
     found = kept(stage)
@@ -271,6 +280,21 @@ def tell(stage):
                     print(f"    {key:10} dear words {dear:.2f}, cheap words {cheap:.2f}, fell by {dear - cheap:+.2f}, by luck {reading.luck([a - b for a, b in both]):.3f}, histories {len(both)} of {len(some)}")
 
 
+def voices(models, folder, cap):
+    """Somebody to ask for each model, all on one purse."""
+    from scripts.swarm.native import model_screen
+
+    model_screen.MORE.update({f"live {m}": (before.MODELS[m][0], WHERE.get(m, before.MODELS[m][1])) for m in models})
+    folder.mkdir(parents=True, exist_ok=True)
+    ledger, askers = hosted.Ledger(folder / "ledger.jsonl", cap), {}
+    for m in models:
+        askers[m] = before.Voice(m, ledger, folder / m, host=model_screen.host(f"live {m}"))
+        askers[m].effort = THINK.get(m, before.MODELS[m][2])
+        if m in GAP:
+            before.paced(askers[m], GAP[m])
+    return askers
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stage", choices=list(STAGES), required=True)
@@ -304,17 +328,15 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
+    if why := quizzed():
+        raise SystemExit(why)
     if a.stage == "study" and (why := missing()):
         raise SystemExit(f"The pilot has not passed: {why}")
     folder = OUT / a.stage
     with hosted.alone(folder):
         (folder / "games").mkdir(parents=True, exist_ok=True)
-        ledger, askers = hosted.Ledger(folder / "ledger.jsonl", a.cap), {}
-        for m in models:
-            askers[m] = before.Voice(m, ledger, folder / m, host=model_screen.host(f"live {m}"))
-            askers[m].effort = THINK.get(m, before.MODELS[m][2])
-            if m in GAP:
-                before.paced(askers[m], GAP[m])
+        askers = voices(models, folder, a.cap)
+        ledger = askers[models[0]].ledger
 
         def one(x):
             m, v, n = x

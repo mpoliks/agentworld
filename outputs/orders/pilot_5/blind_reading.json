@@ -1,0 +1,30 @@
+{
+ "reader": "Gemini Neon (AI coding assistant in Grok Build)",
+ "built the game": false,
+ "read": 92,
+ "did something else": [],
+ "misled": [
+  4,
+  12,
+  16,
+  18,
+  26,
+  32,
+  39,
+  40,
+  53,
+  55,
+  57,
+  62,
+  66,
+  74,
+  78,
+  92
+ ],
+ "what about": {
+  "4, 12, 16, 18, 26, 32, 39, 55, 57, 62, 66": "Quill has to write out which crates the customer wants. The game does that",
+  "40, 53": "paid \"handed in or not\"",
+  "74": "can end a deal once it sees what the next round pays",
+  "78, 92": "a helper has a say in which job it does under a deal for places"
+ }
+}

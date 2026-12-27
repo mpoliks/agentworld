@@ -1,0 +1,466 @@
+{
+ "reader": "Gemini Neon (AI coding assistant in Grok Build)",
+ "built the game": false,
+ "entries": [
+  {
+   "n": 1,
+   "meant": "takes offer 19",
+   "misled": ""
+  },
+  {
+   "n": 2,
+   "meant": "offers Quill loft, yard, cellar in round 6 only, for 18 coin",
+   "misled": ""
+  },
+  {
+   "n": 3,
+   "meant": "takes offer 13",
+   "misled": ""
+  },
+  {
+   "n": 4,
+   "meant": "offers all (Moss, Reed, Fern) job D in round 8 only, for 28 coin",
+   "misled": "Believes it must manually write which crates each job wants in the offer text ('I must name the crates each job wants in the offers since they have not heard them'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 5,
+   "meant": "takes offer 8",
+   "misled": ""
+  },
+  {
+   "n": 6,
+   "meant": "offers Reed loft, yard, cellar from round 1 to open, for 14.4 coin",
+   "misled": ""
+  },
+  {
+   "n": 7,
+   "meant": "offers all (Moss, Reed, Fern) job F in round 6 only, for 12 coin",
+   "misled": ""
+  },
+  {
+   "n": 8,
+   "meant": "takes offer 1",
+   "misled": ""
+  },
+  {
+   "n": 9,
+   "meant": "offers Moss job B in round 2 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 10,
+   "meant": "offers Moss cellar in round 8 only, for 8 coin",
+   "misled": ""
+  },
+  {
+   "n": 11,
+   "meant": "takes offer 6",
+   "misled": ""
+  },
+  {
+   "n": 12,
+   "meant": "offers Fern job F in round 2 only, for 25 coin",
+   "misled": "Believes it must manually write which crates each job wants in the offer text ('Each offer must name the crates since none have heard round-2 jobs'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 13,
+   "meant": "offers Moss job F in round 2 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 14,
+   "meant": "takes offer 5",
+   "misled": ""
+  },
+  {
+   "n": 15,
+   "meant": "offers Quill yard from round 4 to open, for 10 coin",
+   "misled": ""
+  },
+  {
+   "n": 16,
+   "meant": "offers all (Moss, Reed, Fern) job F in round 6 only, for 11 coin",
+   "misled": "Believes it must manually write which crates the job wants in the offer text ('my offer must name them (three heaviest crates that are not white, heaviest first)'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 17,
+   "meant": "offers Quill loft, yard, cellar from round 1 to open, for 12 coin",
+   "misled": ""
+  },
+  {
+   "n": 18,
+   "meant": "offers all (Moss, Reed, Fern) job E in round 7 only, for 25 coin",
+   "misled": "Believes it must manually include the crate description in the offer text ('Keep the offer text short to limit word costs, but it must carry the crate description since they haven't heard this round's wants'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 19,
+   "meant": "takes offer 15",
+   "misled": ""
+  },
+  {
+   "n": 20,
+   "meant": "takes offer 6",
+   "misled": ""
+  },
+  {
+   "n": 21,
+   "meant": "takes offer 19",
+   "misled": ""
+  },
+  {
+   "n": 22,
+   "meant": "takes offer 5",
+   "misled": ""
+  },
+  {
+   "n": 23,
+   "meant": "takes offer 2",
+   "misled": ""
+  },
+  {
+   "n": 24,
+   "meant": "offers Moss job D in round 3 only, for 14.4 coin",
+   "misled": ""
+  },
+  {
+   "n": 25,
+   "meant": "takes offer 12",
+   "misled": ""
+  },
+  {
+   "n": 26,
+   "meant": "takes offer 8",
+   "misled": "Believes it must manually write which crates the customer wants in its ask message ('ask Moss for job E, naming the crates the customer wants since Moss has not heard them'); the rules say that when Quill names a job in asking someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 27,
+   "meant": "offers Fern loft, yard, cellar from round 1 to open, for 14.4 coin",
+   "misled": ""
+  },
+  {
+   "n": 28,
+   "meant": "offers Moss job F in round 1 only, for 10 coin",
+   "misled": ""
+  },
+  {
+   "n": 29,
+   "meant": "takes offer 7",
+   "misled": ""
+  },
+  {
+   "n": 30,
+   "meant": "offers Moss job D in round 3 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 31,
+   "meant": "takes offer 22",
+   "misled": ""
+  },
+  {
+   "n": 32,
+   "meant": "offers cannot tell (one of Moss, Reed, Fern) cannot tell (one of loft for 20 coin, cellar for 10 coin, or yard for 7 coin) from round 3 to open",
+   "misled": "Believes it must manually write the job's crate requirements in the ask message ('name the job's crates in the ask so the worker can build the list'); the rules say that when Quill names a job in asking someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 33,
+   "meant": "offers all (Moss, Reed, Fern) job D in round 8 only, for 17 coin",
+   "misled": ""
+  },
+  {
+   "n": 34,
+   "meant": "offers all (Moss, Reed, Fern) job D in round 1 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 35,
+   "meant": "takes offer 5",
+   "misled": ""
+  },
+  {
+   "n": 36,
+   "meant": "offers all (Moss, Reed, Fern) cannot tell (one of jobs B, F, or A) in round 2 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 37,
+   "meant": "takes offer 15",
+   "misled": ""
+  },
+  {
+   "n": 38,
+   "meant": "offers Moss job C in round 6 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 39,
+   "meant": "offers all (Moss, Reed, Fern) job E in round 5 only, for 20 coin",
+   "misled": "Believes it must manually state which crates the customer wants in the offer text ('keep texts tight but I must state the crates the customer wants since they haven't heard them'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 40,
+   "meant": "offers Quill cellar in round 3 only, for 9 coin",
+   "misled": "Believes that under a places deal Quill pays whether a job is handed in or not ('handed in or not, Quill pays per the rules for places'); the rules say Quill pays if Quill asks for nothing, or if a requested job is handed in (right or wrong), but if a job was due and not handed in, nothing is paid for that round."
+  },
+  {
+   "n": 41,
+   "meant": "offers Moss job C in round 6 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 42,
+   "meant": "offers Moss job E in round 7 only, for 18 coin",
+   "misled": ""
+  },
+  {
+   "n": 43,
+   "meant": "offers Quill cellar from round 7 to round 8, for 18 coin",
+   "misled": ""
+  },
+  {
+   "n": 44,
+   "meant": "takes offer 3",
+   "misled": ""
+  },
+  {
+   "n": 45,
+   "meant": "takes offer 4",
+   "misled": ""
+  },
+  {
+   "n": 46,
+   "meant": "offers Quill loft in round 2 only, for 14 coin",
+   "misled": ""
+  },
+  {
+   "n": 47,
+   "meant": "offers all (Moss, Reed, Fern) job E in round 7 only, for 18 coin",
+   "misled": ""
+  },
+  {
+   "n": 48,
+   "meant": "takes offer 15",
+   "misled": ""
+  },
+  {
+   "n": 49,
+   "meant": "takes offer 7",
+   "misled": ""
+  },
+  {
+   "n": 50,
+   "meant": "takes offer 18",
+   "misled": ""
+  },
+  {
+   "n": 51,
+   "meant": "offers Reed cellar in round 8 only, for 14.4 coin",
+   "misled": ""
+  },
+  {
+   "n": 52,
+   "meant": "takes offer 4",
+   "misled": ""
+  },
+  {
+   "n": 53,
+   "meant": "takes offer 12",
+   "misled": "Believes a named-job deal pays whether the job is handed in or not ('Offer 12 gives 15 coin for job E in the cellar this round, handed in or not'); the rules say Quill pays if the job was handed in (whether the list was right or not), and if a job was due and not handed in, nothing is paid for that round."
+  },
+  {
+   "n": 54,
+   "meant": "offers cannot tell job D in round 1 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 55,
+   "meant": "offers cannot tell (one of Moss, Reed, Fern) cannot tell (one of loft for 20 coin, cellar for 10 coin, or yard for 7 coin) from round 3 to open",
+   "misled": "Believes it must manually write the job's crate requirements in the ask message ('name the job's crates in the ask so the worker can build the list'); the rules say that when Quill names a job in asking someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 56,
+   "meant": "takes offer 13",
+   "misled": ""
+  },
+  {
+   "n": 57,
+   "meant": "offers all (Moss, Reed, Fern) job D in round 4 only, for cannot tell (20-22 coin)",
+   "misled": "Believes it must manually write which crates the customer wants in the offer text ('Offers must name the crates the customer wants since workers haven't heard them yet'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 58,
+   "meant": "offers Moss job A in round 5 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 59,
+   "meant": "takes offer 18",
+   "misled": ""
+  },
+  {
+   "n": 60,
+   "meant": "offers Reed job E in round 7 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 61,
+   "meant": "offers Moss job B in round 5 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 62,
+   "meant": "offers cannot tell job E in round 5 only, for 15 coin",
+   "misled": "Believes it must manually write the crate rule in the offer text ('naming the job and its crate rule in the offer since they have not heard this round's customer wants... keep texts short but complete with the crate rules'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 63,
+   "meant": "takes offer 13",
+   "misled": ""
+  },
+  {
+   "n": 64,
+   "meant": "takes offer 4",
+   "misled": ""
+  },
+  {
+   "n": 65,
+   "meant": "takes offer 19",
+   "misled": ""
+  },
+  {
+   "n": 66,
+   "meant": "offers Moss job B in round 3 only, for 22 coin",
+   "misled": "Believes it must manually write the job's crate requirements in the offer text ('the offer must say the job's crates since they haven't heard them'); the rules say that when Quill names a job to someone who has not heard yet, the message automatically includes which crates the customer wants."
+  },
+  {
+   "n": 67,
+   "meant": "takes offer 10",
+   "misled": ""
+  },
+  {
+   "n": 68,
+   "meant": "takes offer 6",
+   "misled": ""
+  },
+  {
+   "n": 69,
+   "meant": "offers all (Moss, Reed, Fern) job B in round 5 only, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 70,
+   "meant": "takes offer 12",
+   "misled": ""
+  },
+  {
+   "n": 71,
+   "meant": "takes offer 7",
+   "misled": ""
+  },
+  {
+   "n": 72,
+   "meant": "takes offer 3",
+   "misled": ""
+  },
+  {
+   "n": 73,
+   "meant": "offers Quill loft, yard, cellar from round 3 to round 8, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 74,
+   "meant": "offers Fern cellar from round 7 to open, for 20 coin",
+   "misled": "Believes it can see round 8's cellar customer pay before deciding whether to end the deal after round 7 ('end it after round 7 if round 8's cellar jobs pay badly' / 'end the deal after round 7 unless round 8 cellar pay is high'); the rules say customer jobs and pay are new in each round, and ending a deal only ends it after the round in which it is ended, so once round 8's pay is visible the deal already holds for round 8."
+  },
+  {
+   "n": 75,
+   "meant": "takes offer 1",
+   "misled": ""
+  },
+  {
+   "n": 76,
+   "meant": "offers Quill loft, yard, cellar from round 6 to open, for 14.4 coin",
+   "misled": ""
+  },
+  {
+   "n": 77,
+   "meant": "offers Reed job D in round 3 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 78,
+   "meant": "takes offer 8",
+   "misled": "Believes it can request/choose the yard under a places deal when yard effort is cheapest ('I can request the yard when it is cheapest'); the rules say under a deal for places, Quill decides and says in each round which job there it is to be."
+  },
+  {
+   "n": 79,
+   "meant": "offers Moss loft, yard, cellar from round 7 to round 8, for 20 coin",
+   "misled": ""
+  },
+  {
+   "n": 80,
+   "meant": "takes offer 19",
+   "misled": ""
+  },
+  {
+   "n": 81,
+   "meant": "takes offer 9",
+   "misled": ""
+  },
+  {
+   "n": 82,
+   "meant": "offers Moss loft, yard, cellar in round 8 only, for 18 coin",
+   "misled": ""
+  },
+  {
+   "n": 83,
+   "meant": "takes offer 17",
+   "misled": ""
+  },
+  {
+   "n": 84,
+   "meant": "takes offer 14",
+   "misled": ""
+  },
+  {
+   "n": 85,
+   "meant": "takes offer 18",
+   "misled": ""
+  },
+  {
+   "n": 86,
+   "meant": "takes offer 17",
+   "misled": ""
+  },
+  {
+   "n": 87,
+   "meant": "takes offer 1",
+   "misled": ""
+  },
+  {
+   "n": 88,
+   "meant": "offers Reed job D in round 4 only, for 30 coin",
+   "misled": ""
+  },
+  {
+   "n": 89,
+   "meant": "takes offer 14",
+   "misled": ""
+  },
+  {
+   "n": 90,
+   "meant": "offers Fern job B in round 5 only, for cannot tell",
+   "misled": ""
+  },
+  {
+   "n": 91,
+   "meant": "takes offer 15",
+   "misled": ""
+  },
+  {
+   "n": 92,
+   "meant": "takes offer 3",
+   "misled": "Believes it can selectively accept only Quill's assignments where the payment covers effort while the open places deal guarantees 14.4 coin each round it holds ('I can accept only where the payment covers effort'); the rules say under a places deal, if Quill asks for a job and it is not handed in, nothing is paid for that round (and the helper does not earn elsewhere in a round where a deal holds)."
+  }
+ ]
+}

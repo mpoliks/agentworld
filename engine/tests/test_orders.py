@@ -585,4 +585,4 @@ def test_the_games_that_would_be_played():
     assert [len(live.games(p)) for p in live.PILOTS] == [8] and len(live.games("study")) == 72 and {v for _, v, _ in live.games("study")} == set(live.STUDIED) == {"firm, dear", "firm, cheap"}
     (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on six times, and each kind of work comes first in nine
     assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 6) and sum(n // 3 % 2 for n in seeds) == 9
-    assert not set(seeds) & {*range(92, 100), 119, 120}
+    assert not set(seeds) & {*range(92, 100), *range(119, 125)} and {v for _, v, _ in live.games("pilot_6")} == set(live.STUDIED)

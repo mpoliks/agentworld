@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: it waits for somebody from outside to read the deals of that pilot blind. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and from now on models are asked what the page says before they play. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -112,9 +112,11 @@ All shares and differences are always shown, whatever the answer.
 
 So "cannot tell" would not mean that there is no effect.
 
-## A new pilot first
+## A quiz and a pilot first
 
-INTELLECT-4 plays history 119 and Mistral 5 Flash history 120, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
+**First a quiz.** [`quiz.py`](../../scripts/swarm/orders/quiz.py) gives both models the rules and twelve sentences, each true or false, five times at Quill's seat and five at a helper's. [Every right answer is played out in the game](../../engine/tests/test_orders_quiz.py), so it is not a matter of what we think that the page says. Each model has to get each sentence right in at least 9 of 10. Both also answer with the page of the fifth pilot: if that one does not mislead INTELLECT-4 in the quiz as it did in the game, the quiz is no use. The program plays no game before the page has passed.
+
+**Then a pilot.** INTELLECT-4 plays histories 121 and 122, and Mistral 5 Flash 123 and 124, none used before or after, in the two versions of the study: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
 
 - less gets done than the two limits above, in the versions that the study plays;
 - more than 5% of the answers cannot be read;
@@ -123,17 +125,34 @@ or if in more than 5% of the deals an agent did something other than it meant, o
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
 
+## What the second blind reading showed
+
+Another reader, who had seen neither the code nor the plans, went through [the 92 entries of the fifth pilot](../../outputs/orders/pilot_5/reader.json) with the rules beside them, and was asked for each whether the agent had a rule wrong.
+
+**Again no agent did something other than it meant.** That makes 204 entries in three pilots without one.
+
+**But in 16 of the 92 an agent had a rule wrong.** That is 17%, and the limit is 5%. So this pilot does not count as passed.
+
+| Entries | What it thought | Whose fault, and what is done |
+|---|---|---|
+| 11, all INTELLECT-4 | Quill has to write out which crates the customer wants | Ours. The page said "the message says that too", which can be taken for an order. It now says that the game adds it, and that writing it as well costs twice. The list of jobs says so again |
+| 2 | Pay is due "handed in or not" | Partly ours: two sentences that belong together stood apart. They are one now |
+| 1 | Quill can end a deal once it sees what the next round pays | The page did not say when news comes. It does now, and that the round in which a deal is ended is still paid |
+| 2 | A helper has a say in which job it does under a deal for places | The page now says that Quill chooses |
+
+**The first of these would have tilted the study.** In the third and the fifth pilot INTELLECT-4 wrote out the crates in 113 of its 123 messages that named a job, some 20 to 25 words each time, and paid for them twice. Mistral 5 Flash did so in none of its 111. So one model would have played with dearer words than the other. It was there in the third pilot already, and that one passed, because its reader had not been asked to look for it.
+
+**Why this took five pilots.** The rules are a page and a half that nobody can ask about, written by whoever built the game. Each pilot tested all of them at once, by watching for a thought that gives a mistake away. That finds one sentence at a time, and late. Asking is quicker, and that is what the quiz does.
+
 ## What changed after the fifth pilot
 
 **The study plays one half of what was planned:** the 72 games that begin with a helper on hand. They hold the question that matters most here: firms are there, words become cheap, what becomes of them? Whether firms form where there are none waits until the first answer is known.
 
 **This was decided after INTELLECT-4 had missed a limit in the half that is left out.** In the half that is played, it reached 79% in rounds 5 to 8 and 93% in the whole game, and Mistral 5 Flash 95% and 94%. So by what the study plays now, both pass. The limits themselves have not been moved, and nobody had looked at the shares. What it costs is an answer to the second question. The study will not show either that INTELLECT-4 trades badly when words are dear and nobody is on hand; [the pilot](#what-the-fifth-pilot-showed) does.
 
-The blind reading covers all eight games of the pilot, as the page is the same in all of them.
-
 ## What the fifth pilot showed
 
-Both models, with the mended page, on 27 December. All 366 answers could be read, and every job handed in was right, 67 of 67. Worth of finished work, beside the thriftiest player by rule:
+Both models, with the page as mended after the fourth, on 27 December. All 366 answers could be read, and every job handed in was right, 67 of 67. Worth of finished work, beside the thriftiest player by rule:
 
 | | Whole game | Rounds 5 to 8 |
 |---|---|---|

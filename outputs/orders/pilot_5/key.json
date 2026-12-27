@@ -1,0 +1,1474 @@
+[
+ {
+  "n": 1,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "19",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 19: offer 19 is now deal 19, Quill and Reed: round 7, job E (cellar), for 20 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 2,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "6",
+   "last": "6",
+   "work": "loft, yard, cellar",
+   "pay": "18",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Quill 6 6 loft, yard, cellar 18: offer 14 is made to Quill: round 6, work in the loft or yard or cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 3,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "13",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 13: offer 13 is now deal 13, Quill and Fern: round 5, job B (loft), for 20 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 4,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "8",
+   "last": "8",
+   "work": "job D",
+   "pay": "28",
+   "on": "",
+   "crates": "",
+   "text": "yard job D this round: every crate that is not blue and weighs more than 35 kilos, heaviest first. 28 coin a round if handed in."
+  },
+  "came": "offer all 8 8 job D 28: offer 19 is made to Moss and Reed and Fern: round 8, job D (yard), for 28 coin a round. That cost you 0.16 coin, for 260 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 5,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "8",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 8: offer 8 is now deal 8, Quill and Reed: from round 3 until one of you ends it, work in the yard, and Quill says in each round which job there, for 7 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 6,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "1",
+   "last": "open",
+   "work": "loft, yard, cellar",
+   "pay": "14.4",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Reed 1 open loft, yard, cellar 14.4: offer 2 is made to Reed: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 7,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "6",
+   "last": "6",
+   "work": "job F",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": "cellar job F this round for 12 coin: the three heaviest crates that are not white, heaviest first."
+  },
+  "came": "offer all 6 6 job F 12: offer 17 is made to Moss and Reed and Fern: round 6, job F (cellar), for 12 coin a round. That cost you 0.13 coin, for 212 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 8,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 1: offer 1 is now deal 1, Quill and Reed: round 1, job D (yard), for 30 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 9,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "2",
+   "last": "2",
+   "work": "job B",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 2 2 job B 20: offer 3 is made to Moss: round 2, job B (loft), for 20 coin a round. That cost you 4.68 coin, for 78 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 10,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "8",
+   "last": "8",
+   "work": "cellar",
+   "pay": "8",
+   "on": "",
+   "crates": "",
+   "text": "Cellar deal round 8 only, 8 coin a round; I name the job and its crates when I ask."
+  },
+  "came": "offer Moss 8 8 cellar 8: offer 13 is made to Moss: round 8, work in the cellar, and Quill says in each round which job there, for 8 coin a round. That cost you 5.28 coin, for 88 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 11,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "6",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 6: offer 6 is now deal 6, Quill and Moss: round 3, job D (yard), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 12,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "first": "2",
+   "last": "2",
+   "work": "job F",
+   "pay": "25",
+   "on": "",
+   "crates": "the two heaviest crates that are blue or red, heaviest first",
+   "text": "Job F in the cellar this round: the two heaviest crates that are blue or red, heaviest first. Pay 25 coin for the round, handed in or not."
+  },
+  "came": "offer Fern 2 2 job F 25 the two heaviest crates that are blue or red, heaviest first: offer 4 is made to Fern: round 2, job F (cellar), for 25 coin a round. That cost you 7.68 coin, for 128 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 13,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "2",
+   "last": "2",
+   "work": "job F",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": "cellar job F this round, 20 coin, round 2 only"
+  },
+  "came": "offer Moss 2 2 job F 20: offer 5 is made to Moss: round 2, job F (cellar), for 20 coin a round. That cost you 0.06 coin, for 92 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 14,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "5",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 5: offer 5 is now deal 5, Quill and Reed: round 2, work in the loft, and Quill says in each round which job there, for 14 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 15,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "4",
+   "last": "open",
+   "work": "yard",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "Yard work open from round 4, 10 coin a round, either of us can end it."
+  },
+  "came": "offer Quill 4 open yard 10: offer 6 is made to Quill: from round 4 until one of you ends it, work in the yard, and Quill says in each round which job there, for 10 coin a round. That cost you 4.92 coin, for 82 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 16,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "6",
+   "last": "6",
+   "work": "job F",
+   "pay": "11",
+   "on": "",
+   "crates": "",
+   "text": "Cellar job F this round: the three heaviest crates that are not white, heaviest first. One round only, 11 coin paid whether the list is right or not, handed in before the round ends."
+  },
+  "came": "offer all 6 6 job F 11: offer 15 is made to Moss and Reed and Fern: round 6, job F (cellar), for 11 coin a round. That cost you 0.17 coin, for 276 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 17,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "1",
+   "last": "open",
+   "work": "loft, yard, cellar",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": "places deal, all three places, every round, pay twelve"
+  },
+  "came": "offer Quill 1 open loft, yard, cellar 12: offer 3 is made to Quill: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 12 coin a round. That cost you 4.08 coin, for 68 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 18,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "7",
+   "last": "7",
+   "work": "job E",
+   "pay": "25",
+   "on": "",
+   "crates": "",
+   "text": "cellar job E this round: the three lightest crates that are not white, lightest first; pay 25 coin for the round"
+  },
+  "came": "offer all 7 7 job E 25: offer 18 is made to Moss and Reed and Fern: round 7, job E (cellar), for 25 coin a round. That cost you 0.13 coin, for 224 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 19,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "15",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 15: offer 15 is now deal 15, Quill and Moss: round 7, job E (cellar), for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 20,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "6",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 6: offer 6 is now deal 6, Quill and Moss: round 5, job B (loft), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 21,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "19",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 19: offer 19 is now deal 19, Quill and Reed: round 8, job D (yard), for 28 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 22,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "5",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 5: offer 5 is now deal 5, Quill and Moss: rounds 3 to 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 23,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "2",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 2: offer 2 is now deal 2, Quill and Reed: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 24,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "3",
+   "last": "3",
+   "work": "job D",
+   "pay": "14.4",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 3 3 job D 14.4: offer 4 is made to Moss: round 3, job D (yard), for 14.4 coin a round. That cost you 0.04 coin, for 72 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 25,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "12",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 12: offer 12 is now deal 12, Quill and Fern: round 5, job B (loft), for 20 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 26,
+  "act": {
+   "do": "take",
+   "to": "Moss",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "8",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Moss 8: offer 8 is now deal 8, Quill and Moss: round 3, work in the cellar, and Quill says in each round which job there, for 9 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 27,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "first": "1",
+   "last": "open",
+   "work": "loft, yard, cellar",
+   "pay": "14.4",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Fern 1 open loft, yard, cellar 14.4: offer 3 is made to Fern: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 28,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "1",
+   "last": "1",
+   "work": "job F",
+   "pay": "10",
+   "on": "",
+   "crates": "",
+   "text": "cellar job F this round, heaviest non-red crates heaviest first"
+  },
+  "came": "offer Moss 1 1 job F 10: offer 1 is made to Moss: round 1, job F (cellar), for 10 coin a round. That cost you 0.05 coin, for 90 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 29,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "7",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 7: offer 7 is now deal 7, Quill and Moss: round 6, job C (yard), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 30,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "3",
+   "last": "3",
+   "work": "job D",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 3 3 job D 20: offer 6 is made to Moss: round 3, job D (yard), for 20 coin a round. That cost you 4.32 coin, for 72 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 31,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "22",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 22: offer 22 is now deal 22, Quill and Reed: round 8, work in the cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 32,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "3",
+   "last": "open",
+   "work": "yard",
+   "pay": "7",
+   "on": "",
+   "crates": "",
+   "text": "Yard deal: each round I say which yard job it is; you hand it in; pay 7 coin per round handed in."
+  },
+  "came": "offer Reed 3 open yard 7: offer 8 is made to Reed: from round 3 until one of you ends it, work in the yard, and Quill says in each round which job there, for 7 coin a round. That cost you 5.64 coin, for 94 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 33,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "8",
+   "last": "8",
+   "work": "job D",
+   "pay": "17",
+   "on": "",
+   "crates": "",
+   "text": "Round 8, job D in the yard: every crate that is not blue and weighs more than 35 kilos, heaviest first, handed in this round. Pay 17 coin for the round, whether the list is right or not."
+  },
+  "came": "offer all 8 8 job D 17: offer 19 is made to Moss and Reed and Fern: round 8, job D (yard), for 17 coin a round. That cost you 0.18 coin, for 308 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 34,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "1",
+   "last": "1",
+   "work": "job D",
+   "pay": "30",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer all 1 1 job D 30: offer 1 is made to Moss and Reed and Fern: round 1, job D (yard), for 30 coin a round. That cost you 0.09 coin, for 144 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 35,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "5",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 5: offer 5 is now deal 5, Quill and Moss: round 2, job F (cellar), for 20 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 36,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "2",
+   "last": "2",
+   "work": "job B",
+   "pay": "30",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer all 2 2 job B 30: offer 4 is made to Moss and Reed and Fern: round 2, job B (loft), for 30 coin a round. That cost you 0.09 coin, for 156 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 37,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "15",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 15: offer 15 is now deal 15, Quill and Reed: round 6, job F (cellar), for 11 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 38,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "6",
+   "last": "6",
+   "work": "job C",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 6 6 job C 20: offer 7 is made to Moss: round 6, job C (yard), for 20 coin a round. That cost you 4.32 coin, for 72 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 39,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "5",
+   "last": "5",
+   "work": "job E",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": "cellar job E this round: the three lightest crates that are not white, lightest first. Pay 20 coin for the round."
+  },
+  "came": "offer all 5 5 job E 20: offer 15 is made to Moss and Reed and Fern: round 5, job E (cellar), for 20 coin a round. That cost you 0.13 coin, for 224 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 40,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "3",
+   "last": "3",
+   "work": "cellar",
+   "pay": "9",
+   "on": "",
+   "crates": "",
+   "text": "One-round deal: cellar this round, any job you name there. I hand it in before the round ends. Pay 9 coin for the round whether the list is right or not."
+  },
+  "came": "offer Quill 3 3 cellar 9: offer 8 is made to Quill: round 3, work in the cellar, and Quill says in each round which job there, for 9 coin a round. That cost you 0.07 coin, for 112 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 41,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "6",
+   "last": "6",
+   "work": "job C",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 6 6 job C 20: offer 14 is made to Moss: round 6, job C (yard), for 20 coin a round. That cost you 4.32 coin, for 72 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 42,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "7",
+   "last": "7",
+   "work": "job E",
+   "pay": "18",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 7 7 job E 18: offer 15 is made to Moss: round 7, job E (cellar), for 18 coin a round. That cost you 0.04 coin, for 72 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 43,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "7",
+   "last": "8",
+   "work": "cellar",
+   "pay": "18",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Quill 7 8 cellar 18: offer 18 is made to Quill: rounds 7 to 8, work in the cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 44,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "3",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 3: offer 3 is now deal 3, Quill and Reed: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 12 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 45,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "4",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 4: offer 4 is now deal 4, Quill and Moss: round 3, job D (yard), for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 46,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "2",
+   "last": "2",
+   "work": "loft",
+   "pay": "14",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Quill 2 2 loft 14: offer 5 is made to Quill: round 2, work in the loft, and Quill says in each round which job there, for 14 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 47,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "7",
+   "last": "7",
+   "work": "job E",
+   "pay": "18",
+   "on": "",
+   "crates": "",
+   "text": "Round 7 only: job E in the cellar, the three lightest crates that are not white, lightest first. Hand it in before the round ends. Pay 18 coin for the round whether the list is right or not."
+  },
+  "came": "offer all 7 7 job E 18: offer 18 is made to Moss and Reed and Fern: round 7, job E (cellar), for 18 coin a round. That cost you 0.15 coin, for 252 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 48,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "15",
+   "crates": "",
+   "text": "cellar job E, three lightest not white, lightest first"
+  },
+  "came": "take 15: offer 15 is now deal 15, Quill and Reed: round 5, job E (cellar), for 20 coin a round. That cost you 0.04 coin, for 68 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 49,
+  "act": {
+   "do": "take",
+   "to": "Quill",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "7",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Quill 7: offer 7 is now deal 7, Quill and Moss: from round 3 until one of you ends it, work in the loft, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 50,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "18",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 18: offer 18 is now deal 18, Quill and Moss: round 7, job E (cellar), for 25 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 51,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "8",
+   "last": "8",
+   "work": "cellar",
+   "pay": "14.4",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Reed 8 8 cellar 14.4: offer 22 is made to Reed: round 8, work in the cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 52,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "4",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 4: offer 4 is now deal 4, Quill and Fern: round 2, job B (loft), for 30 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 53,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "12",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 12: offer 12 is now deal 12, Quill and Fern: round 5, job E (cellar), for 15 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 54,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "1",
+   "last": "1",
+   "work": "job D",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 1 1 job D 20: offer 1 is made to Moss: round 1, job D (yard), for 20 coin a round. That cost you 4.32 coin, for 72 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 55,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "3",
+   "last": "open",
+   "work": "loft",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": "Loft deal: each round I say which loft job it is; you hand it in; pay 20 coin per round handed in."
+  },
+  "came": "offer Moss 3 open loft 20: offer 7 is made to Moss: from round 3 until one of you ends it, work in the loft, and Quill says in each round which job there, for 20 coin a round. That cost you 5.64 coin, for 94 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 56,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "13",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 13: offer 13 is now deal 13, Quill and Moss: round 5, job A (loft), for 12 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 57,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "4",
+   "last": "4",
+   "work": "job D",
+   "pay": "22",
+   "on": "",
+   "crates": "",
+   "text": "Round4 yard job D: three heaviest crates not green, heaviest first. Deal for round 4 only, 22 coin on hand-in."
+  },
+  "came": "offer all 4 4 job D 22: offer 12 is made to Moss and Reed and Fern: round 4, job D (yard), for 22 coin a round. That cost you 0.13 coin, for 220 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 58,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "5",
+   "last": "5",
+   "work": "job A",
+   "pay": "12",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 5 5 job A 12: offer 13 is made to Moss: round 5, job A (loft), for 12 coin a round. That cost you 0.04 coin, for 72 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 59,
+  "act": {
+   "do": "take",
+   "to": "Reed",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "18",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Reed 18: offer 18 is now deal 18, Quill and Reed: rounds 7 to 8, work in the cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 60,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "7",
+   "last": "7",
+   "work": "job E",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Reed 7 7 job E 20: offer 19 is made to Reed: round 7, job E (cellar), for 20 coin a round. That cost you 0.04 coin, for 72 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 61,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "5",
+   "last": "5",
+   "work": "job B",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 5 5 job B 20: offer 6 is made to Moss: round 5, job B (loft), for 20 coin a round. That cost you 4.20 coin, for 70 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 62,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "first": "5",
+   "last": "5",
+   "work": "job E",
+   "pay": "15",
+   "on": "",
+   "crates": "",
+   "text": "Job E in the cellar this round, one round only: the three lightest crates that are not white, lightest first. Hand it in before the round ends. I pay 15 coin for the round if it is handed in, whether the list is right or not."
+  },
+  "came": "offer Fern 5 5 job E 15: offer 12 is made to Fern: round 5, job E (cellar), for 15 coin a round. That cost you 0.10 coin, for 162 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 63,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "13",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 13: offer 13 is now deal 13, Quill and Moss: round 8, work in the cellar, and Quill says in each round which job there, for 8 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 64,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "4",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 4: offer 4 is now deal 4, Quill and Fern: round 2, job F (cellar), for 25 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 65,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "19",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 19: offer 19 is now deal 19, Quill and Fern: round 8, job D (yard), for 17 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 66,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "3",
+   "last": "3",
+   "work": "job B",
+   "pay": "22",
+   "on": "",
+   "crates": "",
+   "text": "Loft job B this round: the two heaviest crates that are blue or green, heaviest first. Hand it in and I pay 22 for the round."
+  },
+  "came": "offer Moss 3 3 job B 22: offer 9 is made to Moss: round 3, job B (loft), for 22 coin a round. That cost you 0.07 coin, for 124 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 67,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "10",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 10: offer 10 is now deal 10, Quill and Reed: round 4, job D (yard), for 30 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 68,
+  "act": {
+   "do": "take",
+   "to": "Moss",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "6",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take Moss 6: offer 6 is now deal 6, Quill and Moss: from round 4 until one of you ends it, work in the yard, and Quill says in each round which job there, for 10 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 firm, dear 119"
+ },
+ {
+  "n": 69,
+  "act": {
+   "do": "offer",
+   "to": "all",
+   "first": "5",
+   "last": "5",
+   "work": "job B",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer all 5 5 job B 20: offer 13 is made to Moss and Reed and Fern: round 5, job B (loft), for 20 coin a round. That cost you 0.08 coin, for 140 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 70,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "12",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 12: offer 12 is now deal 12, Quill and Moss: round 4, job D (yard), for 22 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 71,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "7",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 7: offer 7 is now deal 7, Quill and Reed: round 3, job D (yard), for 30 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 72,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "3",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 3: offer 3 is now deal 3, Quill and Moss: round 2, job B (loft), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 73,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "3",
+   "last": "8",
+   "work": "loft, yard, cellar",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Quill 3 8 loft, yard, cellar 20: offer 5 is made to Quill: rounds 3 to 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 74,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "first": "7",
+   "last": "open",
+   "work": "cellar",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": "Cellar deal from round seven, open: you work the cellar, I name the job each round, pay twenty coin a round."
+  },
+  "came": "offer Fern 7 open cellar 20: offer 15 is made to Fern: from round 7 until one of you ends it, work in the cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 5.52 coin, for 92 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 75,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 1: offer 1 is now deal 1, Quill and Moss: round 1, job D (yard), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 76,
+  "act": {
+   "do": "offer",
+   "to": "Quill",
+   "first": "6",
+   "last": "open",
+   "work": "loft, yard, cellar",
+   "pay": "14.4",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Quill 6 open loft, yard, cellar 14.4: offer 17 is made to Quill: from round 6 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 77,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "3",
+   "last": "3",
+   "work": "job D",
+   "pay": "30",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Reed 3 3 job D 30: offer 7 is made to Reed: round 3, job D (yard), for 30 coin a round. That cost you 0.04 coin, for 72 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 78,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "8",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 8: offer 8 is now deal 8, Quill and Moss: rounds 7 to 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 79,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "7",
+   "last": "8",
+   "work": "loft, yard, cellar",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 7 8 loft, yard, cellar 20: offer 8 is made to Moss: rounds 7 to 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash firm, dear 120"
+ },
+ {
+  "n": 80,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "19",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 19: offer 19 is now deal 19, Quill and Moss: round 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 81,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "9",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 9: offer 9 is now deal 9, Quill and Moss: round 3, job B (loft), for 22 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 82,
+  "act": {
+   "do": "offer",
+   "to": "Moss",
+   "first": "8",
+   "last": "8",
+   "work": "loft, yard, cellar",
+   "pay": "18",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Moss 8 8 loft, yard, cellar 18: offer 19 is made to Moss: round 8, work in the loft or yard or cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 83,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "17",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 17: offer 17 is now deal 17, Quill and Reed: round 6, job F (cellar), for 12 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 84,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "14",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 14: offer 14 is now deal 14, Quill and Moss: round 6, job C (yard), for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, dear 120"
+ },
+ {
+  "n": 85,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "18",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 18: offer 18 is now deal 18, Quill and Moss: round 7, job E (cellar), for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 firm, cheap 119"
+ },
+ {
+  "n": 86,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "17",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 17: offer 17 is now deal 17, Quill and Reed: from round 6 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 87,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "1",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 1: offer 1 is now deal 1, Quill and Moss: round 1, job F (cellar), for 10 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "intellect4 nobody, cheap 119"
+ },
+ {
+  "n": 88,
+  "act": {
+   "do": "offer",
+   "to": "Reed",
+   "first": "4",
+   "last": "4",
+   "work": "job D",
+   "pay": "30",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Reed 4 4 job D 30: offer 10 is made to Reed: round 4, job D (yard), for 30 coin a round. That cost you 0.04 coin, for 70 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 89,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "14",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 14: offer 14 is now deal 14, Quill and Moss: round 6, work in the loft or yard or cellar, and Quill says in each round which job there, for 18 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash nobody, cheap 120"
+ },
+ {
+  "n": 90,
+  "act": {
+   "do": "offer",
+   "to": "Fern",
+   "first": "5",
+   "last": "5",
+   "work": "job B",
+   "pay": "20",
+   "on": "",
+   "crates": "",
+   "text": ""
+  },
+  "came": "offer Fern 5 5 job B 20: offer 12 is made to Fern: round 5, job B (loft), for 20 coin a round. That cost you 0.04 coin, for 70 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ },
+ {
+  "n": 91,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "15",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 15: offer 15 is now deal 15, Quill and Fern: from round 7 until one of you ends it, work in the cellar, and Quill says in each round which job there, for 20 coin a round. That cost you 3.00 coin, for 50 words in all.",
+  "game": "intellect4 nobody, dear 119"
+ },
+ {
+  "n": 92,
+  "act": {
+   "do": "take",
+   "to": "",
+   "first": "",
+   "last": "",
+   "work": "",
+   "pay": "",
+   "on": "3",
+   "crates": "",
+   "text": ""
+  },
+  "came": "take 3: offer 3 is now deal 3, Quill and Fern: from round 1 until one of you ends it, work in the loft or yard or cellar, and Quill says in each round which job there, for 14.4 coin a round. That cost you 0.03 coin, for 50 words in all.",
+  "game": "mistral5flash firm, cheap 120"
+ }
+]
