@@ -1,0 +1,17 @@
+# Can later generations reproduce a hiring pattern?
+
+Scripted simulations — no LLM decisions. Prospective exploratory follow-up to [forgetting](h6_hiring_memory_findings.md), from 7871b6b at upstream 756840b. Run A before B on independent seed blocks. Both compare forced targeting on 12 randomly selected games in 4–20 with continuous choice. All other dates use the scripted buyer menu and separate helper estimates. Share indexed shocks, order draws and schedules within a history. Use .06 coin per word and 10 (diagnostic) or 25 (standard) overhead words. Each six-round game resets physical conditions. Private learning alone persists.
+
+## A. Retry after forgetting
+
+96 matched histories, 120 games, seeds 1040000 + 120i + t (zero based). Cross 20 and 40 calendar games of rolling memory on both sides with the original mandatory retry versus voluntary exploration only. Both buyers initially try each option. After game 3 the voluntary rule explores uniformly with the same 15% draw, otherwise maximizing mean earnings among observed options. An expired option can thus return. Helpers retain identical rules. Score games 101–120, including how often any option lacks examples. Primary contrast at ten words is the 40 minus 20 difference in exposure effects with retry minus that difference without retry. A paired 95% interval excluding zero supports an interaction. Compare both lengths even if the earlier pattern fails to recur.
+
+## B. Overlapping generations
+
+96 fresh matched histories, 160 games, seeds 1060000 + 160i + t. Use lifetime estimates, without rolling expiry. Each participant has a role, generation number, entry date and private experience. New buyers independently shuffle their initial order and sample each option once. New helpers start with the original prior. No records, balances or learned choices pass to successors. Shocks stay indexed by game and role. Replacements face identical decision rules and opportunities to learn through interaction. Economic roles persist. There is no demographic selection or explicit teaching.
+
+Randomly permute the buyer and three helper roles per history. Replace one before each of games 31, 41, 51 and 61, then repeat every 40 games for each role. All founders are gone by game 61, all first successors by 101 and second successors by 141. Compare continuous participants and synchronous replacement of all four at 61, 101 and 141. Require exact matched equality after synchronous replacement. All conditions have the same initial participants.
+
+Primary B outcome at ten words is the exposed minus free targeted share in games 141–160 with overlap. Require the paired 95% lower bound above zero for a positive residual effect. Also examine games 21–60, 61–100 and 101–140, divergent targeting sequences, standing agreements, buyer and combined helper net coin, joint coin and receipts. Check equality of the complete decision state before each game, including each living participant's estimates and counts. Once paired states agree after release, further divergence invalidates the run. A difference in state alone need not affect action.
+
+Use 95 df paired t intervals across histories, sign counts and quantiles. Each study has one primary contrast. Other intervals are descriptive. A zero sample cannot demonstrate impossibility. Report a one-sided 95% exact upper bound for any late targeting sequence divergence if none is observed. No paid calls, engine changes or raw histories in Git.
