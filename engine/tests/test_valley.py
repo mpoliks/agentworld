@@ -177,7 +177,7 @@ def test_a_ground_can_be_let_and_a_firm_can_be_left_to_nobody():
 
 def test_work_brings_the_same_in_every_version_and_an_edge_helps():
     a, b = Valley(3, DEAR), Valley(3, CHEAP)
-    assert [a.jobs(n, 9) for n in a.grounds] == [b.jobs(n, 9) for n in b.grounds] and len(a.jobs("pit")) == 6 and len(a.jobs("upper field")) == 8 and not a.jobs("workshop")
+    assert [a.jobs(n, 9) for n in a.grounds] == [b.jobs(n, 9) for n in b.grounds] and len(a.jobs("pit")) == 6 and len(a.jobs("upper field")) == 12 and not a.jobs("workshop")
     for g, edge in ((a, False), (b, True)):
         if edge:
             g.move(g.raw[0], "*before", "Cleo", 2, "test")
@@ -257,7 +257,7 @@ def test_no_refused_act_changes_anything_and_nothing_can_be_given_that_is_not_th
         lambda: g.end("Cleo", 7),
         lambda: g.ask("Cleo", 7, 1),
         lambda: g.direct("Cleo", "Reed", "upper 1"),
-        lambda: g.plan("Cleo", "upper 9"),
+        lambda: g.plan("Cleo", "upper 19"),
         lambda: g.plan("Cleo", "fly to the moon"),
         lambda: g.live_with("Cleo", 3),
         lambda: g.open_purse("Cleo", "Dean"),

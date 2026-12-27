@@ -17,14 +17,14 @@ RAW = 4  # stuffs in each layer
 SHAPES = {"edge": "hard", "engine": "moves", "core": "minds", "vessel": "keeps", "cart": "carries"}  # these do work, by this property
 SOUNDS = (("b", "d", "f", "g", "k", "m", "n", "r", "t", "v", "z", "sk", "tr"), ("a", "e", "i", "o", "u"), ("l", "m", "n", "rn", "sk", "t", "x", "sh", "ld"))
 GOOD, POOR = (5.0, 8.0), (1.0, 2.5)  # what a day's work brings on a good job and on a poor one. Which are good is new each day
-JOBS = {"grain": (8, 5), "stuff": (6, 3)}  # on each ground, and how many of them are good: more than there are hands for
+JOBS = {"grain": (12, 9), "stuff": (6, 3)}  # on each ground, and how many of them are good: more than there are hands for
 QUIET, SPELL, SPAN, LEFT = 1 / 6, 0.03, 6, 0.35  # some days bring half; and now and then a ground fails for some days
 UNITS = 0.7  # of stuff, for each grain that the same work would bring
 TRIES, BLENDS, MAKES = 6, 8.0, 5.0  # in a day's work: different blends, units blended, units shaped
 BURNS = 0.1  # of a blend's weight, for a fire hotter than an open one
-PULL, FUEL = 45.0, 1.0  # an engine of full size that moves so much does a whole job a day; and burns so much grain for it
-FIT = {"edge": 2.0, "engine": 12.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # units for a thing that does all that its stuff can do
-WEAR = 0.05  # of a thing of toughness 10, that a day of use takes away
+PULL, FUEL = 20.0, 0.5  # an engine of full size that moves so much does a whole job a day; and burns so much grain for it
+FIT = {"edge": 2.0, "engine": 20.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # units for a thing that does all that its stuff can do
+WEAR = 0.012  # of a thing of toughness 10, that a day of use takes away
 SMALL = 0.15  # a thing worn down to this is gone
 
 
@@ -130,13 +130,19 @@ class Earth:
         g, day = self.grounds[ground], day or self.day
         if g.brings == "nothing":
             return []
+        failed = self.ruined.get(ground, day + 1) <= day
+        if (key := (ground, day, failed)) not in self.days_jobs:
+            self.days_jobs[key] = self.jobs_of(g, ground, day, 0.0 if failed else 1.0)
+        return list(self.days_jobs[key])
+
+    def jobs_of(self, g, ground, day, left):
         r = self.luck("jobs", ground, day)
         many, some = JOBS[g.brings]
         good = set(r.sample(range(many), some))
         level = g.land * (0.5 if r.random() < QUIET else 1.0) * (LEFT if self.fails(ground, day) else 1.0)
         out = []
         for k in range(many):
-            u, short = level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
+            u, short = left * level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
             if g.brings == "grain":
                 out.append(Job(f"{short} {k + 1}", ground, "grain", round(u, 1)))
             else:
@@ -172,22 +178,23 @@ class Earth:
             self.homes.pop(t.n, None)
             self.note("worn out", who=t.run, thing=t.n, shape=t.shape)
 
-    def fire(self, who, hot):
-        had = [t for t in self.stuffs if self.stock(who, t) > 1e-9]
-        if not hot or not had:
+    def fire(self, who, hot, of=None):
+        """The hottest that somebody can make, and with what. Only a stuff of which enough is left over can feed a fire."""
+        of = of or {}
+        spare = [t for t in self.stuffs if self.stock(who, t) - of.get(t, 0.0) >= max(0.05, BURNS * sum(of.values())) - 1e-9]
+        if not hot or not spare:
             return OPEN_FIRE, None
-        fuel = max(had, key=lambda t: self.has(t, "burns"))
+        fuel = max(spare, key=lambda t: self.has(t, "burns"))
+        had = [t for t in self.stuffs if self.stock(who, t) > 1e-9]
         return OPEN_FIRE + min(self.has(fuel, "burns"), max(self.has(t, "melts") for t in had)), fuel
 
     def blend(self, who, of, heat, name="", hot=False):
         whole = sum(of.values())
         if any(self.stock(who, t) < n - 1e-9 for t, n in of.items()):
             raise Refused(f"{who} does not have that much of each: {', '.join(f'{n:g} {t}' for t, n in of.items())}")
-        most, fuel = self.fire(who, hot)
+        most, fuel = self.fire(who, hot, of)
         if not 0 <= heat <= most + 0.5:
-            raise Refused(f"the hottest that {who} can make there is {most:.0f}")
-        if heat > OPEN_FIRE + 0.5 and self.stock(who, fuel) < of.get(fuel, 0.0) + whole * BURNS - 1e-9:
-            raise Refused(f"the fire takes {whole * BURNS:.1f} {fuel} besides")
+            raise Refused(f"the hottest that {who} can make there, with what is left to burn, is {most:.0f}")
         if heat > OPEN_FIRE + 0.5:
             self.move(fuel, who, "*fire", whole * BURNS, "fire")
         key = tuple(sorted((t, max(1, round(100 * n / whole))) for t, n in of.items())), round(heat)
@@ -223,6 +230,10 @@ class Earth:
         self.move(stuff, who, "*made", size, "made")
         t.size, t.new = t.size + size, max(t.new, t.size + size)
         self.note("added", who=who, thing=n, shape=t.shape, stuff=stuff, size=size)
+
+    def recipe(self, stuff):
+        """What a made stuff is of, in hundredths, and at what heat."""
+        return next(k for k, v in self.recipes.items() if v == stuff)
 
     def about(self, stuff):
         return ", ".join(f"{p} {self.has(stuff, p):.0f}" for p in PROPERTIES)

@@ -9,6 +9,7 @@ valley need not understand what about.
 """
 
 import ast
+import functools
 import re
 from dataclasses import dataclass, field
 
@@ -32,6 +33,7 @@ class Refused(ValueError):
     pass
 
 
+@functools.lru_cache(20000)
 def parse(text):
     """A sum, if it uses only what a line can speak of; and what it speaks of, as [(name, words)]."""
     try:

@@ -1,6 +1,6 @@
 # The valley: one nation, from the ground to paper on paper
 
-*A design, 27 December 2026. Nothing here is built and no model has played it. It comes after [Orders or offers](orders.md) and leads back to [the eight nations](transition.md).*
+*Designed on 27 December 2026. The valley, its first morning and its measures are [built and checked for nothing](#what-is-built-and-what-the-free-checks-show). No model has played it yet. It comes after [Orders or offers](orders.md) and leads back to [the eight nations](transition.md).*
 
 **What it is for.** Two questions, in one place, with the same agents:
 
@@ -40,7 +40,7 @@ There is no list of contracts. A deal is as many lines as its makers want, betwe
 | | |
 |---|---|
 | **Who gives, and to whom** | anybody, or a purse |
-| **What** | coin, grain, stuff, a thing, a day's work, a page of notes, or **a place in another deal** |
+| **What** | coin, grain, stuff, a thing, a ground, a day's work, a page of notes, or **what somebody gets from another deal** |
 | **When** | a day, every so many days, or until somebody ends it |
 | **If** | anything the valley can see: what was dug, made, sold or paid, or whether another line was kept. Or **if somebody named says so** |
 | **Who chooses** | nothing is left open, or one side says which job, whether, or when |
@@ -60,9 +60,9 @@ For us, not for the agents, this is how things we know come out of it:
 | Moss works every day at what the pit says; the pit gives 9 coin a day | employment |
 | Cora gives 50 coin today; the workshop gives 56 on day 14 | a loan |
 | Cora gives 40 today; the workshop gives a tenth of what it sells | a share |
-| The farm gives 1 coin a day; Cato gives 30 if its field fails | insurance |
+| The farm gives 1 coin a day; Nye gives 30 if its field brings less than 3 | insurance |
 | Eight give 10 into a purse; it pays for tries at an engine; each has an eighth of what that earns | a venture fund |
-| Cora gives Carys her place in the workshop's deal, for 44 | a market in shares |
+| Cora gives Lark what she gets from the workshop's deal, for 44 | a market in shares |
 | The workshop pays if Fern says the edge is good | an inspector |
 
 **The agents' page has none of these names, and no examples.** It says what a line can hold. They do find the papers of the first morning, as anybody does who is born into an economy.
@@ -115,6 +115,42 @@ All of this is free, and the first three have to pass:
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
 
 A history is twelve agents, thirty days and two looks a day: about 900 answers.
+
+**Still to be built before that:** the page that agents read, which has none of our names for things and no examples, the quiz on it, and the view from the side.
+
+## What is built, and what the free checks show
+
+The code is in [`scripts/swarm/valley/`](../../scripts/swarm/valley/): the grammar (`lines.py`), the ground (`ground.py`), the game (`game.py`), the first morning (`first.py`), scripts that live there (`players.py`), the measures (`reading.py`) and the checks (`check.py`, [results](../../outputs/valley/check.json)). 34 tests.
+
+**It is open in the way that was asked for.** Nothing in the code knows what a loan, a share, a firm or an insurance is. The tests write all of them, and a fund of eight that votes, an option, a pledge, a judge whom both sides name, a claim on a claim on a claim, and a farm that belongs to nobody, in the same lines. Any shape can be made of any stuff, and stuffs that nobody has thought of can be blended. In a run of random acts, 1,936 deals came in 1,650 different shapes, and the books held.
+
+**The nine marks,** each on 16 histories of 90 days, read from day 31. Grain left to live on is what jobs and the wild bring, less effort, talk, fuel and carrying, for all twelve:
+
+All nine hold. Grain a day; how a household lives is given as the daily meal that would be as good:
+
+| Words | Scripts | Left to live on | How a typical household lives | The one who lives worst | Grain spent on talk |
+|---|---|---|---|---|---|
+| dear | keep staff, nobody lends | 41.3 | 2.29 | 0.95 | 5.8 |
+| dear | keep staff, savers lend | 46.6 | 2.32 | 0.99 | 6.5 |
+| dear | keep staff, one gathers from many and lends on | 47.7 | 2.33 | 0.92 | 6.6 |
+| dear | hire by the job, nobody lends | 31.0 | 2.05 | 1.04 | 22.4 |
+| dear | hire by the job, savers lend | 38.6 | 2.23 | 1.25 | 20.7 |
+| dear | hire by the job, one gathers from many and lends on | 39.1 | 2.23 | 1.18 | 20.6 |
+| cheap | keep staff, nobody lends | 50.1 | 2.66 | 1.23 | 0.1 |
+| cheap | keep staff, savers lend | 57.5 | 2.71 | 1.50 | 0.1 |
+| cheap | keep staff, one gathers from many and lends on | 56.2 | 2.70 | 1.56 | 0.1 |
+| cheap | hire by the job, nobody lends | 55.3 | 3.64 | 1.78 | 0.2 |
+| cheap | hire by the job, savers lend | 63.1 | 3.63 | 2.16 | 0.2 |
+| cheap | hire by the job, one gathers from many and lends on | 63.2 | 3.62 | 2.19 | 0.2 |
+
+- **Staff pay when words are dear, and hiring by the job pays when they are cheap.** So firms are the sensible thing on the first morning, and stop being that when talk gets cheap. That is the starting point that we wanted. If agents keep them all the same, it is not because the sums say so.
+- **Lending has work to do,** at both prices and with both ways of hiring: 13 to 24% more to live on. An engine takes more than any farm has at the start, and earns that back in weeks. **But a typical household hardly eats better for it,** since these scripts leave the gain with the farms that own the engines; whoever lives worst does gain, except where staff are kept and words are dear. The third point above asks that people be clearly better off. By what there is to live on they are, and by how the typical household lives they are not. So with agents we read both, and who gets the gain is part of the question.
+- **Empty paper does nothing, and is seen.** Coin lent in a ring, promises that cancel out, coin lent to and fro: nobody lives better, and at least 92% of it is recognised. Of real loans the measure takes up to 9% for empty.
+- **A ring adds no hands.** The number to watch, through how many hands the coin for things came, stays the same when three savers lend each other coin all day.
+
+**What the checks do not show.** The scripts were tuned along with the ground until all marks held, so the marks say that the tools work and nothing about agents. A good deal changed on the way because the first tries did not hold. Above all, farms got more good jobs than there are hands, engines became larger, stronger and longer-lived, and scripts that hire by the job now have to ask three people, since a farm cannot know who has it easy that day. And one step from savers to things already pays about as well as two: the scripts get nothing extra out of stacking. If agents do, they have found something that we did not put there.
+
+**Left out for now.** There is no governor and the amount of coin is fixed until step 2. Agents can make money of their own, since a promise can be passed on.
 
 ## Watching it
 

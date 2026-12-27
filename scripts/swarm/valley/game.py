@@ -6,6 +6,7 @@ have the say over it. Talk is free in what it says and binds nobody. Whoever spe
 and what a word takes is the only thing that differs between versions.
 """
 
+import functools
 import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -25,6 +26,24 @@ ROT = 0.02
 CARRY, LOSS = 0.25, 0.02  # to bring matter to somebody else: grain, and a part of what is brought
 LATE = 20  # days until what is owed is struck off
 LIKES, JOY = 2, 0.5  # properties that a household likes in a thing; and how much a good home counts beside a good meal
+
+
+def act(f):
+    """Kept, with what it was given, so that any history can be played again: as it was, or with another morning."""
+
+    @functools.wraps(f)
+    def go(self, *a, **k):
+        if self.inside:
+            return f(self, *a, **k)
+        self.inside, now = True, (self.next_offer, self.next_deal)
+        try:
+            out = f(self, *a, **k)
+            self.acts.append((f.__name__, a, k, now))
+            return out
+        finally:
+            self.inside = False
+
+    return go
 
 
 @dataclass
@@ -89,12 +108,17 @@ class Deal:
 class Valley(Earth):
     def __init__(self, seed, word=DEAR, flat=False):
         self.seed, self.word, self.flat, self.day = seed, word, flat, 1
+        self.began = seed, word, flat
+        self.days_jobs, self.acts, self.inside, self.ruined = {}, [], False, {}  # ruined: ground: the day from which it brings nothing, to see what feels it
         self.seats, self.purses, self.stocks = {n: Seat(n, k) for n, k in SEATS.items()}, {}, defaultdict(lambda: defaultdict(float))
         self.grounds = {n: Ground(n, b, x, o) for n, b, x, o in GROUNDS}
         self.homes, self.boards = {}, {}  # thing: household that lives with it
         self.offers, self.deals, self.owed, self.next_offer, self.next_deal = {}, {}, [], 1, 1
         self.books, self.log, self.days, self.told, self.cum, self.last = [], [], [], {}, Counter(), {}
         self.open_ground()
+        for who, n in (("Moss", 10.0), ("Wren", 5.0), ("Penn", 5.0)):
+            for s in self.raw[:4]:
+                self.move(s, "*before", who, n, "start")
         common, props = self.luck("all like").choice(range(8)), list(self.stuffs[self.raw[0]].has)
         for s in self.seats.values():
             grain, coin = FIRST[s.kind]
@@ -148,6 +172,7 @@ class Valley(Earth):
         self.burn(by, self.price(by) * words * (1 + hearers), "*talk", why)
         self.cum["words"] += words * (1 + hearers)
 
+    @act
     def tell(self, by, to, text):
         to = [n for n in dict.fromkeys(self.named(x) for x in to) if n != by and n in self.seats]
         if not to:
@@ -157,6 +182,7 @@ class Valley(Earth):
             self.seats[n].mail.append((self.day, by, str(text)))
         self.note("said", by=by, to=to, text=str(text))
 
+    @act
     def board(self, by, name, read=None, write=None):
         """A page that stays. None: everybody."""
         name = str(name).strip()[:40]
@@ -171,12 +197,14 @@ class Valley(Earth):
             raise Refused(f"there is no board {name!r} that {who} can {how}")
         return self.boards[name]
 
+    @act
     def put_up(self, by, name, text, offer=None):
         b = self.may(by, name, "write")
         self.talk(by, HEAD + len(str(text).split()), 0, "written")
         b["rows"].append((self.day, by, str(text), offer))
         self.note("written", by=by, board=name, text=str(text), offer=offer)
 
+    @act
     def read(self, by, name):
         """Whoever reads pays for the reading: all that is new to them."""
         b = self.may(by, name, "read")
@@ -231,6 +259,7 @@ class Valley(Earth):
     def said_back(self, rows):
         return [f"{k}. {L.says(a)}" for k, a in enumerate(rows, 1)]
 
+    @act
     def offer(self, by, rows, to=(), text="", times=1, days=1, ends=None, board=""):
         """Puts lines to those who have a part in them, to others, or on a board for whoever takes the part of "you"."""
         rows = self.draft(by, rows)
@@ -267,6 +296,7 @@ class Valley(Earth):
     def need(self, p):
         return self.purses[p].need if p in self.purses else 1
 
+    @act
     def sign(self, by, n):
         o = self.offers.get(n)
         if not o or o.until < self.day or by != o.by and by not in o.heard and not (o.board and self.may(by, o.board, "read")):
@@ -343,6 +373,7 @@ class Valley(Earth):
                 elif other.kind == "gets":
                     self.last[f"deal {other.n}"] = x / other.part
 
+    @act
     def withdraw(self, by, n):
         if n not in self.offers or self.offers[n].by != by:
             raise Refused(f"{by} has no offer {n} that still stands")
@@ -350,6 +381,7 @@ class Valley(Earth):
         del self.offers[n]
         self.note("withdrawn", by=by, n=n)
 
+    @act
     def end(self, by, n):
         """Today still counts."""
         d = self.deals.get(n)
@@ -364,6 +396,7 @@ class Valley(Earth):
         d.over = self.day
         self.note("ended", by=by, n=n)
 
+    @act
     def ask(self, by, n, k):
         d = self.deals.get(n)
         a = d.lines[k - 1] if d and 1 <= k <= len(d.lines) else None
@@ -375,6 +408,7 @@ class Valley(Earth):
         d.asked[k] = self.day
         self.note("asked", by=by, deal=n, line=k)
 
+    @act
     def says_yes(self, by, n, k):
         d = self.deals.get(n)
         a = d.lines[k - 1] if d and 1 <= k <= len(d.lines) else None
@@ -386,6 +420,7 @@ class Valley(Earth):
 
     # --- purses
 
+    @act
     def open_purse(self, by, name, say=None, need=1):
         name = " ".join(str(name).split())[:30]
         if not name or not name[0].isalpha() or name.lower() in {x.lower() for x in (*self.seats, *self.purses, *self.grounds, *self.stuffs, "you", "coin", "grain")}:
@@ -398,6 +433,7 @@ class Valley(Earth):
         self.note("purse", by=by, name=name, say=sorted(say), need=int(need))
         return self.purses[name]
 
+    @act
     def let_go(self, by, name):
         """Who gives up the say gives it to nobody. A purse that nobody speaks for goes on as its lines say."""
         p = self.purses.get(self.named(name))
@@ -409,6 +445,7 @@ class Valley(Earth):
 
     # --- work
 
+    @act
     def plan(self, by, text, engine=None):
         """What somebody does with the day, or has an engine do, if no deal takes it."""
         t = task(text, self.stuffs)
@@ -425,6 +462,7 @@ class Valley(Earth):
         self.told[engine] = (e.run, t)
         return t
 
+    @act
     def direct(self, by, worker, text):
         """Under a deal in which the day's work is whatever somebody says."""
         worker, t = self.named(worker), task(text, self.stuffs)
@@ -474,7 +512,7 @@ class Valley(Earth):
             self.cum["brought", g.name] += x
             self.note("work", who=who if not engine else f"engine {engine.n}", whose=whose, job=j.name, what=j.what, units=round(x, 2), good=round(j.units, 2))
             return
-        hot = self.grounds["workshop"].run == whose
+        hot = self.grounds["workshop"].run in (who, whose)  # whoever runs the workshop brings its fire to the work
         if t.kind == "blend":
             if sum(sum(of.values()) for of, _, _ in t.blends) > 8.0 + 1e-9:
                 raise Refused("a day is enough to blend 8 units")
@@ -513,6 +551,7 @@ class Valley(Earth):
                 try:
                     self.perform(s.name, t, whose)
                     ok = True
+                    self.note("did", who=s.name, whose=whose, work=t.kind, deal=d[0].n if d and whose != s.name else None, named=bool(d and d[1].job), old=bool(d and d[0].born < self.day))
                 except Refused as e:
                     self.note("could not", who=s.name, whose=whose, task=t.text, why=str(e))
             if not ok:
@@ -656,6 +695,7 @@ class Valley(Earth):
 
     # --- night
 
+    @act
     def live_with(self, by, n):
         """Takes a thing home, or back into use."""
         t = self.things.get(n)
@@ -673,6 +713,7 @@ class Valley(Earth):
             seen[t.stuff] += 1
         return sum_
 
+    @act
     def night(self):
         self.work()
         self.collect()
@@ -698,6 +739,22 @@ class Valley(Earth):
             s.doing, s.away = None, False
         self.day += 1
 
+    @act
+    def turn(self, word, flat=False):
+        """What a word costs from now on, and whether what one gets from a deal can be given on. Nothing else differs between the versions."""
+        self.word, self.flat = word, flat
+
+    @act
+    def set(self, by, table=None, away=None, note=None):
+        """How much the household eats, whether one stays at home, and what one writes down."""
+        s = self.seats[by]
+        if table is not None:
+            s.table = min(MOST, max(0.0, float(table)))
+        if away is not None:
+            s.away = bool(away)
+        if note:
+            s.notes[str(note[0])[:60]] = str(note[1])[:4000]
+
     def audit(self):
         """Every grain, coin and unit is somewhere. Nobody has less than nothing, but for grain, down to the floor."""
         whole = defaultdict(float)
@@ -711,6 +768,27 @@ class Valley(Earth):
             assert all(abs(sum(g.values()) - 1) < 1e-9 for g in d.gets.values()), d
         for t in self.things.values():
             assert t.run in self.seats or t.run in self.purses, t
+
+
+def carry_on(w, acts, i=0, until=None, ruined=False):
+    """Plays acts again, from the i-th, up to the end of some day. In a ruined valley, what cannot be done is not done."""
+    while i < len(acts) and not (until is not None and w.day > until):
+        name, a, k, (offer, deal) = acts[i]
+        w.next_offer, w.next_deal = offer, deal
+        try:
+            getattr(w, name)(*a, **k)
+        except Refused:
+            if not ruined:
+                raise
+        i += 1
+    return i
+
+
+def again(g, until=None):
+    """The same acts on the same mornings."""
+    w = Valley(*g.began)
+    carry_on(w, g.acts, 0, until)
+    return w
 
 
 assert set(SHAPES) <= {"edge", "engine", "core", "vessel", "cart"}
