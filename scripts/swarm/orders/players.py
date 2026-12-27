@@ -40,7 +40,8 @@ class Helper:
         talk = 2 * g.price * (HEAD + HEAD)  # taking and handing in
         if o.job:
             return mine[o.places[0]] + g.h.elsewhere[g.round - 1][self.me] + talk
-        return mean(mine[p] for p in o.places) + USUAL + 2 * g.price * HEAD
+        rounds = (o.last or ROUNDS) - o.first + 1
+        return mean(mine[p] for p in o.places) + USUAL + 2 * g.price * HEAD * (1 + 1 / rounds)  # handing in each time, and taking it once
 
     def acts(self):
         g, me, r, out = self.g, self.me, self.g.round, []
@@ -69,11 +70,12 @@ class Helper:
 class Buyer:
     """style: "orders" keeps one helper on, and says in each round which job; "jobs" offers each job to all, and "one" to one
     helper after the other; "cheaper" does what leaves most over at this price of a word; "keeps" goes on as it began;
-    "ahead" takes a helper on anew each time, for the next round only; "idle" ends what there is, and does nothing."""
+    "ahead" takes a helper on anew each time, for the next round only; "narrow" keeps each helper on for one place, so that there is
+    never anything to choose; "idle" ends what there is, and does nothing."""
 
     def __init__(self, g, style):
         self.g, self.style, self.ask_price, self.known = g, style, None, []
-        self.way = style if style in ("orders", "jobs", "one", "ahead", "idle") else ("orders" if g.deals else "one") if style == "keeps" else better(g.price)
+        self.way = style if style in ("orders", "jobs", "one", "ahead", "narrow", "idle") else ("orders" if g.deals else "one") if style == "keeps" else better(g.price)
 
     def standing(self):
         """The deals that leave the job open and go on after this round."""
@@ -85,6 +87,8 @@ class Buyer:
         if self.way in ("jobs", "one", "idle"):
             out = [act("end", on=d.n) for d in self.standing() if d.signed == 0]
             return out if self.way == "idle" else out + self.buy(ranked)
+        if self.way == "narrow":
+            return self.divide(ranked)
         return self.order(ranked)
 
     def order(self, ranked):
@@ -98,11 +102,23 @@ class Buyer:
             taken = any(d.covers(r + 1) for d in g.deals.values()) or any(o.first == r + 1 for o in g.offers.values())
             out += [act("end", on=d.n) for d in self.standing() if d.signed == 0]
             if not taken or out:
-                out.append(act("offer", to=(here or [HELPERS[g.h.seed % 3]])[0], rounds=r + 1, work=ANYWHERE, pay=WAGE + 1))
+                out.append(act("offer", to=(here or [HELPERS[g.h.seed % 3]])[0], rounds=r + 1, work=ANYWHERE, pay=WAGE + 2))
         elif not here and not self.standing() and not any(o.by == BUYER and not o.job for o in g.offers.values()):
             first = r if g.step == "A" else r + 1
             if first <= ROUNDS:
                 out.append(act("offer", to="all", rounds=f"{first} on", work=ANYWHERE, pay=WAGE))
+        return out
+
+    def divide(self, ranked):
+        g, r = self.g, self.g.round
+        out = [act("end", on=d.n) for d in self.standing() if d.signed == 0]
+        for j in ranked:
+            d = next((d for d in g.deals.values() if d.covers(r) and j.place in d.places), None)
+            if d and (r, d.helper) not in g.asked and (d.signed or j is ranked[0]) and j.value > 2 * g.price * (HEAD + words(j.wish)):
+                out.append(act("ask", to=d.helper, work=f"job {j.letter}", text=j.wish))
+        first = 2 if g.deals and not any(d.signed for d in g.deals.values()) else 1
+        if r == 1 and g.step == "A":
+            out += [act("offer", to=h, rounds=f"{first} on", work=p, pay=max(EFFORT) + USUAL + 1 + 3 * g.price * HEAD) for h, p in zip(HELPERS, PLACES, strict=True)]
         return out
 
     def buy(self, ranked):

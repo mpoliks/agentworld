@@ -1,6 +1,6 @@
 # intellect4: nobody, dear, history 92
 
-Under orders in rounds 4 to 6: 57%. Finished work was worth 106 coin. 4 of 5 lists were right.
+Finished work was worth 106 coin. 4 of 5 lists were right.
 
 ## Round 1
 

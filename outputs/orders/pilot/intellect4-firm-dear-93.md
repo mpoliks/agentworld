@@ -1,6 +1,6 @@
 # intellect4: firm, dear, history 93
 
-Under orders in rounds 4 to 6: 100%. Finished work was worth 148 coin. 6 of 6 lists were right.
+Finished work was worth 148 coin. 6 of 6 lists were right.
 
 ## Round 1
 

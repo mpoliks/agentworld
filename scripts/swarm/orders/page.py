@@ -117,7 +117,10 @@ def did(a):
     return " ".join(str(v) for k in FIELDS if k != "text" and (v := a.get(k)))
 
 
-def carry(g, me, acts, most=8):
+MOST = 8  # things in one look
+
+
+def carry(g, me, acts, most=MOST):
     """Does what somebody wants, one thing after the other, and says what came of each."""
     came = [f"{did(a)}: {act(g, me, a)}" for a in acts[:most]]
     return came + [f"the rest was left undone, since {most} things are the most at a time"] * (len(acts) > most)
