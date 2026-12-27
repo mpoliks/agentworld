@@ -1,0 +1,8 @@
+{
+ "model": "openai/gpt-6-luna",
+ "endpoint": "openai/flex",
+ "provider": "OpenAI",
+ "precision": "unknown",
+ "price_in": 0.049999999999999996,
+ "price_out": 0.25
+}
