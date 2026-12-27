@@ -134,6 +134,8 @@ A model passes with 90% of all sentences and 85% of all errands, and more than h
 
 *The second time* ([answers](../../outputs/valley/quiz_2.json)) one item was left for each model. INTELLECT-4 forgot that each message counts as 25 words more, so the page now has the price of a message as one sum. Mistral 5 Flash sold what it gets from a deal "every day from 21 to 200", which was refused, since such a thing is given once. It comes to the same, so the game now takes it. This was the second and last mending.
 
+*The third time* ([answers](../../outputs/valley/quiz.json)) both got everything right: 90 of 90 sentences and 24 of 24 errands each. The errands were mended with these very answers in view, so this shows that the page can be understood and the form used. It does not show that the models would do as well on errands we have not thought of.
+
 **The first look** is one valley (207), thirty days, once with dear words and once with cheap ones, for each model that passed. We picked that valley since four people are kept on there and all promises of the last week were kept. It is for seeing whether the game can be played: whether answers can be read, how much is refused and why, whether deals come to what their makers meant, whether anybody is stuck. **It says nothing about firms or lift.** Four histories cannot.
 
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
