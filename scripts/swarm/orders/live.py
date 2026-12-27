@@ -21,16 +21,18 @@ from statistics import mean
 
 from scripts.open_models import ROOT
 from scripts.swarm.firms import hosted
-from scripts.swarm.orders import page, reading
+from scripts.swarm.orders import page, race, reading
 from scripts.swarm.orders.game import BUYER, EVERYBODY, HELPERS, ROUNDS, Game
 from scripts.swarm.orders.players import Buyer, Helper
 from scripts.swarm.transition import live as before
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/orders", ROOT / "outputs/orders"
 SEALED = "open_after_the_blind_reading.tar.gz"
-SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
+SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "docs/plans/two_prices.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 PILOTS = {"pilot_3": {"intellect4": (96,)}, "pilot_4": {"mistral5flash": (99,)}}  # what came before was played with other forms of the game, or by a model that did not pass (docs/plans/orders.md)
-STAGES = {**PILOTS, "study": dict.fromkeys(("intellect4", "mistral5flash"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
+STUDY = dict.fromkeys(("intellect4", "mistral5flash"), tuple(range(101, 113)))  # the same histories for both, and each model is read by itself
+STAGES = {**PILOTS, "study": STUDY, "race_pilot": {"intellect4": (113,), "mistral5flash": (114,)}, "race": STUDY}  # race: the same game in four other worlds (docs/plans/two_prices.md)
+STUDIES = ("study", "race")
 REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 THINK = {"gpt6luna": "medium"}  # with little thinking it left most work undone
@@ -53,8 +55,8 @@ class Table:
     """One game, with somebody to ask."""
 
     def __init__(self, ask, seed, version):
-        kept, price = reading.VERSIONS[version]
-        self.ask, self.g, self.name = ask, Game(seed, price, kept), f"{version} {seed}"
+        kept, price, inside = reading.setting(version)
+        self.ask, self.g, self.name = ask, Game(seed, price, kept, inside), f"{version} {seed}"
         self.note, self.came, self.when, self.turns = dict.fromkeys(EVERYBODY, ""), dict.fromkeys(EVERYBODY, ()), {}, []
 
     def payload(self, who):
@@ -114,16 +116,20 @@ def stand_in(style="cheaper"):
     return sit
 
 
+def versions(stage):
+    return reading.WORLDS if stage.startswith("race") else reading.VERSIONS
+
+
 def games(stage):
-    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in reading.VERSIONS]
+    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in versions(stage)]
 
 
-def pairs(found):
-    """For each model, its histories that were played in all four versions."""
+def pairs(found, worlds=reading.VERSIONS):
+    """For each model, its histories that were played in all of these versions."""
     by = {}
     for m, n in sorted({(m, n) for m, _, n in found}):
-        if all((m, v, n) in found for v in reading.VERSIONS):
-            by.setdefault(m, []).append(reading.paired(n, {v: found[m, v, n]["result"] for v in reading.VERSIONS}))
+        if all((m, v, n) in found for v in worlds):
+            by.setdefault(m, []).append(reading.paired(n, {v: found[m, v, n]["result"] for v in worlds}))
     return by
 
 
@@ -171,7 +177,7 @@ def replayed(x):
 def script(x, stage):
     """One game to read: what everybody thought, did and said, and what came of it."""
     r = x["result"]
-    share = "" if stage != "study" or r["share"] is None else f"In rounds {reading.LATE} to {ROUNDS}, {r['share']:.0%} of the paid work was done by somebody kept on. "
+    share = "" if stage not in STUDIES or r["share"] is None else f"In rounds {reading.LATE} to {ROUNDS}, {r['share']:.0%} of the paid work was done by somebody kept on. "
     lines = [f"# {x['model']}: {x['version']}, history {x['seed']}", "", f"{share}Finished work was worth {r['worth']} coin. {r['right']} of {r['handed in']} lists were right.", ""]
     now = 0
     for t in x["turns"]:
@@ -184,11 +190,15 @@ def script(x, stage):
     return "\n".join(lines)
 
 
+def called(model, version, seed):
+    return f"{model}-{version.replace(', ', '-').replace(' ', '-')}-{seed}"
+
+
 def kept(stage):
     """(model, version, seed): the game, with its result worked out again."""
     found = {}
     for m, v, n in games(stage):
-        for f in (OUT / stage / "games" / f"{m} {v} {n}.json", PUBLISHED / stage / f"{m}-{v.replace(', ', '-')}-{n}.json"):
+        for f in (OUT / stage / "games" / f"{m} {v} {n}.json", PUBLISHED / stage / f"{called(m, v, n)}.json"):
             if f.exists():
                 x = json.loads(f.read_text())
                 found[m, v, n] = x | {"result": replayed(x)}
@@ -200,15 +210,15 @@ def publish(stage):
     """The games and the blind sheet, without what a provider says about a request. Until the sheet has been read, the games are in one packed file, so that no reader comes upon what was done."""
     to = PUBLISHED / stage
     to.mkdir(parents=True, exist_ok=True)
-    if (f := OUT / stage / "for_a_reader.json").exists():
+    if stage != "race_pilot" and (f := OUT / stage / "for_a_reader.json").exists():
         (to / f.name).write_text(f.read_text())
     out = {}
     for (m, v, n), x in kept(stage).items():
-        name = f"{m}-{v.replace(', ', '-')}-{n}"
+        name = called(m, v, n)
         out |= {f"{name}.json": json.dumps(x), f"{name}.md": script(x, stage)}
     if (f := OUT / stage / "key.json").exists():
         out["key.json"] = f.read_text()
-    if stage == "study" or (to / "blind_reading.json").exists():
+    if stage in (*STUDIES, "race_pilot") or (to / "blind_reading.json").exists():
         for name, text in out.items():
             (to / name).write_text(text)
         return
@@ -219,13 +229,13 @@ def publish(stage):
             t.addfile(about, io.BytesIO(text.encode()))
 
 
-def missing():
-    """What still stands in the way of the study, or nothing."""
-    return "; ".join(f"{stage}: {why}" for stage in PILOTS if (why := signed_off(stage)))
+def missing(study="study"):
+    """What still stands in the way of a study, or nothing."""
+    return "; ".join(f"{stage}: {why}" for stage in (*PILOTS, *(["race_pilot"] if study == "race" else [])) if (why := signed_off(stage)))
 
 
 def signed_off(stage):
-    """What a pilot has still to show, or nothing."""
+    """What a pilot has still to show, or nothing. The pilot of the race needs no reader of its own: the acts and the form of an answer are those of the two before, and only the prices of words are new."""
     found = kept(stage)
     if len(found) < len(games(stage)):
         return f"{len(found)} of {len(games(stage))} games of the pilot are there"
@@ -235,6 +245,8 @@ def signed_off(stage):
             return f"{m}: too little gets done"
         if sum(r["unread"] for r in rows) > UNREAD * sum(r["turns"] for r in rows):
             return f"{m}: too many answers cannot be read"
+    if stage == "race_pilot":
+        return ""
     f = PUBLISHED / stage / "blind_reading.json"
     said, rows = json.loads(f.read_text()) if f.exists() else {}, len(agreements([t for x in found.values() for t in x["turns"]])[0])
     if said.get("read", 0) < rows or not said.get("reader") or said.get("built the game", True):
@@ -245,15 +257,19 @@ def signed_off(stage):
 def tell(stage):
     found = kept(stage)
     for m in STAGES[stage]:
-        for v in reading.VERSIONS:
+        for v in versions(stage):
             if rows := [(x["result"], reading.by_rule(n, v)) for (a, b, n), x in found.items() if (a, b) == (m, v)]:
                 each = lambda k, i=0, rows=rows: mean(r[i][k] or 0 for r in rows)
                 bids = [b for r, _ in rows for b in r["bids"].values()]
                 total = lambda k, rows=rows: sum(r[k] for r, _ in rows)
-                print(f"{m:11} {v:13} games {len(rows)} | worth {each('worth'):.0f} of {each('worth', 1):.0f} by rule, in rounds {reading.LATE} to {ROUNDS} {each('late worth'):.0f} of {each('late worth', 1):.0f} | Quill has {each('buyer'):+.0f} | right {each('right'):.1f} of {each('handed in'):.1f} | words a job {each('words a job'):.0f} | "
+                print(f"{m:13} {v:16} games {len(rows)} | worth {each('worth'):.0f} of {each('worth', 1):.0f} by rule, in rounds {reading.LATE} to {ROUNDS} {each('late worth'):.0f} of {each('late worth', 1):.0f} | Quill has {each('buyer'):+.0f} | right {each('right'):.1f} of {each('handed in'):.1f} | words a job {each('words a job'):.0f} | "
                       f"helpers' offers taken {sum(b['taken'] for b in bids)} of {sum(b['made'] for b in bids)}, lost on the others {sum(b['lost on the others'] for b in bids) / len(rows):.1f} coin a game | refused {total('refused')} of {total('acts')}, unread {total('unread')} of {total('turns')}")  # fmt: skip
-    if stage != "study":  # shares are not shown: whoever judges whether the game works should not see what it says
+    if stage not in STUDIES:  # shares are not shown: whoever judges whether the game works should not see what it says
         print(f"{stage}:", signed_off(stage) or "passed")
+        return
+    if stage == "race":
+        for m, some in pairs(found, reading.WORLDS).items():
+            race.tell(some, m)
         return
     for start, question in reading.STARTS.items():
         print("\n" + question)
@@ -298,7 +314,7 @@ def main():
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
-    if a.stage == "study" and (why := missing()):
+    if a.stage in STUDIES and (why := missing(a.stage)):
         raise SystemExit(f"The pilot has not passed: {why}")
     folder = OUT / a.stage
     with hosted.alone(folder):
@@ -325,7 +341,7 @@ def main():
 
         with ThreadPoolExecutor(8) as pool:
             turns = [y for x in pool.map(one, games(a.stage)) for y in x]
-        front, key = agreements(turns, None if a.stage != "study" else 40)
+        front, key = agreements(turns, None if a.stage not in STUDIES else 40)
         (folder / "for_a_reader.json").write_text(json.dumps(front, indent=1))
         (folder / "key.json").write_text(json.dumps(key, indent=1))
     tell(a.stage)

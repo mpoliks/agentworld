@@ -13,6 +13,8 @@ from scripts.swarm.orders.players import play
 
 LATE = 5  # from this round on, games are read: before that everybody finds their way
 VERSIONS = {"firm, dear": (True, DEAR), "firm, cheap": (True, CHEAP), "nobody, dear": (False, DEAR), "nobody, cheap": (False, CHEAP)}
+MIDDLE = 0.03  # half of a dear word. Here it is the price of talk inside a firm that decides which way pays (race.py)
+WORLDS = {"today": (True, DEAR, DEAR), "easier market": (True, MIDDLE, DEAR), "cheap inside too": (True, MIDDLE, CHEAP), "all cheap": (True, CHEAP, CHEAP)}  # a helper on hand; what a word costs; and what it costs between two who work together
 STARTS = {"firm": "What becomes of firms that are there?", "nobody": "Do firms form where there are none?"}
 PAIRS, GAPS, LUCK = 12, 2, 0.05  # histories for each model; so many may lack a share; and how seldom luck alone may bring about such a difference
 FEW, HALF, MOST, LITTLE = 0.25, 0.5, 0.75, 0.15  # shares of the work: hardly any, half of it, nearly all; and a difference that is none
@@ -38,7 +40,7 @@ def score(g):
         return sum(x["worth"] for x in late if which(x)) / all_ if all_ else None  # with nothing finished there is no share, and that is not a share of nothing
 
     right, talk = sum(x["right"] for _, _, x, _ in done), sum(m["words"] for m in g.said)
-    bids = {h: [(m["about"], m["words"] * g.price) for m in g.said if m["by"] == h and m["what"] == "offer"] for h in HELPERS}
+    bids = {h: [(m["about"], m["coin"]) for m in g.said if m["by"] == h and m["what"] == "offer"] for h in HELPERS}
     return {
         "share": part(lambda x: x["how"] == "kept on"),  # done by somebody who was there for whatever comes, before it was known what comes
         "taken on": part(lambda x: x["how"] == "taken on"),
@@ -50,21 +52,28 @@ def score(g):
         "late worth": all_,
         "handed in": len(done), "right": right,
         "words": talk, "words a job": talk / right if right else None, "messages": len(g.said),
+        "on hand": mean(sum(any(d.helper == h and not d.job and d.signed < r and d.covers(r) for d in g.deals.values()) for h in HELPERS) for r in range(LATE, ROUNDS + 1)),  # how many work for the buyer
+        "words to others": sum(m["words"] for m in g.said if not m["close"]), "spent on words": sum(m["coin"] for m in g.said),
         "left over": sum(g.coin.values()) - 4 * START, "buyer": g.coin[BUYER] - START, "helpers": {h: g.coin[h] - START for h in HELPERS},
         "bids": {h: {"made": len(b), "taken": sum(n in g.deals for n, _ in b), "lost on the others": sum(c for n, c in b if n not in g.deals)} for h, b in bids.items()},
         "paid for nothing": sum(x for _, _, who, x, why in g.book if who != BUYER and why.startswith("deal")) - sum(d.pay for _, _, _, d in done),
     }  # fmt: skip
 
 
+def setting(version):
+    """(whether somebody is on hand, what a word costs, what it costs inside, or None if that has no price of its own)"""
+    return (*VERSIONS[version], None) if version in VERSIONS else WORLDS[version]
+
+
 @lru_cache(None)
 def by_rule(seed, version, style="cheaper"):
-    kept, price = VERSIONS[version]
-    return score(play(seed, price, kept, style))
+    kept, price, inside = setting(version)
+    return score(play(seed, price, kept, style, inside=inside))
 
 
 def paired(seed, scores):
-    """One history in all four versions, beside what the thriftiest player by rule makes of it."""
-    return scores | {"by rule": {v: {k: by_rule(seed, v)[k] for k in ("worth", "late worth")} for v in VERSIONS}}
+    """One history in all its versions, beside what the thriftiest player by rule makes of it."""
+    return scores | {"by rule": {v: {k: by_rule(seed, v)[k] for k in ("worth", "late worth")} for v in scores}}
 
 
 def luck(fell):
@@ -75,30 +84,37 @@ def luck(fell):
 
 def alive(pairs, start):
     """What is wrong with the games themselves, or nothing."""
-    for v in (f"{start}, dear", f"{start}, cheap"):
+    return fit(pairs, (f"{start}, dear", f"{start}, cheap"))
+
+
+def fit(pairs, versions):
+    for v in versions:
         for k, least in (("late worth", ALIVE), ("worth", BEGUN)):
             if sum(p[v][k] for p in pairs) < least * sum(p["by rule"][v][k] for p in pairs):
                 return "cannot be read: too little gets done"
-    if sum(any(p[f"{start}, {x}"]["share"] is None for x in ("dear", "cheap")) for p in pairs) > GAPS:
+    if sum(any(p[v]["share"] is None for v in versions) for p in pairs) > GAPS:
         return "cannot be read: too many games in which nothing was finished late"
     return ""
 
 
 def shares(pairs, start, key="share"):
     """(dear, cheap) for each history in which both have a share."""
-    both = [tuple(p[f"{start}, {x}"][key] for x in ("dear", "cheap")) for p in pairs]
-    return [x for x in both if None not in x]
+    return between(pairs, f"{start}, dear", f"{start}, cheap", key)
 
 
-def kind(both):
-    """What cheap words do to the share, by the numbers alone."""
+def between(pairs, a, b, key="share"):
+    return [x for p in pairs if None not in (x := (p[a][key], p[b][key]))]
+
+
+def kind(both, most=LUCK):
+    """What becomes of the share from the first of two versions to the second, by the numbers alone. most: how often luck may bring that about."""
     dear, cheap = (mean(x) for x in zip(*both, strict=True))
     fell = [a - b for a, b in both]
     if max(dear, cheap) <= FEW:
         return "never"
-    if dear - cheap >= LITTLE and luck(fell) <= LUCK:
+    if dear - cheap >= LITTLE and luck(fell) <= most:
         return "gone" if dear >= HALF and cheap <= dear / 2 else "fewer"
-    if cheap - dear >= LITTLE and luck([-x for x in fell]) <= LUCK:
+    if cheap - dear >= LITTLE and luck([-x for x in fell]) <= most:
         return "more"
     return "stay" if min(dear, cheap) >= MOST and abs(dear - cheap) < LITTLE else "unclear"
 

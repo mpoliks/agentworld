@@ -2,6 +2,8 @@
 
 *Built on 27 December 2026. Four pilots have been played, each after faults in the one before were mended. Both models of the study have passed them, INTELLECT-4 and Mistral 5 Flash. The study has not begun: it waits for somebody from outside to read the deals blind. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the pilots](#what-the-fourth-pilot-showed). Each section says what was known at the time.*
 
+**A sharper version is designed:** [Two prices](two_prices.md) gives talk inside a firm and talk with others a price each. If a reviewer from outside agrees, it is played in place of the study below.
+
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
 **Why a new and smaller test.** [An earlier review](transition_review.md) found that the larger world cannot answer this, however well it is mended. Its jobs were only long contracts: each farm had one field, so there was never anything to tell anybody. What dealing costs was a table of ours. And jobs vanished at today's costs too, so there was nothing left for cheap words to dissolve.
