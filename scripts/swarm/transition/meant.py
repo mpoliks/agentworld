@@ -18,6 +18,7 @@ from pathlib import Path
 from scripts.swarm.transition import replay
 
 WORK = re.compile(r"promise ([\d.]+) hours from day (\d+) to (\d+)")
+SIDES = re.compile(r"you give them (.*?), and they give you (.*?)\. Up to ")
 PAY = re.compile(r"([\d.]+) (coin|grain)(?: from day (\d+) to (\d+) every (\d+))?")
 
 
@@ -27,17 +28,18 @@ def offers(run):
     for d in run["days"]:
         for s in d.get("steps", ()):
             for came in s.get("came") or ():
-                said, _, after = came.partition(": offer ")
-                work = WORK.search(said)
-                if not said.startswith("offer ") or not after or not work or int(work[3]) <= int(work[2]):
+                sides = SIDES.search(came) if came.startswith("offer ") else None
+                works = [WORK.search(x) for x in sides.groups()] if sides else [None, None]
+                if (works[0] is None) == (works[1] is None):
                     continue
-                pay = PAY.search(said.replace(work[0], ""))
-                if not pay:
+                hires = works[0] is None
+                work, pay = works[hires], PAY.search(sides[2 - hires])
+                if not pay or int(work[3]) <= int(work[2]):
                     continue
                 hours, days = float(work[1]), int(work[3]) - int(work[2]) + 1
                 grain, wage = d["rates"][home[s["seat"]]][:2]
                 worth = float(pay[1]) * (grain if pay[2] == "grain" else 1) * ((int(pay[4]) - int(pay[3])) // int(pay[5]) + 1 if pay[3] else 1)
-                yield {"day": d["day"], "who": s["seat"], "hires": work.start() > said.index(pay[0]), "said": said[6:], "as read": worth / (hours * days) / wage, "as a total": worth / hours / wage}
+                yield {"day": d["day"], "who": s["seat"], "hires": hires, "said": f"{pay[0]} for {work[0]}", "as read": worth / (hours * days) / wage, "as a total": worth / hours / wage}
 
 
 def main():

@@ -66,10 +66,10 @@ def answers(name, model, records=False):
     return text[: text.rfind("\n") + 1]  # the last line may still be being written
 
 
-def pack(name, model):
-    """Publish the answers of a run. Of one that is still being played, only days that are over."""
+def pack(name, model, paused=False):
+    """Publish the answers of a run. Of one that is still being played, only days that are over; of one that is paused, all."""
     lines = answers(name, model).splitlines()
-    if not (live.OUT / name / "world.json").exists():
+    if not paused and not (live.OUT / name / "world.json").exists():
         lines = lines[: len(lines) // LOT * LOT]
     (RECORDS / name).mkdir(parents=True, exist_ok=True)
     for i in range(0, len(lines), LOT):
@@ -268,6 +268,7 @@ def main():
     parser.add_argument("--records", action="store_true", help="from the published answers, and not from a run on this machine")
     parser.add_argument("--table", action="store_true", help="print every day")
     parser.add_argument("--pack", action="store_true", help="only publish the answers")
+    parser.add_argument("--paused", action="store_true", help="with --pack: nobody plays this run now, so publish the unfinished day too")
     a = parser.parse_args()
     a.to.mkdir(parents=True, exist_ok=True)
     for r in a.runs:
@@ -275,7 +276,7 @@ def main():
         arm = label.rpartition("-")[2]
         model = MODELS[label.removesuffix(arm)]
         if a.pack:
-            pack(name, model)
+            pack(name, model, a.paused)
             continue
         out = write(a.to, label, name, model, ARMS[arm], a.seed, a.dear, a.records)
         if a.table:
