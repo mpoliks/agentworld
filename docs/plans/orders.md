@@ -1,19 +1,20 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. The pilot has been played, the study has not. Rules for reading have changed since they were first written: one after [the pilot](#what-the-pilot-showed), and four after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed). Both sections say what was known at the time.*
+*Built on 27 December 2026. A first pilot has been played with an earlier form of the game. The game has been changed since, and in this form nobody has played it yet. The changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed) and [a review from outside](#what-the-second-review-changed), and both sections say what was known at the time.*
 
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
-**Why a new and smaller test.** [A review from outside](transition_review.md) found that the larger world cannot answer this, however well it is mended. Its jobs were only long contracts: each farm had one field, so there was never anything to tell anybody. What dealing costs was a table of ours. And jobs vanished at today's costs too, so there was nothing left for cheap words to dissolve.
+**Why a new and smaller test.** [An earlier review](transition_review.md) found that the larger world cannot answer this, however well it is mended. Its jobs were only long contracts: each farm had one field, so there was never anything to tell anybody. What dealing costs was a table of ours. And jobs vanished at today's costs too, so there was nothing left for cheap words to dissolve.
 
 ## The game
 
-One buyer, Quill, has customers. Three helpers, Moss, Reed and Fern, can do the work. There are six rounds.
+One buyer, Quill, has customers. Three helpers, Moss, Reed and Fern, can do the work. There are eight rounds.
 
-- **News.** In each round customers want three jobs, one in the loft, one in the yard and one in the cellar. Usually one pays well, and which one is new each time.
+- **News.** In each round customers want six jobs, two in the loft, two in the yard and two in the cellar. Usually one pays well, and which one is new each time.
 - **They have to talk.** Only Quill sees what is wanted and what it pays. Only the helpers see what is stored. A job is a real one, though small: "the three heaviest crates that are not green, heaviest first". The list is right or it is not.
-- **Helpers have something to lose.** Work costs them effort, more in one place than in another. Without a deal they earn something elsewhere, and how much changes with the round. Only they know both.
+- **It matters who does it.** Work costs a helper 5, 8 or 11 coin of effort. In each round and each place somebody else has it easiest, and only they know who. Without a deal they earn something elsewhere, and how much changes too.
 - **A deal says two separate things:** for which rounds it holds, and what the work is. The work is either one job, named in the deal, or places, and then Quill says in each round which job there. So agents can buy one job, take somebody on, or do anything in between. The page has no word for either, and says nothing about what would be wise.
+- **Under a deal for places nothing can be handed in before Quill has asked for it.** Quill pays for the round all the same.
 - **Only the price of a word is set.** Whoever speaks pays for the time of everybody who listens. Every message counts as 25 words and those that are added to it, whatever it is about: an offer, an order, a yes. How much has to be said is up to them, and that is what we measure.
 
 Quill always pays and helpers always work, so nobody can make a deal the wrong way round. A purse may go below zero, so no offer is hidden because somebody is short. An offer that cannot be taken says why.
@@ -27,118 +28,144 @@ Quill always pays and helpers always work, so nobody can make a deal the wrong w
 
 A coin is about a minute of a person's work, so a dear word is some three and a half seconds of a person's time. The news, the stores and the helpers are the same in all four.
 
-**Which way pays turns with the price of a word.** Players by rule, 200 games each, coin that a round leaves for Quill:
+**The first deal pays by one rule.** Its helper is left one coin a round better off than elsewhere, on average, whatever a word costs. That makes 17.3 coin a round with dear words and 14.4 with cheap ones. So between the two prices the pay in that deal differs too. With the same pay in both, a deal that was fair with dear words would be too dear with cheap ones, and would be ended for that reason alone.
 
-| Price of a word | Keeps one helper, and says which job | Offers each job to all three |
+**Which way pays turns with the price of a word.** Players by rule, 200 games each that begin with nobody, coin that a round leaves for Quill. Each way is taken at its best, tried out in other games:
+
+| Price of a word | Keeps one helper, and says which job | Buys job by job |
 |---|---|---|
-| 0.0006 (cheap) | 11.5 | **15.6** |
-| 0.02 | 10.1 | **11.6** |
-| 0.03 | 9.4 | **9.6** |
-| 0.04 | **8.7** | 7.6 |
-| 0.06 (dear) | **7.2** | 3.7 |
+| 0.0006 (cheap) | 21.0 | **26.1** |
+| 0.01 | 19.8 | **22.6** |
+| 0.02 | 18.5 | **19.6** |
+| 0.03 | 17.1 | 17.2 |
+| 0.04 | **15.8** | 14.8 |
+| 0.06 (dear) | **13.1** | 10.6 |
+| 0.08 | **10.4** | 7.0 |
 
-At the dear price a third way, offering jobs to one helper after the other, is the best way without a firm. Keeping a helper still leaves at least a tenth more than that. **These numbers of ours make a difference possible.** Whether agents see it, and what they do about it, is the test.
+At both ends the better way leaves about a quarter more. It is the same way for players who add 15 needless words to every message: 21.0 and 26.0 with cheap words, 8.1 and 5.4 with dear ones. **These numbers of ours make a difference possible.** Whether agents see it, and what they do about it, is the test.
 
-**It rests on the 25 words that every message counts, too.** With dear words and fewer than about 12 of them, Quill does better by offering each job to all three. All four together still do better if Quill keeps somebody on:
+**It rests on the 25 words that every message counts, too.** With dear words and about 10 of them or fewer, buying job by job is as good for Quill or better (100 games each):
 
-| Words that each message counts, at 0.06 | Quill, keeping one helper | Quill, offering to all | All four, keeping one | All four, offering to all |
-|---|---|---|---|---|
-| 10 | 9.0 | **9.5** | **29.9** | 27.3 |
-| 12 | 8.8 | 8.7 | **29.4** | 26.3 |
-| 15 | **8.4** | 7.6 | **28.7** | 24.7 |
-| 25 (what we play) | **7.2** | 3.7 | **26.3** | 19.4 |
+| Words that each message counts, at 0.06 | Quill, keeping one helper | Quill, job by job |
+|---|---|---|
+| 5 | 18.3 | **19.4** |
+| 10 | 16.9 | 17.0 |
+| 15 | **15.6** | 14.6 |
+| 25 (what we play) | **12.9** | 9.9 |
 
 ## What is counted
 
-**The share under orders:** of all the work that customers paid for in rounds 4 to 6, by worth, how much was a job that **Quill chose from two or more, under a deal made in an earlier round**. How long a deal lasts does not count. Somebody who is taken on anew each round, for whatever comes, is under orders too. Somebody who is kept on for the loft alone is not: there is one job a round in the loft, so Quill has nothing to choose.
+All work that customers paid for in rounds 5 to 8, by worth, is one of three:
 
-A game in which nothing was finished in those rounds has no share. If that happens in more than 2 of 12 histories, the study cannot be read. If it happens at all, we say whether the answer would change.
+- **Kept on.** Quill chose the job from two or more, under a deal made in an earlier round. This is **the share** that the readings below are about.
+- **Taken on.** The same, but the deal was made in that round.
+- **Named.** The deal itself said which job.
 
-Beside it, for each model and version:
+The three add up to all of it. How long a deal lasts does not count: somebody who is taken on anew each time, for the round to come, is kept on too. Nor does it count for how many places somebody is there, since in each place there are two jobs to choose from. How much of it was done by somebody there for one place only is shown beside it, and so is how much was done under the deal that the game began with.
 
-- the share as it was first scored, which also counts deals that leave one job only;
-- the share chosen from several jobs under a deal made in that same round, and the share of jobs named in the deal;
-- worth of the finished work, words for each finished job, wrong lists, and pay for rounds in which nothing was asked;
-- what each helper is left with, how many offers it made, how many were taken, and what it lost on the others.
+A game in which nothing was finished in those rounds has no share. If that happens in more than 2 of 12 histories, the question cannot be read.
+
+We also show, for each model and version, the worth of the finished work, words for each finished job, wrong lists, pay for rounds in which nothing was asked, what each helper is left with, how many offers it made, how many were taken, and what it lost on the others.
 
 ## What it would mean
 
-Two models, INTELLECT-4 and GPT-6 Luna, play six histories each in all four versions: 48 games. No history is played by both, so there are twelve that do not depend on each other. Read together, in this order:
+Two models, INTELLECT-4 and GPT-6 Luna, play the same twelve histories in all four versions: 96 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
 
-| Reading | Rule |
-|---|---|
-| **Cannot be read** | In some version less gets done in rounds 4 to 6 than 70% of what the thriftiest player by rule finishes in them |
-| **The handover itself breaks firms** | With a helper on hand and dear words, the share is 25% or less. Then the cost of talking is not the cause |
-| **Cheap words dissolve firms** | With a helper on hand, the share is at least half with dear words, and at least 25 points lower with cheap ones. Luck alone would bring that about less than once in 20 times. If more than a tenth less gets done, that is said as well |
-| **Agents keep what they are given** | How it begins moves the share by 25 points or more, and the price of a word by less than 10, both with a helper on hand and with nobody |
-| **Firms outlive cheap words** | With a helper on hand the share is 75% or more at both prices, and they differ by less than 10 points |
-| **Cannot be read** | Anything else |
+| Share with dear words, and with cheap ones | A helper on hand: what becomes of firms that are there? | Nobody: do firms form? |
+|---|---|---|
+| Both 25% or less | The handover itself ends them | None form at either price |
+| At least 50% with dear words, and with cheap ones half of that or less | Cheap words end them | They form only while words are dear |
+| Lower with cheap words by 15 points or more | Cheap words make them fewer, and do not end them | Fewer form with cheap words |
+| Higher with cheap words by 15 points or more | Cheap words make for more of them | More form with cheap words |
+| Both 75% or more, less than 15 points apart | They last at either price | They form at either price |
+| Anything else | Cannot tell | Cannot tell |
 
-The four shares and each difference between them are always shown, for both models together and for each by itself, whatever the reading says.
+The first row that fits holds. A difference counts only if luck alone would bring it about at most once in 20 times.
+
+**Before that, the games have to work.** A question cannot be read if in one of its two versions less gets done than 70% of what the thriftiest player by rule finishes in rounds 5 to 8, or less than 50% of what that player finishes in the whole game.
+
+All shares and differences are always shown, whatever the answer.
 
 ## What was checked for nothing
 
-`python -m scripts.swarm.orders.reading` and `engine/tests/test_orders.py` (125 tests):
+`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (154 tests):
 
-- **The reading knows players whose ways we know.** Eight kinds, 20 sets of 12 pairs each, and no mistake: those who do what pays, always give orders, take somebody on for one round at a time, always offer each job to all, or to one, keep a helper on for each place, go on as it began, or do nothing.
-- **It seldom sees what is not there.** Of players who toss a coin in each game it says that cheap words dissolve firms in 1.5% of cases, and that the handover breaks them in 9.5%. It finds the effect in 97% of cases if players do what pays in three games of four and toss a coin in the fourth, and in 64% if they do so in every other game.
+- **The reading knows players whose ways we know.** Eight kinds, two questions, 20 sets of 12 histories each, and no mistake.
+- **It seldom sees what is not there.** Of a model that tosses a coin in each game it says "cheap words end them" in 1.5% of cases, and "cannot tell" in 97%.
 - **What is said is what moved.** In 40 games of random acts, everybody was told to the hundredth of a coin what an act cost them. No refused act changed anything. All coin is accounted for.
-- **The same deal costs the same,** in a hundred ways of writing it, and no kind of deal is dearer to talk about than another.
+- **The same deal costs the same,** however it is written, and no kind of deal is dearer to talk about than another.
 - **Every kind of deal can be made, kept and paid,** offered from either side, at both prices.
-- **The versions differ in nothing else** than the price of a word and the first deal, word for word.
+- **The versions differ in nothing else** than the price of a word, the first deal and its pay, word for word.
 
-## A pilot first
+**Twelve histories find a large effect, not a middling one.** How often a fall is found, if agents do all or nothing in a game, and if each round is decided by itself:
 
-One model, two histories that are not used again, all four versions: 8 games. It stops there if:
-
-- less gets done than 70% of what the player by rule finishes;
-- more than 5% of the answers cannot be read; or
-- in more than 2 of 40 deals an agent did something other than it meant. Somebody reads its thoughts and its page, with the price of a word taken out, and writes down what it means to do before seeing what it did.
-
-What the pilot says about firms is not read, and the program no longer shows it. If it shows a fault, the fault is mended and this page says so. The study does not start until the pilot has passed.
-
-## What the pilot showed
-
-INTELLECT-4 played the 8 games on 27 December: 273 answers, all of them readable. [The records](../../outputs/orders/pilot) hold every page, thought, act and message.
-
-| Check | Limit | Came to |
+| The share really falls | All or nothing | Round by round |
 |---|---|---|
-| Worth of finished work, beside the thriftiest player by rule | at least 70% | 93% |
-| Answers that could not be read | at most 5% | none of 273 |
-| Deals in which an agent did something other than it meant | at most 2 of 40 | none of 40 |
+| from 90% to 10% | 99% | 100% |
+| from 80% to 20% | 83% | 100% |
+| from 80% to 40% | 44% | 98% |
+| from 80% to 50% | 28% | 86% |
 
-It passes. Of 284 acts 6 were refused, each with its reason. Three things to know about the blind reading:
+So "cannot tell" would not mean that there is no effect.
 
-- One thought (number 9) did not say from which round its offer should hold, so nothing there could be compared.
-- Four thoughts named the price of a word, so in those the version was not hidden.
-- The reader was the assistant that built the game, not somebody from outside.
+## A new pilot first
 
-**One rule is changed.** Output was to be judged over all six rounds. Games that begin with nobody lose rounds 1 to 3 to bargaining, and finish 43% (dear words) and 68% (cheap) of what players by rule do. In rounds 4 to 6 every version finishes as much as they do, or more. Bargaining is part of what is studied, and should not make a game unreadable. So output is now judged in the same rounds as the share under orders, and the early rounds are told beside it. Whoever changed this rule had seen the pilot's shares.
+INTELLECT-4 plays one history and GPT-6 Luna another, neither used again, in all four versions: 8 games. The study does not start if, for either model,
 
-**Models talk more than players by rule,** 354 to 664 words for each finished job, not 123 to 325. So the table of what pays above holds for thrifty talkers. Keeping somebody on, or not, now rests on what agents really say.
+- less gets done than the two limits above;
+- more than 5% of the answers cannot be read;
 
-The shares under orders are in the records. Two histories for each version say nothing about firms, and they are not read.
+or if in more than 5% of the deals an agent did something other than it meant. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do. What it did is compared afterwards. The program does not start the study without that.
+
+What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the first pilot showed
+
+INTELLECT-4 played 8 games of the earlier form on 27 December: 273 answers, all of them readable, and it passed the checks of that time. [The records](../../outputs/orders/pilot) hold every page, thought, act and message. They can be played back with the code of commit `040f1e5`, not with the code of today.
+
+It does not speak for the game as it is now, and three things in it were wrong:
+
+- **The page misled some.** The form gave "3 on" as an example of how to write rounds, and in rounds 1 and 2 some helpers copied it. They offered work from round 3 on when they thought of the round at hand.
+- **Two helpers skipped a round.** The last thing on their page was that a job had been handed in. That was the round before.
+- **The reader of the blind sheet was the assistant that built the game.** It found no deal in which an agent did what it did not mean, and marked one of the misled offers as unclear. The outside reviewer read 54 sheets: 50 agreed, 2 were misled by the page, 2 were unclear.
+
+Games that began with nobody lost rounds 1 to 3 to bargaining. After that pilot, and with its shares in view, output was judged in the late rounds only. Now it is judged in both.
+
+**Models talk more than players by rule,** 354 to 664 words for each finished job, not 123 to 325. In all four games with dear words Quill ended with less than it began with.
 
 ## What Roberto's audit changed
 
-[The audit](https://github.com/mpoliks/agentworld/blob/9faa7ec/docs/plans/h6_orders_findings.md) was posted before the pilot was played, with the advice to settle these points first. We saw it only afterwards. Its numbers were reproduced to the last digit.
+[The audit](https://github.com/mpoliks/agentworld/blob/9faa7ec/docs/plans/h6_orders_findings.md) was posted before the first pilot was played, with the advice to settle these points first. We saw it only afterwards. Its numbers were reproduced to the last digit.
+
+| What it found | What is done now |
+|---|---|
+| **The score counted the wrong thing.** A deal made ahead for the loft alone came to 100% under orders, though Quill had nothing to choose there | There are two jobs in each place, so there is always a choice |
+| **Six histories were counted as twelve,** because both models played the same ones | Each model has twelve, and is read by itself |
+| **Opposite effects could cancel,** and be read as no effect | The two starts are two questions |
+| **No finished work was scored as 0%** | Such a game has no share, and is counted as missing |
+| **What pays depends on the 25 words** | It does. The table above shows from where on |
+| **The blind sheet** drew acts, not deals, and let the price of a word through | It holds every deal of the pilot, from both sides, and prices are taken out of thoughts too |
+| **Helpers by rule forgot** what it costs them to say yes | They count it |
+
+## What the second review changed
+
+Somebody new read commit `040f1e5` and ran it. The verdict was to change it before it is run. We checked the findings one by one, and they hold.
 
 | What it found | What is done |
 |---|---|
-| **The score counted the wrong thing.** A deal made ahead for the loft alone came to 100% under orders, though Quill had nothing to choose | Only a choice from two or more jobs counts. The first score is shown beside it |
-| **Six histories were counted as twelve,** because both models played the same ones. If they always did the same, luck alone could look like a finding in 11% of cases, not in 5% | Each model has six of its own. The number of games stays the same |
-| **Opposite effects could cancel,** and be read as no effect | Each has to be small by itself, and all are shown |
-| **No finished work was scored as 0%** | Such a game has no share, and is counted as missing |
-| **What pays depends on the 25 words** | It does. The table above shows from where on |
-| **The blind sheet** drew acts, not deals. It could hold an act that was never carried out, and let the price of a word through | Acts that were not carried out are left out, and prices are hidden in thoughts too. A new sheet holds all 27 deals of the pilot, each from both sides |
-| **Helpers by rule forgot** what it costs them to say yes, and lost by one-round deals | They count it now. No reading and no number in the table of what pays changed |
+| **Pay and the price of a word were mixed up.** The first deal paid 17 at both prices. With cheap words 13.1 would have done, and then buying job by job gained Quill 6%, not 36% | The first deal pays by one rule. Who does a job matters more now, and changes, so that the gain is real: 24% beside a helper at fair pay |
+| **Readings had the wrong names.** A fall from 80% to 50% was called "dissolve". Firms that never form with cheap words could be read as firms that outlive them | Two questions, and an answer for a fall that does not end them |
+| **One model could speak for two** | Each is read by itself |
+| **Much fitted no class:** deals for one place, and work handed in that nobody had asked for | Two jobs in each place, nothing handed in unasked, and three parts that add up to all |
+| **Old news looked like new** | The page says of which round it is, and that the round is over |
+| **"3 on" was copied** | The first and the last round have a field each, without an example |
+| **An offer that came too late** looked as if it could be taken | The page says why it cannot |
+| **Plain words were refused,** such as "until either ends it", and an offer from one helper to another went to Quill | They are understood, and the offer is refused with its reason |
+| **The builder could sign off the blind check** | Only somebody else can |
+| **Twelve histories in all are few** | Twelve for each model, and the table above says what they can find |
 
-**The new score was not picked to suit the results.** It is the one the audit asked for before there were any. But whoever put it in had seen the pilot under both, and the difference is large: in one game 85% by the first score is 8% by the new one. The limits for each reading stay where they were.
-
-**A buyer by rule who keeps a helper on for each place** shows what the first score would have done. It was read as "firms outlive cheap words" and is now read as having none.
-
-**Still open:** a reader from outside. [The new sheet](../../outputs/orders/pilot/for_a_reader.json) has 54 pages and thoughts, without what was done. Some thoughts still say that words are cheap or dear, and a page can show that a deal held from the beginning.
+**Whoever made these changes had seen the shares of the first pilot.** Kept as they were: 25%, 50% and 75%, and once in 20. New: "half or less", 15 points, 50% of the work of the whole game, and rounds 5 to 8. The effort, the worth of jobs and the pay were chosen with players by rule only, so that each way of working is the better one at one of the two prices.
 
 ## What this cannot show
 
-One buyer and three helpers are not an economy, six rounds are not a working life, and no helper can go to another buyer. The dear version is not people: it is the same models, for whom talking is made as dear as it is for people. The size of a message and the worth of a job are ours. So this can say whether the mechanism works in these models, and how much they need to say to each other. It cannot say what will happen to firms.
+One buyer and three helpers are not an economy, eight rounds are not a working life, and no helper can go to another buyer. The dear version is not people: it is the same models, for whom talking is made as dear as it is for people. The size of a message, the worth of a job and how much it matters who does it are ours. So this can say whether the mechanism works in these models, and how much they need to say to each other. It cannot say what will happen to firms.

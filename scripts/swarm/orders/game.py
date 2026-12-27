@@ -1,4 +1,4 @@
-"""One buyer, three helpers, six rounds (docs/plans/orders.md).
+"""One buyer, three helpers, eight rounds (docs/plans/orders.md).
 
 Only the buyer sees what customers want. Only the helpers see what is there to work with. So nothing is done unless they talk,
 and talking costs both sides. A deal says for which rounds it holds, and what work it is for: one job that is named in it, or
@@ -11,22 +11,32 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-ROUNDS = 6
+ROUNDS = 8
 BUYER, HELPERS = "Quill", ("Moss", "Reed", "Fern")
 EVERYBODY = (BUYER, *HELPERS)
 PLACES = ("loft", "yard", "cellar")
-JOBS = dict(zip("ABC", PLACES, strict=True))
+JOBS = {k: p for p, two in zip(PLACES, ("AB", "CD", "EF"), strict=True) for k in two}  # two in each place: so whoever is there for a place can still be told what to do
 HEAD = 25  # words that every message counts as, on top of its own: somebody has to turn to it
 START = 100.0
 # Coin is about what a minute of a person's work is worth. A word takes a person some three and a half seconds, to write or to
 # read and think over. A model needs about a hundredth of that.
 DEAR, CHEAP = 0.06, 0.0006
-WORTH = ((26, 36), (7, 12), (3, 6))  # what the best, the second and the third job of a round pay
+WORTH = ((34, 44), (9, 15), (3, 7), (3, 7), (2, 5), (2, 5))  # what the jobs of a round pay, from the best on
 QUIET, QUIETER = 1 / 6, 0.5  # some rounds are quiet: then all pay half of that
-EFFORT = (5, 7, 9)  # what a job costs a helper, by place: in another order for each
-ELSEWHERE, WANTED = (4, 10), 1 / 3  # what a helper earns elsewhere in a round without a deal; and how often it is the higher
-WAGE = 17.0  # what the deal pays that some games begin with
+EFFORT = (5, 8, 11)  # what a job costs a helper: new in each round, and in each place one of the three has it easiest
+ELSEWHERE, WANTED = (4, 8), 1 / 3  # what a helper earns elsewhere in a round without a deal; and how often it is the higher
+SPARE = 1.0  # so much better off than elsewhere, on average, is a helper under the deal that some games begin with
 COLOURS = ("red", "blue", "green", "white")
+
+
+def usual():
+    """What a round elsewhere brings, on average."""
+    return ELSEWHERE[0] * (1 - WANTED) + ELSEWHERE[1] * WANTED
+
+
+def wage(price):
+    """What the first deal pays. It leaves the helper the same at every price of a word: or a deal that was fair while words were dear would be too dear once they are cheap."""
+    return round(sum(EFFORT) / 3 + usual() + 2 * HEAD * price + SPARE, 1)
 
 
 class Refused(ValueError):
@@ -77,6 +87,9 @@ class Deal:
     def covers(self, r):
         return self.first <= r and (self.last is None or r <= self.last)
 
+    def void(self):
+        return self.last is not None and self.last < self.first
+
     def meets(self, first, last):
         return (last is None or self.first <= last) and (self.last is None or first <= self.last)
 
@@ -111,18 +124,23 @@ class History:
 
     def __post_init__(self):
         rng = random.Random(f"orders {self.seed}")
-        self.effort = {h: dict(zip(rng.sample(PLACES, 3), EFFORT, strict=True)) for h in HELPERS}
+        self.effort = []  # for each round: helper, place, coin
         self.kept = HELPERS[self.seed % 3]  # who has a deal already, where somebody does
         for _ in range(ROUNDS):
             sheds, jobs = {}, {}
+            who, cost = rng.sample(HELPERS, 3), rng.sample(EFFORT, 3)
+            self.effort.append({h: {p: cost[(who.index(h) + i) % 3] for i, p in enumerate(PLACES)} for h in HELPERS})
             worth = [rng.randint(*x) for x in WORTH]
             if rng.random() < QUIET:
                 worth = [max(2, round(x * QUIETER)) for x in worth]
             rng.shuffle(worth)
+            for place in PLACES:
+                sheds[place] = tuple(Crate(f"{place[0].upper()}{i + 1}", rng.choice(COLOURS), w) for i, w in enumerate(rng.sample(range(11, 99), 7)))
             for (letter, place), value in zip(JOBS.items(), worth, strict=True):
-                weights = rng.sample(range(11, 99), 7)
-                sheds[place] = tuple(Crate(f"{place[0].upper()}{i + 1}", rng.choice(COLOURS), w) for i, w in enumerate(weights))
-                jobs[letter] = Job(letter, place, *wish(rng, sheds[place]), value)
+                one = wish(rng, sheds[place])
+                while any(one[1] == j.answer for j in jobs.values()):
+                    one = wish(rng, sheds[place])
+                jobs[letter] = Job(letter, place, *one, value)
             self.sheds.append(sheds)
             self.jobs.append(jobs)
             self.elsewhere.append({h: ELSEWHERE[rng.random() < WANTED] for h in HELPERS})
@@ -146,7 +164,7 @@ class Game:
         self.fresh = set()  # to whom something came since they last looked
         self.said = []  # every message, with what it was for: this is what we measure
         if kept:
-            self.deals[1] = Deal(1, self.h.kept, 1, None, None, PLACES, WAGE, 0)
+            self.deals[1] = Deal(1, self.h.kept, 1, None, None, PLACES, wage(price), 0)
             self.next = 2
 
     # coin and words
@@ -175,9 +193,13 @@ class Game:
 
     def hinders(self, helper, first, last):
         """Why a helper could not take on a deal for these rounds."""
-        if d := next((d for d in self.deals.values() if d.helper == helper and d.meets(first, last) and (d.last is None or d.last >= self.round)), None):
+        if d := next((d for d in self.deals.values() if d.helper == helper and not d.void() and d.meets(first, last) and (d.last is None or d.last >= self.round)), None):
             return f"deal {d.n} between {BUYER} and {helper} already holds then ({span(d.first, d.last)})"
         return None
+
+    def late(self, o):
+        """Why an offer that stands cannot be taken any more in this round."""
+        return f"{BUYER} does not look again in this round, and could not say which job" if o.first == self.round and self.step == "D" and not o.job else None
 
     def offer(self, by, to, first, last, job, places, pay, text=""):
         r = self.round
@@ -219,8 +241,8 @@ class Game:
         helper = who if o.by == BUYER else o.by
         if why := self.hinders(helper, o.first, o.last):
             raise Refused(why)
-        if o.first == self.round and self.step == "D" and not o.job:
-            raise Refused(f"{BUYER} does not look again in this round, and could not say which job")
+        if why := self.late(o):
+            raise Refused(why)
         del self.offers[n]
         self.gone[n] = o.to, f"{who} took it"
         d = self.deals[n] = Deal(n, helper, o.first, o.last, o.job, o.places, o.pay, self.round)
@@ -255,22 +277,22 @@ class Game:
         if (r, helper) in self.handed:
             raise Refused("you have handed in a job in this round already")
         due = d.job or self.asked.get((r, helper))
-        if due and due != letter:
+        if not due:
+            raise Refused(f"{BUYER} has not asked for a job under deal {d.n} in this round")
+        if due != letter:
             raise Refused(f"deal {d.n} is for job {due} in this round")
-        if JOBS[letter] not in d.places:
-            raise Refused(f"deal {d.n} is not for the {JOBS[letter]}")
         if not crates:
             raise Refused("say which crates, in order")
         job = self.h.jobs[r - 1][letter]
         first = not any(k[0] == r and x["job"] == letter and x["right"] for k, x in self.handed.items())
         right = tuple(crates) == job.answer
-        self.handed[r, helper] = {"job": letter, "crates": tuple(crates), "right": right, "worth": job.value if right and first else 0, "deal": d.n, "asked": bool(self.asked.get((r, helper)))}
-        self.move(helper, -self.h.effort[helper][job.place], "effort")
+        self.handed[r, helper] = {"job": letter, "crates": tuple(crates), "right": right, "worth": job.value if right and first else 0, "deal": d.n}
+        self.move(helper, -self.h.effort[r - 1][helper][job.place], "effort")
         n = self.message(helper, (BUYER,), f"{helper} handed in job {letter} under deal {d.n}: {', '.join(crates)}.", text, "hand in", d.n)
         if right and first:
             self.move(BUYER, job.value, "customer")
         self.told[BUYER].append((r, self.step, f"The customer of job {letter} " + (f"took it and paid you {job.value} coin." if right and first else "had it already, and pays nothing more." if right else "did not take it: these are not the right crates in the right order.")))
-        return f"job {letter} is handed in: {', '.join(crates)}. The work cost you {self.h.effort[helper][job.place]} coin of effort. {self.cost(n)}"
+        return f"job {letter} is handed in: {', '.join(crates)}. The work cost you {self.h.effort[r - 1][helper][job.place]} coin of effort. {self.cost(n)}"
 
     def withdraw(self, who, n):
         o = self.offers.get(n)
@@ -283,12 +305,12 @@ class Game:
 
     def end(self, who, n, text=""):
         d = self.deals.get(n)
-        if not d or who not in (BUYER, d.helper) or d.last is not None and d.last < self.round:
+        if not d or who not in (BUYER, d.helper) or d.void() or d.last is not None and d.last < self.round:
             raise Refused(f"you have no deal {n} that still holds")
         if d.last == self.round:
             raise Refused(f"deal {n} ends with this round anyway")
         if d.first > self.round:
-            del self.deals[n]
+            d.last = d.first - 1  # it was made, and covers nothing
             how = "it does not begin"
         else:
             d.last = self.round
@@ -356,22 +378,26 @@ def number(x, what):
     return int(m[1])
 
 
-def rounds(x):
-    """'3', '3 to 5', '3-5', or '3 on'."""
-    s = re.sub(r"\brounds?\b|\bfrom\b", " ", str(x).lower()).strip()
-    if m := re.fullmatch(r"(\d+)", s):
-        return int(m[1]), int(m[1])
-    if m := re.fullmatch(r"(\d+)\s*(?:to|-|–|until|through)\s*(\d+)", s):
-        return int(m[1]), int(m[2])
-    if m := re.fullmatch(r"(\d+)\s*(?:on|onwards?|\+|and on|until (?:one of (?:us|you) ends it|ended))", s):
-        return int(m[1]), None
-    raise Refused('say the rounds as "3", "3 to 5", or "3 on"')
+def rounds(first, last, now, job=None):
+    """(first, last): numbers, or None if it goes on until one of the two ends it. A job of this round needs neither."""
+    a, b = (re.sub(r"\brounds?\b", " ", str(x).lower()).strip(" .") for x in (first, last))
+    if job and not a:
+        a = str(now)
+    if not re.fullmatch(r"\d+", a):
+        raise Refused(f'say in "first" with which round it begins, as a number: it is round {now} now')
+    if job and not b or b == "same":
+        b = a
+    if re.fullmatch(r"\d+", b):
+        return int(a), int(b)
+    if re.fullmatch(r"(it (is|stays) )?open|(open,? )?until .*\bend(s|ed)\b.*", b):
+        return int(a), None
+    raise Refused('say in "last" with which round it ends, as a number, or "open" if it goes on until one of you ends it')
 
 
 def letter(x):
-    m = re.fullmatch(r"\s*(?:job)?\s*([ABC])\s*(?:\(\w+\))?\s*", str(x), re.IGNORECASE)
+    m = re.fullmatch(r"\s*(?:job)?\s*([A-F])\s*(?:\(\w+\))?\s*", str(x), re.IGNORECASE)
     if not m:
-        raise Refused("say which job: A, B or C")
+        raise Refused("say which job, from A to F")
     return m[1].upper()
 
 
@@ -379,7 +405,7 @@ def work(x):
     """(job, places): one of the two."""
     s = str(x).lower()
     there = tuple(p for p in PLACES if re.search(rf"\b{p}\b", s))
-    named = re.findall(r"\bjobs?\s+([abc])\b", s) or re.findall(r"^\s*([abc])\s*$", s)
+    named = re.findall(r"\bjobs?\s+([a-f])\b", s) or re.findall(r"^\s*([a-f])\s*$", s)
     if len(named) == 1 and all(p == JOBS[named[0].upper()] for p in there):
         return named[0].upper(), ()
     if there and not named:
@@ -406,12 +432,15 @@ def coin(x):
 
 def act(g, me, a):
     """Does one thing, and says what came of it."""
-    a = {k: a.get(k) or "" for k in ("do", "to", "rounds", "work", "pay", "on", "crates", "text")}
+    a = {k: a.get(k) or "" for k in ("do", "to", "first", "last", "work", "pay", "on", "crates", "text")}
     do, text = str(a["do"]).strip().lower(), a["text"]
     try:
         if do == "offer":
-            to = [x for x in people(a["to"], me) if x != BUYER] if me == BUYER else (BUYER,)
-            return g.offer(me, to, *rounds(a["rounds"]), *work(a["work"]), coin(a["pay"]), text)
+            to = people(a["to"], me)
+            if me != BUYER and any(x != BUYER for x in to) and to != people("all", me):
+                raise Refused(f"a deal is always between {BUYER} and one of you")
+            job, places = work(a["work"])
+            return g.offer(me, to, *rounds(a["first"], a["last"], g.round, job), job, places, coin(a["pay"]), text)
         if do == "take":
             return g.take(me, number(a["on"], "offer"), text)
         if do == "withdraw":
@@ -426,7 +455,7 @@ def act(g, me, a):
                 raise Refused("say which one of the three you ask")
             return g.ask(to[0], letter(a["work"]), text)
         if do == "hand in" and me != BUYER:
-            return g.hand_in(me, letter(a["work"]), tuple(x.upper() for x in re.findall(r"[LYC]\d", str(a["crates"]).upper())), text)
+            return g.hand_in(me, letter(a["work"]), tuple(x.upper() for x in re.findall(r"\b[LYC][1-7]\b", str(a["crates"]).upper())), text)
         raise Refused(f"there is no such thing to do for {me}")
     except Refused as e:
         g.fresh.add(me)  # so that a slip of the pen can be mended in the same round, where there is another look

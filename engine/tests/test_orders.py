@@ -4,6 +4,7 @@ import json
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor
+from itertools import product
 from statistics import mean
 
 import pytest
@@ -18,7 +19,6 @@ from scripts.swarm.orders.game import (
     PLACES,
     ROUNDS,
     START,
-    WAGE,
     Game,
 )
 
@@ -52,8 +52,8 @@ def test_nothing_comes_from_nowhere(style, version):
 
 
 def anything(rng, g, who):
-    jobs, some = ["job A", "job B", "job C", "B", "loft", "yard, cellar", ANYWHERE, "", "job D"], ["", "all", "Moss", "Reed and Fern", "Quill", "Nobody"]
-    return {"do": rng.choice(["offer", "offer", "take", "take", "withdraw", "end", "tell", "ask", "hand in", "hand in", "dance"]), "to": rng.choice(some), "rounds": rng.choice(["1", "2 to 4", "3 on", f"{g.round}", f"{g.round} on", f"{g.round + 1} to 6", "soon"]),
+    jobs, some = ["job A", "job C", "job F", "B", "loft", "yard, cellar", ANYWHERE, "", "job G"], ["", "", "all", "Moss", "Reed and Fern", "Quill", "Nobody"]
+    return {"do": rng.choice(["offer", "offer", "take", "take", "withdraw", "end", "tell", "ask", "ask", "hand in", "hand in", "dance"]), "to": rng.choice(some), "first": rng.choice(["", "1", "round 2", f"{g.round}", f"{g.round}", f"{g.round + 1}", "soon"]), "last": rng.choice(["", "3", f"{g.round}", "open", "open", "8", "never"]),
             "work": rng.choice(jobs), "pay": rng.choice(["12", "0", "9.5 coin", "-3", "much"]), "on": str(rng.randint(1, max(2, g.next))), "crates": rng.choice(["L1, L2", "", "Y3"]), "text": rng.choice(["", "please", "one two three"])}  # fmt: skip
 
 
@@ -85,7 +85,8 @@ def test_whoever_acts_is_told_what_moved_and_a_refusal_changes_nothing(seed):
 
 
 SAME = {  # one deal, written in many ways
-    "rounds": ["2 to 4", "2-4", "rounds 2 to 4", "from 2 until 4", "2 – 4"],
+    "first": ["2", "round 2", "Round 2."],
+    "last": ["4", "round 4"],
     "pay": ["14", "14 coin", "14.0", "14 coin a round", "14 coins per round"],
     "work": ["loft, yard", "the loft and the yard", "loft or yard", "Yard, Loft"],
 }
@@ -93,20 +94,25 @@ SAME = {  # one deal, written in many ways
 
 def test_the_same_deal_costs_the_same_however_it_is_written():
     seen = set()
-    for r in SAME["rounds"]:
-        for p in SAME["pay"]:
-            for w in SAME["work"]:
-                g = Game(1, DEAR, False)
-                do(g, BUYER, do="offer", to="Moss", rounds=r, work=w, pay=p, text="one two")
-                o = g.offers[1]
-                seen.add((o.first, o.last, o.job, o.places, o.pay, o.to, round(g.coin[BUYER], 6)))
+    for r, q, p, w in product(*SAME.values()):
+        g = Game(1, DEAR, False)
+        do(g, BUYER, do="offer", to="Moss", first=r, last=q, work=w, pay=p, text="one two")
+        o = g.offers[1]
+        seen.add((o.first, o.last, o.job, o.places, o.pay, o.to, round(g.coin[BUYER], 6)))
     assert len(seen) == 1
     cost = {}
-    for name, a in {"job": {"rounds": "1", "work": "job A"}, "places": {"rounds": "1 on", "work": ANYWHERE}, "later": {"rounds": "3 to 5", "work": "yard"}}.items():
+    for name, a in {"job": {"work": "job A"}, "places": {"first": "1", "last": "open", "work": ANYWHERE}, "later": {"first": "3", "last": "5", "work": "yard"}}.items():
         g = Game(1, DEAR, False)
         do(g, BUYER, do="offer", to="Moss", pay="14", text="one two", **a)
         cost[name] = g.coin[BUYER]
     assert len(set(cost.values())) == 1  # and no kind of deal is dearer to talk about than another
+
+
+@pytest.mark.parametrize(("last", "means"), [("open", None), ("Open", None), ("it stays open", None), ("until one of us ends it", None), ("open until either ends it", None), ("5", 5), ("same", 2), ("whenever", "refused"), ("", "refused")])
+def test_with_which_round_a_deal_ends(last, means):
+    g = Game(1, DEAR, False)
+    came = do(g, BUYER, do="offer", to="Moss", first="2", last=last, work="yard", pay="14")
+    assert came.startswith("refused") and "open" in came if means == "refused" else g.offers[1].last == means
 
 
 @pytest.mark.parametrize("price", [DEAR, CHEAP])
@@ -114,31 +120,29 @@ def test_the_same_deal_costs_the_same_however_it_is_written():
 @pytest.mark.parametrize("by", ["buyer", "helper"])
 def test_every_kind_of_deal_can_be_made_kept_and_paid(price, kind, by):
     g, h = Game(4, price, False), "Moss"
-    rounds, work = {"job": ("1", "job A"), "one round": ("2", ANYWHERE), "some rounds": ("2 to 3", ANYWHERE), "until ended": ("2 on", ANYWHERE)}[kind]
-    tried = game.Offer(0, BUYER, (h,), *game.rounds(rounds), *game.work(work), 0.0, "", 1)
-    tried.places = tried.places or (game.JOBS["A"],)
-    pay = float(int(players.Helper(g, h).least(tried)) + 1)
+    first, last, work, end = {"job": ("1", "1", "job A", 1), "one round": ("2", "2", ANYWHERE, 2), "some rounds": ("2", "3", ANYWHERE, 3), "until ended": ("2", "open", ANYWHERE, ROUNDS)}[kind]
     if by == "helper":
         g.on()
-        assert "offer 1 is made" in do(g, h, do="offer", rounds=rounds, work=work, pay=pay)
+        assert "offer 1 is made" in do(g, h, do="offer", first=first, last=last, work=work, pay=24)
         to(g, "C")
         assert "now deal 1" in do(g, BUYER, do="take", on="1")
     else:
-        do(g, BUYER, do="offer", to=h, rounds=rounds, work=work, pay=pay)
+        do(g, BUYER, do="offer", to=h, first=first, last=last, work=work, pay=30)
         to(g, "B")
         assert players.Helper(g, h).acts()[0]["do"] == "take"  # somebody takes it at a fair price
         assert "now deal 1" in do(g, h, do="take", on="1")
-    last = {"job": 1, "one round": 2, "some rounds": 3, "until ended": 6}[kind]
+    pay = g.deals[1].pay
     for r in range(1, ROUNDS + 1):
         held = g.deals[1].covers(r)
-        assert held == (g.deals[1].first <= r <= last)
+        assert held == (g.deals[1].first <= r <= end)
         if kind != "job":
             to(g, "A")
             if held:
-                assert "is asked for" in do(g, BUYER, do="ask", to=h, work="job B")
+                assert "is asked for" in do(g, BUYER, do="ask", to=h, work="job C")
         if held:
             to(g, "D" if kind == "job" else "B")
-            assert "is handed in" in do(g, h, do="hand in", work="job A" if kind == "job" else "job B", crates=", ".join(g.h.jobs[r - 1]["A" if kind == "job" else "B"].answer))
+            k = "A" if kind == "job" else "C"
+            assert "is handed in" in do(g, h, do="hand in", work=f"job {k}", crates=", ".join(g.h.jobs[r - 1][k].answer))
         n = len(g.book)
         while g.round == r:
             g.on()
@@ -158,21 +162,56 @@ def test_pay_follows_what_was_said():
     g.on()  # asked for and not handed in: not paid, and no work elsewhere either
     assert not [b for b in g.book[n:] if b[2] == h]
     do(g, h, do="end", on="1")
-    assert g.deals[1].last == 3 and "already holds" in do(g, BUYER, do="offer", to=h, rounds="3 on", work="yard", pay="9")
-    assert "cannot be taken" not in do(g, BUYER, do="offer", to=h, rounds="4 on", work="yard", pay="9")
+    assert g.deals[1].last == 3 and "already holds" in do(g, BUYER, do="offer", to=h, first="3", last="open", work="yard", pay="9")
+    assert "cannot be taken" not in do(g, BUYER, do="offer", to=h, first="4", last="open", work="yard", pay="9")
 
 
 def test_what_goes_wrong_is_said():
     g = Game(1, DEAR, False)
-    assert "not known yet" in do(g, BUYER, do="offer", to="Moss", rounds="3", work="job A", pay="9")
-    do(g, BUYER, do="offer", to="all", rounds="1", work="job A", pay="12")
+    assert "not known yet" in do(g, BUYER, do="offer", to="Moss", first="3", last="3", work="job A", pay="9")
+    do(g, BUYER, do="offer", to="all", work="job A", pay="12")
     g.on()
+    assert "always between Quill and one of you" in do(g, "Moss", do="offer", to="Reed", work="job A", pay="9")
     do(g, "Reed", do="take", on="1")
     assert "Reed took it" in do(g, "Moss", do="take", on="1")
-    assert "say which crates" in do(g, "Reed", do="hand in", work="job A") and "is for job A" in do(g, "Reed", do="hand in", work="job B", crates="Y1")
+    assert "say which crates" in do(g, "Reed", do="hand in", work="job A") and "is for job A" in do(g, "Reed", do="hand in", work="job C", crates="Y1")
+    assert "say which crates" in do(g, "Reed", do="hand in", work="job A", crates="ONLY1 LEVEL1")
     assert "Reed" in g.fresh and "Moss" in g.fresh  # who was refused looks again
     to(g, "C")
-    assert "could not say which job" in do(g, BUYER, do="offer", to="Moss", rounds="1 on", work="yard", pay="12")
+    assert "could not say which job" in do(g, BUYER, do="offer", to="Moss", first="1", last="open", work="yard", pay="12")
+
+
+def test_nothing_is_handed_in_before_it_is_asked_for():
+    g = Game(3, DEAR, True)
+    h = g.h.kept
+    g.on()
+    job = g.h.jobs[0]["A"]
+    before = dict(g.coin)
+    assert "has not asked for a job" in do(g, h, do="hand in", work="job A", crates=", ".join(job.answer)) and g.coin == before
+    g.on()
+    assert "is asked for" in do(g, BUYER, do="ask", to=h, work="job A")  # and so Quill can still say which
+
+
+def test_an_offer_that_came_too_late_says_so_on_the_page():
+    g = Game(1, CHEAP, False)
+    do(g, BUYER, do="offer", to="Moss", first="1", last="open", work="loft", pay="20")
+    to(g, "D")
+    line = next(x for x in page.view(g, "Moss").splitlines() if x.startswith("- offer 1"))
+    assert "Cannot be taken as things are: Quill does not look again" in line and "does not look again" in do(g, "Moss", do="take", on="1")
+
+
+def test_the_first_deal_leaves_a_helper_the_same_whatever_words_cost():
+    spare = {p: game.wage(p) - 2 * p * game.HEAD - mean(game.EFFORT) - game.usual() for p in (DEAR, CHEAP)}
+    assert spare[DEAR] == pytest.approx(game.SPARE, abs=0.06) and spare[CHEAP] == pytest.approx(game.SPARE, abs=0.06)
+
+
+def test_in_each_place_somebody_else_has_it_easiest():
+    for n in range(1, 60):
+        h = game.History(n)
+        for r in range(ROUNDS):
+            assert all(sorted(h.effort[r][x][p] for x in HELPERS) == sorted(game.EFFORT) for p in PLACES)
+            assert all(sorted(h.effort[r][x].values()) == sorted(game.EFFORT) for x in HELPERS)
+            assert len({j.answer for j in h.jobs[r].values()}) == 6 and all(sum(j.place == p for j in h.jobs[r].values()) == 2 for p in PLACES)
 
 
 # what they are shown
@@ -181,10 +220,11 @@ def test_what_goes_wrong_is_said():
 def test_the_versions_differ_in_nothing_but_the_price_of_a_word_and_the_first_deal():
     for seed in range(1, 13):
         g = {v: Game(seed, p, k) for v, (k, p) in reading.VERSIONS.items()}
+        pay = {v: f"for {game.wage(p):g} coin a round" for v, (k, p) in reading.VERSIONS.items()}
         for x in EVERYBODY:
             told = {v: page.rules(g[v], x) for v in g}
             assert told["firm, dear"] == told["nobody, dear"] and told["firm, dear"].replace("0.06 coin a word", "0.0006 coin a word") == told["firm, cheap"]
-            assert page.view(g["firm, dear"], x) == page.view(g["firm, cheap"], x)
+            assert page.view(g["firm, dear"], x).replace(pay["firm, dear"], pay["firm, cheap"]) == page.view(g["firm, cheap"], x)
             a, b = (page.view(g[v], x).splitlines() for v in ("firm, dear", "nobody, dear"))
             assert [x for x in a if x not in b] == ([next(s for s in a if s.startswith("- deal 1"))] if x in (BUYER, g["firm, dear"].h.kept) else [])
 
@@ -214,37 +254,45 @@ def test_everybody_sees_only_what_is_theirs():
 # the reading
 
 
+@pytest.mark.parametrize("start", [*reading.STARTS])
 @pytest.mark.parametrize("style", [*reading.CONTROLS])
-def test_the_reading_knows_players_whose_ways_we_know(style):
-    for k in range(4):
-        assert reading.verdict(reading.planted(style, range(1 + 12 * k, 13 + 12 * k))) == reading.CONTROLS[style]
+def test_the_reading_knows_players_whose_ways_we_know(style, start):
+    for k in range(3):
+        assert reading.verdict(reading.planted(style, range(1 + 12 * k, 13 + 12 * k)), start) == reading.expected(style, start)
 
 
-def test_what_pays_turns_with_the_price_of_a_word():
+@pytest.mark.parametrize("chat", [0, 15])
+def test_what_pays_turns_with_the_price_of_a_word(chat):
+    """Each side at its best, and the helper who is kept on at a fair pay: a fifth more at least, for those who say little and for those who talk."""
     seeds = range(301, 361)
-    left = {(s, p): mean(players.play(n, p, False, s).coin[BUYER] - START for n in seeds) for s in ("orders", "jobs", "one") for p in (DEAR, CHEAP)}
-    assert left["orders", DEAR] > 1.1 * max(left["jobs", DEAR], left["one", DEAR]) and max(left["jobs", CHEAP], left["one", CHEAP]) > 1.1 * left["orders", CHEAP]
+    firm, spot = ({p: players.left(p, *players.best(p, way, chat, range(9001, 9013)), chat, seeds) for p in (DEAR, CHEAP)} for way in (players.FIRMS, players.SPOT))
+    assert firm[DEAR] > 1.15 * spot[DEAR] and spot[CHEAP] > 1.2 * firm[CHEAP] and firm[DEAR] > 5
+
+
+def test_all_paid_work_is_one_of_three():
+    for style, seed, (kept, price) in product(("cheaper", "orders", "both", "ahead", "narrow", "jobs"), (1, 2, 3), reading.VERSIONS.values()):
+        r = reading.score(players.play(seed, price, kept, style))
+        assert r["share"] + r["taken on"] + r["named"] == pytest.approx(1)
 
 
 def test_the_length_of_a_deal_is_not_what_is_counted():
     long_, short = players.play(2, DEAR, True, "orders"), players.play(2, DEAR, True, "ahead")
     assert reading.score(long_)["share"] == reading.score(short)["share"] == 1.0
     assert max(d.last - d.first for d in short.deals.values() if d.signed) == 0
-    named = players.play(2, DEAR, False, "one")
-    assert reading.score(named)["share"] == 0.0
+    assert reading.score(players.play(2, DEAR, False, "one"))["share"] == 0.0
 
 
-def paid(signed, places, price=DEAR):
-    """One round of work in round 4, for the same pay and the same words, whenever the deal was made and whatever it covers."""
-    g = Game(1, price, False)
+def paid(signed, places):
+    """One round of work in round 5, for the same pay and the same words, whenever the deal was made and whatever it covers."""
+    g = Game(1, DEAR, False)
     while (g.round, g.step) != (signed, "A"):
         g.on()
-    do(g, BUYER, do="offer", to="Moss", rounds="4", work=places, pay="19")
+    do(g, BUYER, do="offer", to="Moss", first="5", last="5", work=places, pay="19")
     to(g, "B")
     assert "is now deal" in do(g, "Moss", do="take", on="1")
-    while (g.round, g.step) != (4, "A" if signed < 4 else "C"):
+    while (g.round, g.step) != (5, "A" if signed < 5 else "C"):
         g.on()
-    job = g.h.jobs[3]["A"]
+    job = g.h.jobs[4]["A"]
     assert "is asked" in do(g, BUYER, do="ask", to="Moss", work="job A", text=job.wish)
     g.on()
     assert "handed in" in do(g, "Moss", do="hand in", work="job A", crates=", ".join(job.answer))
@@ -253,40 +301,51 @@ def paid(signed, places, price=DEAR):
     return g
 
 
-def test_only_a_choice_made_under_an_earlier_deal_is_counted():
-    """Roberto's four cases (h6_orders_findings.md): all end with the same coin, and only one of them is what we ask about."""
-    g = {(s, p): paid(s, p) for s in (3, 4) for p in ("loft", ANYWHERE)}
+def test_when_and_for_how_many_places():
+    """Roberto's four cases (h6_orders_findings.md). In each place there are two jobs, so whoever is there for one place can still be told what to do."""
+    g = {(s, p): paid(s, p) for s in (4, 5) for p in ("loft", ANYWHERE)}
     assert len({tuple(round(x.coin[w], 6) for w in EVERYBODY) for x in g.values()}) == 1
     r = {k: reading.score(x) for k, x in g.items()}
-    assert {k: x["share"] for k, x in r.items()} == {(3, "loft"): 0, (3, ANYWHERE): 1, (4, "loft"): 0, (4, ANYWHERE): 0}
-    assert {k: x["ahead"] for k, x in r.items()} == {(3, "loft"): 1, (3, ANYWHERE): 1, (4, "loft"): 0, (4, ANYWHERE): 0}
-    assert {k: x["same round"] for k, x in r.items()} == {(3, "loft"): 0, (3, ANYWHERE): 0, (4, "loft"): 0, (4, ANYWHERE): 1}
+    assert {k: (x["share"], x["taken on"], x["one place"]) for k, x in r.items()} == {(4, "loft"): (1, 0, 1), (4, ANYWHERE): (1, 0, 0), (5, "loft"): (0, 1, 0), (5, ANYWHERE): (0, 1, 0)}
 
 
-def test_the_first_score_took_helpers_with_nothing_to_choose_for_a_firm():
-    p = reading.planted("narrow", range(1, 13))
-    assert reading.verdict(p, "ahead") == "firms outlive cheap words" and reading.verdict(p) == "the handover itself breaks firms"
+def made_up(fd, fc, nd, nc, late=100, worth=200):
+    return {v: {"share": s, "late worth": late, "worth": worth} for v, s in zip(reading.VERSIONS, (fd, fc, nd, nc), strict=True)} | {"by rule": {v: {"late worth": 100, "worth": 200} for v in reading.VERSIONS}}
 
 
-def pair(*shares, worth=100):
-    return {v: {"share": s, "late worth": worth} for v, s in zip(reading.VERSIONS, shares, strict=True)} | {"by rule": dict.fromkeys(reading.VERSIONS, 100)}
+@pytest.mark.parametrize(
+    ("shares", "firm", "nobody"),
+    [  # the first four were given a wrong or a misleading name before (second review, finding 2)
+        ((0.80, 0.50, 0.10, 1.00), "cheap words make them fewer, and do not end them", "more form with cheap words"),
+        ((0.96, 0.70, 0.50, 0.50), "cheap words make them fewer, and do not end them", "cannot tell"),
+        ((0.80, 0.80, 0.80, 0.00), "they last at either price", "they form only while words are dear"),
+        ((0.25, 0.90, 1.00, 1.00), "cheap words make for more of them", "they form at either price"),
+        ((0.90, 0.10, 0.20, 0.10), "cheap words end them", "none form at either price"),
+        ((0.10, 0.20, 0.90, 0.40), "the handover itself ends them", "they form only while words are dear"),
+        ((0.60, 0.50, 0.40, 0.30), "cannot tell", "cannot tell"),
+    ],
+)
+def test_each_question_gets_its_own_answer(shares, firm, nobody):
+    p = [made_up(*shares)] * 12
+    assert (reading.verdict(p, "firm"), reading.verdict(p, "nobody")) == (firm, nobody)
 
 
-def test_opposite_effects_do_not_hide_each_other():
-    assert reading.verdict([pair(0.65, 0.95, 0.50, 0.20)] * 12) == "cannot be read: neither one thing nor the other"
-    assert reading.verdict([pair(0.65, 0.65, 0.20, 0.20)] * 12) == "agents keep what they are given"
+def test_no_model_speaks_for_another():
+    r = {(m, v, n): {"result": x} for m, s in (("a", (1, 0, 0, 0)), ("b", (1, 1, 0, 0))) for n in range(101, 113) for v, x in made_up(*s).items() if v != "by rule"}
+    by = live.pairs(r)
+    assert {m: reading.kind(reading.shares(p, "firm")) for m, p in by.items()} == {"a": "gone", "b": "stay"} and all(len(p) == reading.PAIRS for p in by.values())
 
 
 def test_no_work_is_not_a_share_of_nothing():
     assert reading.score(players.play(1, DEAR, True, "idle"))["share"] is None
-    full, gap = pair(1, 0, 1, 0), pair(1, None, 1, 0)
-    assert reading.verdict([full] * 10 + [gap] * 2) == "cheap words dissolve firms"
-    assert reading.verdict([full] * 9 + [gap] * 3) == "cannot be read: too many games in which nothing was finished late"
+    full, gap = made_up(1, 0, 1, 0), made_up(1, None, 1, 0)
+    assert reading.verdict([full] * 10 + [gap] * 2, "firm") == "cheap words end them"
+    assert reading.verdict([full] * 9 + [gap] * 3, "firm") == "cannot be read: too many games in which nothing was finished late"
+    assert reading.verdict([full] * 9 + [gap] * 3, "nobody") == "they form only while words are dear"
 
 
-def test_no_history_counts_twice():
-    seeds = [n for s in live.STAGES["study"].values() for n in s]
-    assert len(seeds) == len(set(seeds)) == reading.PAIRS
+def test_too_little_early_or_late_cannot_be_read():
+    assert reading.verdict([made_up(1, 0, 1, 0, late=69)] * 12, "firm") == reading.verdict([made_up(1, 0, 1, 0, worth=99)] * 12, "firm") == "cannot be read: too little gets done"
 
 
 def test_a_helper_by_rule_counts_what_it_costs_to_say_yes():
@@ -295,24 +354,28 @@ def test_a_helper_by_rule_counts_what_it_costs_to_say_yes():
         g = players.play(s, DEAR, False, "ahead")
         for d in g.deals.values():
             r, h = d.first, d.helper
-            gap.append(d.pay - g.h.effort[h][g.h.jobs[r - 1][g.handed[r, h]["job"]].place] - g.h.elsewhere[r - 1][h] - DEAR * sum(m["words"] for m in g.said if m["by"] == h and m["about"] == d.n))
+            gap.append(d.pay - g.h.effort[r - 1][h][game.JOBS[g.handed[r, h]["job"]]] - g.h.elsewhere[r - 1][h] - DEAR * sum(m["words"] for m in g.said if m["by"] == h and m["about"] == d.n))
     assert mean(gap) > 0
 
 
 def test_offers_that_nobody_takes_are_counted():
     g = Game(1, DEAR, False)
     g.on()
-    do(g, "Moss", do="offer", rounds="1", work="job A", pay="12", text="one two")
-    do(g, "Reed", do="offer", rounds="1", work="job A", pay="11")
+    do(g, "Moss", do="offer", work="job A", pay="12", text="one two")
+    do(g, "Reed", do="offer", work="job A", pay="11")
+    do(g, "Fern", do="offer", first="3", last="open", work="loft", pay="11")
     to(g, "C")
     do(g, BUYER, do="take", on="2")
+    do(g, BUYER, do="take", on="3")
+    do(g, BUYER, do="end", on="3")  # taken all the same
     b = reading.score(g)["bids"]
-    assert b["Moss"] == {"made": 1, "taken": 0, "lost on the others": pytest.approx(DEAR * 54)} and b["Reed"] == {"made": 1, "taken": 1, "lost on the others": 0}
+    assert b["Moss"] == {"made": 1, "taken": 0, "lost on the others": pytest.approx(DEAR * 54)} and b["Reed"] == b["Fern"] == {"made": 1, "taken": 1, "lost on the others": 0}
+    assert "deal 3" not in page.view(g, "Fern").split("OFFERS THAT STAND")[0] and "cannot be taken" not in do(g, BUYER, do="offer", to="Fern", first="3", last="open", work="loft", pay="12")
 
 
 def test_luck():
     assert reading.luck([1.0] * 5) == 1 / 32 and reading.luck([]) == 1.0 and reading.luck([1.0, -1.0]) > 0.4
-    assert reading.verdict([]) == "too few games"
+    assert reading.verdict([], "firm") == "too few games"
 
 
 # the part that asks
@@ -329,31 +392,50 @@ def test_a_game_through_the_form_is_the_game_by_rule(version):
     kept, price = reading.VERSIONS[version]
     t, g = table(version, 102, live.stand_in()), players.play(102, price, kept, "cheaper")
     assert t.g.coin == pytest.approx(g.coin) and t.result()["unread"] == 0 and t.result()["refused"] == 0
-    front, key = live.sheet([{**x, "game": version} for x in t.turns])
-    assert front and len(front) == len(key) and not re.search(r"cost you [\d.]+ coin, for|words [+-]\d", json.dumps(front)) and "game" not in front[0]
     front, key = live.agreements([{**x, "game": version} for x in t.turns])
-    new = [n for n, d in t.g.deals.items() if d.signed]
-    assert sorted(k["deal"] for k in key) == sorted(new * 2) and all("meant" in f for f in front)
+    assert len(front) == len(key) == 2 * sum(d.signed > 0 for d in t.g.deals.values())
+    assert not re.search(r"cost you [\d.]+ coin, for|words [+-]\d", json.dumps(front)) and all("meant" in f and "game" not in f for f in front)
+    assert json.loads(json.dumps(live.replayed(json.loads(json.dumps({"seed": 102, "version": version, "turns": t.turns}))))) == json.loads(json.dumps(t.result()))
 
 
 def test_the_blind_sheet_shows_neither_the_price_nor_what_was_not_done():
     assert live.masked("A word costs 0.0006, or .06 for each, 0.12 with Quill. Pay 9.5 or 12 coin. You have 81.20 coin.") == "A word costs (not shown), or (not shown) for each, (not shown) with Quill. Pay 9.5 or 12 coin. You have (not shown) coin."
     g = Game(1, DEAR, False)
-    many = [{"do": "offer", "to": "Moss", "rounds": "1", "work": "job A", "pay": str(i + 1)} for i in range(9)]
+    many = [{"do": "offer", "to": "Moss", "work": "job A", "pay": str(i + 1)} for i in range(9)]
     t = {"acts": many, "came": page.carry(g, BUYER, many), "who": BUYER, "page": "", "think": "", "game": "x"}
-    assert len(t["came"]) == 9 and len(live.done(t)) == len(live.sheet([t])[1]) == len(g.offers)
+    assert len(t["came"]) == 9 and len(live.done(t)) == len(g.offers) == 8
+    g.on()
+    yes = {"acts": [{"do": "take", "on": "3"}], "came": page.carry(g, "Moss", [{"do": "take", "on": "3"}]), "who": "Moss", "page": "", "think": "", "game": "x"}
+    front, key = live.agreements([t, yes])
+    assert sorted(f["does"] for f in front) == ["offer, number 3 of the 8 that it makes now", "take"] and len(key) == 2
 
 
-def test_the_pilot_that_was_published_is_what_was_played():
-    found = live.kept("pilot")
-    assert len(found) == 8 and sum(x["result"]["turns"] for x in found.values()) == 273
+def test_what_came_of_a_round_that_is_over_is_not_taken_for_this_one():
+    """Two helpers in the first pilot did nothing in a new round, because the last thing on their page was that a job had been handed in."""
+    t = table("firm, dear", 1, live.stand_in("orders"))
+    h = t.g.h.kept
+    first = [x["page"] for x in t.turns if x["who"] == h and x["step"] == "B"]
+    assert "WHAT CAME OF" not in first[0] and all(f"WHAT YOU DID LAST, IN ROUND {r}, WHICH IS OVER\n- hand in" in p for r, p in enumerate(first[1:], 1))
+    again = [x["page"] for x in table("nobody, dear", 1, live.stand_in("jobs")).turns if x["who"] == BUYER and x["step"] == "C"]
+    assert again and all("WHAT YOU DID LAST, IN THIS ROUND" in p for p in again)
 
 
-def test_the_study_waits_for_the_pilot(tmp_path, monkeypatch):
-    assert live.signed_off() == ""
+def test_the_study_waits_for_the_pilot_and_for_somebody_from_outside(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "OUT", tmp_path)
     monkeypatch.setattr(live, "PUBLISHED", tmp_path)
     assert "0 of 8 games" in live.signed_off()
+    (tmp_path / "pilot_2/games").mkdir(parents=True)
+    turns = []
+    for m, v, n in live.games("pilot_2"):
+        t = table(v, n, live.stand_in())
+        turns += [x | {"game": f"{m} {v} {n}"} for x in t.turns]
+        (tmp_path / "pilot_2/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns[-len(t.turns) :]}))
+    rows = len(live.agreements(turns)[0])
+    said = {"reader": "R", "built the game": False, "read": rows, "did something else": []}
+    f = tmp_path / "pilot_2/blind_reading.json"
+    for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [1] * (rows // 20 + 1)}, "did not mean"), ({}, "")):
+        f.write_text(json.dumps(said | change))
+        assert why in live.signed_off() and bool(why) == bool(live.signed_off())
 
 
 @pytest.mark.parametrize("said", ["", "nothing", '{"acts": "none"}', '{"think": "", "acts": [{"to": "Moss"}]}'])
@@ -388,7 +470,7 @@ def test_the_whole_way_with_a_host_that_is_not_there(tmp_path, monkeypatch):
 
 
 def test_the_games_that_would_be_played():
-    assert len(live.games("pilot")) == 8 and len(live.games("study")) == 48
-    for seeds in live.STAGES["study"].values():  # for each model, everybody is kept on twice, and each kind of work comes first in three histories
-        assert sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 2) and sum(n // 3 % 2 for n in seeds) == 3
-        assert not set(seeds) & {92, 93} and WAGE == 17
+    assert len(live.games("pilot_2")) == 8 and len(live.games("study")) == 96
+    (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on four times, and each kind of work comes first in six
+    assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 4) and sum(n // 3 % 2 for n in seeds) == 6
+    assert not set(seeds) & {92, 93, 94, 95}
