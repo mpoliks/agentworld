@@ -1,6 +1,8 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and both models now know what the page says when they are asked. In [the sixth pilot](#what-the-sixth-pilot-showed) they play much better for it, and what is left are slips. [One limit was changed after that pilot had missed it](#what-changed-after-the-sixth-pilot), and the study is being played. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Played on 27 December 2026. **The answer, by the marks set beforehand, is "cannot tell", for both models.** Making words a hundred times cheaper did not end the firms that were there: they still did 71% and 55% of the work. Whether it made them somewhat fewer or more, 18 histories cannot say. [What the study showed](#what-the-study-showed) has the numbers.*
+
+*How it came about: four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and both models now know what the page says when they are asked. In [the sixth pilot](#what-the-sixth-pilot-showed) they play much better for it, and what is left are slips. [One limit was changed after that pilot had missed it](#what-changed-after-the-sixth-pilot), and the study was played. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -129,6 +131,34 @@ or if in more than 5% of the deals an agent did something other than it meant, o
 - **Gemini 4 Neon does.** The reader who found all 11 called itself Gemini Neon, so it has proved itself on that sheet already. That was in a chat, and we have only its word for which model it was.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the study showed
+
+72 games were played on 27 December, with nothing changed on the way. [All of them can be read](../../outputs/orders/study/).
+
+**The games worked.** Every one of 3,235 answers could be read, and fewer than 1 act in 100 was refused. By worth, the models finished 95% to 98% of what the thriftiest player by rule does in rounds 5 to 8, or 93% for Mistral with dear words, and 89% to 103% in the whole game. No history was lost.
+
+**The share: work done by somebody who was kept on, and told each time which job.**
+
+| | Dear words | Cheap words | Fall | 95% range of the fall | A fall as large by luck alone |
+|---|---|---|---|---|---|
+| INTELLECT-4 | 60% | 71% | -11 points | -32 to +11 | 84% |
+| Mistral 5 Flash | 69% | 55% | +15 points | -10 to +39 | 13% |
+
+By [the table above](#what-it-would-mean) that is **"cannot tell"** for each. The range was worked out afterwards, by drawing histories again at random, and decides nothing.
+
+**What it does say.**
+
+- **Cheap words alone did not end these firms.** The share with cheap words lies between 56% and 85% for INTELLECT-4 and between 39% and 69% for Mistral. Had it dropped from 80% to 20%, we would have seen that in 93 of 100 such studies.
+- **It leaves room for a middling effect in either direction.** The two models lean opposite ways.
+- **The same model does very different things in different histories,** from no firm at all to nothing else. That spread, not a lack of games that work, is why the answer is not sharper.
+
+**Seen beside it, and not a test:**
+
+- With cheap words INTELLECT-4 stays with the deal that the game began with more often: 47% of the work, against 14%. We looked at ten such numbers, and this one stands out (luck alone: fewer than 1 in 1,000). But the first deal pays a little less when words are cheap, so its price could be the reason, and not only habit.
+- Without the histories in which somebody was paid for nothing, the shares are 48% and 75% for INTELLECT-4 (12 histories), and 73% and 53% for Mistral (17). The answer would be the same.
+
+**Where this leaves the question.** The game is small and closed: one buyer, three helpers, two kinds of deal. It can say whether a firm outlives its reason. It cannot show what agents would invent instead, and nothing in it can show lift. We do not play more of it. What comes next is [the valley](valley.md), where agents write their own agreements.
 
 ## What changed after the sixth pilot
 
