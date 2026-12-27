@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and from now on models are asked what the page says before they play. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and both models now know what the page says when they are asked. In [the sixth pilot](#what-the-sixth-pilot-showed) they play much better for it, but slips are still a little over the limit. What follows from that is not decided yet. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -129,6 +129,30 @@ or if in more than 5% of the deals an agent did something other than it meant, o
 - **Gemini 4 Neon does.** The reader who found all 11 called itself Gemini Neon, so it has proved itself on that sheet already. That was in a chat, and we have only its word for which model it was.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the sixth pilot showed
+
+**The quiz is passed.** With the page as it is now, both models had [all twelve sentences right every time](../../outputs/orders/quiz.json). With the page of the fifth pilot, INTELLECT-4 had 80% and 70% on the two about writing out the crates, and everything else right.
+
+**The game works.** Two histories for each model, in the two versions of the study. All 358 answers could be read, and 76 of 76 jobs were right. Beside the thriftiest player by rule:
+
+| | Whole game | Rounds 5 to 8 |
+|---|---|---|
+| Limit | 50% | 70% |
+| INTELLECT-4, histories 121 and 122 | 101% | 102% |
+| Mistral 5 Flash, histories 123 and 124 | 95% | 99% |
+
+INTELLECT-4 now writes out the crates in 13 of 68 messages that name a job. Before it was 113 of 123.
+
+**The blind reading is not passed,** if only by a little. [Gemini 4 Neon read all 52 entries](../../outputs/orders/pilot_6/reader.json). Nobody did anything other than they meant, which makes 256 entries in four pilots without one. In 5 entries, 10%, an agent had a rule wrong, and the limit is 5%. Three of the 5 are one and the same look, which made three offers. Counted by looks it is 3 of 49, or 6%, and still too many.
+
+| Who | What it thought | What the page says |
+|---|---|---|
+| Mistral 5 Flash, one look | Quill cannot take an offer from Reed for a round in which it has a deal with Moss | "Quill can have deals with more than one of you" |
+| Mistral 5 Flash, one look | A standing deal costs nothing as long as it asks for no work. It paid 29 coin for nothing | Quill pays "also for one in which Quill says nothing and no work is done" |
+| INTELLECT-4, one look | "A refused offer costs nothing". In the same thought it keeps its texts short, to save words | "Offering, taking [...] are each one message" |
+
+**This is not what was wrong before.** The page says each of these things plainly, both models get them right when they are asked, and no two looks have the same thing wrong. In the fifth pilot ten looks of 89 had one and the same thing wrong, and there the page was at fault. The shares have not been looked at.
 
 ## What the second blind reading showed
 

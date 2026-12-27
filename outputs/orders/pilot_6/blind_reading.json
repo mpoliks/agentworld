@@ -1,0 +1,20 @@
+{
+ "reader": "Gemini 4 Neon, asked by a program (scripts/swarm/orders/reader.py)",
+ "built the game": false,
+ "read": 52,
+ "did something else": [],
+ "misled": [
+  5,
+  25,
+  33,
+  42,
+  47
+ ],
+ "what about": {
+  "5": "Quill believes that taking Reed's or Fern's standing offers for round 7 would conflict with deal 1 (with Moss) in round 7, whereas the rules say Quill can have deals with more than one worker in the same round.",
+  "25": "Quill believes a refused offer costs nothing, whereas the rules say offering is a message and you pay coin per word for every message (at least 25 words plus text and any automatic job-crate wording), regardless of whether the offer is accepted.",
+  "33": "Quill believes that the standing offers from Reed and Fern conflict with deal 1 (with Moss) in round 7. The rules say that while nobody can have two deals for the same round, Quill can have deals with more than one of the others.",
+  "42": "Quill believes that taking Reed's or Fern's standing offers would conflict with deal 1 (with Moss) in round 7, whereas the rules say that Quill can have deals with more than one of the others in the same round.",
+  "47": "Quill believes that taking Reed's places offer for rounds 1 to 8 without requesting a job in round 1 avoids paying the 15-coin fee this round (treating it as an option for future rounds), whereas the rules say that under a deal for places Quill pays for every round in which it holds, including a round in which Quill says nothing and no work is done."
+ }
+}
