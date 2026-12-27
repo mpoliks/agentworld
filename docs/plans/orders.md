@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and a fifth pilot comes before the study. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 misses one limit by a point. So the study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -122,6 +122,25 @@ INTELLECT-4 plays history 119 and Mistral 5 Flash history 120, neither used befo
 or if in more than 5% of the deals an agent did something other than it meant, or took the page for something that it does not say. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do, and what it has got wrong about the rules. What it did is compared afterwards. The program does not start the study without that.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the fifth pilot showed
+
+Both models, with the mended page, on 27 December. All 366 answers could be read, and every job handed in was right, 67 of 67. Worth of finished work, beside the thriftiest player by rule:
+
+| | Whole game | Rounds 5 to 8 |
+|---|---|---|
+| Limit | 50% | 70% |
+| Mistral 5 Flash, history 120 | 87% | 87% |
+| **INTELLECT-4, history 119** | 85% | **69%** |
+| with a helper on hand | 93% | 79% |
+| with nobody, cheap words | 86% | 81% |
+| with nobody, dear words | 66% | 32% |
+
+**By the rule that was set before, INTELLECT-4 does not pass,** if only by a point. The limit stays where it is. In the third pilot the same model reached 84%, so one history for each model says little about a limit that close.
+
+**We found no fault in the game or on the page behind it.** In its weak game Quill offers 12 coin for a job that brings it 35, and 6 for one that brings 37. Nobody takes either, as each helper's effort, its words and what it would earn elsewhere come to more. Quill had paid 25 and 20 before, and those were taken.
+
+**What was seen.** Whoever wrote this has read that one game, look by look, and how much was finished in all eight. The shares have not been looked at. [92 entries](../../outputs/orders/pilot_5/for_a_reader.json) wait for a blind reading. This time the reader also gets [the](../../outputs/orders/pilot_5/rules_that_Quill_reads.txt) [rules](../../outputs/orders/pilot_5/rules_that_a_helper_reads.txt) that the agents read, and is asked whether an agent has one wrong.
 
 ## What the blind reading showed
 
