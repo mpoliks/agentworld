@@ -460,7 +460,7 @@ def test_the_study_waits_for_the_pilots_and_for_somebody_from_outside(tmp_path, 
             (tmp_path / stage / "games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns[-len(t.turns) :]}))
         rows = len(live.agreements(turns)[0])
         said = {"reader": "R", "built the game": False, "read": rows, "did something else": []}
-        for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [*range(rows // 20 + 1)]}, "did not mean"), ({"misled": [*range(rows // 20 + 1)]}, "misled"), ({"misled": [1], "did something else": [1]}, ""), ({}, "")):
+        for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [*range(rows // 20 + 1)]}, "did not mean"), ({"misled": [*range(1, rows + 1)]}, "same rule wrong: not sorted"), ({"misled": {"a": [*range(1, rows + 1)]}}, "same rule wrong: a"), ({"misled": {"a": [1], "b": [2], "c": [3]}, "did something else": [1]}, ""), ({}, "")):
             (tmp_path / stage / "blind_reading.json").write_text(json.dumps(said | change))
             assert why in live.signed_off(stage) and bool(why) == bool(live.signed_off(stage))
             assert bool(why) == bool(live.missing())

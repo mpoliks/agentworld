@@ -3,11 +3,15 @@
  "built the game": false,
  "read": 44,
  "did something else": [],
- "misled": [
-  14,
-  34,
-  37
- ],
+ "misled": {
+  "an offer to three can be taken by all three": [
+   14
+  ],
+  "a standing deal costs nothing until work is asked for": [
+   34,
+   37
+  ]
+ },
  "what about": {
   "14": "took one offer to three for one that all three could take",
   "34 and 37": "one look, two deals: took standing deals for free until it asks for work, or asks for none in so many words"

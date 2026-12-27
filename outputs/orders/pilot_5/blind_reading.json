@@ -3,24 +3,32 @@
  "built the game": false,
  "read": 92,
  "did something else": [],
- "misled": [
-  4,
-  12,
-  16,
-  18,
-  26,
-  32,
-  39,
-  40,
-  53,
-  55,
-  57,
-  62,
-  66,
-  74,
-  78,
-  92
- ],
+ "misled": {
+  "Quill has to write out which crates the customer wants": [
+   4,
+   12,
+   16,
+   18,
+   26,
+   32,
+   39,
+   55,
+   57,
+   62,
+   66
+  ],
+  "paid whether handed in or not": [
+   40,
+   53
+  ],
+  "can end a deal once it sees what the next round pays": [
+   74
+  ],
+  "a helper has a say in which job it does": [
+   78,
+   92
+  ]
+ },
  "what about": {
   "4, 12, 16, 18, 26, 32, 39, 55, 57, 62, 66": "Quill has to write out which crates the customer wants. The game does that",
   "40, 53": "paid \"handed in or not\"",

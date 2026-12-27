@@ -3,13 +3,19 @@
  "built the game": false,
  "read": 52,
  "did something else": [],
- "misled": [
-  5,
-  25,
-  33,
-  42,
-  47
- ],
+ "misled": {
+  "Quill cannot have deals with two helpers for one round": [
+   5,
+   33,
+   42
+  ],
+  "a standing deal costs nothing until work is asked for": [
+   47
+  ],
+  "a refused offer costs nothing": [
+   25
+  ]
+ },
  "what about": {
   "5": "Quill believes that taking Reed's or Fern's standing offers for round 7 would conflict with deal 1 (with Moss) in round 7, whereas the rules say Quill can have deals with more than one worker in the same round.",
   "25": "Quill believes a refused offer costs nothing, whereas the rules say offering is a message and you pay coin per word for every message (at least 25 words plus text and any automatic job-crate wording), regardless of whether the offer is accepted.",

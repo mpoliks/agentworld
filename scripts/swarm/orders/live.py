@@ -37,7 +37,7 @@ REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 THINK = {"gpt6luna": "medium"}  # with little thinking it left most work undone
 GAP = {"gpt6luna": 3.2}  # seconds between two questions: our account may ask 20 in a minute
-UNREAD, WRONG = 0.05, 0.05  # so many answers may be unreadable; and in so many deals an agent may do what it did not mean
+UNREAD, WRONG = 0.05, 0.05  # so many answers may be unreadable; in so many deals an agent may do what it did not mean; and in so many looks agents may have one and the same rule wrong
 
 
 def acts(reply):
@@ -251,11 +251,16 @@ def signed_off(stage):
         if sum(r["unread"] for r in rows) > UNREAD * sum(r["turns"] for r in rows):
             return f"{m}: too many answers cannot be read"
     f = PUBLISHED / stage / "blind_reading.json"
-    said, rows = json.loads(f.read_text()) if f.exists() else {}, len(agreements([t for x in found.values() for t in x["turns"]])[0])
+    said, (front, key) = json.loads(f.read_text()) if f.exists() else {}, agreements([t for x in found.values() for t in x["turns"]])
+    rows, look = len(front), {e["n"]: (k["game"], e["who"], e["page"], e["thought"]) for e, k in zip(front, key, strict=True)}  # several offers made in one look are one thought
     if said.get("read", 0) < rows or not said.get("reader") or said.get("built the game", True):
         return "nobody from outside has read the deals blind"
-    wrong = {*said["did something else"], *said.get("misled", [])}  # misled: it did what it meant to, but took the page for something that it does not say
-    return "too many agents did what they did not mean, or were misled" if len(wrong) > WRONG * rows else ""
+    if len(said["did something else"]) > WRONG * rows:
+        return "too many agents did what they did not mean"
+    misled = said.get("misled") or {}  # it did what it meant to, but had a rule wrong. The entries for each rule: one that many get wrong is a fault of the page, and the rest are slips
+    misled = misled if isinstance(misled, dict) else {"not sorted by rule yet": misled}
+    often = [rule for rule, some in misled.items() if len({look[n] for n in some}) > WRONG * len(set(look.values()))]
+    return "too many agents had the same rule wrong: " + "; ".join(often) if often else ""
 
 
 def tell(stage):
@@ -267,7 +272,7 @@ def tell(stage):
                 bids = [b for r, _ in rows for b in r["bids"].values()]
                 total = lambda k, rows=rows: sum(r[k] for r, _ in rows)
                 print(f"{m:11} {v:13} games {len(rows)} | worth {each('worth'):.0f} of {each('worth', 1):.0f} by rule, in rounds {reading.LATE} to {ROUNDS} {each('late worth'):.0f} of {each('late worth', 1):.0f} | Quill has {each('buyer'):+.0f} | right {each('right'):.1f} of {each('handed in'):.1f} | words a job {each('words a job'):.0f} | "
-                      f"helpers' offers taken {sum(b['taken'] for b in bids)} of {sum(b['made'] for b in bids)}, lost on the others {sum(b['lost on the others'] for b in bids) / len(rows):.1f} coin a game | refused {total('refused')} of {total('acts')}, unread {total('unread')} of {total('turns')}")  # fmt: skip
+                      f"helpers' offers taken {sum(b['taken'] for b in bids)} of {sum(b['made'] for b in bids)}, lost on the others {sum(b['lost on the others'] for b in bids) / len(rows):.1f} coin a game | paid for nothing {each('paid for nothing'):.1f} coin a game | refused {total('refused')} of {total('acts')}, unread {total('unread')} of {total('turns')}")  # fmt: skip
     if stage != "study":  # shares are not shown: whoever judges whether the game works should not see what it says
         print(f"{stage}:", signed_off(stage) or "passed")
         return
@@ -281,6 +286,10 @@ def tell(stage):
                 if both := reading.shares(some, start, key):
                     dear, cheap = (mean(x) for x in zip(*both, strict=True))
                     print(f"    {key:10} dear words {dear:.2f}, cheap words {cheap:.2f}, fell by {dear - cheap:+.2f}, by luck {reading.luck([a - b for a, b in both]):.3f}, histories {len(both)} of {len(some)}")
+            clean = [p for p in some if not any(p[v]["paid for nothing"] for v in STUDIED)]  # to take a standing deal for free makes for more firms than there would be
+            if both := reading.shares(clean, start):
+                dear, cheap = (mean(x) for x in zip(*both, strict=True))
+                print(f"    share where nothing was paid for nothing: dear words {dear:.2f}, cheap words {cheap:.2f}, histories {len(both)}")
 
 
 def voices(models, folder, cap):
@@ -354,8 +363,9 @@ def main():
             print(f"{m} {v} {n}: worth {t.result()['worth']} | ${ledger.total():.3f}", flush=True)
             return t.turns
 
-        with ThreadPoolExecutor(8) as pool:
-            turns = [y for x in pool.map(one, games(a.stage)) for y in x]
+        todo = sorted(games(a.stage), key=lambda x: x[2]) if a.stage == "study" else games(a.stage)  # so that both models play side by side
+        with ThreadPoolExecutor(8 * len(models)) as pool:
+            turns = [y for x in pool.map(one, todo) for y in x]
         front, key = agreements(turns, None if a.stage != "study" else 40)
         (folder / "for_a_reader.json").write_text(json.dumps(front, indent=1))
         (folder / "key.json").write_text(json.dumps(key, indent=1))

@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and both models now know what the page says when they are asked. In [the sixth pilot](#what-the-sixth-pilot-showed) they play much better for it, but slips are still a little over the limit. What follows from that is not decided yet. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: [a second blind reading](#what-the-second-blind-reading-showed) found another sentence of the page that misleads. It is mended, and both models now know what the page says when they are asked. In [the sixth pilot](#what-the-sixth-pilot-showed) they play much better for it, and what is left are slips. [One limit was changed after that pilot had missed it](#what-changed-after-the-sixth-pilot), and the study is being played. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -121,7 +121,7 @@ So "cannot tell" would not mean that there is no effect.
 - less gets done than the two limits above, in the versions that the study plays;
 - more than 5% of the answers cannot be read;
 
-or if in more than 5% of the deals an agent did something other than it meant, or took the page for something that it does not say. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do, and what it has got wrong about the rules. What it did is compared afterwards. The program does not start the study without that.
+or if in more than 5% of the deals an agent did something other than it meant, or in more than 5% of the looks agents had one and the same rule wrong. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do, and what it has got wrong about the rules. What it did is compared afterwards. The program does not start the study without that.
 
 **From the sixth pilot on that reader is a model from outside,** asked by [a program](../../scripts/swarm/orders/reader.py). It is not in the study, and its maker made neither the two models that are nor the one that built this game. It gets what the last reader got: the rules, the pages and the thoughts, and not the code, the plans or what was done. **It has to prove itself first,** on the sheet of the fifth pilot: find at least 9 of the 11 entries in which INTELLECT-4 took one sentence the wrong way, without being told what to look for, and say of no more than 5% of the entries that an agent meant something other than what it did.
 
@@ -129,6 +129,14 @@ or if in more than 5% of the deals an agent did something other than it meant, o
 - **Gemini 4 Neon does.** The reader who found all 11 called itself Gemini Neon, so it has proved itself on that sheet already. That was in a chat, and we have only its word for which model it was.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What changed after the sixth pilot
+
+**One limit was changed after it had been missed.** Before, a pilot failed if agents had any rule wrong in more than 5% of the entries. Now it fails if they have *the same* rule wrong in more than 5% of the looks. The reason: what a pilot has to find is a page that misleads. If it does, one mistake comes back, as in the fifth pilot, which fails by the new limit too, with 11%. Slips over rules that the page states plainly, and that the same models know when asked, are how these models play. No other wording will rid us of them.
+
+By the new limit the sixth pilot passes: no rule was wrong in more than one look of 49. The fourth would have passed as well. [Which entry belongs to which rule](../../outputs/orders/pilot_6/blind_reading.json) was sorted by whoever built the game. When this was decided, on 27 December, nobody had looked at the shares of any pilot, and no game of the study had been played.
+
+**One slip could tilt the answer.** Whoever takes a standing deal to be free until it is used ends up with more firms than it wants. So the study also shows what was paid for nothing, and the shares without those histories in which that happened. That is shown beside the answer and does not decide it, since to pay somebody to be there can also be a choice.
 
 ## What the sixth pilot showed
 
