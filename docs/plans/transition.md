@@ -477,6 +477,8 @@ All three runs start again from day 41, as approved on 27 December. INTELLECT-4 
 
 *27 December 2026.* INTELLECT-4 and GPT-6 Luna each played one history in all three versions, up to day 52 to 54. Then we paused all six. An agent that writes "promise 40 hours from day 52 to 58" mostly means 40 in all, and the world reads 40 on each day. That holds for 11 of the 14 offers of several days' work that INTELLECT-4 made, so what these runs say about jobs is in doubt. Worse, at today's costs all three offers of jobs that farms made after day 41 were never shown to anybody: read as 40 hours a day, they needed more of the farm's own time than it had left. The runs will not be read. The answers are published in `outputs/transition/run_2/`, and [a brief for a new reviewer](transition_brief.md) says what came out, how to rebuild it, and what we would change. Nothing is started again before that review.
 
+**The review came, and these runs are not started again.** This world trades hours and holds no authority, so it cannot say what becomes of firms ([what held, and what did not](transition_review.md)). [A smaller test](orders.md) takes its place for that question. Nations, governors and finance wait until it has an answer.
+
 ### What an agent is told
 
 What anybody would know who has lived there for forty days, and no more: what people need to eat, that hours are for one day, that work left over goes into the fields, that more work brings more grain but each hour a little less, which way an offer goes, that contracts are paid by themselves, and that people who have promised work turn up for it. It is not told how long things take, what they cost, what pays, or that anybody is watching for firms or finance.

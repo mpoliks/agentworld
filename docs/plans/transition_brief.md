@@ -2,6 +2,8 @@
 
 27 December 2026. For somebody who has never seen this project and has only this repository. Part one is what you need to look for yourself. **Please form your own view before you open part two,** which holds what we and earlier reviewers think.
 
+**This brief has been answered, and corrected.** [The answer to the review](transition_review.md) says what held. Three things below were wrong. Offer 1615 did mean 40 hours on each day. At the prices on the page 10 of the 14 offers look like totals, not 11. And most jobs that agents made took one promise for immediate payment, not two promises. The text is left as the reviewer saw it.
+
 **Who wrote this.** The same assistant that built the world, chose its numbers and ran it. Treat it as an interested party. Everything here can be rebuilt from published answers, without a key and without asking a model.
 
 # Part one

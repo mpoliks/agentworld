@@ -1,0 +1,84 @@
+# Orders or offers: a small test of when agents need a firm
+
+*Built on 27 December 2026. No model has played yet. Everything here, the numbers and the rules for reading included, was fixed before any answer.*
+
+**The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
+
+**Why a new and smaller test.** [A review from outside](transition_review.md) found that the larger world cannot answer this, however well it is mended. Its jobs were only long contracts: each farm had one field, so there was never anything to tell anybody. What dealing costs was a table of ours. And jobs vanished at today's costs too, so there was nothing left for cheap words to dissolve.
+
+## The game
+
+One buyer, Quill, has customers. Three helpers, Moss, Reed and Fern, can do the work. There are six rounds.
+
+- **News.** In each round customers want three jobs, one in the loft, one in the yard and one in the cellar. Usually one pays well, and which one is new each time.
+- **They have to talk.** Only Quill sees what is wanted and what it pays. Only the helpers see what is stored. A job is a real one, though small: "the three heaviest crates that are not green, heaviest first". The list is right or it is not.
+- **Helpers have something to lose.** Work costs them effort, more in one place than in another. Without a deal they earn something elsewhere, and how much changes with the round. Only they know both.
+- **A deal says two separate things:** for which rounds it holds, and what the work is. The work is either one job, named in the deal, or places, and then Quill says in each round which job there. So agents can buy one job, take somebody on, or do anything in between. The page has no word for either, and says nothing about what would be wise.
+- **Only the price of a word is set.** Whoever speaks pays for the time of everybody who listens. Every message counts as 25 words and those that are added to it, whatever it is about: an offer, an order, a yes. How much has to be said is up to them, and that is what we measure.
+
+Quill always pays and helpers always work, so nobody can make a deal the wrong way round. A purse may go below zero, so no offer is hidden because somebody is short. An offer that cannot be taken says why.
+
+## What varies
+
+| | Words are dear: 0.06 coin each | Words are cheap: a hundredth of that |
+|---|---|---|
+| **It begins with a helper on hand,** for any job, until one of the two ends it | the world as it is | agents take over |
+| **It begins with nobody** | | |
+
+A coin is about a minute of a person's work, so a dear word is some three and a half seconds of a person's time. The news, the stores and the helpers are the same in all four.
+
+**Which way pays turns with the price of a word.** Players by rule, 200 games each, coin that a round leaves for Quill:
+
+| Price of a word | Keeps one helper, and says which job | Offers each job to all three |
+|---|---|---|
+| 0.0006 (cheap) | 11.5 | **15.6** |
+| 0.02 | 10.1 | **11.6** |
+| 0.03 | 9.4 | **9.6** |
+| 0.04 | **8.7** | 7.6 |
+| 0.06 (dear) | **7.2** | 3.7 |
+
+At the dear price a third way, offering jobs to one helper after the other, is the best way without a firm. Keeping a helper still leaves at least a tenth more than that. **These numbers of ours make a difference possible.** Whether agents see it, and what they do about it, is the test.
+
+## What is counted
+
+**The share under orders:** of all the work that customers paid for in rounds 4 to 6, by worth, how much was a job that Quill named under a deal made in an earlier round. How long a deal lasts does not count. Somebody who is taken on anew each round, for whatever comes, is under orders too.
+
+Beside it, for each model and version: worth of the finished work, words for each finished job, lists that were wrong, and pay for rounds in which nothing was asked.
+
+## What it would mean
+
+Two models, INTELLECT-4 and GPT-6 Luna, play six histories in all four versions: 48 games. Read together, in this order:
+
+| Reading | Rule |
+|---|---|
+| **Cannot be read** | In some version less gets done than 70% of what the thriftiest player by rule finishes |
+| **The handover itself breaks firms** | With a helper on hand and dear words, the share is 25% or less. Then the cost of talking is not the cause |
+| **Cheap words dissolve firms** | With a helper on hand, the share is at least half with dear words, and at least 25 points lower with cheap ones. Luck alone would bring that about less than once in 20 times. If more than a tenth less gets done, that is said as well |
+| **Agents keep what they are given** | How it begins moves the share by 25 points or more, and the price of a word by less than 10 |
+| **Firms outlive cheap words** | With a helper on hand the share is 75% or more at both prices, and they differ by less than 10 points |
+| **Cannot be read** | Anything else |
+
+## What was checked for nothing
+
+`python -m scripts.swarm.orders.reading` and `engine/tests/test_orders.py` (110 tests):
+
+- **The reading knows players whose ways we know.** Seven kinds, 20 sets of 12 pairs each, and no mistake: those who do what pays, always give orders, take somebody on for one round at a time, always offer each job to all, or to one, go on as it began, or do nothing.
+- **It seldom sees what is not there.** Of players who toss a coin in each game it says that cheap words dissolve firms in 1.5% of cases, and that the handover breaks them in 9.5%. It finds the effect in 97% of cases if players do what pays in three games of four and toss a coin in the fourth, and in 64% if they do so in every other game.
+- **What is said is what moved.** In 40 games of random acts, everybody was told to the hundredth of a coin what an act cost them. No refused act changed anything. All coin is accounted for.
+- **The same deal costs the same,** in a hundred ways of writing it, and no kind of deal is dearer to talk about than another.
+- **Every kind of deal can be made, kept and paid,** offered from either side, at both prices.
+- **The versions differ in nothing else** than the price of a word and the first deal, word for word.
+
+## A pilot first
+
+One model, two histories that are not used again, all four versions: 8 games. It stops there if:
+
+- less gets done than 70% of what the player by rule finishes;
+- more than 5% of the answers cannot be read; or
+- in more than 2 of 40 deals an agent did something other than it meant. Somebody reads its thoughts and its page, with the price of a word taken out, and writes down what it means to do before seeing what it did.
+
+What the pilot says about firms is not read. If it shows a fault, the fault is mended and this page says so.
+
+## What this cannot show
+
+One buyer and three helpers are not an economy, six rounds are not a working life, and no helper can go to another buyer. The dear version is not people: it is the same models, for whom talking is made as dear as it is for people. The size of a message and the worth of a job are ours. So this can say whether the mechanism works in these models, and how much they need to say to each other. It cannot say what will happen to firms.
