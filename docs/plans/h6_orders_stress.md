@@ -1,0 +1,7 @@
+# Orders stress audit at adc2dbc
+
+Scripted simulations — no LLM decisions. Exploratory audit requested in [#44](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8127231827). Do not run hosted stages, inspect sealed games, or change study sources. The three requested upstream checks were run before these additional tests. A floating-point boundary and quiz concern were already [reported](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8129560419).
+
+Test the inherited wage analytically under successful full service, idle rounds and extra words. Compare the buyer's return from retaining versus ending at both prices and both fixed initial wages. Keep starts matched with one incumbent, as in the revised study. Benchmark the built-in choices against a buyer varying recipient count, exact price breakpoints and a minimum margin for sending a named offer. Allow one or two recipients and broadcast for each named job, and vary the secondary job when keeping the incumbent. Keep upstream helpers and only current buyer information. Tune separately for each side and price on 1120100–1120139 and compare on untouched 1121000–1121399. Report paired 95% t intervals on buyer coin per round. The search does not bound arbitrary strategies.
+
+Probe the classification table at exact thresholds and distinguish the share of work from survival of individual agreements. Use synthetic shares and separately use only engine-played controls. No model outcomes or changes to registered thresholds.
