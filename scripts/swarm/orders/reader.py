@@ -113,7 +113,7 @@ def main():
         raise SystemExit("This reader has not shown yet that it finds what is there: see --prove")
     before.MODELS[NAME] = MODEL
     asker = live.voices((NAME,), live.OUT / "reader", a.cap)[NAME]
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(3) as pool:
         entries = sorted((e for some in pool.map(lambda x: read(asker, *x), todo) for e in some), key=lambda e: e["n"])
     sheet, key = (json.loads(f.read_text()) for f in (live.PUBLISHED / a.stage / "for_a_reader.json", live.OUT / a.stage / "key.json"))
     wrong, misled = compared(entries, sheet, key), [e["n"] for e in entries if e["misled"].strip()]
