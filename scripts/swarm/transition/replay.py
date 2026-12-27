@@ -1,15 +1,15 @@
 """A run of models, played again from the answers that were kept, for somebody to watch (docs/plans/transition.md).
 
-    python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led m5-today=m5-1-today --to .agentworld/runs/transition/replay
+    python -m scripts.swarm.transition.replay today=i4-2-today free=i4-2-free led=i4-2-free-led luna-today=luna-2-today --to .agentworld/runs/transition/replay
 
 Nothing is asked and nothing is spent: an answer that was not kept ends the replay there, so a run can be watched while it is
 still being played. What the page shows is what the world did. For each run there is one file with every day (who has what
 after every turn, what was said and done, what was paid at night) and one file a day with what each agent was shown and all
 that it thought.
 
-    python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led --records --table
+    python -m scripts.swarm.transition.replay today=i4-2-today free=i4-2-free led=i4-2-free-led --records --table
 
-does the same for somebody who has only this repository, from the answers in outputs/transition/run_1, and prints each day.
+does the same for somebody who has only this repository, from the answers in outputs/transition/run_2, and prints each day.
 Answers fit only the world in which they were given: commit.txt beside them says which code that was.
 """
 
@@ -29,10 +29,15 @@ from scripts.swarm.transition import live, pair
 from scripts.swarm.transition.players import Governor
 
 PAGE = Path(__file__).with_name("replay_page.html")
-RECORDS = ROOT / "outputs/transition/run_1"  # the answers as they are published, five days of a run in a file
+RECORDS = ROOT / "outputs/transition/run_2"  # the answers as they are published, five days of a run in a file
 LOT = 120
 PRIVATE = ("cost", "served", "retries")  # what a host calls an answer, and what it took for it, say nothing about the world
 KEPT = ("price", "wage", "claims", "layers", "hours of the employed", "hours by the day", "harvested", "eaten", "short", "burnt by agents", "agents not asked", "firms apart", "live contracts", "owed")
+
+
+def published(name):
+    """Where the answers of a run are, or will be. An older run lies in a folder of its own."""
+    return next(iter(sorted(RECORDS.parent.glob(f"run_*/{name}"))), RECORDS / name)
 
 
 class Kept(live.Voice):
@@ -55,7 +60,7 @@ def listed(model):
 def answers(name, model, records=False):
     """All that was answered in a run, a line each: from where it is being played, or as it was published."""
     if records:
-        return "".join(lzma.decompress(f.read_bytes()).decode() for f in sorted((RECORDS / name).glob("*.jsonl.xz")))
+        return "".join(lzma.decompress(f.read_bytes()).decode() for f in sorted(published(name).glob("*.jsonl.xz")))
     kept = live.OUT / name / model / "replies.jsonl"
     text = kept.read_text() if kept.exists() else ""
     return text[: text.rfind("\n") + 1]  # the last line may still be being written
@@ -204,7 +209,7 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH, records=False):
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         (folder / "replies.jsonl").write_text(answers(name, model, records))
-        host = hosted.Host(**json.loads((RECORDS / name / "host.json").read_text())) if records else None
+        host = hosted.Host(**json.loads((published(name) / "host.json").read_text())) if records else None
         x = Watched({model: Kept(model, folder, host)}, seed, costs, world="pair", dear=dear)
         for _ in range(length):
             try:
@@ -212,10 +217,10 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH, records=False):
             except hosted.Refused:
                 break
     if not x.record:
-        code = RECORDS / name / "commit.txt"
+        code = published(name) / "commit.txt"
         raise SystemExit(f"{name}: no answer fits what this code would ask. " + (f"It was played with other code: git checkout {code.read_text().strip()}" if code.exists() else "Was it played with other code?"))
     w = x.w
-    done = (RECORDS if records else live.OUT) / name / "world.json"
+    done = (published(name) if records else live.OUT / name) / "world.json"
     whole = len(x.days) == length and not x.days[-1].get("open")
     if done.exists() and whole and json.loads(done.read_text())["end"] != json.loads(json.dumps({n: w.net(n) for n in w.seats})):
         raise AssertionError(f"{name} does not come out as it was played")
@@ -251,12 +256,12 @@ def write(to, label, name, model, costs, seed, dear, records=False):
 
 
 ARMS = {"today": "today", "free": "words free", "led": "words free, led 0.25"}
-MODELS = {"": "intellect4", "m5-": "mistral5flash"}  # what a label begins with says who plays
+MODELS = {"": "intellect4", "luna-": "gpt6luna", "m5-": "mistral5flash"}  # what a label begins with says who plays
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("runs", nargs="+", help="today=FOLDER free=FOLDER led=FOLDER, and m5-today=FOLDER and so on for Mistral")
+    parser.add_argument("runs", nargs="+", help="today=FOLDER free=FOLDER led=FOLDER, and luna-today=FOLDER and so on for GPT-6 Luna")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--dear", type=float, default=0.25)
     parser.add_argument("--to", type=Path, default=ROOT / ".agentworld/runs/transition/replay")

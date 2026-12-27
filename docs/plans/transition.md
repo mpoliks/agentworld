@@ -471,7 +471,7 @@ Two more are ours. A promise of work for a single day counted as an unusual cont
 
 **Checked again, for nothing.** The rules read all eleven controls as they must, in all fours. The 490 answers of the quiz were judged again under the new rules, and each comes out as before. Random acts in 24 worlds found no hour from nowhere and no listed offer that could not be had. Answers from before cannot be played again on this code, and say which code they need.
 
-All three runs would start again from day 41. *This has not been approved, and nothing is running.*
+All three runs start again from day 41, as approved on 27 December. INTELLECT-4 plays them first. The second model is **GPT-6 Luna**, in place of Mistral 5 Flash: it passed the quiz with 70 of 70, thinks briefly, and is of another family. It was chosen before it had played a single turn here. Both play the same history (seed 1), with thinking at a quarter of its price, as before. As one history each, they are looked at and not read.
 
 ### What an agent is told
 
@@ -701,7 +701,7 @@ This says that they can do what they mean to. It does not say that they deal wel
 ### What would be run, and when it stops
 
 1. The fourteen errands. A model that fails does not play. *(Done: [seven may play](#the-quiz-is-rebuilt).)*
-2. One history (seed 1), three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened. **Two models are to play it, each by itself in all seats: INTELLECT-4 first, and then Mistral 5 Flash.** What only one of them does says something about that model. A run that pauses because nobody answers goes on where it was, from the answers that were kept.
+2. One history (seed 1), three times: at today's costs, with words free, and with words free at `led` 0.25. The first is held against each of the others. Then we look at it, and say only what happened. **Two models are to play it, each by itself in all seats: INTELLECT-4 first, and then GPT-6 Luna** (Mistral 5 Flash until 27 December). What only one of them does says something about that model. A run that pauses because nobody answers goes on where it was, from the answers that were kept.
 3. If no run was stopped, and only then, three more histories. Four together are read.
 4. Perhaps the version with four more hours, if jobs fall or claims rise.
 
