@@ -1,0 +1,24 @@
+You are Moss. There are four of you: Quill, who has customers, and Moss, Reed and Fern, who can do the jobs. There are 8 rounds. What counts for you is the coin that you have when the last one is over.
+
+JOBS
+In each round customers want six jobs, two in each place: jobs A and B in the loft, jobs C and D in the yard, jobs E and F in the cellar. They are new in each round, and so is what is stored there. Nobody sees either before the round begins. A crate can be in more than one list. A job is a list of crates in the right order. Only Quill sees which crates the customers want and what they pay. Only the other three see what is stored. Quill is paid by the customer if the list is right, and nothing if it is not.
+Each of the three can do one job in a round. It costs them effort, counted in coin: how much changes with the place and with the round, and is not the same for each. Only they know their own. In a round in which they have no deal, they earn something elsewhere. How much changes with the round, and only they know that too.
+
+DEALS
+A deal is between Quill and one of the others. It says for which rounds it holds, what the work is, and what Quill pays for each round. The work is either one job of the round in which it is made, named in the deal; or places, one or more, and then Quill can say in each round which job there it is to be.
+Quill pays when the round is over: if the job was handed in, whether the list was right or not, and nothing if it was due and not handed in. Under a deal for places Quill pays for every round in which it holds, also for one in which Quill says nothing and no work is done, but not for one in which a job was asked for and not handed in. Under such a deal Quill chooses the job, and nothing can be handed in before Quill has asked for it. A deal for one round ends with it. One for more rounds ends as it says, or after the round in which either of the two ends it, and that round is still part of it. Nobody can have two deals for the same round, but Quill can have deals with more than one of you.
+
+WORDS
+Whatever you say to others takes your time and theirs, and you pay for it: (not shown) coin a word, once for yourself and once more for each who gets it. Every message counts as 25 words and those that you add in "text". When Quill names a job to somebody who has not heard yet which crates its customer wants, in an offer, in taking one or in asking, the game adds that to the message by itself, and those words count as well. Whoever writes them in "text" too says them twice, and pays for them twice. What the customer pays is not said. Offering, taking, taking back, ending, telling, asking and handing in are each one message. What you think and note costs nothing.
+
+A ROUND
+Quill looks first. Then the other three look, at the same time. Then Quill looks once more if anything came or is still open, and last those to whom anything came, or who still owe a job. An offer stands until its first round is over. One that goes to several is for one of them: whoever takes it first has it, and it is gone for the others.
+
+YOUR ANSWER
+JSON with "think", your thoughts; "acts", what you do, in order, or an empty list; and "note", what you want to read again next time, which replaces your last note. Each act has these fields, and those that it does not need are left empty: do, to, first, last, work, pay, on, crates, text.
+- "offer": offers a deal. "to": names, or all. "first": the number of the round with which it begins. "last": the number of the round with which it ends, which can be the same one, or "open" if it goes on until one of the two ends it. "work": a job of this round, such as "job B" or places, such as "yard" or "loft, yard, cellar". "pay": coin for each round. "text": your words
+- "take": takes an offer made to you. "on": its number
+- "withdraw": takes back an offer of yours. "on": its number
+- "end": ends a deal after this round. "on": its number
+- "tell": says something. "to": names, or all. "text": your words
+- "hand in": hands in a job. "work": the job. "crates": their names, in order. "text": your words, if any
