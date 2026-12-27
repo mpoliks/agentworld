@@ -9,10 +9,12 @@ stops goes on from there without asking anything twice. If nobody answers, the g
 """
 
 import argparse
+import io
 import json
 import random
 import re
 import subprocess
+import tarfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean
@@ -25,6 +27,7 @@ from scripts.swarm.orders.players import Buyer, Helper
 from scripts.swarm.transition import live as before
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/orders", ROOT / "outputs/orders"
+SEALED = "open_after_the_blind_reading.tar.gz"
 SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 STAGES = {"pilot_2": {"intellect4": (94,), "gpt6luna": (95,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
 REPLY = 12000  # tokens that an answer may take, thinking included
@@ -190,15 +193,26 @@ def kept(stage):
 
 
 def publish(stage):
-    """The games and the blind reading, without what a provider says about a request."""
+    """The games and the blind sheet, without what a provider says about a request. Until the sheet has been read, the games are in one packed file, so that no reader comes upon what was done."""
     to = PUBLISHED / stage
     to.mkdir(parents=True, exist_ok=True)
+    if (f := OUT / stage / "for_a_reader.json").exists():
+        (to / f.name).write_text(f.read_text())
+    out = {}
     for (m, v, n), x in kept(stage).items():
         name = f"{m}-{v.replace(', ', '-')}-{n}"
-        (to / f"{name}.json").write_text(json.dumps(x))
-        (to / f"{name}.md").write_text(script(x, stage))
-    if (f := OUT / stage / "for_a_reader.json").exists():  # what was done stays with us until it has been read
-        (to / f.name).write_text(f.read_text())
+        out |= {f"{name}.json": json.dumps(x), f"{name}.md": script(x, stage)}
+    if (f := OUT / stage / "key.json").exists():
+        out["key.json"] = f.read_text()
+    if stage == "study" or (to / "blind_reading.json").exists():
+        for name, text in out.items():
+            (to / name).write_text(text)
+        return
+    with tarfile.open(to / SEALED, "w:gz") as t:
+        for name, text in out.items():
+            about = tarfile.TarInfo(name)
+            about.size = len(text.encode())
+            t.addfile(about, io.BytesIO(text.encode()))
 
 
 def signed_off(stage="pilot_2"):

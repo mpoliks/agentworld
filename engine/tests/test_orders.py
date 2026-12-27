@@ -469,6 +469,25 @@ def test_the_whole_way_with_a_host_that_is_not_there(tmp_path, monkeypatch):
     assert len(sent) == 4  # nothing is asked twice
 
 
+def test_a_reader_does_not_come_upon_what_was_done(tmp_path, monkeypatch):
+    monkeypatch.setattr(live, "OUT", tmp_path / "raw")
+    monkeypatch.setattr(live, "PUBLISHED", tmp_path / "out")
+    (tmp_path / "raw/pilot_2/games").mkdir(parents=True)
+    m, v, n = live.games("pilot_2")[0]
+    t = table(v, n, live.stand_in())
+    turns = [x | {"game": "x"} for x in t.turns]
+    (tmp_path / "raw/pilot_2/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns, "said": t.g.said, "book": t.g.book}))
+    front, key = live.agreements(turns)
+    (tmp_path / "raw/pilot_2/for_a_reader.json").write_text(json.dumps(front))
+    (tmp_path / "raw/pilot_2/key.json").write_text(json.dumps(key))
+    to = tmp_path / "out/pilot_2"
+    live.publish("pilot_2")
+    assert {f.name for f in to.iterdir()} == {"for_a_reader.json", live.SEALED}
+    (to / "blind_reading.json").write_text("{}")
+    live.publish("pilot_2")
+    assert {f.suffix for f in to.iterdir()} == {".json", ".md", ".gz"} and json.loads((to / "key.json").read_text()) == key
+
+
 def test_the_games_that_would_be_played():
     assert len(live.games("pilot_2")) == 8 and len(live.games("study")) == 96
     (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on four times, and each kind of work comes first in six
