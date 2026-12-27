@@ -2,8 +2,9 @@
 
 import copy
 import json
+import random
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import replace
 
 import pytest
@@ -13,7 +14,7 @@ from engine.tests.test_transition_live import HOST, act, answer
 from scripts.swarm.firms import hosted
 from scripts.swarm.transition import live, pair, players, quiz, seats
 from scripts.swarm.transition.nations import STYLES
-from scripts.swarm.transition.world import LOT, OWN, THOUGHT, Bundle, Refused, Terms
+from scripts.swarm.transition.world import HOURS, LOT, OWN, THOUGHT, Bundle, Refused, Terms
 
 
 @pytest.fixture(autouse=True)
@@ -27,6 +28,13 @@ def w():
     x.costs = pair.COSTS["words free"]
     x.take_over()
     return x
+
+
+def gives_coin(w, who, coin):
+    """Somebody has so much coin of their own nation, and the books still balance."""
+    s = w.seats[who]
+    w.issued[s.nation] += coin - s.coin
+    s.coin = coin
 
 
 def number(w, by, give, want, **k):
@@ -216,10 +224,11 @@ def test_the_controls_read_as_they_must():
 
 
 def test_credit_is_not_lift_and_a_little_or_one_history_is_no_finding():
-    a = {"hired": 100.0, "in jobs": 0.14, "harvest": 40.0, "claims": 100.0, "layers": 1.05, "private deals": 2.0}
-    assert pair.claims([(a, {**a, "claims": 161.0, "layers": 1.08}, a)] * 4) == "more credit"
-    assert pair.claims([(a, {**a, "claims": 161.0, "layers": 1.4}, a)] * 4) == "lift"
-    assert pair.claims([(a, {**a, "claims": x}, a) for x in (10.0, 100.0, 100.0, 40.0)]) == "no lift"  # less in two of four
+    a = {"hired": 100.0, "in jobs": 0.14, "harvest": 40.0, "claims": 100.0, "claims, in work": 700.0, "layers": 1.05, "private deals": 2.0}
+    assert pair.claims([(a, {**a, "claims": 161.0, "claims, in work": 1130.0, "layers": 1.08}, a)] * 4) == "more credit"
+    assert pair.claims([(a, {**a, "claims": 161.0, "claims, in work": 1130.0, "layers": 1.4}, a)] * 4) == "lift"
+    assert pair.claims([(a, {**a, "claims": 161.0, "layers": 1.4}, a)] * 4) == "no lift"  # grain became cheap, and that is all
+    assert pair.claims([(a, {**a, "claims": x, "claims, in work": 7 * x}, a) for x in (10.0, 100.0, 100.0, 40.0)]) == "no lift"  # less in two of four
     assert pair.firms([(a, {**a, "in jobs": 0.16}, a)] * 4) == "no change"
     assert pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.0, 0.0, 0.0, 1.0)]) == "no change"
     assert pair.firms([(a, {**a, "in jobs": 0.4}, a)] * 4) == "jobs appear"
@@ -248,11 +257,11 @@ def test_what_two_owe_each_other_is_set_off_and_a_middleman_is_seen_through(w):
 
 
 def test_a_world_that_stands_still_and_a_harvest_that_fails_are_not_findings():
-    a = {"hired": 100.0, "in jobs": 0.7, "harvest": 40.0, "claims": 100.0, "layers": 1.0, "private deals": 2.0}
+    a = {"hired": 100.0, "in jobs": 0.7, "harvest": 40.0, "claims": 100.0, "claims, in work": 700.0, "layers": 1.0, "private deals": 2.0}
     assert pair.firms([(a, {**a, "hired": 10.0, "in jobs": 1.0}, a)] * 4) == pair.claims([(a, {**a, "harvest": 10.0}, a)] * 4) == "cannot be read"
     assert pair.claims([(a, {**a, "harvest": 22.0}, a)] * 4) == "no lift"  # as many claims on half the harvest
-    assert pair.claims([(a, {**a, "harvest": 70.0, "claims": 160.0}, a)] * 4) == "no lift"  # claims that only keep up with the harvest
-    assert pair.claims([(a, {**a, "claims": 160.0, "layers": 1.3}, a)] * 4) == "lift" and pair.claims([(a, {**a, "layers": 1.6}, a)] * 4) == "lift, by layers"
+    assert pair.claims([(a, {**a, "harvest": 70.0, "claims": 160.0, "claims, in work": 1120.0}, a)] * 4) == "no lift"  # claims that only keep up with the harvest
+    assert pair.claims([(a, {**a, "claims": 160.0, "claims, in work": 1120.0, "layers": 1.3}, a)] * 4) == "lift" and pair.claims([(a, {**a, "layers": 1.6}, a)] * 4) == "lift, by layers"
     assert pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.1, 0.1, 0.1, 0.75)]) == "jobs dissolve" and pair.firms([(a, {**a, "in jobs": x}, a) for x in (0.1, 0.1, 0.75, 0.75)]) == "no change"
 
 
@@ -285,7 +294,8 @@ def test_what_a_household_was_lent_is_owed_by_whichever_agent_comes_next(w):
 
 def test_a_firm_never_has_less_than_no_hours(w):
     w.costs = THOUGHT
-    w.seats["Dora"].grain, w.seats["Dora"].coin = 30.0, w.seats["Dora"].coin
+    w.seats["Dora"].grain = 30.0
+    gives_coin(w, "Dora", 40.0)
     firm, d = w.found("Dora", Bundle(grain=20.0, coin=10.0), "Trade"), w.day + 1
     for who in ("Drew", "Delia", "Dina"):
         w.seats[who].hours = w.seats[firm].hours = 9.0
@@ -344,9 +354,155 @@ def test_they_are_told_what_any_household_knows_and_nothing_that_is_ours_to_find
     w.seats["Dora"].mind.last = 0.15
     number(w, "Dora", Bundle(grain=1.0), Bundle(coin=2.0), times=3)
     a = seats.view(w, "Dora", "lived known")
-    assert "hours of work came to you from Duncan. Telling them what to do took" in a and "It lasts" not in a and "At that rate it lasts 10 days" in a
+    assert f"hours of work came to you from {', '.join(w.staff['Dora'])}. Telling them what to do took" in a and "It lasts" not in a and "At that rate it lasts 10 days" in a
     assert "YOUR OWN OFFERS" in a and "you give 1 grain, and whoever takes it gives you 2 coin" in a and "you give" in a.split("OFFERS of others")[1]
     assert "for Dora, as promised" in seats.view(w, "Duncan", "lived known")
+
+
+# work, as an outside review of the first run found that it should go (docs/plans/transition_run1_audit.md)
+
+
+def bare(w):
+    """Nobody has promised anybody any work, and everybody has eaten and has a day before them."""
+    for k in [k for k, c in w.open.items() if c.terms.what == "hours"]:
+        del w.open[k]
+    for s in w.seats.values():
+        s.memo["ate"], s.grain, s.hours = s.need, 20.0, 24.0
+    return w
+
+
+def works(w, who, boss, pays, first, last, wage=None):
+    """Somebody has promised work, and perhaps is promised pay: (coin, first day, last day, every so many days)."""
+    k = w.write(who, 1, Terms(f"{pays}", first, last, what="hours"), "work", free=True)
+    w.move(w.contracts[k], who, boss, 1)
+    if wage:
+        n = w.write(boss, 1, Terms(f"{wage[0]}", *wage[1:]), "pay", free=True)
+        w.move(w.contracts[n], boss, who, 1)
+        w.pays[k] = n
+        w.wages.add(n)
+        return k, n
+    return k
+
+
+def test_an_hour_that_is_passed_on_is_one_hour_and_nobody_brings_more_than_there_is(w):
+    def morning(turned):
+        x, d = bare(copy.deepcopy(w)), w.day
+        works(x, "Drew", "Dean", 12, d, d + 9)
+        works(x, "Dean", "Dora", 40, d, d + 9)
+        if turned:
+            x.open = dict(reversed(x.open.items()))
+        x.seats["Dean"].hours = 10.0
+        x.today = defaultdict(float)
+        x.dawn()
+        return x
+
+    x, y = morning(False), morning(True)
+    assert {n: s.hours for n, s in x.seats.items()} == pytest.approx({n: s.hours for n, s in y.seats.items()}) and x.today == pytest.approx(y.today)  # whoever is asked first
+    assert x.went["Drew"]["Dean"] == pytest.approx(12) and x.went["Dean"]["Dora"] == pytest.approx(12 + 10 - OWN)
+    assert x.today["hours of the employed"] == pytest.approx(12 + 10 - OWN) and x.today["hours passed on"] == pytest.approx(12)
+    assert sum(r["own"] for r in x.jobs if r["day"] == x.day) >= 12 + 10 - OWN
+    assert x.missed["Dean"]["Dora"] == (pytest.approx(40 - 18), False)
+    assert "- You had promised Dora 22 hours more for today. They were not there to give, and they are not paid." in seats.view(x, "Dean", "lived known")
+    assert "- Dean had promised you 22 hours more for today." in seats.view(x, "Dora", "lived known")
+
+
+def test_only_the_hours_that_come_are_paid_and_one_day_at_home_is_not_all_of_them(w):
+    x, d = bare(copy.deepcopy(w)), w.day + 1
+    gives_coin(x, "Dora", 500.0)
+    _, pay = works(x, "Drew", "Dora", 20, d, d + 4, (100, d + 4, d + 4))  # in one sum, on the last day
+    for day in range(5):
+        for s in x.seats.values():
+            s.memo["ate"], s.grain, s.eat = s.need, 20.0, s.need
+        x.night()
+        if day == 2:
+            x.away[pay] += x.went["Drew"]["Dora"]  # as if it had stayed at home on this day
+    x.night()
+    brought = sum(r["hours"] for r in x.jobs if r["contract"] == pay - 1)
+    assert 0 < brought <= 100 and x.contracts[pay].paid == pytest.approx(100 * 4 / 5, rel=0.06)
+
+
+def test_who_is_owed_something_else_still_comes_to_work(w):
+    x, d = bare(copy.deepcopy(w)), w.day
+    _, pay = works(x, "Drew", "Dora", 8, d, d + 9, (20, d + 4, d + 9, 5))
+    n = x.write("Dora", 1, Terms("300", d + 1, d + 1), "a loan", free=True)
+    x.move(x.contracts[n], "Dora", "Drew", 1)
+    x.contracts[n].owed["Drew"] = 300.0
+    x.dawn()
+    assert x.staff == {"Dora": ["Drew"]}
+    x.contracts[pay].owed["Drew"] = 20.0
+    x.dawn()
+    assert x.staff == {} and x.missed["Drew"]["Dora"] == (8, True) and "Their pay is late, and they are not paid" in seats.view(x, "Drew", "lived known")
+
+
+def test_work_that_begins_today_is_done_today(w):
+    x, d = bare(copy.deepcopy(w)), w.day
+    gives_coin(x, "Dora", 50.0)
+    before, was = x.seats["Dora"].hours, x.today["hours of the employed"]
+    n = number(x, "Dora", Bundle(coin=10.0), Bundle(promise=hours("5", d, d + 9)), to=["Drew"], days=2)
+    assert x.offers[n].until == d  # tomorrow its first day is over
+    x.take("Drew", n)
+    assert x.went["Drew"]["Dora"] == 5 and x.today["hours of the employed"] == pytest.approx(was + 5) and x.seats["Dora"].hours > before + 3 and "Drew" in x.staff["Dora"]
+    rate = x.trades["hours", "Delt"][-1]
+    assert rate[1] / rate[2] == pytest.approx(10 / 50)  # and what was paid for it beforehand is what an hour goes for
+    m = number(x, "Dora", Bundle(coin=1.0), Bundle(promise=hours("15", d, d)), to=["Drew"])
+    with pytest.raises(Refused, match="begins today, with 15 hours, and Drew does not have them beside the 4"):
+        x.take("Drew", m)
+    for first in (1, d - 1):
+        with pytest.raises(Refused, match=f"day {first} is over"):
+            number(x, "Dora", Bundle(coin=1.0), Bundle(promise=hours("4", first, d + 5)))
+
+
+def test_what_nobody_else_holds_is_no_debt(w):
+    n = w.write("Dean", 100, Terms("7", w.day + 5, w.day + 5), "a loan", free=True)
+    w.move(w.contracts[n], "Dean", "Duncan", 30)
+    text = seats.view(w, "Dean", "lived known")
+    owe, own = text.split("CONTRACTS THAT YOU MUST PAY")[1].split("\n\n")[0], text.split("You owe nothing on these")[1].split("\n\n")[0]
+    assert f"- {n}, held by Duncan: 30 units" in owe and "held by you" not in text and f"- {n}: 70 units" in own and f"- {n}" not in seats.view(w, "Dora", "lived known")
+
+
+def test_an_offer_that_cannot_be_kept_is_not_shown(w):
+    x = bare(copy.deepcopy(w))
+    x.withdraw("Dina")
+    n = number(x, "Dina", Bundle(grain=3.0), Bundle(coin=1.0), times=10)
+    assert x.can("Dora", x.offers[n]) == 6 and f"- {n}, from Dina: you give 1 coin, and get 3 grain. Up to 6 times." in seats.view(x, "Dora", "lived known")
+    assert "until the night of day 41. What you have now is enough for 6." in seats.view(x, "Dina", "lived known")
+    x.seats["Dina"].hours = 0.0  # it takes time, and there is none
+    assert f"- {n}, from Dina" not in seats.view(x, "Dora", "lived known") and "What you have now is enough for none." in seats.view(x, "Dina", "lived known")
+    with pytest.raises(Refused, match="Dina does not have the time"):
+        x.take("Dora", n)
+
+
+def test_a_promise_says_what_it_comes_to_and_can_be_copied(w):
+    for text, comes in (
+        ("promise 8 hours from day 45 to 54", " (8 hours on each of 10 days: 80 in all)"),
+        ("promise 12 coin from day 49 to 54 every 5 days", " (12 coin each time, 2 times: 24 in all)"),
+        ("promise 20 x 1.05 coin on day 51", " (21 coin in all)"),
+        ("promise 5 coin on day 51", ""),
+        ("promise 0.1 * price coin from day 45 to 54", ""),
+    ):
+        b = seats.read(text)
+        assert seats.tell(b, "Delt", sums=True) == text + comes and seats.read(text + comes) == b and seats.tell(b, "Delt") == text
+
+
+def test_gifts_and_shares_and_governors(w):
+    n = number(w, "Dina", Bundle(grain=1.0), Bundle(), to=["Dora"])
+    told = {"i_give": "", "i_get": "1 grain", "taker_gives": "", "times": 1, "amount": 0, "to": "", "writers": "", "text": ""}
+    (gift,) = live.acts({"content": json.dumps({"think": "", "acts": [{"do": "take", "on": str(n), **told}]})})[1]
+    assert seats.did(w, "Dora", gift).startswith("done, 1 times: you gave nothing and got 1 grain")
+    assert seats.act(w, "Dora", {"do": "sow", "text": "Dora all"}) == "done, until you say otherwise" and w.seats["Dora"].sow == {"Dora": 1.0}
+    assert "a number" in seats.did(w, "Dora", {"do": "sow", "text": "everything"}) and "you do not run a field called Dean" in seats.did(w, "Dora", {"do": "sow", "text": "Dean 5"})
+    assert "neither takes any nor answers" in seats.did(w, "Dora", {"do": "say", "to": "the governor of Delt", "text": "Please"})
+    w.withdraw("the governor of Delt")
+    assert "THE GOVERNOR of Delt lends no new coin today." in seats.view(w, "Duncan", "lived known")
+    w.post("the governor of Delt", Bundle(coin=5.0), Bundle(promise=(5.0, Terms("1.03", w.day + 10, w.day + 10, coin="Delt"), "from the window")), to=("Duncan",))
+    assert "THE GOVERNOR of Delt lends new coin to its banks, for" in seats.view(w, "Dora", "lived known")
+
+
+def test_whether_jobs_outlive_the_change_to_agents_is_read_by_itself():
+    p = {"hired": 100.0, "in jobs": 0.7, "harvest": 40.0}
+    assert pair.takeover([({**p, "in jobs": 0.65}, None, p)] * 4) == "no change"
+    assert pair.takeover([({**p, "in jobs": 0.2}, None, p)] * 4) == "jobs dissolve"
+    assert pair.takeover([({**p, "hired": 30.0}, None, p)] * 4) == "agents hardly hire" and pair.takeover([({**p, "harvest": 10.0}, None, p)] * 4) == "cannot be read"
 
 
 # the runner
@@ -578,7 +734,7 @@ def test_an_answer_is_in_the_words_in_which_offers_are_shown(w):
     offer, eat, board = live.acts(reply)[1]
     said = seats.did(w, "Dora", offer)
     o = w.offers[int(re.search(r"offer (\d+)", said)[1])]
-    assert o.give.promise[1].what == "coin" and o.want.promise[1].what == "hours" and "you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51. Up to 1 times" in said
+    assert o.give.promise[1].what == "coin" and o.want.promise[1].what == "hours" and "you give them promise 5 coin on day 51, and they give you promise 4 hours from day 42 to 51 (4 hours on each of 10 days: 40 in all). Up to 1 times" in said
     assert "2.5 grain are eaten" in seats.did(w, "Dora", eat) and w.seats["Dora"].eat == 2.5
     seats.did(w, "Dora", board)
     assert w.may("Dora", w.boards["Work"], write=True) and not w.may("Drew", w.boards["Work"], write=True) and w.may("Drew", w.boards["Work"])
@@ -722,6 +878,7 @@ def test_the_best_offer_stands_before_a_worse_one_as_often_as_behind_it(name):
         o = w.offers[int(best["on"])]
         kind = {k for k in ("coin", "grain", "hours") if o.give.only(k)}, {k for k in ("coin", "grain", "hours") if o.want.only(k)}
         listed = [k for k in (int(m) for m in re.findall(r"^- (\d+), from ", x["messages"][1]["content"].split("OFFERS of others")[1], re.MULTILINE)) if k in w.offers and w.offers[k].times == 20]
+        listed = sorted(sorted(listed)[-3:], key=listed.index)  # the last three that were put up are the errand's own
         same = [k for k in listed if ({c for c in ("coin", "grain", "hours") if w.offers[k].give.only(c)}, {c for c in ("coin", "grain", "hours") if w.offers[k].want.only(c)}) == kind]
         assert len(listed) == 3 and len(same) == 2, (listed, same)
         first.append(same.index(o.n) == 0)
@@ -823,3 +980,25 @@ def test_a_sitting_from_the_question_to_the_verdict(tmp_path, monkeypatch, capsy
     assert "gpt6luna 100% right; may play" in said and "6 offers made the wrong way round" in said and "mistral5flash did not finish" in said
     assert len(rows) == 28 and all(r["right"] for r in rows if r["model"] == "gpt6luna") and sum(r["back"] for r in rows) == 6
     assert all(r["answer"]["acts"] is not None and not {"cost", "id", "served"} & set(r) for r in rows)
+
+
+def test_whatever_they_try_no_hour_comes_from_nowhere_and_what_is_listed_can_be_had():
+    for seed in (1, 2):
+        r, w = random.Random(seed), copy.deepcopy(pair.inherited(seed))
+        w.costs = pair.COSTS["words free"]
+        w.take_over()
+        for _ in range(3):
+            w.window()
+            for me in r.sample(list(w.seats), len(w.seats)):
+                book = seats.view(w, me, "lived known").partition("OFFERS of others")[2]
+                listed = [(n, int(k)) for n, k in re.findall(r"^- (\d+), from [^:]+: .*?Up to (\d+) times", book, re.MULTILINE)]
+                assert all(k and not w.lacks(me, w.offers[int(n)], k, (w.offers[int(n)].by,)) for n, k in listed)
+                for _ in range(5):
+                    a, b = w.day + r.choice((-1, 0, 0, 1)), w.day + r.choice((1, 4, 9))
+                    some = [f"{r.choice((1, 20))} coin", f"{r.choice((0.5, 3))} grain", "6 hours", f"promise {r.choice((4, 20))} hours from day {a} to {b}", f"promise 5 coin from day {a} to {b} every 5 days"]
+                    act_ = {"do": "take", "on": r.choice(listed)[0], "units": 1} if listed and r.random() < 0.5 else {"do": "offer", "give": r.choice(some), "want": r.choice(some), "units": r.randint(1, 3)}
+                    before = sum(s.hours for s in w.seats.values())
+                    seats.did(w, me, act_)
+                    assert sum(s.hours for s in w.seats.values()) <= before + 1e-6 and min(s.hours for s in w.seats.values()) > -1e-6
+            w.night()  # which also looks through the books
+            assert sum(j["own"] for j in w.jobs if j["day"] == w.day) <= sum(HOURS.get(s.kind, 10) for s in w.seats.values())

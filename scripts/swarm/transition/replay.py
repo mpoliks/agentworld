@@ -10,12 +10,14 @@ that it thought.
     python -m scripts.swarm.transition.replay today=i4-1-today free=i4-1-free led=i4-1-free-led --records --table
 
 does the same for somebody who has only this repository, from the answers in outputs/transition/run_1, and prints each day.
+Answers fit only the world in which they were given: commit.txt beside them says which code that was.
 """
 
 import argparse
 import json
 import lzma
 import shutil
+import subprocess
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
@@ -72,6 +74,7 @@ def pack(name, model):
         if not to.exists() or lzma.decompress(to.read_bytes()).decode() != text:
             to.write_bytes(lzma.compress(text.encode(), preset=9))
     (RECORDS / name / "host.json").write_text(json.dumps(asdict(listed(model)), indent=1) + "\n")  # as it is listed today, and it will not always be
+    (RECORDS / name / "commit.txt").write_text(subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     print(f"{name}: {len(lines)} answers published", flush=True)
 
 
@@ -208,6 +211,9 @@ def play(name, model, costs, seed, dear, length=pair.LENGTH, records=False):
                 x.day()
             except hosted.Refused:
                 break
+    if not x.record:
+        code = RECORDS / name / "commit.txt"
+        raise SystemExit(f"{name}: no answer fits what this code would ask. " + (f"It was played with other code: git checkout {code.read_text().strip()}" if code.exists() else "Was it played with other code?"))
     w = x.w
     done = (RECORDS if records else live.OUT) / name / "world.json"
     whole = len(x.days) == length and not x.days[-1].get("open")

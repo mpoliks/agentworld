@@ -73,7 +73,7 @@ def score(w, since, start):
     private = [r for r in deals if r["layer"] in ("credit", "paper") and not any("governor" in x for x in (r["by"], r["taker"]))]
     return {
         "hired": hired, "in jobs": jobs / hired if hired else None, "new jobs": each("hours of the employed, new"),  # hours a day; and the part of them that was promised for days ahead
-        "harvest": each("harvested"), "claims": each("claims, new"), "layers": each("layers, new"), "final": each("claims, final"), "claims, all": each("claims"), "layers, all": each("layers"),
+        "harvest": each("harvested"), "claims": each("claims, new"), "layers": each("layers, new"), "final": each("claims, final"), "claims, in work": each("claims, new, in work"), "on claims": each("claims, new, on claims"), "passed on": each("hours passed on"), "claims, all": each("claims"), "layers, all": each("layers"),
         "days promised": sum(r["hours"] * w.contracts[r["contract"]].terms.days() for r in worked) / (sum(r["hours"] for r in worked) or 1),  # how long the jobs are that are worked, whatever the rules call a job
         "private deals": len(private) / len(rows), "on paper": sum(r["layer"] == "paper" for r in private) / len(rows),
         "time on deals": each("hours on deals"), "directing": each("hours directing"), "burnt": each("burnt by agents"), "not asked": each("agents not asked"), "firms": each("firms apart"),
@@ -142,6 +142,15 @@ DEEP = 1.25  # layers: a quarter of all claims, by worth, stand on other claims.
 QUORUM = 0.75  # of the histories must go the same way
 
 
+def takeover(pairs):
+    """Whether jobs outlive the change from people to agents, when nothing becomes cheaper. The first question, by itself: whatever
+    free words do afterwards, they do to what is left. If agents hire much less than people did, that is said beside it."""
+    said = firms([(p, a, p) for a, _, p in pairs])
+    if said == "cannot be read" and all(a["harvest"] >= ALIVE * p["harvest"] for a, _, p in pairs):
+        return "agents hardly hire"
+    return said
+
+
 def firms(pairs):
     """pairs: for each history, how it went at today's costs, with words free, and among people."""
     if any(r["hired"] < ALIVE * p["hired"] or r["harvest"] < ALIVE * p["harvest"] for a, b, p in pairs for r in (a, b)):
@@ -167,14 +176,15 @@ def claims(pairs):
         up = [b[k] / max(a[k], least) > max(1.0, b["harvest"] / a["harvest"]) for a, b, _ in pairs]
         return sum(b[k] for _, b, _ in pairs) / sum(max(a[k], least) for a, _, _ in pairs), mean(up)
 
-    (claims_, often), (deep, deeper), harvest = grew("claims"), grew("layers", 1.0), grew("harvest")[0]
+    (deep, deeper), harvest = grew("layers", 1.0), grew("harvest")[0]
+    claims_, often = min(grew("claims"), grew("claims, in work"))  # counted in grain and in work, whichever grew less: a price that moves is no finance
     stacked = mean(b["layers"] for _, b, _ in pairs) >= DEEP
     if claims_ >= MORE and claims_ > harvest and often >= QUORUM:
         return "lift" if stacked else "more credit"
     if claims_ >= 1 and deep >= MORE and deeper >= QUORUM:
         return "lift, by layers"
-    fell = mean(b["claims"] < a["claims"] for a, b, _ in pairs)
-    return "less" if claims_ <= 1 / MORE and fell >= QUORUM else "no lift"
+    fell = mean(b[k] < a[k] for a, b, _ in pairs for k in ("claims", "claims, in work"))
+    return "less" if max(grew("claims")[0], grew("claims, in work")[0]) <= 1 / MORE and fell >= QUORUM else "no lift"
 
 
 # (style at today's costs, style with words free): what the rules must say of it. None: not known beforehand
@@ -193,7 +203,7 @@ CONTROLS = {
     ("idle", "idle"): ("cannot be read", "cannot be read"),
     ("seldom", "seldom"): ("cannot be read", "cannot be read, or no lift"),
 }
-SHOWN = ("in jobs", "days promised", "hired", "harvest", "claims", "layers", "final", "private deals", "welfare", "time on deals", "burnt")
+SHOWN = ("in jobs", "passed on", "days promised", "hired", "harvest", "claims", "claims, in work", "on claims", "layers", "final", "private deals", "welfare", "time on deals", "burnt")
 
 
 def led(pool, seeds):
@@ -269,9 +279,9 @@ def main():
         found, left = pairs_of([json.loads(p.read_text()) for p in a.read])
         for (models, dear, costs), two in found.items():
             three = [(x, y, play((seed, "people", "today"))) for seed, (x, y) in sorted(two.items())]
-            print(f"{models}, thinking x{dear:g}, today against {costs}, seeds {sorted(two)}:", (firms(three), claims(three)) if len(three) >= FOUR else f"not read, {len(three)} of {FOUR} pairs")
-            for seed, (x, y) in sorted(two.items()):
-                print(f"  seed {seed}", {k: (round(x[k] or 0, 2), round(y[k] or 0, 2)) for k in SHOWN})
+            print(f"{models}, thinking x{dear:g}, today against {costs}, seeds {sorted(two)}:", (takeover(three), firms(three), claims(three)) if len(three) >= FOUR else f"not read, {len(three)} of {FOUR} pairs")
+            for (seed, _), (x, y, p) in zip(sorted(two.items()), three, strict=True):
+                print(f"  seed {seed}, people, agents, agents with other costs:", {k: tuple(round(r[k] or 0, 2) for r in (p, x, y)) for k in SHOWN})
         print(*[f"left out: {x}" for x in left], sep="\n")
         return
     seeds = range(1, a.histories + 1)

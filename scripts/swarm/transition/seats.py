@@ -6,6 +6,7 @@ same in both.
 """
 
 import re
+from dataclasses import replace
 
 from scripts.swarm.native.matter import LAYERS as HARD
 from scripts.swarm.native.matter import OPEN_FIRE
@@ -125,6 +126,9 @@ BARE = re.compile(r"\b(sales|harvest|change)\(\s*([A-Za-z][\w& ]*?)\s*\)")  # a 
 QUOTED = re.compile(r'words:?\s*"([^"]+)"|reading (?:of )?"([^"]+)"(?: until (?:day )?(\d+))?|page:?\s*"([^"]+)"', re.IGNORECASE)
 
 
+SUM = re.compile(r"\s*\([^()]* in all[^()]*\)")  # what a promise comes to, as tell() says it: whoever copies it means no more by it
+
+
 def read(text, note=""):
     """A bundle, from how it is written: things with ; between them."""
     b, text = Bundle(), str(text).replace("\u201c", '"').replace("\u201d", '"')
@@ -135,7 +139,7 @@ def read(text, note=""):
             b.pages = (*b.pages, " ".join(m[4].split()))
         else:
             b.reading[" ".join(m[2].split())] = m[3] and int(m[3])
-    text = QUOTED.sub("", text)
+    text = SUM.sub("", QUOTED.sub("", text))
     for item in filter(None, (" ".join(x.split()) for x in str(text).split(";"))):
         if m := re.fullmatch(rf"{NUMBER} (?:x |of )?(?:an? )?promises? (.+)", item, re.IGNORECASE):  # so many of a promise
             item = f"promise {m[2]}" if float(m[1]) == 1 else f"promise {m[1]} x {m[2]}"
@@ -185,8 +189,21 @@ def short(x):
     return f"{x:.2f}".rstrip("0").rstrip(".") if x >= 0.095 or x == 0 else f"{x:.4f}".rstrip("0")
 
 
-def tell(b, home, w=None):
-    """A bundle as it can be written in an answer. w: says of things what they are."""
+def comes_to(promise):
+    """What a promise is in all, if that does not depend on anything and is not there to be read already."""
+    units, t, _ = promise
+    try:
+        each = units * float(t.pays)
+    except ValueError:
+        return ""
+    times = 0 if t.on_demand else (t.last - t.first) // max(1, t.every) + 1
+    if times < 2:
+        return f" ({short(each)} {t.what} in all)" if units != 1 and times else ""
+    return f" ({short(each)} {t.what} each time, {times} times: {short(each * times)} in all)" if t.what == "coin" or t.every > 1 else f" ({short(each)} hours on each of {times} days: {short(each * times)} in all)"
+
+
+def tell(b, home, w=None, sums=False):
+    """A bundle as it can be written in an answer. w: says of things what they are. sums: and of promises what they come to."""
     out = [f"{short(u)} {t}" for t, u in b.stuff.items()]
     out += [f"thing {n}" + (f" ({thing_told(w, w.things[n])})" if w and n in w.things else "") + (f" until day {d}" if d is not None else "") for n, d in b.things.items()]
     if b.coin:
@@ -200,7 +217,7 @@ def tell(b, home, w=None):
     out += [f'reading of "{n}"' + (f" until day {d}" if d is not None else "") for n, d in b.reading.items()]
     if b.promise:
         u, t, _ = b.promise
-        out.append("promise " + (f"{short(u)} x " if u != 1 else "") + f"{t.pays} {t.what}" + (f" of {t.coin}" if t.coin and t.coin != home else "") + f" {when(t)}")
+        out.append("promise " + (f"{short(u)} x " if u != 1 else "") + f"{t.pays} {t.what}" + (f" of {t.coin}" if t.coin and t.coin != home else "") + f" {when(t)}" + (comes_to(b.promise) if sums else ""))
     return "; ".join(out) or "nothing"
 
 
@@ -452,15 +469,15 @@ What everybody here knows:
 - TIME. Hours are for one day. What is left of them at night goes by itself into the fields that you run. Without a field it is gone. Hired hours count like your own.
 - GRAIN. What is kept loses a little every night, and what is carried to another nation loses a little on the way.
 - FIELDS. A field takes in work on every day, and is harvested on every tenth night. The more hours are in it, the more grain comes out, but each hour adds a little less than the one before.
-- DEALS. Whoever makes an offer says what they give, and what whoever takes it gives them. If you take one, you give the second and get the first, as many times as you say.
+- DEALS. Whoever makes an offer says what they give, and what whoever takes it gives them. If you take one, you give the second and get the first, as many times as you say. Offers and deals take time, from both sides.
 - CONTRACTS. What a contract promises is paid by itself on its day, at night, out of the coin that is there. What is missing stays owed. Nobody has to do anything for it.
-- JOBS. Whoever has promised hours for days to come goes to work by itself each morning, and is paid as the contract says. Each keeps {own} hours a day for themselves, and stays at home while pay is late. Telling people what to do takes the time of whoever they work for, the more of them the more for each.
+- JOBS. Whoever has promised hours for days to come goes to work by itself each morning, and is paid as the contract says for the hours that they bring. Each keeps {own} hours a day for themselves, and stays at home while the pay for that work is late. Telling people what to do takes the time of whoever they work for, the more of them the more for each.
 
 How long things take, what they bring and what is worth doing is not written down anywhere. When you do something, you are told what came of it and how long it took. From one time to the next you keep only what you write into your notebook."""
 
 LINES["lived known"] = {
     **LINES["lived"],
-    "order": ("you", "work", "fields", "hold", "owe", "firms", "past", "prices", "governor", "boards", "talk", "mine", "offers", "news", "memory"),
+    "order": ("you", "work", "fields", "hold", "owe", "unsold", "firms", "past", "prices", "governor", "boards", "talk", "mine", "offers", "news", "memory"),
     "prices": "PRICES lately, in each nation's own coin",
     "everywhere": True,
     "arrival": True,
@@ -470,9 +487,17 @@ LINES["lived known"] = {
     "offer": "- {n}, from {by}: you give {want}, and get {give}. Up to {times} times.{note}",
     "mine": "YOUR OWN OFFERS that stand",
     "own": "- {n}{to}: you give {give}, and whoever takes it gives you {want}. Up to {times} times, until the night of day {until}.",
-    "work": "WORK this morning",
+    "work": "WORK today, by contracts",
     "came": "- {hours} hours of work came to you from {who}. Telling them what to do took {took}.",
     "went": "- You worked {hours} hours for {who}, as promised.",
+    "stayed": "- You had promised {who} {hours} hours more for today. {why}, and they are not paid.",
+    "missing": "- {who} had promised you {hours} hours more for today. {why}, and you do not pay for them.",
+    "why late": "Their pay is late", "why short": "They were not there to give",
+    "unsold": "CONTRACTS WRITTEN BY YOU that you hold yourself. You owe nothing on these",
+    "unsold line": "- {n}: {units} units, each {pays} {when}.{note}",
+    "enough": " What you have now is enough for {k}.",
+    "governor": "THE GOVERNOR of {nation} lends new coin to its banks, for {rate:.1%} in ten days. It makes its own offers, and takes none.{letters}",
+    "governor closed": "THE GOVERNOR of {nation} lends no new coin today. It makes its own offers, and takes none.{letters}",
     "lasts": " At that rate it lasts {days} days.",
 }
 PAST = 10  # deals that somebody remembers: the last of each sort
@@ -559,8 +584,12 @@ def better(w, me, o):
 
 def offers(w, me, L):
     home, groups, lines = w.seats[me].nation, {}, []
+    left = {}
     for o in w.visible(me):
         if "past" in L and not w.hears(me, o):
+            continue
+        left[o.n] = w.can(me, o) if "form" in L else o.times
+        if not left[o.n]:  # whoever made it could not keep it now
             continue
         coin = (o.give.of, o.want.of) if o.kind == "coin" else ()
         groups.setdefault((shape(o.give), shape(o.want), coin), []).append(o)
@@ -571,7 +600,7 @@ def offers(w, me, L):
         most = SHOWN["coin"] if coin else SHOWN["claims"] if "claims" in give + want else 6
         for o in sorted(all_[:most], key=lambda o: o.n) if "arrival" in L else all_[:most]:  # so that the place on the list does not say which is best
             takes = w.price_of(me, o)[0]
-            lines.append(L["offer"].format(n=o.n, by=o.by, give=tell(o.give, home, w if w.goods else None), want=tell(o.want, home, w if w.goods else None), times=o.times, takes=short(takes), note=L["note"].format(t=o.note) if o.note else ""))
+            lines.append(L["offer"].format(n=o.n, by=o.by, give=tell(o.give, home, w if w.goods else None, "form" in L), want=tell(o.want, home, w if w.goods else None, "form" in L), times=left[o.n], takes=short(takes), note=L["note"].format(t=o.note) if o.note else ""))
             for n in {**o.give.contracts, **o.want.contracts}:
                 c = w.contracts[n]
                 lines.append(f"  contract {n}: {c.terms.pays} {c.terms.what}" + (f" of {c.coin}" if c.coin != home else "") + f" a unit {when(c.terms)}, by {c.by}" + (f', "{c.note}"' if c.note else ""))
@@ -700,9 +729,11 @@ def view(w, me, words="plain", news=()):
             hours, took = w.dawned[me]
             rows.append(L["came"].format(hours=short(hours), who=", ".join(w.staff[me]), took=span(took)))
         rows += [L["went"].format(hours=short(h), who=boss) for boss, h in w.went.get(me, {}).items()]
+        rows += [L["stayed"].format(hours=short(h), who=boss, why=L["why late" if late else "why short"]) for boss, (h, late) in w.missed.get(me, {}).items()]
+        rows += [L["missing"].format(hours=short(x[me][0]), who=who, why=L["why late" if x[me][1] else "why short"]) for who, x in w.missed.items() if me in x]
         if rows:
             out["work"] = [L["work"], *rows]
-        rows = [L["own"].format(n=o.n, to=f", to {', '.join(o.to)}" if o.to else "", give=tell(o.give, home), want=tell(o.want, home), times=o.times, until=o.until) for o in w.offers.values() if o.by == me]
+        rows = [L["own"].format(n=o.n, to=f", to {', '.join(o.to)}" if o.to else "", give=tell(o.give, home, sums=True), want=tell(o.want, home, sums=True), times=o.times, until=o.until) + (L["enough"].format(k=k or "none") if (k := enough(w, me, o)) < o.times else "") for o in w.offers.values() if o.by == me]
         if rows:
             out["mine"] = [L["mine"], *rows]
     rows = []
@@ -719,12 +750,15 @@ def view(w, me, words="plain", news=()):
     def pays(x):
         return f"{x.terms.pays} {x.terms.what}" + (f" of {x.coin}" if x.coin != home and x.terms.what == "coin" else "")
 
-    hold, owe = [], []
+    hold, owe, unsold = [], [], []
     for x in w.live():
         note = L["note"].format(t=x.note) if x.note else ""
         if x.by == me:
             for h, u in sorted(x.held.items()):
-                if h != me or u > 1e-6 and (not L.get("form") or x.terms.last >= w.day):  # what was never given out and is over is no news
+                if h == me and "unsold" in L:
+                    if u > 1e-6 and x.terms.last >= w.day:
+                        unsold.append(L["unsold line"].format(n=x.n, units=short(u), pays=pays(x), when=when(x.terms), note=note))
+                elif h != me or u > 1e-6 and (not L.get("form") or x.terms.last >= w.day):  # what was never given out and is over is no news
                     late = x.owed.get(h, 0.0)
                     owe.append(L["owes"].format(n=x.n, who=h if h != me else L["self"], units=short(u), pays=pays(x), when=when(x.terms), owed=L["owed"].format(x=short(late)) if late > 0.05 else "", note=note))
         elif u := x.held.get(me, 0.0):
@@ -734,6 +768,8 @@ def view(w, me, words="plain", news=()):
         out["hold"] = [L["hold"], *hold]
     if owe:
         out["owe"] = [L["owe"], *owe]
+    if unsold:
+        out["unsold"] = [L["unsold"], *unsold]
 
     mine = [n for n, x in w.seats.items() if x.master == me]
     if mine:
@@ -744,7 +780,8 @@ def view(w, me, words="plain", news=()):
         o, i = w.offices[home], list(w.place).index(home)
         since = o.past[-1]["day"] if o.past else 0
         letters = "".join(f'\n- {x["n"]}: "{x["text"]}" ({", ".join(x["signed"])})' for x in w.letters if x["nation"] == home and x["day"] >= since)
-        out["governor"] = [L["governor"].format(nation=home, rate=o.rate, next=w.day + (-(w.day + i)) % TERM, letters=letters)]
+        lends = "governor closed" not in L or any(x.by == o.seat.name and x.give.coin and x.want.promise for x in w.offers.values())
+        out["governor"] = [L["governor" if lends else "governor closed"].format(nation=home, rate=o.rate, next=w.day + (-(w.day + i)) % TERM, letters=letters)]
     seen = sorted((x for x in w.boards.values() if w.may(me, x)), key=lambda x: -x.last)
     rows = []
     for x in seen[:BOARDS]:
@@ -795,6 +832,8 @@ def people(w, me, text, whole=True):
     known, out = {n.lower(): n for n in (*w.place, *w.seats)}, []
     for x in some:
         n = me if x.lower() in ("me", me.lower()) else known.get(x.lower())
+        if n is None and "governor" in x.lower() and w.offices:
+            raise Refused("a governor makes its own offers, and neither takes any nor answers")
         if n is None:
             raise Refused(f"nobody is called {x}")
         out += [n] if n in w.seats or not whole else [k for k in w.of(n) if k in w.seats]
@@ -802,11 +841,8 @@ def people(w, me, text, whole=True):
 
 
 def enough(w, me, o):
-    """How many times somebody could now give what their offer gives, of the times that it can be taken."""
-    s = w.seats[me]
-    has = [(o.give.coin, s.coin if o.give.of in (None, s.nation) else s.purse.get(o.give.of, 0.0)), (o.give.grain, s.grain)]
-    has += [(u, w.contracts[n].held.get(me, 0.0)) for n, u in o.give.contracts.items()]
-    return min([o.times, *(int(max(0.0, have) / each + 1e-9) for each, have in has if each > 0)])
+    """How many times somebody could now keep an offer of theirs, whoever of those who hear of it takes it."""
+    return max((w.can(x, o) for x in w.seats if x != me and w.open_to(x, o)), default=o.times)
 
 
 def act(w, me, a):
@@ -821,11 +857,11 @@ def act(w, me, a):
             n = w.post(me, read(a["give"], text), read(a["want"], text), max(1, int(units)), to=people(w, me, a["to"]), days=w.stands, note=text)
             o = w.offers[n]
             k = enough(w, me, o)
-            return f"offer {n} is up. Each time that somebody takes it, you give them {tell(o.give, home)}, and they give you {tell(o.want, home)}. Up to {o.times} times" + (f". What you have now is enough for {k or 'none'} of them" if k < o.times else "")
+            return f"offer {n} is up. Each time that somebody takes it, you give them {tell(o.give, home, sums=True)}, and they give you {tell(o.want, home, sums=True)}. Up to {o.times} times" + (f". What you have now is enough for {k or 'none'} of them" if k < o.times else "")
         if do == "take":
             n = number(on, "offer")
             o = w.offers.get(n)
-            if o and blank:
+            if o and blank and not (str(a["want"]).strip() and replace(o.want, of=None) == Bundle()):  # what is for nothing asks for nothing
                 raise Refused(f'say in "i_give" and "i_get" what you mean to give and to get. In offer {n} you give {tell(o.want, home)}, and get {tell(o.give, home)}')
             for said, side in ((a["give"], o.want), (a["want"], o.give)) if o else ():  # what they said that they meant, if they said it
                 named = {x for x in ("coin", "grain", "hours", "contract", "land", "promise") if re.search(rf"\b{x.rstrip('s')}s?\b", str(said), re.IGNORECASE)}
@@ -834,7 +870,7 @@ def act(w, me, a):
                     raise Refused(f"in offer {n} you give {tell(o.want, home)}, and get {tell(o.give, home)}")
             k = w.take(me, n, max(1, int(units)))
             told = f'. {o.by} tells you: "{o.give.words}"' if o.give.words else ""
-            return f"done, {k} times: you gave {tell(o.want, w.seats[me].nation)} and got {tell(o.give, w.seats[me].nation)} each time{told}"
+            return f"done, {k} times: you gave {tell(o.want, home, sums=True)} and got {tell(o.give, home, sums=True)} each time{told}"
         if do == "withdraw":
             w.withdraw(me, number(on, "offer") if on else None)
             return "done"
@@ -846,8 +882,11 @@ def act(w, me, a):
             return f"tonight {min(units, MOST * NEED):g} grain are eaten, if they are there"
         if do == "sow":
             share = {n.capitalize(): float(x) for n, x in re.findall(r"([A-Za-z]+)\s*:?\s*(\d+(?:\.\d+)?)", text)}
-            if not share or any(n not in w.fields or w.fields[n].run != me for n in share):
-                raise Refused("you can share out hours only among fields that you run")
+            share = share or {f.name: 1.0 for f in w.runs(me) if re.search(rf"\b{f.name}\b", text, re.IGNORECASE)}
+            if not share:
+                raise Refused('say in "text" which fields, and for each a number')
+            if strange := [n for n in share if n not in w.fields or w.fields[n].run != me]:
+                raise Refused(f"you do not run a field called {strange[0]}")
             w.seats[me].sow = share
             return "done, until you say otherwise"
         if do == "found":

@@ -415,12 +415,12 @@ def test_who_stays_home_unpaid_is_not_owed_for_it():
     w.contracts.clear()
     w.open.clear()
     w.take("Axel", w.post("Ada", Bundle(promise=(1.0, Terms("10", 6, 30, 5), "wages")), Bundle(promise=(1.0, Terms("8", 2, 30, what="hours"), "work"))))
-    late = w.write("Ada", 1, Terms("500", 1, 1), free=True)
-    w.move(w.contracts[late], "Ada", "Axel", 1)
-    pay = next(c for c in w.open.values() if c.by == "Ada" and c.n != late)
+    pay = next(c for c in w.open.values() if c.by == "Ada")
+    pay.owed["Axel"] = 500.0  # more than Ada has, and so late from the first morning on
+    before = w.seats["Axel"].coin + pay.owed["Axel"]
     for _ in range(6):
-        w.night()  # Ada owes Axel from the first night on, so Axel never comes
-    assert w.staff == {} and pay.owed["Axel"] == pytest.approx(0)
+        w.night()  # so Axel never comes
+    assert w.staff == {} and w.seats["Axel"].coin + pay.owed["Axel"] == pytest.approx(before)
 
 
 def test_firms_can_grow_over_many_farms_or_close():

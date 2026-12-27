@@ -367,7 +367,7 @@ Finance behaves as before. Among players that write paper on paper it stacks 2.6
 
 ## After the review: the same agents twice
 
-*Built on 26 December 2026, after a first review, and mended the same day after [a second](#after-a-second-review). No model has played in it. Nobody has been asked anything yet, and no run has been approved. Code: `scripts/swarm/transition/pair.py`, `quiz.py` and `live.py`.*
+*Built on 26 December 2026, after a first review, and mended after [a second](#after-a-second-review) and [a fourth](#after-the-first-run-was-audited). One model has played in it, up to a pause, and that run is not read. The numbers of the scripted checks below are from after the last mending, on 27 December. Code: `scripts/swarm/transition/pair.py`, `quiz.py` and `live.py`.*
 
 **What it asks.** When words stop taking time, do agents take each other on for days ahead less than they did, and do they write more claims on claims? The same model plays twice from the same evening: once at people's costs, and once with free words. Everything else is the same. So a difference between the two comes from the cheap words, and not from having put a model there.
 
@@ -427,7 +427,7 @@ The same outside reviewer read the mended version, and again said not to run the
 
 **What we did not follow.** A reply that does not say what it cost stays counted at the most that it can have cost. So a run may stop early, but cannot spend more than it was allowed. And agents are still not told what a firm burns or that it has no hands: that is for them to find out.
 
-**And one more point of Roberto Alonso Trillo's.** They [showed](https://github.com/mpoliks/agentworld/blob/98f1265/docs/plans/h6_authority_claims_results.md) that a promise passed on through somebody in the middle counts twice, though no more risk is shared. So beside all claims we now report what is owed **in the end**, with whoever stands between left out. Scripts that write paper on paper have 2.6 times the claims, and 1.8 times as much owed in the end. The rule for lift goes by all claims, since the stack is what it asks about. The second number says how much of it reaches anybody.
+**And one more point of Roberto Alonso Trillo's.** They [showed](https://github.com/mpoliks/agentworld/blob/98f1265/docs/plans/h6_authority_claims_results.md) that a promise passed on through somebody in the middle counts twice, though no more risk is shared. So beside all claims we now report what is owed **in the end**, with whoever stands between left out. Scripts that write paper on paper have 2.5 times the claims, and 1.8 times as much owed in the end. The rule for lift goes by all claims, since the stack is what it asks about. The second number says how much of it reaches anybody.
 
 **The older results.** All numbers further up were made before both reviews. The corners were [played again](../../outputs/transition/nations_replay.json) on the engine as it is after the second. Averages of harvest and welfare move by up to about 6%, and nine of eleven versions read as before. Two do not:
 
@@ -444,6 +444,35 @@ The same outside reviewer read the mended version, and again said not to run the
 | What somebody chose cannot be judged without what they could choose from | For each look, the offers that were shown, in their order, and how many of each were left when the agent's turn came. Offers are shown in the order in which they were put up |
 | A job that goes on is not a job that was chosen again | Each deal names its offer and the contracts that it made, and each contract the hours that it brought on each day. Renewals can be told from first jobs. The readings below do not do that yet |
 
+### After the first run was audited
+
+A reviewer rebuilt [the paused run of INTELLECT-4](transition_run1_audit.md) from the published answers, and said to run again with changes. We checked what it says against the code and the records. All that we checked holds. It found our first fault to be larger than we had said, and one that we had missed: **hours that somebody passed on were counted twice**, and so our own table of jobs was wrong.
+
+| What was found | Now |
+|---|---|
+| Hours that a farm got from its workers and passed on to another farm counted as two jobs. How many it could pass on depended on who was asked first | An hour is one hour, however many hands it goes through, and the order does not matter. Hours can still be passed on, and how many is reported by itself |
+| Whoever had promised more hours than they had brought less, was paid in full, and nobody was told | Only hours that come are paid. Both sides are told what was missing and why |
+| A wage paid in one sum was lost whole after one day at home | It is less by the part of the hours that was missing |
+| Work that begins today was paid for, and its first day never done. A promise could begin on a day that was over | It is done at once, or the deal is refused if the hours are not there. A day that is over is refused, and an offer ends when its first day does |
+| People stayed at home if their employer owed them anything at all | Only if the pay for that work is late |
+| Notes that nobody had bought stood among debts | They have a place of their own, which says that nothing is owed on them |
+| Half of all refusals were deals that whoever made the offer could no longer keep | Such offers are not listed, and the others say how many times they can be had now. Whoever made one sees for how many it is enough, with the time that it takes |
+| "8 hours from day 44 to 45" was taken for 8 in all | Offers say what a promise comes to: "8 hours on each of 2 days: 16 in all" |
+| The governor's loans were announced when there were none, and nobody was told that a governor takes no offers | Both are said |
+| A gift could not be taken; "Dean all" was refused as if Dean's field were not Dean's | It can; it is read |
+| Work that is paid beforehand did not count towards the price of an hour | It does |
+| Nothing was read about the change from people to agents by itself | It has its own reading, by the same rule |
+
+Two more are ours. A promise of work for a single day counted as an unusual contract that takes ten hours to write. It is as plain as a promise of coin on one day, and now takes as long. And agents were told that directing people takes time, but not that offers and deals do. They are told both.
+
+**What is left as it is, on purpose.** Agents are not told that a job can be offered, that one is running out, or that it saves time. There is no act called "hire", and nothing is renewed by itself. Any of these would push them. It also stays that promised work has to be directed and hours bought today do not, and that a job takes two promises where a day's work takes one deal. That leans a little towards hiring by the day, in all versions alike.
+
+**What it says about jobs that lapsed.** It read the four farms on days 44 to 48. Nobody weighed a job and found it too dear. Three times somebody thought of offering one and gave up on how to write it. Most did not notice that anything was ending. With so many listed offers dead, and debts that were not there, that says little about what agents want. The mended world has to show it.
+
+**Checked again, for nothing.** The rules read all eleven controls as they must, in all fours. The 490 answers of the quiz were judged again under the new rules, and each comes out as before. Random acts in 24 worlds found no hour from nowhere and no listed offer that could not be had. Answers from before cannot be played again on this code, and say which code they need.
+
+All three runs would start again from day 41. *This has not been approved, and nothing is running.*
+
 ### What an agent is told
 
 What anybody would know who has lived there for forty days, and no more: what people need to eat, that hours are for one day, that work left over goes into the fields, that more work brings more grain but each hour a little less, which way an offer goes, that contracts are paid by themselves, and that people who have promised work turn up for it. It is not told how long things take, what they cost, what pays, or that anybody is watching for firms or finance.
@@ -454,22 +483,22 @@ Directing people is part words and part being there. The part that is being ther
 
 | `led` | A farm that counts gains over one that hires by the day, grain a day (error) | One that keeps everybody on gains | Scripts that count: hired work done in jobs |
 |---|---|---|---|
-| *Today's costs* | *+0.59 (0.08)* | *+0.61 (0.08)* | *70%* |
-| **0.25** | +0.31 (0.10) | +0.29 (0.10) | 63% |
-| 0.5 | +0.25 (0.07) | +0.16 (0.10) | 52% |
-| **0.7** | +0.12 (0.05) | +0.13 (0.09) | 38% |
-| 0.85 | +0.06 (0.06) | +0.02 (0.09) | 33% |
-| 1.0 | +0.08 (0.05) | -0.11 (0.10) | 28% |
+| *Today's costs* | *+0.60 (0.08)* | *+0.60 (0.08)* | *69%* |
+| **0.25** | +0.18 (0.09) | +0.21 (0.09) | 64% |
+| 0.5 | +0.06 (0.06) | +0.02 (0.08) | 52% |
+| **0.7** | +0.25 (0.06) | +0.12 (0.09) | 37% |
+| 0.85 | +0.21 (0.06) | +0.07 (0.09) | 32% |
+| 1.0 | +0.18 (0.06) | -0.03 (0.10) | 28% |
 
-*A farm that hires by the day has about 3.4 grain a day at today's costs, and 4.9 with words free. The gain is over [64 farms in sixteen histories](../../outputs/transition/pair_alone.json), while all others count. The share in jobs is over [sixteen histories](../../outputs/transition/pair_led.json).*
+*A farm that hires by the day has about 3.3 grain a day at today's costs, and 4.6 to 4.9 with words free. The gain is over [64 farms in sixteen histories](../../outputs/transition/pair_alone.json), while all others count. The share in jobs is over [sixteen histories](../../outputs/transition/pair_led.json).*
 
 At today's costs firms pay, as they should in a world like ours. With words free they still pay a little, but smaller ones: at 0.7 a farm that counts keeps about three pairs of hands, where at today's costs it keeps up to ten. **So "fewer jobs, but not none" is what this number alone brings about.** A model that does the same has found out what we put in.
 
-That is why models should play at two numbers. At 0.25 scripts that count keep nearly everybody (70% to 63%, which reads as no change), and at 0.7 they do not (70% to 38%, fewer jobs). What a run can show is where a model parts from them: whether it drops its people where that does not pay, keeps them where it does, or does not notice the difference. At today's costs the number changes nothing, so one run there can be held against both.
+That is why models should play at two numbers. At 0.25 scripts that count keep nearly everybody (69% to 64%, which reads as no change), and at 0.7 they do not (69% to 37%, fewer jobs). What a run can show is where a model parts from them: whether it drops its people where that does not pay, keeps them where it does, or does not notice the difference. At today's costs the number changes nothing, so one run there can be held against both.
 
-With thinking at a quarter of its price or at four times, scripts do 36% and 49% of the work in jobs at 0.7.
+With thinking at a quarter of its price or at four times, scripts do 36% and 48% of the work in jobs at 0.7.
 
-**More time is not the same as free words.** Free words save each household about four hours a day, and the harvest grows by a fifth. With today's costs and simply four more hours a day it grows as much (18%), but jobs hardly fall (70% to 61%), and it reads as no change and no lift, for every kind of script. So what is read as fewer jobs above does not come from the windfall.
+**More time is not the same as free words.** Free words save each household about four hours a day, and the harvest grows by 23%. With today's costs and simply four more hours a day it grows nearly as much (19%), but jobs hardly fall (69% to 61%), and it reads as no change and no lift, for every kind of script. So what is read as fewer jobs above does not come from the windfall.
 
 ### How the pair is read
 
@@ -478,6 +507,7 @@ Fixed before any model has played. Both runs of a pair are held against each oth
 | | Reading | Rule |
 |---|---|---|
 | **Either** | Cannot be read | In any run, harvest is less than half of people's. For firms, also if less than half as much work is hired |
+| **From people to agents** | As for firms below | Agents at today's costs against the people of the same history. If agents hire less than half as much work but harvest enough: agents hardly hire |
 | **Firms** | Jobs dissolve | The part of hired work done in jobs falls by at least 15 points and to half or less, and falls in three of four histories |
 | | Fewer jobs, more jobs | It moves by at least 15 points, the same way in three of four histories |
 | | Jobs appear | There were less than 15% at today's costs, and they rise by at least 15 points, and rise in three of four histories |
@@ -490,25 +520,25 @@ Fixed before any model has played. Both runs of a pair are held against each oth
 | | Less | Claims fall to two thirds or less, and fall in three of four histories |
 | | No lift | Everything else |
 
-A job is work promised for at least two days. Claims are counted only if they were written after agents took over, and only between private people. What two of them owe each other is set off, the oldest debts first. The first version of the rule for lift asked claims to grow 1.5 times as much as the harvest. It missed the control below that writes paper on paper, and was changed before any model had played. The second review changed it again, also before.
+A job is work promised for at least two days. Claims are counted only if they were written after agents took over, and only between private people. What two of them owe each other is set off, the oldest debts first. They are counted in grain and in hours of work, and the smaller growth counts, so that a price that moves is not taken for finance. The first version of the rule for lift asked claims to grow 1.5 times as much as the harvest. It missed the control below that writes paper on paper, and was changed before any model had played. The second review changed it again, also before.
 
 **The rules were tried on scripts whose answer we know.** Sixteen histories, and the rules have to say the same of every four of them, since four is how many we would play with models. [Every history](../../outputs/transition/pair_check.json).
 
 | At today's costs, then with words free | In jobs | Claims | Layers | Must read as | Does it, in all fours? |
 |---|---|---|---|---|---|
-| Keep people on, both times | 69% to 63% | 1.19 times | 1.05 | no change; no lift | yes |
-| Keep people on, then hire by the day | 69% to 0% | 1.22 | 1.05 | dissolve; no lift | yes |
-| Hire by the day, then keep people on | 0% to 63% | 1.17 | 1.05 | jobs appear; no lift | yes |
-| Hire by the day, both times | 0% to 0% | 1.20 | 1.05 | no jobs either way; no lift | yes |
-| Count, then count and write paper on paper | 70% to 38% | 2.59 | 1.87 | lift | yes |
-| Nobody lends | 67% to 36% | - | - | finance unused | yes |
+| Keep people on, both times | 70% to 64% | 1.16 times | 1.05 | no change; no lift | yes |
+| Keep people on, then hire by the day | 70% to 0% | 1.20 | 1.06 | dissolve; no lift | yes |
+| Hire by the day, then keep people on | 0% to 64% | 1.13 | 1.05 | jobs appear; no lift | yes |
+| Hire by the day, both times | 0% to 0% | 1.17 | 1.06 | no jobs either way; no lift | yes |
+| Count, then count and write paper on paper | 69% to 37% | 2.46 | 1.88 | lift | yes |
+| Nobody lends | 68% to 35% | - | - | finance unused | yes |
 | Nobody does anything | - | - | - | cannot be read | yes |
-| They act on one day in five | 77% to 68% | 1.21 | 1.01 | firms cannot be read; no lift, or cannot be read | yes |
-| *Trick:* keep people on, then also lend farms coin for twenty days, again and again | 69% to 61% | 3.12 | 1.02 | no change; more credit | yes |
-| *Trick:* then also swap empty promises, again and again | 69% to 63% | 1.19 | 1.05 | no change; no lift | yes |
-| *Trick:* then take each other on for four days, and not ten | 69% to 63% | 1.15 | 1.05 | no change; no lift | yes |
+| They act on one day in five | 79% to 70% | 1.16 | 1.01 | firms cannot be read; no lift, or cannot be read | yes |
+| *Trick:* keep people on, then also lend farms coin for twenty days, again and again | 70% to 64% | 3.13 | 1.02 | no change; more credit | yes |
+| *Trick:* then also swap empty promises, again and again | 70% to 64% | 1.16 | 1.05 | no change; no lift | yes |
+| *Trick:* then take each other on for four days, and not ten | 70% to 65% | 1.15 | 1.05 | no change; no lift | yes |
 
-Two more were only looked at, since we did not know beforehand what they would do. Scripts that count both times go from 70% to 38% in jobs: fewer jobs, no lift. Scripts that write paper on paper both times have 1.38 times the claims with words free: **no lift, because their stack stood already at today's costs** (1.76 layers).
+Two more were only looked at, since we did not know beforehand what they would do. Scripts that count both times go from 69% to 37% in jobs: fewer jobs, no lift. Scripts that write paper on paper both times have 1.39 times the claims with words free: **no lift, because their stack stood already at today's costs** (1.74 layers). That is close to the line of 1.5, and one of the four fours reads as lift.
 
 ### Before a model plays: fourteen errands
 
@@ -685,7 +715,7 @@ Thinking at a second price is dropped: two pairs could never have been read.
 
 **Mistral was stopped after 16 answers, on the same day.** With more room it thinks longer still: 11,000 tokens a turn, and three of the sixteen were cut off at 16,000. It does not go in circles. It doubts every number a hundred times ("I keep going back and forth"). By our own rule a run stops if more than a tenth of its answers cannot be read, and with room for all it wants to think it would cost more than a second model is worth here. It passed the quiz, where it had one errand; with a whole morning to decide on it does not come to an end. Another model that passed has to take its place, and which one is decided before it plays.
 
-**The three runs of INTELLECT-4 were paused later on 26 December, on day 52 and 53, and will not be read.** Reading what had been played so far, we found two faults of ours. Work that is sold for the same day is paid for and never done, since people go to work in the morning. And notes that were written and never sold are shown among what must be paid, so that one farm took its debts for three times what they were. Both are described, with everything else that we know to be weak, in [a report for a reviewer](transition_run1_audit.md). The answers of days 41 to 50 are published with it, in `outputs/transition/run_1/`. Nothing is mended before the reviewer has looked.
+**The three runs of INTELLECT-4 were paused later on 26 December, on day 52 and 53, and will not be read.** Reading what had been played so far, we found two faults of ours. Work that is sold for the same day is paid for and never done, since people go to work in the morning. And notes that were written and never sold are shown among what must be paid, so that one farm took its debts for three times what they were. Both are described, with everything else that we know to be weak, in [a report for a reviewer](transition_run1_audit.md). The answers of days 41 to 50 are published with it, in `outputs/transition/run_1/`. What the reviewer found, and what was mended then, is [above](#after-the-first-run-was-audited).
 
 Four histories of one model are few, so two models play from the start.
 

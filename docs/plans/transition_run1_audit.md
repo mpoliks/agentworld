@@ -2,6 +2,20 @@
 
 26 December 2026. For a reviewer who has only this repository. The plan is [transition.md](transition.md); the code is in `scripts/swarm/transition/`.
 
+> **Audited on 27 December 2026.** A reviewer rebuilt the runs, and said to run again with changes. What it found, and what we changed, is [in the plan](transition.md#after-the-first-run-was-audited). The text below is as it was sent, and **these numbers in it are wrong**:
+>
+> | | Here | Right |
+> |---|---|---|
+> | Hours in jobs, today's costs, days 41–45 and 46–50 | 115, 32 | **89, 27** |
+> | Hours in jobs, free words | 95, 40 | **84, 35** |
+> | Hours in jobs, free words, cheap orders | 79, 22 | 79, 22 |
+> | Deals for work that lost hours, and how many hours | 10, 109 | **12, 169** |
+> | Offers of farms to buy hours by the day | 11 (that somebody saw) | **14** (that were made) |
+>
+> Dean's workers came to Dean, and Dean passed them on to Dora. We counted those hours twice. What we said about the drop on day 46 still holds.
+>
+> **The code has changed since.** To rebuild these runs, first `git checkout 57a3529`.
+
 **Who wrote this.** The same assistant that built the world, chose its numbers and ran it. Treat it as an interested party. Everything below can be rebuilt from the published answers without a key and without asking a model.
 
 ## In short
