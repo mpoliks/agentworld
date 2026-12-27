@@ -32,3 +32,20 @@ def test_control_corner():
     zero = contrast(sample_rows, "orders")
     assert zero["metrics"]["joint"]["sd"] == 0
     assert zero["unanimous"] == 0 and not zero["conflict"]
+
+
+def test_deviation_profiles():
+    from scripts.astra.counteroffer import assess, panels
+
+    rows = panels(SEEDS[:4])
+    assert len(rows) == 24
+    for silent, mask in ((True, "000"), (False, "111")):
+        original = sample(SEEDS[:4], silent=silent)
+        for style in ("orders", "one", "jobs"):
+            assert rows[style, mask] == [r[style] for r in original]
+    for r in assess(rows):
+        assert len(r["deviations"]) == 5
+        if r["strategy"] == "orders":
+            assert all(
+                x["sd"] == 0 for k, x in r["deviations"].items() if not k.startswith("buyer")
+            )

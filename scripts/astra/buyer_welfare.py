@@ -64,11 +64,11 @@ def account(g):
     return row
 
 
-def sample(ids, head=10, price=game.DEAR, kept=True, silent=False):
+def sample(ids, head=10, price=game.DEAR, kept=True, silent=False, helper_factory=None):
     with ExitStack() as stack:
         for module in (game, page, players):
             stack.enter_context(patch.object(module, "HEAD", head))
-        helper = NoCounter if silent else players.Helper
+        helper = helper_factory or (NoCounter if silent else players.Helper)
         return [
             {s: account(players.play(n, price, kept, s, helpers=helper)) for s in STYLES}
             for n in ids
