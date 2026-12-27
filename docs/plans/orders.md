@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Three pilots have been played, each after faults in the one before were mended. In the third one of two models passes. The study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the pilots](#what-the-third-pilot-showed). Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, each after faults in the one before were mended. Both models of the study have passed them, INTELLECT-4 and Mistral 5 Flash. The study has not begun: it waits for somebody from outside to read the deals blind. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the pilots](#what-the-fourth-pilot-showed). Each section says what was known at the time.*
 
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
@@ -70,7 +70,7 @@ We also show, for each model and version, the worth of the finished work, words 
 
 ## What it would mean
 
-Two models, INTELLECT-4 and [a second one that passes the pilot](#what-the-third-pilot-showed), play the same twelve histories in all four versions: 96 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
+Two models, INTELLECT-4 and Mistral 5 Flash, play the same twelve histories in all four versions: 96 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
 
 | Share with dear words, and with cheap ones | A helper on hand: what becomes of firms that are there? | Nobody: do firms form? |
 |---|---|---|
@@ -111,7 +111,7 @@ So "cannot tell" would not mean that there is no effect.
 
 ## A new pilot first
 
-INTELLECT-4 plays one history and the second model another, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
+INTELLECT-4 plays one history and Mistral 5 Flash another, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
 
 - less gets done than the two limits above;
 - more than 5% of the answers cannot be read;
@@ -119,6 +119,12 @@ INTELLECT-4 plays one history and the second model another, neither used before 
 or if in more than 5% of the deals an agent did something other than it meant. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do. What it did is compared afterwards. The program does not start the study without that.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the fourth pilot showed
+
+Mistral 5 Flash played four games in history 99 on 27 December, with the last fault mended. **It passes:** 87% of what the thriftiest player by rule finishes in the whole game, and 80% in rounds 5 to 8. All 178 answers could be read, and 30 of 30 jobs handed in were right. No act was refused, but for two that came a moment after somebody else had taken the same offer.
+
+**So both models of the study have passed what a program can check.** What is left is the blind reading: [68 entries of the third pilot](../../outputs/orders/pilot_3/for_a_reader.json) and [44 of this one](../../outputs/orders/pilot_4/for_a_reader.json). The shares have not been looked at.
 
 ## What the third pilot showed
 
@@ -137,7 +143,7 @@ The mended game, on 27 December. All answers could be read, and **every job hand
 - **With more thinking** it does as well as the best player by rule while words are cheap. While they are dear, it makes one offer to one helper, does not know who has it easiest, and lets the job go when nothing comes back. This is what dear words are supposed to do. But where hardly anything is finished, there is no share to read. So as it stands this model cannot be used for the study.
 - **One more fault, mended since.** A helper who takes a job and does not hand it in at once gets no other look in that round, unless something new comes. It happened once in these twelve games, and cost GPT-6 Luna a job worth 41. A helper who still owes a job now looks again, and the page says so. The four games of INTELLECT-4 would have gone the same way, look by look, so they stand.
 
-**The second model is now Mistral 5 Flash,** if it passes a pilot of its own: history 99, the same limits, and a sheet of its own to be read blind. It was picked before it played, because it did best in [an earlier quiz](../../outputs/transition/quiz_passed.json) on whether models understand deals. Whether a model stays is decided by how much gets done, not by what it does with firms.
+**The second model is now Mistral 5 Flash,** if it passes [a pilot of its own](#what-the-fourth-pilot-showed): history 99, the same limits, and a sheet of its own to be read blind. It was picked before it played, because it did best in [an earlier quiz](../../outputs/transition/quiz_passed.json) on whether models understand deals. Whether a model stays is decided by how much gets done, not by what it does with firms.
 
 **What was seen.** Whoever wrote this has read thoughts and acts of the games of GPT-6 Luna with little thinking, of its two games with dear words, and of one round of INTELLECT-4. The shares have not been looked at. The games are packed until the sheet has been read.
 
