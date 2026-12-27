@@ -104,8 +104,9 @@ def test_the_same_deal_costs_the_same_however_it_is_written():
     for name, a in {"job": {"work": "job A"}, "places": {"first": "1", "last": "open", "work": ANYWHERE}, "later": {"first": "3", "last": "5", "work": "yard"}}.items():
         g = Game(1, DEAR, False)
         do(g, BUYER, do="offer", to="Moss", pay="14", text="one two", **a)
-        cost[name] = g.coin[BUYER]
-    assert len(set(cost.values())) == 1  # and no kind of deal is dearer to talk about than another
+        cost[name] = START - g.coin[BUYER]
+    wish = Game(1, DEAR, False).h.jobs[0]["A"].wish
+    assert cost["places"] == cost["later"] == pytest.approx(cost["job"] - 2 * DEAR * len(wish.split()))  # a job is dearer by what has to be said about it: under a deal for places that comes with the asking
 
 
 @pytest.mark.parametrize(("last", "means"), [("open", None), ("Open", None), ("it stays open", None), ("until one of us ends it", None), ("open until either ends it", None), ("5", 5), ("same", 2), ("whenever", "refused"), ("", "refused")])
@@ -179,6 +180,32 @@ def test_what_goes_wrong_is_said():
     assert "Reed" in g.fresh and "Moss" in g.fresh  # who was refused looks again
     to(g, "C")
     assert "could not say which job" in do(g, BUYER, do="offer", to="Moss", first="1", last="open", work="yard", pay="12")
+
+
+def test_what_the_customer_wants_goes_with_the_job_once():
+    """In the second pilot a buyer kept offering "job E" and never said what it was, and helpers who were paid for any list handed in guesses."""
+    g = Game(1, DEAR, False)
+    wish, n = g.h.jobs[0]["A"].wish, len(g.h.jobs[0]["A"].wish.split())
+    cost = lambda said, to: pytest.approx(DEAR * (game.HEAD + said) * (1 + to))
+    spent = [g.coin[BUYER]]
+
+    def quill(**a):
+        came = do(g, BUYER, **a)
+        spent.append(g.coin[BUYER])
+        return came, spent[-2] - spent[-1]
+
+    came, c = quill(do="offer", to="Moss and Reed", work="job A", pay="9")
+    assert "is made" in came and c == cost(n, 2) and all(f"The customer wants {wish}." in page.view(g, x) for x in ("Moss", "Reed")) and wish not in page.view(g, "Fern")
+    assert quill(do="offer", to="Reed", work="job A", pay="11")[1] == cost(0, 1)  # has heard it
+    assert quill(do="offer", to="all", work="job A", pay="12")[1] == cost(n, 3)  # one of them has not
+    assert quill(do="offer", to="Moss", first="2", last="open", work="loft", pay="12")[1] == cost(0, 1)  # names no job
+    to(g, "B")
+    before = g.coin["Fern"]
+    do(g, "Fern", do="offer", work="job C", pay="12")
+    assert before - g.coin["Fern"] == cost(0, 1)  # does not know it, and cannot say it
+    to(g, "C")
+    assert quill(do="take", on="5")[1] == cost(len(g.h.jobs[0]["C"].wish.split()), 1) and g.h.jobs[0]["C"].wish in page.view(g, "Fern")
+    assert not any("Pays" in page.view(g, x) or "ustomer pays" in page.view(g, x) for x in HELPERS)
 
 
 def test_nothing_is_handed_in_before_it_is_asked_for():
@@ -293,7 +320,7 @@ def paid(signed, places):
     while (g.round, g.step) != (5, "A" if signed < 5 else "C"):
         g.on()
     job = g.h.jobs[4]["A"]
-    assert "is asked" in do(g, BUYER, do="ask", to="Moss", work="job A", text=job.wish)
+    assert "is asked" in do(g, BUYER, do="ask", to="Moss", work="job A")
     g.on()
     assert "handed in" in do(g, "Moss", do="hand in", work="job A", crates=", ".join(job.answer))
     while not g.over:
@@ -424,15 +451,15 @@ def test_the_study_waits_for_the_pilot_and_for_somebody_from_outside(tmp_path, m
     monkeypatch.setattr(live, "OUT", tmp_path)
     monkeypatch.setattr(live, "PUBLISHED", tmp_path)
     assert "0 of 8 games" in live.signed_off()
-    (tmp_path / "pilot_2/games").mkdir(parents=True)
+    (tmp_path / f"{live.PILOT}/games").mkdir(parents=True)
     turns = []
-    for m, v, n in live.games("pilot_2"):
+    for m, v, n in live.games(live.PILOT):
         t = table(v, n, live.stand_in())
         turns += [x | {"game": f"{m} {v} {n}"} for x in t.turns]
-        (tmp_path / "pilot_2/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns[-len(t.turns) :]}))
+        (tmp_path / f"{live.PILOT}/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns[-len(t.turns) :]}))
     rows = len(live.agreements(turns)[0])
     said = {"reader": "R", "built the game": False, "read": rows, "did something else": []}
-    f = tmp_path / "pilot_2/blind_reading.json"
+    f = tmp_path / f"{live.PILOT}/blind_reading.json"
     for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [1] * (rows // 20 + 1)}, "did not mean"), ({}, "")):
         f.write_text(json.dumps(said | change))
         assert why in live.signed_off() and bool(why) == bool(live.signed_off())
@@ -472,24 +499,24 @@ def test_the_whole_way_with_a_host_that_is_not_there(tmp_path, monkeypatch):
 def test_a_reader_does_not_come_upon_what_was_done(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "OUT", tmp_path / "raw")
     monkeypatch.setattr(live, "PUBLISHED", tmp_path / "out")
-    (tmp_path / "raw/pilot_2/games").mkdir(parents=True)
-    m, v, n = live.games("pilot_2")[0]
+    (tmp_path / "raw/pilot_3/games").mkdir(parents=True)
+    m, v, n = live.games(live.PILOT)[0]
     t = table(v, n, live.stand_in())
     turns = [x | {"game": "x"} for x in t.turns]
-    (tmp_path / "raw/pilot_2/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns, "said": t.g.said, "book": t.g.book}))
+    (tmp_path / "raw/pilot_3/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns, "said": t.g.said, "book": t.g.book}))
     front, key = live.agreements(turns)
-    (tmp_path / "raw/pilot_2/for_a_reader.json").write_text(json.dumps(front))
-    (tmp_path / "raw/pilot_2/key.json").write_text(json.dumps(key))
-    to = tmp_path / "out/pilot_2"
-    live.publish("pilot_2")
+    (tmp_path / "raw/pilot_3/for_a_reader.json").write_text(json.dumps(front))
+    (tmp_path / "raw/pilot_3/key.json").write_text(json.dumps(key))
+    to = tmp_path / "out/pilot_3"
+    live.publish(live.PILOT)
     assert {f.name for f in to.iterdir()} == {"for_a_reader.json", live.SEALED}
     (to / "blind_reading.json").write_text("{}")
-    live.publish("pilot_2")
+    live.publish(live.PILOT)
     assert {f.suffix for f in to.iterdir()} == {".json", ".md", ".gz"} and json.loads((to / "key.json").read_text()) == key
 
 
 def test_the_games_that_would_be_played():
-    assert len(live.games("pilot_2")) == 8 and len(live.games("study")) == 96
+    assert len(live.games(live.PILOT)) == 8 and len(live.games("study")) == 96
     (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on four times, and each kind of work comes first in six
     assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 4) and sum(n // 3 % 2 for n in seeds) == 6
-    assert not set(seeds) & {92, 93, 94, 95}
+    assert not set(seeds) & set(range(92, 98))

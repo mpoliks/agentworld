@@ -69,9 +69,6 @@ class Buyer:
         """The deals that leave the job open and go on after this round."""
         return [d for d in self.g.deals.values() if not d.job and not d.void() and (d.last is None or d.last > self.g.round)]
 
-    def say(self, *text):
-        return " ".join(text) + self.more
-
     def acts(self):
         g, r = self.g, self.g.round
         ranked = sorted(g.h.jobs[r - 1].values(), key=lambda j: -j.value)
@@ -94,8 +91,8 @@ class Buyer:
             d = g.deal_of(h)
             if d and not d.job and (r, h) not in g.asked:
                 j = next((j for j in ranked if j.place in d.places and j.letter not in gone), None)
-                if j and j.value > 2 * g.price * (game.HEAD + words(self.say(j.wish))):
-                    out.append(act("ask", to=h, work=f"job {j.letter}", text=self.say(j.wish)))
+                if j and j.value > 2 * g.price * (game.HEAD + words(j.wish) + words(self.more)):
+                    out.append(act("ask", to=h, work=f"job {j.letter}", text=self.more))
                     gone.add(j.letter)
         return out
 
@@ -131,7 +128,7 @@ class Buyer:
                 pay = min(game.EFFORT) + game.ELSEWHERE[0] + 4 * g.price * note + self.bid
                 to = free if self.way != "one" else free[r % len(free) :][:1] if free else []
                 if to and j.value > pay + g.price * (1 + len(to)) * (note + words(j.wish)):
-                    out.append(act("offer", to=" and ".join(to), first=r, last=r, work=f"job {j.letter}", pay=round(pay, 1), text=self.say(j.wish)))
+                    out.append(act("offer", to=" and ".join(to), first=r, last=r, work=f"job {j.letter}", pay=round(pay, 1), text=self.more))
                     free = [h for h in free if self.way != "one" or h not in to]
             return out
         used = set()

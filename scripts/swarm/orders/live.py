@@ -1,8 +1,8 @@
 """Models play the small game (docs/plans/orders.md).
 
-    python -m scripts.swarm.orders.live --stage pilot_2 --dry                       # how many answers, and what they may cost; asks nobody
-    python -m scripts.swarm.orders.live --stage pilot_2 --cap 1 --spend-approved     # asks models, up to that many dollars in all
-    python -m scripts.swarm.orders.live --stage pilot_2 --read                      # what the games come to
+    python -m scripts.swarm.orders.live --stage pilot_3 --dry                       # how many answers, and what they may cost; asks nobody
+    python -m scripts.swarm.orders.live --stage pilot_3 --cap 1 --spend-approved     # asks models, up to that many dollars in all
+    python -m scripts.swarm.orders.live --stage pilot_3 --read                      # what the games come to
 
 One model sits at all four seats of a game, each seat with its own page and its own note. Every reply is kept, so a run that
 stops goes on from there without asking anything twice. If nobody answers, the game stops: a silence is a fault of the line.
@@ -29,7 +29,8 @@ from scripts.swarm.transition import live as before
 OUT, PUBLISHED = ROOT / ".agentworld/runs/orders", ROOT / "outputs/orders"
 SEALED = "open_after_the_blind_reading.tar.gz"
 SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
-STAGES = {"pilot_2": {"intellect4": (94,), "gpt6luna": (95,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
+PILOT = "pilot_3"  # the two before it were played with other forms of the game (docs/plans/orders.md)
+STAGES = {PILOT: {"intellect4": (96,), "gpt6luna": (97,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
 REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 GAP = {"gpt6luna": 3.2}  # seconds between two questions: our account may ask 20 in a minute
@@ -217,7 +218,7 @@ def publish(stage):
             t.addfile(about, io.BytesIO(text.encode()))
 
 
-def signed_off(stage="pilot_2"):
+def signed_off(stage=PILOT):
     """What still stands in the way of the study, or nothing."""
     found = kept(stage)
     if len(found) < len(games(stage)):

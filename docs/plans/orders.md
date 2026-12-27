@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. A first pilot has been played with an earlier form of the game. The game has been changed since, and in this form nobody has played it yet. The changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed) and [a review from outside](#what-the-second-review-changed), and both sections say what was known at the time.*
+*Built on 27 December 2026. Two pilots have been played with earlier forms of the game, and each showed a fault that is mended now. The study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the second pilot](#what-the-second-pilot-showed). Each section says what was known at the time.*
 
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
@@ -15,7 +15,8 @@ One buyer, Quill, has customers. Three helpers, Moss, Reed and Fern, can do the 
 - **It matters who does it.** Work costs a helper 5, 8 or 11 coin of effort. In each round and each place somebody else has it easiest, and only they know who. Without a deal they earn something elsewhere, and how much changes too.
 - **A deal says two separate things:** for which rounds it holds, and what the work is. The work is either one job, named in the deal, or places, and then Quill says in each round which job there. So agents can buy one job, take somebody on, or do anything in between. The page has no word for either, and says nothing about what would be wise.
 - **Under a deal for places nothing can be handed in before Quill has asked for it.** Quill pays for the round all the same.
-- **Only the price of a word is set.** Whoever speaks pays for the time of everybody who listens. Every message counts as 25 words and those that are added to it, whatever it is about: an offer, an order, a yes. How much has to be said is up to them, and that is what we measure.
+- **What the customer wants goes with the job.** Whenever Quill names a job to somebody who has not heard yet which crates are wanted, in an offer, in a yes or in a request, the message says so, and those words are paid for like any others.
+- **Only the price of a word is set.** Whoever speaks pays for the time of everybody who listens. Every message counts as 25 words and those that are added to it, whatever it is about: an offer, an order, a yes. How much more has to be said is up to them, and that is what we measure.
 
 Quill always pays and helpers always work, so nobody can make a deal the wrong way round. A purse may go below zero, so no offer is hidden because somebody is short. An offer that cannot be taken says why.
 
@@ -88,12 +89,12 @@ All shares and differences are always shown, whatever the answer.
 
 ## What was checked for nothing
 
-`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (154 tests):
+`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (156 tests):
 
 - **The reading knows players whose ways we know.** Eight kinds, two questions, 20 sets of 12 histories each, and no mistake.
 - **It seldom sees what is not there.** Of a model that tosses a coin in each game it says "cheap words end them" in 1.5% of cases, and "cannot tell" in 97%.
 - **What is said is what moved.** In 40 games of random acts, everybody was told to the hundredth of a coin what an act cost them. No refused act changed anything. All coin is accounted for.
-- **The same deal costs the same,** however it is written, and no kind of deal is dearer to talk about than another.
+- **The same deal costs the same,** however it is written. A deal that names a job is dearer to offer than one for places by the words that say which crates are wanted. Under a deal for places the same words are paid for when Quill asks.
 - **Every kind of deal can be made, kept and paid,** offered from either side, at both prices.
 - **The versions differ in nothing else** than the price of a word, the first deal and its pay, word for word.
 
@@ -110,7 +111,7 @@ So "cannot tell" would not mean that there is no effect.
 
 ## A new pilot first
 
-INTELLECT-4 plays one history and GPT-6 Luna another, neither used again, in all four versions: 8 games. Each model is asked at one host, the same as in the study. For GPT-6 Luna that is Google Vertex: the cheaper host that we began with turned most questions away, and its three answers are not used. The study does not start if, for either model,
+INTELLECT-4 plays one history and GPT-6 Luna another, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
 
 - less gets done than the two limits above;
 - more than 5% of the answers cannot be read;
@@ -118,6 +119,22 @@ INTELLECT-4 plays one history and GPT-6 Luna another, neither used again, in all
 or if in more than 5% of the deals an agent did something other than it meant. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do. What it did is compared afterwards. The program does not start the study without that.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the second pilot showed
+
+Both models played 8 games on 27 December, after the changes that the second review asked for. All 374 answers could be read. [The records](../../outputs/orders/pilot_2) can be played back with the code of commit `512b700`.
+
+**It did not pass.** With dear words GPT-6 Luna finished no job at all: none right of 6 handed in. With cheap words 13 of 17 were right. INTELLECT-4 had 41 right of 44.
+
+**The game had a trap.** Only Quill knows which crates a customer wants. As Quill, GPT-6 Luna offered "job E" and never said what it was, in 15 of 16 cases with dear words. Its helpers noticed: "The requested loft list is unknown to me." To ask costs 3 coin with dear words, and a wrong list is paid as well, so they handed in a guess. INTELLECT-4 forgot it in most first rounds too, and then learned to say it. Read as it stood, this would have looked like something that dear words do to firms and to markets alike.
+
+**First try: say it outright.** A sentence was added, that helpers know only what Quill writes to them. In 32 first looks, not used for anything else, INTELLECT-4 then said it for 36 of 39 jobs, and GPT-6 Luna for about half. That is not enough.
+
+**What is done:** what the customer wants goes with the job. Players by rule have always said it, so no number in the tables above changes.
+
+**What had gone wrong in the first pilot did not come back.** No offer was meant for another round than it said, and nobody skipped a round because of old news. 3 of the 218 acts of INTELLECT-4 were refused.
+
+**What was seen.** Whoever mended this had looked at what was finished, at thoughts and acts of the two empty games, and at how long offers were to last, but not at the shares. For GPT-6 Luna the first host turned most questions away, and it was asked at Google Vertex instead. The three answers of the first host are not used.
 
 ## What the first pilot showed
 

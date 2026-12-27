@@ -160,6 +160,7 @@ class Game:
         self.coin, self.book = dict.fromkeys(EVERYBODY, START), []
         self.offers, self.deals, self.next, self.gone = {}, {}, 1, {}  # gone: what became of an offer
         self.asked, self.handed = {}, {}  # (round, helper): the job; what was handed in
+        self.heard = set()  # (round, job, helper): who was told what the customer wants
         self.told = defaultdict(list)  # who: [(round, step, line)], all that ever reached them
         self.fresh = set()  # to whom something came since they last looked
         self.said = []  # every message, with what it was for: this is what we measure
@@ -173,10 +174,14 @@ class Game:
         self.coin[who] += amount
         self.book.append((self.round, self.step, who, round(amount, 6), why))
 
-    def message(self, by, to, line, text, what, about=None):
+    def message(self, by, to, line, text, what, about=None, job=None):
         """Whatever one says to others. It takes the time of whoever writes it and of each who gets it, and the writer pays for all
-        of it: or somebody could waste the time of others for nothing."""
-        n = (HEAD + words(text)) * (1 + len(to))
+        of it: or somebody could waste the time of others for nothing. If the buyer names a job, what the customer wants goes with
+        it, unless they have heard it: a job of which nobody knows what it is cannot be done."""
+        wish = self.h.jobs[self.round - 1][job].wish if job and by == BUYER and any((self.round, job, x) not in self.heard for x in to) else ""
+        self.heard |= {(self.round, job, x) for x in to if wish}
+        n = (HEAD + words(wish) + words(text)) * (1 + len(to))
+        line += f" The customer wants {wish}." if wish else ""
         quoted = f' "{str(text).strip()}"' if str(text).strip() else ""
         self.move(by, -n * self.price, "words")
         for x in to:
@@ -221,7 +226,7 @@ class Game:
         o = Offer(self.next, by, to, first, last, job, (JOBS[job],) if job else tuple(places), float(pay), str(text).strip(), r)
         self.next += 1
         self.offers[o.n] = o
-        n = self.message(by, to, f"{by} made you offer {o.n}: {self.terms(o)}.", text, "offer", o.n)
+        n = self.message(by, to, f"{by} made you offer {o.n}: {self.terms(o)}.", text, "offer", o.n, job)
         why = [w for h in (to if by == BUYER else (by,)) if (w := self.hinders(h, first, last))]
         return f"offer {o.n} is made to {' and '.join(to)}: {self.terms(o)}. {self.cost(n)}" + "".join(f" It cannot be taken as things are: {w}." for w in why)
 
@@ -246,7 +251,7 @@ class Game:
         del self.offers[n]
         self.gone[n] = o.to, f"{who} took it"
         d = self.deals[n] = Deal(n, helper, o.first, o.last, o.job, o.places, o.pay, self.round)
-        k = self.message(who, (o.by,), f"{who} took your offer {n}.", text, "take", n)
+        k = self.message(who, (o.by,), f"{who} took your offer {n}.", text, "take", n, o.job)
         return f"offer {n} is now deal {n}, {BUYER} and {helper}: {self.terms(d)}. {self.cost(k)}"
 
     def ask(self, helper, letter, text=""):
@@ -260,7 +265,7 @@ class Game:
             raise Refused(f"{helper} has handed in a job in this round already")
         if not d.job:
             self.asked[self.round, helper] = letter
-        n = self.message(BUYER, (helper,), f"{BUYER} asks you to do job {letter} ({JOBS[letter]}) in this round, under deal {d.n}.", text, "ask", d.n)
+        n = self.message(BUYER, (helper,), f"{BUYER} asks you to do job {letter} ({JOBS[letter]}) in this round, under deal {d.n}.", text, "ask", d.n, letter)
         return f"{helper} is asked for job {letter} in round {self.round}. {self.cost(n)}"
 
     def tell(self, by, to, text):
