@@ -1,0 +1,184 @@
+{
+ "as it is": {
+  "dear: goes over": [
+   -1.955,
+   -6.0
+  ],
+  "cheap: goes over": [
+   0.828,
+   3.8
+  ],
+  "lending": [
+   4.002,
+   4.4
+  ]
+ },
+ "a dear word, a third less": {
+  "dear: goes over": [
+   -1.614,
+   -6.3
+  ],
+  "cheap: goes over": [
+   0.648,
+   2.4
+  ],
+  "lending": [
+   4.462,
+   5.8
+  ]
+ },
+ "a dear word, a third more": {
+  "dear: goes over": [
+   -2.115,
+   -8.1
+  ],
+  "cheap: goes over": [
+   0.64,
+   2.4
+  ],
+  "lending": [
+   3.417,
+   4.9
+  ]
+ },
+ "how much harder one day is than another, a third less": {
+  "dear: goes over": [
+   -1.43,
+   -4.5
+  ],
+  "cheap: goes over": [
+   0.781,
+   3.6
+  ],
+  "lending": [
+   3.452,
+   4.6
+  ]
+ },
+ "how much harder one day is than another, a third more": {
+  "dear: goes over": [
+   -2.135,
+   -8.3
+  ],
+  "cheap: goes over": [
+   0.558,
+   1.9
+  ],
+  "lending": [
+   3.345,
+   4.2
+  ]
+ },
+ "how often a ground is quiet, a third less": {
+  "dear: goes over": [
+   -2.22,
+   -5.6
+  ],
+  "cheap: goes over": [
+   0.745,
+   1.9
+  ],
+  "lending": [
+   5.082,
+   5.2
+  ]
+ },
+ "how often a ground is quiet, a third more": {
+  "dear: goes over": [
+   -1.638,
+   -5.7
+  ],
+  "cheap: goes over": [
+   0.619,
+   2.5
+  ],
+  "lending": [
+   2.832,
+   3.1
+  ]
+ },
+ "what an engine can do, a third less": {
+  "dear: goes over": [
+   -1.761,
+   -7.1
+  ],
+  "cheap: goes over": [
+   0.588,
+   2.3
+  ],
+  "lending": [
+   1.814,
+   2.5
+  ]
+ },
+ "what an engine can do, a third more": {
+  "dear: goes over": [
+   -1.524,
+   -4.8
+  ],
+  "cheap: goes over": [
+   1.421,
+   3.5
+  ],
+  "lending": [
+   5.236,
+   4.1
+  ]
+ },
+ "how big an engine is, a third less": {
+  "dear: goes over": [
+   -1.881,
+   -2.4
+  ],
+  "cheap: goes over": [
+   1.49,
+   2.8
+  ],
+  "lending": [
+   3.975,
+   4.2
+  ]
+ },
+ "how big an engine is, a third more": {
+  "dear: goes over": [
+   -2.063,
+   -7.0
+  ],
+  "cheap: goes over": [
+   0.409,
+   1.9
+  ],
+  "lending": [
+   1.172,
+   1.4
+  ]
+ },
+ "what a job brings, a third less": {
+  "dear: goes over": [
+   -0.66,
+   -3.1
+  ],
+  "cheap: goes over": [
+   0.54,
+   5.6
+  ],
+  "lending": [
+   -0.349,
+   -0.9
+  ]
+ },
+ "what a job brings, a third more": {
+  "dear: goes over": [
+   -0.929,
+   -1.4
+  ],
+  "cheap: goes over": [
+   1.29,
+   2.1
+  ],
+  "lending": [
+   2.166,
+   3.2
+  ]
+ }
+}

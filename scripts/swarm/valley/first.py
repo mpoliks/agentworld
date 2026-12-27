@@ -1,4 +1,4 @@
-"""The first morning (docs/plans/valley.md). Forty days have gone before, played by scripts that stand in for people, with dear words.
+"""The first morning (docs/plans/valley.md). Twenty days have gone before, played by scripts that stand in for people, with dear words.
 They leave jobs, loans, a share and deposits behind, with somebody's name under each. Every version starts from that same morning.
 
     python -m scripts.swarm.valley.first --seed 1      # what agents find
@@ -8,28 +8,28 @@ import argparse
 
 from scripts.swarm.valley import lines as L
 from scripts.swarm.valley.game import CHEAP, DEAR, Valley
-from scripts.swarm.valley.lines import Refused
 from scripts.swarm.valley.players import Script, Style
 
-BEFORE = 40
+BEFORE = 20
 VERSIONS = {"dear": (DEAR, False), "cheap": (CHEAP, False), "cheap and flat": (CHEAP, True)}
-PEOPLE = Style("keep", "pool")
+PEOPLE = Style("keep", "pool", most=1)  # one farm has got as far as an engine, and it is not paid off
 
 
 def papers(s):
-    """What people had agreed on before we look: Wren sold Lark a part in what the workshop sells, and three keep coin with Nye."""
-    s.pact("Lark", [("Lark", "40 coin", "Wren"), ("Wren", "0.1*sold('Wren') coin", "Lark", "every 5 days from 5")], "Wren")
-    for n, q in (("Cora", 30), ("Penn", 20), ("Hale", 8)):
-        try:
-            rows = [{"who": n, "gives": f"{q} coin", "to": "Nye"}, {"who": "Nye", "gives": f"{q} coin", "to": n, "when": "once from 2 to 200", "asks": n}, {"who": "Nye", "gives": f"{q * 0.02:g} coin", "to": n, "when": "every 10 days from 10", "if": "not done(2)"}]
-            s.g.sign("Nye", s.g.offer(n, rows).n)
-        except Refused:
-            pass
+    """What people had agreed on before we look: Dean's field is Cora's, Lark has a part in what
+    Cleo sells, and three keep coin with Nye."""
+    s.pact("Dean", [("Dean", "the lower field", "Cora"), ("Cora", "9 coin", "Dean")], "Cora")
+    s.pact("Dean", [("Cora", "the lower field until day 200", "Dean"), ("Dean", "5 coin", "Cora", "every day from 1 to 200")], "Cora")
+    s.pact("Lark", [("Lark", "60 coin", "Cleo"), ("Cleo", "0.15*sold('Cleo') coin", "Lark", "every 5 days from 5")], "Cleo", ends=("Lark",))
+    for n, q in (("Cora", 60), ("Penn", 30), ("Hale", 8)):
+        rows = [{"who": n, "gives": f"{q} coin", "to": "Nye"}, {"who": "Nye", "gives": "min(asked(2), paid(1) - paid(2)) coin", "to": n, "when": "every day from 2 to 200", "asks": n}, {"who": "Nye", "gives": "0.02*(paid(1) - paid(2)) coin", "to": n, "when": "every 10 days from 10 to 200"}]
+        s.g.sign("Nye", s.g.offer(n, rows).n)
 
 
 def morning(seed, version="dear"):
     """The scripts are given back too, so that some can go on as people did."""
     s = Script(Valley(seed, DEAR), PEOPLE)
+    s.taught = s.g.lore
     papers(s)
     for _ in range(BEFORE):
         s.day()

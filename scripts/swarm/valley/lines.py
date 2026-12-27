@@ -14,11 +14,15 @@ import re
 from dataclasses import dataclass, field
 
 SEEN = {  # what a line can speak of: how many words it takes, and whether it counts from the last time that the line was due
-    "brought": (1, True),  # what work at a place brought in
+    "brought": (1, True),  # what work at a place brought in, or what somebody's own work did
     "sold": (1, True),  # the coin that somebody got for grain, stuff, things or work
+    "spent": (1, True),  # the coin that somebody gave for such
     "got": (1, True),  # the coin that was paid out under a deal
     "price": (1, False),  # the last price of grain, of a stuff, or of a whole deal
     "has": (2, False),  # what somebody has of something
+    "behind": (2, False),  # what somebody owes since a day that is over
+    "paid": (1, False),  # all that a line of this deal has given so far
+    "asked": (1, False),  # the number that came with asking for a line of this deal today
     "done": (1, False),  # how often a line of this deal has been carried out
     "kept": (1, False),  # whether a line of this deal was kept when it was last due
     "says": (None, False),  # whether all who are named have said yes to this line

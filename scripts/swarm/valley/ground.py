@@ -18,14 +18,16 @@ SHAPES = {"edge": "hard", "engine": "moves", "core": "minds", "vessel": "keeps",
 SOUNDS = (("b", "d", "f", "g", "k", "m", "n", "r", "t", "v", "z", "sk", "tr"), ("a", "e", "i", "o", "u"), ("l", "m", "n", "rn", "sk", "t", "x", "sh", "ld"))
 GOOD, POOR = (5.0, 8.0), (1.0, 2.5)  # what a day's work brings on a good job and on a poor one. Which are good is new each day
 JOBS = {"grain": (12, 9), "stuff": (6, 3)}  # on each ground, and how many of them are good: more than there are hands for
-QUIET, SPELL, SPAN, LEFT = 1 / 6, 0.03, 6, 0.35  # some days bring half; and now and then a ground fails for some days
-UNITS = 0.7  # of stuff, for each grain that the same work would bring
-TRIES, BLENDS, MAKES = 6, 8.0, 5.0  # in a day's work: different blends, units blended, units shaped
+QUIET, SPELL, SPAN, LEFT = 0.25, 0.03, 6, 0.35  # some days bring half; and now and then a ground fails for some days
+UNITS = 1.0  # of stuff, for each grain that the same work would bring
+TRIES, BLENDS, MAKES = 6, 12.0, 12.0  # in a day's work: different blends, units blended, units shaped
 BURNS = 0.1  # of a blend's weight, for a fire hotter than an open one
 PULL, FUEL = 20.0, 0.5  # an engine of full size that moves so much does a whole job a day; and burns so much grain for it
-FIT = {"edge": 2.0, "engine": 20.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # units for a thing that does all that its stuff can do
-WEAR = 0.012  # of a thing of toughness 10, that a day of use takes away
+LUMP = 3  # half an engine is no half of one: it does an eighth. So the first ones cost more than one household has
+FIT = {"edge": 2.0, "engine": 40.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # units for a thing that does all that its stuff can do
+WEAR = 0.006  # of a thing of toughness 10, that a day of use takes away
 SMALL = 0.15  # a thing worn down to this is gone
+KNOWN = (43.0, 47.0)  # how well what people have long made engines of moves: good enough, and by far not the best that there is
 
 
 @dataclass
@@ -115,12 +117,26 @@ class Earth:
     """The part of the valley that is matter."""
 
     def open_ground(self):
-        self.law, luck, self.stuffs = Matter(f"valley {self.seed}", raw=RAW), random.Random(f"names {self.seed}"), {}
+        self.lore, luck, self.stuffs = "", random.Random(f"names {self.seed}"), {}
+        for k in range(99):  # only a valley in which people could have known how to make an engine
+            self.law = Matter(f"valley {self.seed} {k}", raw=RAW)
+            if known := self.old_blend():
+                break
         for s in self.law.raw:
             while (name := "".join(luck.choice(x) for x in SOUNDS)) in self.stuffs:
                 pass
             self.stuffs[name] = s
         self.raw, self.recipes, self.things, self.next_thing = list(self.stuffs), {}, {}, 1
+        a, b, part, heat = known
+        self.lore = f"blend {part / 100:.2f} {self.raw[a]} {1 - part / 100:.2f} {self.raw[b]} at {heat}"
+
+    def old_blend(self):
+        r = random.Random(f"lore {self.seed}")
+        for _ in range(200):
+            (a, b), part, heat = r.sample(range(4), 2), r.choice((20, 35, 50, 65, 80)), r.choice((3, 6, 9, 12, 15, 18))
+            if KNOWN[0] <= self.law.work([(self.law.raw[a], part), (self.law.raw[b], 100 - part)], heat).has["moves"] <= KNOWN[1]:
+                return a, b, part, heat
+        return None
 
     def luck(self, *key):
         return random.Random(f"{self.seed} {' '.join(map(str, key))}")
@@ -130,19 +146,18 @@ class Earth:
         g, day = self.grounds[ground], day or self.day
         if g.brings == "nothing":
             return []
-        failed = self.ruined.get(ground, day + 1) <= day
-        if (key := (ground, day, failed)) not in self.days_jobs:
-            self.days_jobs[key] = self.jobs_of(g, ground, day, 0.0 if failed else 1.0)
+        if (key := (ground, day)) not in self.days_jobs:
+            self.days_jobs[key] = self.jobs_of(g, ground, day)
         return list(self.days_jobs[key])
 
-    def jobs_of(self, g, ground, day, left):
+    def jobs_of(self, g, ground, day):
         r = self.luck("jobs", ground, day)
         many, some = JOBS[g.brings]
         good = set(r.sample(range(many), some))
         level = g.land * (0.5 if r.random() < QUIET else 1.0) * (LEFT if self.fails(ground, day) else 1.0)
         out = []
         for k in range(many):
-            u, short = left * level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
+            u, short = level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
             if g.brings == "grain":
                 out.append(Job(f"{short} {k + 1}", ground, "grain", round(u, 1)))
             else:
@@ -165,7 +180,7 @@ class Earth:
 
     def good(self, t):
         """How well a thing does its work, about 0 to 1 or more."""
-        return self.has(t.stuff, SHAPES[t.shape]) / 100 * min(1.0, t.size / FIT[t.shape]) if t.shape in SHAPES else 0.0
+        return self.has(t.stuff, SHAPES[t.shape]) / 100 * min(1.0, t.size / FIT[t.shape]) ** (LUMP if t.shape == "engine" else 1) if t.shape in SHAPES else 0.0
 
     def best(self, who, shape, free=None):
         some = [t for t in self.things.values() if t.run == who and t.shape == shape and (free is None or t.n not in free) and t.n not in self.homes]

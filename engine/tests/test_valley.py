@@ -8,11 +8,13 @@ from scripts.swarm.valley import lines as L
 from scripts.swarm.valley.game import CHEAP, DEAR, FLOOR, SEATS, Valley
 from scripts.swarm.valley.lines import Refused
 
+HAVE = {"farm": 40, "pit": 30, "workshop": 20, "work": 20, "saver": 150, "bank": 120, "trader": 80}  # coin, whatever the valley gives them at first
+
 
 def world(word=CHEAP, coin=500, grain=60, **how):
     g = Valley(1, word, **how)
-    for n in SEATS:
-        g.move("coin", "*before", n, coin, "test")
+    for n, kind in SEATS.items():
+        g.move("coin", "*before", n, coin + HAVE[kind] - g.stock(n, "coin"), "test")
         g.move("grain", "*before", n, grain, "test")
     return g
 
@@ -61,7 +63,7 @@ def test_a_job_is_paid_when_it_is_done_and_not_when_it_is_not():
 
 def test_somebody_kept_on_does_what_is_said_and_is_paid_when_nothing_is():
     g = world()
-    d = deal(g, "Cleo", [x("Reed", "a day's work", "Cleo", "every day from 1"), x("Cleo", "4 coin", "Reed", "every day from 1", "kept(1)")], "Reed")
+    d = deal(g, "Cleo", [x("Reed", "a day's work", "Cleo", "every day from 1"), x("Cleo", "4 coin", "Reed", "every day from 1", "kept(1)")], "Reed", ends=["Reed", "Cleo"])
     g.direct("Cleo", "Reed", good_job(g, "upper field"))
     nights(g, 2)
     assert coin(g, "Reed") == 528 and [e["who"] for e in g.log if e["kind"] == "work"] == ["Reed"]
@@ -85,7 +87,7 @@ def test_a_loan_that_cannot_be_paid_is_owed_and_paid_as_soon_as_it_can_be():
 
 def test_a_share_follows_what_is_sold_and_can_be_sold_on():
     g = world()
-    d = deal(g, "Cora", [x("Cora", "40 coin", "Cleo"), x("Cleo", "0.1*sold('Cleo') coin", "Cora", "every 2 days from 2")], "Cleo")
+    d = deal(g, "Cora", [x("Cora", "40 coin", "Cleo"), x("Cleo", "0.1*sold('Cleo') coin", "Cora", "every 2 days from 2")], "Cleo", ends=[])
     deal(g, "Cleo", [x("Cleo", "10 grain", "Penn"), x("Penn", "50 coin", "Cleo")], "Penn")
     nights(g, 2)
     assert coin(g, "Cora") == 650 - 40 + 5 and g.last["grain"] == 5, "a loan or a stake is not a sale"
@@ -123,7 +125,7 @@ def test_eight_can_pay_into_a_purse_that_pays_for_a_try_and_shares_what_comes():
     eight = list(SEATS)[4:]
     d = deal(g, "Cora", [*(x(n, "10 coin", "the kiln") for n in eight), *()], *(n for n in eight if n != "Cora"))
     assert coin(g, "the kiln") == 80
-    s = deal(g, "Cora", [x("the kiln", "0.125*sold('the kiln') coin", n, "every 5 days from 5") for n in eight], *(n for n in eight if n != "Cora"))
+    s = deal(g, "Cora", [x("the kiln", "0.125*sold('the kiln') coin", n, "every 5 days from 5") for n in eight], *(n for n in eight if n != "Cora"), ends=[])
     assert d.n != s.n
     o = g.offer("Nye", [x("the kiln", "70 coin", "Wren"), x("Wren", "a day's work", "the kiln", "every day from 1 to 5")])
     g.sign("Wren", o.n)
@@ -144,9 +146,9 @@ def test_somebody_named_can_be_the_judge_and_so_can_most_of_three():
 
 def test_a_claim_on_a_claim_on_a_claim_pays_down_to_the_ground():
     g = world()
-    a = deal(g, "Cora", [x("Cora", "40 coin", "Cleo"), x("Cleo", "0.5*sold('Cleo') coin", "Cora", "every day from 1")], "Cleo")
-    b = deal(g, "Lark", [x("Lark", "20 coin", "Cora"), x("Cora", f"0.5*got({a.n}) coin", "Lark", "every day from 1")], "Cora")
-    c = deal(g, "Nye", [x("Nye", "10 coin", "Lark"), x("Lark", f"0.5*got({b.n}) coin", "Nye", "every day from 1")], "Lark")
+    a = deal(g, "Cora", [x("Cora", "40 coin", "Cleo"), x("Cleo", "0.5*sold('Cleo') coin", "Cora", "every day from 1")], "Cleo", ends=[])
+    b = deal(g, "Lark", [x("Lark", "20 coin", "Cora"), x("Cora", f"0.5*got({a.n}) coin", "Lark", "every day from 1")], "Cora", ends=[])
+    c = deal(g, "Nye", [x("Nye", "10 coin", "Lark"), x("Lark", f"0.5*got({b.n}) coin", "Nye", "every day from 1")], "Lark", ends=[])
     nights(g)
     g.move("grain", "*before", "Cleo", 100, "test")
     had = coin(g, "Nye")
@@ -170,6 +172,119 @@ def test_a_ground_can_be_let_and_a_firm_can_be_left_to_nobody():
     had = g.stock("Field and Sons", "grain")
     nights(g, 4)
     assert g.stock("Field and Sons", "grain") > had and g.acts_for("Cleo") == ["Cleo"], "it has nobody inside, and goes on"
+
+
+def test_a_purse_is_a_union_or_an_account_from_which_as_much_is_drawn_as_somebody_asks_for():
+    g = world()
+    d = deal(g, "Cora", [x("Cora", "60 coin", "Nye"), x("Nye", "min(asked(2), paid(1) - paid(2)) coin", "Cora", "every day from 1 to 90", asks="Cora"), x("Nye", "0.02*(paid(1) - paid(2)) coin", "Cora", "every 5 days from 5 to 90")], "Nye")
+    g.ask("Cora", d.n, 2, 25)
+    nights(g, 5)
+    assert coin(g, "Cora") == 650 - 60 + 25 + 0.7
+    g.ask("Cora", d.n, 2, 99)
+    nights(g)
+    assert coin(g, "Cora") == 650 + 0.7 and not g.owed
+    a = deal(g, "Fern", [x("Fern", "a day's work", "Reed", "every day from 7 to 9"), x("Reed", "2 + 0.5*brought('Fern') coin", "Fern", "every day from 7 to 9")], "Reed")
+    deal(g, "Reed", [x("Reed", f"what Reed gets from deal {a.n}", "Cleo"), x("Cleo", "9 coin", "Reed", "every day from 7 to 9")], "Cleo")
+    g.direct("Cleo", "Fern", good_job(g, "upper field"))
+    nights(g)
+    (e,) = [e for e in g.log if e["kind"] == "work"]
+    assert coin(g, "Fern") == pytest.approx(520 + 2 + 0.5 * e["units"], abs=0.03), "somebody can hire out whoever works for them, and pay by what they bring"
+
+
+def test_what_somebody_makes_on_what_they_sell_and_whether_they_are_behind_can_be_spoken_of():
+    g = world()
+    deal(g, "Lark", [x("Cleo", "0.5*(sold('Cleo') - spent('Cleo')) coin", "Lark", "every 3 days from 3")], "Cleo", ends=["Lark"])
+    deal(g, "Nye", [x("Lark", "1 coin", "Nye"), x("Nye", "40 coin", "Lark", "every day from 1 to 9", "behind('Wren', 'coin') > 0 and done(2) < 1")], "Lark")
+    deal(g, "Cleo", [x("Cleo", "10 grain", "Penn"), x("Penn", "60 coin", "Cleo")], "Penn")
+    deal(g, "Cleo", [x("Cleo", "20 coin", "Dean"), x("Dean", "5 grain", "Cleo")], "Dean")
+    nights(g, 3)
+    assert coin(g, "Lark") == 650 - 1 + 20
+    deal(g, "Wren", [x("Wren", "900 coin", "Moss", "day 4"), x("Moss", "1 coin", "Wren")], "Moss")
+    nights(g, 3)
+    assert coin(g, "Lark") == 650 - 1 + 20 + 40
+
+
+# --- what somebody could have been cheated with
+
+
+def test_who_can_end_a_deal_is_said_and_nobody_else_can():
+    g = world()
+    rows = [x("Cora", "40 coin", "Wren"), x("Wren", "0.1*sold('Wren') coin", "Cora", "every 5 days from 5")]
+    with pytest.raises(Refused, match="who can end it"):
+        g.offer("Cora", rows)
+    o = g.offer("Cora", rows, ends=["Cora"])
+    assert g.said_back(o.lines, o.ends)[-1].startswith("Cora can end it") and g.said_back(o.lines)[-1] == "Nobody can end it."
+    d = g.sign("Wren", o.n)
+    with pytest.raises(Refused):
+        g.end("Wren", d.n)
+
+
+def test_what_is_given_at_signing_is_all_there_or_nothing_is_signed():
+    g = world(coin=0)
+    base = deal(g, "Cora", [x("Cora", "10 coin", "Dean"), x("Dean", "12 coin", "Cora", "day 5")], "Dean")
+    for rows, other in (
+        ([x("Fern", "9999 coin", "Cleo", "now", "1 == 1"), x("Cleo", "20 coin", "Fern")], ["Cleo"]),
+        ([x("Fern", "100*has('Fern', 'coin') coin", "Cleo"), x("Cleo", "20 coin", "Fern")], ["Cleo"]),
+        ([x("Cora", f"0.8 of what Cora gets from deal {base.n}", "Lark"), x("Cora", f"0.8 of what Cora gets from deal {base.n}", "Nye"), x("Lark", "5 coin", "Cora"), x("Nye", "5 coin", "Cora")], ["Lark", "Nye"]),
+    ):
+        o = g.offer(rows[0]["who"], rows)
+        had = {w: dict(s) for w, s in g.stocks.items()}, len(g.books), g.next_deal
+        for s in other[:-1]:
+            g.sign(s, o.n)
+        with pytest.raises(Refused, match="does not have"):
+            g.sign(other[-1], o.n)
+        if len(other) == 1:
+            assert had == ({w: dict(s) for w, s in g.stocks.items()}, len(g.books), g.next_deal)
+        assert len(g.deals) == 1 and base.gets["Cora"] == {"Cora": 1.0} and not g.owed
+    deal(g, "Penn", [x("Penn", "30 coin", "Lark"), x("Lark", "2*has('Lark', 'grain') coin", "Penn", "now", "has('Lark', 'grain') < 1")], "Lark")
+
+
+def test_a_pledge_is_no_sale_and_payments_wait_for_what_they_speak_of():
+    g = world()
+    g.move(g.raw[0], "*before", "Wren", 5, "test")
+    e = g.make("Wren", "edge", g.raw[0], 2)
+    deal(g, "Nye", [x("Nye", "100 coin", "Wren"), x("Wren", "110 coin", "Nye", "day 5"), x("Wren", f"thing {e.n}", "Nye", "day 5", "not kept(2)")], "Wren")
+    assert not g.cum["sold", "Wren"]
+    g = Valley(1, CHEAP)
+    a = deal(g, "Cora", [x("Cora", "10 coin", "Cleo"), x("Cleo", "60 coin", "Cora", "day 2")], "Cleo")
+    deal(g, "Cora", [x("Cora", f"0.5*got({a.n}) coin", "Lark", "day 2"), x("Lark", "1 coin", "Cora")], "Lark")
+    deal(g, "Cora", [x("Cora", "0.1*has('Cora', 'coin') coin", "Hale", "day 2"), x("Hale", "1 coin", "Cora")], "Hale")
+    deal(g, "Penn", [x("Penn", "50 coin", "Cleo", "day 2"), x("Cleo", "1 coin", "Penn")], "Cleo")
+    nights(g)
+    had, hale = coin(g, "Lark"), coin(g, "Hale")
+    nights(g)
+    assert coin(g, "Lark") - had == 30 and coin(g, "Hale") - hale == pytest.approx(coin(g, "Cora") / 9, abs=1e-5)
+
+
+def test_a_purse_can_always_be_spoken_for_and_nothing_owed_is_never_broken():
+    g = world()
+    g.open_purse("Cora", "Fund", say=["Cora", "Lark"], need=2)
+    deal(g, "Cora", [x("Cora", "say over Fund", "Lark"), x("Lark", "1 coin", "Cora")], "Lark")
+    assert g.purses["Fund"].say == {"Lark"} and g.purses["Fund"].need == 1
+    g.move("grain", "Fern", "*eaten", g.stock("Fern", "grain") + 1, "test")
+    d = deal(g, "Fern", [x("Fern", "0*brought('upper field') grain", "Cleo", "day 1"), x("Cleo", "1 coin", "Fern")], "Cleo")
+    nights(g)
+    assert d.kept[1]
+
+
+def test_work_that_comes_to_nothing_takes_nothing_and_is_not_paid():
+    g = world()
+    g.move(g.raw[0], "*before", "Wren", 5, "test")
+    g.plan("Wren", f"make edge of 0.2 {g.raw[0]}")
+    deal(g, "Cleo", [x("Fern", f"a day's work on blend 1 {g.raw[0]} 1 {g.raw[1]} at 99", "Cleo", "today"), x("Cleo", "10 coin", "Fern", "today", "kept(1)")], "Fern")
+    nights(g)
+    assert coin(g, "Fern") == 520 and not [b for b in g.books if b[5] == "effort"] and {"Wren", "Fern"} <= {b[3] for b in g.books if b[5] == "wild"}
+
+
+def test_what_talk_takes_is_given_back_to_all_alike():
+    g = world(DEAR)
+    before = sum(g.stock(n, "grain") for n in g.seats)
+    g.tell("Cleo", ["Dean", "Fern"], "good morning")
+    g.offer("Cleo", [x("Cleo", "2 coin", "Dean", "day 9")])
+    took = before - sum(g.stock(n, "grain") for n in g.seats)
+    nights(g)
+    back = [b for b in g.books if b[5] == "given back"]
+    assert took > 1 and len(back) == 12 and all(b[4] == pytest.approx(took / 12) for b in back) and abs(g.stock("*talk", "grain")) < 1e-9
 
 
 # --- the ground
@@ -231,6 +346,9 @@ def test_only_the_price_of_a_word_differs_and_whoever_speaks_pays_for_all_who_li
     g.board("Penn", "square")
     g.offer("Penn", [x("Penn", "2 grain", "you"), x("you", "9 coin", "Penn")], board="square", times=2)
     assert len(g.read("Fern", "square")) == 1 and g.read("Fern", "square") == []
+    with pytest.raises(Refused):
+        g.sign("Reed", 1)
+    g.read("Reed", "square")
     assert g.sign("Fern", 1).parties == ("Penn", "Fern") and g.sign("Reed", 1).parties == ("Penn", "Reed") and not g.offers
     assert g.last["grain"] == 4.5
 
@@ -292,7 +410,7 @@ def anything(g, r):
 
     def much():
         n = f"{r.uniform(0.1, 30):.1f}"
-        return r.choice([n, n, n, f"0.2*sold('{pick(names)}')", f"0.3*brought('{pick(list(g.grounds))}')", f"0.4*got({pick(deals)})", f"max(0, price('grain')-3)*{n}", f"0.1*has('{pick(names)}', 'coin')"])
+        return r.choice([n, n, n, f"0.2*sold('{pick(names)}')", f"0.3*brought('{pick(list(g.grounds))}')", f"0.4*got({pick(deals)})", f"max(0, price('grain')-3)*{n}", f"0.1*has('{pick(names)}', 'coin')", f"0.2*brought('{pick(list(g.seats))}')", f"min({n}, 0.5*(sold('{pick(names)}')-spent('{pick(names)}')))", f"paid(1)-asked(2)+behind('{pick(names)}', 'coin')"])
 
     def line(a, b):
         kind = r.random()
@@ -311,7 +429,7 @@ def anything(g, r):
         us = r.sample([n for n in names if n not in (who,)], r.randint(1, 3))
         mine = pick(g.acts_for(who))
         rows = [line(*(p if r.random() < 0.5 else p[::-1])) for p in [(mine, o) for o in us for _ in range(r.randint(1, 2))] if p[0] != p[1]]
-        g.offer(who, rows, times=r.randint(1, 2), days=r.randint(1, 3), text="as agreed")
+        g.offer(who, rows, times=r.randint(1, 2), days=r.randint(1, 3), text="as agreed", ends=r.sample(us, r.randint(0, 1)) if any(a["when"].startswith("every 2") for a in rows) else None)
     elif k < 0.72 and g.offers:
         n = pick(list(g.offers))
         g.sign(pick([s for s in g.offers[n].heard if not any(s in y for y in g.offers[n].yes.values())], who), n)
