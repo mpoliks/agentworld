@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The valley of Corvo</title>
+<meta name="claude:search" content="A strategy-game replay, in the manner of a recorded 4X game, of an open economy of twelve households in one valley, seen from the side. The pit, the fields and the homes lie at the bottom. Above them every deal that still holds hangs as a plate, one storey higher for each promise it rests on. Press play to watch work, trades and talk, and open any turn to read what the agent thought and wrote.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&family=Spectral:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1a1c;--pan:#12292b;--pan2:#1b3d3e;--line:#355e5c;--ink:#f1f3e4;--dim:#a9c0b6;--hot:#ff8f6b;--grain:#f2c94c;--coin:#8fe3e0;--stuff:#c79bff;--paper:#ff9ec2;--work:#ffb067}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Saira,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,button,.num{font-family:"Saira Condensed",Saira,sans-serif}
+button{background:var(--pan2);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:3px 12px;font-size:17px;font-weight:600;cursor:pointer}
+button:hover{background:#28545366}button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#0b1a1c}
+:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+#app{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr) 384px;grid-template-areas:"top top""sum sum""map side""com side""ctl ctl"}
+#top{grid-area:top;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--pan);border-bottom:2px solid var(--line)}
+h1{font-size:27px;line-height:1;margin:0;font-weight:700}
+.rs{display:flex;gap:4px;flex-wrap:wrap}
+#day{margin-left:auto;font-size:22px;font-weight:700;text-align:right;line-height:1.1}#day small{display:block;font:500 14px/1.2 Saira,sans-serif;color:var(--dim)}
+#sum{grid-area:sum;display:grid;grid-template-columns:repeat(5,1fr);background:#0f2224;border-bottom:2px solid var(--line)}
+#sum div{padding:5px 14px 6px;border-right:1px solid var(--line);font-size:14px;line-height:1.3;color:var(--dim)}#sum b{display:block;font:700 23px/1.1 "Saira Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#stage{grid-area:map;position:relative;overflow:hidden;background:#24393f}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas.hit{cursor:pointer}
+#ban{position:absolute;left:50%;top:26%;transform:translateX(-50%);background:#0b1a1cf0;border:2px solid var(--hot);padding:14px 26px;text-align:center;font:700 32px/1.1 "Saira Condensed",sans-serif;pointer-events:none;width:max-content;max-width:86%}
+#ban small{display:block;font:500 16px/1.4 Saira,sans-serif;color:var(--dim);margin-top:4px}
+#com{grid-area:com;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:12px 16px;background:var(--pan);border-top:2px solid var(--line);height:178px}
+#com svg,.head svg{width:104px;height:124px;display:block;border:1px solid var(--line)}
+#say{overflow-y:auto;height:154px;padding-right:6px}
+#say p{margin:0 0 5px;font:500 18px/1.36 Spectral,Georgia,serif}#say p.pv{font-style:italic;color:#ffdccb}
+#say small{display:block;font-size:14px;color:var(--dim)}#say small b{color:var(--ink);font-weight:600}
+#side{grid-area:side;display:flex;flex-direction:column;background:var(--pan);border-left:2px solid var(--line)}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--line)}#tabs button{padding:3px 2px;border:0;border-right:1px solid var(--line)}
+#body{overflow-y:auto;flex:1;padding:12px 14px 20px}
+#body h2{font-size:23px;line-height:1.1;margin:0 0 8px}#body h3{font-size:18px;margin:16px 0 4px;color:var(--dim)}#body p{margin:0 0 10px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #27484a;padding:6px 2px;font:14.5px/1.4 Saira,sans-serif;min-height:0;color:var(--ink)}
+button.row:hover{background:var(--pan2)}.row i,.d{font-style:normal;color:var(--dim)}.row b{font-weight:600}.row em{font:italic 500 16px/1.4 Spectral,serif;color:#fff}.row.now{background:#1b3d3e;box-shadow:inset 0 0 0 1px var(--hot)}
+.no{color:#ffab96}
+.k{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.head{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px}
+.st{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:14.5px;margin:0}.st dt{color:var(--dim)}.st dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#ctl{grid-area:ctl;background:var(--pan);border-top:2px solid var(--line);padding:8px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+#ctl>div{display:flex;gap:4px}#play{background:var(--hot);color:#2a0d04;border-color:var(--hot);min-width:80px}
+#line{display:block;width:100%;height:54px;cursor:pointer;touch-action:pan-y}
+svg text{font:13px Saira,sans-serif;fill:var(--dim)}
+.ch{display:block;width:100%;height:104px;margin-bottom:12px}
+dialog{background:var(--pan);color:var(--ink);border:2px solid var(--hot);width:min(860px,94vw);max-height:88vh;padding:0}dialog::backdrop{background:#051012c4}
+dialog header{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--pan)}dialog h2{margin:0;font-size:24px;flex:1}
+#dt{padding:12px 16px 24px}#dt h3{font-size:19px;margin:16px 0 4px;color:var(--hot)}#dt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.5 Spectral,Georgia,serif;margin:0}
+#load{position:absolute;inset:0;display:grid;place-content:center;font:600 22px "Saira Condensed",sans-serif;background:#24393f}
+@media(max-width:1000px){
+#app{grid-template:auto auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top""sum""map""com""ctl""tabs"}
+#top{gap:5px 10px;padding:6px 10px}h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#day{font-size:19px}
+.rs button{min-height:36px;font-size:15px;padding:2px 9px;white-space:nowrap}
+#com{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:8px 10px;height:clamp(104px,22vh,170px)}#com svg{width:52px;height:62px}#say{height:100%}#say p{font-size:16px;margin-bottom:3px}#say small{font-size:13px}
+#ctl{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:4px 10px 6px}#line{grid-column:1/-1;order:-1}#ctl button{padding:2px 9px;font-size:16px;min-height:38px}#play{min-width:62px}#speeds{justify-content:flex-end}
+#side{display:contents}#tabs{grid-area:tabs;background:var(--pan);border:0;border-top:2px solid var(--line)}
+#body{display:none;grid-column:1;grid-row:3/5;z-index:4;background:var(--pan);border-top:2px solid var(--line)}.sheet #body{display:block}
+#ban{font-size:24px;padding:10px 14px}
+}
+@media(max-width:640px){#sum{grid-template-columns:repeat(5,auto)}#sum div{padding:3px 7px 4px;font-size:13px;line-height:1.15}#sum b{font-size:18px}}
+@media(max-height:520px) and (min-width:641px){#com{display:none}}
+</style></head><body>
+<div id="app">
+<div id="top"><h1>The valley of Corvo</h1><div id="who" class="rs" role="group" aria-label="Which model plays"></div><div id="runs" class="rs" role="group" aria-label="What a word costs"></div><div id="day" class="num" aria-live="off"></div></div>
+<div id="sum"></div>
+<div id="stage"><canvas id="map" role="img" aria-label="The valley from the side. Homes stand on the ground, and deals that still hold hang above them, a storey higher for each promise they rest on."></canvas><div id="ban" hidden></div><div id="load">Loading the valley…</div></div>
+<div id="com"><div id="face"></div><div id="say"></div></div>
+<div id="side"><div id="tabs" role="tablist"></div><div id="body"></div></div>
+<div id="ctl"><div><button id="play">Play</button><button id="prev" aria-label="One turn back">‹</button><button id="next" aria-label="One turn on">›</button></div>
+<svg id="line" role="slider" tabindex="0" aria-label="Day"></svg><div id="speeds" role="group" aria-label="Speed"></div></div>
+</div>
+<dialog id="dlg"><header><h2 id="dh"></h2><button id="dx">Close</button></header><div id="dt"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NAMES={intellect4:'INTELLECT-4',mistral5flash:'Mistral 5 Flash'},WORDS={dear:'Dear words',cheap:'Cheap words','cheap-and-flat':'Cheap, one storey'};
+const SPEED={Read:8,Watch:2.2,Fast:.55,Rush:.12},TABS=['Day','Paper','Home','Charts','Guide'];
+const COL={grain:'#f2c94c',coin:'#8fe3e0',stuff:'#c79bff',paper:'#ff9ec2',work:'#ffb067'};
+const KIND={work:'#ffb067',"a day's work":'#d98d4a',loan:'#8fe3e0','ground or thing':'#b9d66b','if or when asked':'#ff9ec2',promise:'#7fb6ff',swap:'#a9c0b6','paper on paper':'#fff2a8'};
+const TRADE={Wren:'runs the workshop',Moss:'runs the pit',Hale:'has hands to hire',Iris:'has hands to hire',Fern:'has hands to hire',Reed:'has hands to hire',Cora:'owns the lower field and has coin',Lark:'has coin put by',Nye:'holds what others leave with Nye',Penn:'buys and sells',Dean:'runs the lower field',Cleo:'runs the upper field'};
+const COAT={Wren:'#6f8fd0',Moss:'#8d7bc4',Hale:'#cf8b4a',Iris:'#d6a24d',Fern:'#c2783f',Reed:'#dd9a5e',Cora:'#c95f7d',Lark:'#d67a8f',Nye:'#4fa7a0',Penn:'#6cc0a8',Dean:'#a8b84a',Cleo:'#7ea43c'};
+const X0={Wren:120,Moss:290,Hale:440,Iris:552,Reed:664,Fern:776,Cora:894,Lark:1006,Nye:1118,Penn:1230,Dean:1356,Cleo:1590};
+const GR={workshop:[120,0],pit:[290,120],'lower field':[1440,0],'upper field':[1690,0]};
+const LX=1800,LY=1010,FL=[0,560,400,250,120],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const data={};let mo='',arm='',D=null,di=0,beat=0,playing=false,speed='Watch',tab='Day',sel='Cleo',pick=0,follow=true,last=0,lastKey='',script=[],files=[];
+
+/* ---------- words ---------- */
+const nf=(x,k=1)=>{x=+x||0;return Math.abs(x)>=100?Math.round(x).toLocaleString('en'):(+x.toFixed(k)).toString()};
+const stuffOf=w=>w=='grain'||w=='coin'?w:'stuff',hash=s=>[...String(s)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const list=a=>[].concat(a||[]).map(esc).join(', ');
+function tell(e){const w=`<b>${esc(e.by)}</b>`;switch(e.kind){
+ case'offer':return `${w} offers ${e.board?'on the board '+esc(e.board):e.to?'to '+(e.to.length>9?'all':list(e.to)):''}: ${esc((e.lines||[]).join(' '))}${e.text?` <em>“${esc(e.text)}”</em>`:''}`;
+ case'deal':return `<b>${esc(e.signed)}</b> signs, and deal ${e.n} holds: ${esc((e.lines||[]).join(' '))}`;
+ case'said':return `${w} to ${(e.to||[]).length>9?'all':list(e.to)}: <em>“${esc(e.text)}”</em>`;
+ case'written':return `${w} on the board ${esc(e.board)}: <em>“${esc(e.text)}”</em>`;
+ case'board':return `${w} puts up the board ${esc(e.name)}`;
+ case'purse':return `${w} opens the purse ${esc(e.name)}. The say is with ${list(e.say)}`;
+ case'let go':return `${w} gives up the say over ${esc(e.name)}`;
+ case'directed':return `${w} tells <b>${esc(e.who)}</b> what to do: ${esc(e.task||'nothing')}`;
+ case'withdrawn':return `${w} takes back offer ${e.n}`;
+ case'ended':return `${w} ends deal ${e.n}`;
+ case'asked':return `${w} asks for line ${e.line} of deal ${e.deal}${e.much>1?': '+nf(e.much):''}`;
+ case'judged':return `${w} says yes to line ${e.line} of deal ${e.deal}`;
+ case'given':return `<b>${esc(e.who)}</b> gives ${esc(e.to)} ${esc(e.what)}`;
+ case'made':return `<b>${esc(e.who)}</b> makes ${/^[aeiou]/i.test(e.shape)?'an':'a'} ${esc(e.shape)} of ${nf(e.size)} ${esc(e.stuff)}`;
+ case'added':return `<b>${esc(e.who)}</b> adds to the ${esc(e.shape)}, now ${nf(e.size)} ${esc(e.stuff)}`;
+ case'blend':return `<b>${esc(e.who)}</b> blends ${esc(Object.entries(e.of||{}).map(([s,x])=>nf(x)+'% '+s).join(' with '))} at ${nf(e.heat)} and gets ${esc(e.out)}`;
+ case'broken':return `<span class="no">Not kept, deal ${e.deal}, line ${e.line}: <b>${esc(e.who)}</b> to ${esc(e.to)}</span>`;
+ default:return''}}
+const slip=c=>/refused:|could not be read/.test(c);
+const quiet=c=>/^(note|read|work: planned for today: nothing)/.test(c);
+
+/* ---------- a day as a list of moments ---------- */
+const day=()=>D.days[di],people=d=>d.day<D.first;
+function build(){const d=day(),S=[],T=d.turns.length,put=(at,len,o)=>S.push({at,len,...o});
+ d.turns.forEach((t,i)=>{put(i,1,{turn:i});
+  t.mv.forEach((m,k)=>put(i+.25+Math.min(.3,k*.08),.45,{go:m}));
+  t.ev.forEach((e,k)=>{const to=[].concat(e.to||e.who||e.say||[]).filter(n=>n!=e.by&&X0[n]);if(to.length&&X0[e.by]&&e.kind!='deal'&&e.kind!='given')put(i+.1+Math.min(.35,k*.09),.5,{say:[e.by,to],e})})});
+ const n=people(d)?.3:T;d.dusk=n;d.len=n+(people(d)?2:2.6);const w=people(d)?.9:1.2;
+ d.work.forEach((x,i)=>put(n+i*.02,w,{job:x}));
+ d.mv.slice(0,70).forEach((m,i,a)=>put(n+w+i/a.length*.45,.42,{go:m}));script=S}
+const stockNow=(n,k)=>{const d=day(),p=D.days[di-1],end=d.have[n]?.[k]||0;if(!p)return end;let x=p.have[n]?.[k]||0;
+ for(const s of script)if(s.go&&s.at<d.dusk&&beat>=s.at+s.len*.6&&s.go[2]==k)x+=(s.go[1]==n?s.go[3]:0)-(s.go[0]==n?s.go[3]:0);
+ const q=Math.max(0,Math.min(1,(beat-d.dusk-.6)/1.2));return Math.max(0,x*(1-q)+end*q)};
+const alive=()=>{const d=day(),p=D.days[di-1];if(beat>=d.dusk+.9)return d.on;const s=new Set(p?p.on:[]);
+ d.turns.forEach((t,i)=>{if(beat>=i+.5)for(const e of t.ev)if(e.kind=='deal'&&D.deals[e.n]?.up)s.add(e.n)});return[...s]};
+
+/* ---------- the ground, painted once ---------- */
+const GY=x=>{const h=t=>1/(1+Math.exp(-t));return 742-96*h((x-1500)/38)-26*h((90-x)/40)+7*Math.sin(x/83)+4*Math.sin(x/31)};
+let land=null;const LS=1.5,M=420;
+function paint(){land=document.createElement('canvas');land.width=(LX+2*M)*LS;land.height=(LY+M)*LS;const c=land.getContext('2d');c.scale(LS,LS);c.translate(M,0);
+ const R=(()=>{let s=9;return()=>(s=s*16807%2147483647)/2147483647})();
+ const ridge=(y,a,k,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(-M,LY+M);for(let x=-M;x<=LX+M;x+=12)c.lineTo(x,y-a*(Math.sin(x*k)+.6*Math.sin(x*k*2.3+1)+.25*Math.sin(x*k*6.1)));c.lineTo(LX+M,LY+M);c.fill()};
+ ridge(655,46,.0052,'#6b4a4a88');ridge(700,30,.0081,'#5a3a3cbb');
+ const layer=(off,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(-M,LY+M);for(let x=-M;x<=LX+M;x+=8)c.lineTo(x,GY(x)+off+(off?5*Math.sin(x/47+off):0));c.lineTo(LX+M,LY+M);c.fill()};
+ [[0,'#7d8a45'],[7,'#8a5a36'],[34,'#74452d'],[86,'#5c3528'],[142,'#472a25'],[204,'#331f20']].forEach(a=>layer(...a));
+ for(let i=0;i<560;i++){const x=R()*(LX+2*M)-M,y=GY(x)+22+R()*250;c.fillStyle=['#ffffff12','#00000026','#d9a06626'][i%3];c.beginPath();c.ellipse(x,y,2+R()*9,1.5+R()*4,R()*3,0,7);c.fill()}
+ // the pit
+ const px=290,py=GY(px);c.fillStyle='#1c1214';c.fillRect(px+34,py-2,24,196);for(const[y,a,b]of[[60,-70,58],[120,34,150],[186,-90,58]]){c.beginPath();c.roundRect(px+a,py+y,b-a,28,8);c.fill()}
+ c.strokeStyle='#a9794b';c.lineWidth=3;for(let y=0;y<190;y+=24){c.beginPath();c.moveTo(px+34,py+y);c.lineTo(px+58,py+y);c.stroke()}
+ [[-50,82,'#c79bff'],[-20,76,'#8fe3e0'],[120,142,'#ffb067'],[138,136,'#c79bff'],[-70,208,'#f2c94c'],[-30,204,'#c79bff']].forEach(([x,y,k])=>{c.fillStyle=k;c.beginPath();c.moveTo(px+x,py+y-7);c.lineTo(px+x+7,py+y);c.lineTo(px+x,py+y+7);c.lineTo(px+x-7,py+y);c.fill()});
+ c.strokeStyle='#d9b48a';c.lineWidth=5;c.beginPath();c.moveTo(px+22,py);c.lineTo(px+46,py-58);c.lineTo(px+70,py);c.moveTo(px+30,py-22);c.lineTo(px+62,py-22);c.stroke();
+ // the workshop
+ const wx=38,wy=GY(38);c.fillStyle='#39505c';c.fillRect(-30,wy-52,114,56);c.fillStyle='#4d6977';c.beginPath();c.moveTo(-36,wy-52);c.lineTo(-10,wy-74);c.lineTo(-10,wy-52);c.lineTo(20,wy-74);c.lineTo(20,wy-52);c.lineTo(50,wy-74);c.lineTo(50,wy-52);c.lineTo(90,wy-52);c.fill();c.fillStyle='#2a3a43';c.fillRect(60,wy-108,15,58);c.fillStyle='#ffb067';c.fillRect(14,wy-34,20,18);c.fillRect(44,wy-34,20,18)}
+
+/* ---------- figures ---------- */
+const cv=$('map'),g=cv.getContext('2d');let W=0,H=0,dpr=1,cam={x:LX/2,y:LY/2,z:1},hits=[],plates={};
+const base=()=>Math.min(W/LX,H/LY),big=()=>Math.max(base(),Math.min(H/LY,.62)),box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const label=(t,x,y,p,c,al='center',w=600)=>{const q=Math.max(p,13/cam.z);g.font=`${w} ${q}px "Saira Condensed",sans-serif`;g.textAlign=al;g.fillStyle=c;g.fillText(t,x,y);return g.measureText(t).width};
+function home(n,night,acts){const x=X0[n],y=GY(x)+3,c=COAT[n],d=day(),E=d.eaten[n]||0,need=d.needs[n]||2,hungry=E<need*.75,th=(d.things[n]||[]),in_=th.filter(t=>t[3]).length;
+ if(acts||n==sel&&tab=='Home'){g.fillStyle=acts?'#fff6d833':'#ffffff1a';g.beginPath();g.moveTo(x-58,y);g.lineTo(x-22,y-250);g.lineTo(x+22,y-250);g.lineTo(x+58,y);g.fill()}
+ box(x-32,y-34,64,36,4,c);box(x+8,y-34,24,36,4,'#0002');g.fillStyle='#e7dcc4';g.beginPath();g.moveTo(x-38,y-32);g.quadraticCurveTo(x,y-74-in_*7,x+38,y-32);g.fill();g.fillStyle='#00000024';g.beginPath();g.moveTo(x+2,y-52-in_*3.5);g.quadraticCurveTo(x+26,y-48,x+38,y-32);g.lineTo(x+6,y-32);g.fill();
+ box(x-7,y-22,14,24,3,'#2a1c1a');const lit=hungry?'#7a4a40':night?'#ffe59a':'#bfe8ea';box(x-25,y-24,11,10,2,lit);box(x+14,y-24,11,10,2,lit);
+ const gr=stockNow(n,'grain'),co=stockNow(n,'coin'),bar=(v,m)=>Math.min(96,Math.sqrt(Math.max(0,v))*m);
+ const hg=bar(gr,7),hc=bar(co,4);box(x-50,y-hg,9,hg,2,COL.grain);box(x+41,y-hc,9,hc,2,COL.coin);
+ const st=Object.entries(d.have[n]||{}).filter(([k])=>k!='grain'&&k!='coin').reduce((a,[,v])=>a+v,0),hs=bar(st,6);if(hs>1)box(x+52,y-hs,7,hs,2,COL.stuff);
+ th.filter(t=>['engine','core','edge','cart','vessel'].includes(t[0])).slice(0,4).forEach((t,i)=>{const r=t[0]=='engine'?7+Math.sqrt(t[2]):7,ex=x-44+i*26,ey=y+16;g.save();g.translate(ex,ey);g.rotate(t[0]=='engine'&&!calm?performance.now()/900:0);g.fillStyle=t[0]=='engine'?'#e9d9ff':'#c79bff';for(let k=0;k<6;k++){g.rotate(Math.PI/3);g.fillRect(-2.6,-r-3,5.2,6)}g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#4a3566';g.beginPath();g.arc(0,0,r*.4,0,7);g.fill();g.restore()});
+ label(n,x,y-(82+in_*7),19,acts?'#fff':'#f1f3e4','center',700);if(hungry)label('hungry',x,y-(84+in_*7+Math.max(19,14/cam.z)),14,'#ffab96');hits.push([x-55,y-100,110,125,()=>{sel=n;show('Home')}])}
+function man(x,y,c,load){g.fillStyle=c;g.beginPath();g.arc(x,y-21,5,0,7);g.fill();g.beginPath();g.roundRect(x-5,y-16,10,15,4);g.fill();if(load){g.fillStyle=load;g.beginPath();g.roundRect(x+3,y-20,11,10,2);g.fill()}}
+function farm(k,x0,x1,d){const night=0,q=d.work.filter(w=>w[2].startsWith(k)).reduce((a,w)=>a+w[4],0);for(let x=x0;x<x1;x+=13){const y=GY(x)+3,h=10+9*Math.abs(Math.sin(x*1.7+di*.3))+Math.min(12,q*.4);g.strokeStyle='#e3bd4a';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x+2,y-h);g.stroke();g.fillStyle='#f6d873';g.beginPath();g.ellipse(x+2,y-h,3,5,0,0,7);g.fill()}}
+const plateAt=n=>plates[n]||null;
+function layPlates(ids){const by={};plates={};for(const n of ids){const e=D.deals[n];if(e?.up)(by[e.up]=by[e.up]||[]).push(n)}
+ for(const u in by){const rows=[];const pw=Math.max(27,17/cam.z),ph=Math.max(23,17/cam.z);const L=by[u].map(n=>[n,D.deals[n].who.filter(w=>X0[w]).reduce((a,w,i,A)=>a+X0[w]/A.length,0)||LX/2]).sort((a,b)=>a[1]-b[1]);
+  for(const[n,x]of L){let r=0;while(rows[r]!==undefined&&rows[r]>x-2.3*pw&&r<4)r++;const px=rows[r]!==undefined?Math.max(x,rows[r]+2.3*pw):x;rows[r]=px;plates[n]=[Math.min(LX-40,px),FL[u]-ph*.6-r*ph]}}}
+function plate(n,hot){const[x,y]=plates[n],d=D.deals[n],c=KIND[d.kind]||'#ccc',pw=Math.max(27,17/cam.z),ph=Math.max(9,7.2/cam.z);g.lineWidth=hot?2.4:1.2;g.strokeStyle=c+(hot?'ee':'7a');
+ const under=d.on.filter(m=>plates[m]);for(const m of under){const p=plates[m];g.beginPath();g.moveTo(x,y+8);g.quadraticCurveTo(x,(y+p[1])/2,p[0],p[1]-8);g.stroke()}
+ if(d.up==1||hot)for(const w of d.who)if(X0[w]){const hx=X0[w],hy=GY(hx)-58;g.beginPath();g.moveTo(x,y+8);g.bezierCurveTo(x,y+70,hx,hy-90,hx,hy);g.stroke()}
+ box(x-pw,y-ph,2*pw,2*ph,4,c);if(hot){g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}label(n,x,y+ph*.55,14,'#1a1416','center',700);hits.push([x-pw,y-ph-3,2*pw,2*ph+6,()=>{pick=n;show('Paper')}])}
+const top_=n=>X0[n]?[X0[n],GY(X0[n])-60]:null;
+function where(n){if(X0[n])return top_(n);const p=Object.keys(D.deals).find(k=>plates[k]&&D.deals[k].who.includes(n));return p?plates[p]:[LX/2,470]}
+function draw(){if(!D||!land)return;const d=day(),T=d.dusk,q=beat<T?beat/Math.max(1,T):1,night=Math.max(0,Math.min(1,(beat-T+.2)/.9))*(1-Math.max(0,Math.min(1,(beat-d.len+.35)/.35)));
+ hits=[];g.setTransform(dpr,0,0,dpr,0,0);const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')';
+ const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,mix([26,62,72],[9,17,30],night));sky.addColorStop(.55,mix([92,118,112],[28,38,58],night));sky.addColorStop(.78,mix([236,168,120],[86,58,74],night));g.fillStyle=sky;g.fillRect(0,0,W,H);
+ g.setTransform(dpr*cam.z,0,0,dpr*cam.z,dpr*(W/2-cam.x*cam.z),dpr*(H/2-cam.y*cam.z));
+ const sx=140+1500*q;g.fillStyle=night>.5?'#dfe7f5':'#ffd9a0';g.globalAlpha=.9;g.beginPath();g.arc(night>.5?1480:sx,night>.5?80:210-120*Math.sin(Math.PI*q),night>.5?22:34,0,7);g.fill();g.globalAlpha=1;
+ if(night>.2)for(let i=0;i<70;i++){g.fillStyle=`rgba(255,255,255,${night*.7*((i*37%10)/10)})`;g.fillRect(i*263%LX,i*97%430,2,2)}
+ const ids=alive(),up=ids.filter(n=>D.deals[n]?.up),cnt=[0,0,0,0,0];up.forEach(n=>cnt[D.deals[n].up]++);
+ ['','Promises','Paper that rests on promises','Paper that rests on that','And higher still'].forEach((t,u)=>{if(!u)return;const y=FL[u],on=cnt[u];g.fillStyle=on?'#ffffff30':'#ffffff12';g.beginPath();g.moveTo(26,y);g.lineTo(LX-26,y);g.lineTo(LX-60,y+11);g.lineTo(60,y+11);g.fill();g.fillStyle=on?'#ffffff66':'#ffffff26';g.fillRect(26,y-1.5,LX-52,2.5);label(`${t}${on?': '+on:''}`,64,y+30,18,on?'#fff':'#ffffff99','left')});
+ g.drawImage(land,-M,0,LX+2*M,LY+M);farm('upper',1636,1790,d);farm('lower',1396,1500,d);
+ label('Pit',224,GY(224)+38,16,'#ffffffb0');label('Workshop',46,GY(46)+24,16,'#ffffffb0');label('Lower field',1448,GY(1448)+28,16,'#ffffffb0');label('Upper field',1706,GY(1706)+28,16,'#ffffffb0');
+ layPlates(up);const cur=beat<T?d.turns[Math.floor(beat)]:null,hot=new Set();if(cur)for(const e of cur.ev)if(plates[e.n]&&e.kind=='deal')hot.add(e.n);for(const s of script)if(s.go&&beat>=s.at&&beat<=s.at+s.len&&plates[s.go[4]])hot.add(s.go[4]);if(tab=='Paper'&&pick)hot.add(pick);
+ for(const n in plates)if(!hot.has(+n))plate(+n,false);
+ {const G=g.createLinearGradient(0,470,0,700);G.addColorStop(0,'rgba(8,14,30,0)');G.addColorStop(1,`rgba(8,14,30,${night*.36})`);g.fillStyle=G;g.fillRect(-M,470,LX+2*M,LY+M)};
+ for(const n of D.seats)home(n,night>.4,cur?.who==n);for(const n of hot)if(plates[n])plate(n,true);
+ // people at work, what is handed over, and what is said
+ for(const s of script){const k=(beat-s.at)/s.len;if(k<0||k>1)continue;
+  if(s.job){const[w,whose,job,what]=s.job,G=GR[job.replace(/ \d+$/,'').replace('upper','upper field').replace('lower','lower field')]||GR.workshop;if(!X0[w])continue;const a=X0[w],z=G[0]+(hash(w)%70)-30,back=X0[whose]||a,t=k<.4?k/.4:k<.6?1:1-(k-.6)/.4,x=k<.6?a+(z-a)*t:back+(z-back)*t;let y=GY(x)+3;if(G[1]&&k>.36&&k<.64)y+=92;man(x,y,COAT[w],k>.55?COL[stuffOf(what)]:'')}
+  if(s.go){const[a,b,w,x,n]=s.go,A=where(a),B=where(b),e=k*k*(3-2*k),h=70+Math.abs(B[0]-A[0])*.16,X=A[0]+(B[0]-A[0])*e,Y=A[1]+(B[1]-A[1])*e-h*4*e*(1-e),c=COL[stuffOf(w)];g.strokeStyle=c+'77';g.lineWidth=2;g.beginPath();g.moveTo(...A);g.quadraticCurveTo((A[0]+B[0])/2,(A[1]+B[1])/2-h*2,...B);g.stroke();box(X-11,Y-11,22,22,4,c);if(speed!='Rush')label(`${nf(x)} ${w}`,X,Y-17,16,'#fff')}
+  if(s.say){const A=top_(s.say[0]);g.setLineDash([3,9]);g.lineDashOffset=-beat*60;g.lineCap='round';g.strokeStyle=s.e.kind=='said'||s.e.kind=='written'?'#ffffffcc':'#ff9ec2aa';g.lineWidth=3;for(const b of s.say[1]){const B=top_(b);g.beginPath();g.moveTo(...A);g.quadraticCurveTo((A[0]+B[0])/2,Math.min(A[1],B[1])-30-Math.abs(B[0]-A[0])*.2,...B);g.stroke()}g.setLineDash([]);
+   if(speed!='Rush'&&s.e.text&&s.e.kind=='said'){const t='“'+(s.e.text.length>64?s.e.text.slice(0,62)+'…':s.e.text)+'”',p=Math.max(17,14/cam.z);g.font=`600 ${p}px "Saira Condensed"`;const w=g.measureText(t).width+20,bx=Math.max(8,Math.min(LX-w-8,A[0]-w/2));box(bx,A[1]-78,w,p+14,6,'#f1f3e4');label(t,bx+10,A[1]-78+p+3,17,'#14201f','left')}}}
+}
+
+/* ---------- faces ---------- */
+function face(n,man_){const h=hash(n),c=COAT[n]||'#9aa',skin=['#f0c8a0','#c98e64','#8a5a3c','#e6b188'][h%4],hair=['#2a1a14','#6b3a1e','#c9a24a','#3b3b46'][(h>>3)%4],farm=n=='Cleo'||n=='Dean',hand=['Hale','Iris','Fern','Reed'].includes(n);
+ const hat=farm?`<path d="M18 42Q52 22 86 42L78 46H26Z" fill="#e2c15a"/><path d="M34 38Q36 16 52 16T70 38Z" fill="#cfa93f"/>`:hand?`<path d="M26 42Q28 16 52 16T78 42Z" fill="#ff8c42"/><path d="M22 42H82V47H22Z" fill="#d96a24"/>`:n=='Nye'?`<path d="M34 34V8H70V34Z" fill="#20262b"/><path d="M24 34H80V40H24Z" fill="#20262b"/>`:n=='Moss'?`<path d="M26 40Q28 14 52 14T78 40Z" fill="#8d7bc4"/><circle cx="52" cy="24" r="6" fill="#ffe9a0"/>`:`<path d="M28 40Q30 14 52 14T76 40L70 32H34Z" fill="${hair}"/>`;
+ const eyes=man_?`<circle cx="42" cy="56" r="3.4" fill="#1a1210"/><circle cx="62" cy="56" r="3.4" fill="#1a1210"/><path d="M42 ${70+h%4}Q52 ${76+h%4} 62 ${70+h%4}" stroke="#5a2a1e" stroke-width="3" fill="none"/>`:`<path d="M28 48H76V63Q52 74 28 63Z" fill="#0b1a1c"/><path d="M34 53h12v5h-12zM58 53h12v5h-12z" fill="#ffb998"/><path d="M42 74H62" stroke="#0b1a1c" stroke-width="3"/>`;
+ return `<svg viewBox="0 0 104 124" aria-hidden="true"><rect width="104" height="124" fill="${man_?'#5a3a2c':'#2a4648'}"/><path d="M0 30H104M0 62H104M0 94H104" stroke="#ffffff14" stroke-width="2"/><path d="M10 124Q12 96 38 92H66Q92 96 94 124Z" fill="${c}"/><path d="M44 80H60V96H44Z" fill="${man_?skin:'#a9b8b6'}"/><path d="M28 44Q28 18 52 18T76 44V62Q74 84 52 86Q30 84 28 62Z" fill="${man_?skin:'#d8dcd6'}"/><path d="M60 19Q76 24 76 44V62Q74 82 56 86Q66 60 60 19Z" fill="#0002"/>${eyes}${hat}</svg>`}
+
+/* ---------- panels ---------- */
+const turnNow=()=>{const d=day();return beat<d.dusk&&d.turns.length?d.turns[Math.min(d.turns.length-1,Math.floor(beat))]:null};
+function comm(){const d=day(),t=turnNow();
+ if(t){$('face').innerHTML=face(t.who);const said=t.ev.filter(e=>e.kind=='said'||e.kind=='written'),did=t.ev.filter(e=>!said.includes(e)).map(tell).filter(Boolean),no=t.came.filter(slip).length;
+  $('say').innerHTML=`<small><b>${esc(t.who)}</b>, who ${esc(TRADE[t.who])}. ${t.look>1?'Second look today':'First look today'}. <a href="#" data-turn="${di},${d.turns.indexOf(t)}" style="color:var(--hot)">Open the whole turn</a></small>${said.map(e=>`<p>${tell(e)}</p>`).join('')}${t.think?`<p class="pv">${esc(t.think)}</p>`:'<p class="pv">This answer was cut off and could not be read.</p>'}${did.map(x=>`<small>${x}</small>`).join('')}${no?`<small class="no">${no} thing${no>1?'s':''} that ${esc(t.who)} tried did not work</small>`:''}`}
+ else{const w=d.work.filter(x=>x[0]!=x[1]&&X0[x[0]]),b=d.ev.filter(e=>e.kind=='broken'),n=people(d)?D.seats[di%12]:'Nye';$('face').innerHTML=face(n,people(d));
+  $('say').innerHTML=`<small><b>${people(d)?'Simple scripts stand in for people':'Evening'}</b>. The work is done, and what is due is handed over</small><p>${nf(d.sum.brought)} is brought in after what the work took. ${w.length?`${w.length} work${w.length>1?'':'s'} for somebody else.`:'Nobody works for anybody else.'} ${d.mv.length} payment${d.mv.length==1?' is':'s are'} made on deals.</p>${[...b,...d.ev.filter(e=>e.kind!='broken')].map(e=>`<small>${tell(e)}</small>`).join('')}`}
+ $('say').scrollTop=0}
+function sums(){const d=day(),ids=alive().filter(n=>D.deals[n]?.up),s=d.sum,m=D.seats.reduce((a,n)=>a*Math.max(.05,d.eaten[n]||0),1)**(1/12);
+ $('sum').innerHTML=[[nf(s.brought),'grain and stuff brought in, less what work took'],[s['for others']?`${s['in a firm']} of ${s['for others']}`:'none','who work for others do so in a firm'],[ids.filter(n=>D.deals[n].up==1).length,'promises that hold'],[ids.filter(n=>D.deals[n].up>1).length,'papers that rest on promises'],[nf(s.talk,2),'grain paid for words']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ const t=d.turns.length;$('day').innerHTML=`Day ${d.day}<small>${people(d)?'before the agents':beat<d.dusk?`turn ${Math.min(t,Math.floor(beat)+1)} of ${t}`:'evening'}</small>`}
+const dealRow=n=>{const d=D.deals[n];return `<button class="row${n==pick?' now':''}" data-deal="${n}"><i class="k" style="background:${KIND[d.kind]}"></i><b>${n}</b> ${esc(d.who.join(', '))} <i>${esc(d.kind)}, since day ${d.born}</i></button>`};
+function side(){const d=day();let h='';
+ if(tab=='Day'){const t=turnNow();h=`<h2>Day ${d.day}</h2>`;if(people(d))h+=`<p class="d">Simple scripts play the first ${D.first-1} days, with today's price of words. They leave behind staff, loans, a rented field and one engine. Agents take over on day ${D.first}.</p>`+d.ev.map(e=>`<div class="row">${tell(e)}</div>`).join('');
+  else h+=d.turns.map((x,i)=>{const e=x.ev.filter(e=>e.kind!='directed').map(tell).filter(Boolean),l=x.ev.filter(e=>e.kind=='directed').length,w=x.came.find(c=>/^work.*planned for today: (?!nothing)/.test(c));return `<button class="row${x==t?' now':''}" data-turn="${di},${i}"><b>${esc(x.who)}</b> ${x.look>1?'<i>second look</i> ':''}${w?`<i>plans ${esc(w.replace(/^.*planned for today: /,''))}. </i>`:''}${l?`<i>Tells ${l} what to do. </i>`:''}${e.slice(0,3).join('<br>')||(w||l?'':'<i>nothing new</i>')}${e.length>3?`<br><i>and ${e.length-3} more</i>`:''}</button>`}).join('')+(beat>=d.dusk?'<h3>In the evening</h3>'+d.ev.map(e=>`<div class="row">${tell(e)}</div>`).join('')+d.mv.slice(0,40).map(([a,b,w,x,n])=>`<button class="row" data-deal="${n}">${esc(a)} gives ${esc(b)} ${nf(x)} ${esc(w)} <i>deal ${n}</i></button>`).join(''):'')}
+ if(tab=='Paper'){const ids=alive().filter(n=>D.deals[n]?.up),x=D.deals[pick];h=x?`<h2>Deal ${pick}</h2><p class="d">Storey ${x.up||'none: all is done at once'}. ${esc(x.by)} offered it, and it holds since day ${x.born}.${x.on.length?' It rests on deal '+x.on.join(', ')+'.':''}</p>${x.lines.map(l=>`<div class="row">${esc(l)}</div>`).join('')}`:'<h2>What holds today</h2>';
+  for(let u=4;u;u--){const L=ids.filter(n=>D.deals[n].up==u);if(L.length)h+=`<h3>${['','Promises','Resting on promises','Resting on that','Higher still'][u]}</h3>`+L.map(dealRow).join('')}}
+ if(tab=='Home'){const n=sel,H_=d.have[n]||{},th=d.things[n]||[];h=`<div class="head">${face(n,people(d))}<div><h2>${esc(n)}</h2><p class="d">${esc(TRADE[n])}</p><dl class="st"><dt>eats</dt><dd>${nf(d.eaten[n])} of ${nf(d.needs[n])}</dd><dt>comfort</dt><dd>${nf(d.comfort[n],2)}</dd></dl></div></div><h3>Has this evening</h3><dl class="st">${Object.entries(H_).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${nf(v)}</dd>`).join('')}${th.map(t=>`<dt>${esc(t[0])} of ${esc(t[1])}${t[3]?', lived with':''}</dt><dd>${nf(t[2])}</dd>`).join('')}</dl><h3>Deals that hold</h3>${alive().filter(k=>D.deals[k]?.up&&D.deals[k].who.includes(n)).map(dealRow).join('')||'<p class="d">None.</p>'}<h3>What ${esc(n)} thought</h3>${D.days.flatMap((x,i)=>x.turns.map((t,j)=>[x,i,t,j])).filter(([x,i,t])=>t.who==n&&t.think&&i<=di).slice(-12).reverse().map(([x,i,t,j])=>`<button class="row" data-turn="${i},${j}"><i>Day ${x.day}.</i> <em>${esc(t.think.slice(0,190))}${t.think.length>190?'…':''}</em></button>`).join('')||'<p class="d">No agent lives here yet.</p>'}`}
+ if(tab=='Charts')h=`<h2>Day by day</h2><p class="d">The upright line is the day the agents take over.</p>${CH.map((c,i)=>`<h3>${c[0]}</h3><svg class="ch" data-ch="${i}"></svg>`).join('')}`;
+ if(tab=='Guide')h=`<h2>How to read this</h2><p>Twelve households share one valley. Food and materials come out of the ground at the bottom. Whoever runs a field or the pit sees the day's jobs there, and can work them or have others do it.</p><p>A deal that is not done at once is a promise, and hangs as a plate on the first storey. A paper that is worth something only because of another promise hangs one storey higher. So the picture shows two things: whether people still work in <b>firms</b>, and whether anything is <b>built on top</b> of the work below.</p><h3>Beside each home</h3><p><i class="k" style="background:${COL.grain}"></i>grain <i class="k" style="background:${COL.coin};margin-left:10px"></i>coin <i class="k" style="background:${COL.stuff};margin-left:10px"></i>materials. The turning wheel is an engine.</p><h3>Colours of the plates</h3>${Object.entries(KIND).filter(([k])=>k!='swap').map(([k,c])=>`<div class="row"><i class="k" style="background:${c}"></i>${esc(k)}</div>`).join('')}<p class="d" style="margin-top:10px">These names are ours. Agents read only what each side gives, to whom and when.</p><h3>Dear and cheap words</h3><p>With dear words, each message costs its sender grain for every word and every listener. With cheap words the price is a hundred times lower. What is paid is shared out again every night.</p><h3>What this is not</h3><p>Four short histories, one for each model and price. They are for looking at. They cannot show that a price causes anything.</p>`;
+ $('body').innerHTML=h;if(tab=='Charts')charts()}
+const CH=[['Brought in, less what work took',d=>d.sum.brought,'#f2c94c'],['Share of work for others that is in a firm',d=>d.sum['for others']?d.sum['in a firm']/d.sum['for others']*100:0,'#ffb067','%'],['Days of work done for others',d=>d.sum['for others'],'#d98d4a'],['Promises that hold',d=>d.on.filter(n=>D.deals[n]?.up==1).length,'#7fb6ff'],['Papers that rest on promises',d=>d.on.filter(n=>D.deals[n]?.up>1).length,'#fff2a8'],['A typical meal',d=>D.seats.reduce((a,n)=>a*Math.max(.05,d.eaten[n]||0),1)**(1/12),'#8fe3e0']];
+function charts(){document.querySelectorAll('.ch').forEach(v=>{const[,f,c,u='']=CH[v.dataset.ch],w=v.clientWidth||340,V=D.days.map(f),m=Math.max(1,...V),X=i=>44+i/Math.max(1,V.length-1)*(w-54),Y=x=>88-x/m*74,a=D.days.findIndex(d=>!people(d));
+ v.innerHTML=`<path d="M44 88H${w-10}M44 14H${w-10}" stroke="#ffffff22"/><text x="38" y="92" text-anchor="end">0</text><text x="38" y="19" text-anchor="end">${nf(m)}${u}</text>${a>0?`<path d="M${X(a)-2} 6V96" stroke="#ff8f6b" stroke-dasharray="3 4"/>`:''}<path d="M${V.map((x,i)=>X(i).toFixed(1)+' '+Y(x).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${X(di)}" cy="${Y(V[di])}" r="5" fill="${c}"/><text x="${Math.min(w-30,Math.max(60,X(di)))}" y="${Math.max(12,Y(V[di])-9)}" text-anchor="middle" style="fill:#fff">${nf(V[di])}${u}</text>`})}
+function line(){const v=$('line'),w=v.clientWidth||300,N=D.days.length,bw=w/N,m=Math.max(1,...D.days.map(d=>d.sum.brought)),p=Math.max(1,...D.days.map(d=>d.on.length)),a=D.days.findIndex(d=>!people(d));
+ v.innerHTML=D.days.map((d,i)=>`<rect x="${i*bw+1}" y="${40-Math.max(0,d.sum.brought)/m*34}" width="${Math.max(1,bw-2)}" height="${Math.max(0,d.sum.brought)/m*34}" fill="${i==di?'#ff8f6b':people(d)?'#5e6f60':'#c9a640'}"/>`).join('')+`<path d="M${D.days.map((d,i)=>((i+.5)*bw).toFixed(1)+' '+(38-d.on.length/p*32).toFixed(1)).join('L')}" fill="none" stroke="#8fe3e0" stroke-width="2"/><text x="2" y="51">day 1</text>${a>0?`<text x="${Math.min(a*bw,w-100)}" y="51" style="fill:#ff8f6b">agents take over</text>`:''}${w-a*bw>190?`<text x="${w-2}" y="51" text-anchor="end">day ${N}</text>`:''}`;
+ v.setAttribute('aria-valuemin',1);v.setAttribute('aria-valuemax',N);v.setAttribute('aria-valuenow',di+1)}
+function openTurn(s){const[i,j]=s.split(',').map(Number),d=D.days[i],t=d?.turns[j];if(!t)return;$('dh').textContent=`${t.who}, day ${d.day}, ${t.look>1?'second':'first'} look`;
+ $('dt').innerHTML=`<p class="d">${esc(t.who)} ${esc(TRADE[t.who])}. <button data-go="${i},${j}">Watch this moment</button></p><h3>What it thought</h3><pre>${esc(t.think||'The answer was cut off and could not be read.')}</pre>${t.ev.length?`<h3>What others could notice</h3>${t.ev.map(tell).filter(Boolean).map(x=>`<div class="row">${x}</div>`).join('')}`:''}<h3>What came of each thing it did</h3>${t.came.map(c=>`<div class="row ${slip(c)?'no':''}">${esc(c)}</div>`).join('')||'<p>It did nothing.</p>'}`;$('dlg').showModal();$('dlg').scrollTop=0}
+
+/* ---------- the clock ---------- */
+function show(t){tab=t;$('app').classList.add('sheet');lastKey='';look()}
+function banner(){const d=day(),a=d.day==D.first&&beat<.9,z=di==D.days.length-1&&!playing&&beat>=d.len-.05,b=$('ban');b.hidden=!(a||z);if(a)b.innerHTML='Agents take over<small>Every household is now run by '+esc(NAMES[D.model]||D.model)+'</small>';if(z)b.innerHTML=`Day ${d.day} is over<small>The last day so far</small>`}
+function look(){const d=day(),key=[mo,arm,di,beat<d.dusk?Math.floor(beat):'e'+(beat>=d.dusk+.9),tab,sel,pick].join();banner();if(key==lastKey)return;const only=key.split(',').slice(0,4).join()!=lastKey.split(',').slice(0,4).join();lastKey=key;sums();if(only)comm();if(speed!='Rush'||!playing||tab!='Day'||beat>=d.dusk)side();line()}
+function seek(i,b=0){di=Math.max(0,Math.min(D.days.length-1,i));beat=b;build();lastKey='';look()}
+function step(k){const d=day();play(false);let b=Math.floor(beat+1e-6)+k;if(b<0){if(di){seek(di-1);beat=day().dusk+1;look()}return}if(b>d.dusk+(d.turns.length?0:1)){if(di<D.days.length-1)seek(di+1);return}beat=b+(b<d.dusk?.62:1);if(k<0&&b<d.dusk)beat=b+.62;look()}
+function play(v){playing=v;$('play').textContent=v?'Pause':'Play';if(v&&di==D.days.length-1&&beat>=day().len-.05)seek(Math.max(0,D.first-1))}
+function aim(dt){const z0=big();if(!follow)return;let x=LX/2,y=LY/2,z=base();if(z0>base()*1.12){z=z0;const t=turnNow();x=t?X0[t.who]:beat<day().dusk?LX/2:900+400*Math.sin(beat)}const hw=W/2/z,hh=H/2/z;x=hw>LX/2?LX/2:Math.max(hw,Math.min(LX-hw,x));y=hh>LY/2?LY-hh:Math.max(hh,Math.min(LY-hh,y));const k=calm?1:Math.min(1,dt*3);cam.x+=(x-cam.x)*k;cam.y+=(y-cam.y)*k;cam.z+=(z-cam.z)*k}
+function frame(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(D){if(playing){beat+=dt/SPEED[speed];const d=day();if(beat>=d.len){if(di<D.days.length-1)seek(di+1);else{beat=d.len;play(false)}}look()}aim(dt);draw()}requestAnimationFrame(frame)}
+function size(){const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(D){aim(9);line();if(tab=='Charts')charts()}}
+const keyOf=()=>files.find(f=>f.startsWith(mo+'-'+arm+'-'));
+async function use(m,a){mo=m;arm=a;const f=keyOf()||files[0];[mo,arm]=[f.split('-')[0],f.replace(/^[^-]+-|-\d+\.json$/g,'')];tabsUp();if(!data[f]){$('load').hidden=false;$('load').style.display='';data[f]=await(await fetch(f)).json()}const old=D?day().day:0,b=D?0:0;D=data[f];$('load').style.display='none';pick=0;seek(old?Math.min(old,D.days.length)-1:D.first-1,b)}
+function tabsUp(){const ms=[...new Set(files.map(f=>f.split('-')[0]))],as=[...new Set(files.map(f=>f.replace(/^[^-]+-|-\d+\.json$/g,'')))];
+ $('who').innerHTML=ms.map(m=>`<button data-mo="${esc(m)}" aria-pressed="${m==mo}">${esc(NAMES[m]||m)}</button>`).join('');$('runs').innerHTML=as.map(a=>`<button data-arm="${esc(a)}" aria-pressed="${a==arm}">${esc(WORDS[a]||a)}</button>`).join('');
+ $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-tab="${t}" aria-selected="${t==tab}">${t}</button>`).join('');$('speeds').innerHTML=Object.keys(SPEED).map(s=>`<button data-speed="${s}" aria-pressed="${s==speed}">${s}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mo],[data-arm],[data-tab],[data-speed],[data-turn],[data-deal],[data-go]');if(!b||!D)return;const s=b.dataset;
+ if(s.mo)use(s.mo,arm);if(s.arm)use(mo,s.arm);if(s.speed){speed=s.speed;tabsUp()}if(s.deal){pick=+s.deal;show('Paper')}if(s.turn){e.preventDefault();play(false);openTurn(s.turn)}
+ if(s.go){const[i,j]=s.go.split(',').map(Number);$('dlg').close();seek(i,j+.6);$('app').classList.remove('sheet')}
+ if(s.tab){const same=tab==s.tab;if(same)$('app').classList.toggle('sheet');else $('app').classList.add('sheet');tab=s.tab;if(s.tab=='Paper'&&same)pick=0;lastKey='';look()}tabsUp()});
+$('play').onclick=()=>{$('app').classList.remove('sheet');play(!playing)};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('dx').onclick=()=>$('dlg').close();
+const L=$('line'),at=e=>{const r=L.getBoundingClientRect();seek(Math.floor((e.clientX-r.left)/r.width*D.days.length))};let drag=null;
+L.onpointerdown=e=>{L.setPointerCapture(e.pointerId);at(e);L.onpointermove=at};L.onpointerup=L.onpointercancel=()=>L.onpointermove=null;
+L.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1,PageDown:5,PageUp:-5}[e.key];if(k){e.preventDefault();e.stopPropagation();seek(di+k)}};
+document.addEventListener('keydown',e=>{if(!D||$('dlg').open||/BUTTON|A/.test(e.target.tagName)&&e.key==' ')return;if(e.key==' '){e.preventDefault();play(!playing)}if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
+const world=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-W/2)/cam.z+cam.x,(e.clientY-r.top-H/2)/cam.z+cam.y]},hit=e=>{const[x,y]=world(e);return hits.findLast(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h)};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,cam.x,cam.y,0];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.hypot(dx,dy)>5)drag[4]=1;if(drag[4]){follow=false;cam.x=drag[2]-dx/cam.z;cam.y=drag[3]-dy/cam.z}}else cv.classList.toggle('hit',!!hit(e))};
+cv.onpointerup=e=>{if(drag&&!drag[4]){const h=hit(e);h?h[4]():follow=true}drag=null};cv.ondblclick=()=>follow=true;
+cv.addEventListener('wheel',e=>{e.preventDefault();follow=false;const[x,y]=world(e),z=Math.max(base()*.9,Math.min(3,cam.z*Math.exp(-e.deltaY*.0014)));cam.x=x-(x-cam.x)*cam.z/z;cam.y=y-(y-cam.y)*cam.z/z;cam.z=z},{passive:false});
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+(async()=>{try{files=await(await fetch('histories.json')).json();paint();size();const f=files.find(f=>f.startsWith('mistral5flash-cheap'))||files[0];await use(f.split('-')[0],f.replace(/^[^-]+-|-\d+\.json$/g,''));aim(9)}catch(e){$('load').textContent='The valley could not be loaded: '+e.message}requestAnimationFrame(frame)})();
+}
+</script></body></html>

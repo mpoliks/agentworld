@@ -142,7 +142,7 @@ A model passes with 90% of all sentences and 85% of all errands, and more than h
 
 A history is twelve agents, twenty to thirty days and two looks a day: 480 to 720 answers.
 
-The page says exactly what the game does: what each sum counts and since when, in what order things move, what a word costs, who can end what. It has none of our names for things, no examples of deals, and does not tell anybody that they are a bank or a saver. It says what they have. **Still to be built:** the view from the side.
+The page says exactly what the game does: what each sum counts and since when, in what order things move, what a word costs, who can end what. It has none of our names for things, no examples of deals, and does not tell anybody that they are a bank or a saver. It says what they have. **The view from the side** is built ([`view.py`](../../scripts/swarm/valley/view.py)). It plays the recorded answers through the game once more, checks that every entry in the books comes out the same, and shows the valley as a game that one can watch: the ground below, the homes on it, and every deal that still holds hanging above them, one storey higher for each promise it rests on.
 
 ## What is built, and what the free checks show
 

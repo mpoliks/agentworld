@@ -130,6 +130,24 @@ def test_a_history_with_somebody_who_costs_nothing(version):
     assert reading.report(g, 21)["brought a day"] > 10
 
 
+def test_a_history_can_be_watched_and_only_as_it_was():
+    from scripts.swarm.valley import view
+
+    t = live.Table(None, 207, "dear")
+    t.ask = live.stand_in(t)
+    t.play(4)
+    x = json.loads(json.dumps(live.kept(t, "stand-in", "dear", 207)))
+    v = view.history(x)
+    assert len(v["days"]) == first.BEFORE + 4 and json.dumps(v)
+    assert sum(len(d["turns"]) for d in v["days"]) == len(t.turns)
+    now = v["days"][-1]
+    assert now["have"]["Cora"]["coin"] == round(t.g.stock("Cora", "coin"), 1) and now["sum"]["for others"] >= 1
+    assert all(v["deals"][n]["lines"] for n in now["on"])
+    x["books"][-1][4] += 1
+    with pytest.raises(SystemExit, match="as it was"):
+        view.rebuild(x)
+
+
 def test_an_answer_that_cannot_be_read_does_nothing_and_an_empty_one_is_a_choice():
     assert live.heard({"content": ""}) is None and live.heard({"content": '{"think": "x", "acts": "none"}'}) is None and live.heard({"content": '{"think": "x", "acts": [{"to": "a"}]}'}) is None
     assert live.heard({"content": '{"think": "x", "acts": []}'}) == ("x", [])
