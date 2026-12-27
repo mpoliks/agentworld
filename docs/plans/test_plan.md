@@ -405,6 +405,7 @@ Update this table in the same pull request as the work.
 | H6 Adaptive bids | Roberto | scripted | `ws/H6-adaptive-bids` | 756840b | [Plan](h6_adaptive_bids.md) and [results](h6_adaptive_findings.md) |
 | H6 Venue learning | Roberto | scripted | `ws/H6-venue-learning` | 756840b | [Plan](h6_venue.md) and [results](h6_venue_findings.md) |
 | H6 Exposure | Roberto | scripted | `ws/H6-exposure` | 756840b | [Plan](h6_exposure.md) and [results](h6_exposure_findings.md) |
+| H6 Hiring memory | Roberto | scripted | `ws/H6-hiring-memory` | 756840b | [Plan](h6_hiring_memory.md) |
 | F3 | Collaborator (review); Marek (runs) | done 2026-12-17 (ran 11:54 Dec 16 → 13:24 Dec 17 EST); **NULL**: combination 18/32 vs control 21/32, p = 0.61; placebo 11/32, p = 0.024 (outside the rule) | `stage3-gemma4` | `653dbd3` ([PR #1](https://github.com/mpoliks/agentworld/pull/1); merged by Marek without planner review) | [pre-registration](factory_v2_stage3.md); [results](factory_v2_stage3_results.md) |
 | F4 | Collaborator (design, code); Marek (runs) | done 2026-12-17 21:17 EST; **STOP** | `stage4-gemma4` | `1f81647` | [Result](factory_v2_stage4_results.md). Renewal median Δ 0. Do not confirm this payoff |
 | F4-stated | Marek | done 2026-12-18 15:29 EST; exploratory, **not enough** | `stage5-gemma4` | `e9dfda9` | [Probe](factory_v2_stage5.md); [result](factory_v2_stage5_results.md). Renewal median Δ 0 in both windows |
