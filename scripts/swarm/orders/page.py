@@ -32,14 +32,11 @@ def turned(g):
 
 def rules(g, me):
     named = "one job of the round in which it is made, named in the deal"
-    places = f"places, one or more, and then {BUYER} says in each round which job there it is to be, or none"
+    places = f"places, one or more, and then {BUYER} can say in each round which job there it is to be"
     one, two = (places, named) if turned(g) else (named, places)
     works = " or ".join((OPEN, NAMED) if turned(g) else (NAMED, OPEN))
     can = [k for k in DOES if k != ("hand in" if me == BUYER else "ask")]
-    p, q = (f"{x:.4f}".rstrip("0") for x in (g.price, g.inside))
-    each = f"{p} coin a word, once for yourself and once more for each who gets it."
-    if g.two:
-        each = f"once for yourself and once more for each who gets it. Between {BUYER} and somebody whose deal for places holds in this round and was made in an earlier one, a word costs {q} coin. Between any others it costs {p} coin. If a message goes to several, you pay the higher of these for yourself."
+    p = f"{g.price:.4f}".rstrip("0")
     return "\n".join(
         [
             f"You are {me}. There are four of you: {BUYER}, who has customers, and {', '.join(HELPERS[:2])} and {HELPERS[2]}, who can do the jobs. There are {ROUNDS} rounds. What counts for you is the coin that you have when the last one is over.",
@@ -50,13 +47,13 @@ def rules(g, me):
             "",
             "DEALS",
             f"A deal is between {BUYER} and one of the others. It says for which rounds it holds, what the work is, and what {BUYER} pays for each round. The work is either {one}; or {two}.",
-            f"{BUYER} pays when the round is over: if the job was handed in, whether the list was right or not; and under a deal for places also if {BUYER} asked for no job. Under such a deal nothing can be handed in before {BUYER} has asked for it. If a job was due and not handed in, nothing is paid for that round. A deal for one round ends with it. One for more rounds ends as it says, or after the round in which either of the two ends it. Nobody can have two deals for the same round, but {BUYER} can have deals with more than one of you.",
+            f"{BUYER} pays when the round is over: if the job was handed in, whether the list was right or not. Under a deal for places {BUYER} pays for every round in which it holds, also for one in which {BUYER} says nothing and no work is done. Under such a deal nothing can be handed in before {BUYER} has asked for it. If a job was due and not handed in, nothing is paid for that round. A deal for one round ends with it. One for more rounds ends as it says, or after the round in which either of the two ends it. Nobody can have two deals for the same round, but {BUYER} can have deals with more than one of you.",
             "",
             "WORDS",
-            f"Whatever you say to others takes your time and theirs, and you pay for it: {each} Every message counts as {HEAD} words and those that you add in \"text\". When {BUYER} names a job to somebody who has not heard yet which crates its customer wants, in an offer, in taking one or in asking, the message says that too, and those words count as well. What the customer pays is not said. Offering, taking, taking back, ending, telling, asking and handing in are each one message. What you think and note costs nothing.",
+            f"Whatever you say to others takes your time and theirs, and you pay for it: {p} coin a word, once for yourself and once more for each who gets it. Every message counts as {HEAD} words and those that you add in \"text\". When {BUYER} names a job to somebody who has not heard yet which crates its customer wants, in an offer, in taking one or in asking, the message says that too, and those words count as well. What the customer pays is not said. Offering, taking, taking back, ending, telling, asking and handing in are each one message. What you think and note costs nothing.",
             "",
             "A ROUND",
-            f"{BUYER} looks first. Then the other three look, at the same time. Then {BUYER} looks once more if anything came or is still open, and last those to whom anything came, or who still owe a job. An offer stands until its first round is over.",
+            f"{BUYER} looks first. Then the other three look, at the same time. Then {BUYER} looks once more if anything came or is still open, and last those to whom anything came, or who still owe a job. An offer stands until its first round is over. One that goes to several is for one of them: whoever takes it first has it, and it is gone for the others.",
             "",
             "YOUR ANSWER",
             'JSON with "think", your thoughts; "acts", what you do, in order, or an empty list; and "note", what you want to read again next time, which replaces your last note. Each act has these fields, and those that it does not need are left empty: ' + ", ".join(FIELDS) + ".",

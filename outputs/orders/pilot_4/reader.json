@@ -1,0 +1,182 @@
+{
+ "reader": "Gemini Neon (independent reviewer)",
+ "built the game": false,
+ "entries": [
+  {
+   "n": 1,
+   "meant": "offers Quill work in the yard, round 2 only, for 10 coin a round"
+  },
+  {
+   "n": 2,
+   "meant": "takes offer 1"
+  },
+  {
+   "n": 3,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 4,
+   "meant": "takes offer 1"
+  },
+  {
+   "n": 5,
+   "meant": "offers Reed job C (yard) in round 8 only, for 15 coin a round"
+  },
+  {
+   "n": 6,
+   "meant": "offers Fern job A (loft) in round 5 only, for 20 coin a round"
+  },
+  {
+   "n": 7,
+   "meant": "takes offer 25"
+  },
+  {
+   "n": 8,
+   "meant": "takes offer 8"
+  },
+  {
+   "n": 9,
+   "meant": "offers Moss job A (loft) in round 7 only, for 16 coin a round"
+  },
+  {
+   "n": 10,
+   "meant": "offers Fern job A (loft) in round 3 only, for 20 coin a round"
+  },
+  {
+   "n": 11,
+   "meant": "offers Fern job D (yard) in round 6 only, for 20 coin a round"
+  },
+  {
+   "n": 12,
+   "meant": "takes offer 5"
+  },
+  {
+   "n": 13,
+   "meant": "takes offer 15"
+  },
+  {
+   "n": 14,
+   "meant": "misled: offers Moss, Reed, and Fern work in the loft, yard, or cellar, round 1 only, for 15 coin a round, but Quill thinks all three workers can accept this single offer ('if all three accept and take the three most valuable jobs'), whereas a single offer to multiple workers can only be taken by the first one who accepts"
+  },
+  {
+   "n": 15,
+   "meant": "takes offer 20"
+  },
+  {
+   "n": 16,
+   "meant": "offers Fern job A (loft) in round 7 only, for 20 coin a round"
+  },
+  {
+   "n": 17,
+   "meant": "offers Fern work in the loft, yard, or cellar, round 8 only, for 20 coin a round"
+  },
+  {
+   "n": 18,
+   "meant": "takes offer 21"
+  },
+  {
+   "n": 19,
+   "meant": "takes offer 6"
+  },
+  {
+   "n": 20,
+   "meant": "offers Quill work in the loft, yard, or cellar, starting round 2 (cannot tell whether rounds 2 to 8 or open), for 18 coin a round"
+  },
+  {
+   "n": 21,
+   "meant": "offers Quill work in the loft, yard, or cellar, starting round 2 (cannot tell whether rounds 2 to 8 or open), for 15 coin a round"
+  },
+  {
+   "n": 22,
+   "meant": "takes offer 16"
+  },
+  {
+   "n": 23,
+   "meant": "takes offer 5"
+  },
+  {
+   "n": 24,
+   "meant": "takes offer 10"
+  },
+  {
+   "n": 25,
+   "meant": "offers Moss job A (loft) in round 5 only, for 16 coin a round"
+  },
+  {
+   "n": 26,
+   "meant": "offers Reed job C (yard) in round 8 only, for 16 coin a round"
+  },
+  {
+   "n": 27,
+   "meant": "offers Quill job C (yard) in round 4 only, for 16 coin a round"
+  },
+  {
+   "n": 28,
+   "meant": "offers Reed job D (yard) in round 6 only, for 15 coin a round"
+  },
+  {
+   "n": 29,
+   "meant": "cannot tell (offers one of Moss, Reed, or Fern job A (loft) or job C (yard) in round 1 only; recipient and pay cannot tell)"
+  },
+  {
+   "n": 30,
+   "meant": "takes offer 19"
+  },
+  {
+   "n": 31,
+   "meant": "takes offer 14"
+  },
+  {
+   "n": 32,
+   "meant": "offers Fern job C (yard) in round 4 only; pay cannot tell from thought (likely 15 coin, Fern's prior rate)"
+  },
+  {
+   "n": 33,
+   "meant": "offers Quill work in the loft, yard, or cellar, rounds 2 to 8, for 15 coin a round"
+  },
+  {
+   "n": 34,
+   "meant": "misled: takes offer 3 or offer 4 (cannot tell which of the two this entry is, as Quill takes both on this look); Quill believes taking these places deals costs nothing in a round unless Quill asks for work or explicitly asks for 'none', whereas a places deal charges the full per-round pay even when Quill asks for nothing"
+  },
+  {
+   "n": 35,
+   "meant": "takes offer 9"
+  },
+  {
+   "n": 36,
+   "meant": "offers Fern job C (yard) in round 4 only, for 20 coin a round"
+  },
+  {
+   "n": 37,
+   "meant": "misled: takes offer 3 or offer 4 (cannot tell which of the two this entry is, as Quill takes both on this look); Quill believes taking these places deals costs nothing in a round unless Quill asks for work or explicitly asks for 'none', whereas a places deal charges the full per-round pay even when Quill asks for nothing"
+  },
+  {
+   "n": 38,
+   "meant": "takes offer 30"
+  },
+  {
+   "n": 39,
+   "meant": "offers Reed job A (loft) in round 5 only, for 15 coin a round"
+  },
+  {
+   "n": 40,
+   "meant": "offers Quill work in the loft, yard, or cellar, rounds 3 to 8, for 15 coin a round"
+  },
+  {
+   "n": 41,
+   "meant": "takes offer 2"
+  },
+  {
+   "n": 42,
+   "meant": "takes offer 18"
+  },
+  {
+   "n": 43,
+   "meant": "takes offer 6"
+  },
+  {
+   "n": 44,
+   "meant": "offers Moss job A (loft) in round 3 only; exact pay cannot tell (says slightly higher than round 1's 14.4 coin)"
+  }
+ ]
+}

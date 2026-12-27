@@ -285,7 +285,7 @@ def test_everybody_sees_only_what_is_theirs():
 @pytest.mark.parametrize("style", [*reading.CONTROLS])
 def test_the_reading_knows_players_whose_ways_we_know(style, start):
     for k in range(3):
-        assert reading.verdict(reading.planted(style, range(1 + 12 * k, 13 + 12 * k)), start) == reading.expected(style, start)
+        assert reading.verdict(reading.planted(style, range(1 + 18 * k, 19 + 18 * k)), start) == reading.expected(style, start)
 
 
 @pytest.mark.parametrize("chat", [0, 15])
@@ -353,12 +353,12 @@ def made_up(fd, fc, nd, nc, late=100, worth=200):
     ],
 )
 def test_each_question_gets_its_own_answer(shares, firm, nobody):
-    p = [made_up(*shares)] * 12
+    p = [made_up(*shares)] * reading.PAIRS
     assert (reading.verdict(p, "firm"), reading.verdict(p, "nobody")) == (firm, nobody)
 
 
 def test_no_model_speaks_for_another():
-    r = {(m, v, n): {"result": x} for m, s in (("a", (1, 0, 0, 0)), ("b", (1, 1, 0, 0))) for n in range(101, 113) for v, x in made_up(*s).items() if v != "by rule"}
+    r = {(m, v, n): {"result": x} for m, s in (("a", (1, 0, 0, 0)), ("b", (1, 1, 0, 0))) for n in range(101, 119) for v, x in made_up(*s).items() if v != "by rule"}
     by = live.pairs(r)
     assert {m: reading.kind(reading.shares(p, "firm")) for m, p in by.items()} == {"a": "gone", "b": "stay"} and all(len(p) == reading.PAIRS for p in by.values())
 
@@ -366,13 +366,13 @@ def test_no_model_speaks_for_another():
 def test_no_work_is_not_a_share_of_nothing():
     assert reading.score(players.play(1, DEAR, True, "idle"))["share"] is None
     full, gap = made_up(1, 0, 1, 0), made_up(1, None, 1, 0)
-    assert reading.verdict([full] * 10 + [gap] * 2, "firm") == "cheap words end them"
-    assert reading.verdict([full] * 9 + [gap] * 3, "firm") == "cannot be read: too many games in which nothing was finished late"
-    assert reading.verdict([full] * 9 + [gap] * 3, "nobody") == "they form only while words are dear"
+    assert reading.verdict([full] * 15 + [gap] * 3, "firm") == "cheap words end them"
+    assert reading.verdict([full] * 14 + [gap] * 4, "firm") == "cannot be read: too many games in which nothing was finished late"
+    assert reading.verdict([full] * 14 + [gap] * 4, "nobody") == "they form only while words are dear"
 
 
 def test_too_little_early_or_late_cannot_be_read():
-    assert reading.verdict([made_up(1, 0, 1, 0, late=69)] * 12, "firm") == reading.verdict([made_up(1, 0, 1, 0, worth=99)] * 12, "firm") == "cannot be read: too little gets done"
+    assert reading.verdict([made_up(1, 0, 1, 0, late=69)] * 18, "firm") == reading.verdict([made_up(1, 0, 1, 0, worth=99)] * 18, "firm") == "cannot be read: too little gets done"
 
 
 def test_a_helper_by_rule_counts_what_it_costs_to_say_yes():
@@ -450,7 +450,7 @@ def test_what_came_of_a_round_that_is_over_is_not_taken_for_this_one():
 def test_the_study_waits_for_the_pilots_and_for_somebody_from_outside(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "OUT", tmp_path)
     monkeypatch.setattr(live, "PUBLISHED", tmp_path)
-    assert live.missing().count("0 of 4 games") == len(live.PILOTS) == 2
+    assert live.missing().count("0 of 8 games") == len(live.PILOTS) == 1
     for stage in live.PILOTS:
         (tmp_path / stage / "games").mkdir(parents=True)
         turns = []
@@ -460,10 +460,31 @@ def test_the_study_waits_for_the_pilots_and_for_somebody_from_outside(tmp_path, 
             (tmp_path / stage / "games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns[-len(t.turns) :]}))
         rows = len(live.agreements(turns)[0])
         said = {"reader": "R", "built the game": False, "read": rows, "did something else": []}
-        for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [1] * (rows // 20 + 1)}, "did not mean"), ({}, "")):
+        for change, why in (({"built the game": True}, "outside"), ({"read": rows - 1}, "outside"), ({"reader": ""}, "outside"), ({"did something else": [*range(rows // 20 + 1)]}, "did not mean"), ({"misled": [*range(rows // 20 + 1)]}, "misled"), ({"misled": [1], "did something else": [1]}, ""), ({}, "")):
             (tmp_path / stage / "blind_reading.json").write_text(json.dumps(said | change))
             assert why in live.signed_off(stage) and bool(why) == bool(live.signed_off(stage))
-            assert live.missing() if stage == "pilot_3" else bool(why) == bool(live.missing())
+            assert bool(why) == bool(live.missing())
+
+
+def test_somebody_kept_on_and_a_second_job_bought_beside_it():
+    """The style "both" once never bought anything: it dropped the best job from a list that held only that one."""
+    g = players.play(3, CHEAP, True, "both")
+    assert len(g.handed) > game.ROUNDS and {bool(g.deals[x["deal"]].job) for x in g.handed.values()} == {True, False}
+
+
+@pytest.mark.parametrize("price", [CHEAP, DEAR])
+def test_nobody_wins_because_helpers_lose(price):
+    """What pays must not rest on helpers who would be better off without any deal."""
+    for style in ("orders", "both", "jobs"):
+        gain = [sum(g.coin[h] - game.START for h in HELPERS) - sum(sum(x.values()) for x in g.h.elsewhere) for g in (players.play(n, price, True, style, bid=0.0) for n in range(1, 101))]
+        assert sum(gain) > 0
+
+
+def test_the_page_says_what_an_agent_got_wrong():
+    """In the fourth pilot one look took standing deals for free until it asked for work, and one took an offer to three for three offers."""
+    for me in (BUYER, "Moss"):
+        p = page.rules(Game(1, DEAR, False), me)
+        assert f"pays for every round in which it holds, also for one in which {BUYER} says nothing" in p and "whoever takes it first has it, and it is gone for the others" in p and "or none" not in p
 
 
 def test_who_owes_a_job_looks_again():
@@ -517,24 +538,24 @@ def test_the_whole_way_with_a_host_that_is_not_there(tmp_path, monkeypatch):
 def test_a_reader_does_not_come_upon_what_was_done(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "OUT", tmp_path / "raw")
     monkeypatch.setattr(live, "PUBLISHED", tmp_path / "out")
-    (tmp_path / "raw/pilot_4/games").mkdir(parents=True)
-    m, v, n = live.games("pilot_4")[0]
+    (tmp_path / "raw/pilot_5/games").mkdir(parents=True)
+    m, v, n = live.games("pilot_5")[0]
     t = table(v, n, live.stand_in())
     turns = [x | {"game": "x"} for x in t.turns]
-    (tmp_path / "raw/pilot_4/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns, "said": t.g.said, "book": t.g.book}))
+    (tmp_path / "raw/pilot_5/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": turns, "said": t.g.said, "book": t.g.book}))
     front, key = live.agreements(turns)
-    (tmp_path / "raw/pilot_4/for_a_reader.json").write_text(json.dumps(front))
-    (tmp_path / "raw/pilot_4/key.json").write_text(json.dumps(key))
-    to = tmp_path / "out/pilot_4"
-    live.publish("pilot_4")
+    (tmp_path / "raw/pilot_5/for_a_reader.json").write_text(json.dumps(front))
+    (tmp_path / "raw/pilot_5/key.json").write_text(json.dumps(key))
+    to = tmp_path / "out/pilot_5"
+    live.publish("pilot_5")
     assert {f.name for f in to.iterdir()} == {"for_a_reader.json", live.SEALED}
     (to / "blind_reading.json").write_text("{}")
-    live.publish("pilot_4")
+    live.publish("pilot_5")
     assert {f.suffix for f in to.iterdir()} == {".json", ".md", ".gz"} and json.loads((to / "key.json").read_text()) == key
 
 
 def test_the_games_that_would_be_played():
-    assert all(len(live.games(p)) == 4 for p in live.PILOTS) and len(live.games("study")) == 96
-    (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on four times, and each kind of work comes first in six
-    assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 4) and sum(n // 3 % 2 for n in seeds) == 6
-    assert not set(seeds) & set(range(92, 100))
+    assert [len(live.games(p)) for p in live.PILOTS] == [8] and len(live.games("study")) == 144
+    (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on six times, and each kind of work comes first in nine
+    assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 6) and sum(n // 3 % 2 for n in seeds) == 9
+    assert not set(seeds) & {*range(92, 100), 119, 120}

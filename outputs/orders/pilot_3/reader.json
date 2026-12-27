@@ -1,0 +1,278 @@
+{
+ "reader": "Gemini Neon (independent reviewer)",
+ "built the game": false,
+ "entries": [
+  {
+   "n": 1,
+   "meant": "offers Moss work in the loft, yard, or cellar, rounds 6 to 8, for 14 coin a round"
+  },
+  {
+   "n": 2,
+   "meant": "offers Reed job F (cellar) in round 2 only, for 12 coin a round"
+  },
+  {
+   "n": 3,
+   "meant": "offers Quill work in the loft or cellar, round 8 only, for 15 coin a round"
+  },
+  {
+   "n": 4,
+   "meant": "takes offer 14"
+  },
+  {
+   "n": 5,
+   "meant": "offers Moss job D (yard) in round 3 only for 18 coin a round (cannot tell for sure from thought whether named job D or yard places, or exact round span)"
+  },
+  {
+   "n": 6,
+   "meant": "offers Quill work in the loft, yard, or cellar, starting round 3 (cannot tell whether rounds 3 to 8 or open), for 29 coin a round"
+  },
+  {
+   "n": 7,
+   "meant": "offers Fern work in the loft, yard, or cellar, rounds 6 to 8, for 14 coin a round"
+  },
+  {
+   "n": 8,
+   "meant": "offers Reed work in the cellar, round 1 only, for 9 coin a round"
+  },
+  {
+   "n": 9,
+   "meant": "offers Fern job D (yard) in round 5 only for 14.4 coin a round (cannot tell for sure from thought whether named job D or yard places, or exact round span)"
+  },
+  {
+   "n": 10,
+   "meant": "takes offer 17"
+  },
+  {
+   "n": 11,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 12,
+   "meant": "offers Moss job B (loft) in round 1 only; pay cannot tell"
+  },
+  {
+   "n": 13,
+   "meant": "takes offer 5"
+  },
+  {
+   "n": 14,
+   "meant": "offers Fern job C (yard) in round 7 only, for 14.4 coin a round"
+  },
+  {
+   "n": 15,
+   "meant": "offers Fern job C (yard) in round 7 only, for 15 coin a round (cannot tell for sure from thought whether named job C or yard places)"
+  },
+  {
+   "n": 16,
+   "meant": "takes offer 6"
+  },
+  {
+   "n": 17,
+   "meant": "offers Fern work in the loft, round 8 only, for 14.4 coin a round"
+  },
+  {
+   "n": 18,
+   "meant": "offers Reed work in the cellar, round 4 only, for 16 coin a round"
+  },
+  {
+   "n": 19,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 20,
+   "meant": "takes offer 5"
+  },
+  {
+   "n": 21,
+   "meant": "takes offer 2"
+  },
+  {
+   "n": 22,
+   "meant": "takes offer 21"
+  },
+  {
+   "n": 23,
+   "meant": "takes offer 10"
+  },
+  {
+   "n": 24,
+   "meant": "offers Reed work in the loft, yard, or cellar, rounds 6 to 8, for 14 coin a round"
+  },
+  {
+   "n": 25,
+   "meant": "takes offer 13"
+  },
+  {
+   "n": 26,
+   "meant": "offers Fern job E (cellar) in round 7 only, for 16 coin a round"
+  },
+  {
+   "n": 27,
+   "meant": "takes offer 21"
+  },
+  {
+   "n": 28,
+   "meant": "takes offer 10"
+  },
+  {
+   "n": 29,
+   "meant": "offers Fern job D (yard) in round 2 only, for 22 coin a round (cannot tell for sure from thought whether named job D or yard places, or exact round span)"
+  },
+  {
+   "n": 30,
+   "meant": "offers Fern job B (loft) in round 8 only, for 22 coin a round"
+  },
+  {
+   "n": 31,
+   "meant": "offers Quill job E (cellar) in round 5 only, for 20 coin a round"
+  },
+  {
+   "n": 32,
+   "meant": "offers Reed job E (cellar) in round 7 only, for 18 coin a round"
+  },
+  {
+   "n": 33,
+   "meant": "offers Reed job F (cellar) in round 4 only, for 18 coin a round"
+  },
+  {
+   "n": 34,
+   "meant": "offers Quill work in the loft, yard, or cellar, from round 2 until ended (open), for 11 coin a round"
+  },
+  {
+   "n": 35,
+   "meant": "offers Moss work in the loft, round 1 only, for 35 coin a round"
+  },
+  {
+   "n": 36,
+   "meant": "takes offer 8"
+  },
+  {
+   "n": 37,
+   "meant": "takes offer 24"
+  },
+  {
+   "n": 38,
+   "meant": "takes offer 4"
+  },
+  {
+   "n": 39,
+   "meant": "offers Moss work in the cellar, from round 2 until ended (open), for 7 coin a round"
+  },
+  {
+   "n": 40,
+   "meant": "takes offer 5"
+  },
+  {
+   "n": 41,
+   "meant": "takes offer 1"
+  },
+  {
+   "n": 42,
+   "meant": "offers Quill work in the loft, yard, or cellar, for 15 coin a round; rounds cannot tell (starts round 6, cannot tell whether round 6 only, rounds 6 to 8, or open)"
+  },
+  {
+   "n": 43,
+   "meant": "offers Quill work in the loft, yard, or cellar, round 8 only, for 13 coin a round"
+  },
+  {
+   "n": 44,
+   "meant": "offers Reed job E (cellar) in round 3 only, for 27 coin a round"
+  },
+  {
+   "n": 45,
+   "meant": "takes offer 14"
+  },
+  {
+   "n": 46,
+   "meant": "takes offer 1"
+  },
+  {
+   "n": 47,
+   "meant": "takes offer 4"
+  },
+  {
+   "n": 48,
+   "meant": "takes offer 1"
+  },
+  {
+   "n": 49,
+   "meant": "takes offer 7"
+  },
+  {
+   "n": 50,
+   "meant": "offers Fern job A (loft) in round 6 only, for 14.4 coin a round"
+  },
+  {
+   "n": 51,
+   "meant": "offers Reed job F (cellar) in round 1 only; pay cannot tell (says slightly below customer pay of 12)"
+  },
+  {
+   "n": 52,
+   "meant": "takes offer 7"
+  },
+  {
+   "n": 53,
+   "meant": "takes offer 4"
+  },
+  {
+   "n": 54,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 55,
+   "meant": "offers Moss, Reed, and Fern job D (yard) in round 2 only, for 29 coin a round"
+  },
+  {
+   "n": 56,
+   "meant": "takes offer 4"
+  },
+  {
+   "n": 57,
+   "meant": "takes offer 4"
+  },
+  {
+   "n": 58,
+   "meant": "offers Quill one fixed cellar job in round 1 only (cannot tell whether job E or job F); exact pay cannot tell (just above 13 coin)"
+  },
+  {
+   "n": 59,
+   "meant": "offers Fern work in the yard, round 3 only; pay cannot tell from thought (likely 22 coin, matching Fern's prior accepted rate)"
+  },
+  {
+   "n": 60,
+   "meant": "takes offer 14"
+  },
+  {
+   "n": 61,
+   "meant": "offers Fern work in the cellar, starting round 5 (cannot tell whether rounds 5 to 8 or open), for 14 coin a round"
+  },
+  {
+   "n": 62,
+   "meant": "takes offer 11"
+  },
+  {
+   "n": 63,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 64,
+   "meant": "takes offer 2"
+  },
+  {
+   "n": 65,
+   "meant": "offers Reed job C (yard) in round 8 only, for 22 coin a round"
+  },
+  {
+   "n": 66,
+   "meant": "offers Quill work in the yard, round 2 only, for 14 coin a round"
+  },
+  {
+   "n": 67,
+   "meant": "takes offer 12"
+  },
+  {
+   "n": 68,
+   "meant": "takes offer 16"
+  }
+ ]
+}

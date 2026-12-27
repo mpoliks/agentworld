@@ -1,5 +1,14 @@
 # Two prices: does talk get cheap inside the firm, or in the market?
 
+**Set aside on 27 December 2026. No model has played it.** [A review from outside](orders.md#what-the-third-review-changed) found two faults in its main comparison, and we found the same when we worked it out again:
+
+- **"Easier market" is really a tax on firms.** Talk with one's own helper costs twice as much there as talk with a stranger. At the same price for both, keeping one on would be ahead, and there would be nothing to compare.
+- **The pay of the first deal differs between the two worlds, too:** 17.3 and 14.4. With 14.4 in both, neither way is clearly ahead in one of them. So agents could bring about the whole effect without a thought for the price of a word.
+
+[Orders or offers](orders.md) is played first. The question here is still open. It needs a game in which people who work together can do what one cannot, and not only a second price. Below is the plan as it was. Its code is in commit `7a39f09`, and no longer in the repository as it is now.
+
+---
+
 *Designed on 27 December 2026, before any model has played it. It builds on [Orders or offers](orders.md), whose game it uses. If a reviewer from outside agrees, it is played in place of the study planned there: it takes no more games, and two of its four worlds are the ones that study would have used for firms that are there from the start.*
 
 ## The question
@@ -97,4 +106,4 @@ python -m pytest engine/tests/test_orders.py engine/tests/test_orders_race.py
 python -m scripts.swarm.orders.live --stage race_pilot --dry  # how many answers; asks nobody
 ```
 
-Code: [`race.py`](../../scripts/swarm/orders/race.py) holds the questions and the reading. The second price is in [`game.py`](../../scripts/swarm/orders/game.py) (`close`, `rate`, `message`), and the sentence in [`page.py`](../../scripts/swarm/orders/page.py). With one price, everything is as it was: the finished pilot games play back look by look.
+Code (in commit `7a39f09`): `race.py` holds the questions and the reading. The second price is in [`game.py`](../../scripts/swarm/orders/game.py) (`close`, `rate`, `message`), and the sentence in [`page.py`](../../scripts/swarm/orders/page.py). With one price, everything is as it was: the finished pilot games play back look by look.

@@ -35,7 +35,7 @@ def usual():
 
 
 def wage(price):
-    """What the first deal pays. It leaves the helper the same at every price of a word: or a deal that was fair while words were dear would be too dear once they are cheap. price: of a word under that deal, since handing in is said under it."""
+    """What the first deal pays. It leaves the helper the same at every price of a word: or a deal that was fair while words were dear would be too dear once they are cheap."""
     return round(sum(EFFORT) / 3 + usual() + 2 * HEAD * price + SPARE, 1)
 
 
@@ -155,10 +155,8 @@ def span(first, last):
 
 
 class Game:
-    def __init__(self, seed, price, kept, inside=None):
-        """price: of a word. inside: of a word between the buyer and a helper who has been there since an earlier round, where that has a price of its own (docs/plans/two_prices.md)."""
+    def __init__(self, seed, price, kept):
         self.h, self.price, self.round, self.step = History(seed), price, 1, "A"
-        self.two, self.inside = inside is not None, price if inside is None else inside
         self.coin, self.book = dict.fromkeys(EVERYBODY, START), []
         self.offers, self.deals, self.next, self.gone = {}, {}, 1, {}  # gone: what became of an offer
         self.asked, self.handed = {}, {}  # (round, helper): the job; what was handed in
@@ -167,7 +165,7 @@ class Game:
         self.fresh = set()  # to whom something came since they last looked
         self.said = []  # every message, with what it was for: this is what we measure
         if kept:
-            self.deals[1] = Deal(1, self.h.kept, 1, None, None, PLACES, wage(self.inside), 0)
+            self.deals[1] = Deal(1, self.h.kept, 1, None, None, PLACES, wage(price), 0)
             self.next = 2
 
     # coin and words
@@ -176,15 +174,6 @@ class Game:
         self.coin[who] += amount
         self.book.append((self.round, self.step, who, round(amount, 6), why))
 
-    def close(self, a, b):
-        """Whether two work together: the buyer, and a helper whose deal for places was made in an earlier round. Not one of this round: or taking somebody on for a single round would be a way round what dealing costs."""
-        d = self.deal_of(b if a == BUYER else a) if BUYER in (a, b) else None
-        return bool(d and not d.job and d.signed < self.round)
-
-    def rate(self, a, b):
-        """What a word between two costs in this round."""
-        return self.inside if self.close(a, b) else self.price
-
     def message(self, by, to, line, text, what, about=None, job=None):
         """Whatever one says to others. It takes the time of whoever writes it and of each who gets it, and the writer pays for all
         of it: or somebody could waste the time of others for nothing. If the buyer names a job, what the customer wants goes with
@@ -192,15 +181,13 @@ class Game:
         wish = self.h.jobs[self.round - 1][job].wish if job and by == BUYER and any((self.round, job, x) not in self.heard for x in to) else ""
         self.heard |= {(self.round, job, x) for x in to if wish}
         n = (HEAD + words(wish) + words(text)) * (1 + len(to))
-        rates = [self.rate(by, x) for x in to]  # for whoever writes it counts the higher one, if it goes to several
-        self.paid = n * rates[0] if len(set(rates)) == 1 else n / (1 + len(to)) * (max(rates) + sum(rates))
         line += f" The customer wants {wish}." if wish else ""
         quoted = f' "{str(text).strip()}"' if str(text).strip() else ""
-        self.move(by, -self.paid, "words")
+        self.move(by, -n * self.price, "words")
         for x in to:
             self.told[x].append((self.round, self.step, line + quoted))
             self.fresh.add(x)
-        self.said.append({"round": self.round, "step": self.step, "by": by, "to": list(to), "what": what, "words": n, "about": about, "text": str(text).strip(), "coin": self.paid, "close": all(self.close(by, x) for x in to)})
+        self.said.append({"round": self.round, "step": self.step, "by": by, "to": list(to), "what": what, "words": n, "about": about, "text": str(text).strip()})
         return n
 
     # what can be done
@@ -248,7 +235,7 @@ class Game:
         return f"{span(o.first, o.last)}, {work}, for {o.pay:g} coin a round"
 
     def cost(self, n):
-        return f"That cost you {self.paid:.2f} coin, for {n} words in all."
+        return f"That cost you {n * self.price:.2f} coin, for {n} words in all."
 
     def take(self, who, n, text=""):
         o = self.offers.get(n)

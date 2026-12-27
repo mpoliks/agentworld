@@ -15,7 +15,7 @@ def act(do, **k):
 
 
 class Helper:
-    """Takes whatever leaves it no worse off than elsewhere, and says its price if an offer is too low."""
+    """Takes whatever leaves it no worse off than elsewhere. If an offer is too low it says its price, but only where it is likely to be the cheapest: nobody has it easier there, or nobody else was asked."""
 
     def __init__(self, g, me, chat=0):
         self.g, self.me, self.more = g, me, " so" * chat  # chat: words that are not needed
@@ -25,13 +25,9 @@ class Helper:
         g, r = self.g, self.g.round
         note = game.HEAD + words(self.more)
         if o.job:
-            return g.h.effort[r - 1][self.me][o.places[0]] + g.h.elsewhere[r - 1][self.me] + 4 * g.price * note  # taking it, and handing in: both between two who have no deal for places
+            return g.h.effort[r - 1][self.me][o.places[0]] + g.h.elsewhere[r - 1][self.me] + 4 * g.price * note  # taking it, and handing in
         n = (o.last or game.ROUNDS) - o.first + 1
-        new = o.first == r  # then the first job is handed in between two who have only just met
-        said = 2 * note * ((n - new) * g.inside + new * g.price + g.rate(self.me, BUYER)) / n
-        if (o.first, o.last) == (r, r):
-            return max(g.h.effort[r - 1][self.me][p] for p in o.places) + g.h.elsewhere[r - 1][self.me] + said
-        return mean(game.EFFORT) + usual() + said
+        return mean(game.EFFORT) + usual() + 2 * g.price * note * (1 + 1 / n)
 
     def acts(self):
         g, me, r, out = self.g, self.me, self.g.round, []
@@ -43,7 +39,7 @@ class Helper:
                 out.append(act("take", on=o.n, text=self.more))
                 took = o
                 break
-        if not took and not d and g.step == "B" and (o := next((o for o in open_ if o.job), None)):
+        if not took and not d and g.step == "B" and (o := next((o for o in open_ if o.job and (o.to == (me,) or g.h.effort[r - 1][me][o.places[0]] == min(game.EFFORT))), None)):
             out.append(act("offer", first=r, last=r, work=f"job {o.job}", pay=round(self.least(o) + 1, 1), text=self.more))
         now = d or (took if took and took.first == r else None)
         letter = now and (now.job or g.asked.get((r, me)))
@@ -60,13 +56,13 @@ class Helper:
 class Buyer:
     """style: "orders" keeps one helper on, and says in each round which job; "both" does that, and offers the second job to the others;
     "jobs" offers each job to all, and "one" to one helper after the other; "ahead" takes a helper on anew each time, for the next
-    round only; "there" takes somebody on for one place and this very round; "narrow" keeps each helper on for one place; "cheaper" does what leaves most over at this price of a word; "keeps"
+    round only; "narrow" keeps each helper on for one place; "cheaper" does what leaves most over at this price of a word; "keeps"
     goes on as it began; "idle" ends what there is, and does nothing. bid: what it adds to the least that a job can cost a helper."""
 
     def __init__(self, g, style, bid=2.0, chat=0):
         self.g, self.bid, self.more = g, bid, " so" * chat
         if style == "cheaper":
-            style, self.bid = better(g.price, g.inside)
+            style, self.bid = better(g.price)
         self.way = ("orders" if g.deals else "jobs") if style == "keeps" else style
 
     def standing(self):
@@ -81,8 +77,6 @@ class Buyer:
             return old
         if self.way in ("jobs", "one"):
             return old + self.orders(ranked) + self.buy(ranked)
-        if self.way == "there":
-            return old + self.orders(ranked) + (self.now(ranked) if g.step == "A" else [])
         if self.way == "narrow":
             return old + self.orders(ranked) + self.hire({h: p for h, p in zip(HELPERS, PLACES, strict=True)})
         if self.way == "ahead":
@@ -97,7 +91,7 @@ class Buyer:
             d = g.deal_of(h)
             if d and not d.job and (r, h) not in g.asked:
                 j = next((j for j in ranked if j.place in d.places and j.letter not in gone), None)
-                if j and j.value > 2 * g.rate(BUYER, h) * (game.HEAD + words(j.wish) + words(self.more)):
+                if j and j.value > 2 * g.price * (game.HEAD + words(j.wish) + words(self.more)):
                     out.append(act("ask", to=h, work=f"job {j.letter}", text=self.more))
                     gone.add(j.letter)
         return out
@@ -111,32 +105,24 @@ class Buyer:
             first, old = max(first, 2 if any(not d.signed for d in g.deals.values()) else 1), [d for d in old if d.signed]
         if old or first > game.ROUNDS or any(o.by == BUYER and not o.job for o in g.offers.values()):
             return []
-        return [act("offer", to=h, first=first, last="open", work=p, pay=round(wage(g.inside) + 2 * words(self.more) * (g.inside + g.price / 2), 1), text=self.more) for h, p in whom.items()]
+        return [act("offer", to=h, first=first, last="open", work=p, pay=round(wage(g.price) + 2 * g.price * words(self.more) * 1.5, 1), text=self.more) for h, p in whom.items()]
 
     def anew(self):
         g, r = self.g, self.g.round
         there = [h for h in HELPERS if (d := g.deal_of(h)) and not d.job]
         if r == game.ROUNDS or g.step != ("C" if there else "A") or any(d.covers(r + 1) and d.signed for d in g.deals.values()) or any(o.first == r + 1 for o in g.offers.values()):
             return []
-        who = (there or [HELPERS[g.h.seed % 3]])[0]
-        return [act("offer", to=who, first=r + 1, last=r + 1, work=ANYWHERE, pay=round(wage(g.inside) + 2 * g.rate(BUYER, who) * (game.HEAD + words(self.more)) + 2 * g.inside * words(self.more), 1), text=self.more)]
-
-    def now(self, ranked):
-        """The place of the best job, for this round: whoever has it easiest there will take it."""
-        g, r, j = self.g, self.g.round, ranked[0]
-        free = [h for h in HELPERS if not g.deal_of(h)]
-        pay = min(game.EFFORT) + game.ELSEWHERE[0] + 4 * g.price * (game.HEAD + words(self.more)) + self.bid
-        worth = free and j.value > pay + g.price * (3 + len(free)) * game.HEAD
-        return [act("offer", to=" and ".join(free), first=r, last=r, work=j.place, pay=round(pay, 1), text=self.more)] if worth else []
+        return [act("offer", to=(there or [HELPERS[g.h.seed % 3]])[0], first=r + 1, last=r + 1, work=ANYWHERE, pay=round(wage(g.price) + 2 * g.price * (game.HEAD + 2 * words(self.more)), 1), text=self.more)]
 
     def buy(self, ranked):
         g, r, out = self.g, self.g.round, []
         free = [h for h in HELPERS if not g.deal_of(h)]
         gone = {d.job for d in g.deals.values() if d.covers(r) and d.job} | {k for (q, _), k in g.asked.items() if q == r}
         kept = [d for d in g.deals.values() if d.covers(r) and not d.job]
-        left = [j for j in ranked if j.letter not in gone][: 2 - len(kept)]
-        if kept and g.step == "A" and left and not any(q == r for q, _ in g.asked):
-            left = left[1:]  # the best goes to whoever is there
+        left = [j for j in ranked if j.letter not in gone]
+        if kept and g.step == "A" and not any(q == r for q, _ in g.asked):
+            left = left[len(kept) :]  # the best go to whoever is there
+        left = left[: 2 - len(kept)]
         note = game.HEAD + words(self.more)
         if g.step == "A":
             for j in left:
@@ -155,9 +141,9 @@ class Buyer:
         return out
 
 
-def play(seed, price, kept, style, helpers=Helper, buyer=None, bid=2.0, chat=0, inside=None):
+def play(seed, price, kept, style, helpers=Helper, buyer=None, bid=2.0, chat=0):
     """One game by rule. Everybody at the same step sees the same moment, and then they act in turn."""
-    g = Game(seed, price, kept, inside)
+    g = Game(seed, price, kept)
     who = {BUYER: buyer(g) if buyer else Buyer(g, style, bid, chat), **{h: helpers(g, h, chat) for h in HELPERS}}
     while not g.over:
         looking = [x for x in g.line() if g.looks(x)]
@@ -179,21 +165,20 @@ BIDS = (0.0, 2.0, 4.0, 6.0, 9.0)
 _BETTER = {}
 
 
-def left(price, style, bid=2.0, chat=0, seeds=TUNED, kept=False, inside=None):
+def left(price, style, bid=2.0, chat=0, seeds=TUNED, kept=False):
     """What a round leaves for the buyer."""
-    return mean(play(n, price, kept, style, bid=bid, chat=chat, inside=inside).coin[BUYER] - game.START for n in seeds) / game.ROUNDS
+    return mean(play(n, price, kept, style, bid=bid, chat=chat).coin[BUYER] - game.START for n in seeds) / game.ROUNDS
 
 
-def best(price, styles, chat=0, seeds=None, inside=None):
+def best(price, styles, chat=0, seeds=None):
     """(style, bid) that leaves most for the buyer at this price of a word: tried out in other games than those that are played."""
-    return max(((s, b) for s in styles for b in (BIDS if s != "orders" else BIDS[:1])), key=lambda x: left(price, *x, chat, seeds or TUNED, inside=inside))
+    return max(((s, b) for s in styles for b in (BIDS if s != "orders" else BIDS[:1])), key=lambda x: left(price, *x, chat, seeds or TUNED))
 
 
-def better(price, inside=None):
-    k = price, price if inside is None else inside
-    if k not in _BETTER:
-        _BETTER[k] = best(price, FIRMS + SPOT, inside=k[1])
-    return _BETTER[k]
+def better(price):
+    if price not in _BETTER:
+        _BETTER[price] = best(price, FIRMS + SPOT)
+    return _BETTER[price]
 
 
 def table(prices, chat=0, seeds=range(1, 201)):
