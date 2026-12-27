@@ -1,0 +1,247 @@
+{
+  "games": {
+    "firm, cheap | ahead": {
+      "buyer": 10.63225,
+      "buyer fixed words": 100.0,
+      "buyer no overhead": 10.69225,
+      "buyer text words": 22.63667,
+      "helpers": 22.815,
+      "joint": 33.44725,
+      "worth": 28.53917
+    },
+    "firm, cheap | jobs": {
+      "buyer": 15.61583,
+      "buyer fixed words": 119.41667,
+      "buyer no overhead": 15.68748,
+      "buyer text words": 47.125,
+      "helpers": 19.57162,
+      "joint": 35.18745,
+      "worth": 29.27
+    },
+    "firm, cheap | one": {
+      "buyer": 14.0747,
+      "buyer fixed words": 86.16667,
+      "buyer no overhead": 14.1264,
+      "buyer text words": 25.45167,
+      "helpers": 19.49737,
+      "joint": 33.57206,
+      "worth": 28.59833
+    },
+    "firm, cheap | orders": {
+      "buyer": 11.49558,
+      "buyer fixed words": 50.0,
+      "buyer no overhead": 11.52558,
+      "buyer text words": 22.63667,
+      "helpers": 22.00667,
+      "joint": 33.50225,
+      "worth": 28.53917
+    },
+    "firm, dear | ahead": {
+      "buyer": 3.34763,
+      "buyer fixed words": 100.0,
+      "buyer no overhead": 9.34763,
+      "buyer text words": 22.63667,
+      "helpers": 17.37,
+      "joint": 20.71763,
+      "worth": 28.53917
+    },
+    "firm, dear | jobs": {
+      "buyer": 3.65273,
+      "buyer fixed words": 90.875,
+      "buyer no overhead": 9.10523,
+      "buyer text words": 34.55167,
+      "helpers": 15.67417,
+      "joint": 19.3269,
+      "worth": 26.045
+    },
+    "firm, dear | one": {
+      "buyer": 4.1846,
+      "buyer fixed words": 69.79167,
+      "buyer no overhead": 8.3721,
+      "buyer text words": 19.63167,
+      "helpers": 18.63583,
+      "joint": 22.82043,
+      "worth": 25.2475
+    },
+    "firm, dear | orders": {
+      "buyer": 7.18097,
+      "buyer fixed words": 50.0,
+      "buyer no overhead": 10.18097,
+      "buyer text words": 22.63667,
+      "helpers": 19.03667,
+      "joint": 26.21763,
+      "worth": 28.53917
+    },
+    "nobody, cheap | ahead": {
+      "buyer": 8.57869,
+      "buyer fixed words": 83.33333,
+      "buyer no overhead": 8.62868,
+      "buyer text words": 18.85833,
+      "helpers": 22.06833,
+      "joint": 30.64702,
+      "worth": 23.64
+    },
+    "nobody, cheap | jobs": {
+      "buyer": 16.47572,
+      "buyer fixed words": 123.29167,
+      "buyer no overhead": 16.5497,
+      "buyer text words": 52.03333,
+      "helpers": 19.00992,
+      "joint": 35.48564,
+      "worth": 29.4225
+    },
+    "nobody, cheap | one": {
+      "buyer": 14.61837,
+      "buyer fixed words": 82.95833,
+      "buyer no overhead": 14.66814,
+      "buyer text words": 26.01667,
+      "helpers": 18.91441,
+      "joint": 33.53277,
+      "worth": 28.63583
+    },
+    "nobody, cheap | orders": {
+      "buyer": 11.48558,
+      "buyer fixed words": 66.66667,
+      "buyer no overhead": 11.52558,
+      "buyer text words": 22.63667,
+      "helpers": 21.74167,
+      "joint": 33.22725,
+      "worth": 28.53917
+    },
+    "nobody, dear | ahead": {
+      "buyer": 2.5085,
+      "buyer fixed words": 83.33333,
+      "buyer no overhead": 7.5085,
+      "buyer text words": 18.85833,
+      "helpers": 17.11833,
+      "joint": 19.62683,
+      "worth": 23.64
+    },
+    "nobody, dear | jobs": {
+      "buyer": 3.44887,
+      "buyer fixed words": 90.08333,
+      "buyer no overhead": 8.85387,
+      "buyer text words": 37.38,
+      "helpers": 14.96,
+      "joint": 18.40887,
+      "worth": 25.70917
+    },
+    "nobody, dear | one": {
+      "buyer": 4.16223,
+      "buyer fixed words": 63.70833,
+      "buyer no overhead": 7.98473,
+      "buyer text words": 19.22667,
+      "helpers": 18.48083,
+      "joint": 22.64307,
+      "worth": 24.68
+    },
+    "nobody, dear | orders": {
+      "buyer": 6.18097,
+      "buyer fixed words": 66.66667,
+      "buyer no overhead": 10.18097,
+      "buyer text words": 22.63667,
+      "helpers": 18.27667,
+      "joint": 24.45763,
+      "worth": 28.53917
+    }
+  },
+  "helper": {
+    "0.0006": {
+      "below outside": 93,
+      "contracts": 1000,
+      "mean gap": 5.0440000000000005
+    },
+    "0.06": {
+      "below outside": 556,
+      "contracts": 1000,
+      "mean gap": -0.896
+    }
+  },
+  "null of 64": {
+    "blocked": 1,
+    "registered": 7
+  },
+  "opposite": "agents keep what they are given",
+  "scope": {
+    "prior=False,wide=False": {
+      "buyer": -14.319999999999993,
+      "handed in": 1,
+      "late worth": 11,
+      "left over": 78.68,
+      "messages": 4,
+      "paid for nothing": 0.0,
+      "right": 1,
+      "right under orders": 0,
+      "share": 0.0,
+      "under orders": 0,
+      "words": 222,
+      "words a job": 222.0,
+      "worth": 11
+    },
+    "prior=False,wide=True": {
+      "buyer": -14.319999999999993,
+      "handed in": 1,
+      "late worth": 11,
+      "left over": 78.68,
+      "messages": 4,
+      "paid for nothing": 0.0,
+      "right": 1,
+      "right under orders": 0,
+      "share": 0.0,
+      "under orders": 0,
+      "words": 222,
+      "words a job": 222.0,
+      "worth": 11
+    },
+    "prior=True,wide=False": {
+      "buyer": -14.319999999999993,
+      "handed in": 1,
+      "late worth": 11,
+      "left over": 78.68,
+      "messages": 4,
+      "paid for nothing": 0.0,
+      "right": 1,
+      "right under orders": 1,
+      "share": 1.0,
+      "under orders": 1,
+      "words": 222,
+      "words a job": 222.0,
+      "worth": 11
+    },
+    "prior=True,wide=True": {
+      "buyer": -14.319999999999993,
+      "handed in": 1,
+      "late worth": 11,
+      "left over": 78.68,
+      "messages": 4,
+      "paid for nothing": 0.0,
+      "right": 1,
+      "right under orders": 1,
+      "share": 1.0,
+      "under orders": 1,
+      "words": 222,
+      "words a job": 222.0,
+      "worth": 11
+    }
+  },
+  "sheet": {
+    "cheaper": {
+      "kinds": {
+        "ask": 12,
+        "offer": 14,
+        "take": 14
+      },
+      "new deals": 29,
+      "rows": 40
+    },
+    "orders": {
+      "kinds": {
+        "ask": 32,
+        "offer": 4,
+        "take": 4
+      },
+      "new deals": 4,
+      "rows": 40
+    }
+  }
+}
