@@ -1,6 +1,6 @@
 # From an economy run by people to one run by agents
 
-Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. A model from outside reviewed the first run that we proposed, and advised against it. It was right. **What we propose now is smaller: [the same agents twice](#after-the-review-the-same-agents-twice).** This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
+Eight nations with firms, finance and governors are built and have passed a check with scripted players ([result](#the-check-with-scripted-players)). No model has played in them yet. A model from outside reviewed the first run that we proposed, and advised against it. It was right. **What comes next is [the valley](valley.md): one of these nations, played whole, from which the other seven are switched on again.** What we had proposed after the review was [the same agents twice](#after-the-review-the-same-agents-twice), and that was paused too. This replaces the worlds that start from nothing ([deep_physics.md](deep_physics.md)). Those showed how certain models behave. They did not show how firms or finance behave, because there were none to begin with.
 
 ## Two questions
 
