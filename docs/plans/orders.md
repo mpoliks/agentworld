@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Two pilots have been played with earlier forms of the game, and each showed a fault that is mended now. The study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the second pilot](#what-the-second-pilot-showed). Each section says what was known at the time.*
+*Built on 27 December 2026. Three pilots have been played, each after faults in the one before were mended. In the third one of two models passes. The study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [a review from outside](#what-the-second-review-changed) and [the pilots](#what-the-third-pilot-showed). Each section says what was known at the time.*
 
 **The question.** When talking costs agents almost nothing, do they stop keeping somebody on who does what is asked, and buy each piece of work by itself? That is the first half of [the question behind the larger world](transition.md). The second half, new layers of finance, gets a test of its own later.
 
@@ -70,7 +70,7 @@ We also show, for each model and version, the worth of the finished work, words 
 
 ## What it would mean
 
-Two models, INTELLECT-4 and GPT-6 Luna, play the same twelve histories in all four versions: 96 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
+Two models, INTELLECT-4 and [a second one that passes the pilot](#what-the-third-pilot-showed), play the same twelve histories in all four versions: 96 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
 
 | Share with dear words, and with cheap ones | A helper on hand: what becomes of firms that are there? | Nobody: do firms form? |
 |---|---|---|
@@ -111,7 +111,7 @@ So "cannot tell" would not mean that there is no effect.
 
 ## A new pilot first
 
-INTELLECT-4 plays one history and GPT-6 Luna another, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
+INTELLECT-4 plays one history and the second model another, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
 
 - less gets done than the two limits above;
 - more than 5% of the answers cannot be read;
@@ -119,6 +119,27 @@ INTELLECT-4 plays one history and GPT-6 Luna another, neither used before or aft
 or if in more than 5% of the deals an agent did something other than it meant. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do. What it did is compared afterwards. The program does not start the study without that.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What the third pilot showed
+
+The mended game, on 27 December. All answers could be read, and **every job handed in was right,** 75 of 75. So what the customer wants gets through. INTELLECT-4 passes. GPT-6 Luna does not. Worth of finished work, beside the thriftiest player by rule:
+
+| | Whole game | Rounds 5 to 8 |
+|---|---|---|
+| Limit | 50% | 70% |
+| INTELLECT-4, history 96 | 94% | 84% |
+| GPT-6 Luna, history 97, little thinking | 53% | 54% |
+| GPT-6 Luna, history 98, medium thinking: all four versions | 69% | 60% |
+| with cheap words only | 100% | 100% |
+| with dear words only | 37% | 20% |
+
+- **With little thinking** GPT-6 Luna bid too low, heard nothing, and waited, whatever words cost. [Those four games](../../outputs/orders/pilot_3_little_thinking) are kept.
+- **With more thinking** it does as well as the best player by rule while words are cheap. While they are dear, it makes one offer to one helper, does not know who has it easiest, and lets the job go when nothing comes back. This is what dear words are supposed to do. But where hardly anything is finished, there is no share to read. So as it stands this model cannot be used for the study.
+- **One more fault, not mended yet.** A helper who takes a job and does not hand it in at once gets no other look in that round, unless something new comes. It happened once in these twelve games, and cost GPT-6 Luna a job worth 41. A helper who still owes a job will look again.
+
+**Open: the second model.** It will be chosen by whether it gets enough done in a pilot, not by what it does with firms. The study does not start before that, and not before the blind reading.
+
+**What was seen.** Whoever wrote this has read thoughts and acts of the games of GPT-6 Luna with little thinking, of its two games with dear words, and of one round of INTELLECT-4. The shares have not been looked at. The games are packed until the sheet has been read.
 
 ## What the second pilot showed
 
@@ -131,8 +152,6 @@ Both models played 8 games on 27 December, after the changes that the second rev
 **First try: say it outright.** A sentence was added, that helpers know only what Quill writes to them. In 32 first looks, not used for anything else, INTELLECT-4 then said it for 36 of 39 jobs, and GPT-6 Luna for about half. That is not enough.
 
 **What is done:** what the customer wants goes with the job. Players by rule have always said it, so no number in the tables above changes.
-
-**It was played again** with the mended game: INTELLECT-4 in history 96, GPT-6 Luna in history 97. Every job handed in was right, 36 of 36 and 18 of 18, and no act was refused. INTELLECT-4 passes, with 94% of what the player by rule finishes, and 84% in rounds 5 to 8. GPT-6 Luna does not, with 53% and 54%. It bid 5 or 8 coin for work that costs a helper 9 or more, heard nothing, and waited, with cheap words as well as with dear ones. It wrote about 350 tokens for each answer, thoughts included, where INTELLECT-4 wrote about 2,000. So it is asked to think more, at the "medium" setting instead of "low", in the pilot and in the study, and it plays its four games again in history 98. [The four games with little thinking](../../outputs/orders/pilot_3_little_thinking) are kept.
 
 **What had gone wrong in the first pilot did not come back.** No offer was meant for another round than it said, and nobody skipped a round because of old news. 3 of the 218 acts of INTELLECT-4 were refused.
 
