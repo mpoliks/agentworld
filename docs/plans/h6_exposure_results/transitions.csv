@@ -1,0 +1,11 @@
+21-40,41-100,101-120,histories
+equal,equal,equal,67
+equal,equal,lower,1
+equal,higher,equal,3
+equal,higher,higher,1
+equal,lower,equal,1
+higher,equal,equal,4
+higher,higher,equal,2
+higher,higher,higher,13
+lower,equal,higher,1
+lower,lower,lower,3
