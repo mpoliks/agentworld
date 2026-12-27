@@ -50,7 +50,7 @@ def test_what_the_valley_says_back_can_be_written_in_the_same_words():
     s, stuffs, grounds = g.raw[0], g.stuffs, g.grounds
     for gives in ("5 coin", "2*has('Fern', 'coin') coin", f"3 {s}", "a day's work", "a day's work on upper 3", "thing 4", "thing 4 until day 30", "the upper field", "the upper field until day 9", "what Fern gets from deal 5", "0.3 of what Fern gets from deal 5", "the say over Pot", "page old song"):
         for when in ("now", "day 5", "every day from 5 to 9", "every 3 days from 5 to 20", "every day from 5", "every 3 days from 5", "once from 5 to 9"):
-            if when.startswith("every") and not gives[0].isdigit() and "work" not in gives or gives.startswith("0.3") and when.startswith("every"):
+            if when.startswith("every") and "coin" not in gives and s not in gives and "work" not in gives and not ("gets" in gives and when.startswith("every day")):
                 with pytest.raises(Refused, match="only once"):
                     L.line(x("Cleo", gives, "Dean", when), 1, stuffs, grounds)
                 continue
@@ -58,6 +58,16 @@ def test_what_the_valley_says_back_can_be_written_in_the_same_words():
             b = L.line(x("Cleo", L.what(a), "Dean", L.days(a)), 1, stuffs, grounds)
             assert a == b, (gives, when, L.says(a))
     assert L.gives("a day's work, and then whoever gets it says each day what it is", stuffs, grounds) == {"kind": "work", "job": ""}
+
+
+def test_what_one_gets_can_be_written_as_each_day_to_the_end():
+    g = world()
+    d = deal(g, "Dean", [x("Dean", "3 coin", "Iris", "every day from 1 to 9")], "Iris")
+    for when, first in (("every day from 1 to 9", 0), ("every day from 1 to 50", 0), ("every day from 1", 0), ("every day from 4 to 9", 4)):
+        a = g.draft("Iris", [x("Iris", f"what Iris gets from deal {d.n}", "Hale", when)])[0]
+        assert (a.first, a.last) == (first, first), when
+    with pytest.raises(Refused, match="for good"):
+        g.draft("Iris", [x("Iris", f"what Iris gets from deal {d.n}", "Hale", "every day from 1 to 5")])
 
 
 # --- what we have names for

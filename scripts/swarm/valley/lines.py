@@ -197,7 +197,7 @@ def line(x, today, stuffs, grounds):
         raise Refused(f"a line needs somebody who gives and somebody else who gets: {x}")
     if a.kind == "work" and a.first == 0:
         a.first = a.last = today
-    if a.kind not in ("amount", "work") and a.times() != 1:
+    if a.kind not in ("amount", "work") and a.times() != 1 and not (a.kind == "gets" and a.every == 1):  # on each day: see draft
         raise Refused(f"{x.get('gives')} can be given only once: now, on one day, or once from one day to another")
     if a.asks and a.first == 0:
         raise Refused("what is given at once cannot wait for somebody to ask")

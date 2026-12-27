@@ -31,7 +31,7 @@ def test_the_page_puts_no_ideas_into_anybodys_head():
 def test_everybody_reads_the_same_rules_and_only_the_price_of_a_word_differs():
     a, b = (page.rules(first.morning(207, v).g).split("\n") for v in ("dear", "cheap"))
     other = [(x, y) for x, y in zip(a, b, strict=True) if x != y]
-    assert len(other) == 1 and other[0][0].replace("0.012 for", "0.00012 for") == other[0][1]
+    assert len(other) == 1 and other[0][0].replace("costs 0.012 *", "costs 0.00012 *") == other[0][1]
     assert "gets from deal" not in page.rules(first.morning(207, "cheap and flat").g) and "got(5)" not in page.rules(first.morning(207, "cheap and flat").g)
 
 

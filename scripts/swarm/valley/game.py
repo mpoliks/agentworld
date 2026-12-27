@@ -279,6 +279,11 @@ class Valley(Earth):
                 a.what = self.named(a.what)
                 if a.n not in self.deals or a.what not in self.deals[a.n].gets:
                     raise Refused(f"{a.what} gets nothing from deal {a.n}")
+                if a.times() != 1:  # on each day from now to the end of that deal, which comes to the same as once and for good
+                    ends = [x.last for x in self.deals[a.n].lines]
+                    if a.last is not None and (None in ends or a.last < max(ends)):
+                        raise Refused(f"deal {a.n} goes on after day {a.last}, and what {a.what} gets from it can only be given for good: now, or on one day")
+                    a.first = a.last = 0 if a.first <= self.day and not a.asks else a.first
             if a.kind == "say":
                 a.what = self.named(a.what)
                 if a.what not in self.purses:
@@ -483,7 +488,7 @@ class Valley(Earth):
             raise Refused(f"a purse cannot be called {name!r}")
         say = {self.named(x) for x in (say or [by])}
         if not say <= set(self.seats) or not 1 <= int(need) <= len(say):
-            raise Refused("the say over a purse is with people, and not more of them have to agree than there are")
+            raise Refused(f"the say over {name} would be with {', '.join(sorted(say))}, so {need} cannot have to agree. Name the others who have it")
         self.talk(by, HEAD, len(say - {by}), "purse")
         self.purses[name] = Purse(name, by, say, int(need))
         self.note("purse", by=by, name=name, say=sorted(say), need=int(need))
