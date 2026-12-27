@@ -110,7 +110,7 @@ So "cannot tell" would not mean that there is no effect.
 
 ## A new pilot first
 
-INTELLECT-4 plays one history and GPT-6 Luna another, neither used again, in all four versions: 8 games. The study does not start if, for either model,
+INTELLECT-4 plays one history and GPT-6 Luna another, neither used again, in all four versions: 8 games. Each model is asked at one host, the same as in the study. For GPT-6 Luna that is Google Vertex: the cheaper host that we began with turned most questions away, and its three answers are not used. The study does not start if, for either model,
 
 - less gets done than the two limits above;
 - more than 5% of the answers cannot be read;

@@ -31,6 +31,7 @@ SEALED = "open_after_the_blind_reading.tar.gz"
 SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 STAGES = {"pilot_2": {"intellect4": (94,), "gpt6luna": (95,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
 REPLY = 12000  # tokens that an answer may take, thinking included
+WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 UNREAD, WRONG = 0.05, 0.05  # so many answers may be unreadable; and in so many deals an agent may do what it did not mean
 
 
@@ -268,7 +269,7 @@ def main():
     from scripts.swarm.native import model_screen
 
     models = list(STAGES[a.stage])
-    model_screen.MORE.update({f"live {m}": before.MODELS[m][:2] for m in models})
+    model_screen.MORE.update({f"live {m}": (before.MODELS[m][0], WHERE.get(m, before.MODELS[m][1])) for m in models})
     if a.read:
         tell(a.stage)
         if a.publish:
