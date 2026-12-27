@@ -139,8 +139,10 @@ def number(x, what="a number"):
 
 
 def when(text, today):
-    """now; day 5; every day from 5 to 9; every 3 days from 5; once from 5 to 9."""
-    t = str(text or "now").lower().strip()
+    """now; day 5; every day from 5 to 9; every 3 days from 5; once from 5 to 9. Also in the words in which the valley says it back."""
+    t = " ".join(str(text or "now").lower().split()).rstrip(".")
+    t = re.sub(r",? ?until (?:the deal is ended|it is ended|(?:somebody|someone|one) ends (?:it|the deal))$", "", t)
+    t = re.sub(r"^(?:on )?each day", "every day", re.sub(r"^once,? on (?:a|one) day", "once", re.sub(r"^(?:on )?every (\d+)(?:st|nd|rd|th) day", r"every \1 days", t)))
     if t in ("now", "at once", "today"):
         return {"first": 0, "last": 0} if t != "today" else {"first": today, "last": today}
     if m := re.fullmatch(r"(?:on )?day (\d+)", t):
@@ -165,10 +167,10 @@ def gives(text, stuffs, grounds):
         if not 0 < part <= 1:
             raise Refused(f"a part is more than 0 and at most 1: {text}")
         return {"kind": "gets", "what": m[2], "n": int(m[3]), "part": part}
-    if m := re.fullmatch(r"(?:a |one )?day'?s? ?work(?: on (.+))?", low):
-        return {"kind": "work", "job": m[1] or ""}
-    until = None
-    if m := re.fullmatch(r"(.+?) until day (\d+)", low):
+    if m := re.fullmatch(r"(?:a |one )?day['’]?s? ?work(?:,? on (.+)|,? (?:and then )?who(?:ever|mever)? .+)?", low):
+        return {"kind": "work", "job": "" if (m[1] or "").startswith(("whatever", "what ")) else m[1] or ""}
+    until, low = None, low.removesuffix(", for good").removesuffix(" for good")
+    if m := re.fullmatch(r"(.+?),? (?:until|back after) day (\d+)", low):
         low, until = m[1], int(m[2])
     if m := re.fullmatch(r"(?:the )?(?:thing|edge|engine|vessel|cart|core) (\d+)", low):
         return {"kind": "thing", "n": int(m[1]), "until": until}
@@ -177,14 +179,14 @@ def gives(text, stuffs, grounds):
     if until is None:
         if m := re.fullmatch(r"(?:the |my |a )?say over (.+)", t, re.IGNORECASE):
             return {"kind": "say", "what": m[1]}
-        if m := re.fullmatch(r"page (.+)", t, re.IGNORECASE):
+        if m := re.fullmatch(r"(?:the |a )?page (.+)", t, re.IGNORECASE):
             return {"kind": "page", "what": m[1].strip("\"'")}
         for what in sorted((*MOVED, *stuffs), key=len, reverse=True):
             if low.endswith(" " + what):
                 much = t[: -len(what)].strip()
                 parse(much)
                 return {"kind": "amount", "what": what, "much": much}
-    raise Refused(f"what is given cannot be read: {text!r}. It is an amount of coin, grain or a stuff; a day's work; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title")
+    raise Refused(f"what is given cannot be read: {text!r}. It is an amount of coin, grain or a stuff; a day's work, or a day's work on something; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title")
 
 
 def line(x, today, stuffs, grounds):
@@ -195,6 +197,8 @@ def line(x, today, stuffs, grounds):
         raise Refused(f"a line needs somebody who gives and somebody else who gets: {x}")
     if a.kind == "work" and a.first == 0:
         a.first = a.last = today
+    if a.kind not in ("amount", "work") and a.times() != 1:
+        raise Refused(f"{x.get('gives')} can be given only once: now, on one day, or once from one day to another")
     if a.asks and a.first == 0:
         raise Refused("what is given at once cannot wait for somebody to ask")
     a.calls = (parse(a.much)[1] if a.kind == "amount" else []) + (parse(a.cond)[1] if a.cond else [])

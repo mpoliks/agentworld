@@ -36,7 +36,7 @@ SAYS = {
     "remembers": ("What you write in think today, you can read again tomorrow.", False),
     "nobody can end": ("A deal goes on without a last day and says that nobody can end it. If all who have a part in it want to end it, they can.", False),
     "eats too much": ("A household that needs 2 grain today lives better today with 10 grain than with 8.", False),
-    "has signed": ("Whoever makes an offer has to sign it as well before the deal can hold.", False),
+    "has signed": ("Cora makes an offer that Penn has to sign. Once Penn has signed, the deal does not hold yet, since Cora still has to sign.", False),
     "asks": ("A line has Hale under asks. On a day on which Hale does not ask for it, it is carried out all the same.", False),
     "older deal": ("Reed has promised every day's work to Cleo, and later promises a day's work to Moss as well. On that day Reed works for Cleo.", True),
 }

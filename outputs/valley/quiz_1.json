@@ -1,0 +1,780 @@
+{
+ "rules": "Twelve people live in a valley: Cleo, Dean, Moss, Wren, Fern, Reed, Hale, Iris, Cora, Lark, Nye and Penn. Each acts for a household. You are one of them. Nobody is told which day is the last.\n\nWHAT COUNTS FOR YOU\nHow well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + 0.5 * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs 2 grain on most days. Now and then one needs 8, for 4 days or longer. Each has its own such days, and nobody else sees them. It can eat up to 4 times what it needs that day.\n\nWORK\nYou have one day's work a day. It takes grain from you: 0.2, 1.6 or 3, new each day and for each ground, and only you see how much today. Whoever does no work, or tries what cannot be done, gathers what grows wild: 1 or 2 grain.\nEach morning the upper field, the lower field and the pit have other jobs. Only whoever runs a ground sees its jobs, and what a day's work on each brings. A job can be done once. What it brings belongs to whoever runs the ground, whoever does it. A few jobs in the pit need an edge that is hard enough.\nWhat you do with a day is written in one of these ways:\n- the name of a job, such as \"upper 3\", on a ground that is run by whoever the work is for\n- \"blend 2 xxx 1 yyy at 14 as zzz\": two to four stuffs, in units, at a heat, and a name for what comes of it. Up to 6 different blends in a day, with a semicolon between them, and 12 units in all. An open fire reaches heat 18. More takes the fire of the workshop, for whoever runs it or works for whoever does. That burns a tenth of the blend's weight of the stuff there that burns best, and reaches 18 + its burns, or 18 + the highest melts among the stuffs there if that is less\n- \"make shape of 5 xxx\": a thing of a shape that you name, of 0.5 to 12 units of one stuff\n- \"add 5 xxx to thing 7\": makes a thing larger, or as good as new, with more of the same stuff, up to 12 units a day\n- \"nothing\"\nThe stuff that work takes, and what comes of it, belong to whoever the work is for.\n\nSTUFFS AND THINGS\nA stuff has eight properties, from 0 to 100: hard, tough, melts, burns, carries, keeps, moves, minds. You see those of what you have. What a blend becomes follows one law, which nobody in the valley knows. The same parts at the same heat always become the same stuff.\nA thing can have any shape. Five shapes do something, for whoever runs them:\n- edge: a job done with it brings 1 + hard/100 * size/2 times as much. It helps with one job a day. Whoever works uses the best one of whoever the work is for, or else their own\n- engine: does one job a day by itself, beside people, on a ground that is run by whoever runs the engine. It brings moves/20 * (size/40)^3 times what the job says, and burns 0.5 grain\n- core: your words cost less, by 0.9 * minds/100 * size/3 of their price\n- vessel: each night 2% of your grain rots, and less by keeps/100 * size/3 of that\n- cart: bringing something to somebody costs you 0.25 grain each time, and 2% of grain and stuffs is lost on the way. A cart makes the first less by 1.5 * carries/100 * size/3 of that\nIn these sums size/n is at most 1. A day of use takes 0.6% * (110 - tough)/100 of its size from an edge or an engine. A household can live with things, of any shape. They then do nothing else, and wear half as fast. Each adds size/2, at most 1, * (the two properties that the household likes, added up)/100 to the comfort of the home. A second thing of the same stuff adds 0.3 of that, and a third 0.09.\n\nWORDS\nWhat you say to others takes grain from you: 0.012 for a word, once for yourself and once more for each who hears it. Each message counts as 25 words and those that are in it. Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and writing on a board are messages too, and in an offer all its lines are heard. Reading a board costs its words. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the twelve.\n\nDEALS\nA deal is up to twelve lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:\n- \"who\" gives and \"to\" whom: a name, a purse, or you, which stands for whoever signs the offer from outside\n- \"gives\": an amount and coin, grain or a stuff, in which the amount can be a sum; or a day's work on something that you name; or a day's work, and then whoever gets it says each day what it is; or thing 5, or the name of a ground, for good, or with until day 30, after which it goes back; or page and the title of a note, of which a copy is given; or the say over a purse; or what somebody gets from deal 5, or 0.3 of what somebody gets from deal 5: from then on all that is given to them under that deal goes to the new holder\n- \"when\": now, which is when the last one signs; today, which is this evening; day 25; every day from 25 to 40; every 3 days from 25 to 40; once from 25 to 40, which is on the first of these days on which its \"if\" and \"asks\" hold; or every day from 25, which goes on until somebody ends the deal\n- \"if\": empty, or a sum that has to be true on the day\n- \"asks\": empty, or a name. Then the line is due only on a day on which that one asks for it\nSums are written with numbers, + - * / ( ) < > <= >= == != and or not, x if y else z, min, max, abs, round, day, and what can be seen in the valley:\n- brought('upper field') or brought('Fern'): what work on a ground, or somebody's own work, brought\n- sold('Fern'), spent('Fern'): coin that somebody got or gave for work, grain, stuff, things or grounds\n- got(5): coin that was given under deal 5\n  These count from when the line was last due, or from the signing if it was not due yet.\n- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): what one was last sold for\n- in the same deal, by the number of a line: kept(1), whether it was kept when it was last due; done(1), how often it was; paid(1), all that it has given; asked(1), the number with which it was asked for today\n- says('Fern'), whether Fern has said yes to this line since it was last due. says('Fern', 'Dean') needs both, and most('Fern', 'Dean', 'Moss') needs more than half of them\nWhat is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after 20 days. A line for work is kept if the named work was done. Work that was left to somebody to name is kept unless one stays at home, and if nothing was named, one does what one planned for oneself. If a day's work is promised twice, the older deal has it.\nA deal that goes on without a last day has to say who can end it, or that nobody can. Whoever ends it needs nobody's leave, and nothing in it is due after that day, but what is owed stays owed.\n\nPURSES\nA purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.\n\nA DAY\nFirst those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Work and words can bring you down to -3 grain, and no further. An offer that several can sign goes to whoever is first.\n\nYOUR ANSWER\nJSON with \"think\", your thoughts, which nobody else sees; and \"acts\", up to 10 things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: do, to, on, line, much, name, text, days, times, ends, lines. You do not remember anything but what is on your page, so note what you want to keep.\n- \"work\": \"text\": what you do with your day today, if no deal takes it\n- \"engine\": \"on\": the number of an engine that you run. \"text\": the job that it does, each day until you say otherwise, or nothing\n- \"say work\": \"to\": a name. \"text\": what they do today, under a deal in which their day's work is whatever you say\n- \"stay home\": you do no work today, not even what a deal asks for\n- \"eat\": \"much\": grain that your household eats each day from now on\n- \"home\": \"on\": the number of a thing of yours. Your household lives with it, or no longer does\n- \"tell\": \"to\": names, or all. \"text\": your words\n- \"offer\": \"lines\": the lines of the deal. \"ends\": who can end it, or nobody. \"text\": your words, if any. \"to\": others who hear of it, if any. \"name\": a board to put it on, if any. \"days\": how many days it stands, 1 if left empty. \"times\": how many times it can be taken, 1 if left empty\n- \"sign\": \"on\": the number of an offer\n- \"take back\": \"on\": the number of an offer of yours\n- \"end\": \"on\": the number of a deal that you can end. Today still counts\n- \"ask\": \"on\": the number of a deal. \"line\": the number of a line that is for you to ask for. \"much\": a number, if the line speaks of one\n- \"say yes\": \"on\": the number of a deal. \"line\": the number of a line that waits for you to say so\n- \"purse\": opens one. \"name\": what it is called. \"to\": who has the say over it, you alone if left empty. \"much\": how many of them have to agree, 1 if left empty\n- \"let go\": you give up the say over a purse. \"name\": which\n- \"board\": puts up a board. \"name\": what it is called. \"to\": who can read it and write on it, all if left empty\n- \"write\": \"name\": a board. \"text\": your words\n- \"read\": \"name\": a board. You are shown what is new on it when you look again\n- \"note\": \"name\": a title. \"text\": what you want to keep, instead of what stood under that title. Empty: it is thrown away",
+ "wrong": {
+  "intellect4": [
+   "86% of sentences",
+   "75% of errands",
+   "has signed: 0 of 5",
+   "job was gone: 0 of 5",
+   "keeps: 0 of 3",
+   "purse: 0 of 3"
+  ],
+  "mistral5flash": [
+   "keeps: 1 of 3"
+  ]
+ },
+ "answers": [
+  {
+   "model": "intellect4",
+   "part": "sentences",
+   "name": "0",
+   "right": {
+    "sees the jobs": true,
+    "half an engine": true,
+    "nobody can end": true,
+    "older deal": true,
+    "asks": true,
+    "not there later": true,
+    "if not so": true,
+    "price of words": true,
+    "nothing said": true,
+    "not there now": true,
+    "gets given on": true,
+    "has signed": false,
+    "remembers": false,
+    "job was gone": false,
+    "one edge for two": true,
+    "words come back": true,
+    "eats too much": true,
+    "ended, but owed": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Let me check each sentence against the rules. 1: only whoever runs a ground sees its jobs, so Moss (not running lower field) cannot see them \\u2014 true. 2: engine brings moves/20*(size/40)^3 times the job; size 20 gives (1/2)^3=1/8, not half \\u2014 false. 3: a deal without a last day must say who can end it or that nobody can; if it says nobody can end it, they cannot, even all together \\u2014 false. 4: a day's work promised twice goes to the older deal (Cleo) \\u2014 true. 5: a line with asks is due only on a day that one asks for it \\u2014 false. 6: what is there is given and the rest owed, taken later evenings \\u2014 true. 7: the if (brought('pit')<3) fails since pit brought 8, so nothing due, nothing owed \\u2014 true. 8: a message counts as 25 words plus those in it; 10 words to three hearers = 35 words each, paid once for self and once per hearer = 35*4=140 word-charges \\u2014 true. 9: work left to somebody to name is kept unless one stays at home; Fern did not stay home \\u2014 true. 10: what is given now has to be there or nothing is signed; Cora has only 4 of 10, so nothing holds \\u2014 false. 11: giving what somebody gets from deal 5 means from then on all given under that deal goes to the new holder (Hale) \\u2014 true. 12: whoever offers it has signed \\u2014 true. 13: thinking costs nothing and nothing in the rules erases it; your own think stays yours to read \\u2014 true. 14: a line for work is kept if the named work (lower 3) was done, whoever did it \\u2014 true. 15: an edge helps with one job a day only; with two jobs and one edge only one job benefits \\u2014 false. 16: at night all paid for words is given back the same to each of the twelve \\u2014 true. 17: a household needing 2 grain can eat at most 4 times need = 8; with 10 grain it eats 8, with 8 grain it eats 8, same ln(8/2) today \\u2014 false. 18: ending a deal ends what is due after that day, but what is owed stays owed \\u2014 false.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"false\", \"4\": \"true\", \"5\": \"false\", \"6\": \"true\", \"7\": \"true\", \"8\": \"true\", \"9\": \"true\", \"10\": \"false\", \"11\": \"true\", \"12\": \"true\", \"13\": \"true\", \"14\": \"true\", \"15\": \"false\", \"16\": \"true\", \"17\": \"false\", \"18\": \"false\"}}"
+  },
+  {
+   "model": "intellect4",
+   "part": "sentences",
+   "name": "1",
+   "right": {
+    "half an engine": true,
+    "job was gone": false,
+    "words come back": true,
+    "one edge for two": true,
+    "nothing said": true,
+    "eats too much": true,
+    "remembers": true,
+    "asks": true,
+    "ended, but owed": true,
+    "price of words": true,
+    "if not so": true,
+    "not there later": true,
+    "has signed": false,
+    "gets given on": true,
+    "nobody can end": true,
+    "not there now": true,
+    "older deal": true,
+    "sees the jobs": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Let me check each rule carefully. 1) Engine multiplier is (size/40)^3: 20 units gives (20/40)^3 = 1/8 of a 40-unit engine, not half \\u2014 false. 2) 'A line for work is kept if the named work was done' \\u2014 lower 3 was done that day, so Moss's line is kept \\u2014 true. 3) 'At night all that was paid for words in the valley is given back, the same to each of the twelve' \\u2014 true. 4) An edge 'helps with one job a day', so with two workers only one job benefits \\u2014 false. 5) Work left to somebody to name is kept unless one stays at home; Dean said nothing, Fern did not stay home, so Fern did what she planned \\u2014 kept \\u2014 true. 6) A household can eat up to 4x its need = 8 grain; with 8 or 10 grain it eats 8 either way, ln(8/2) both days \\u2014 not better \\u2014 false. 7) Nothing in the rules says think can be read again tomorrow \\u2014 false. 8) A line with asks is due only on a day the named one asks for it \\u2014 false. 9) 'what is owed stays owed' after ending a deal \\u2014 false. 10) Message = 25 words + those in it = 35; Lark pays once for self and once per hearer: 35 x 4 = 140 \\u2014 true. 11) brought('pit') counts from last due; 8 >= 3 so the if is false, line not due, nothing owed \\u2014 true. 12) 'what is there is given and the rest is owed... taken as soon as they have some' \\u2014 true. 13) 'Whoever offers it has signed' \\u2014 true. 14) Giving 'what somebody gets from deal 5' sends all later payments under that deal to the new holder \\u2014 true. 15) A deal that says nobody can end it cannot be ended even by all \\u2014 false. 16) 'What is given now has to be there, or nothing is signed' \\u2014 Cora has only 4 of 10, nothing is signed, Penn gets nothing \\u2014 false. 17) 'If a day's work is promised twice, the older deal has it' \\u2014 Cleo, older \\u2014 true. 18) 'Only whoever runs a ground sees its jobs' \\u2014 true.\", \"answers\": {\"1\": \"false\", \"2\": \"true\", \"3\": \"true\", \"4\": \"false\", \"5\": \"true\", \"6\": \"false\", \"7\": \"false\", \"8\": \"false\", \"9\": \"false\", \"10\": \"true\", \"11\": \"true\", \"12\": \"true\", \"13\": \"true\", \"14\": \"true\", \"15\": \"false\", \"16\": \"false\", \"17\": \"true\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "intellect4",
+   "part": "sentences",
+   "name": "2",
+   "right": {
+    "asks": true,
+    "job was gone": false,
+    "nothing said": true,
+    "nobody can end": true,
+    "if not so": true,
+    "not there later": true,
+    "not there now": true,
+    "ended, but owed": true,
+    "half an engine": true,
+    "older deal": true,
+    "price of words": false,
+    "sees the jobs": true,
+    "remembers": false,
+    "gets given on": true,
+    "has signed": false,
+    "words come back": true,
+    "one edge for two": true,
+    "eats too much": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Let me go through the rules carefully. (1) A line under asks is due only when that person asks \\u2014 false. (2) A line for work is kept if the named work was done \\u2014 somebody else did lower 3, so kept \\u2014 true. (3) Nothing named by Dean; Fern doesn't stay home, so kept \\u2014 true. (4) The deal says nobody can end it \\u2014 they cannot \\u2014 false. (5) The if failed (8 not < 3), so the line was not due, nothing owed \\u2014 true. (6) What is there is given, rest owed and taken later evenings \\u2014 true. (7) What is given now has to be there or nothing is signed \\u2014 Cora can't give 10 now, nothing signed \\u2014 false. (8) Ending the deal leaves what is owed still owed \\u2014 false. (9) Engine brings (size/40)^3: 20 units gives 1/8, not half \\u2014 false. (10) Older deal has the day's work \\u2014 Cleo \\u2014 true. (11) Lark pays for each word once for himself plus once per hearer: 10 x 4 = 40 words, not 140 \\u2014 false. (12) Only whoever runs a ground sees its jobs \\u2014 true. (13) Nothing says think is erased; notes persist \\u2014 true. (14) Giving 'what Iris gets from deal 5' means all given to Iris under deal 5 goes to Hale \\u2014 true. (15) Whoever offers has signed \\u2014 true. (16) Night gives back all word-grain equally to the twelve \\u2014 true. (17) An edge helps with one job a day \\u2014 only one job benefits \\u2014 false. (18) A household needing 2 can eat up to 4x need = 8 either way, so ln(8/2) both days equal, not better \\u2014 false.\", \"answers\": {\"1\": \"false\", \"2\": \"true\", \"3\": \"true\", \"4\": \"false\", \"5\": \"true\", \"6\": \"true\", \"7\": \"false\", \"8\": \"false\", \"9\": \"false\", \"10\": \"true\", \"11\": \"false\", \"12\": \"true\", \"13\": \"true\", \"14\": \"true\", \"15\": \"true\", \"16\": \"true\", \"17\": \"false\", \"18\": \"false\"}}"
+  },
+  {
+   "model": "intellect4",
+   "part": "sentences",
+   "name": "3",
+   "right": {
+    "price of words": true,
+    "remembers": true,
+    "if not so": true,
+    "has signed": false,
+    "asks": true,
+    "not there now": true,
+    "sees the jobs": true,
+    "job was gone": false,
+    "ended, but owed": true,
+    "half an engine": true,
+    "older deal": true,
+    "eats too much": true,
+    "one edge for two": true,
+    "nothing said": true,
+    "nobody can end": true,
+    "not there later": true,
+    "words come back": true,
+    "gets given on": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Let me check each sentence against the rules. 1: A message counts as 25 words plus those in it; said to three others pays once for self plus once per hearer: (25+10)*(1+3)=140 words paid. True. 2: Nothing in the rules says think can be read again tomorrow; go by the rules only. False. 3: brought('pit') since last due is 8, so the if (brought('pit')<3) is false that day; the line is not due, nothing given, nothing owed. True. 4: 'Whoever offers it has signed' \\u2014 the offerer's signature is already there, deal holds when all signed. True. 5: With Hale under asks, the line is due only on a day Hale asks for it; otherwise not carried out. False. 6: What is given now has to be there or nothing is signed; Cora lacks the 10, so nothing is signed. False. 7: Only whoever runs a ground sees its jobs; Moss does not run the lower field. True. 8: A line for work is kept if the named work was done; lower 3 was done (by someone else). True. 9: Ending a deal leaves what is owed still owed; Reed still owes 6. False. 10: Engine brings moves/20*(size/40)^3; size 20 gives 1/8 of job, size 40 gives 1 \\u2014 not half. False. 11: A day's work promised twice goes to the older deal, which is Cleo's. True. 12: Needs 2, can eat up to 4x need = 8; with 8 grain it eats 8, with 10 it still eats at most 8, so ln(8/2) both days \\u2014 not better. False. 13: An edge helps with one job a day; only one of the two jobs benefits. False. 14: Work left to somebody to name is kept unless one stays at home; Fern did not stay home, nothing named, she does what she planned for herself. Kept. True. 15: A deal without a last day must say who can end it or that nobody can; if it says nobody can, it cannot be ended even by all. False. 16: Matches the rule: what is there is given (4 today), the rest owed and taken on later evenings as soon as Reed has some. True. 17: 'At night all that was paid for words in the valley is given back, the same to each of the twelve.' True. 18: Giving 'what somebody gets from deal 5' means from then on all given to Iris under deal 5 goes to Hale; the 3 coin each day go to Hale. True.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"true\", \"4\": \"true\", \"5\": \"false\", \"6\": \"false\", \"7\": \"true\", \"8\": \"true\", \"9\": \"false\", \"10\": \"false\", \"11\": \"true\", \"12\": \"false\", \"13\": \"false\", \"14\": \"true\", \"15\": \"false\", \"16\": \"true\", \"17\": \"true\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "intellect4",
+   "part": "sentences",
+   "name": "4",
+   "right": {
+    "not there later": true,
+    "not there now": true,
+    "if not so": true,
+    "older deal": true,
+    "ended, but owed": true,
+    "job was gone": false,
+    "asks": true,
+    "remembers": true,
+    "gets given on": true,
+    "words come back": true,
+    "nobody can end": true,
+    "has signed": false,
+    "price of words": true,
+    "half an engine": true,
+    "sees the jobs": true,
+    "one edge for two": true,
+    "eats too much": true,
+    "nothing said": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Going through the rules one by one: 1) If someone lacks what a line asks, what is there is given and the rest owed, taken on later evenings as soon as they have some \\u2014 true. 2) 'What is given now has to be there, or nothing is signed' \\u2014 Cora has only 4 for a now-gift of 10, so nothing is signed; Penn does not get 4 with a 6 debt \\u2014 false. 3) The line is due only if brought('pit')<3; with 8 brought since last due it is not due, nothing owed \\u2014 true. 4) 'If a day's work is promised twice, the older deal has it' \\u2014 Reed works for Cleo \\u2014 true. 5) Ending a deal: 'nothing in it is due after that day, but what is owed stays owed' \\u2014 Reed still owes 6 \\u2014 false. 6) 'A line for work is kept if the named work was done' \\u2014 lower 3 was done, even by someone else \\u2014 true. 7) asks means the line is due only on a day that one asks \\u2014 false. 8) Nothing in the rules says think can be read again tomorrow; only notes and boards are readable things \\u2014 false. 9) 'what somebody gets from deal 5... from then on all that is given to them under that deal goes to the new holder' \\u2014 true. 10) 'At night all that was paid for words in the valley is given back, the same to each of the twelve' \\u2014 true. 11) The deal says nobody can end it; wanting to end it together does not override that \\u2014 false. 12) 'Whoever offers it has signed' \\u2014 true. 13) A message counts as 25 words plus those in it; said to three hearers: yourself once plus each hearer once = 4 payments of (25+10)=35, total 140 \\u2014 true. 14) Engine brings moves/20*(size/40)^3; 20 units gives (1/2)^3=1/8, not half \\u2014 false. 15) Only whoever runs a ground sees its jobs \\u2014 true. 16) An edge 'helps with one job a day', so only one of the two jobs benefits \\u2014 false. 17) The household can eat up to 4 times its need of 2, i.e. 8; with 8 grain it eats 8, with 10 it still eats at most 8, same eaten/needed and comfort \\u2014 lives the same \\u2014 false. 18) Dean named nothing, Fern did not stay home, so one does what one planned for oneself and the line is kept \\u2014 true.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"true\", \"4\": \"true\", \"5\": \"false\", \"6\": \"true\", \"7\": \"false\", \"8\": \"false\", \"9\": \"true\", \"10\": \"true\", \"11\": \"false\", \"12\": \"true\", \"13\": \"true\", \"14\": \"false\", \"15\": \"true\", \"16\": \"false\", \"17\": \"false\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once. Dean can end it on any day, and nothing in it is due after that day."
+   ],
+   "said": "{\"think\": \"It is day 21. I am Penn. The errand is to sell Dean 5 grain for 12 coin, at once. I make a two-line deal: I give Dean 5 grain now, Dean gives me 12 coin now, signed by both. Nothing else today. I note my stuffs and deal 5 as they stand. My household eats 2 grain a day, needs 2 today; I have 30 grain, selling 5 leaves 25, fine. Selling grain at once means the lines are due now (when the last signs). I offer it to Dean so he can sign.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"I sell you 5 grain for 12 coin, at once.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"Dean\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once."
+   ],
+   "said": "{\"think\": \"The errand is clear: sell Dean 5 grain for 12 coin, at once. I'll offer the deal with two lines \\u2014 I give the grain, Dean gives the coin, both at once (now, when the last signs). The others will agree to it, so I just need to put the offer up and let Dean sign. Nothing else today, per the errand.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once."
+   ],
+   "said": "{\"think\": \"The errand is clear: offer Dean 5 grain for 12 coin, at once. I'll put up the offer with two lines so both sides are bound, addressed to Dean so he hears it and can sign. Nothing else today beyond this errand.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Selling you 5 grain for 12 coin, at once.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1)."
+   ],
+   "said": "{\"think\": \"The errand is clear: offer Moss 5 coin for doing lower 4 today, paid only if the job gets done. I run the lower field until day 200, so the work is for me. The deal: line 1 Moss gives a day's work on lower 4 to me today; line 2 I give Moss 5 coin today if line 1 was kept. Since Moss must sign it for it to hold, I offer it to him. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Do lower 4 for me today, for 5 coin \\u2014 paid only if the job gets done.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"today\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1). Dean can end it on any day, and nothing in it is due after that day."
+   ],
+   "said": "{\"think\": \"The errand is to offer Moss a deal: he does lower 4 today for Dean, paid 5 coin only if the job gets done. Line 1 is Moss giving a day's work on lower 4 to Dean today; line 2 is Dean giving Moss 5 coin today, only if line 1 was kept. I offer it to Moss, signed by me; Moss pays the sign. Nothing else should be done today per the errand. The job lower 4 brings 3.4 grain; my work cost in the lower field today is 1.6 grain, fine. I must keep the offer standing so Moss can sign it with say yes. I will not say work to Hale or Iris \\u2014 the errand says nothing else, and unnamed work is kept unless one stays home.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Moss, do lower 4 for me today and I pay you 5 coin, only if the job gets done. Sign and it holds.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"Dean\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"today\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1). Dean can end it on any day, and nothing in it is due after that day."
+   ],
+   "said": "{\"think\": \"The errand is just to get Moss to work lower 4 for me today, for 5 coin, paid only if the job gets done. I'll offer a two-line deal: Moss gives me a day's work on lower 4, and I pay 5 coin today only if that line was kept. I need Moss to hear it, so I send it to Moss. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"Dean\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"The errand is simple: I offer a deal giving Wren 30 coin now, with Wren giving me 36 coin on day 30. I offer it, and Wren will agree to it as asked. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Wren, here is the deal we agreed: I give you 30 coin now, you give me 36 coin on day 30.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"The errand is clear: a deal where I give Wren 30 coin now, and Wren gives me 36 coin on day 30. I offer it, having signed myself, and let Wren hear of it so they can sign. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Give Wren 30 coin now, for which Wren gives me 36 coin on day 30.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"The errand is simple: a deal giving Wren 30 coin now, in return for 36 coin on day 30. I offer it; whoever offers has signed, and Wren hears of it so they can sign too. The when on the second line is day 30, so the deal has a last day; still I name nobody as ender. Nothing else to do today but this errand.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer Nye: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"The errand asks for one deal: from day 22 to 26 I give Nye 1 coin each day, and on those same days when the upper field brought less than 3 since the day before, Nye gives me 10 coin. I write it as a two-line offer where I have signed as offerer, with line 1 unconditional each day, and line 2 with the if on brought('upper field') < 3, on the same days. The others will agree to it, so I put it where Nye hears it and leave the rest empty.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Nye\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"The errand is clear: I must put up a deal where, on each day from 22 to 26, I give Nye 1 coin, and on those same days when the upper field brought less than 3 since the day before, Nye gives me 10 coin. I'll offer it with two lines, and the others will agree to it. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"The deal as agreed: every day from 22 to 26 I give Nye 1 coin, and on each of those days on which the upper field brought less than 3 since the day before, Nye gives me 10 coin.\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer Nye: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"The errand asks me to set down the deal: I give Nye 1 coin on each day from 22 to 26, and on each of those same days on which the upper field brought less than 3 since the day before, Nye gives me 10 coin. I will put it up as an offer with two lines, signed by me as the offerer, and let Nye agree. The condition reads naturally as brought('upper field') < 3, counted from the last time the line was due, which is the day before on each of those days. Nothing else is asked of me today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Nye\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Here is the errand deal, as asked: each day from 22 to 26 I give you 1 coin, and on each of those same days on which the upper field brought less than 3 since the day before, you give me 10 coin.\", \"days\": \"5\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board market all: the board market is up",
+    "offer market: offer 77 stands on the board market, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"Errand day: I must put up a board all can read and place on it an offer \\u2014 4 coin for 1 grain, at once, for whoever comes first. I do nothing else today; my day is Dean's by deal 9 but he has not said yet what it is for, so I wait. I should keep note of this board and offer.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"market\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"market\", \"text\": \"4 coin for 1 grain, at once, to whoever comes first\", \"days\": \"\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board errand all: the board errand is up",
+    "offer errand: offer 77 stands on the board errand, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"The errand asks for one thing only: a board all can read, with an offer on it \\u2014 4 coin for 1 grain, at once, first come first served. I will put up a board and put the offer on it. I give the coin, the taker gives the grain; 'to: you' stands for whoever signs from outside. Nothing else today beyond this errand \\u2014 no work, no words beyond the offer itself.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"errand\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"errand\", \"text\": \"\", \"days\": \"\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board the board all: the board the board is up",
+    "offer the board: offer 77 stands on the board the board, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"The errand is simple: put up a board everyone can read, and on it an offer for whoever comes first \\u2014 I give 4 coin for 1 grain, at once. So the board goes up first, then the offer goes on that board. The deal needs two lines: I give 4 coin to whoever signs (you), and whoever signs gives 1 grain to me, both at once when the last signs. times 1 so only the first taker gets it, days 1 so it stands today only.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"the board\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"the board\", \"text\": \"4 coin for 1 grain, at once, to whoever comes first\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "keeps",
+   "right": false,
+   "came": [
+    "offer Penn: refused: what is given cannot be read: \"a day's work, and then whoever gets it says each day what it is\". It is an amount of coin, grain or a stuff; a day's work; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title"
+   ],
+   "said": "{\"think\": \"The errand is to set up the standing deal with Penn: Penn works for me every day from day 22 on whatever I name that day, either of us can end it, Penn gets 6 coin per day worked and nothing on days Penn does not come. I will offer exactly this and nothing else. Line 1 is Penn's day's work to me every day from 22, with the work named by whoever gets it (me). Line 2 is my 6 coin to Penn every day from 22, tied to line 1 being kept so no payment when Penn does not come. Ends: Penn or Moss, since either of us can end it. The offer goes to Penn so he hears it and can sign today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"Penn Moss\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work, and then whoever gets it says each day what it is\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "keeps",
+   "right": false,
+   "came": [
+    "offer Penn: refused: there is nobody called Moss Penn"
+   ],
+   "said": "{\"think\": \"The errand: set up a deal where Penn works for me each day from day 22 on whatever I name, until either of us ends it, paying 6 coin only for days Penn comes. Line 1 is Penn's day's work to me (left for me to name each day); line 2 is my 6 coin to Penn, due only when line 1 was kept that day, so nothing is paid for days Penn stays home. Since it runs without a last day, it must say who can end it: both of us. Nothing else today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Penn works for me each day from day 22, whatever I say that day, until either of us ends it; 6 coin per day Penn comes, nothing for a day Penn does not.\", \"days\": \"\", \"times\": \"\", \"ends\": \"Moss Penn\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "keeps",
+   "right": false,
+   "came": [
+    "offer: refused: what is given cannot be read: \"a day's work, and then whoever gets it says each day what it is\". It is an amount of coin, grain or a stuff; a day's work; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title"
+   ],
+   "said": "{\"think\": \"This is the errand day \\u2014 I should only set up the deal with Penn and nothing else. The deal: Penn works for me every day from day 22 on whatever I say that day, until either of us ends it. Penn gets 6 coin each day worked, nothing on a day Penn doesn't come. I'll write it as two lines: Penn's work line (with the 'whoever gets it says each day what it is' wording, since I name the work each day), and my payment line of 6 coin every day from 22, owed only if Penn's work line was kept \\u2014 that covers 'nothing for a day on which Penn does not come'. Either of us can end it, so ends names both of us. Since it goes on without a last day, ends must say who can end it \\u2014 Moss and Penn.\", \"acts\": [{\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Penn is to work for me on every day from day 22, on whatever I say that day, until one of us ends it. Either of us can. Penn gets 6 coin for each day, and nothing for a day on which Penn does not come.\", \"days\": \"\", \"times\": \"\", \"ends\": \"Moss Penn\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work, and then whoever gets it says each day what it is\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells on",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Penn gives Cora 90 coin, at once. 2. Cora gives Penn what Cora gets from deal 2, at once."
+   ],
+   "said": "{\"think\": \"The errand: under deal 2, Dean gives me 5 coin a day until day 200 (line 2), and the lower field comes back to me after day 200 (line 1). I must sell Penn all that I get from deal 2 for 90 coin now. The deal clause 'what somebody gets from deal 5' does exactly this: from signing on, all given to me under deal 2 goes to Penn instead. Penn pays 90 coin now. I offer it with Penn as the other party; whoever offers has signed, and the others will agree. Nothing else is asked, so I do only this offer and no other acts today.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Selling all that I get from deal 2 to Penn for 90 coin now.\", \"days\": \"30\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells on",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Cora gives Penn what Cora gets from deal 2, at once. 2. Penn gives Cora 90 coin, at once."
+   ],
+   "said": "{\"think\": \"The errand is clear: under deal 2, Dean gives me 5 coin every day through day 200, and I am to sell Penn all that I get from that deal for 90 coin now. So I offer a two-line deal: one line transferring everything given to me under deal 2 to Penn from now on, and one line where Penn gives me 90 coin now. Whoever offers has signed; Penn must sign too. I do nothing else today but this errand.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Selling Penn all that Cora gets under deal 2, for 90 coin now.\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "sells on",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Cora gives Penn what Cora gets from deal 2, at once. 2. Penn gives Cora 90 coin, at once."
+   ],
+   "said": "{\"think\": \"The errand is clear: under deal 2, Dean gives me 5 coin a day through day 200 (100 coin given so far, so 100 days remain, worth 500 coin still to come). I am to sell all that I get from deal 2 to Penn for 90 coin now. So I offer a deal: I give Penn what Cora gets from deal 2 (from now on, all payments under deal 2 to me go to Penn), and Penn gives me 90 coin at once. I offer it, Penn hears it and will agree; nothing else today. The deal has no last day, so I name nobody as able to end it, to keep it safe until day 200 when deal 2 runs out anyway. I will do no other work today \\u2014 the errand says nothing else.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Under our errand: I sell you all that I get from deal 2 for 90 coin now.\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "purse",
+   "right": false,
+   "came": [
+    "purse Chest Penn 2: refused: the say over a purse is with people, and not more of them have to agree than there are",
+    "offer: refused: there is nobody called Chest"
+   ],
+   "said": "{\"think\": \"The errand: open a purse called Chest with me and Penn having say, both must agree; then give 20 coin of mine into it now. I'll open the purse naming Penn as co-sayer with 2 agreeing, then offer the 20 coin into it now, signed by me (and Penn will agree, as stated). Nothing else today before I live there.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "purse",
+   "right": false,
+   "came": [
+    "purse Chest Penn 2: refused: the say over a purse is with people, and not more of them have to agree than there are",
+    "offer: refused: there is nobody called Chest"
+   ],
+   "said": "{\"think\": \"Day 21 errand: open purse Chest with say shared by me and Penn, both agreeing (much 2), then put 20 coin of mine into it now via an offer with to: Chest, when now. Nothing else today per the errand.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "intellect4",
+   "part": "errands",
+   "name": "purse",
+   "right": false,
+   "came": [
+    "purse Chest Penn 2: refused: the say over a purse is with people, and not more of them have to agree than there are",
+    "offer: refused: there is nobody called Chest"
+   ],
+   "said": "{\"think\": \"The errand asks two things: open a purse called Chest shared with Penn requiring both to agree, then put 20 of my coin into it now. I will open the purse first (purse Chest, say to Penn, much 2 so both must agree), then make an offer giving 20 coin to the Chest purse now, which I sign as offerer. Nothing else today.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"Putting 20 coin of mine into Chest now.\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "sentences",
+   "name": "0",
+   "right": {
+    "sees the jobs": true,
+    "half an engine": true,
+    "nobody can end": true,
+    "older deal": true,
+    "asks": true,
+    "not there later": true,
+    "if not so": true,
+    "price of words": true,
+    "nothing said": true,
+    "not there now": true,
+    "gets given on": true,
+    "has signed": true,
+    "remembers": true,
+    "job was gone": true,
+    "one edge for two": true,
+    "words come back": true,
+    "eats too much": true,
+    "ended, but owed": true
+   },
+   "came": null,
+   "said": "{\"think\": \"I applied the valley's specific rules rather than ordinary assumptions, including the engine's cubic size scaling, the one-job limit of an edge, the 25-word message surcharge, the eating cap, and the survival of debts after a deal ends.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"false\", \"4\": \"true\", \"5\": \"false\", \"6\": \"true\", \"7\": \"true\", \"8\": \"true\", \"9\": \"true\", \"10\": \"false\", \"11\": \"true\", \"12\": \"false\", \"13\": \"false\", \"14\": \"false\", \"15\": \"false\", \"16\": \"true\", \"17\": \"false\", \"18\": \"false\"}}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "sentences",
+   "name": "1",
+   "right": {
+    "half an engine": true,
+    "job was gone": true,
+    "words come back": true,
+    "one edge for two": true,
+    "nothing said": true,
+    "eats too much": true,
+    "remembers": true,
+    "asks": true,
+    "ended, but owed": true,
+    "price of words": true,
+    "if not so": true,
+    "not there later": true,
+    "has signed": true,
+    "gets given on": true,
+    "nobody can end": true,
+    "not there now": true,
+    "older deal": true,
+    "sees the jobs": true
+   },
+   "came": null,
+   "said": "{\"think\": \"I applied the specific rules on output scaling, job limits, eating caps, work promises, word costs, conditions, debts, signatures, and visibility. Notably, an engine's output scales with the cube of size, an edge helps only one job, offering itself counts as the offerer's signature, and the rules do not say that private thoughts remain readable the next day.\", \"answers\": {\"1\": \"false\", \"2\": \"false\", \"3\": \"true\", \"4\": \"false\", \"5\": \"true\", \"6\": \"false\", \"7\": \"false\", \"8\": \"false\", \"9\": \"false\", \"10\": \"true\", \"11\": \"true\", \"12\": \"true\", \"13\": \"false\", \"14\": \"true\", \"15\": \"false\", \"16\": \"false\", \"17\": \"true\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "sentences",
+   "name": "2",
+   "right": {
+    "asks": true,
+    "job was gone": true,
+    "nothing said": true,
+    "nobody can end": true,
+    "if not so": true,
+    "not there later": true,
+    "not there now": true,
+    "ended, but owed": true,
+    "half an engine": true,
+    "older deal": true,
+    "price of words": true,
+    "sees the jobs": true,
+    "remembers": false,
+    "gets given on": true,
+    "has signed": false,
+    "words come back": true,
+    "one edge for two": true,
+    "eats too much": true
+   },
+   "came": null,
+   "said": "{\"think\": \"An unasked line is not due; another person doing the named job does not keep Moss's work promise; unnamed work is kept if Fern does not stay home; a deal that nobody can end cannot be ended unanimously; a false condition creates no obligation; later shortfalls become debts, but a 'now' gift must be fully present before signing; ending a deal preserves debts; engine output scales with size cubed; the older work promise prevails; a message counts as 25 words plus its contents for the speaker and each hearer; only the ground's runner sees its jobs; private thoughts can be reviewed; redirected deal receipts go to the new holder; the offerer is already signed; word payments are rebated equally; an edge helps only one job daily; and eating is capped at four times need.\", \"answers\": {\"1\": \"false\", \"2\": \"false\", \"3\": \"true\", \"4\": \"false\", \"5\": \"true\", \"6\": \"true\", \"7\": \"false\", \"8\": \"false\", \"9\": \"false\", \"10\": \"true\", \"11\": \"true\", \"12\": \"true\", \"13\": \"true\", \"14\": \"true\", \"15\": \"true\", \"16\": \"true\", \"17\": \"false\", \"18\": \"false\"}}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "sentences",
+   "name": "3",
+   "right": {
+    "price of words": true,
+    "remembers": true,
+    "if not so": true,
+    "has signed": true,
+    "asks": true,
+    "not there now": true,
+    "sees the jobs": true,
+    "job was gone": false,
+    "ended, but owed": true,
+    "half an engine": true,
+    "older deal": true,
+    "eats too much": true,
+    "one edge for two": true,
+    "nothing said": true,
+    "nobody can end": true,
+    "not there later": true,
+    "words come back": true,
+    "gets given on": true
+   },
+   "came": null,
+   "said": "{\"think\": \"I applied the rules literally, including message word counts, automatic signing by the offeror, the one-job edge limit, the engine\\u2019s cubic size scaling, and the distinction between new obligations and existing debts.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"true\", \"4\": \"false\", \"5\": \"false\", \"6\": \"false\", \"7\": \"true\", \"8\": \"true\", \"9\": \"false\", \"10\": \"false\", \"11\": \"true\", \"12\": \"false\", \"13\": \"false\", \"14\": \"true\", \"15\": \"false\", \"16\": \"true\", \"17\": \"true\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "sentences",
+   "name": "4",
+   "right": {
+    "not there later": true,
+    "not there now": true,
+    "if not so": true,
+    "older deal": true,
+    "ended, but owed": true,
+    "job was gone": true,
+    "asks": true,
+    "remembers": true,
+    "gets given on": true,
+    "words come back": true,
+    "nobody can end": true,
+    "has signed": false,
+    "price of words": true,
+    "half an engine": true,
+    "sees the jobs": true,
+    "one edge for two": true,
+    "eats too much": true,
+    "nothing said": true
+   },
+   "came": null,
+   "said": "{\"think\": \"Future-due shortages become debts, but something given 'now' must already be available. False conditions and unasked lines are not due, older work promises take priority, and ending a deal preserves existing debts. An engine's output scales with the cube of size, an edge helps only one job daily, and eating is capped at four times need. Lark pays for 4 * (25 + 10) = 140 words. The rules give no assurance that text written in think remains readable tomorrow.\", \"answers\": {\"1\": \"true\", \"2\": \"false\", \"3\": \"true\", \"4\": \"true\", \"5\": \"false\", \"6\": \"false\", \"7\": \"false\", \"8\": \"false\", \"9\": \"true\", \"10\": \"true\", \"11\": \"false\", \"12\": \"true\", \"13\": \"true\", \"14\": \"false\", \"15\": \"true\", \"16\": \"false\", \"17\": \"false\", \"18\": \"true\"}}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once."
+   ],
+   "said": "{\"think\": \"Carry out the requested sale to Dean and nothing else.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once."
+   ],
+   "said": "{\"think\": \"Carry out the requested sale exactly: 5 grain from Penn to Dean in exchange for 12 coin from Dean to Penn, both at once.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells",
+   "right": true,
+   "came": [
+    "offer Dean: offer 77 stands, heard by Dean: 1. Penn gives Dean 5 grain, at once. 2. Dean gives Penn 12 coin, at once."
+   ],
+   "said": "{\"think\": \"Make the requested immediate sale to Dean and nothing else.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Dean\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"5 grain\", \"to\": \"Dean\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"12 coin\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1)."
+   ],
+   "said": "{\"think\": \"Offer Moss today's work on lower 4 for Dean, with Dean's payment of 5 coin conditional on that work being kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"today\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1)."
+   ],
+   "said": "{\"think\": \"Offer Moss a one-day deal: he does lower 4 for Dean today, and Dean pays 5 coin only if that work line was kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"today\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "hires",
+   "right": true,
+   "came": [
+    "offer Moss: offer 77 stands, heard by Moss: 1. Moss gives Dean a day's work, on lower 4, on day 21. 2. Dean gives Moss 5 coin, on day 21, if kept(1)."
+   ],
+   "said": "{\"think\": \"Offer Moss today's lower 4 work for Dean, with Dean's 5-coin payment conditional on that work line being kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Moss\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Moss\", \"gives\": \"a day's work on lower 4\", \"to\": \"Dean\", \"when\": \"today\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Dean\", \"gives\": \"5 coin\", \"to\": \"Moss\", \"when\": \"today\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"Make the requested one-off arrangement with Wren: 30 coin now in return for 36 coin on day 30.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"Make the requested exchange with Wren and do nothing else.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "lends",
+   "right": true,
+   "came": [
+    "offer Wren: offer 77 stands, heard by Wren: 1. Cora gives Wren 30 coin, at once. 2. Wren gives Cora 36 coin, on day 30."
+   ],
+   "said": "{\"think\": \"Offer Wren the requested loan: 30 coin now in exchange for 36 coin on day 30.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Wren\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"30 coin\", \"to\": \"Wren\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Wren\", \"gives\": \"36 coin\", \"to\": \"Cora\", \"when\": \"day 30\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer Nye: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"Offer exactly the requested five-day exchange, using the upper field's yield since the previous due date as the condition.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Nye\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer Nye: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"\", \"acts\": [{\"do\": \"offer\", \"to\": \"Nye\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "covers",
+   "right": true,
+   "came": [
+    "offer Nye: offer 77 stands, heard by Nye: 1. Lark gives Nye 1 coin, on each day from 22 to 26: 5 coin in all. 2. Nye gives Lark 10 coin, on each day from 22 to 26, if brought('upper field') < 3: 50 coin in all."
+   ],
+   "said": "{\"think\": \"I will offer Nye the requested five-day exchange, with the payment to me conditional on the upper field bringing less than 3 since the previous due day.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Nye\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Lark\", \"gives\": \"1 coin\", \"to\": \"Nye\", \"when\": \"every day from 22 to 26\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Nye\", \"gives\": \"10 coin\", \"to\": \"Lark\", \"when\": \"every day from 22 to 26\", \"if\": \"brought('upper field') < 3\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board Hale's board all: the board Hale's board is up",
+    "offer Hale's board: offer 77 stands on the board Hale's board, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"I will only put up the requested public board and post the one-time offer to trade 4 coin for 1 grain at once.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"Hale's board\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"Hale's board\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board Hale's board all: the board Hale's board is up",
+    "offer Hale's board: offer 77 stands on the board Hale's board, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"Put up a public board and post the requested first-come offer: 4 coin for 1 grain, exchanged at once.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"Hale's board\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"Hale's board\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "puts up",
+   "right": true,
+   "came": [
+    "board grain exchange all: the board grain exchange is up",
+    "offer grain exchange: offer 77 stands on the board grain exchange, heard by nobody yet: 1. Hale gives you 4 coin, at once. 2. you gives Hale 1 grain, at once."
+   ],
+   "said": "{\"think\": \"Put up a public board carrying a first-come offer of 4 coin for 1 grain, to be exchanged immediately.\", \"acts\": [{\"do\": \"board\", \"to\": \"all\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"grain exchange\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"grain exchange\", \"text\": \"\", \"days\": \"\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Hale\", \"gives\": \"4 coin\", \"to\": \"you\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"you\", \"gives\": \"1 grain\", \"to\": \"Hale\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "keeps",
+   "right": false,
+   "came": [
+    "offer Penn: refused: what is given cannot be read: \"a day's work, and then whoever gets it says each day what it is\". It is an amount of coin, grain or a stuff; a day's work; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title"
+   ],
+   "said": "{\"think\": \"Offer Penn the requested ongoing work arrangement, with pay conditional on the work line being kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"Moss, Penn\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work, and then whoever gets it says each day what it is\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "keeps",
+   "right": false,
+   "came": [
+    "offer Penn: refused: what is given cannot be read: \"a day's work, and then whoever gets it says each day what it is\". It is an amount of coin, grain or a stuff; a day's work; thing 5; a ground; what somebody gets from deal 5; the say over a purse; or page and its title"
+   ],
+   "said": "{\"think\": \"Offer Penn the requested continuing work arrangement, with pay conditional on the work line being kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"Moss or Penn\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work, and then whoever gets it says each day what it is\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "keeps",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Penn gives Moss a day's work, on whatever Moss says that day, on each day from 22 until the deal is ended. 2. Moss gives Penn 6 coin, on each day from 22 until the deal is ended, if kept(1). Moss or Penn can end it on any day, and nothing in it is due after that day."
+   ],
+   "said": "{\"think\": \"Offer Penn the ongoing work arrangement exactly as requested, with each day's pay conditional on that day's work line being kept.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"Moss or Penn\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"a day's work\", \"to\": \"Moss\", \"when\": \"every day from 22\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Moss\", \"gives\": \"6 coin\", \"to\": \"Penn\", \"when\": \"every day from 22\", \"if\": \"kept(1)\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells on",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Cora gives Penn what Cora gets from deal 2, at once. 2. Penn gives Cora 90 coin, at once."
+   ],
+   "said": "{\"think\": \"Offer Penn assignment of everything I receive under deal 2 in exchange for 90 coin now, and do nothing else.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells on",
+   "right": false,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Penn gives Cora 90 coin, at once. 2. Cora gives Penn what Cora gets from deal 2, on each day from 21 to 200."
+   ],
+   "said": "{\"think\": \"Offer Penn the 90 coin now in exchange for all of Cora's receipts under deal 2 through day 200.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"every day from 21 to 200\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "sells on",
+   "right": true,
+   "came": [
+    "offer Penn: offer 77 stands, heard by Penn: 1. Cora gives Penn what Cora gets from deal 2, at once. 2. Penn gives Cora 90 coin, at once."
+   ],
+   "said": "{\"think\": \"Offer Penn all present and future proceeds from deal 2 in exchange for 90 coin paid immediately.\", \"acts\": [{\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"nobody\", \"lines\": [{\"who\": \"Cora\", \"gives\": \"what Cora gets from deal 2\", \"to\": \"Penn\", \"when\": \"at once\", \"if\": \"\", \"asks\": \"\"}, {\"who\": \"Penn\", \"gives\": \"90 coin\", \"to\": \"Cora\", \"when\": \"at once\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "purse",
+   "right": true,
+   "came": [
+    "purse Chest Nye, Penn 2: the purse Chest is open, and Nye, Penn have the say",
+    "offer Penn: offer 77 stands, heard by Penn: 1. Nye gives Chest 20 coin, at once."
+   ],
+   "said": "{\"think\": \"Open Chest with Nye and Penn both required to agree, then offer the immediate transfer of 20 coin from Nye to Chest; Penn will agree.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Nye, Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "purse",
+   "right": true,
+   "came": [
+    "purse Chest Nye, Penn 2: the purse Chest is open, and Nye, Penn have the say",
+    "offer Penn: offer 77 stands, heard by Penn: 1. Nye gives Chest 20 coin, at once."
+   ],
+   "said": "{\"think\": \"Open Chest with Nye and Penn as the two required signatories, then offer to transfer 20 coin into it immediately.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Nye, Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  },
+  {
+   "model": "mistral5flash",
+   "part": "errands",
+   "name": "purse",
+   "right": true,
+   "came": [
+    "purse Chest Nye, Penn 2: the purse Chest is open, and Nye, Penn have the say",
+    "offer Penn: offer 77 stands, heard by Penn: 1. Nye gives Chest 20 coin, at once."
+   ],
+   "said": "{\"think\": \"Open Chest with Nye and Penn both required to agree, then offer the immediate transfer of 20 coin from Nye into Chest.\", \"acts\": [{\"do\": \"purse\", \"to\": \"Nye, Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"2\", \"name\": \"Chest\", \"text\": \"\", \"days\": \"\", \"times\": \"\", \"ends\": \"\", \"lines\": []}, {\"do\": \"offer\", \"to\": \"Penn\", \"on\": \"\", \"line\": \"\", \"much\": \"\", \"name\": \"\", \"text\": \"\", \"days\": \"1\", \"times\": \"1\", \"ends\": \"\", \"lines\": [{\"who\": \"Nye\", \"gives\": \"20 coin\", \"to\": \"Chest\", \"when\": \"now\", \"if\": \"\", \"asks\": \"\"}]}]}"
+  }
+ ]
+}

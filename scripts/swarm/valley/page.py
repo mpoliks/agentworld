@@ -31,9 +31,9 @@ DOES = {
     "end": '"on": the number of a deal that you can end. Today still counts',
     "ask": '"on": the number of a deal. "line": the number of a line that is for you to ask for. "much": a number, if the line speaks of one',
     "say yes": '"on": the number of a deal. "line": the number of a line that waits for you to say so',
-    "purse": 'opens one. "name": what it is called. "to": who has the say over it, you alone if left empty. "much": how many of them have to agree, 1 if left empty',
+    "purse": 'opens one. "name": what it is called. "to": who has the say over it beside you, if anybody. "much": how many of you have to agree, 1 if left empty',
     "let go": 'you give up the say over a purse. "name": which',
-    "board": 'puts up a board. "name": what it is called. "to": who can read it and write on it, all if left empty',
+    "board": 'puts up a board. "name": what it is called. "to": who can read it and write on it beside you, all if left empty',
     "write": '"name": a board. "text": your words',
     "read": '"name": a board. You are shown what is new on it when you look again',
     "note": '"name": a title. "text": what you want to keep, instead of what stood under that title. Empty: it is thrown away',
@@ -93,7 +93,15 @@ def rules(g):
         "DEALS",
         "A deal is up to twelve lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
         '- "who" gives and "to" whom: a name, a purse, or you, which stands for whoever signs the offer from outside',
-        '- "gives": an amount and coin, grain or a stuff, in which the amount can be a sum; or a day\'s work on something that you name; or a day\'s work, and then whoever gets it says each day what it is; or thing 5, or the name of a ground, for good, or with until day 30, after which it goes back; or page and the title of a note, of which a copy is given; or the say over a purse' + ("" if g.flat else '; or what somebody gets from deal 5, or 0.3 of what somebody gets from deal 5: from then on all that is given to them under that deal goes to the new holder'),
+        '- "gives", written in one of these ways:',
+        '  "5 coin", "5 grain" or "5 xxx", a stuff. In place of the number there can be a sum',
+        '  "a day\'s work on upper 3": the work is named here, in one of the ways above',
+        '  "a day\'s work": whoever gets it says on each day what it is',
+        '  "thing 5" or "the upper field": for good. "thing 5 until day 30": it goes back after that day',
+        '  "page xxx": a copy of your note with that title',
+        '  "the say over xxx": of a purse',
+        *([] if g.flat else ['  "what Fern gets from deal 5" or "0.3 of what Fern gets from deal 5": from then on all that is given to Fern under that deal, or that part of it, goes to the new holder']),
+        "  All but the first three are given once, and so not on every day",
         '- "when": now, which is when the last one signs; today, which is this evening; day 25; every day from 25 to 40; every 3 days from 25 to 40; once from 25 to 40, which is on the first of these days on which its "if" and "asks" hold; or every day from 25, which goes on until somebody ends the deal',
         '- "if": empty, or a sum that has to be true on the day',
         '- "asks": empty, or a name. Then the line is due only on a day on which that one asks for it',
@@ -105,17 +113,17 @@ def rules(g):
         "- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): what one was last sold for",
         "- in the same deal, by the number of a line: kept(1), whether it was kept when it was last due; done(1), how often it was; paid(1), all that it has given; asked(1), the number with which it was asked for today",
         "- says('Fern'), whether Fern has said yes to this line since it was last due. says('Fern', 'Dean') needs both, and most('Fern', 'Dean', 'Moss') needs more than half of them",
-        "What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after " + f"{game.LATE} days. A line for work is kept if the named work was done. Work that was left to somebody to name is kept unless one stays at home, and if nothing was named, one does what one planned for oneself. If a day's work is promised twice, the older deal has it.",
+        "What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after " + f"{game.LATE} days. A line for named work is kept if the one who promised it did that work. A line for work that is not named is kept unless that one stays at home. If nobody said what it is, they do what they planned for themselves. If a day's work is promised twice, the older deal has it.",
         "A deal that goes on without a last day has to say who can end it, or that nobody can. Whoever ends it needs nobody's leave, and nothing in it is due after that day, but what is owed stays owed.",
         "",
         "PURSES",
         "A purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.",
         "",
         "A DAY",
-        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Work and words can bring you down to {game.FLOOR:g} grain, and no further. An offer that several can sign goes to whoever is first.",
+        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Work and words can bring you down to {game.FLOOR:g} grain, and no further. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.",
         "",
         "YOUR ANSWER",
-        f'JSON with "think", your thoughts, which nobody else sees; and "acts", up to {AT_ONCE} things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: {", ".join((*FIELDS, "lines"))}. You do not remember anything but what is on your page, so note what you want to keep.',
+        f'JSON with "think", your thoughts, which nobody else sees; and "acts", up to {AT_ONCE} things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: {", ".join((*FIELDS, "lines"))}.',
         *(f'- "{k}": {v}' for k, v in DOES.items()),
     ]
     return "\n".join(lines)
@@ -298,7 +306,15 @@ def names(g, x, me, empty=()):
         return list(empty)
     if t.lower() in ("all", "everybody", "everyone"):
         return [n for n in SEATS if n != me]
-    return [g.named(n) for n in re.split(r",|;| and ", t) if n.strip()]
+    out = []
+    for n in (x.strip() for x in re.split(r",|;|/|&| and | or ", t) if x.strip()):
+        try:
+            out.append(me if me and n.lower() in ("me", "myself", "i") else g.named(n))
+        except Refused:
+            if not n.count(" "):
+                raise
+            out += [g.named(x) for x in n.split()]  # names without anything between them
+    return out
 
 
 def did(a):
@@ -342,7 +358,7 @@ def act(g, me, a, shown):
         if ends.lower() in ("nobody", "no one", "none"):
             ends = ()
         else:
-            ends = [n.strip() for n in re.split(r",|;| and | or ", ends) if n.strip()] or None
+            ends = [n for x in re.split(r",|;| and | or ", ends) if x.strip() for n in (["you"] if x.strip().lower() == "you" else names(g, x, me))] or None
         o = g.offer(me, rows, to=names(g, a.get("to"), me), text=text, times=few(a.get("times"), "times", 1), days=few(a.get("days"), "days", 1), ends=ends, board=name)
         if hasattr(o, "born"):
             return f"deal {o.n} holds at once: {' '.join(g.said_back(o.lines, o.ends))}"
@@ -363,13 +379,13 @@ def act(g, me, a, shown):
         g.says_yes(me, n, k)
         return f"said yes to line {k} of deal {n}"
     if do == "purse":
-        p = g.open_purse(me, name, names(g, a.get("to"), "", [me]), few(a.get("much"), "much", 1))
+        p = g.open_purse(me, name, [me, *names(g, a.get("to"), me)], few(a.get("much"), "much", 1))
         return f"the purse {p.name} is open, and {', '.join(sorted(p.say))} {'has' if len(p.say) == 1 else 'have'} the say"
     if do == "let go":
         g.let_go(me, name)
         return f"you have no say over {name} any more"
     if do == "board":
-        some = names(g, a.get("to"), "") or None
+        some = [me, *names(g, a.get("to"), me)] if str(a.get("to") or "").strip().lower() not in ("", "all", "everybody", "everyone") else None
         g.board(me, name, some, some)
         return f"the board {name} is up"
     if do == "write":

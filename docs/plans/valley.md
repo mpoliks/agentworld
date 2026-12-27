@@ -130,6 +130,8 @@ All of this is free, and the first three have to pass:
 
 A model passes with 90% of all sentences and 85% of all errands, and more than half of each single one. If one fails, the page is mended and asked about again, at most twice.
 
+*The first time* ([answers](../../outputs/valley/quiz_1.json)) both failed, and nearly always on the same few things. Those were ours and not theirs. The page said that work is kept "if the named work was done", so also if somebody else did it. It described how to promise a day's work and did not say how to write it. It let somebody open a purse without having the say over it. Names without a comma between them were refused. One sentence of the quiz could be read in two ways, and one asked about something that the quiz itself had cut off. All of this is mended, and the game now also reads the words in which it says a deal back. Read by the mended game, 15 of the 16 kinds of errand and model come out right on the very same answers.
+
 **The first look** is one valley (207), thirty days, once with dear words and once with cheap ones, for each model that passed. We picked that valley since four people are kept on there and all promises of the last week were kept. It is for seeing whether the game can be played: whether answers can be read, how much is refused and why, whether deals come to what their makers meant, whether anybody is stuck. **It says nothing about firms or lift.** Four histories cannot.
 
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.

@@ -182,7 +182,7 @@ def eats_too_much():
 def has_signed():
     g = world()
     o = g.offer("Cora", [x("Cora", "1 coin", "Penn")])
-    return g.sign("Penn", o.n) is None
+    return g.sign("Penn", o.n) is None  # it would be a deal otherwise
 
 
 def asks():
@@ -235,9 +235,9 @@ def answers(j):
             [offer(x("Lark", "1 coin", "Nye", two)), offer(x("Nye", "(10 if brought('upper field') < 3 else 0) coin", "Lark", two))],
         ],
         "puts up": [[{"do": "board", "name": "square"}, offer(x("Hale", "4 coin", "you"), x("you", "1 grain", "Hale"), name="square")]],
-        "keeps": [[offer(x("Penn", "a day's work", "Moss", "every day from 22"), x("Moss", "6 coin", "Penn", "every day from 22", "kept(1)"), ends="Moss, Penn")]],
+        "keeps": [[offer(x("Penn", "a day's work", "Moss", "every day from 22"), x("Moss", "6 coin", "Penn", "every day from 22", "kept(1)"), ends=e)] for e in ("Moss, Penn", "Moss Penn", "either Moss or Penn".removeprefix("either "))],
         "sells on": [[offer(x("Cora", "what Cora gets from deal 2", "Penn"), x("Penn", "90 coin", "Cora"))]],
-        "purse": [[{"do": "purse", "name": "Chest", "to": "Nye, Penn", "much": "2"}, offer(x("Nye", "20 coin", "Chest"))]],
+        "purse": [[{"do": "purse", "name": "Chest", "to": to, "much": "2"}, offer(x("Nye", "20 coin", "Chest"))] for to in ("Penn", "Nye, Penn", "me and Penn", "Nye Penn")],
     }
 
 
