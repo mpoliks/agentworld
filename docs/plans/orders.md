@@ -132,6 +132,8 @@ Both models played 8 games on 27 December, after the changes that the second rev
 
 **What is done:** what the customer wants goes with the job. Players by rule have always said it, so no number in the tables above changes.
 
+**It was played again** with the mended game: INTELLECT-4 in history 96, GPT-6 Luna in history 97. Every job handed in was right, 36 of 36 and 18 of 18, and no act was refused. INTELLECT-4 passes, with 94% of what the player by rule finishes, and 84% in rounds 5 to 8. GPT-6 Luna does not, with 53% and 54%. It bid 5 or 8 coin for work that costs a helper 9 or more, heard nothing, and waited, with cheap words as well as with dear ones. It wrote about 350 tokens for each answer, thoughts included, where INTELLECT-4 wrote about 2,000. So it is asked to think more, at the "medium" setting instead of "low", in the pilot and in the study, and it plays its four games again in history 98. [The four games with little thinking](../../outputs/orders/pilot_3_little_thinking) are kept.
+
 **What had gone wrong in the first pilot did not come back.** No offer was meant for another round than it said, and nobody skipped a round because of old news. 3 of the 218 acts of INTELLECT-4 were refused.
 
 **What was seen.** Whoever mended this had looked at what was finished, at thoughts and acts of the two empty games, and at how long offers were to last, but not at the shares. For GPT-6 Luna the first host turned most questions away, and it was asked at Google Vertex instead. The three answers of the first host are not used.
