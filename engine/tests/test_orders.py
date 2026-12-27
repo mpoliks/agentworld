@@ -358,7 +358,7 @@ def test_each_question_gets_its_own_answer(shares, firm, nobody):
 
 
 def test_no_model_speaks_for_another():
-    r = {(m, v, n): {"result": x} for m, s in (("a", (1, 0, 0, 0)), ("b", (1, 1, 0, 0))) for n in range(101, 119) for v, x in made_up(*s).items() if v != "by rule"}
+    r = {(m, v, n): {"result": x} for m, s in (("a", (1, 0, 0, 0)), ("b", (1, 1, 0, 0))) for n in range(101, 119) for v, x in made_up(*s).items() if v in live.STUDIED}
     by = live.pairs(r)
     assert {m: reading.kind(reading.shares(p, "firm")) for m, p in by.items()} == {"a": "gone", "b": "stay"} and all(len(p) == reading.PAIRS for p in by.values())
 
@@ -466,6 +466,33 @@ def test_the_study_waits_for_the_pilots_and_for_somebody_from_outside(tmp_path, 
             assert bool(why) == bool(live.missing())
 
 
+def test_the_study_from_the_first_game_to_the_answer(tmp_path, monkeypatch, capsys):
+    """All its games with players by rule, kept as a paid run keeps them, and read as they will be read."""
+    monkeypatch.setattr(live, "OUT", tmp_path)
+    monkeypatch.setattr(live, "PUBLISHED", tmp_path / "out")
+    (tmp_path / "study/games").mkdir(parents=True)
+    for m, v, n in live.games("study"):
+        t = table(v, n, live.stand_in())
+        (tmp_path / "study/games" / f"{m} {v} {n}.json").write_text(json.dumps({"model": m, "version": v, "seed": n, "result": t.result(), "turns": t.turns, "said": t.g.said, "book": t.g.book}))
+    live.tell("study")
+    said = capsys.readouterr().out
+    assert "What becomes of firms that are there?" in said and "Do firms form" not in said and "nobody, " not in said
+    for m in live.STAGES["study"]:
+        assert re.search(rf"  {m} +(cheap|they|the handover|cannot)", said), said
+    live.publish("study")
+    assert len(list((tmp_path / "out/study").glob("*.md"))) == 72
+
+
+@pytest.mark.parametrize(("weak", "why"), [("nobody", ""), ("firm", "too little gets done")])
+def test_a_pilot_is_judged_by_the_games_that_the_study_plays(weak, why, monkeypatch, tmp_path):
+    monkeypatch.setattr(live, "PUBLISHED", tmp_path)
+    found = {(m, v, n): {"result": {k: 0 if v.startswith(weak) else reading.by_rule(n, v)[k] for k in ("worth", "late worth")} | {"unread": 0, "turns": 40}, "turns": []} for m, v, n in live.games("pilot_5")}
+    monkeypatch.setattr(live, "kept", lambda stage: found)
+    (tmp_path / "pilot_5").mkdir()
+    (tmp_path / "pilot_5/blind_reading.json").write_text(json.dumps({"reader": "R", "built the game": False, "read": 1, "did something else": []}))
+    assert why in live.signed_off("pilot_5") and bool(why) == bool(live.signed_off("pilot_5"))
+
+
 def test_somebody_kept_on_and_a_second_job_bought_beside_it():
     """The style "both" once never bought anything: it dropped the best job from a list that held only that one."""
     g = players.play(3, CHEAP, True, "both")
@@ -555,7 +582,7 @@ def test_a_reader_does_not_come_upon_what_was_done(tmp_path, monkeypatch):
 
 
 def test_the_games_that_would_be_played():
-    assert [len(live.games(p)) for p in live.PILOTS] == [8] and len(live.games("study")) == 144
+    assert [len(live.games(p)) for p in live.PILOTS] == [8] and len(live.games("study")) == 72 and {v for _, v, _ in live.games("study")} == set(live.STUDIED) == {"firm, dear", "firm, cheap"}
     (seeds,) = set(live.STAGES["study"].values())  # the same for both: everybody is kept on six times, and each kind of work comes first in nine
     assert len(seeds) == reading.PAIRS and sorted(game.History(n).kept for n in seeds) == sorted(HELPERS * 6) and sum(n // 3 % 2 for n in seeds) == 9
     assert not set(seeds) & {*range(92, 100), 119, 120}

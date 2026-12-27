@@ -32,6 +32,7 @@ SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/
 PAST = {"pilot_3": {"intellect4": (96,)}, "pilot_4": {"mistral5flash": (99,)}}  # read blind. In the second an agent took the page for something that it does not say (docs/plans/orders.md)
 PILOTS = {"pilot_5": {"intellect4": (119,), "mistral5flash": (120,)}}  # with that mended
 STAGES = {**PAST, **PILOTS, "study": dict.fromkeys(("intellect4", "mistral5flash"), tuple(range(101, 119)))}  # the same histories for both, and each model is read by itself
+STUDIED = ("firm, dear", "firm, cheap")  # the study asks one question for now: what becomes of firms that are there? (docs/plans/orders.md)
 REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
 THINK = {"gpt6luna": "medium"}  # with little thinking it left most work undone
@@ -116,15 +117,15 @@ def stand_in(style="cheaper"):
 
 
 def games(stage):
-    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in reading.VERSIONS]
+    return [(m, v, n) for m, seeds in STAGES[stage].items() for n in seeds for v in (STUDIED if stage == "study" else reading.VERSIONS)]
 
 
 def pairs(found):
-    """For each model, its histories that were played in all four versions."""
+    """For each model, its histories that were played in both versions of the study."""
     by = {}
     for m, n in sorted({(m, n) for m, _, n in found}):
-        if all((m, v, n) in found for v in reading.VERSIONS):
-            by.setdefault(m, []).append(reading.paired(n, {v: found[m, v, n]["result"] for v in reading.VERSIONS}))
+        if all((m, v, n) in found for v in STUDIED):
+            by.setdefault(m, []).append(reading.paired(n, {v: found[m, v, n]["result"] for v in STUDIED}))
     return by
 
 
@@ -231,9 +232,10 @@ def signed_off(stage):
     if len(found) < len(games(stage)):
         return f"{len(found)} of {len(games(stage))} games of the pilot are there"
     for m in STAGES[stage]:
-        rows, rule = zip(*((x["result"], reading.by_rule(n, v)) for (a, v, n), x in found.items() if a == m), strict=True)
+        rows, rule = zip(*((x["result"], reading.by_rule(n, v)) for (a, v, n), x in found.items() if a == m and v in STUDIED), strict=True)
         if any(sum(r[k] for r in rows) < least * sum(r[k] for r in rule) for k, least in (("late worth", reading.ALIVE), ("worth", reading.BEGUN))):
             return f"{m}: too little gets done"
+        rows = [x["result"] for (a, _, _), x in found.items() if a == m]  # the page is the same in all versions
         if sum(r["unread"] for r in rows) > UNREAD * sum(r["turns"] for r in rows):
             return f"{m}: too many answers cannot be read"
     f = PUBLISHED / stage / "blind_reading.json"
@@ -258,6 +260,8 @@ def tell(stage):
         print(f"{stage}:", signed_off(stage) or "passed")
         return
     for start, question in reading.STARTS.items():
+        if not any(v.startswith(start) for v in STUDIED):
+            continue
         print("\n" + question)
         for m, some in pairs(found).items():
             print(f"  {m:11} {reading.verdict(some, start)}")

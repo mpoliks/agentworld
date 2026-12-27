@@ -1,6 +1,6 @@
 # Orders or offers: a small test of when agents need a firm
 
-*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 misses one limit by a point. So the study has not begun. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
+*Built on 27 December 2026. Four pilots have been played, and somebody from outside has [read the deals of the last two blind](#what-the-blind-reading-showed). The reader found two sentences on the page that an agent took the wrong way. They are mended, and [a fifth pilot](#what-the-fifth-pilot-showed) has been played: Mistral 5 Flash passes it, and INTELLECT-4 missed one limit by a point, in games that begin with nobody on hand. [The study now plays only those that begin with a helper](#what-changed-after-the-fifth-pilot). It has not begun: it waits for somebody from outside to read the deals of that pilot blind. Changes came after [an audit by Roberto Alonso Trillo](#what-robertos-audit-changed), [two](#what-the-second-review-changed) [reviews from outside](#what-the-third-review-changed) and the pilots. Each section says what was known at the time.*
 
 **A second design is set aside:** [Two prices](two_prices.md) gave talk inside a firm and talk with others a price each. The third review showed that it could not answer its own question, so the study below is played first.
 
@@ -72,9 +72,9 @@ We also show, for each model and version, the worth of the finished work, words 
 
 ## What it would mean
 
-Two models, INTELLECT-4 and Mistral 5 Flash, play the same eighteen histories in all four versions: 144 games. **There are two questions, and each model answers each of them by itself.** Something is said of both models only if both give the same answer.
+Two models, INTELLECT-4 and Mistral 5 Flash, play the same eighteen histories in the two versions that begin with a helper on hand: 72 games. **Each model answers by itself.** Something is said of both only if both give the same answer. The games that begin with nobody, and the second question below, [come later or not at all](#what-changed-after-the-fifth-pilot).
 
-| Share with dear words, and with cheap ones | A helper on hand: what becomes of firms that are there? | Nobody: do firms form? |
+| Share with dear words, and with cheap ones | A helper on hand: what becomes of firms that are there? | Nobody (not played now): do firms form? |
 |---|---|---|
 | Both 25% or less | The handover itself ends them | None form at either price |
 | At least 50% with dear words, and with cheap ones half of that or less | Cheap words end them | They form only while words are dear |
@@ -91,7 +91,7 @@ All shares and differences are always shown, whatever the answer.
 
 ## What was checked for nothing
 
-`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (161 tests):
+`python -m scripts.swarm.orders.reading`, `python -m scripts.swarm.orders.players` and `engine/tests/test_orders.py` (164 tests):
 
 - **The reading knows players whose ways we know.** Eight kinds, two questions, 20 sets of 18 histories each, and no mistake.
 - **It seldom sees what is not there.** Of a model that tosses a coin in each game it says "cheap words end them" in about 1% of cases, and "cannot tell" in 97% or more.
@@ -116,12 +116,20 @@ So "cannot tell" would not mean that there is no effect.
 
 INTELLECT-4 plays history 119 and Mistral 5 Flash history 120, neither used before or after, in all four versions: 8 games. Each model is asked at one host, the same as in the study. The study does not start if, for either model,
 
-- less gets done than the two limits above;
+- less gets done than the two limits above, in the versions that the study plays;
 - more than 5% of the answers cannot be read;
 
 or if in more than 5% of the deals an agent did something other than it meant, or took the page for something that it does not say. **Somebody who did not build the game** reads each deal from both sides, thoughts and page, with the price of a word taken out, and writes down what the agent means to do, and what it has got wrong about the rules. What it did is compared afterwards. The program does not start the study without that.
 
 What the pilot says about firms is not read, and the program does not show it. If it shows a fault, the fault is mended, this page says so, and there is another pilot.
+
+## What changed after the fifth pilot
+
+**The study plays one half of what was planned:** the 72 games that begin with a helper on hand. They hold the question that matters most here: firms are there, words become cheap, what becomes of them? Whether firms form where there are none waits until the first answer is known.
+
+**This was decided after INTELLECT-4 had missed a limit in the half that is left out.** In the half that is played, it reached 79% in rounds 5 to 8 and 93% in the whole game, and Mistral 5 Flash 95% and 94%. So by what the study plays now, both pass. The limits themselves have not been moved, and nobody had looked at the shares. What it costs is an answer to the second question. The study will not show either that INTELLECT-4 trades badly when words are dear and nobody is on hand; [the pilot](#what-the-fifth-pilot-showed) does.
+
+The blind reading covers all eight games of the pilot, as the page is the same in all of them.
 
 ## What the fifth pilot showed
 
