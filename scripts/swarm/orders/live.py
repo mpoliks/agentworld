@@ -32,6 +32,7 @@ SOURCES = ("scripts/swarm/orders", "docs/plans/orders.md", "scripts/swarm/firms/
 STAGES = {"pilot_2": {"intellect4": (94,), "gpt6luna": (95,)}, "study": dict.fromkeys(("intellect4", "gpt6luna"), tuple(range(101, 113)))}  # the same histories for both, and each model is read by itself
 REPLY = 12000  # tokens that an answer may take, thinking included
 WHERE = {"gpt6luna": "google-vertex/global"}  # not where the larger world asked it: that host turns questions away when it is busy
+GAP = {"gpt6luna": 3.2}  # seconds between two questions: our account may ask 20 in a minute
 UNREAD, WRONG = 0.05, 0.05  # so many answers may be unreadable; and in so many deals an agent may do what it did not mean
 
 
@@ -299,6 +300,8 @@ def main():
         for m in models:
             askers[m] = before.Voice(m, ledger, folder / m, host=model_screen.host(f"live {m}"))
             askers[m].effort = before.MODELS[m][2]
+            if m in GAP:
+                before.paced(askers[m], GAP[m])
 
         def one(x):
             m, v, n = x
