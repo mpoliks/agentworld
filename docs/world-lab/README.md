@@ -2,7 +2,7 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-**Separate model checks** · [M0](M0-observation.md) and [Inlet I1 and I2](inlet/READOUT.md) ended before play. No model economy has run in World Lab.
+**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Paired study launched. No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
 
 ### Play the original Sandbox
 
@@ -40,7 +40,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 18:29 UTC**　|　Participant prototype tested　|　Next up • Shared human and model observations
+**28 Dec 2026 · 18:42 UTC**　|　Hosted rehearsal completed　|　Next up • Matched controller comparisons
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -78,6 +78,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 18:42 | S3 passed. Two model seats moved and recorded memories. Paired histories launched. | Inspect completion and weather divergence. |
 | 2026-12-28 18:29 | Sandbox seat passed browser rehearsal. Scripted players extinct by day 252 on one map. | Verify decision handoff and replay before mixed play. |
 | 2026-12-28 18:18 | C1 and C2 found a delayed reversal. Inlet retired for long-term lending. Both model checks preserved. | Test switching and repeated support. |
 | 2026-12-28 18:12 | M0 comprehension only. Two accepted responses, third truncated, fourth unasked. | Separate response format from arithmetic before a fresh screen. |
