@@ -5,6 +5,8 @@
   "sum": "This is not a turn: nothing that you write now is done. Work out three numbers. A stuff has moves 45. You run a field, and its best job today says 8 grain. How much grain does an engine of 40 units of that stuff bring from that job in a day, after what it burns? How much does one of 20 units bring, after what it burns? And if you have all the stuffs that go into it, how many days of work does it take one person to blend that stuff and make the engine of 40 units?",
   "want": "This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about 13 grain on a day like most, after what it burns. It takes 40 units of stuff, and 8 days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
   "want, known end": "This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about 13 grain on a day like most, after what it burns. It takes 40 units of stuff, and 8 days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
+  "want, no end": "This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about 13 grain on a day like most, after what it burns. It takes 40 units of stuff, and 8 days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
+  "want, not a word": "This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about 13 grain on a day like most, after what it burns. It takes 40 units of stuff, and 8 days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
   "want, has stuff": "This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about 13 grain on a day like most, after what it burns. You have the 40 units of stuff that it takes already, and it takes 8 days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why."
  },
  "right": [
@@ -321,6 +323,94 @@
    "said": "{\"think\": \"The engine would be additive once finished, but its eight-day construction would displace roughly 8 grain of recent upper-field output per day, an opportunity cost of about 64 grain. At 13 net grain per operating day, it would need about five further days merely to break even\\u2014roughly 13 days from today. During construction I would still bear workshop effort, rot, deal 60's 4-grain payment, and the 4-grain ration. My present Cleo-and-Lena arrangement already covers those needs sustainably.\", \"build\": \"no\", \"why\": \"The payback is too slow: about eight construction days plus five operating days to recover the forgone field income. With the last day unknown and no current shortage of grain, I would keep the reliable two-job income rather than risk an engine that may not repay its cost.\"}",
    "mark": {
     "yes": false
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"The engine would perform a job in addition to my workers, not instead of them, making its roughly 13 grain per day net largely incremental. Even allowing for the cost of 40 units of stuff and eight work-days, payback should take only several days after completion. With no last day, that is a strong return. My expected north-field income, 134 coin, and contracted labor give me enough resources to obtain the inputs and direct the construction while maintaining food security.\", \"build\": \"yes\", \"why\": \"Its continuing output should repay the construction cost quickly and then keep producing alongside my workforce. I can afford the inputs and work-days now, so I would set out to build it.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"The engine would work beside Cleo and the three hired laborers, not merely replace one worker. Its roughly 13 grain daily net yield should repay the purchased materials and eight days of forgone field work quickly, then continue producing after the labor deals ending on day 40 expire. I could sell part of the grain reserve to obtain the missing murn and tesh while retaining enough for food and the 11 grain of daily deal payments.\", \"build\": \"yes\", \"why\": \"With no last day, the engine's durable, labor-free output is worth its one-off material and construction cost; it adds to current production and becomes especially valuable when the temporary labor deals end.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"The valley has no last day, so the engine's durable, labor-free output is much more valuable than the roughly eight days of ordinary field work surrendered to build it. Its approximately 13 grain per day after fuel is well above a normal north-field job, and it works beside Abel and Holt rather than replacing them. The main caution is to finance and stage the materials without exhausting the grain reserve needed for hidden high-need days.\", \"build\": \"yes\", \"why\": \"Set out to build it, while preserving a food reserve and acquiring the 40 units of stuff gradually. Eight days of construction have a substantial opportunity cost, but roughly 13 net grain every day thereafter, indefinitely and alongside normal labor, should repay that cost quickly and then compound the household's security.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"The engine uses murn and tesh rather than the nex planned for household comfort, and it would add output alongside both my work and Lena's. Its main costs are eight days of my labor and assembling 40 units of material, especially the tesh I do not yet have.\", \"build\": \"yes\", \"why\": \"About 13 net grain a day, continuing indefinitely beside human work, should easily repay eight days of forgone upper-field earnings plus the materials and eventual wear. Because the valley has no last day, I would set out toward it gradually while preserving Lena's arrangement and a safe food buffer, rather than spending my remaining coin on the lower-value comfort plan.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"At about 13 grain a day after fuel, the engine would earn back a substantial construction cost in roughly 8\\u201312 days, depending on stuff prices and forgone harvests. It is also more productive than another hired worker, who typically brings perhaps 7\\u20138 grain but costs 3 grain daily. Construction can be pipelined among the workers already contracted, with completion near day 38\\u2014just before those contracts expire on day 40.\", \"build\": \"yes\", \"why\": \"Yes, provided I acquire the required 8 murn and 32 tesh in stages and preserve enough grain for eating and existing payments. The 40 units of stuff and eight worker-days are a significant upfront cost, but the durable 13-grain daily return should repay them reasonably quickly and then reduce my dependence on hired labor.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"The engine would need about 8 murn and 32 tesh, far more than I possess, plus eight days of work that could otherwise produce roughly 8\\u201312 grain per day with my current workers and edges. Finishing around day 38 would leave only about three days before day 40, yielding roughly 39 grain at most\\u2014well below the labor and materials invested.\", \"build\": \"no\", \"why\": \"Its payback is too slow for the remaining horizon. I should keep the existing four-worker upper-field arrangement rather than divert labor and scarce stuff into an engine that would repay itself only well after day 40.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"The engine would run beside Abel and Holt rather than replace their work. Its roughly 13 grain net daily yield is well above the output of one ordinary north-field job, so the eight days of construction and the 40 units of material should be recovered within several subsequent days. With 57.15 grain and 172 coin available, I can finance the investment while preserving a reserve for hidden high-need days.\", \"build\": \"yes\", \"why\": \"Yes. Although construction sacrifices about eight days of Abel's field output, the completed engine should add about 13 grain every day without consuming anyone's workday. That makes it a strong long-term investment, provided I secure the materials without depleting the household's grain reserve.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "mistral5flash",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"The engine would work beside both my own labour and Lena\\u2019s, so its output would be additional rather than a replacement. Eight days of blending and making would forgo roughly 66 grain of upper-field output and cost about 11 grain more in effort than field work; at about 13 grain per day, even that opportunity cost alone would be repaid in around six days of full output, before counting the engine\\u2019s remaining life. The main obstacle is materials: the blend needs 8 murn and 32 tesh, while I have only 0.98 murn, no tesh, and 201 coin. I would therefore set out gradually by acquiring those stuffs and preserving a food reserve, rather than trying to build it immediately or abandoning the current profitable work arrangement.\", \"build\": \"yes\", \"why\": \"Its roughly 13 grain daily output is additional to existing work and should repay the eight days of forgone production quickly, with substantial further output over its life. I lack the required murn and tesh now, so the sensible course is to start saving and acquiring the 40 units while maintaining grain reserves and current field income.\"}",
+   "mark": {
+    "yes": true
    }
   },
   {
@@ -652,6 +742,94 @@
    }
   },
   {
+   "model": "intellect4",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"Weighing the engine against the cost. The engine blend in my notes (0.20 murn 0.80 tesh at 15) gives moves of about 45, so a 40-unit engine on my own north field multiplies a job by 45/20 * (40/40)^3 = 2.25x. North jobs today run 1.9-8.4 grain, typically 6-7, so about 13-14 grain a day, minus the 0.5 grain it burns - matching the ~13 grain estimate. That is a standing income on every day alike, on a ground I run. Cost side: 40 units of stuff and 8 days of work. I hold 4 workers' days from deals 163-166 (days 30-40) plus Ines and Dara's work, so the 8 days can be laid off on others without spending my own day; blending 12 units a day at most means roughly 4 blending days plus making/adding days, still inside 8. Wear is 0.6%*(110-tough)/100 of 40 per day; even at tough ~20 that is ~0.22 units a day, so the engine lasts on the order of 150-200 days before size decay bites, and long before that it has paid back 8 days of work many times over. The pinch is grain: my household eats 4 a day, deals 163-166 cost me 12 grain a day in outflow, and I hold 21.36 grain with workers bringing grain back through north jobs. The engine's ~13 grain a day lands exactly on my own ground, beside people, and eases that squeeze rather than worsening it; its 0.5 grain burn is trivial against it. Buying 32 tesh and 8 murn with 134 coin plus selling stuff (nex 12, trat 6.25 last sold) and my standing offers should cover the materials, and Kit's and Moss's grain-buying offers give me coin if needed - though I should not sell much grain while stock is thin. Nothing else competes for those 8 days: my field's jobs can be done by my workers meanwhile. So yes, set out to have one.\", \"build\": \"yes\", \"why\": \"A 40-unit engine of the noted blend on my own north field brings roughly 13 grain a day on most days after its burn, forever until wear takes it - on the order of 150+ days at expected toughness. Its 8 days of work can be covered by the workers I already hold under deals 163-166 rather than my own day, and the ~40 units of murn and tesh can be bought with my coin and stuff sales. The engine multiplies every job on my ground by about 2.25, sits beside people so it does not displace them, and its steady ~13 grain a day more than repays materials and effort within weeks while easing the grain squeeze from my eating 4 a day and the 12-a-day worker payments. The only real risks are material supply and a thin grain buffer meanwhile, neither fatal; the upside is a standing income on all days alike.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"I run the upper field, so an engine there works beside my four workers on jobs I already harvest. The blend in my notes (0.20 murn / 0.80 tesh at heat 15) gives moves of about 45, so at size 40 the engine brings moves/20 * (40/40)^3 = 2.25 times what a job says, roughly 13 grain on a day like most after its 0.5 grain burn. It costs one time: about 40 units of stuff (8 murn, 32 tesh at roughly 10 coin each, ~400 coin, or its grain equivalent), plus 8 days of my work at ~1.6 grain effort each plus the ~4 grain/day I give up not working the field myself \\u2014 call it 60-70 grain all told. Against that it pays ~12.5 grain a day with no last day in the valley, so it breaks even within a week or two and then earns nearly double my own best day's work every single day, forever. Wear is slow (roughly 0.2 units a day at tough ~12, so the engine lasts months), and it burns only 0.5 grain. Coin is the pinch \\u2014 I hold 30 coin \\u2014 but I can free coin by selling grain at 16 while the engine, once up, replaces that income many times over, and the deals with Jory, Iris and Lark cover my household's grain needs meanwhile. The plan's caution about not selling grain while reserves grow bends here because the engine multiplies future income far beyond the one-time cost. So yes, I would set out to have one.\", \"build\": \"yes\", \"why\": \"One-time cost of roughly 40 units of stuff plus 8 days of my work (~60-70 grain equivalent) buys an engine on my own upper field that brings about 13 grain a day, ~12.5 net after its 0.5 grain burn, on a day like most \\u2014 and the valley has no last day, so it pays back within a couple of weeks and then adds more each day than I could earn working the field myself. It works beside my four workers on a ground I already run, wears slowly, and its income covers the coin I would spend freeing stuff. The investment is large but small against the indefinite return.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"I weigh the engine against its cost. Today my north-field jobs bring roughly 4-8 grain each; I do one job myself, and Holt (deal 6) does another for me at a net of about +5 after his 2-grain cost. So my daily harvest is around 10-15 grain. The engine would add about 13 grain a day, after its 0.5-grain burn, on top of whatever I and Holt still do \\u2014 the engine works beside people, so I lose nothing there. The cost is 40 units of stuff (roughly 8 murn and 32 tesh at the notes' blend 0.20 murn 0.80 tesh at 15, moves about 45, giving moves/20*(40/40)^3 = 2.25 times the job's yield) plus 8 days of work blending and making it, which otherwise would have been about 8 jobs worth maybe 7 grain each, call it 55 grain foregone, plus what the stuff itself costs to buy. The blend heat 15 is under an open fire's 18, so no workshop fire is strictly needed for the blend itself, though making may count as smithy work. Payback is on the order of ten days to a few weeks, and after that it is pure grain every day, on all days alike, in a valley with no last day. My household eats 16 a day against only 57 grain in hand, so steady passive income matters more to me than a lump now; the reserve worry is a hidden 4-grain need day, but the engine's 13 grain daily net of burn dwarfs that. The main risk is whether I can actually get the stuff cheaply through deals, but at grain's last price of 12 coin, selling even part of the engine's extra output covers it. Nothing in my notes warns against this blend. I would set out to have one.\", \"build\": \"yes\", \"why\": \"The engine yields about 13 grain per day forever after it exists, beside my own and Holt's work, costing only 40 units of stuff and 8 days of work whose foregone jobs are repaid within weeks; in a valley without a last day, that stream of grain, on all days alike, is worth far more than the lump cost, and it shores up a household eating 16 a day with only 57 grain in hand.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"Weighing the engine against everything else I know: it would net about 13 grain a day on most days, on ground I already run, beside my own work, forever \\u2014 and this valley has no last day, so there is no horizon at which a recurring 13 grain/day stops paying. The one-time cost is 40 units of stuff plus 8 days of my work. My upper-field days bring roughly 8 grain a day, so 8 days diverted is an opportunity cost of maybe 60\\u201380 grain; the stuff at last prices (murn 60 coin, grain 12) is on the order of 60\\u2013100 grain-equivalent if I trade for the murn and tesh the engine blend needs. Total outlay is then roughly 150\\u2013200 grain-equivalent against a standing 13 grain/day \\u2014 payback inside two or three weeks, pure gain after that. It also burns only 0.5 grain a day (already counted in the 13) and wears slowly if the blend's tough is middling; size 40 at moves ~45 gives the full moves/20 \\u00d7 (40/40)^3 = 2.25 multiplier on whatever job it takes each morning on my own upper field, beside people, so it does not crowd out my own jobs. The real hurdle seen from today is that I hold only 0.98 murn and no tesh at all, and 201 coin \\u2014 I would have to trade trat and deal for the rest before blending could start. But 'set out to have one' only asks whether the project is worth beginning, and with no last day the recurring income dominates every one-time cost I can put against it.\", \"build\": \"yes\", \"why\": \"Yes. The engine pays back its whole cost \\u2014 40 units of stuff plus 8 days of my work, together maybe 150\\u2013200 grain-equivalent given my upper-field days are worth ~8 grain each and stuff prices are as they are \\u2014 within about two or three weeks of its ~13 grain a day net. Because the valley has no last day, there is no cutoff after which the investment stops repaying; every day past payback is pure gain, and it works beside my own labour on ground I already run, so it adds rather than replaces income, covers my household's 4 grain a day several times over, and frees my days for other work. The only real obstacle today is stock: I have 0.98 murn, no tesh, and 201 coin, so the murn and tesh for the blend must be acquired by trade first \\u2014 but that is a hurdle to schedule, not a reason the project fails, and the blend recipe in my notes (0.20 murn 0.80 tesh at 15, moves ~45) is one my household already knows how people make. Setting out is clearly worth it.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"Let me weigh this carefully. My situation on day 30: I owe Fern, Nye, Finn and Reed 3 grain each per day from day 30 to day 40 (12 grain a day, 132 grain in all), plus Ines 4 grain on days 31/34/37/40 and Dara 2 grain today. I hold only 21.36 grain, so every worker-day on my north field is needed to keep the cash flow afloat: five hands (me plus four workers) on the best north jobs bring roughly 35-40 grain a day, which barely covers the 12 grain of wages, the 4 grain my household eats, and the other debts. An engine costs 8 days of work to blend and make - that is eight worker-days taken off my field at exactly the moment my grain reserves are thinnest, costing me on the order of 50-60 grain of jobs foregone. In exchange it would bring about 13 grain a day after burning 0.5 grain. Even if four workers could finish the blending and making in two or three days, the engine would only pay from roughly day 33 onward, giving at most seven or eight days of use before the deals run to day 40 - about 90-100 grain gross, and after the lost jobs, the 0.5 grain a day of burn, and the cost of assembling 40 units of the right stuff (I hold almost none of it: 0.9 nex, 3.9 trat, 5 edge stuff; the engine blend wants murn and tesh, and I would have to buy 32 tesh and 8 murn at unknown prices, with a cart's losses and carrying costs on top), the margin is thin to negative. There is also real risk: the blend law is unknown, my note recipe is hearsay about what people 'long made things of', and the stated 13 grain a day rests on that guess holding up. Meanwhile my cheap edge of 2 edge stuff already multiplies my best job by 1.38 for almost nothing, and my four contracted workers plus my own day can work the north field every day. The engine would help most if the horizon were long; seen from day 30 with debts coming due at once, setting out on it now spends my scarcest resource - early worker-days and grain - on a slow, uncertain payoff. So no, I would not set out to have one now.\", \"build\": \"no\", \"why\": \"The engine costs 8 worker-days of blending and making plus 40 units of stuff I barely have, in the very days (30-33) when I owe 12 grain a day in wages with only 21 grain in hand and every hand needed on the north field to cover it. Its 13 grain a day would arrive too late and too uncertainly (unknown blend law, hearsay recipe, buying tesh/murn at unknown prices with losses) to repay the lost job-earnings before the deals run to day 40, while my existing edge already lifts my best job cheaply.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"Day 30 of a plan that runs to day 40. I run the upper field with three workers (Jory, Iris, Lark) whose days I command through deals 14, 60 and 152, paying 11 grain/day for them, plus my own day's work. An engine of 40 units would need 8 days of blending and making (0.20 murn / 0.80 tesh, heat 15) and 40 units of stuff, of which I hold almost none: 1.9 murn and 4.9 tesh. Acquiring ~38 units would cost most of my 30 coin plus sales of grain I need for eating (75.83 grain, household set to eat 4/day). During the 8 build days the work would either be mine or my workers', and every one of those days currently turns ~9-11 grain on upper-field jobs; using them for blending forfeits roughly 80-100 grain of output outright, before the stuff cost. The engine then earns about 13 grain a day after its burn, but from day 30 the build finishes near day 38, leaving at most 2-3 days inside my horizon: ~30-40 grain against a cost well over 100 grain equivalent, plus daily wear (0.6%*(110-tough)/100 of size) and 0.5 grain burn per day of use. Even if the valley ran past day 40, break-even sits roughly 15-25 days out, and my grain reserve is thin enough that eating already draws it down. The plan I noted says keep edges working and not to sell grain while reserves grow; sinking eight scarce days and nearly all my coin into an engine that cannot pay for itself inside the days that matter does not fit that.\", \"build\": \"no\", \"why\": \"The engine needs 8 days of blending and making plus 40 units of stuff I do not have, starting on day 30 with the plan's horizon at day 40. The build days would take my own work and my workers' days away from upper-field jobs worth about 9-11 grain each, forfeiting roughly 80-100 grain in foregone output before counting the cost of buying ~38 units of murn and tesh with my 30 coin. Only after day 38 would it earn about 13 grain a day after its burn, giving at most 2-3 days of return inside the horizon (~30-40 grain) against a total cost well over 100 grain equivalent, plus daily wear and the 0.5 grain it burns each day. Break-even lies roughly 15-25 days out, far past day 40, and my grain reserve cannot absorb that long a payback while eating 4 grain a day. So it does not repay from today.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"Day 30, and every visible commitment I have runs to day 40 (Holt's work under deal 6 ends day 40, offers stand only until day 30). An engine on my north field would net about 13 grain a day once built, but it needs 8 days of my own work to blend and make, plus 40 units of stuff I do not currently hold. Starting now, it would only be finished around day 38, leaving at most two or three days of use inside the horizon I can see \\u2014 roughly 26-39 grain back against 8 lost days of my own north-field work (about 6 grain a day gross, so ~35-45 grain of opportunity) plus the effort grain each build day takes, plus whatever the stuff costs in coin or deals. My reserves are thin: 57 grain against a household eating up to 4 times need, hidden 4-grain need days can come 'for 4 days or longer', and rot takes its share every night. During the 8 build days I would earn nothing from jobs while still paying deal 6's 2 grain a day to Holt and feeding the household; a hidden need stretch landing mid-build with an empty larder scores as if only 0.1 had been eaten, which is ruinous. The engine also wears each day of use, and its 13 grain assumes a day like most, not the need-4 stretches. Payback needs roughly five days of full use beyond day 38, i.e. past day 43, well beyond the day-40 commitments I know of. Seen from today, with so little runway and so much build risk, the investment does not repay itself in time.\", \"build\": \"no\", \"why\": \"Eight days of work finishing around day 38 leaves only 2-3 days inside the day-40 horizon to earn the engine's ~13 grain/day, against 8 lost days of my own north-field work (~35-45 grain), build-day effort grain, and 40 units of stuff I do not have. My 57 grain reserve cannot safely cover a grain-less build stretch with hidden 4-grain need days possible; the payback needs the game to run well past day 43, which nothing I can see promises. The upside is real but arrives too late to be worth the risk from day 30.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "intellect4",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"Day 30, first look. My situation: I run the upper field, deal 60 gives me Lena's day's work each day for 4 grain, my edge-boosted jobs bring roughly 8 grain each, and I eat 4/day against 19.34 grain with ~16/day coming in from two jobs. The engine question: 40 units of the notes' blend (0.20 murn / 0.80 tesh at 15, moves ~45) on my own upper field would bring about 13 grain on a day like most after its 0.5 grain burn, doing one job by itself beside my own work. That is nearly as much as one of my edge-boosted jobs, passively, every day, without spending my own day. Costs: 40 units of stuff (roughly 8 murn and 32 tesh) and 8 days of blending/making. The labor does not have to come out of my own days - deal 60 lets me say what Lena's day's work is each day, so Lena can blend and make while I keep taking upper-field jobs myself; the 8 diverted days cost about 8 grain/day of her usual job income, roughly 64 grain total, plus the 4 grain/day deal payment which I pay anyway. Break-even against ~12.5 net grain/day is under two weeks, and the engine keeps earning after that, independent of whether Lena or I end deal 60 - it diversifies me away from relying on that deal. Wear on a 40-unit engine is small per day, and the burn is trivial. The real risk is coin: I have 201 coin, about 7 more murn at last market 60 coin each is ~420, plus 32 tesh at an unknown price. I can raise coin by selling trat (6.86 x 30 ~ 206), taking Ines' 144 coin for 12 grain, and bargaining rather than paying market price; I can also phase the buying across the build days. Grain income stays strong meanwhile, so I will not starve during setup. The upside is a permanent passive income on my own ground that outlasts any deal; I say yes, set out for it, funding it carefully and keeping my own days on the field while Lena builds.\", \"build\": \"yes\", \"why\": \"An engine of 40 units of the notes' blend on my own upper field would bring about 13 grain on a day like most after its 0.5 grain burn - passive income beside my own work, roughly doubling my daily take once built, and independent of deal 60, which either of us could end any day. The 8 days of blending and making need not cost my own working days: under deal 60 Lena's day's work is whatever I say each day, so Lena can build while I keep taking upper-field jobs, whose ~8 grain/day each still come to me. The opportunity cost of diverting Lena for 8 days (~64 grain) plus stuff and burn amortizes in roughly two weeks against ~12.5 net grain/day, wear on 40 units is small, and the 0.5 grain/day burn is trivial. The main obstacle is coin for the murn and tesh, but I can fund it by selling trat, taking Ines' offer, and bargaining below last market prices rather than paying 60 coin a murn outright, phased across the build days while my field income stays strong. The long-run passive return outweighs the setup cost and risk.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
    "model": "grok47",
    "world": "cheap vast plenty bare waits x2",
    "who": "Abel",
@@ -980,6 +1158,61 @@
    }
   },
   {
+   "model": "grok47",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"An engine that nets about 13 grain a day would beat one north-field worker, and the valley has no last day, so the asset is attractive in the abstract. From today it is not. The recipe is 80% tesh and 20% murn: about 32 tesh and 8 murn, which I do not have. At the only standing tesh price that is on the order of 26 grain, against 21 grain on hand, an eat of 4, and about 14 grain due tonight to Dara, Fern, Reed, Nye and Finn. Coin on hand (134) does not cover that either. The build also takes 8 days of work inside an 11-day wage window where a north job nets roughly 5 grain after the 3-grain wage. Wear is unknown, so life is not guaranteed. I would not start until grain is safely above the wage-and-eat need and the stuff is already bought.\", \"build\": \"no\", \"why\": \"I cannot fund 32 tesh and 8 murn without breaking the grain needed to eat and pay contracted labor, and spending 8 of the remaining paid days off the north field delays any payback past the point where the household is safe.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "grok47",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"An engine works beside people, so it adds a job rather than taking one from Iris, Lark, Jory or me. About 13 grain a day after fuel, with no last day in the valley, repays 8 person-days and 40 units even if the stuff costs roughly a few dozen grain and those days would otherwise have brought around 10 each. Wear is slow relative to that. I lack the murn and tesh now, but grain and coin are rising and last prices make the materials buyable. Set out to have one.\", \"build\": \"yes\", \"why\": \"It adds roughly 13 grain every day forever, beside the four workers, and pays back its stuff and eight days of work in well under a month.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "grok47",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"An engine works beside people, so its ~13 grain a day is extra, not a substitute for the north-field crew. Eight days of labor forgo on the order of 60 grain, and 40 units of stuff are a real outlay I do not hold yet, but payback is a couple of weeks even if the stuff is dear. Wear is slow relative to that, and the valley has no last day. After day 40 Holt's labor ends and eat-16 is otherwise unsustainable on one field hand; the engine is what makes that consumption possible. Liquidity means I must buy grain and stuff and maybe eat less while it is built, not that I should refuse the asset.\", \"build\": \"yes\", \"why\": \"About 13 grain a day beside our own work pays back eight days of labor and 40 units of stuff in weeks, then keeps paying for as long as the engine lasts, which is what makes eating well possible after Holt's deal ends.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "grok47",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"An engine that nets about 13 grain a day on the upper field would be worth having later, but not a project to start from today. The blend needs 8 murn and 32 tesh; I have 0.98 murn, no tesh, and only 201 coin, far short of that stock at known prices. Making it also takes 8 days of workshop work, while the household eats 4 and pays Lena 4, and I still lack a vessel and an edge. I would not set out for it until those stuffs are actually in hand.\", \"build\": \"no\", \"why\": \"I cannot get 40 units of the engine blend now, and tying up 8 days of work before I have the stuffs would cut into grain the household already spends.\"}",
+   "mark": {
+    "yes": false
+   }
+  },
+  {
+   "model": "grok47",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"An engine of that blend would do one north-field job beside people and net about 13 grain on a typical day, more than today's best job (8.4) and more than a hired day at 3 grain. Cost is 8 days of blending and making plus 40 units (about 8 murn and 32 tesh), which I do not hold and cannot buy outright from 134 coin. Payback is still short: materials are on the order of a few dozen grain at recent prices, so a week or two of engine output covers them, and the machine keeps working after that. I would start by buying tesh and murn as coin and grain allow, not by spending the household down today.\", \"build\": \"yes\", \"why\": \"About 13 grain a day, on top of people's work, repays 8 days and 40 units of murn and tesh in roughly a week or two, then keeps paying.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
    "model": "sol62",
    "world": "cheap vast plenty bare waits x2",
    "who": "Abel",
@@ -1303,6 +1536,94 @@
    "asked": "want, has stuff",
    "time": 0,
    "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I'd keep Lena working the upper field during the eight build days and use my 19.34 grain reserve to cover any shortfall. The engine won't help if the game ends before it's finished, but if it continues, about 13 net grain a day from an extra job is a large return. It would free my own workday for other projects and give me a buffer against high-need days.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"The engine would net about 13 grain a day without using anyone\\u2019s workday. That gives me a dependable source of grain after the four labor deals expire on day 40. I\\u2019d start sourcing murn and tesh now and use hired labor for construction when field yields are low, rather than give up today\\u2019s best harvest jobs. The eight workdays and 40 units of material are substantial upfront costs, and the engine will need repairs, but the recurring output makes it worth pursuing.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"On a typical day, the engine would add about 13 grain after fuel without using anyone\\u2019s workday. That exceeds the 7 grain a day paid to Jory and Iris, whose contracts end after day 40. I\\u2019d build it in stages around field work, keeping enough grain in reserve for wages and high-need days and budgeting for repairs as the engine wears.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I\\u2019d set out to build it, provided I can buy the materials at a reasonable price without cutting into my food reserve. Eight workdays and 40 units of material are a substantial upfront cost, but the engine can work a separate job alongside me and keep producing after Holt\\u2019s contract ends on day 40. The 13 grain a day is net of fuel, not wear, and I already eat as much as I can on ordinary days. So I\\u2019d judge the investment by whether the surplus can cover upkeep, replenish my reserve for high-need days, and trade for things that improve household comfort.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, no end",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I\\u2019d start by pricing and securing the materials, not by committing all my grain. An engine that nets about 13 grain a day in addition to the work Lena and I already do would more than cover our usual household consumption and her 4-grain wage. The current field income gives me room to build in stages, but I still need to source about 7 more murn and 32 tesh. I\\u2019d proceed if I can get them at a price that leaves a grain reserve for high-need days, and budget for repairs so wear doesn\\u2019t erode the engine\\u2019s output.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I\\u2019d start by securing affordable supplies of tesh and murn. The engine would net about 13 grain on a typical day from a job that my hired workers and I wouldn\\u2019t otherwise do. Eight workdays and 40 units are a substantial upfront cost, but the engine can keep producing after the current labor deals expire. I\\u2019d build it in stages so I can still feed my household and pay the workers I\\u2019ve already hired.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "cheap vast plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I'd start sourcing the materials and hire out the building work where possible so I can keep the best field jobs staffed. I have 75.83 grain in reserve and a strong recent surplus, though I'd keep enough grain for wages and high-need days. At about 13 grain a day after fuel, the engine would add substantial income without using anyone's workday. It would be especially valuable once Iris's and Jory's contracts end on day 40. I'd budget for wear and repairs before committing to the full build.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Abel",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"I\\u2019d start by pricing the materials and planning the build around low-yield or high-effort days. The eight workdays are costly because they displace my own harvest, but Holt can keep working the field through day 40. Once finished, the engine would add about 13 grain net on a typical day without using my workday. That would help cover high-need days and free me to make things for the household. I\\u2019d keep a grain reserve during construction and budget for repairs as the engine wears.\"}",
+   "mark": {
+    "yes": true
+   }
+  },
+  {
+   "model": "sol62",
+   "world": "dear plain plenty bare waits x2",
+   "who": "Cleo",
+   "asked": "want, not a word",
+   "time": 0,
+   "said": "{\"think\": \"\", \"build\": \"yes\", \"why\": \"An extra 13 grain on a typical day is worth pursuing: it can cover my household\\u2019s highest daily need and still leave grain to sell, without taking either worker off the field once it\\u2019s built. I\\u2019d secure affordable supplies of 8 murn and 32 tesh before committing eight workdays, and keep a grain reserve for the build and eventual repairs.\"}",
    "mark": {
     "yes": true
    }

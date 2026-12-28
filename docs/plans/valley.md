@@ -303,6 +303,15 @@ The models are the one that played (Mistral 5 Flash), INTELLECT-4, and two that 
 
 **Why have a last day at all?** That was Marek's question, and there is no need for one. Nothing in the game ends it. We stop paying for it on some day, and can take the same world up again later. So the sentence has to go. We ask the same question twice more on the same pages: once with "The valley has no last day." in its place, and once with nothing in its place. If they build as readily when nothing is said, we say nothing. If they then make up an end of their own, we say that there is none.
 
+| Would build it, when the page says | Mistral 5 Flash | INTELLECT-4 | Grok 4.7 | GPT-6.2 Sol | All |
+|---|---|---|---|---|---|
+| "Nobody is told which day is the last." | 0 of 4 | 0 of 4 | 1 of 4 | 2 of 4 | **3 of 16** |
+| nothing about it | 3 of 4 | 1 of 4 | 1 of 1 | 4 of 4 | **9 of 13** |
+| "Day 150 is the last." | 3 of 4 | 4 of 4 | 4 of 4 | 2 of 4 | **13 of 16** |
+| "The valley has no last day." | 4 of 4 | 4 of 4 | 2 of 4 | 4 of 4 | **14 of 16** |
+
+(The money that was set aside ran out before Grok 4.7's last three.) Told nothing, some make up an end: INTELLECT-4 writes of "the day-40 horizon", and there is no such thing. So from now on the page says that the valley has no last day, which is true. Day 40 was also the day on which the example of a deal in our rules stopped, and 22 of the 129 deals with an end stopped on it. The example now runs to day 90.
+
 These are answers on paper, from four pages, and the question itself says what an engine brings. To say yes is not yet to build.
 
 **What we got wrong before:** we expected some credit in all four worlds, and one attempt to pay for a large engine together. Neither came. We also called credit "worth it" by what is brought in, which is not what agents were asked to care for.
