@@ -21,3 +21,5 @@ The rebound occurred **after the script took back control**. During days 13–16
 The final mean changes sign when one influential map is omitted. The rebound mean stays positive under every single omission. These ranges measure sensitivity, not confidence. The same eight histories support both comparisons. No new observations. To distinguish preserved resources from changed access, inspect local stocks and competitors at handback before interpreting the rebound.
 
 Run `python3 balance.py PATH_TO_ARCHIVED_DAYS` with the private S6 summaries. The checks against the shared day 4 opening, paired order and weather, recorded transfers and public totals passed. [Original measurements](S6.csv) remain unchanged. The last two script rows are additional descriptive sums of the two windows.
+
+[Handback site audit](S6-access.md) found that two of four rebounds occurred away from the starting site.
