@@ -74,7 +74,7 @@ def rules(g):
         live = "; ".join(f"by the {', the '.join(there[:-1])} and the {there[-1]} live {', '.join(folk[:-1])} and {folk[-1]}" for folk, there in some)
     near = ", or a ground, for all who live by it" if len(some) > 1 else ""
     lines = [
-        f"{many.capitalize()} people live in a valley: {live}. Each acts for a household. You are one of them. Nobody is told which day is the last.",
+        f"{many.capitalize()} people live in a valley: {live}. Each acts for a household. You are one of them. The valley has no last day.",
         "",
         "WHAT COUNTS FOR YOU",
         f"How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + {game.JOY:g} * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs {NEED * g.needing:g} grain on most days. Now and then one needs {HARD * g.needing:g}, for {game.LONG} days or longer. Each has its own such days, and nobody else sees them. It can eat up to {MOST:g} times what it needs that day.",
@@ -115,7 +115,7 @@ def rules(g):
         '  "the say over xxx": of a purse',
         *([] if g.flat else ['  "what Fern gets from deal 5" or "0.3 of what Fern gets from deal 5": from then on all that is given to Fern under that deal, or that part of it, goes to the new holder']),
         "  All but the first three are given once, and so not on every day",
-        '- "when": now, which is when the last one signs; today, which is the evening of the day on which the last one signs; day 25; every day from 25 to 40; every 3 days from 25 to 40; once from 25 to 40, which is on the first of these days on which its "if" and "asks" hold; or every day from 25, which goes on until somebody ends the deal',
+        '- "when": now, which is when the last one signs; today, which is the evening of the day on which the last one signs; day 25; every day from 25 to 90; every 3 days from 25 to 90; once from 25 to 90, which is on the first of these days on which its "if" and "asks" hold; or every day from 25, which goes on until somebody ends the deal',
         '- "if": empty, or a sum that has to be true on the day',
         '- "asks": empty, or a name. Then the line is due only on a day on which that one asks for it',
         "Sums are written with numbers, + - * / ( ) < > <= >= == != and or not, x if y else z, min, max, abs, round, day, and what can be seen in the valley:",
