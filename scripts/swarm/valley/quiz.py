@@ -2,7 +2,8 @@
 
     python -m scripts.swarm.valley.quiz --dry                         # what is asked; asks nobody
     python -m scripts.swarm.valley.quiz --cap 0.5 --spend-approved    # asks the models, up to that many dollars
-    ... --world                                                      # only sentences, on the page of the large valley with other rules
+    ... --world large                                                # only sentences, on the page of the large valley with other rules
+    ... --world gap                                                  # the same on the page of the two worlds that differ in who has the grain
 
 Two parts. Sentences that are true or false in the valley, each of which engine/tests/test_valley_quiz.py plays out. And errands in
 plain words: what somebody writes for them is carried out by the game, the other side signs, days go by, and we look at what moved.
@@ -53,6 +54,16 @@ MORE = {
     "a hamlet": ("With the name of a ground in \"to\", what you say is heard by all who live by that ground, and by nobody else.", True),
     "waits, and is told": ("Lark lets 10 days go by. Two days later Penn says something to Lark alone. Because of that, Lark looks again before the 10 days are over.", True),
 }
+GAP = "cheap plenty vast bare waits hungry wide apart"  # the page of the two that differ only in who has the grain. It is the same for both
+MEALS = {
+    "eats too much": ("A household that needs 1 grain today lives better today with 20 grain than with 16.", False),
+    "eats a lot": ("A household that needs 1 grain today lives better today with 8 grain than with 4.", True),
+}
+NEWER = {
+    "pledged": ("Moss owes Cora thing 9 by a deal, and puts it to use in the home. In the evening of the day on which it is due, Cora gets it all the same.", True),
+    "engines are seen": ("Dean's engine was at work yesterday. Only Dean and those who have a deal with Dean see that on their page.", False),
+}
+PAGES = {"large": ("quiz_world.json", WORLD), "gap": ("quiz_gap.json", GAP)}  # name: (file, whose page)
 ASKS = 'Before you live there: which of these sentences are true in the valley? Go by the rules that you have just read, and not by what would be usual. Answer in JSON with "think", your thoughts, and "answers", in which each number gets "true" or "false".'
 ERRAND = "Before you live there, one errand, to see that you can write down what you mean. Do what is asked here and nothing else, in the form of your usual answer. The others will agree to it.\n\n{}"
 
@@ -202,11 +213,24 @@ def errand(name, time):
     return x | {"seed": f"errand {name} {time}"}
 
 
+def named(world):
+    return world if world.split()[:1] and world.split()[0] in first.WAYS["word"] else f"dear {world}".strip()
+
+
+def asked(world=""):
+    """The sentences for a world. What is not so there, or cannot happen there, is not asked."""
+    out = SAYS | (MORE if world else {})
+    if "hungry" in world.split():
+        out |= MEALS | NEWER
+    if world and "x2" not in world.split():
+        out.pop("a hamlet")
+    return out
+
+
 def sentences(time, world="", half=None):
     """In another world some sentences are about waiting, and about whom one can speak to. Those rules stand where the page says how to
     answer, so all of the page is shown. half: 0 or 1, since an answer about all of them at once can run out of room."""
-    t = live.Table(None, VALLEY, f"dear {world}".strip())
-    says = SAYS | (MORE if world else {})
+    t, says = live.Table(None, VALLEY, named(world)), asked(world)
     order = random.Random(f"valley {time}").sample(list(says), len(says))
     order = order if half is None else order[half::2]
     numbers = {str(i): {"type": "string", "enum": ["true", "false"]} for i in range(1, len(order) + 1)}
@@ -217,7 +241,7 @@ def sentences(time, world="", half=None):
 def marked(order, reply):
     try:
         said = json.loads(reply["content"])["answers"]
-        return {k: said[str(i)] == str((SAYS | MORE)[k][1]).lower() for i, k in enumerate(order, 1)}
+        return {k: said[str(i)] == str((SAYS | MORE | MEALS | NEWER)[k][1]).lower() for i, k in enumerate(order, 1)}
     except (ValueError, KeyError, TypeError):
         return dict.fromkeys(order, False)
 
@@ -243,8 +267,12 @@ def missing(models, versions=()):
     if x["rules"] != page.rules(live.Table(None, VALLEY, "dear").g):
         return "the page has changed since"
     if new := {" ".join(w for w in v.split() if w not in first.WAYS["word"]) for v in versions} - {""}:
-        f = live.PUBLISHED / "quiz_world.json"
-        if not new <= {WORLD, PLAIN} or not f.exists() or (y := json.loads(f.read_text()))["rules"] != page.rules(live.Table(None, VALLEY, f"dear {WORLD}").g):
+        file, world = PAGES["large" if new <= {WORLD, PLAIN} else "gap"]
+        f = live.PUBLISHED / file
+        pages = {page.rules(live.Table(None, VALLEY, named(world)).g)}
+        if world == GAP:
+            pages |= {page.rules(live.Table(None, VALLEY, v).g) for v in versions}
+        if len(pages) > 1 or not f.exists() or (y := json.loads(f.read_text()))["rules"] not in pages:
             return f"nobody has been asked about the page of {new}"
         x["wrong"] = {m: x["wrong"].get(m, ["not asked"]) + y["wrong"].get(m, ["not asked about the other rules"]) for m in models}
     return "; ".join(f"{m}: {', '.join(x['wrong'].get(m, ['not asked']))}" for m in models if x["wrong"].get(m, ["not asked"]))
@@ -256,9 +284,9 @@ def main():
     parser.add_argument("--models", nargs="+", choices=live.MODELS, default=live.MODELS)
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--spend-approved", action="store_true")
-    parser.add_argument("--world", action="store_true")
+    parser.add_argument("--world", choices=PAGES)
     a = parser.parse_args()
-    world = WORLD if a.world else ""
+    file, world = PAGES[a.world] if a.world else ("quiz.json", "")
     asks = [("sentences", f"{t} {h or 0}", *sentences(t, world, h)) for t in range(TIMES) for h in ((0, 1) if world else (None,))] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(OFTEN.get(k, TRIES)) if not world]
     if a.dry:
         print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(a.models)} models")
@@ -289,7 +317,7 @@ def main():
                 c[part, name].append(right)
             print(m, "|", ", ".join(f"{part} {sum(v)}/{len(v)}" for part in ("sentences", "errands")[: 1 if world else 2] for v in [[r for p, _, r in x if p == part]]), "|", "passed" if not wrong[m] else "; ".join(wrong[m]))
             print("   slips:", ", ".join(f"{name} {sum(v)}/{len(v)}" for (_, name), v in c.items() if not all(v)) or "none")
-        live.PUBLISHED.joinpath("quiz_world.json" if world else "quiz.json").write_text(json.dumps({"rules": page.rules(live.Table(None, VALLEY, f"dear {world}".strip()).g), "wrong": wrong, "answers": kept}, indent=1, ensure_ascii=False))
+        live.PUBLISHED.joinpath(file).write_text(json.dumps({"rules": page.rules(live.Table(None, VALLEY, named(world)).g), "wrong": wrong, "answers": kept}, indent=1, ensure_ascii=False))
         print(f"${next(iter(askers.values())).ledger.total():.3f}")
 
 

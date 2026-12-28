@@ -259,15 +259,16 @@ def tells(g, who, what, to):
     return page.carry(g, who, [dict.fromkeys(page.FIELDS, "") | {"lines": [], "do": "tell", "to": to, "text": what}], [])
 
 
-def test_every_new_sentence_of_the_quiz_is_played_out():
-    g = first.morning(quiz.VALLEY, f"dear {quiz.WORLD}").g
+@pytest.mark.parametrize("version", [quiz.WORLD, quiz.GAP])
+def test_every_new_sentence_of_the_quiz_is_played_out(version):
+    g = first.morning(quiz.VALLEY, quiz.named(version)).g
     did = {}
     farm = next(r for r in g.grounds.values() if r.brings == "grain")
     job = next(j for j in g.jobs(farm.name) if not j.hard)
     stuff = next(s for s in g.stuffs if g.has(s, "moves") > 20)
     brought = []
     for size in (40.0, 160.0):
-        w = first.morning(quiz.VALLEY, f"dear {quiz.WORLD}").g
+        w = first.morning(quiz.VALLEY, quiz.named(version)).g
         u = w.things[1] = ground.Thing(1, "engine", stuff, size, farm.run, farm.run)
         w.move("grain", "*before", farm.run, 50, "test")
         w.plan(farm.run, job.name, engine=u.n)
@@ -302,9 +303,47 @@ def test_every_new_sentence_of_the_quiz_is_played_out():
     page.carry(g, "Penn", [dict.fromkeys(page.FIELDS, "") | {"lines": [], "do": "write", "name": "news", "text": "come and see"}], [])
     page.carry(g, "Cora", [dict.fromkeys(page.FIELDS, "") | {"lines": [], "do": "read", "name": "news"}], [])
     did["boards are read"] = paid("Penn") - a > g.word * 40 * 10 or paid("Cora") == b
-    tells(g, "Penn", "come and see", "the north field")
-    did["a hamlet"] = set(next(e for e in reversed(g.log) if e["kind"] == "said")["to"]) == set(HAMLETS[1][0])
-    assert did == {k: v[1] for k, v in quiz.MORE.items()}
+    if version == quiz.WORLD:
+        tells(g, "Penn", "come and see", "the north field")
+        did["a hamlet"] = set(next(e for e in reversed(g.log) if e["kind"] == "said")["to"]) == set(HAMLETS[1][0])
+    assert did == {k: v[1] for k, v in quiz.MORE.items() if k in did} and len(did) == len(quiz.MORE) - (version != quiz.WORLD)
+
+
+def test_the_sentences_about_the_two_worlds_are_played_out():
+    def life(much):
+        g = first.morning(quiz.VALLEY, quiz.GAP).g
+        n = next(n for n in g.seats if g.needs(n) == 1)
+        g.move("grain", "*before", n, 50, "test")
+        g.set(n, table=much)
+        day = g.day
+        g.night()
+        return g.lived(n, day) if hasattr(g, "lived") else g.days[-1]["eaten"][n]
+
+    did = {"eats too much": life(20) > life(16) + 1e-9, "eats a lot": life(8) > life(4)}
+    g = first.morning(quiz.VALLEY, quiz.GAP).g
+    s = next(iter(g.stuffs))
+    g.move(s, "*test", "Moss", 2.0, "test")
+    g.make("Moss", "vessel", s, 2.0)
+    g.move("grain", "*before", "Moss", 9, "test")
+    n = max(g.things)
+    deal(g, "Moss", [x("Moss", f"thing {n}", "Cora", f"day {g.day}"), x("Cora", "1 coin", "Moss")], "Cora")
+    g.live_with("Moss", n)
+    g.night()
+    did["pledged"] = g.things[n].owner == "Cora"
+    farm = next(r for r in g.grounds.values() if r.run == "Dean")
+    u = g.things[max(g.things) + 1] = ground.Thing(max(g.things) + 1, "engine", s, 40.0, "Dean", "Dean")
+    g.move("grain", "*before", "Dean", 20, "test")
+    g.plan("Dean", next(j for j in g.jobs(farm.name) if not j.hard).name, engine=u.n)
+    g.night()
+    did["engines are seen"] = not any("Dean's of 40 units" in page.view(g, n) for n in g.seats if n != "Dean")
+    assert did == {k: v[1] for k, v in (quiz.MEALS | quiz.NEWER).items()}
+
+
+def test_no_page_shows_what_only_the_code_should_see():
+    for v in {v for s in live.STAGES.values() for v in s["versions"]}:
+        t = live.Table(None, 207, v)
+        assert not any(c in page.rules(t.g) for c in ("{", "}", "game.", "None")), v
+        assert not any(c in t.payload("Cleo", 1)["messages"][1]["content"] for c in ("{", "}", "None")), v
 
 
 def test_nobody_plays_in_a_new_world_before_the_new_sentences_are_known():
@@ -313,6 +352,10 @@ def test_nobody_plays_in_a_new_world_before_the_new_sentences_are_known():
     halves = [quiz.sentences(1, quiz.WORLD, h) for h in (0, 1)]
     assert sorted(halves[0][0] + halves[1][0]) == sorted(asked[0]) and halves[0][1]["seed"] != halves[1][1]["seed"]
     assert all('"wait"' in x["messages"][0]["content"] and '"tell"' in x["messages"][0]["content"] for _, x in halves), "whoever is asked about it has to have read it"
+    a, b = (page.rules(first.morning(quiz.VALLEY, v).g) for v in live.STAGES["gap"]["versions"])
+    assert a == b == page.rules(first.morning(quiz.VALLEY, quiz.GAP).g), "one page for both"
+    halves = [quiz.sentences(1, quiz.GAP, h)[0] for h in (0, 1)]
+    assert sorted(halves[0] + halves[1]) == sorted(quiz.asked(quiz.GAP)) and "a hamlet" not in halves[0] + halves[1]
     s = live.STAGES["who_needs_it"]
     assert quiz.missing(s["models"], ["dear vast"]) and quiz.missing(["nobody"], s["versions"])
     assert {" ".join(v.split()[1:]) for v in s["versions"]} == {quiz.WORLD, quiz.PLAIN}

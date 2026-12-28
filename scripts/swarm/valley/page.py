@@ -104,7 +104,7 @@ def rules(g):
         f"What you say to others takes grain from you. A message costs {cost(g.word)} * ({HEAD} + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and putting up or writing on a board are messages too, and in an offer all its lines are heard. An offer is heard by all who have a part in it and by those whom you name; signing and ending by the others in the deal; asking, and saying what work it is, by one. What is put on a board is heard by nobody until they read it, and whoever reads pays then: 5 words and its own for each thing that is new to them, for one who hears. An offer that no longer stands is taken off. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the " + many + ".",
         "",
         "DEALS",
-        "A deal is up to {game.LINES} lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
+        f"A deal is up to {game.LINES} lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
         '- "who" gives and "to" whom: a name, a purse, or you, which stands for whoever signs the offer from outside',
         '- "gives", written in one of these ways:',
         '  "5 coin", "5 grain" or "5 xxx", a stuff. In place of the number there can be a sum',
