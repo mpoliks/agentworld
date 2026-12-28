@@ -129,7 +129,7 @@ def history(x):
         days.append({
             "day": day, "turns": turns.get(day, []), "work": work, "mv": moves(books), "ev": [slim(e) for e in log if e["kind"] in ("broken", "made", "added", "blend", "ended", "deal")],
             "eaten": {n: round(v, 1) for n, v in r["eaten"].items()}, "needs": r["needs"], "comfort": {n: round(v, 2) for n, v in r["comfort"].items()},
-            "sum": {"brought": round(flow["brought"] - flow["took"], 1), "talk": round(flow["talk"], 2), "for others": f["days"], "in a firm": f["in a firm"]}, **states[day],
+            "sum": {"brought": round(flow["brought"] - flow["took"], 1), "talk": round(flow["talk"], 2), "for others": f["days"], "in a firm": int(f["in a firm"])}, **states[day],
         })  # fmt: skip
     deals = {}
     for n, d in g.deals.items():
