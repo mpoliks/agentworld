@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>One seat, three histories · Agentworld</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:5vw 4vw;max-width:1120px;background:#102535;color:#eff8f5;font:17px/1.5 system-ui}
+small,footer,dt{color:#afc7d4}small{letter-spacing:.13em}h1{font:normal clamp(38px,6vw,72px)/1.1 Georgia;margin:.4em 0}
+fieldset{border:0;padding:0;margin:2em 0 0;min-width:0}legend{padding-bottom:.6em}
+input{position:absolute;opacity:0;width:1px}
+label{display:inline-block;width:25%;padding:.8em .4em;text-align:center;cursor:pointer;background:#203e51;border-bottom:3px solid #587482}
+input:checked+label{color:#102535;background:#86e4ce;border-color:#86e4ce}
+input:focus-visible+label{outline:3px solid #ffc783;outline-offset:-4px}
+section{display:none}#d1:checked~#p1,#d2:checked~#p2,#d3:checked~#p3,#d4:checked~#p4{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+article{border:1px solid #456478;border-radius:12px;padding:1em;background:#173143}
+h2{font-size:1.13em;margin:0}b{color:#86e4ce}strong{color:#ffc783}dd{margin:0;font-variant-numeric:tabular-nums}dt{font-size:.85em;margin-top:.85em}
+footer{border-top:1px solid #456478;padding-top:1em;font-size:.86em}
+@media(max-width:740px){.grid{grid-template-columns:1fr}label{font-size:13px}dl{display:grid;grid-template-columns:35% 65%;margin-bottom:0}dt{margin:0}}
+</style><body><small>AGENTWORLD　/　J6　 ·　 READ ONLY</small>
+<h1>One seat, three histories</h1>
+<p>Scripted simulations — no LLM decisions. One synthetic map, eight seats, no participants.</p>
+<fieldset><legend>Choose a day to compare all three branches</legend><input type="radio" name="day" id="d1"><label for="d1">1 · Memory</label><input type="radio" name="day" id="d2"><label for="d2">2 · Collection</label><input type="radio" name="day" id="d3" checked><label for="d3">3 · Handoff</label><input type="radio" name="day" id="d4"><label for="d4">4 · Return</label><section id="p1"><p>A direct script writes a note. All three columns show the same history.</p><div class="grid"><article><h2>A · Shared history</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>remember</dd><dt>Energy</dt><dd>25.00 → 23.90</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>3, 1</dd></dl></article><article><h2>B · Shared history</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>remember</dd><dt>Energy</dt><dd>25.00 → 23.90</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>3, 1</dd></dl></article><article><h2>C · Shared history</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>remember</dd><dt>Energy</dt><dd>25.00 → 23.90</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>3, 1</dd></dl></article></div></section><section id="p2"><p>The collector takes one turn. The economy splits after this day.</p><div class="grid"><article><h2>A · Shared history</h2><strong>Collector script</strong>
+<dl><dt>Plan</dt><dd>move · gather · gather</dd><dt>Energy</dt><dd>23.90 → 26.20</dd>
+<dt>Net change</dt><dd>+2.30</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>B · Shared history</h2><strong>Collector script</strong>
+<dl><dt>Plan</dt><dd>move · gather · gather</dd><dt>Energy</dt><dd>23.90 → 26.20</dd>
+<dt>Net change</dt><dd>+2.30</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>C · Shared history</h2><strong>Collector script</strong>
+<dl><dt>Plan</dt><dd>move · gather · gather</dd><dt>Energy</dt><dd>23.90 → 26.20</dd>
+<dt>Net change</dt><dd>+2.30</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article></div></section><section id="p3"><p>A waits. B delegates to the collector. C submits the same actions directly.</p><div class="grid"><article><h2>A · Direct wait</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>wait</dd><dt>Energy</dt><dd>26.20 → 25.10</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>B · Delegated</h2><strong>Collector script</strong>
+<dl><dt>Plan</dt><dd>gather · gather · gather</dd><dt>Energy</dt><dd>26.20 → 27.92</dd>
+<dt>Net change</dt><dd>+1.72</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>C · Matched actions</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>gather · gather · gather</dd><dt>Energy</dt><dd>26.20 → 27.92</dd>
+<dt>Net change</dt><dd>+1.72</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article></div><p><b>B and C match</b> across the complete simulated state. B holds +2.82 energy relative to A.</p></section><section id="p4"><p>All three scripts wait. No controller can undo the effects of earlier actions.</p><div class="grid"><article><h2>A · Direct wait</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>wait</dd><dt>Energy</dt><dd>25.10 → 24.00</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>B · Delegated</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>wait</dd><dt>Energy</dt><dd>27.92 → 26.82</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article><article><h2>C · Matched actions</h2><b>Direct script</b>
+<dl><dt>Plan</dt><dd>wait</dd><dt>Energy</dt><dd>27.92 → 26.82</dd>
+<dt>Net change</dt><dd>-1.10</dd><dt>Final tile</dt><dd>4, 0</dd></dl></article></div><p><b>B and C match</b> across the complete simulated state. B holds +2.82 energy relative to A.</p></section></fieldset><footer>Sandbox · map 55001 · Seven neighbors collect throughout. The closing balance includes overnight costs. Matching actions checks the handoff software. This example cannot tell us whether delegation generally pays.</footer></body></html>
