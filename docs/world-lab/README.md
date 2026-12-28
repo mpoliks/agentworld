@@ -2,7 +2,22 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-## 28 December 2026 · 21:44 UTC
+## 28 December 2026 · 22:44 UTC
+
+### Who pays for restraint?
+
+On the same eight scripted maps, one collector paused for eight days. By day 20 the group held more energy on every map, but the collector lost on seven. Most of the gain came from spending less energy. The scripts did not negotiate the pause.
+
+| Waiting versus continuing at day 20 | Maps where group gains and collector loses | Mean group change | Mean collector change |
+| --- | ---: | ---: | ---: |
+| [Original policy](seat/R2.md) | 7 of 8 | +5.465 | −5.926 |
+| [Stop using morning estimates](seat/R3.md) | 7 of 8 | +3.655 | −6.801 |
+| [Inspect before gathering for free](seat/R4.md) | 4 of 8 | +0.830 | −7.978 |
+| [Pay 0.01 energy per inspection](seat/R4.md) | 8 of 8 | +0.941 | −7.810 |
+
+The four new conflicts in the last row each reflect only 0.08 energy saved on inspection fees. [Changing execution order](seat/R5.md) matters too. The current scheduler lets a collector finish uninterrupted, so one exact reading per visit suffices under the stated assumptions. This is a feature of the rules. No institution had to emerge to provide it.
+
+[Equal-distance relocation](seat/R1.md) raised individual harvest on five maps but group harvest on three. [Resource accounting](seat/R2.md) separates extraction from regeneration. These checks reuse eight histories. The energy measures do not represent GDP or welfare.
 
 ### Hosted model decisions · temporary control of one seat
 
@@ -30,7 +45,8 @@ Compare a wait, a scripted handoff and a direct copy of the same actions. Four d
 | --- | --- | --- |
 | [J6 replay](seat/J6.md) | Matched actions reproduced the same physical state under different controllers. | Browser layout and keyboard review |
 | [J7 permission](seat/J7.md) and [J8 preview](seat/J8.md) | Refusal, revocation and stale forms prevented delivery to the mock. | Participant authentication and usability |
-| [J9 settlement](seat/J9.md) | One synthetic day settled. Failed decisions and audit failure left the world unchanged. | Recover after interruption without sending twice |
+| [J9 settlement](seat/J9.md) | One synthetic day settled. Failed decisions and audit failure left the world unchanged. | Connect to durable recovery |
+| [J10 interruption](seat/J10.md) | Four process exits and refusal passed. Unresolved and answered days remained distinct. | No automatic continuation or live recovery |
 
 No participant data or model calls entered these checks. A local mock supplied one neighbor's decision. No live session changed.
 
@@ -106,6 +122,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 22:44 | [R1](seat/R1.md)–[R4](seat/R4.md) measured the cost of restraint. [R5](seat/R5.md) identified uninterrupted turns as an assumption. [J10](seat/J10.md) passed synthetic restart checks. | Show what a collector could see before acting, alongside the full observer record. |
 | 2026-12-28 21:44 | [S6 access](seat/S6-access.md) separated relocation from local preservation. [J6 timeline](seat/J6.md) and [J7](seat/J7.md)–[J9](seat/J9.md) synthetic checks passed. | Distinguish unanswered requests from answers awaiting settlement after restart. |
 | 2026-12-28 20:44 | [S6 reconciliation](seat/S6-balance.md) separates recovery from final stock. [J3](seat/J3.md), [J4](seat/J4.md) and [J5](seat/J5.md) passed synthetic checks. Upstream 4ce6a65 adds inherited mornings. | Inspect site depletion and competing access at handback. Browser review pending. |
 | 2026-12-28 19:44 | [J2 recovery](seat/J2.md) passed. [S5 corrected](seat/S5-status.md). [S6](seat/S6-status.md) completed its rehearsal with temporary model control and scripted return. | Inspect eight matched maps. |
