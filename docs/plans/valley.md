@@ -415,7 +415,7 @@ With the old pit even a farm with 100 grain waited as long as one with 10. **So 
 
 ### Next: two worlds that differ only in who has the grain
 
-*Fixed before anybody is asked. Not yet played.*
+*Fixed before anybody was asked. The rehearsal with a cheap model is below. The strong one has not played yet.*
 
 | | Apart | Together |
 |---|---|---|
@@ -430,6 +430,39 @@ All else is the same: as much grain in all, as much coin for each, cheap words, 
 - **If they do not think of it:** none in either, while the engines in *apart* come later than in *together*.
 - One pair says little. If the first pair points somewhere, the next three valleys decide.
 - **Who plays:** first a cheap model, to find faults in the new game while they cost little. Its result is not read as an answer. Then a strong one, because the cheap one often wrote trades the wrong way round. Both have to pass the quiz on the new page. 20 days.
+
+### The rehearsal
+
+*28 December. Mistral 5 Flash, twelve people, days 21 to 40, with the code of commit 0ba376a. [All records](../../outputs/valley/gap). It was played to find faults, and one pair of a cheap model answers nothing by itself.*
+
+It passed the quiz on the new page first: [90 of 90 sentences and 33 of 36 errands](../../outputs/valley/quiz.json), and [140 of 140 sentences](../../outputs/valley/quiz_gap.json) about the page that was played.
+
+| | Apart: savers have the grain | Together: those who run a ground have it |
+|---|---|---|
+| Deals in which somebody gives now and gets something later | **0** | **0** |
+| Offers of such a deal | 0 of 226 | 0 of 184 |
+| Engines | none | **one, of 54 units, in the pit** |
+| Answers that speak of an engine | 4 of 374 | 49 of 351, 32 of them by Moss, who built it |
+| Signed deals | 165 | 176 |
+| Stuff a day on the last three days | 8.9 | 21.0 |
+| Grain a day on the last three days | 36.7 | 30.5 |
+| How a typical household lives | 1.85 | 1.61 |
+
+- **It went as in the third case that we wrote down: they do not think of it.** We read every deal whose lines are due at least two days apart. There is one, and it is steady work.
+- **With 100 grain Moss wrote of an engine on the first day and on every day after, and with 10 grain never.** In *apart* Moss sold stuff for food, made an edge and then things for the home. Moss had 195 coin at the end, so it was not for want of coin alone. The large project did not come up, and so nobody missed a loan for it.
+- **Nobody asked to pay later for small things either.** In *apart* six people wrote nine times that they cannot afford some food or stuff. They then went without. None of the 410 offers in the two worlds gives now for something later.
+- **Those with 100 grain ate it, or sold it for coin and stuff.** They wrote that it rots, and nobody wrote that others could use it and give back more.
+- **An engine does not mean that all live better.** Moss's reached full size on day 38. It brings stuff and no grain, and twelve people lived better without it until day 40. That is too early to judge it by.
+
+**Faults that it showed, all mended since:** the page showed a piece of code in place of the number of lines (seen before anybody played); a name with a number in it, such as *probe12*, made a blend unreadable, which stopped six trials at different heats, and 17 blends in all the earlier histories together; who planned two works for one day was told that a stuff does not exist; and two refusals in five came from an offer of something that one of the two did not have, so an offer now says so.
+
+### Then: a strong model, one world at a time
+
+*Fixed before it is asked.*
+
+- **GPT 6.2 Sol plays *apart* first,** 20 days, after it has passed the quiz on this page. It had [all sums right](../../outputs/valley/ask.json) when we asked it outside the game.
+- **If at least one deal gives now for something later,** and something did come back, it plays *together* too, on the same morning. Only that tells need from habit, by the numbers above.
+- **If there is none,** *together* is not played. We then know that also a strong model does not lend here, although both sides would gain. What we change next is then the world and not the model.
 
 ### What the ninth review changed
 

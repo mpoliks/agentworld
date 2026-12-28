@@ -24,13 +24,14 @@ from scripts.swarm.valley.game import DEAR, NEED, Refused
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/valley", ROOT / "outputs/valley"
 SOURCES = ("scripts/swarm/valley", "docs/plans/valley.md", "scripts/swarm/native/matter.py", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
-MODELS = ("intellect4", "mistral5flash")
+MODELS, STRONG = ("intellect4", "mistral5flash"), ("sol62",)  # the second cost more than ten times as much, and are asked only if named
 STAGES = {"look": {"models": MODELS, "valleys": (207,), "versions": ("dear", "cheap"), "days": 30}}  # one valley, on whose first morning four people are kept on and all promises of the last week were kept
 STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": tuple(f"{w} {p} plenty bare waits x2" for p in ("plain", "vast") for w in ("dear", "cheap")), "days": 40}  # twenty-four people who inherit nothing: where words are dear or cheap, and where one large thing does more than many or not
 STAGES["look_2"] = STAGES["look"] | {"models": ("mistral5flash",)}  # the same morning, after the faults that the first look showed were mended
 STAGES["goes_on"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": ("dear vast plenty bare waits x2", "cheap vast plenty bare waits x2"), "days": 1000}  # two of the four again, now that the page says that there is no last day. They stop when the money does, and go on when there is more
 GAP = "cheap plenty vast bare waits hungry wide"
 STAGES["gap"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": (f"{GAP} apart", f"{GAP} together"), "days": 20}  # twelve people. Who has the grain on the first morning is all that differs: those who could build, or those who could lend
+STAGES["strong"] = STAGES["gap"] | {"models": STRONG, "versions": (f"{GAP} apart",)}  # the world in which a loan would help comes first. The other is only worth playing if somebody lends in this one
 REPLY = 12000  # tokens that an answer may take, thinking included
 
 
@@ -141,15 +142,23 @@ def stand_in(t):
 # --- asking, and what it came to
 
 
-def voices(models, folder, cap):
-    """Somebody to ask for each model, all on one purse."""
+def hosts(models):
+    """Where each model is asked. One that has not played before thinks as little as the others."""
     from scripts.swarm.native import model_screen
 
+    for m in models:
+        before.MODELS.setdefault(m, (*model_screen.MORE.get(m, ()), "low"))
     model_screen.MORE.update({f"live {m}": before.MODELS[m][:2] for m in models})
+    return {m: model_screen.host(f"live {m}") for m in models}
+
+
+def voices(models, folder, cap):
+    """Somebody to ask for each model, all on one purse."""
+    at = hosts(models)
     folder.mkdir(parents=True, exist_ok=True)
     ledger, askers = hosted.Ledger(folder / "ledger.jsonl", cap), {}
     for m in models:
-        askers[m] = before.Voice(m, ledger, folder / m, host=model_screen.host(f"live {m}"))
+        askers[m] = before.Voice(m, ledger, folder / m, host=at[m])
         askers[m].effort = before.MODELS[m][2]
     return askers
 
@@ -214,16 +223,14 @@ def main():
             publish(a.stage)
         return
     if a.dry:
-        from scripts.swarm.native import model_screen
-
-        model_screen.MORE.update({f"live {m}": before.MODELS[m][:2] for m in s["models"]})
+        at = hosts(s["models"])
         for v in s["versions"]:
             t = Table(None, s["valleys"][0], v)
             t.ask = stand_in(t)
             t.play(min(s["days"], 60))
             n, size = len(t.turns), sum(len(x["page"]) + len(page.rules(t.g)) + 2600 for x in t.turns) / before.LETTERS
             for m in s["models"]:
-                h = model_screen.host(f"live {m}")
+                h = at[m]
                 low, high = ((size * h.price_in + n * out * h.price_out) / 1e6 for out in (1500, 5000))
                 print(f"{m}, {v}: about {n} answers, {size / n:.0f} tokens read for each, ${low:.2f} to ${high:.2f}")
         return

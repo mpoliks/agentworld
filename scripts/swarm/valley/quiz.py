@@ -281,7 +281,7 @@ def missing(models, versions=()):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry", action="store_true")
-    parser.add_argument("--models", nargs="+", choices=live.MODELS, default=live.MODELS)
+    parser.add_argument("--models", nargs="+", choices=(*live.MODELS, *live.STRONG), default=live.MODELS)
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--spend-approved", action="store_true")
     parser.add_argument("--world", choices=PAGES)

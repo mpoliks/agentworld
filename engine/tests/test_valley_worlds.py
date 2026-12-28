@@ -671,3 +671,10 @@ def test_an_offer_says_what_is_not_there():
     assert "Fern does not have 500 coin and you do not have 2 nex, so it cannot be signed" in a
     assert "Fern does not have 500 coin, so" in b and "you do not have 500 coin, so" in c
     assert not any("cannot be signed" in r for r in page.stands(g, "Penn"))
+
+
+def test_the_strong_model_plays_the_same_world_and_has_to_pass_the_quiz_first():
+    s = live.STAGES["strong"]
+    assert s["versions"] == live.STAGES["gap"]["versions"][:1] and s["days"] == live.STAGES["gap"]["days"]
+    assert not set(live.STRONG) & set(live.MODELS) and quiz.missing(("nobody",), s["versions"])
+    assert not quiz.missing(live.STAGES["gap"]["models"], live.STAGES["gap"]["versions"]), "the page is as it was when the quiz was taken"
