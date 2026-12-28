@@ -103,12 +103,16 @@ def main():
                 before.MODELS[m] = (*model_screen.MORE[m], "low")  # as little thinking as in the game
         with live.hosted.alone(folder):
             askers = live.voices(a.models, folder, a.cap)
-            for m in a.models:
+
+            def all_of(m):
                 with ThreadPoolExecutor(3) as pool:
-                    replies = list(pool.map(lambda q: askers[m](q[4]), asks))  # noqa: B023
+                    replies = list(pool.map(lambda q: askers[m](q[4]), asks))
                 rows = [{"model": m, "world": w, "who": who, "asked": name, "time": i, "said": r["content"] or r["raw"]} for (w, who, name, i, _), r in zip(asks, replies, strict=True)]
                 (folder / f"{m}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
                 print(m, "answered", len(rows), f"${next(iter(askers.values())).ledger.total():.3f}", flush=True)
+
+            with ThreadPoolExecutor(len(a.models)) as side_by_side:
+                list(side_by_side.map(all_of, a.models))
     rows = [r | {"mark": mark(r["asked"], r["said"])} for m in MODELS if (folder / f"{m}.json").exists() for r in json.loads((folder / f"{m}.json").read_text())]
     for m in dict.fromkeys(r["model"] for r in rows):
         for name in ASKS:
