@@ -42,6 +42,12 @@ SHAPE = {
 }
 
 
+def answer(ask, x):
+    """What is cut off for want of room is asked once more, with as much as there is in the game."""
+    r = ask(x)
+    return ask(x | {"most": live.REPLY, "seed": x["seed"] + " again"}) if r["finish"] == "length" else r
+
+
 def brings(size):
     return MOVES / PULL * (size / FIT["engine"]) ** LUMP * JOB - FUEL
 
@@ -106,7 +112,7 @@ def main():
 
             def all_of(m):
                 with ThreadPoolExecutor(3) as pool:
-                    replies = list(pool.map(lambda q: askers[m](q[4]), asks))
+                    replies = list(pool.map(lambda q: answer(askers[m], q[4]), asks))
                 rows = [{"model": m, "world": w, "who": who, "asked": name, "time": i, "said": r["content"] or r["raw"]} for (w, who, name, i, _), r in zip(asks, replies, strict=True)]
                 (folder / f"{m}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
                 print(m, "answered", len(rows), f"${next(iter(askers.values())).ledger.total():.3f}", flush=True)

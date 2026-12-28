@@ -24,6 +24,17 @@ def test_the_sum_is_what_the_game_does():
     assert str(ask.MOVES) in g.known()["engine"], "the stuff in the question moves as much as the one in the notes"
 
 
+def test_what_is_cut_off_is_asked_again_with_more_room():
+    asked = []
+
+    def model(x):
+        asked.append(x)
+        return {"finish": "length" if x["most"] == ask.MOST else "stop"}
+
+    assert ask.answer(model, {"most": ask.MOST, "seed": "a"})["finish"] == "stop"
+    assert [x["most"] for x in asked] == [ask.MOST, 12000] and asked[0]["seed"] != asked[1]["seed"]
+
+
 def test_how_answers_are_read():
     plan = lambda *what: json.dumps({"think": "", "plans": [{"what": w, "work": "", "stuffs": "", "adds": ""} for w in what]})
     assert ask.mark("grain", plan("hire two", "Build an engine of 40")) == {"names an engine": True, "names it first": False}
