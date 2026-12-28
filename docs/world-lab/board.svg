@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="286" viewBox="0 0 960 286" font-family="system-ui,sans-serif">
+<title>World Lab · Archipelago A1. Change in physical units compared with working ashore</title>
+<rect width="960" height="286" rx="18" fill="#102535"/>
+<g fill="#86e4ce" font-size="16" letter-spacing="3"><text x="34" y="40">AGENTWORLD   /   H6</text><text x="710" y="40">SCRIPTED   ·   A1</text></g>
+<g fill="#f3f6ef"><text x="34" y="91" font-size="40" font-weight="700">Who gains from a voyage?</text>
+<text x="35" y="125" font-size="18">Change per pair against working ashore   ·   128 independent histories</text>
+<g font-size="18"><text x="35" y="183">Split the proceeds</text><text x="35" y="227">Give supplies away</text></g>
+<g stroke="#648195"><path d="M470 150V240 M290 239H790"/></g>
+<path stroke="#e9ac73" stroke-width="14" d="M470 184h50.27 M470 228H288.51"/>
+<path stroke="#86e4ce" stroke-width="14" d="M470 168h50.27 M470 212h282.04"/>
+<g font-size="15"><text x="460" y="259">0</text><text x="280" y="259">−1</text><text x="640" y="259">+1</text>
+<text x="810" y="180" fill="#86e4ce">● Crew</text><text x="810" y="211" fill="#e9ac73">● Outfitter</text></g></g></svg>

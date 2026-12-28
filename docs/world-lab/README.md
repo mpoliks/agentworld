@@ -1,0 +1,43 @@
+# World Lab  /  Agentworld
+
+**Scripted simulations — no LLM decisions** · Exploratory research
+
+[Hourly log](#hourly-log)  ·  [Research plan](PLAN.md)  ·  [A1 measurements](A1.txt)  ·  [Code](expedition.py)  ·  [Project context](../plans/handover.md)
+
+![A1 results. Splitting returns gains 0.279 units each. A gift gains the crew 1.567 and costs the outfitter 1.008.](board.svg)
+
+## Latest checkpoint
+
+**28 Dec 2026 · 17:36 UTC**　|　A1 complete　|　Next up • Can crews save and go alone?
+
+Both arrangements produced the same cargo given identical departures. Sharing made participation worthwhile on average for both parties. The crew was scripted to repay. We have no evidence yet that they would choose to do so.
+
+| Study | Question | Evidence |
+| --- | --- | --- |
+| 🟢 Archipelago | Can both sides benefit from an advance? | A1 passed a narrow feasibility check |
+| 🟡 Computational commons | Does pooling protect continuity? | Design |
+| 🟡 Inherited workshops | When does delegated authority pay? | Design |
+| ⚪ Model decisions | What do agents actually create? | Unstarted |
+
+<details><summary><b>A1 · Inspect the numbers and the negative control</b></summary>
+
+| Compared with working ashore | Mean | Approx. 95% interval |
+|---|---:|---:|
+| Physical units per pair | +0.559 | +0.525 to +0.592 |
+| Each party under equal sharing | +0.279 | +0.263 to +0.296 |
+| Pairs worse off under sharing | 7.49% | 6.95% to 8.04% |
+| Joint change in all-rough weather | 0 | 0 to 0 |
+
+Each history contains 64 pair observations. Intervals use 128 history means. The exact expected joint gain is 0.5 × (0.85 × 6 − 4) = 0.55. No voyage is attempted in the all-rough control. The gift is a forced comparison and its supplier would prefer working ashore.
+
+Run `python3 expedition.py` in this directory and compare stdout with [A1.txt](A1.txt). [Frozen plan](https://github.com/mpoliks/agentworld/commit/9f9be46cc8a60e633d99aa8a8d33f2cce9060765).
+
+</details>
+
+## Hourly log
+
+Times are UTC. Each entry is a snapshot. Refresh this page for the latest published checkpoint.
+
+| Time | Change | Next |
+| --- | --- | --- |
+| 2026-12-28 17:36 | A1 reproduced the analytic expectation within uncertainty. Identical total cargo under the matched gift weakens a credit-specific explanation. | Test saving, default and alternative settlements. |
