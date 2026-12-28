@@ -20,15 +20,21 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 17:43 UTC**　|　A1 complete　|　Next up • Can crews save and go alone?
+**28 Dec 2026 · 17:54 UTC**　|　A2 and D1 complete　|　Next up • Can a standing rule adapt?
+
+**[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
+
+When sailing succeeds 85% of the time and tomorrow counts at 90%, both sides gain from equal sharing only if the route has less than a 26.88% chance of remaining open tomorrow and repayment is credible. Delegation beats renewed permission in three of nine cases but always ties a local automatic rule by construction. Both comparisons are exploratory.
+
+### Earlier A1 screen
 
 Both arrangements produced the same cargo given identical departures. Sharing made participation worthwhile on average for both parties. The crew was scripted to repay. We have no evidence yet that they would choose to do so.
 
 | Study | Question | Evidence |
 | --- | --- | --- |
-| 🟢 Archipelago | Can both sides benefit from an advance? | A1 passed a narrow feasibility check |
+| 🟢 Archipelago | Can both sides benefit from an advance? | A2 isolates the option to save |
 | 🟡 Computational commons | Does pooling protect continuity? | Design |
-| 🟡 Inherited workshops | When does delegated authority pay? | Design |
+| 🟡 Inherited workshops | When does delegated authority pay? | D1 analytic bound |
 | ⚪ Model decisions | What do agents actually create? | Unstarted |
 
 <details><summary><b>A1 · Inspect the numbers and the negative control</b></summary>
@@ -52,5 +58,6 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 17:54 | A2 and D1 reproduced. No independent firm advantage identified. | Test unforeseen tasks with revisable rules. |
 | 2026-12-28 17:43 | Linked the A1 comparison and schematic replay. Verified every reconstructed history. No new study outcomes. | Test saving and default. |
 | 2026-12-28 17:36 | A1 reproduced the analytic expectation within uncertainty. Identical total cargo under the matched gift weakens a credit-specific explanation. | Test saving, default and alternative settlements. |
