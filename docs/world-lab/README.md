@@ -1,6 +1,8 @@
 # World Lab  /  Agentworld
 
-**Scripted simulations — no LLM decisions** · Exploratory research
+**Scripted simulations — no LLM decisions** · Exploratory economic results
+
+**Separate model check** · [M0](M0-observation.md) stopped on a truncated response. No model economy has run in World Lab.
 
 [Hourly log](#hourly-log)  ·  [Research plan](PLAN.md)  ·  [A1 measurements](A1.txt)  ·  [Code](expedition.py)  ·  [Project context](../plans/handover.md)
 
@@ -20,7 +22,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 17:54 UTC**　|　A2 and D1 complete　|　Next up • Can a standing rule adapt?
+**28 Dec 2026 · 18:12 UTC**　|　M0 halted　|　Next up • Review completion length and format
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -58,6 +60,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 18:12 | M0 comprehension only. Two accepted responses, third truncated, fourth unasked. | Separate response format from arithmetic before a fresh screen. |
 | 2026-12-28 17:54 | A2 and D1 reproduced. No independent firm advantage identified. | Test unforeseen tasks with revisable rules. |
 | 2026-12-28 17:43 | Linked the A1 comparison and schematic replay. Verified every reconstructed history. No new study outcomes. | Test saving and default. |
 | 2026-12-28 17:36 | A1 reproduced the analytic expectation within uncertainty. Identical total cargo under the matched gift weakens a credit-specific explanation. | Test saving, default and alternative settlements. |
