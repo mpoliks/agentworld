@@ -3,27 +3,8 @@ from unittest.mock import patch
 from forks import state
 from journal import must_fail
 from settlement import Day
-from serve import Sandbox, collect
-
-
-def reference():
-    f=Day()
-    g=f.game
-    w=g.w
-    orders={n:collect(v) for n,v in g.views.items() if n not in (g.name,f.seat)}
-    orders[g.name]=[dict(do='remember',text='new_direct_note')]
-    orders[f.seat]=[dict(do='remember',text='invented_reply')]
-    names=list(w.people)
-    w.rng.shuffle(names)
-    for n in names:
-        for action in orders[n]:
-            result=w.act(n,action)
-            if n==g.name:
-                feedback=['remember · '+result]
-    w.end_day()
-    w.audit()
-    g.open_day(feedback)
-    return state(f)
+from serve import Sandbox
+from check_j9_reference import reference
 
 
 for mode in ('refused','revoked','invalid','timeout','audit','ok'):
@@ -38,7 +19,7 @@ for mode in ('refused','revoked','invalid','timeout','audit','ok'):
         assert not f.records and not f.mock.received and f.status=='waiting'
     elif mode=='ok':
         assert f.settle(ticket)=={'mock':1,'direct-fixture':1,'collector':6}
-        assert f.status=='settled' and f.game.w.day==2 and state(f)==reference()
+        assert f.status=='settled' and f.game.w.day==2 and state(f)==state(reference())
         assert f.mock.received==[ticket.body] and b'new_direct_note' not in ticket.body
         assert f.game.w.people[f.seat].memory=='invented_reply'
         assert f.game.w.people[f.game.name].memory=='new_direct_note'
