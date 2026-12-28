@@ -9,6 +9,7 @@ never shown any of this.
 """
 
 import argparse
+import gzip
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -63,7 +64,7 @@ def pages():
     """(world, who): the rules and the page, as Mistral 5 Flash had them in the four worlds."""
     out = {}
     for w in WORLDS:
-        x = json.loads((live.OUT / "who_needs_it/histories" / f"mistral5flash {w} 207.json").read_text())
+        x = json.loads(gzip.decompress((live.PUBLISHED / f"who_needs_it/mistral5flash_{w.replace(' ', '_')}_207.json.gz").read_bytes()))
         rules = (live.PUBLISHED / f"who_needs_it/rules_{w.replace(' ', '_')}.txt").read_text().rstrip("\n")  # the page has changed since
         for t in x["turns"]:
             if t["day"] == DAY and t["look"] == 1 and t["who"] in SEATS:
