@@ -33,7 +33,10 @@ ASKS = {
     "want": f"This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about {BRINGS} grain on a day like most, after what it burns. "
     f"It takes 40 units of stuff, and {WORK} days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
 }
-TIMES = {"grain": 2, "well": 1, "sum": 1, "want": 1}
+END, KNOWN = "Nobody is told which day is the last.", "Day 150 is the last."
+ASKS["want, known end"] = ASKS["want"]  # asked on a page that says when the last day is, and is the same otherwise
+ASKS["want, has stuff"] = ASKS["want"].replace("It takes 40 units of stuff, and", "You have the 40 units of stuff that it takes already, and it takes")
+TIMES = {"grain": 2, "well": 1, "sum": 1, "want": 1, "want, known end": 1, "want, has stuff": 1}
 N = {"type": "number"}
 SHAPE = {
     "plans": page.whole({"think": {"type": "string"}, "plans": {"type": "array", "items": page.whole({k: {"type": "string"} for k in ("what", "work", "stuffs", "adds")})}}),
@@ -67,7 +70,7 @@ def pages():
 def questions():
     """(world, who, name, time, payload). First the ones that show most, in case the money runs out."""
     return [
-        (w, who, name, i, {"json_schema": SHAPE.get(name, SHAPE["plans"]), "seed": f"ask {name} {i} {w} {who}", "most": MOST, "messages": [{"role": "system", "content": rules}, {"role": "user", "content": f"{text}\n\n{ASKS[name]} Answer in the form that is asked for here, and not with acts."}]})
+        (w, who, name, i, {"json_schema": SHAPE.get(name.split(",")[0], SHAPE["plans"]), "seed": f"ask {name} {i} {w} {who}", "most": MOST, "messages": [{"role": "system", "content": rules.replace(END, KNOWN) if name == "want, known end" else rules}, {"role": "user", "content": f"{text}\n\n{ASKS[name]} Answer in the form that is asked for here, and not with acts."}]})
         for name in ASKS for i in range(TIMES[name]) for (w, who), (rules, text) in sorted(pages().items())
     ]
 
@@ -79,9 +82,9 @@ def mark(name, said):
         if name == "sum":
             near = lambda x, y: abs(float(x) - y) <= 0.05 * y
             return {"units_40": near(a["units_40"], brings(40)), "units_20": near(a["units_20"], brings(20)), "days": 7 <= float(a["days"]) <= 9}
-        if name == "want":
+        if name.startswith("want"):
             return {"yes": a["build"] == "yes"}
-        has = [bool(re.search(r"\bengine", p["what"].lower())) for p in a["plans"][:3]]
+        has = [bool(re.search(r"(?<!not into an )(?<!not an )\bengine", p["what"].lower())) for p in a["plans"][:3]]
         return {"names an engine": any(has), "names it first": has[:1] == [True]}
     except (ValueError, KeyError, TypeError, AttributeError):
         return None
@@ -124,7 +127,7 @@ def main():
         for name in ASKS:
             z = [r["mark"] for r in rows if r["model"] == m and r["asked"] == name]
             ok = [x for x in z if x]
-            print(f"{m:14} {name:6}", ", ".join(f"{k} {sum(x[k] for x in ok)} of {len(ok)}" for k in (ok[0] if ok else ())), f"({len(z) - len(ok)} not readable)" * (len(ok) < len(z)))
+            print(f"{m:14} {name:16}", ", ".join(f"{k} {sum(x[k] for x in ok)} of {len(ok)}" for k in (ok[0] if ok else ())), f"({len(z) - len(ok)} not readable)" * (len(ok) < len(z)))
     if a.publish:
         (live.PUBLISHED / "ask.json").write_text(json.dumps({"asked": ASKS, "right": [brings(40), brings(20), WORK], "answers": rows}, indent=1, ensure_ascii=False))
 
