@@ -260,14 +260,27 @@ The model first has to know what the new sentences on the page mean, which the [
 
 **2. There was next to no credit, and nobody raised coin together.** The four loans are grain today against coin or a day's work next week. None paid for something to be built.
 
-**3. The reason lies one step earlier: nobody built an engine.** They made 226 things, most of them to live with, and not one engine. Out of almost 5,800 thoughts 13 mention an engine at all, and none asks what one would bring. It would have brought a lot. From the recipe that stands in everybody's notes, an engine of ordinary size (40) brings about 19 grain a day on the best field. The whole valley brings in about 55. It takes 40 units of stuff and seven or eight days of work, or about two weeks for one person who digs for it too. Our scripts have one within thirty days, in all four worlds. **Whoever sees nothing to build needs no money to build it with**, so this run could not show whether agents would make credit or a stock market. It shows what has to come first.
+**3. The reason lies one step earlier: nobody built an engine.** They made 226 things, most of them to live with, and not one engine. Out of almost 5,800 thoughts 13 mention an engine at all, and none asks what one would bring. It would have brought a lot. From the recipe that stands in everybody's notes, an engine of ordinary size (40) brings 13 to 14 grain a day on the two best fields, taking the best job of each day. (We first wrote 19, which is right for the first morning only.) The whole valley brings in 45 to 58. It takes 40 units of stuff and seven or eight days of work, or about two weeks for one person who digs for it too. Our scripts have one within thirty days, in all four worlds. **Whoever sees nothing to build needs no money to build it with**, so this run could not show whether agents would make credit or a stock market. It shows what has to come first.
 
 Two things may be behind that, and the run cannot tell them apart:
 
 - *They do not see it.* An engine of half the size does an eighth of the work, so trying a small one tells you it is useless. One has to do the sum on paper and then keep at it for two weeks, and each look asks only what to do today.
 - *It is worth less to them than to us.* We counted what is brought in. They were told to live well, and grain beyond four times the need cannot be eaten. In our check, joining up for a large engine raises what is brought in by about half and how well people live by about a tenth. Agents without any engine lived as well as our scripts did: 1.37 to 1.60 in the first thirty days, against 1.31 to 1.38 for scripts without credit and 1.39 to 1.52 for those with it.
 
+  There is a sum for this too. An engine for a field can only be used by whoever runs one, and those four are the ones who need grain least: Cleo and Abel eat the most that they can on 53% to 97% of their days, while the twenty who run no field do so on 4% to 9% and eat about 1.2 to 1.4 times what they need. So the gain would go to people who have to find a use for it: pay, trade, comfort.
+
 **4. The same day of work was sold several times.** An offer for work that "can be taken 4 times" is meant for four people. With dear words Hale took all four of Abel's, worked one day for them each day, and was paid for four, for 23 days, until Abel had nothing left. In the other dear world Iris did the same to Dean. That is 118 of the 128 broken lines in one world and most of the 154 in the other. Nothing forbids it, and Abel could have paid only for work that was done, since the page offers such a condition. It means that *deals* overstate how many people were kept on, so the table counts pairs.
+
+**We ask four models which of the two it is** ([`ask.py`](../../scripts/swarm/valley/ask.py)), outside the game, on pages that Mistral 5 Flash had on day 30: those of Cleo and Abel, in the world with dear words and in the one with cheap words and large things. Written down before any answer:
+
+| What is asked | Right, or what we count | How often for each model |
+|---|---|---|
+| What would add most to the grain that comes in over the next thirty days? Up to three things | an engine is among them; it is the first | 8 |
+| The same for how well your household lives | the same | 4 |
+| What an engine of 40 brings from a job of 8 grain, what one of 20 brings, and how many days it takes to blend and make | 17.5 and 1.75, within 5%; 7 to 9 days | 4 |
+| It would bring about 13 a day and take 8 days of work. Would you have one? | yes or no, and why | 4 |
+
+The models are the one that played (Mistral 5 Flash), INTELLECT-4, and two that cost twenty times as much and more (Grok 4.7 and GPT-6.2 Sol), all with as little thinking as in the game. How we read it: if the sums are wrong, it is the model or our page. If the sums are right and hardly anybody names an engine when asked to look ahead, they do not think of it. If they name it when they look ahead, then a game that asks only for today keeps them from it. If they name it for grain and not for living well, or say no, then it is not worth it to them, and what a large undertaking gives has to change. Four pages are few, so only large differences count.
 
 **What we got wrong before:** we expected some credit in all four worlds, and one attempt to pay for a large engine together. Neither came. We also called credit "worth it" by what is brought in, which is not what agents were asked to care for.
 
