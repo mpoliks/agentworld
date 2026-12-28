@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentworld · A seat in the Sandbox</title>
+<style>
+:root{color-scheme:dark;--ink:#e7e8ea;--fog:#acb1b9;--gold:#dcbb73;--edge:#30333b;--green:#94d8a6;--serif:'Iowan Old Style',Georgia,serif;--mono:Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1180px;padding:24px;background:#0c0d10;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,footer,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:18px}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+a,em{color:var(--gold)}a{font-size:14px;text-decoration:none}a:hover{text-decoration:underline}
+small,.tag{font:12px/1.6 var(--mono);letter-spacing:.04em;color:var(--fog)}
+.tag{color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+h1,h2{font:400 28px/1.12 var(--serif);margin:0}
+h1{font-size:clamp(35px,5vw,56px);margin:26px 0 8px;letter-spacing:-.03em}
+p{margin:8px 0;color:var(--fog)}
+#timeline{margin:20px 0}#scrub{flex:1;min-width:80px;padding:0;accent-color:var(--gold)}
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}
+section,details{min-width:0;background:#14161a;border:1px solid var(--edge);padding:20px;border-radius:8px}
+input,button{background:#1b1e24;color:var(--ink);font:inherit;border:1px solid #444a55;padding:9px 12px;border-radius:5px}
+button,summary{cursor:pointer}button:enabled:hover{border-color:var(--gold);color:var(--gold)}
+button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#map{display:grid;gap:3px;margin:12px 0;grid-template-columns:repeat(var(--n),1fr)}
+#map button{position:relative;display:grid;place-items:center;aspect-ratio:1.2;padding:0;min-width:0;background:#21262b;border-color:#323740;font-size:clamp(12px,1.6vw,19px);color:var(--gold)}
+#map button.fog{background:repeating-linear-gradient(45deg,#16191e,#16191e 4px,#1e2026 5px)}
+#map button.site{background:#302c22}
+#map button.here{background:#283e32;border-color:var(--green);color:var(--green)}
+#map button[aria-pressed=true]{outline:2px solid var(--ink);z-index:1}
+#map button[data-person]::after{content:attr(data-person);position:absolute;top:3%;right:5%;color:#9bc8f8;font:11px var(--mono)}
+#detail{min-height:44px;color:var(--ink);font:14px/1.55 var(--mono);overflow-wrap:anywhere}
+.row{justify-content:space-between}
+#energy{color:var(--green);font:16px var(--mono)}
+fieldset{padding:0;margin:0;border:none;min-width:0}
+#command{width:100%;margin:7px 0 10px;font:15px var(--mono);padding:14px}
+.tools{gap:7px}.tools button{font-size:13px;padding:6px 9px}
+#commit{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:600;flex:1}
+#commit:hover{background:#f0d496}
+#queue{padding:0;list-style:none}#queue li{padding:6px 0;border-bottom:1px solid var(--edge);display:flex;gap:8px;align-items:center;justify-content:space-between;font:13px var(--mono);overflow-wrap:anywhere}
+#queue button{padding:2px 6px;font-size:12px}
+#feedback{font:14px/1.55 var(--mono);color:var(--green);white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{color:#f7afa1;overflow-wrap:anywhere}
+details{margin-top:16px}summary{font:21px var(--serif)}pre{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+footer{margin-top:24px}
+@media(max-width:760px){body{padding:14px}main{grid-template-columns:1fr}section,details{padding:14px}nav{gap:10px}#map{max-width:480px;margin:14px auto}}
+</style>
+<header>
+<span class="tag">Agentworld &nbsp; / &nbsp; Field station</span>
+<nav><a href="/atlas" target="_blank" rel="noopener">Atlas ↗</a><a href="/replay" target="_blank" rel="noopener">Replay ↗</a><a href="/ventures" target="_blank" rel="noopener">Ventures ↗</a><a href="/observatory" target="_blank" rel="noopener">Observatory ↗</a></nav>
+</header>
+<h1>A seat in <em>the Sandbox</em></h1>
+<p>One human seat · Seven scripted neighbors · No language model decisions</p>
+<div id="notice" role="alert"></div>
+<div id="station" hidden>
+<div class="tools" id="timeline">
+<strong id="day"></strong>
+<input type="range" min="0" value="0" id="scrub" aria-label="Review observed days">
+<button id="now">Latest day</button>
+</div>
+<main>
+<section>
+<div class="row"><h2 id="who"></h2><span id="energy"></span></div>
+<div id="map" aria-label="Local terrain. Select a tile to inspect it."></div>
+<small><span style="color:var(--green)">◆ You</span>　<span style="color:var(--gold)">✦ Energy　◇ Matter</span>　<span style="color:#9bc8f8">● Neighbor</span>　▧ Unseen</small>
+<p id="detail" aria-live="polite"></p>
+<button id="goto">Move here</button>
+</section>
+<section>
+<div class="row"><h2 id="mode"></h2><small id="count"></small></div>
+<p id="help"></p>
+<fieldset id="editor">
+<form id="commands">
+<label for="command" class="tag">Command</label>
+<input id="command" autocomplete="off" placeholder="move 2,3" maxlength="500">
+<div class="tools">
+<button id="add">Add action</button>
+<button type="button" id="gather">+ Gather</button>
+<button type="button" data-prefix="say all ">Say</button>
+<button type="button" data-prefix="give ">Give</button>
+<button type="button" data-prefix="remember ">Remember</button>
+</div>
+</form>
+<ol id="queue"></ol>
+<div class="tools"><button id="commit">Wait one day →</button><button id="clear">Clear</button></div>
+</fieldset>
+<p id="feedback" aria-live="polite"></p>
+<details><summary>How to play</summary>
+<p>Select a tile for its coordinates. Move up to six tiles per day. Gather on a resource tile. Each morning costs energy. If you fall asleep, you can only wait for help.</p>
+<pre>move 2,3
+gather
+give NAME energy 1
+say all Hello
+say NAME Hello
+remember My new notes</pre>
+<p>Replace NAME with a visible neighbor. Giving reaches two tiles, speech four. Remember replaces your entire note. Messages and movement use energy. Submit an empty queue to wait.</p>
+</details>
+</section>
+</main>
+<details open><summary>Your observations</summary><pre id="view"></pre></details>
+</div>
+<footer><small>Local rehearsal · Unsaved · Refresh retains the running session. Stopping the server ends it.</small></footer>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+let session, frame, selected, queue = [], busy = false
+const tile = a => a.join(',')
+const distance = (a,b) => Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))
+function describe(at){
+  const words = [tile(at)]
+  if(distance(frame.at,at)>4) words.push('outside sight')
+  if(tile(at)===tile(frame.at)) words.push('you')
+  for(const s of frame.sites) if(tile(s.at)===tile(at)) words.push(s.left+' '+s.what)
+  for(const o of frame.others) if(tile(o.at)===tile(at)) words.push(o.name+(o.awake?'':' (asleep)'))
+  return words.join(' · ')
+}
+function inspect(at){
+  selected = at
+  $('detail').textContent = describe(at)
+  for(const b of $('map').children) b.setAttribute('aria-pressed',String(b.dataset.tile===tile(at)))
+  $('goto').disabled = $('editor').disabled || distance(at,frame.at)>6 || tile(at)===tile(frame.at)
+}
+function terrain(){
+  const m = $('map')
+  m.replaceChildren()
+  m.style.setProperty('--n',frame.size)
+  for(let y=0;y<frame.size;y++) for(let x=0;x<frame.size;x++){
+    const at = [x,y], b = document.createElement('button')
+    const site = frame.sites.find(s=>tile(s.at)===tile(at))
+    const n = frame.others.filter(o=>tile(o.at)===tile(at)).length
+    b.dataset.tile = tile(at)
+    b.title = describe(at)
+    b.setAttribute('aria-label',b.title)
+    if(!frame.awake || distance(at,frame.at)>4) b.className='fog'
+    if(site){b.className='site'; b.textContent=site.what==='energy'?'✦':'◇'}
+    if(n) b.dataset.person = n>1?'●'+n:'●'
+    if(tile(at)===tile(frame.at)){b.className='here';b.textContent='◆'+b.textContent}
+    b.onclick=()=>inspect(at)
+    m.append(b)
+  }
+  inspect(frame.at)
+}
+function redrawQueue(){
+  $('count').textContent = queue.length+' / 3 planned'
+  $('queue').replaceChildren()
+  queue.forEach(({line},i)=>{
+    const li = document.createElement('li'), remove = document.createElement('button')
+    li.textContent = (i+1)+' · '+line
+    remove.textContent='Remove'
+    remove.onclick=()=>{queue.splice(i,1);redrawQueue()}
+    li.append(remove)
+    $('queue').append(li)
+  })
+  $('commit').textContent=queue.length?'Resolve day →':'Wait one day →'
+  $('clear').disabled=!queue.length
+}
+function show(index){
+  frame=session.frames[index]
+  const live=index===session.frames.length-1, gone=frame.view==='Gone'
+  $('station').hidden=false
+  $('scrub').max=session.frames.length-1
+  $('scrub').value=index
+  $('day').textContent='Day '+frame.day+(live?' · current':' · replay')
+  $('now').disabled=live||busy
+  $('who').textContent=frame.name+' · '+tile(frame.at)
+  $('energy').textContent=Number(frame.energy).toFixed(2)+' energy'
+  $('feedback').textContent=frame.feedback.join('\n')
+  $('view').textContent=frame.view
+  $('mode').textContent=!live?'Reviewing history':gone?'Your history has ended':frame.awake?'Your turn':'Asleep'
+  $('help').textContent=!live?'Return to the latest day to act.':gone?'Your seat is gone. Review earlier days above.':frame.awake?'Inspect a tile or type a command. Plan up to three actions in order.':'Advance a day to see whether you wake.'
+  $('editor').disabled=!live||busy||!frame.awake
+  $('editor').hidden=!live||!frame.awake
+  $('wait').hidden=!live||frame.awake||gone
+  $('wait').disabled=busy
+  $('scrub').disabled=busy
+  $('count').hidden=!live||!frame.awake
+  redrawQueue()
+  terrain()
+}
+function parse(line){
+  let m
+  if(line==='gather') return {do:'gather'}
+  if((m=/^move\s+(\d+)[, ]\s*(\d+)$/.exec(line))) return {do:'move',to:m[1]+','+m[2]}
+  if((m=/^say\s+(\S+)\s+(.+)$/.exec(line))) return {do:'say',to:m[1],text:m[2]}
+  if((m=/^remember\s+(.+)$/.exec(line))) return {do:'remember',text:m[1]}
+  if((m=/^give\s+(\S+)\s+(\S+)\s+(\d+(?:\.\d{1,2})?)$/.exec(line))&&Number(m[3])>0)
+    return {do:'give',to:m[1],what:m[2],units:Number(m[3])}
+  throw Error('Check the command examples in How to play.')
+}
+function add(line){
+  if($('editor').disabled) return
+  try{
+    if(queue.length>=3) throw Error('Three actions are already planned.')
+    const act=parse(line)
+    if(act.text && act.text.length>400) throw Error('Use up to 400 characters.')
+    queue.push({line,act})
+    $('notice').textContent=''
+    redrawQueue()
+    return true
+  }catch(e){$('notice').textContent=e.message}
+}
+async function request(path,options){
+  const response=await fetch(path,{cache:'no-store',...options})
+  const data=await response.json()
+  if(!response.ok) throw Error(data.error||'Refresh to check the current day.')
+  session=data
+}
+async function step(){
+  if(busy||frame!==session.frames.at(-1))return
+  if(frame.awake&&$('command').value.trim()) return $('notice').textContent='Add your typed command or clear the input before advancing.'
+  busy=true
+  $('notice').textContent=''
+  show(session.frames.length-1)
+  try{
+    await request('/step',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({day:frame.day,token:session.token,acts:queue.map(q=>q.act)})})
+    queue=[]
+  }catch(e){$('notice').textContent=e.message+' Refresh before trying again.'}
+  finally{busy=false;show(session.frames.length-1)}
+}
+const wait=document.createElement('button')
+wait.id='wait'
+wait.textContent='Wait one day →'
+$('editor').after(wait)
+wait.onclick=step
+$('commit').onclick=step
+$('scrub').oninput=e=>show(Number(e.target.value))
+$('now').onclick=()=>show(session.frames.length-1)
+$('commands').onsubmit=e=>{e.preventDefault();if(add($('command').value.trim()))$('command').value=''}
+$('goto').onclick=()=>add('move '+tile(selected))
+$('gather').onclick=()=>add('gather')
+$('clear').onclick=()=>{queue=[];$('command').value='';redrawQueue()}
+for(const b of document.querySelectorAll('[data-prefix]')) b.onclick=()=>{
+  $('command').value=b.dataset.prefix
+  $('command').placeholder=b.dataset.prefix==='give '?'give NAME energy 1':'Enter your text'
+  $('command').focus()
+}
+request('/state').then(()=>show(session.frames.length-1)).catch(e=>$('notice').textContent=e.message)
+</script></html>

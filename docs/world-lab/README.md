@@ -4,6 +4,12 @@
 
 **Separate model checks** · [M0](M0-observation.md) and [Inlet I1 and I2](inlet/READOUT.md) ended before play. No model economy has run in World Lab.
 
+### Play the original Sandbox
+
+[Local rehearsal and setup](seat/README.md) · [Seven-day build](seat/PLAN.md)
+
+One participant seat and seven scripted neighbors. Local observations, three actions per day and history review. The Atlas and both prior replays are accessible from the player page.
+
 ### What changes over 100,000 turns?
 
 [Long-run findings](continuity/LONG_RUN.md) · [256 paired histories](continuity/README.md) · [Why we retired Inlet](inlet/READOUT.md) · [Research questions](NEXT.md)
@@ -34,7 +40,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 18:18 UTC**　|　C2 complete　|　Next up • Can another partner replace lost support?
+**28 Dec 2026 · 18:29 UTC**　|　Participant prototype tested　|　Next up • Shared human and model observations
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -72,6 +78,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 18:29 | Sandbox seat passed browser rehearsal. Scripted players extinct by day 252 on one map. | Verify decision handoff and replay before mixed play. |
 | 2026-12-28 18:18 | C1 and C2 found a delayed reversal. Inlet retired for long-term lending. Both model checks preserved. | Test switching and repeated support. |
 | 2026-12-28 18:12 | M0 comprehension only. Two accepted responses, third truncated, fourth unasked. | Separate response format from arithmetic before a fresh screen. |
 | 2026-12-28 17:54 | A2 and D1 reproduced. No independent firm advantage identified. | Test unforeseen tasks with revisable rules. |
