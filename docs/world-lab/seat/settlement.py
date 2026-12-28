@@ -1,0 +1,55 @@
+"""J9. One invented day only. The mock never contacts a provider."""
+from collections import Counter
+from copy import deepcopy
+from consent import Fixture
+from serve import collect, validate
+
+
+class Day(Fixture):
+    def __init__(self, mode='ok'):
+        super().__init__('synthetic-day', mode)
+        self.status = 'waiting'
+        self.controllers = {}
+
+    def settle(self, ticket):
+        if self.status!='waiting' or self.approved is None or self.approved is not ticket:
+            raise ValueError('no active one-day approval')
+        g = deepcopy(self.game)
+        if g.w.day!=1 or len(g.views)!=8 or self.preview()!=ticket:
+            raise ValueError('stale fixture')
+        orders = {}
+        sources = {}
+        for n,view in g.views.items():
+            if view['day']!=1 or view['name']!=n:
+                raise ValueError('mixed opening')
+            if n==self.seat:
+                sources[n]='mock'
+            elif n==g.name:
+                orders[n]=[dict(do='remember',text='new_direct_note')]
+                sources[n]='direct-fixture'
+            else:
+                orders[n]=collect(view)
+                sources[n]='collector'
+        self.status='dispatching'
+        try:
+            orders[self.seat]=self.dispatch(ticket)
+            for acts in orders.values():
+                validate(acts)
+            order=list(g.views)
+            g.w.rng.shuffle(order)
+            feedback=[]
+            for n in order:
+                for a in orders[n]:
+                    result = 'Waited.' if a['do']=='wait' else g.w.act(n,a)
+                    if n==g.name:
+                        feedback.append(a['do']+' · '+result)
+            g.w.end_day()
+            g.open_day(feedback)
+            g.w.audit()
+        except Exception:
+            self.status='stopped'
+            raise
+        self.game=g
+        self.controllers=sources
+        self.status='settled'
+        return dict(Counter(sources.values()))
