@@ -30,6 +30,8 @@ are speculative.
 
 ---
 
+**Where the agent economies stand, and what comes next:** [`docs/plans/handover.md`](docs/plans/handover.md).
+
 ## Repository map
 
 | Path | What it is |

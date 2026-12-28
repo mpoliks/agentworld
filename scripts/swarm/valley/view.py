@@ -6,7 +6,7 @@ promises that rest on promises, and so on.
 
     python -m scripts.swarm.valley.view --stage look_2   # writes .agentworld/runs/valley/view/: index.html and a file per history
 
-Histories of the first look come out as they were only with the code of commit 5385e7b. Those of the worlds that go on need commit 5f9dece. What was built from them stays in the folder.
+Histories of the first look come out as they were only with the code of commit 5385e7b. Those of the worlds that go on need commit 5f9dece, and those of the stage gap need 0ba376a. What was built from them stays in the folder.
 """
 
 import argparse

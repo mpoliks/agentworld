@@ -1,5 +1,7 @@
 # The valley: one nation, from the ground to paper on paper
 
+***Set aside on 28 December 2026.** Marek's judgment is that this is the wrong world for the question. [The handover](handover.md) says what it showed, why it may be wrong, and what can be kept.*
+
 *Designed on 27 December 2026, and rebuilt on the same day after [an outside review](#what-the-outside-review-changed). The valley, its first morning and its measures are [built and checked for nothing](#what-is-built-and-what-the-free-checks-show). Models have [had a first look](#what-the-first-look-showed). It comes after [Orders or offers](orders.md) and leads back to [the eight nations](transition.md).*
 
 **The question, put better (28 December).** *Given an open game, under what circumstances do agents make credit, a stock market, firms and the like?* The models know what all of these are. So it is no feat if one of them writes down a loan. What we do not know is **when they bother.** [How we ask that](#under-what-circumstances) comes first in line now. The two questions below are parts of it.
@@ -439,8 +441,8 @@ It passed the quiz on the new page first: [90 of 90 sentences and 33 of 36 erran
 
 | | Apart: savers have the grain | Together: those who run a ground have it |
 |---|---|---|
-| Deals in which somebody gives now and gets something later | **0** | **0** |
-| Offers of such a deal | 0 of 226 | 0 of 184 |
+| Signed deals in which somebody gives now and gets something later | **0** | **0** |
+| Offers of such a deal | **2 of 226** | 0 of 184 |
 | Engines | none | **one, of 54 units, in the pit** |
 | Answers that speak of an engine | 4 of 374 | 49 of 351, 32 of them by Moss, who built it |
 | Signed deals | 165 | 176 |
@@ -448,17 +450,33 @@ It passed the quiz on the new page first: [90 of 90 sentences and 33 of 36 erran
 | Grain a day on the last three days | 36.7 | 30.5 |
 | How a typical household lives | 1.85 | 1.61 |
 
-- **It went as in the third case that we wrote down: they do not think of it.** We read every deal whose lines are due at least two days apart. There is one, and it is steady work.
+- **It went much as in the third case that we wrote down: nobody finances a builder.** Of the signed deals only one has lines that are due at least two days apart, and it is steady work.
+- **But one person did ask for credit, and we first wrote that nobody had.** Iris, who had 10 grain and no ground, twice offered to buy Cleo's field: 76 coin at once, and 1 grain a day for 20 days, then 2. Cleo let both offers lapse. A quick count of ours could not read "at once". The count is now [a small tool with tests](../../scripts/swarm/valley/later.py).
 - **With 100 grain Moss wrote of an engine on the first day and on every day after, and with 10 grain never.** In *apart* Moss sold stuff for food, made an edge and then things for the home. Moss had 195 coin at the end, so it was not for want of coin alone. The large project did not come up, and so nobody missed a loan for it.
-- **Nobody asked to pay later for small things either.** In *apart* six people wrote nine times that they cannot afford some food or stuff. They then went without. None of the 410 offers in the two worlds gives now for something later.
+- **Nobody asked to pay later for small things.** In *apart* six people wrote nine times that they cannot afford some food or stuff. They then went without.
 - **Those with 100 grain ate it, or sold it for coin and stuff.** They wrote that it rots, and nobody wrote that others could use it and give back more.
 - **An engine does not mean that all live better.** Moss's reached full size on day 38. It brings stuff and no grain, and twelve people lived better without it until day 40. That is too early to judge it by.
 
 **Faults that it showed, all mended since:** the page showed a piece of code in place of the number of lines (seen before anybody played); a name with a number in it, such as *probe12*, made a blend unreadable, which stopped six trials at different heats, and 17 blends in all the earlier histories together; who planned two works for one day was told that a stuff does not exist; and two refusals in five came from an offer of something that one of the two did not have, so an offer now says so.
 
+### Who asks to pay later, in all histories
+
+| All fourteen histories of the valley | |
+|---|---|
+| Offers | 5,956 |
+| that give now for something at least two days later | **47** |
+| of these, made by whoever would get first | 43 |
+| made by whoever would give first | 4 |
+| made by people who ran no ground at the start | 34 |
+| in which grain is what comes first | 41 |
+| paid back with days of work | 32 |
+| to build something | 0 |
+
+So the wish to borrow is there, seldom, and it comes from below: people without land who want food now and sell their coming days for it. More than half of these offers (25) come from one world, and most of those from Hale and Wren. **What never came is somebody who lends as a business,** though stored grain rots every night. ([The count](../../scripts/swarm/valley/later.py): `python -m scripts.swarm.valley.later`.)
+
 ### Then: a strong model, one world at a time
 
-*Fixed before it is asked.*
+*Fixed before it was asked. **Not played, and not to be played:** Marek set the valley aside on 28 December.*
 
 - **GPT 6.2 Sol plays *apart* first,** 20 days, after it has passed the quiz on this page. It had [all sums right](../../outputs/valley/ask.json) when we asked it outside the game.
 - **If at least one deal gives now for something later,** and something did come back, it plays *together* too, on the same morning. Only that tells need from habit, by the numbers above.

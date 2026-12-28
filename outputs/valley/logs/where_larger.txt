@@ -1,0 +1,64 @@
+dear plain plenty bare waits x4, 30 days: {'brought': 2.81, 'life': 1.44, 'worst': 0.35, 'engine': 39.24} | kept on, to the farm (1.368, 5.9) 
+    credit                           brought +0.19 (+2.8)  life +0.09 (+5.1)  worst +0.09 (+1.5)  engine 40, lenders 11.1, over nothing 
+    a go-between                     brought +0.04 (+3.6)  life +0.00 (+1.0)  worst +0.01 (+0.5)  engine 40, lenders 12.5, over credit 
+    a common store                   brought -0.01 (-0.5)  life -0.01 (-0.8)  worst -0.06 (-1.4)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +0.00 (+0.0)  life +0.00 (+0.0)  worst +0.00 (+0.0)  engine 39, lenders 0, over nothing 
+    large, from many                 brought +0.19 (+2.8)  life +0.09 (+5.1)  worst +0.09 (+1.5)  engine 40, lenders 11.1, over large, bit by bit 
+    all is lent                      brought +0.03 (+1.7)  life +0.00 (+0.4)  worst +0.07 (+1.7)  engine 40, lenders 8.8, over large, from many 
+    all is lent, and claims sold on  brought -0.00 (-0.2)  life -0.00 (-1.5)  worst -0.01 (-1.1)  engine 40, lenders 9, over all is lent
+dear plain plenty bare waits x4, 60 days: {'brought': 3.45, 'life': 1.63, 'worst': 0.5, 'engine': 39.71} | kept on, to the farm (3.128, 7.5) 
+    credit                           brought +0.25 (+2.6)  life +0.07 (+2.8)  worst -0.01 (-0.2)  engine 40, lenders 12.5, over nothing 
+    a go-between                     brought +0.12 (+3.1)  life +0.06 (+3.2)  worst +0.09 (+2.1)  engine 40, lenders 14.1, over credit 
+    a common store                   brought -0.00 (-0.1)  life -0.02 (-1.7)  worst -0.09 (-1.4)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +0.00 (+0.0)  life +0.00 (+0.0)  worst +0.00 (+0.0)  engine 40, lenders 0, over nothing 
+    large, from many                 brought +0.25 (+2.6)  life +0.07 (+2.8)  worst -0.01 (-0.2)  engine 40, lenders 12.5, over large, bit by bit 
+    all is lent                      brought +0.09 (+2.4)  life +0.02 (+1.3)  worst +0.07 (+1.0)  engine 40, lenders 10.3, over large, from many 
+    all is lent, and claims sold on  brought +0.02 (+1.0)  life +0.01 (+1.1)  worst +0.01 (+0.3)  engine 40, lenders 10.5, over all is lent
+cheap plain plenty bare waits x4, 30 days: {'brought': 2.86, 'life': 1.42, 'worst': 0.39, 'engine': 39.72} | kept on, to the farm (-0.667, -2.0) 
+    credit                           brought +0.17 (+2.5)  life +0.09 (+5.3)  worst +0.22 (+3.8)  engine 40, lenders 10.4, over nothing 
+    a go-between                     brought +0.06 (+1.6)  life +0.01 (+1.2)  worst -0.02 (-1.8)  engine 40, lenders 11.4, over credit 
+    a common store                   brought +0.01 (+0.8)  life +0.01 (+0.6)  worst -0.01 (-0.2)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +0.00 (+0.0)  life +0.00 (+0.0)  worst +0.00 (+0.0)  engine 40, lenders 0, over nothing 
+    large, from many                 brought +0.17 (+2.5)  life +0.09 (+5.3)  worst +0.22 (+3.8)  engine 40, lenders 10.4, over large, bit by bit 
+    all is lent                      brought +0.02 (+2.4)  life +0.00 (+0.6)  worst -0.01 (-0.7)  engine 40, lenders 7.4, over large, from many 
+    all is lent, and claims sold on  brought -0.00 (-1.7)  life +0.00 (+0.2)  worst +0.02 (+2.3)  engine 40, lenders 7.4, over all is lent
+cheap plain plenty bare waits x4, 60 days: {'brought': 3.51, 'life': 1.6, 'worst': 0.59, 'engine': 39.38} | kept on, to the farm (-0.962, -2.4) 
+    credit                           brought +0.25 (+3.0)  life +0.07 (+3.7)  worst +0.13 (+2.1)  engine 40, lenders 11.3, over nothing 
+    a go-between                     brought +0.11 (+1.8)  life +0.05 (+3.5)  worst +0.02 (+1.1)  engine 40, lenders 12.5, over credit 
+    a common store                   brought +0.03 (+0.8)  life -0.00 (-0.2)  worst -0.04 (-0.7)  engine 39, lenders 0, over nothing 
+    large, bit by bit                brought +0.00 (+0.0)  life +0.00 (+0.0)  worst +0.00 (+0.0)  engine 39, lenders 0, over nothing 
+    large, from many                 brought +0.25 (+3.0)  life +0.07 (+3.7)  worst +0.13 (+2.1)  engine 40, lenders 11.3, over large, bit by bit 
+    all is lent                      brought +0.06 (+2.9)  life +0.01 (+1.7)  worst +0.02 (+1.0)  engine 40, lenders 8.4, over large, from many 
+    all is lent, and claims sold on  brought -0.00 (-0.6)  life -0.00 (-0.7)  worst -0.01 (-0.5)  engine 40, lenders 8.5, over all is lent
+dear vast plenty bare waits x4, 30 days: {'brought': 2.81, 'life': 1.44, 'worst': 0.35, 'engine': 39.24} | kept on, to the farm (1.368, 5.9) 
+    credit                           brought +0.19 (+2.8)  life +0.09 (+5.1)  worst +0.09 (+1.5)  engine 40, lenders 11.1, over nothing 
+    a go-between                     brought +0.04 (+3.6)  life +0.00 (+1.0)  worst +0.01 (+0.5)  engine 40, lenders 12.5, over credit 
+    a common store                   brought -0.01 (-0.5)  life -0.01 (-0.8)  worst -0.06 (-1.4)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +0.11 (+3.7)  life -0.01 (-3.1)  worst +0.02 (+1.4)  engine 102, lenders 0, over nothing 
+    large, from many                 brought +1.08 (+7.3)  life +0.13 (+5.7)  worst +0.02 (+0.3)  engine 148, lenders 10.9, over large, bit by bit 
+    all is lent                      brought -0.03 (-0.4)  life -0.00 (-0.3)  worst -0.06 (-2.1)  engine 146, lenders 8.8, over large, from many 
+    all is lent, and claims sold on  brought -0.03 (-0.7)  life -0.01 (-1.0)  worst -0.00 (-0.3)  engine 148, lenders 8.8, over all is lent
+dear vast plenty bare waits x4, 60 days: {'brought': 3.45, 'life': 1.63, 'worst': 0.5, 'engine': 39.71} | kept on, to the farm (3.128, 7.5) 
+    credit                           brought +0.25 (+2.6)  life +0.07 (+2.8)  worst -0.01 (-0.2)  engine 40, lenders 12.5, over nothing 
+    a go-between                     brought +0.12 (+3.1)  life +0.06 (+3.2)  worst +0.09 (+2.1)  engine 40, lenders 14.1, over credit 
+    a common store                   brought -0.00 (-0.1)  life -0.02 (-1.7)  worst -0.09 (-1.4)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +1.03 (+10.6)  life +0.02 (+2.5)  worst +0.03 (+0.7)  engine 149, lenders 0, over nothing 
+    large, from many                 brought +1.37 (+7.3)  life +0.10 (+2.8)  worst -0.06 (-1.5)  engine 157, lenders 11.2, over large, bit by bit 
+    all is lent                      brought -0.16 (-2.0)  life -0.02 (-1.7)  worst -0.03 (-1.1)  engine 157, lenders 9, over large, from many 
+    all is lent, and claims sold on  brought -0.00 (-0.1)  life -0.01 (-0.5)  worst +0.01 (+0.7)  engine 157, lenders 9, over all is lent
+cheap vast plenty bare waits x4, 30 days: {'brought': 2.86, 'life': 1.42, 'worst': 0.39, 'engine': 39.72} | kept on, to the farm (-0.667, -2.0) 
+    credit                           brought +0.17 (+2.5)  life +0.09 (+5.3)  worst +0.22 (+3.8)  engine 40, lenders 10.4, over nothing 
+    a go-between                     brought +0.06 (+1.6)  life +0.01 (+1.2)  worst -0.02 (-1.8)  engine 40, lenders 11.4, over credit 
+    a common store                   brought +0.01 (+0.8)  life +0.01 (+0.6)  worst -0.01 (-0.2)  engine 40, lenders 0, over nothing 
+    large, bit by bit                brought +0.18 (+4.1)  life -0.01 (-2.3)  worst -0.00 (-0.1)  engine 118, lenders 0, over nothing 
+    large, from many                 brought +1.24 (+9.1)  life +0.07 (+3.7)  worst +0.22 (+3.5)  engine 137, lenders 10.1, over large, bit by bit 
+    all is lent                      brought -0.11 (-1.7)  life -0.01 (-1.6)  worst -0.01 (-0.5)  engine 139, lenders 8.2, over large, from many 
+    all is lent, and claims sold on  brought +0.00 (+1.1)  life +0.00 (+0.9)  worst -0.00 (-0.3)  engine 138, lenders 8.2, over all is lent
+cheap vast plenty bare waits x4, 60 days: {'brought': 3.51, 'life': 1.6, 'worst': 0.59, 'engine': 39.38} | kept on, to the farm (-0.962, -2.4) 
+    credit                           brought +0.25 (+3.0)  life +0.07 (+3.7)  worst +0.13 (+2.1)  engine 40, lenders 11.3, over nothing 
+    a go-between                     brought +0.11 (+1.8)  life +0.05 (+3.5)  worst +0.02 (+1.1)  engine 40, lenders 12.5, over credit 
+    a common store                   brought +0.03 (+0.8)  life -0.00 (-0.2)  worst -0.04 (-0.7)  engine 39, lenders 0, over nothing 
+    large, bit by bit                brought +1.27 (+13.7)  life -0.00 (-0.1)  worst +0.02 (+1.0)  engine 156, lenders 0, over nothing 
+    large, from many                 brought +1.47 (+13.5)  life +0.03 (+2.2)  worst -0.00 (-0.1)  engine 157, lenders 10.2, over large, bit by bit 
+    all is lent                      brought -0.03 (-1.2)  life -0.01 (-3.9)  worst -0.01 (-0.3)  engine 158, lenders 8.3, over large, from many 
+    all is lent, and claims sold on  brought -0.01 (-1.7)  life -0.01 (-1.3)  worst -0.03 (-1.1)  engine 157, lenders 8.3, over all is lent
