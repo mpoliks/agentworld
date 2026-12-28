@@ -1,0 +1,5 @@
+# S6 · Where did the late inventory difference come from?
+
+Post hoc accounting plan, after observing the day 16 mean and median. Use only archived day summaries for maps 55602–55609. No new histories, model calls or pilot. Verify common opening stock, daily matched weather and order, no recorded transfers, and agreement with S6.csv for gross energy gathered during days 5–12 and final inventory.
+
+For the first seat in each arm, compute gross energy gathered G, net inventory change N and residual use R = G − N separately on days 5–12 and 13–16. Compare switch minus continuation within maps. Positive R differences mean greater net outflow outside recorded gathering. R is an accounting residual, not an identified cost. Check reconciliation in integer hundredths. Report means, medians, signs and leave-one-map-out sensitivity of the late gain and final difference. Do not select or exclude histories based on sign. This addresses whether the rebound reflects higher collection or lower net outflow. Position and competitive access need separate measurements. No efficiency, institutional or human interpretation.
