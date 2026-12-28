@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>What did A know? · World Lab</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:5vw;background:#102535;color:#edf8f7;font:17px/1.5 system-ui}
+small,legend{color:#86e4ce;letter-spacing:.08em}h1{font:normal clamp(40px,6vw,68px) Georgia;margin:.4em 0}
+fieldset{border:0;padding:0;margin:1.2em 0}legend{margin-bottom:8px}label,button{display:inline-block;background:#1a3b4e;padding:10px 15px;border-radius:7px;cursor:pointer;margin:2px}
+label:has(:checked){outline:2px solid #86e4ce}input{accent-color:#86e4ce}button{font:inherit;color:inherit;border:1px solid #86e4ce}
+button:disabled{opacity:.45;cursor:default}#step{width:100%;margin:14px 0}
+#panel{background:#173143;border-radius:14px;padding:1.2em}#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+strong{font-size:30px;color:#ffc783;display:block;font-variant-numeric:tabular-nums}footer{margin-top:24px;color:#b9ced9;font-size:15px}
+</style>
+<main><small>WORLD LAB　/　J11　·　INVENTED EXAMPLE</small>
+<h1>What did A know?</h1>
+<p>Two collectors see 1.20 energy at one site. Each attempt costs 0.20, even if it yields nothing. A goes first. Can A count on what remains?</p>
+<fieldset><legend>Perspective</legend>
+<label><input name="view" type="radio" checked> Seat A</label>
+<label><input name="view" id="observer" type="radio"> Observer</label></fieldset>
+<fieldset id="order" hidden><legend>Execution order</legend>
+<label><input type="radio" name="sequence" checked> Uninterrupted · runner rule</label>
+<label><input id="interleave" type="radio" name="sequence"> Interleaved · hypothetical</label></fieldset>
+<fieldset><legend>A's decision rule</legend>
+<label><input name="policy" type="radio" checked> Read once</label>
+<label><input id="check" name="policy" type="radio"> Check again for free</label></fieldset>
+<div id="panel" aria-live="polite">
+<small id="phase"></small><p id="event"></p><div id="facts"></div></div>
+<input id="step" aria-label="Replay phase" type="range" min="0" max="3" value="0">
+<button id="back">← Back</button><button id="next">Next →</button>
+<footer>Scripted arithmetic only · No live session or model. Switch to Observer to change the order. A assumes the last reported amount still holds until new feedback arrives. Feedback after gathering reports remaining stock. Net gain excludes overnight costs. B checks on arrival. The example ends once both have had access.</footer>
+</main>
+<script>
+function frame(i,observer,interleave,check){
+  const phase=['Opening','First attempt','Before A decides again','Outcome'][i]
+  const intervened=interleave && i>=2
+  const again=check && i>=2
+  const stock=[120,36,interleave?0:36,0][i]
+  const skip=interleave && check
+  const netA=i===0?0:i<3?64:interleave?(skip?64:44):80
+  const netB=intervened?16:0
+  const facts={'Last seen':i===0?120:i===3||again?stock:36,
+    'Estimated left':i===0?120:i===3||again?stock:36,'A net':netA}
+  let event=['A sees 1.20 and plans two attempts.','A takes 0.84 and pays 0.20.',
+    again?'A checks the site again.':'A has no new reading before the second attempt.',
+    skip?'A sees zero and stops.':interleave?'A pays 0.20 and gets nothing.':'A takes 0.36 and pays 0.20.'][i]
+  if(observer){
+    facts['Actual stock']=stock
+    facts['B net']=netB
+    facts['Combined net']=netA+netB
+    if(i===2)event=(interleave?'B takes 0.36 and pays 0.20. ':'No other seat has acted. ')+event
+    if(i===3)event+=interleave?' B already acted.':' B arrives, sees zero and stops.'
+  }
+  return {phase,event,facts}
+}
+const el=id=>document.getElementById(id)
+function show(){
+  const i=Number(el('step').value),obs=el('observer').checked
+  el('order').hidden=!obs
+  const f=frame(i,obs,el('interleave').checked,el('check').checked)
+  el('phase').textContent=(i+1)+' / 4 · '+f.phase
+  el('event').textContent=f.event
+  el('facts').replaceChildren()
+  for(const [name,n] of Object.entries(f.facts)){
+    const card=document.createElement('div'),num=document.createElement('strong')
+    card.textContent=name
+    num.textContent=(n/100).toFixed(2)
+    card.append(num)
+    el('facts').append(card)
+  }
+  el('back').disabled=i===0
+  el('next').disabled=i===3
+}
+el('back').onclick=()=>{el('step').stepDown();show()}
+el('next').onclick=()=>{el('step').stepUp();show()}
+document.addEventListener('input',show)
+show()
+</script></html>
