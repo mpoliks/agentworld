@@ -2,7 +2,21 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). [S5 request configuration error](seat/S5-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
+## 28 December 2026 · 20:44 UTC
+
+### Hosted model decisions · temporary control of one seat
+
+![Eight matched maps. During temporary control, the model gathered less energy on five maps. The same five ended with less energy after the script returned.](seat/S6.svg)
+
+[Eight matched histories](seat/S6-status.md) · [Inventory analysis](seat/S6-balance.md) · [Public data](seat/S6.csv) · [Chart code](seat/chart_s6.py)
+
+On days 5–12 Mistral collected **6.83 fewer units** on average. The exploratory 95% interval runs from −15.32 to +1.67. After the script returned, the seat regained ground. Its final stock averaged **1.89 units more**, but removing map 55606 reverses that average. Five of eight seats ended behind their matched controls. This comparison cannot tell us whether a model should replace a person.
+
+### Inherited economies · design and engineering
+
+[One-day handoff](seat/J3.md) passed HTTP and simulated interface checks. Browser review is pending. [Matched forks](seat/J4.md) preserved synthetic state. [Saved mornings](seat/J5.md) give us a new question. Will a successor repay a loan recorded by a predecessor? We verified that opening an observation twice can consume incoming messages. The inherited debt test needs a Linux environment that can run the original machines. No economic result yet.
+
+**Earlier hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). [S5 request configuration error](seat/S5-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
 
 ### Play the original Sandbox
 
@@ -38,9 +52,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ![A1 results. Splitting returns gains 0.279 units each. A gift gains the crew 1.567 and costs the outfitter 1.008.](board.svg)
 
-## Latest checkpoint
-
-**28 Dec 2026 · 19:52 UTC**　|　[Eight matched handoffs complete](seat/S6-status.md)　|　Next up • Explain post-handoff recovery
+### Scripted studies · no LLM decisions
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -55,7 +67,7 @@ Both arrangements produced the same cargo given identical departures. Sharing ma
 | 🟢 Archipelago | Can both sides benefit from an advance? | A2 isolates the option to save |
 | 🟡 Computational commons | Does pooling protect continuity? | Design |
 | 🟡 Inherited workshops | When does delegated authority pay? | D1 analytic bound |
-| ⚪ Model decisions | What do agents actually create? | Unstarted |
+| 🟡 Model decisions | What does a change of controller preserve? | [S6 complete](seat/S6-status.md) · [Debt succession proposed](seat/J5.md) |
 
 <details><summary><b>A1 · Inspect the numbers and the negative control</b></summary>
 
@@ -78,6 +90,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 20:44 | [S6 reconciliation](seat/S6-balance.md) separates recovery from final stock. [J3](seat/J3.md), [J4](seat/J4.md) and [J5](seat/J5.md) passed synthetic checks. Upstream 4ce6a65 adds inherited mornings. | Inspect site depletion and competing access at handback. Browser review pending. |
 | 2026-12-28 19:44 | [J2 recovery](seat/J2.md) passed. [S5 corrected](seat/S5-status.md). [S6](seat/S6-status.md) completed its rehearsal with temporary model control and scripted return. | Inspect eight matched maps. |
 | 2026-12-28 18:42 | S3 passed. Two model seats moved and recorded memories. Paired histories launched. | Inspect completion and weather divergence. |
 | 2026-12-28 18:29 | Sandbox seat passed browser rehearsal. Scripted players extinct by day 252 on one map. | Verify decision handoff and replay before mixed play. |

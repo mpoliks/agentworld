@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="524" viewBox="0 0 960 524" font-family="system-ui,sans-serif" fill="#ecf4f4">
+<title>S6 · Energy differences for eight paired maps</title>
+<rect width="960" height="524" rx="18" fill="#102535"/>
+<text x="30" y="36" text-anchor="start" font-size="16" fill="#86e4ce">WORLD LAB   /   S6     •     HOSTED MODEL + SCRIPT     /     8 PAIRED MAPS</text>
+<text x="30" y="78" text-anchor="start" font-size="32" fill="#ecf4f4">Five seats finished with less energy</text>
+<text x="30" y="108" text-anchor="start" font-size="16" fill="#ecf4f4">Temporary model control minus continuous scripting  ·  Same seat on each map  ·  Energy units</text>
+<text x="30" y="151" text-anchor="start" font-size="16" fill="#ecf4f4">Map</text>
+<text x="30" y="186" text-anchor="start" font-size="16" fill="#ecf4f4">55602</text>
+<text x="30" y="218" text-anchor="start" font-size="16" fill="#ecf4f4">55603</text>
+<text x="30" y="250" text-anchor="start" font-size="16" fill="#ecf4f4">55604</text>
+<text x="30" y="282" text-anchor="start" font-size="16" fill="#ecf4f4">55605</text>
+<text x="30" y="314" text-anchor="start" font-size="16" fill="#ecf4f4">55606</text>
+<text x="30" y="346" text-anchor="start" font-size="16" fill="#ecf4f4">55607</text>
+<text x="30" y="378" text-anchor="start" font-size="16" fill="#ecf4f4">55608</text>
+<text x="30" y="410" text-anchor="start" font-size="16" fill="#ecf4f4">55609</text>
+<text x="149" y="151" text-anchor="start" font-size="18" fill="#ecf4f4">Collected on days 5–12</text>
+<path d="M268 161v260" stroke="#90a5b2"/>
+<path d="M268 180h-42.10" stroke="#e9ac73" stroke-width="12"/>
+<text x="515" y="186" text-anchor="end" font-size="17" fill="#e9ac73">-8.42</text>
+<path d="M268 212h1.00" stroke="#86e4ce" stroke-width="12"/>
+<text x="515" y="218" text-anchor="end" font-size="17" fill="#86e4ce">+0.20</text>
+<path d="M268 244h-105.55" stroke="#e9ac73" stroke-width="12"/>
+<text x="515" y="250" text-anchor="end" font-size="17" fill="#e9ac73">-21.11</text>
+<path d="M268 276h10.75" stroke="#86e4ce" stroke-width="12"/>
+<text x="515" y="282" text-anchor="end" font-size="17" fill="#86e4ce">+2.15</text>
+<path d="M268 308h33.60" stroke="#86e4ce" stroke-width="12"/>
+<text x="515" y="314" text-anchor="end" font-size="17" fill="#86e4ce">+6.72</text>
+<path d="M268 340h-41.55" stroke="#e9ac73" stroke-width="12"/>
+<text x="515" y="346" text-anchor="end" font-size="17" fill="#e9ac73">-8.31</text>
+<path d="M268 372h-104.25" stroke="#e9ac73" stroke-width="12"/>
+<text x="515" y="378" text-anchor="end" font-size="17" fill="#e9ac73">-20.85</text>
+<path d="M268 404h-25.0" stroke="#e9ac73" stroke-width="12"/>
+<text x="515" y="410" text-anchor="end" font-size="17" fill="#e9ac73">-5.00</text>
+<text x="149" y="462" text-anchor="start" font-size="18" fill="#ecf4f4">Mean -6.83     Median -6.66</text>
+<text x="573" y="151" text-anchor="start" font-size="18" fill="#ecf4f4">Stored at end of day 16</text>
+<path d="M692 161v260" stroke="#90a5b2"/>
+<path d="M692 180h-24.10" stroke="#e9ac73" stroke-width="12"/>
+<text x="939" y="186" text-anchor="end" font-size="17" fill="#e9ac73">-4.82</text>
+<path d="M692 212h88.45" stroke="#86e4ce" stroke-width="12"/>
+<text x="939" y="218" text-anchor="end" font-size="17" fill="#86e4ce">+17.69</text>
+<path d="M692 244h-34.00" stroke="#e9ac73" stroke-width="12"/>
+<text x="939" y="250" text-anchor="end" font-size="17" fill="#e9ac73">-6.80</text>
+<path d="M692 276h14.15" stroke="#86e4ce" stroke-width="12"/>
+<text x="939" y="282" text-anchor="end" font-size="17" fill="#86e4ce">+2.83</text>
+<path d="M692 308h142.40" stroke="#86e4ce" stroke-width="12"/>
+<text x="939" y="314" text-anchor="end" font-size="17" fill="#86e4ce">+28.48</text>
+<path d="M692 340h-26.35" stroke="#e9ac73" stroke-width="12"/>
+<text x="939" y="346" text-anchor="end" font-size="17" fill="#e9ac73">-5.27</text>
+<path d="M692 372h-77.90" stroke="#e9ac73" stroke-width="12"/>
+<text x="939" y="378" text-anchor="end" font-size="17" fill="#e9ac73">-15.58</text>
+<path d="M692 404h-7.00" stroke="#e9ac73" stroke-width="12"/>
+<text x="939" y="410" text-anchor="end" font-size="17" fill="#e9ac73">-1.40</text>
+<text x="573" y="462" text-anchor="start" font-size="18" fill="#ecf4f4">Mean +1.89     Median -3.11</text>
+<text x="30" y="502" text-anchor="start" font-size="16" fill="#bccfd7">The script resumed on day 13. The two columns measure different quantities. No human participants.</text>
+</svg>
