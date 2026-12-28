@@ -6,7 +6,7 @@
 
 ### Play the original Sandbox
 
-[Local rehearsal and setup](seat/README.md) · [Seven-day build](seat/PLAN.md)
+[Local rehearsal and setup](seat/README.md) · [Seven-day build](seat/PLAN.md) · [Full development roadmap](ROADMAP.md)
 
 One participant seat and seven scripted neighbors. Local observations, three actions per day and history review. The Atlas and both prior replays are accessible from the player page.
 
