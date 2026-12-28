@@ -284,6 +284,25 @@ The models are the one that played (Mistral 5 Flash), INTELLECT-4, and two that 
 
 **Two more ways to ask, written down after reading the first answers and before asking these.** Of the first 16 answers to the last question 13 were no, though all sums were right. Twelve of the 13 fear that the days may be over before it pays, and eight say that they do not have the stuff. The first is our doing: the page says "Nobody is told which day is the last." So we ask the same four models the same question on the same pages twice more: once with "Day 150 is the last." in its place, and once with the 40 units of stuff in hand. We expect the known end to turn most answers to yes, and the stuff to turn fewer.
 
+**What came of it** ([all 112 answers](../../outputs/valley/ask.json); six could not be read, all from Mistral 5 Flash, which ran out of room twice):
+
+| | Mistral 5 Flash | INTELLECT-4 | Grok 4.7 | GPT-6.2 Sol | All |
+|---|---|---|---|---|---|
+| Gets all three sums right | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | **16 of 16** |
+| Names an engine, asked for grain in thirty days | 3 of 3 | 6 of 8 | 6 of 8 | 5 of 8 | **20 of 27** |
+| Names an engine, asked how to live well | 3 of 3 | 2 of 4 | 2 of 4 | 1 of 4 | **8 of 15** |
+| Would build it | 0 of 4 | 0 of 4 | 1 of 4 | 2 of 4 | **3 of 16** |
+| Would build it, if day 150 is the last | 3 of 4 | 4 of 4 | 4 of 4 | 2 of 4 | **13 of 16** |
+| Would build it, with the stuff in hand | 1 of 4 | 3 of 4 | 2 of 4 | 4 of 4 | **10 of 16** |
+
+1. **It is not that they cannot do the sum**, and a dearer model is no cure: the two cheap ones do it as well.
+2. **They think of it when they look ahead, and not when they are asked about today.** Mistral 5 Flash named an engine in all six answers that could be read. In the game it had 5,788 looks and built none.
+3. **What stopped them most is a sentence of ours:** "Nobody is told which day is the last." They took it to mean that the end may be near. Several took day 40, when some deals run out, for the end. With a last day that is far off, 13 of 16 would build. So the four worlds were worlds in which it is wise not to invest, and no test of whether agents make credit.
+4. **What is left is that more grain does not help those who could build.** All three who still say no give that reason: they eat all that they can already.
+5. **Nobody thought of borrowing or of sharing the cost**, not even those who wrote that they could not pay for the stuff. That may change once they want to build, or it may not. It is the next thing to see.
+
+These are answers on paper, from four pages, and the question itself says what an engine brings. To say yes is not yet to build.
+
 **What we got wrong before:** we expected some credit in all four worlds, and one attempt to pay for a large engine together. Neither came. We also called credit "worth it" by what is brought in, which is not what agents were asked to care for.
 
 ### What the ninth review changed
