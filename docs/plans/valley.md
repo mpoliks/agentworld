@@ -179,6 +179,8 @@ This is one round of mending more than the two that we had allowed ourselves. **
 
 **What we look for, written down before any answer:** nobody is told a wrong reason; nobody who wants to work is refused for want of grain; how often somebody with less than 2 grain in the evening works all the same, against 22 of 77 with dear words and 42 of 151 with cheap words in the first look. **What we expect:** grain stays short and coin keeps losing worth against it, since the rule was seldom what stopped people. As before, two histories show whether the game can be played, and **nothing about firms or lift.**
 
+**How it went:** with dear words all thirty days were played, with cheap words 27. Then we stopped it: this world starts with deals that scripts had made, and we no longer want a world with a past ([the days](../../outputs/valley/look_2/), played by the code in commit 5f26834). The rule that was mended works: of all who planned work, nobody was refused for want of grain. With less than 2 grain in the evening, 19 of 72 worked with dear words and 44 of 104 with cheap words. That is about as often as before with dear words and more often with cheap ones, from one history each. As in the first look, nothing rested on paper. We did not go through all reasons that were given for refusals.
+
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
 
 A history is twelve agents, twenty to thirty days and two looks a day: 480 to 720 answers.
@@ -257,6 +259,8 @@ They read the first version of this part, and what they found could be repeated.
 | Our banker had everything carried twice, and our common store never bought the grain that it promised | Both deal in coin now. Neither is worth anything all the same |
 
 **We found one more while mending:** a deal could name any work at all, such as "dance". Had somebody signed one, the night would have stopped, and the history with it. Now it is refused when it is offered.
+
+**Before the four worlds began:** Mistral 5 Flash passed both quizzes on the new page: 90 of 90 sentences and 23 of 24 errands ([answers](../../outputs/valley/quiz.json)), and 130 of 130 with the sentences about waiting, large engines and hamlets ([answers](../../outputs/valley/quiz_world.json)). It had failed the second one at first, with 73 of 130. That was our mistake: the quiz asked how to wait and how to speak to a hamlet, and left out the part of the page that says so, and two of the five answers ran out of room ([first try](../../outputs/valley/quiz_world_first_try.json)). Now the whole page is shown, and the sentences come in two halves. The same free check with 48 people gives the same picture as with 24, except that a go-between is worth a little there: +0.11 to +0.12 a day ([table](../../outputs/valley/where_larger.json)).
 
 The earlier tables ([eight worlds of twelve people](../../outputs/valley/where.json), [larger valleys](../../outputs/valley/large.json), [the run that is off](../../outputs/valley/large_plenty.json)) were made before all this, with the game as it was in commit 5f26834.
 
