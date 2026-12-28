@@ -125,6 +125,12 @@ def test_what_a_deal_is_is_seen_from_what_it_does_by_the_reviewers_examples():
     assert is_(x("Cora", "3 coin", "Dean"), x("Dean", "10 grain", "Cora", "once from 2 to 60", asks="Cora"), x("Cora", "20 coin", "Dean", "once from 2 to 60", "done(2) > 0"))[0] >= {"an option"}
     assert is_(x("Cora", "10 coin", "Cleo", "every day from 1 to 5"), x("Cleo", "0.1*brought('upper field') grain", "Cora", days, "brought('upper field') > 5"))[0] == {"a part in what comes"}
     assert is_(x("Dean", "2 grain", "Cora", "every day from 1", ), x("Cora", "6 coin", "Dean", "every day from 1", "kept(1)"), ends=("Cora", "Dean"))[0] == set(), "a standing order is no credit"
+    # four deals from the worlds that go on: we took the first three for two loans and a cover, and the last is a loan
+    on = "every day from 4"
+    assert is_(x("Cleo", "3 grain", "Penn", "day 1"), x("Penn", "a day's work", "Cleo", "day 1"), x("Cleo", "3 grain", "Penn", on), x("Penn", "a day's work", "Cleo", on), ends=("Cleo", "Penn"))[0] == {"people hired for a job", "people kept on"}
+    assert is_(x("Dean", "6 coin", "Penn"), x("Penn", "1 guld", "Dean"), x("Penn", "a day's work", "Dean", on), x("Dean", "4 grain", "Penn", on), ends=("Dean", "Penn"))[0] == {"people kept on"}
+    assert is_(x("Moss", "8 skild", "Dean", "day 1"), x("Dean", "5 grain", "Moss", "day 1", "has('Dean', 'grain') >= 5"))[0] == set()
+    assert is_(x("Hale", "2 grain", "Wren"), *(x("Wren", "10 coin", "Hale", f"day {i}") for i in (1, 2, 3, 4)))[0] == {"credit"}
 
 
 def test_an_institution_is_there_only_when_what_makes_it_one_was_carried_out():

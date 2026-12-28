@@ -251,14 +251,14 @@ The model first has to know what the new sentences on the page mean, which the [
 | Days of work for others, each day | 6.9 | 3.8 | 5.6 | 7.5 |
 | of which in a firm: somebody else says what to do, and the same people stay on or keep coming back | 87% | 68% | 89% | 94% |
 | Pairs of people under a lasting deal for work | 28 | 13 | 31 | 23 |
-| Loans, wide sense | 0 | 1 | 1 | 2 |
+| Loans, wide sense *(we first wrote 0, 1, 1 and 2: our counter took wages for loans)* | 0 | 1 | 0 | 1 |
 | Coin raised from several people for one thing | 0 | 0 | 0 | 0 |
 | Engines built | 0 | 0 | 0 | 0 |
 | Claims that rest on a claim | 0 | 0 | 0 | 0 |
 
 **1. Firms came everywhere.** On the first day people offered each other steady work, and a few farms (Abel and Cleo above all) soon had three to five people whom they told each day what to do. We expected less of it where words are cheap. One world with cheap words has the least, and the other has the most. So **the price of a word does not sort these four worlds.** With cheap words, staff cost a farm nothing in our check and brought it nothing, so keeping people on was no mistake there. It looks more like habit than like an answer to what words cost.
 
-**2. There was next to no credit, and nobody raised coin together.** The four loans are grain today against coin or a day's work next week. None paid for something to be built.
+**2. There was next to no credit, and nobody raised coin together.** Both loans are two grain today against coin, or coin and a day's work, within some days. None paid for something to be built.
 
 **3. The reason lies one step earlier: nobody built an engine.** They made 226 things, most of them to live with, and not one engine. Out of almost 5,800 thoughts 13 mention an engine at all, and none asks what one would bring. It would have brought a lot. From the recipe that stands in everybody's notes, an engine of ordinary size (40) brings 13 to 14 grain a day on the two best fields, taking the best job of each day. (We first wrote 19, which is right for the first morning only.) The whole valley brings in 45 to 58. It takes 40 units of stuff and seven or eight days of work, or about two weeks for one person who digs for it too. Our scripts have one within thirty days, in all four worlds. **Whoever sees nothing to build needs no money to build it with**, so this run could not show whether agents would make credit or a stock market. It shows what has to come first.
 
@@ -333,6 +333,35 @@ These are answers on paper, from four pages, and the question itself says what a
 **The quiz, taken again since the page has changed:** 220 of 220 sentences right, and 22 of 24 errands. Both slips were in one errand, a job that goes on and is paid only for days worked, which went right twice of three times before and once now. Our rule wants more than half, so nobody could play. Three tries are too few to tell a weakness from bad luck. So, decided before asking: this errand is asked 15 times, and more than half still has to be right. *(It went right 11 times of 15. In three of the four others the pay hangs on "done(1) > 0", which is true for good once somebody has come once.)*
 
 **What we do not touch while it runs:** the rules and the page. If a fault in the game turns up, we stop, say so, and start again.
+
+### What the two worlds showed up to day 60
+
+*They still go on. This is the comparison that was fixed beforehand: the same two worlds, days 21 to 60, before and after the sentence about the last day. One history each, one model.* ([The days](../../outputs/valley/goes_on/); `python -m scripts.swarm.valley.compare` makes this table from them.)
+
+| | Dear words: before | Dear words: no last day | Cheap words: before | Cheap words: no last day |
+|---|---|---|---|---|
+| Thoughts that name an engine | 3 | 63 | 7 | 203 |
+| People who thought of one | 3 | 8 | 6 | 19 |
+| Engines made | none | Cole, day 30 | none | Bryn, day 36; Cole, day 41; Abel, day 57 |
+| Brought in a day, after what the work took | 54.6 | 61.7 | 56.2 | 52.8 |
+| Work for others, days a day | 5.6 | 7.2 | 7.5 | 6.6 |
+| Broken lines | 154 | 20 | 39 | 58 |
+| How a typical household lives | 1.37 | 1.42 | 1.58 | 1.49 |
+| Loans | 0 | 0 | 1 | 2 |
+| Shares, coin raised from several, paper on paper | 0 | 0 | 0 | 0 |
+
+1. **They build now.** We expected an engine in at least one of the two by day 60, and there are four in both together. Nothing else that we count moved as far.
+2. **Nobody lives better for it yet.** Life is a little better in one world and a little worse in the other. Of the four engines one (Bryn's, at 27 units on a grain field) clearly pays. Cole's, with dear words, is almost full size and works a quarry: Cole has more than 200 units of stuffs, sells few of them, and has eaten one grain a day since day 31. The third is kept at home for comfort, and the fourth is new.
+3. **All of them were paid for from the owner's own store, by trade, and with hired hands.** Both loans went for food: Wren took two grain each from Hale and Lark, and gave 40 coin for each over four evenings, from a wage. All of it was paid. That is no more credit than there was before.
+4. **A loan would often have paid.** Bryn put off for three days a day's work that costs 3 grain and lifts the engine from a loss of 0.15 grain a day to a gain of 2.3, on a job of 6 grain. Cole's engine stood still for want of the grain that it burns, while Abel and Cleo held 40 to 60 each. Nobody asked for a loan or offered one. Coin was not what was missing: Dean had 568 of it and Abel 700, and could not get the stuff.
+
+**What may spoil this.**
+
+- **Boards.** Whoever reads one pays for all that was put on it since they last read, dead offers too. After three weeks that was 43 grain for Cole. 23 of 508 readings were refused. This holds only where words are dear, and it was so in the run before.
+- **Nobody sees what others have.** A page shows one's own things. So nobody could learn from Cole that an engine works, and Cole told nobody.
+- **"has done it once" is not "has done it today".** In the quiz one in five wrote pay that hangs on `done(1) > 0`. No deal that was signed has it so far.
+- **Two sentences changed, not one:** the example of a deal now runs to day 90.
+- **One history each.** The two worlds differ in more than the price of a word by day 60, since chance adds up.
 
 ### What the ninth review changed
 

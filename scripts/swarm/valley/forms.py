@@ -49,6 +49,17 @@ def gives(d, a, b):
     return a.who == b.to and (a.to == b.who or any(c.who == a.to and c.to == b.who and c.kind == "amount" for c in d.lines))
 
 
+def wage(d, b, far):
+    """Whether what b gives is pay for work that goes on at the same time, whatever else is in the deal."""
+    return any(c.kind == "work" and gives(d, c, b) and abs(middle(d, c, far) - middle(d, b, far)) <= SOON for c in d.lines)
+
+
+def own(d, b):
+    """Whether all that b waits for is that its giver has enough. That is no event, only care."""
+    left = re.sub(rf"has\('{b.who}',\s*'[^']*'\)\s*>=?\s*[\d.]+", "", b.cond)
+    return bool(b.cond) and not re.search(r"[a-z]+\(", left)
+
+
 def kinds(g, n):
     """What a deal is, among the things that we have names for: {kind: the lines that make it so}. Empty if it is something else."""
     d, out = g.deals[n], defaultdict(set)
@@ -70,6 +81,7 @@ def kinds(g, n):
     for k, b in enumerate(d.lines, 1):
         if b.kind != "amount":
             continue
+        paid = wage(d, b, far)
         for j, a in enumerate(d.lines, 1):
             if a is b or a.kind not in ("amount", "work", "thing", "ground") or a.kind in ("thing", "ground") and a.until or not gives(d, a, b):
                 continue
@@ -79,7 +91,7 @@ def kinds(g, n):
             if re.search(FLOWS, b.much) and (waits or a.kind == "amount" and ends(d, b) != ends(d, a)):
                 out["a part in what comes"].add(k)
             elif a.kind == "work":
-                if waits and not b.asks:
+                if waits and not b.asks and not paid:
                     out["credit"].add(k)
             elif b.asks == b.to and a.what == b.what and re.search(r"\b(?:asked|paid)\(", b.much) and not re.search(rf"\bpaid\({k}\)", a.much):
                 out["a deposit"].add(k)
@@ -92,9 +104,9 @@ def kinds(g, n):
             elif b.asks == b.to and ends(d, b) != begins(d, b):
                 strike = any(c.who == b.to and c.to == b.who and re.search(rf"\b(?:kept|done|paid)\({k}\)", c.cond + c.much) for c in d.lines)
                 out["an option" if strike else "cover"].add(k)
-            elif b.cond and re.search(r"\b(?:brought|sold|spent|got|has|price|says|most|behind)\(", b.cond) and not re.search(r"\bbehind\(", b.cond) and not re.search(FLOWS, b.much):
+            elif b.cond and not own(d, b) and ends(d, b) != d.born and re.search(r"\b(?:brought|sold|spent|got|has|price|says|most|behind)\(", b.cond) and not re.search(r"\bbehind\(", b.cond) and not re.search(FLOWS, b.much):
                 out["cover"].add(k)
-            elif waits:
+            elif waits and not paid:
                 out["credit"].add(k)
     for to in {a.to for a in d.lines}:
         into = [k for k, a in enumerate(d.lines, 1) if a.to == to and a.kind == "amount"]
