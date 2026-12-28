@@ -251,14 +251,14 @@ The model first has to know what the new sentences on the page mean, which the [
 | Days of work for others, each day | 6.9 | 3.8 | 5.6 | 7.5 |
 | of which in a firm: somebody else says what to do, and the same people stay on or keep coming back | 87% | 68% | 89% | 94% |
 | Pairs of people under a lasting deal for work | 28 | 13 | 31 | 23 |
-| Loans, wide sense *(we first wrote 0, 1, 1 and 2: our counter took wages for loans)* | 0 | 1 | 0 | 1 |
+| Loans, wide sense: something now for something fixed days later *(we first wrote 0, 1, 1 and 2. Our counter took wages for loans, and did not see that work can pay back)* | 0 | 12 | 0 | 2 |
 | Coin raised from several people for one thing | 0 | 0 | 0 | 0 |
 | Engines built | 0 | 0 | 0 | 0 |
 | Claims that rest on a claim | 0 | 0 | 0 | 0 |
 
 **1. Firms came everywhere.** On the first day people offered each other steady work, and a few farms (Abel and Cleo above all) soon had three to five people whom they told each day what to do. We expected less of it where words are cheap. One world with cheap words has the least, and the other has the most. So **the price of a word does not sort these four worlds.** With cheap words, staff cost a farm nothing in our check and brought it nothing, so keeping people on was no mistake there. It looks more like habit than like an answer to what words cost.
 
-**2. There was next to no credit, and nobody raised coin together.** Both loans are two grain today against coin, or coin and a day's work, within some days. None paid for something to be built.
+**2. There was credit on work in one world, next to none in the others, and nobody raised coin together.** *Corrected on 28 December.* In the second world Hale, who has no land, sold blocks of 7 to 10 days of work for about 4 grain a day, all of it paid before the work began: to Cleo, to Dean, and to Abel twice. Of the 23 days of work that fell due up to day 60, 18 were done. With what came in, Hale had a home furnished and bought days of work from Wren, who was in debt and sold five of them for half a grain each. So one person lived between those who had grain and those who had nothing but time. We overlooked it, and so did the tenth review, which did not look at this world. Elsewhere there are two small advances. None paid for something to be built.
 
 **3. The reason lies one step earlier: nobody built an engine.** They made 226 things, most of them to live with, and not one engine. Out of almost 5,800 thoughts 13 mention an engine at all, and none asks what one would bring. It would have brought a lot. From the recipe that stands in everybody's notes, an engine of ordinary size (40) brings 13 to 14 grain a day on the two best fields, taking the best job of each day. (We first wrote 19, which is right for the first morning only.) The whole valley brings in 45 to 58. It takes 40 units of stuff and seven or eight days of work, or about two weeks for one person who digs for it too. Our scripts have one within thirty days, in all four worlds. **Whoever sees nothing to build needs no money to build it with**, so this run could not show whether agents would make credit or a stock market. It shows what has to come first.
 
@@ -336,24 +336,25 @@ These are answers on paper, from four pages, and the question itself says what a
 
 ### What the two worlds showed up to day 60
 
-*They still go on. This is the comparison that was fixed beforehand: the same two worlds, days 21 to 60, before and after the sentence about the last day. One history each, one model.* ([The days](../../outputs/valley/goes_on/); `python -m scripts.swarm.valley.compare` makes this table from them.)
+*Corrected on 28 December after the tenth review, see below. This is the comparison that was fixed beforehand: the same two worlds, days 21 to 60, before and after the sentence about the last day. One history each, one model.* ([The days](../../outputs/valley/goes_on/); `python -m scripts.swarm.valley.compare` makes this table from them, with the code of commit f5a26b6.)
 
 | | Dear words: before | Dear words: no last day | Cheap words: before | Cheap words: no last day |
 |---|---|---|---|---|
 | Thoughts that name an engine | 3 | 63 | 7 | 203 |
 | People who thought of one | 3 | 8 | 6 | 19 |
 | Engines made | none | Cole, day 30 | none | Bryn, day 36; Cole, day 41; Abel, day 57 |
-| Brought in a day, after what the work took | 54.6 | 61.7 | 56.2 | 52.8 |
+| Grain brought in a day, after what the work took | 49.6 | 52.3 | 49.1 | 43.9 |
+| Stuff brought in a day *(we first added it to the grain)* | 5.1 | 9.5 | 7.4 | 9.2 |
 | Work for others, days a day | 5.6 | 7.2 | 7.5 | 6.6 |
 | Broken lines | 154 | 20 | 39 | 58 |
 | How a typical household lives | 1.37 | 1.42 | 1.58 | 1.49 |
-| Loans | 0 | 0 | 1 | 2 |
+| Loans | 0 | 0 | 2 | 2 |
 | Shares, coin raised from several, paper on paper | 0 | 0 | 0 | 0 |
 
 1. **They build now.** We expected an engine in at least one of the two by day 60, and there are four in both together. Nothing else that we count moved as far.
 2. **Nobody lives better for it yet.** Life is a little better in one world and a little worse in the other. Of the four engines one (Bryn's, at 27 units on a grain field) clearly pays. Cole's, with dear words, is almost full size and works a quarry: Cole has more than 200 units of stuffs, sells few of them, and has eaten one grain a day since day 31. The third is kept at home for comfort, and the fourth is new.
 3. **All of them were paid for from the owner's own store, by trade, and with hired hands.** Both loans went for food: Wren took two grain each from Hale and Lark, and gave 40 coin for each over four evenings, from a wage. All of it was paid. That is no more credit than there was before.
-4. **A loan would often have paid.** Bryn put off for three days a day's work that costs 3 grain and lifts the engine from a loss of 0.15 grain a day to a gain of 2.3, on a job of 6 grain. Cole's engine stood still for want of the grain that it burns, while Abel and Cleo held 40 to 60 each. Nobody asked for a loan or offered one. Coin was not what was missing: Dean had 568 of it and Abel 700, and could not get the stuff.
+4. **"A loan would often have paid", we wrote here, and that was wrong.** It rested on Bryn and on Cole. Bryn did write on four days that grain was too scarce to go on building. But Bryn had 118 to 158 coin, sold two grain by mistake, and made two bids for grain that reached nobody. A purchase that worked was missing, and no loan. Cole stopped the engine for want of grain, and could not sell the stuff that it dug, so whoever had lent to Cole would have lost it. *What we wrote:* Bryn put off for three days a day's work that costs 3 grain and lifts the engine from a loss of 0.15 grain a day to a gain of 2.3, on a job of 6 grain. Cole's engine stood still for want of the grain that it burns, while Abel and Cleo held 40 to 60 each. Nobody asked for a loan or offered one. Coin was not what was missing: Dean had 568 of it and Abel 700, and could not get the stuff.
 
 **What may spoil this.**
 
@@ -362,6 +363,73 @@ These are answers on paper, from four pages, and the question itself says what a
 - **"has done it once" is not "has done it today".** In the quiz one in five wrote pay that hangs on `done(1) > 0`. No deal that was signed has it so far.
 - **Two sentences changed, not one:** the example of a deal now runs to day 90.
 - **One history each.** The two worlds differ in more than the price of a word by day 60, since chance adds up.
+
+### After day 60, and why we stopped
+
+We stopped both worlds on 28 December, on day 99 with dear words and on day 77 with cheap ones, since the tenth review found faults in the game that no more days would mend.
+
+| Cheap words | Days 21 to 40 | 41 to 60 | 61 to 77 |
+|---|---|---|---|
+| Grain a day, after what the work took | 40.2 | 47.5 | 71.8 |
+| How a typical household lives | 1.45 | 1.53 | 1.72 |
+| those who run a field | 2.53 | 2.68 | 3.40 |
+| all others | 1.30 | 1.36 | 1.50 |
+
+- **One engine got past full size, and then it paid for more than its owner.** Cleo began on day 61, passed 40 units on day 68 and had 50 on day 77. From day 69 on engines brought about 21 grain a day. The review saw only the days up to 60, and what it says of engines that never get finished holds for these.
+- **Cleo paid from the store, by trade, and with hired hands.** Nobody lent anything. There was no new loan in either world after day 41, and no share or common purse at all.
+- **With dear words nobody else built one** in 79 days. Those who run no field lived at 1.16, then 1.27, then 1.31.
+
+### What the tenth review changed
+
+It read the records up to day 60 and ran the code. Its verdict: *do not hold*. We ran its scripts again, and all of them come out as it says. **That nobody borrowed to build was mostly built in by us, and is no finding about agents.** Credit on work did come up once, where words were cheap (see "What the four worlds showed").
+
+| It found | What we did |
+|---|---|
+| Nobody who could build was short of money. Those who run fields end up with most of the coin. What was short was stuff out of the pit | Checked, and true. See the next section |
+| Our scripts showed that loans pay only because they could see everybody's jobs and strength | True. A new check in which everybody knows only their own page ([`gap.py`](../../scripts/swarm/valley/gap.py)). What [`where.py`](../../scripts/swarm/valley/where.py) says about credit is at best an upper limit |
+| Whoever reads a board pays for dead offers too: 1,095 grain in 40 days, more than half of what all ate | An offer that is gone is taken off the board |
+| Offers that nobody hears of: 14 and 25 of them | Refused, and it says why |
+| Whoever plans two things for one day does the second, and is not told | The second is refused, so one is asked again |
+| A thing that was pledged could be hidden in the home | It is given all the same |
+| `sold`, `spent`, `got` and `price` count coin, but most is paid in grain | They count grain too, if one asks for it |
+| Eight people with a part in one fund do not fit into twelve lines | 30 lines |
+| Nobody sees that an engine works, or who does not pay | Everybody sees the engines that worked yesterday, what is owed, and what was struck off |
+| Stuff was added to grain as if one could eat it | Two numbers |
+| Trades on the same day counted as promises, one day's work as staff, and work that pays back a loan did not count | Mended, with its examples as tests |
+| Whoever can eat only four times what they need has soon enough | A world in which it is sixteen times |
+
+**Where we did otherwise.** A worker to whom nobody says what to do is still paid. The page says so, and it is the employer's slip, as with any salary. *The valley has no last day* stays, since it is true, and it stands in both worlds that we compare next. The known recipes stay for the same reason. A deal for some days of one named job stays a job and no staff, because nobody tells them what to do.
+
+### Where a loan is worth something
+
+A loan is of use if somebody could build, has too little for it, and grain can buy speed. We tried that with scripts that know only what is on their own page. Wages and prices are posted, and whoever likes them takes them. 24 valleys, 40 days, twelve people:
+
+| What loans add for two farms that build (and the error) | A pit with six jobs a day, as it was | A pit with 24 |
+|---|---|---|
+| Days until an engine has full size | -1.5 (0.9) | **-3.1 (0.7)** |
+| Grain a day | +1.5 (1.0) of 56 | **+5.2 (1.5) of 100** |
+| How the farms live | +0.01 (0.02) | **+0.40 (0.16) of 3.45** |
+| How those who lend live | +0.48 (0.01) | +0.46 (0.01) |
+
+With the old pit even a farm with 100 grain waited as long as one with 10. **So in all that we have played until now, a loan for an engine could hardly have been worth the trouble.** With a wide pit both sides gain. Lenders gain in both, since grain rots. ([All numbers](../../outputs/valley/gap_wide.json).)
+
+### Next: two worlds that differ only in who has the grain
+
+*Fixed before anybody is asked. Not yet played.*
+
+| | Apart | Together |
+|---|---|---|
+| Those who run a ground start with | 10 grain | 100 grain |
+| Savers, the bank and the trader start with | 100 grain | 10 grain |
+
+All else is the same: as much grain in all, as much coin for each, cheap words, a wide pit, vast engines, households that can eat sixteen times what they need, nothing inherited, twelve people, one page of rules. Nothing on it says that anybody should lend.
+
+- **What we count:** deals by which somebody gives grain, coin or stuff to somebody who builds, and gets something fixed or a part of what comes back later. Read by hand, and only if something did come back.
+- **If agents make credit when it is worth it:** at least three such deals in *apart*, among at least three pairs, and at most one in *together*.
+- **If they do it out of habit:** about as many in both.
+- **If they do not think of it:** none in either, while the engines in *apart* come later than in *together*.
+- One pair says little. If the first pair points somewhere, the next three valleys decide.
+- **Who plays:** first a cheap model, to find faults in the new game while they cost little. Its result is not read as an answer. Then a strong one, because the cheap one often wrote trades the wrong way round. Both have to pass the quiz on the new page. 20 days.
 
 ### What the ninth review changed
 

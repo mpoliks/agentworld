@@ -19,6 +19,7 @@ SOUNDS = (("b", "d", "f", "g", "k", "m", "n", "r", "t", "v", "z", "sk", "tr"), (
 GOOD, POOR = (5.0, 8.0), (1.0, 2.5)  # what a day's work brings on a good job and on a poor one. Which are good is new each day
 JOBS = {"grain": (12, 9), "stuff": (6, 3)}  # on each ground, and how many of them are good: more than there are hands for
 QUIET, SPELL, SPAN, LEFT = 0.25, 0.03, 6, 0.35  # some days bring half; and now and then a ground fails for some days
+WIDE = 4  # times as many jobs in a pit, where it is hands that are short and not jobs
 UNITS = 1.0  # of stuff, for each grain that the same work would bring
 TRIES, BLENDS, MAKES = 6, 12.0, 12.0  # in a day's work: different blends, units blended, units shaped
 BURNS = 0.1  # of a blend's weight, for a fire hotter than an open one
@@ -166,15 +167,16 @@ class Earth:
     def jobs_of(self, g, ground, day):
         r = self.luck("jobs", ground, day)
         many, some = JOBS[g.brings]
-        good = set(r.sample(range(many), some))
+        times = WIDE if self.wide and g.brings == "stuff" else 1
+        good = {x + many * i for i in range(times) for x in r.sample(range(many), some)}
         level = g.land * (0.5 if r.random() < QUIET else 1.0) * (LEFT if self.fails(ground, day) else 1.0) * self.time_of(ground, day)
         out = []
-        for k in range(many):
+        for k in range(many * times):
             u, short = level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
             if g.brings == "grain":
                 out.append(Job(f"{short} {k + 1}", ground, "grain", round(u, 1)))
             else:
-                layer = 0 if k < 4 else k - 3  # two jobs lie deeper, and need something harder
+                layer = max(0, k % many - 3)  # two jobs lie deeper, and need something harder
                 out.append(Job(f"{short} {k + 1}", ground, self.raw[layer * RAW + r.randrange(RAW)], round(u * UNITS, 1), HARD[layer]))
         return out
 

@@ -15,10 +15,10 @@ from dataclasses import dataclass, field
 
 SEEN = {  # what a line can speak of: how many words it takes, and whether it counts from the last time that the line was due
     "brought": (1, True),  # what work at a place brought in, or what somebody's own work did
-    "sold": (1, True),  # the coin that somebody got for grain, stuff, things or work
-    "spent": (1, True),  # the coin that somebody gave for such
-    "got": (1, True),  # the coin that was paid out under a deal
-    "price": (1, False),  # the last price of grain, of a stuff, or of a whole deal
+    "sold": ((1, 2), True),  # the coin that somebody got for grain, stuff, things or work; or the grain, for stuff, things or work
+    "spent": ((1, 2), True),  # the coin, or the grain, that somebody gave for such
+    "got": ((1, 2), True),  # the coin, or the grain, that was paid out under a deal
+    "price": ((1, 2), False),  # the last price of grain, of a stuff, or of a whole deal; in coin, or in grain
     "has": (2, False),  # what somebody has of something
     "behind": (2, False),  # what somebody owes since a day that is over
     "paid": (1, False),  # all that a line of this deal has given so far
@@ -35,6 +35,11 @@ AMOUNT, MOVED = r"(?P<sum>.+?) (?P<what>[a-z][a-z -]*)", ("coin", "grain")
 
 class Refused(ValueError):
     pass
+
+
+def counted(name, args):
+    """Under what the valley counts something: in coin, if nothing else is said."""
+    return (name, *args) if len(args) > 1 and args[1] != "coin" else (name, args[0])
 
 
 @functools.lru_cache(20000)
@@ -56,7 +61,7 @@ def parse(text):
                 raise Refused(f"a sum cannot use {ast.unparse(n)}")
             inner.add(id(n.func))
             if name in SEEN:
-                if not all(isinstance(a, ast.Constant) for a in n.args) or SEEN[name][0] not in (None, len(n.args)):
+                if not all(isinstance(a, ast.Constant) for a in n.args) or not (SEEN[name][0] is None or len(n.args) in (SEEN[name][0] if isinstance(SEEN[name][0], tuple) else (SEEN[name][0],))):
                     raise Refused(f"{name}() cannot be read: {ast.unparse(n)}")
                 inner |= {id(a) for a in n.args}
                 calls.append((name, tuple(a.value for a in n.args)))

@@ -13,7 +13,7 @@ from collections import defaultdict
 from scripts.swarm.native.matter import OPEN_FIRE
 from scripts.swarm.valley import game, ground
 from scripts.swarm.valley import lines as L
-from scripts.swarm.valley.game import HARD, HEAD, MOST, NEED
+from scripts.swarm.valley.game import HARD, HEAD, NEED
 from scripts.swarm.valley.lines import Refused
 
 FEW = 6  # what is said to so many or fewer is said to somebody, and not to everybody
@@ -77,7 +77,7 @@ def rules(g):
         f"{many.capitalize()} people live in a valley: {live}. Each acts for a household. You are one of them. The valley has no last day.",
         "",
         "WHAT COUNTS FOR YOU",
-        f"How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + {game.JOY:g} * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs {NEED * g.needing:g} grain on most days. Now and then one needs {HARD * g.needing:g}, for {game.LONG} days or longer. Each has its own such days, and nobody else sees them. It can eat up to {MOST:g} times what it needs that day.",
+        f"How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + {game.JOY:g} * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs {NEED * g.needing:g} grain on most days. Now and then one needs {HARD * g.needing:g}, for {game.LONG} days or longer. Each has its own such days, and nobody else sees them. It can eat up to {g.most:g} times what it needs that day.",
         "",
         "WORK",
         f"You have one day's work a day. It takes grain from you: {e[0]:g}, {e[1]:g} or {e[2]:g}, new each day and for each ground, and only you see how much today. Whoever does no work, or tries what cannot be done, gathers what grows wild: {w[0]:g} or {w[1]:g} grain.",
@@ -101,10 +101,10 @@ def rules(g):
         f"In these sums size/n is at most 1{', but for such an engine' if g.vast else ''}. A day of use takes {ground.WEAR:.1%} * (110 - tough)/100 of its size from an edge or an engine. A household can live with things, of any shape. They then do nothing else, and wear half as fast. Each adds size/{game.LIKES:g}, at most 1, * (the two properties that the household likes, added up)/100 to the comfort of the home. A second thing of the same stuff adds 0.3 of that, and a third 0.09.",
         "",
         "WORDS",
-        f"What you say to others takes grain from you. A message costs {cost(g.word)} * ({HEAD} + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and putting up or writing on a board are messages too, and in an offer all its lines are heard. An offer is heard by all who have a part in it and by those whom you name; signing and ending by the others in the deal; asking, and saying what work it is, by one. What is put on a board is heard by nobody until they read it, and whoever reads pays then: 5 words and its own for each thing that is new to them, for one who hears. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the " + many + ".",
+        f"What you say to others takes grain from you. A message costs {cost(g.word)} * ({HEAD} + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and putting up or writing on a board are messages too, and in an offer all its lines are heard. An offer is heard by all who have a part in it and by those whom you name; signing and ending by the others in the deal; asking, and saying what work it is, by one. What is put on a board is heard by nobody until they read it, and whoever reads pays then: 5 words and its own for each thing that is new to them, for one who hears. An offer that no longer stands is taken off. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the " + many + ".",
         "",
         "DEALS",
-        "A deal is up to twelve lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
+        "A deal is up to {game.LINES} lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
         '- "who" gives and "to" whom: a name, a purse, or you, which stands for whoever signs the offer from outside',
         '- "gives", written in one of these ways:',
         '  "5 coin", "5 grain" or "5 xxx", a stuff. In place of the number there can be a sum',
@@ -120,14 +120,15 @@ def rules(g):
         '- "asks": empty, or a name. Then the line is due only on a day on which that one asks for it',
         "Sums are written with numbers, + - * / ( ) < > <= >= == != and or not, x if y else z, min, max, abs, round, day, and what can be seen in the valley:",
         "- brought('upper field') or brought('Fern'): what work on a ground, or somebody's own work, brought",
-        f"- sold('Fern'), spent('Fern'): coin that somebody got or gave for work, grain, stuff, things or grounds that were given before, or are due within {game.SOON} days",
-        *([] if g.flat else ["- got(5): coin that was given under deal 5"]),
+        f"- sold('Fern'), spent('Fern'): coin that somebody got or gave for work, grain, stuff, things or grounds that were given before, or are due within {game.SOON} days. sold('Fern', 'grain'), spent('Fern', 'grain'): the same in grain, for all of these but grain",
+        *([] if g.flat else ["- got(5): coin that was given under deal 5. got(5, 'grain'): the same in grain"]),
         "  These count from when the line was last due, or from the signing if it was not due yet.",
-        "- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): what one was last sold for, by a deal of two lines that were given on the same day",
+        "- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): the coin that one was last sold for, by a deal of two lines that were given on the same day. price('xxx', 'grain'): the grain that one of a stuff was last sold for",
         "- in the same deal, by the number of a line: kept(1), whether it was kept when it was last due, and it is not if it was to be asked for and nobody did; done(1), how often it was; paid(1), all that it has given; asked(1), the number with which it was asked for today",
         "- says('Fern'), whether Fern has said yes to this line since it was last due. says('Fern', 'Dean') needs both, and most('Fern', 'Dean', 'Moss') needs more than half of them",
         "What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after " + f"{game.LATE} days. " + ("Whoever has to give something under a line, other than work, can hold it back. Then it is not given, and the line is not kept. An amount is owed all the same, but nothing is taken from them for it as long as they hold it back. " if g.loose else "") + "A line for named work is kept if the one who promised it did that work. A line for work that is not named is kept unless that one stays at home. If nobody said what it is, they do what they planned for themselves. If a day's work is promised twice, the older deal has it.",
         "A deal that goes on without a last day has to say who can end it, or that nobody can. Whoever ends it needs nobody's leave, and nothing in it is due after that day, but what is owed stays owed.",
+        "Everybody sees which engines were at work on the day before, who owes what from earlier days, and what was struck off.",
         "",
         "PURSES",
         "A purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. It cannot bring grain, stuff or things without the grain that bringing costs. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.",
@@ -269,6 +270,21 @@ def notes(g, me):
     return [f"- {k}: {v}" for k, v in g.seats[me].notes.items()]
 
 
+def seen(g):
+    """What nobody can hide: engines that were at work, and promises of earlier days that are not kept."""
+    where = {x.split()[0]: f"{'on' if x.endswith(' field') else 'in'} the {x}" for x in g.grounds}
+    ran = {int(e["who"].split()[1]): e for e in g.log if e["kind"] == "work" and e["day"] == g.day - 1 and str(e["who"]).startswith("engine ")}
+    out = [f"{e['whose']}'s of {g.things[n].size if n in g.things else 0:.0f} units, {where[e['job'].split()[0]]}" for n, e in sorted(ran.items())]
+    owed, gone = defaultdict(float), defaultdict(float)
+    for o in g.owed:
+        owed[o["who"], g.deals[o["deal"]].lines[o["line"] - 1].to, o["what"]] += o["left"]
+    for e in g.log:
+        if e["kind"] == "struck off":
+            gone[e["who"], g.deals[e["deal"]].lines[e["line"] - 1].to, e["what"]] += e["left"]
+    said = [", ".join(f"{a} {x:.3g} {what} to {b}" for (a, b, what), x in some.items() if x >= 0.05) for some in (owed, gone)]
+    return [*([f"- engines at work yesterday: {', '.join(out)}"] if out else []), *([f"- owed from earlier days: {said[0]}"] if said[0] else []), *([f"- never paid, and struck off: {said[1]}"] if said[1] else [])]
+
+
 def view(g, me, look=1, since=0, came=(), shown=()):
     """since: where in the log somebody stopped reading. shown: what was read on boards."""
     s, us, day = g.seats[me], sorted(mine(g, me) - {me}), g.day
@@ -300,10 +316,11 @@ def view(g, me, look=1, since=0, came=(), shown=()):
     out += ["OFFERS THAT STAND", *(stands(g, me) or ["- none"])]
     where = "; ".join(f"the {x.name} belongs to {x.owner}" + ("" if x.run == x.owner else f" and is run by {x.run}" + (f" until day {x.until}" if x.until else "")) for x in g.grounds.values())
     last = ", ".join(f"{k} {v:.3g}" for k, v in g.last.items() if k == "grain" or k in g.stuffs and g.stock(me, k) >= 0.01)
-    out += ["", "THE VALLEY", f"- {where}", *([f"- last sold for, in coin: {last}"] if last else []), *(f"- purse {p.name}, opened by {p.by}" for p in g.purses.values() if p.name not in us)]
+    swapped = ", ".join(f"{k[0]} {v:.3g}" for k, v in g.last.items() if isinstance(k, tuple) and k[0] in g.stuffs and g.stock(me, k[0]) >= 0.01)
+    out += ["", "THE VALLEY", f"- {where}", *([f"- last sold for, in coin: {last}"] if last else []), *([f"- last sold for, in grain: {swapped}"] if swapped else []), *seen(g), *(f"- purse {p.name}, opened by {p.by}" for p in g.purses.values() if p.name not in us)]
     for name, x in g.boards.items():
         if x["read"] is None or me in x["read"]:
-            out.append(f"- board {name}, put up by {x['by']}: {len(x['rows']) - x['seen'][me]} new to you" + (f", {sum(5 + len(t.split()) for _, _, t, _ in x['rows'][x['seen'][me]:])} words" if len(x["rows"]) > x["seen"][me] else ""))
+            out.append(f"- board {name}, put up by {x['by']}: {len(new := g.unread(me, name))} new to you" + (f", {sum(5 + len(t.split()) for _, _, t, _ in new)} words" if new else ""))
     out += ["", "NEW SINCE YOU LAST LOOKED", *(news(g, me, since) or ["- nothing"])]
     for name, rows in shown:
         out += [f"READ ON THE BOARD {name}", *(f"- day {t}, {who}: {text}" for t, who, text, _ in rows)]
@@ -455,10 +472,14 @@ def act(g, me, a, shown):
 
 def carry(g, me, acts, shown):
     """Does what somebody wants, one thing after the other, and says what came of each."""
-    came = []
+    came, day = [], ""
     for a in acts[:AT_ONCE]:
         try:
+            work = str(a.get("text") or "").strip() if str(a.get("do", "")).strip().lower() == "work" else ""
+            if day and work and work != day:
+                raise Refused(f"you have one day's work a day, and in this same answer you have given it to {day}")
             came.append(f"{did(a)}: {act(g, me, a, shown)}")
+            day = work or day
         except Refused as e:
             came.append(f"{did(a)}: refused: {e}")
     return came + [f"the rest was left undone, since {AT_ONCE} things are the most at a time"] * (len(acts) > AT_ONCE)

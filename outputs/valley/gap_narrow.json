@@ -1,0 +1,70 @@
+{
+ "days": 40,
+ "valleys": 24,
+ "worlds": {
+  "apart, nobody lends": {
+   "days to 40 units": 29.75,
+   "days to 80 units": 40.438,
+   "grain a day": 56.06,
+   "farms live": 1.04,
+   "savers live": 2.413,
+   "workers live": 1.194,
+   "all live": 1.513,
+   "not paid back": 0
+  },
+  "apart, with loans": {
+   "days to 40 units": 28.25,
+   "days to 80 units": 40.042,
+   "grain a day": 57.582,
+   "farms live": 1.052,
+   "savers live": 2.894,
+   "workers live": 1.201,
+   "all live": 1.617,
+   "not paid back": 0.708
+  },
+  "together": {
+   "days to 40 units": 28.792,
+   "days to 80 units": 39.542,
+   "grain a day": 57.686,
+   "farms live": 1.111,
+   "savers live": 1.167,
+   "workers live": 1.199,
+   "all live": 1.336,
+   "not paid back": 0
+  }
+ },
+ "what loans add, and its error": {
+  "days to 40 units": [
+   -1.5,
+   0.911
+  ],
+  "days to 80 units": [
+   -0.396,
+   0.229
+  ],
+  "grain a day": [
+   1.523,
+   0.952
+  ],
+  "farms live": [
+   0.013,
+   0.018
+  ],
+  "savers live": [
+   0.481,
+   0.008
+  ],
+  "workers live": [
+   0.007,
+   0.003
+  ],
+  "all live": [
+   0.104,
+   0.006
+  ],
+  "not paid back": [
+   0.708,
+   0.432
+  ]
+ }
+}

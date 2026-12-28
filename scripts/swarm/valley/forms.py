@@ -6,11 +6,11 @@ only when that line has been carried out: a loan when something came back, and n
 """
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from scripts.swarm.valley import reading
 
-SOON = 2  # days. What comes back within these is a way of paying, and no credit
+SOON = 1  # days. What comes back within these is a way of paying, and no credit
 FLOWS = r"\b(?:brought|sold|spent|got|has)\("
 KINDS = {
     "people kept on": "somebody works for somebody else for more than a day, and is told on the day what to do",
@@ -39,6 +39,11 @@ def ends(d, a):
     return None if a.last is None else max(d.born, a.last)
 
 
+def never(d, a):
+    """Whether a deal was ended before a line of it was due for the first time."""
+    return a.last is not None and a.last < a.first
+
+
 def middle(d, a, far):
     """About when a line gives what it gives. far: a day that is taken for the end of what has no end."""
     return (begins(d, a) + (far if a.last is None else ends(d, a))) / 2
@@ -64,9 +69,13 @@ def kinds(g, n):
     """What a deal is, among the things that we have names for: {kind: the lines that make it so}. Empty if it is something else."""
     d, out = g.deals[n], defaultdict(set)
     far = d.born + 60
+    told = defaultdict(set)  # who works for whom on what they say: on which days, as far as it matters whether it is more than one
     for k, a in enumerate(d.lines, 1):
-        if a.kind == "work":
-            out["people kept on" if k in d.long and not a.job else "people hired for a job"].add(k)
+        if a.kind == "work" and not a.job and not never(d, a):
+            told[a.who, a.to] |= {begins(d, a), *(["more"] if k in d.long else [])}
+    for k, a in enumerate(d.lines, 1):
+        if a.kind == "work" and not never(d, a):
+            out["people kept on" if not a.job and len(told[a.who, a.to]) > 1 else "people hired for a job"].add(k)
         if a.kind in ("ground", "thing") and a.until:
             out["letting"].add(k)
         if a.kind == "gets":
@@ -104,10 +113,16 @@ def kinds(g, n):
             elif b.asks == b.to and ends(d, b) != begins(d, b):
                 strike = any(c.who == b.to and c.to == b.who and re.search(rf"\b(?:kept|done|paid)\({k}\)", c.cond + c.much) for c in d.lines)
                 out["an option" if strike else "cover"].add(k)
-            elif b.cond and not own(d, b) and ends(d, b) != d.born and re.search(r"\b(?:brought|sold|spent|got|has|price|says|most|behind)\(", b.cond) and not re.search(r"\bbehind\(", b.cond) and not re.search(FLOWS, b.much):
+            elif b.cond and not own(d, b) and ends(d, b) != d.born and re.search(r"\b(?:brought|sold|spent|got|has|price|says|most)\(", b.cond) and not re.search(r"\bbehind\(", b.cond) and not re.search(FLOWS, b.much):
                 out["cover"].add(k)
             elif waits and not paid:
                 out["credit"].add(k)
+    for k, b in enumerate(d.lines, 1):  # work can pay back too, if nobody pays for it while it goes on
+        if b.kind != "work" or never(d, b):
+            continue
+        with_it = any(c.kind == "amount" and gives(d, b, c) and (abs(middle(d, c, far) - middle(d, b, far)) <= SOON or c.last != c.first and begins(d, c) <= middle(d, b, far) <= (far if c.last is None else c.last)) for c in d.lines)
+        if not with_it and any(a.kind == "amount" and gives(d, a, b) and not a.asks and not a.cond and middle(d, b, far) > middle(d, a, far) + SOON for a in d.lines):
+            out["credit"].add(k)
     for to in {a.to for a in d.lines}:
         into = [k for k, a in enumerate(d.lines, 1) if a.to == to and a.kind == "amount"]
         from_ = {b.to for b in d.lines if b.who == to and (ends(d, b) is None or ends(d, b) > d.born + SOON)}
@@ -119,6 +134,11 @@ def kinds(g, n):
 def real(g, n, kind, ks):
     """Between whom the lines that make a deal what it is have been carried out."""
     d, out = g.deals[n], set()
+    if kind == "people kept on":  # agreed on for more days than one, and more than one of them worked
+        came = Counter()
+        for k in ks:
+            came[d.lines[k - 1].who, d.lines[k - 1].to] += d.done[k]
+        return {two for two, days in came.items() if days > 1}
     for k in ks:
         a = d.lines[k - 1]
         if d.paid[k] > 0 if a.kind == "amount" else d.done[k]:
@@ -173,7 +193,7 @@ def forms(g, since=1):
     some = defaultdict(dict)
     for n, d in g.deals.items():
         if d.born >= since:
-            for k, ks in (kinds(g, n) or {"something else" if any(reading.later(a) for a in d.lines) else "a swap": set(range(1, len(d.lines) + 1))}).items():
+            for k, ks in (kinds(g, n) or {"something else" if any(reading.later(d, a) for a in d.lines) else "a swap": set(range(1, len(d.lines) + 1))}).items():
                 some[k][n] = ks
     out = {}
     for k in (*KINDS, "something else", "a swap"):
@@ -181,7 +201,7 @@ def forms(g, since=1):
             pairs = set().union(*(real(g, n, k, ks) for n, ks in of.items()))
             out[k] = {"deals": len(of), "first": min(g.deals[n].born for n in of), "people": len({p for two in pairs for p in two}), "pairs": len(pairs)}
             if k not in ("a swap", "people kept on", "people hired for a job") and any(r["day"] >= since for r in g.days):
-                out[k]["rests on it"] = round(reading.rests(g, set(of), since)["brought"], 3)
+                out[k]["rests on it"] = round(reading.rests(g, set(of), since)["grain"], 3)
     if p := purses(g, since):
         pairs = {(a, b) for b, x in p.items() for a in x}
         out["a common purse"] = {"deals": 0, "first": None} | out.get("a common purse", {}) | {"people": len({a for a, _ in pairs}), "pairs": len(pairs)}

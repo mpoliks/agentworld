@@ -60,7 +60,7 @@ def one(todo):
     assert again(g).books == g.books, "the same acts must come to the same"
     hard = [r["eaten"][n] / r["needs"][n] for r in g.days if r["day"] >= A + 10 for n in g.seats if r["needs"][n] > NEED * g.needing and lender(g, n, s.loans)]
     seen = reading.rests(g, {n for n in s.tricks if n in g.deals}, A, B)
-    return reading.report(g, A, B) | {f: own(g, f) for f in FARMS} | {"late": reading.there(g, B - 9, B)["brought"] / 10, "hard day": mean(hard) if hard else None, "tricks": max(map(abs, seen.values()))}
+    return reading.report(g, A, B) | {f: own(g, f) for f in FARMS} | {"brought a day": round(reading.there(g, A, B)["brought"] / DAYS, 2), "late": reading.there(g, B - 9, B)["brought"] / 10, "hard day": mean(hard) if hard else None, "tricks": max(map(abs, seen.values()))}
 
 
 def play(cells, shaken=(), jobs=4):

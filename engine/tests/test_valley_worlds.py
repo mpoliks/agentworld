@@ -5,7 +5,7 @@ import json
 import pytest
 
 from scripts.swarm.firms import hosted
-from scripts.swarm.valley import first, forms, ground, live, page, quiz
+from scripts.swarm.valley import first, forms, gap, ground, live, page, quiz
 from scripts.swarm.valley.game import CHEAP, DEAR, HAMLETS, NEED, Refused, Valley, again
 from scripts.swarm.valley.players import Style
 
@@ -127,10 +127,29 @@ def test_what_a_deal_is_is_seen_from_what_it_does_by_the_reviewers_examples():
     assert is_(x("Dean", "2 grain", "Cora", "every day from 1", ), x("Cora", "6 coin", "Dean", "every day from 1", "kept(1)"), ends=("Cora", "Dean"))[0] == set(), "a standing order is no credit"
     # four deals from the worlds that go on: we took the first three for two loans and a cover, and the last is a loan
     on = "every day from 4"
-    assert is_(x("Cleo", "3 grain", "Penn", "day 1"), x("Penn", "a day's work", "Cleo", "day 1"), x("Cleo", "3 grain", "Penn", on), x("Penn", "a day's work", "Cleo", on), ends=("Cleo", "Penn"))[0] == {"people hired for a job", "people kept on"}
+    assert is_(x("Cleo", "3 grain", "Penn", "day 1"), x("Penn", "a day's work", "Cleo", "day 1"), x("Cleo", "3 grain", "Penn", on), x("Penn", "a day's work", "Cleo", on), ends=("Cleo", "Penn"))[0] == {"people kept on"}
     assert is_(x("Dean", "6 coin", "Penn"), x("Penn", "1 guld", "Dean"), x("Penn", "a day's work", "Dean", on), x("Dean", "4 grain", "Penn", on), ends=("Dean", "Penn"))[0] == {"people kept on"}
     assert is_(x("Moss", "8 skild", "Dean", "day 1"), x("Dean", "5 grain", "Moss", "day 1", "has('Dean', 'grain') >= 5"))[0] == set()
     assert is_(x("Hale", "2 grain", "Wren"), *(x("Wren", "10 coin", "Hale", f"day {i}") for i in (1, 2, 3, 4)))[0] == {"credit"}
+    # what the tenth review found
+    assert is_(x("Dean", "1 grain", "Cora", "today"), x("Cora", "10 coin", "Dean", "today"))[0] == set()
+    assert is_(x("Dean", "3 grain", "Reed"), x("Reed", "a day's work", "Dean", "day 3"))[0] >= {"credit"}, "work can pay a loan back"
+    assert is_(*(y for i in range(2, 6) for y in (x("Penn", "a day's work", "Dean", f"day {i}"), x("Dean", "3 grain", "Penn", f"day {i}"))))[0] == {"people kept on"}, "days written one by one"
+    assert is_(x("Dean", "3 grain", "Penn", "every day from 1 to 6"), *(x("Penn", "a day's work", "Dean", f"day {i}") for i in range(1, 7)))[0] == {"people kept on"}, "and paid every day"
+    assert is_(x("Hale", "2 grain", "Wren"), x("Wren", "2.4 grain", "Hale", "day 3"))[0] == {"credit"}, "two days are enough"
+
+
+def test_who_never_came_or_came_once_is_not_counted_as_staff():
+    g = world()
+    long = [x("Penn", "a day's work", "Dean", "every day from 3"), x("Dean", "3 grain", "Penn", "every day from 3", "kept(1)")]
+    d = deal(g, "Dean", long, "Penn", ends=("Dean", "Penn"))
+    g.end("Dean", d.n)
+    assert forms.kinds(g, d.n) == {}, "it was over before it began"
+    e = deal(g, "Dean", [r | {"when": "every day from 1"} for r in long], "Penn", ends=("Dean", "Penn"))
+    g.night()
+    assert "people kept on" in forms.kinds(g, e.n) and forms.forms(g)["people kept on"]["pairs"] == 0
+    g.night()
+    assert forms.forms(g)["people kept on"]["pairs"] == 1
 
 
 def test_an_institution_is_there_only_when_what_makes_it_one_was_carried_out():
@@ -471,3 +490,115 @@ def test_a_deal_can_only_name_work_that_can_be_read():
     g.night()
     assert not d.kept[1] and any(e["kind"] == "could not" and "add 3" in e["task"] for e in g.log), "what cannot be done is not kept, and the night goes on"
     assert g.offer("Cleo", [x("Fern", "a day's work on upper field 3", "Cleo", "today")]).lines[0].job == "upper 3"
+
+
+def test_a_board_shows_only_offers_that_stand_and_nobody_pays_for_others():
+    g = world()
+    g.board("Dean", "market")
+    rows = [x("Dean", "1 grain", "you"), x("you", "5 coin", "Dean")]
+    old = g.offer("Dean", rows, days=1, board="market")
+    g.night()
+    new = g.offer("Dean", rows, days=3, board="market")
+    g.put_up("Dean", "market", "I sell grain")
+    had = g.stock("Cora", "grain")
+    assert [r[3] for r in g.read("Cora", "market")] == [new.n, None] and old.n not in g.offers
+    assert had - g.stock("Cora", "grain") < 0.012 * 60 and not g.read("Cora", "market")
+
+
+def test_an_offer_that_nobody_would_hear_of_is_refused():
+    g = world()
+    had = g.stock("Dean", "grain")
+    with pytest.raises(Refused, match="nobody would hear"):
+        g.offer("Dean", [x("you", "1 grain", "Dean"), x("Dean", "20 coin", "you")])
+    assert g.stock("Dean", "grain") == had
+
+
+def test_a_day_is_given_to_one_thing_and_who_plans_two_is_told():
+    g = world()
+    came = page.carry(g, "Dean", [{"do": "work", "text": "lower 1"}, {"do": "work", "text": "lower 2"}, {"do": "work", "text": "lower 1"}], [])
+    assert "planned" in came[0] and "refused: you have one day's work" in came[1] and "planned" in came[2]
+    assert g.seats["Dean"].doing.job == "lower 1"
+
+
+def test_a_thing_that_was_promised_is_given_also_out_of_the_home():
+    g = world()
+    g.move(next(iter(g.stuffs)), "*test", "Moss", 2.0, "test")
+    g.make("Moss", "vessel", next(iter(g.stuffs)), 2.0)
+    n = max(g.things)
+    deal(g, "Cora", [x("Cora", "50 coin", "Moss"), x("Moss", "60 coin", "Cora", "day 2"), x("Moss", f"thing {n}", "Cora", "once from 2 to 9", "behind('Moss', 'coin') > 0")], "Moss")
+    g.move("coin", "Moss", "Reed", g.stock("Moss", "coin"), "test")
+    g.live_with("Moss", n)
+    for _ in range(3):
+        g.night()
+    assert g.things[n].owner == "Cora" and n not in g.homes
+
+
+def test_grain_counts_as_pay_and_as_a_price():
+    g = world()
+    s = next(iter(g.stuffs))
+    g.move(s, "*test", "Moss", 5.0, "test")
+    d = deal(g, "Dean", [x("Moss", "0.1*sold('Moss', 'grain') grain", "Dean", "every day from 1 to 3")], "Moss")
+    deal(g, "Dean", [x("Dean", "10 grain", "Moss"), x("Moss", f"5 {s}", "Dean")], "Moss")
+    assert g.last[s, "grain"] == 2.0 and s not in g.last and g.cum["sold", "Moss", "grain"] == g.cum["spent", "Dean", "grain"] == 10 and g.cum["sold", "Moss"] == 0
+    g.night()
+    assert abs(d.paid[1] - 1.0) < 1e-9
+    deal(g, "Cora", [x("Cora", "4 coin", "Dean"), x("Dean", "1 grain", "Cora")], "Dean")
+    assert g.cum["sold", "Dean"] == 4 and g.cum["spent", "Dean", "grain"] == 10, "grain that is sold for coin is no pay"
+    with pytest.raises(Refused):
+        g.offer("Dean", [x("Dean", f"sold('Dean', '{s}') coin", "Cora")])
+
+
+def test_eight_can_put_coin_together_in_one_deal():
+    g = world()
+    some = ["Cora", "Lark", "Nye", "Penn", "Fern", "Reed", "Hale", "Iris"]
+    g.open_purse("Cora", "fund", say=some, need=5)
+    rows = [x(p, "2 coin", "fund") for p in some] + [x("fund", "0.125*sold('fund') coin", p, "every day from 2 to 60") for p in some]
+    assert "a common purse" in forms.kinds(g, deal(g, "Cora", rows, *some[1:]).n)
+
+
+def test_everybody_sees_engines_at_work_and_debts():
+    s = first.morning(3, "dear")
+    g = s.g
+    for _ in range(4):
+        s.day()
+    engines = [e for e in g.log if e["kind"] == "work" and e["day"] == g.day - 1 and str(e["who"]).startswith("engine")]
+    assert engines and all(f"{engines[0]['whose']}'s of" in page.view(g, n).split("engines at work yesterday")[1][:80] for n in g.seats)
+    d = deal(g, "Cora", [x("Moss", "9999 coin", "Cora", f"day {g.day}")], "Moss")
+    g.night()
+    assert "owed from earlier days" in page.view(g, "Iris") and "coin to Cora" in page.view(g, "Iris") and d.kept[1] is False
+
+
+@pytest.mark.parametrize("many", ["", " x2"])
+def test_two_worlds_differ_only_in_who_has_the_grain(many):
+    a, b = (first.morning(5, f"cheap plenty vast bare waits hungry {w}{many}").g for w in ("apart", "together"))
+    whole = [sum(g.stock(n, w) for n in g.seats) for g in (a, b) for w in ("grain", "coin")]
+    assert abs(whole[0] - whole[2]) < 1e-9 and abs(whole[1] - whole[3]) < 1e-9
+    runs = {x.run for x in a.grounds.values()}
+    assert all(a.stock(n, "grain") == 10 and b.stock(n, "grain") == 100 for n in runs)
+    assert all(a.stock(n, "grain") == 100 and b.stock(n, "grain") == 10 for n, s in a.seats.items() if n not in runs and s.kind != "work")
+    assert page.rules(a) == page.rules(b) and "up to 16 times" in page.rules(a) and a.jobs("upper field") == b.jobs("upper field")
+    for g in (a, b):
+        g.set("Cora", table=40)
+        g.night()
+        assert g.days[-1]["eaten"]["Cora"] <= 16 * g.days[-1]["needs"]["Cora"]
+        g.audit()
+
+
+def test_loans_between_those_who_know_only_their_own_page_are_paid_back():
+    """scripts/swarm/valley/gap.py: grain that is lent comes back with more, and the books are right to the last grain."""
+    w = gap.Folk(3, *gap.WORLDS["apart, with loans"])
+    lent = [n for n, d in w.g.deals.items() if "credit" in forms.kinds(w.g, n)]
+    assert len(lent) == 4
+    for _ in range(gap.FROM + gap.TIMES + 1):
+        w.day()
+    w.g.audit()
+    assert sum(abs(w.g.deals[n].paid[2] - gap.BACK * gap.TIMES) < 1e-6 for n in lent) >= 3
+    assert all(w.engine(f) for f in w.farms)
+
+
+def test_a_wide_pit_has_more_jobs_of_the_same_kind():
+    a, b = (first.morning(5, f"cheap plenty vast bare waits hungry apart{w}").g for w in ("", " wide"))
+    one, two = a.jobs("pit"), b.jobs("pit")
+    assert len(two) == ground.WIDE * len(one) and len({j.name for j in two}) == len(two)
+    assert sum(j.hard > 0 for j in two) == ground.WIDE * sum(j.hard > 0 for j in one)
+    assert a.jobs("upper field") == b.jobs("upper field") and page.rules(a) == page.rules(b)

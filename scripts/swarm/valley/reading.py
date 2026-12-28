@@ -10,8 +10,9 @@ from scripts.swarm.valley.game import JOY, NEED, again
 LOOK, OFTEN = 10, 0.5  # of the last days on which somebody worked for others: how many for the same house make it their house
 
 
-def later(a):
-    return a.first > 0
+def later(d, a):
+    """Whether a line still had something to give after the day on which the deal was made."""
+    return a.last is None or a.last > d.born and a.last >= a.first
 
 
 def height(g, n, seen=()):
@@ -19,8 +20,8 @@ def height(g, n, seen=()):
     d = g.deals[n]
     rests = {a.n for a in d.lines if a.kind == "gets"} | {x[0] if name == "got" else L.number(x[0]) for a in d.lines for name, x in a.calls if name == "got" or name == "price" and str(x[0]).startswith("deal")}
     purses = {x[0] for a in d.lines for name, x in a.calls if name in ("has", "sold") and x[0] in g.purses} | {a.what for a in d.lines if a.kind == "say"}
-    rests |= {m for m, e in g.deals.items() if m != n and any(p in purses and any(b.to == p and later(b) for b in e.lines) for p in e.gets)}  # a purse stands on what it is paid by
-    own = 1 if any(a.kind == "say" or later(a) and (a.kind != "work" or a.times() != 1 or a.first > d.born) and a.last != d.born for a in d.lines) else 0
+    rests |= {m for m, e in g.deals.items() if m != n and any(p in purses and any(b.to == p and later(e, b) for b in e.lines) for p in e.gets)}  # a purse stands on what it is paid by
+    own = 1 if any(a.kind == "say" or later(d, a) for a in d.lines) else 0
     return max([own, *(1 + max(1, height(g, m, (*seen, n))) for m in rests - {n, *seen} if m in g.deals)])
 
 
@@ -50,12 +51,14 @@ def floor(g, k, since=1):
 def there(g, since=1, until=None):
     """What a history comes to: grain and stuff brought in, less what the work took; what was made; and how a typical household lives."""
     c, until = Counter(), until or g.day - 1
-    for day, _, a, b, x, why, _ in g.books:
+    for day, what, a, b, x, why, _ in g.books:
         if since <= day <= until:
             c["brought"] += x if a == "*ground" else 0.0
+            c["grain"] += x if a == "*ground" and what == "grain" else 0.0
             c["took"] += x if b in ("*effort", "*fuel", "*road") else 0.0
+            c["ate"] += x if b in ("*effort", "*fuel", "*road") and what == "grain" else 0.0
             c["made"] += x if why == "made" else 0.0
-    return {"brought": c["brought"] - c["took"], "made": c["made"], "life": math.exp(mean(map(math.log, life(g, since, until).values())))}
+    return {"brought": c["brought"] - c["took"], "grain": c["grain"] - c["ate"], "stuff": c["brought"] - c["grain"], "made": c["made"], "life": math.exp(mean(map(math.log, life(g, since, until).values())))}
 
 
 def rests(g, deals, since=1, until=None):
@@ -64,7 +67,7 @@ def rests(g, deals, since=1, until=None):
     was, however real it looks; a loan that paid for an engine takes the engine with it. Nobody finds another way in such a replay, so
     this says how much stands on the paper, and not how much would be lost without it."""
     if not deals:
-        return {"brought": 0.0, "made": 0.0, "life": 0.0}
+        return dict.fromkeys(("brought", "grain", "stuff", "made", "life"), 0.0)
     a, b = there(g, since, until), there(again(g, without=deals), since, until)
     return {k: 1 - b[k] / a[k] if a[k] > 1e-9 else 0.0 for k in a}
 
@@ -99,9 +102,9 @@ def report(g, since=1, until=None):
     talk = sum(x for day, _, _, b, x, _, _ in g.books if b == "*talk" and since <= day <= until)
     return {
         "life": round(math.exp(mean(map(math.log, lives.values()))), 3), "worst": round(min(lives.values()), 3), "best": round(max(lives.values()), 3),
-        "brought a day": round(all_["brought"] / span, 2), "made a day": round(all_["made"] / span, 2), "talk a day": round(talk / span, 3),
+        "grain a day": round(all_["grain"] / span, 2), "stuff a day": round(all_["stuff"] / span, 2), "made a day": round(all_["made"] / span, 2), "talk a day": round(talk / span, 3),
         "work for others a day": round(days / span, 2), **{k: round(f[k] / days, 3) if days else None for k in ("in a firm", "told", "bound", "back", "largest")},
         "deals a day": round(len(mine) / span, 2), "height": {k: tall[k] for k in range(1, 5)},
-        "rests on paper": round(one["brought"], 3), "rests on paper on paper": round(two["brought"], 3), "lives on paper": round(one["life"], 3), "lives on paper on paper": round(two["life"], 3),
+        "rests on paper": round(one["grain"], 3), "rests on paper on paper": round(two["grain"], 3), "lives on paper": round(one["life"], 3), "lives on paper on paper": round(two["life"], 3),
         "broken": sum(e["kind"] == "broken" and since <= e["day"] <= until for e in g.log),
     }

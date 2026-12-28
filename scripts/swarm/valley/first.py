@@ -7,14 +7,15 @@ They leave jobs, loans, a share and deposits behind, with somebody's name under 
 import argparse
 
 from scripts.swarm.valley import lines as L
-from scripts.swarm.valley.game import CHEAP, DEAR, Valley
+from scripts.swarm.valley.game import CHEAP, DEAR, MOST, Valley
 from scripts.swarm.valley.ground import LUMP
 from scripts.swarm.valley.players import Script, Style, Town
 
 BEFORE = 20
+HUNGRY = 16.0  # how many times what it needs a household can eat where more is worth having for longer. With 4 times, whoever ran a field had enough within weeks
 LEAST = 10.0  # grain that everybody has at least on the first morning. The scripts left somebody with next to nothing in 29 of 32 valleys, and whoever has nothing cannot pay for a word
 VERSIONS = {"dear": (DEAR, False), "cheap": (CHEAP, False), "cheap and flat": (CHEAP, True)}
-WAYS = {"word": ("dear", "cheap"), "need": ("lean", "plenty"), "start": ("big", "small"), "promises": ("kept", "loose"), "past": ("old", "bare"), "people": ("x1", "x2", "x4", "x8"), "looks": ("daily", "waits"), "projects": ("plain", "vast"), "grounds": ("steady", "turning")}  # what can differ; the first of each is how it was
+WAYS = {"word": ("dear", "cheap"), "need": ("lean", "plenty"), "start": ("big", "small"), "promises": ("kept", "loose"), "past": ("old", "bare"), "people": ("x1", "x2", "x4", "x8"), "looks": ("daily", "waits"), "projects": ("plain", "vast"), "grounds": ("steady", "turning"), "stores": ("mixed", "apart", "together"), "table": ("full", "hungry"), "pits": ("narrow", "wide")}  # what can differ; the first of each is how it was
 PEOPLE = Style("keep", "pool", most=1)  # one farm has got as far as an engine, and it is not paid off
 
 
@@ -39,7 +40,7 @@ def terms(version):
     said = version.split()
     if not said or said[0] not in WAYS["word"] or len(set(said)) != len(said) or any(sum(x in said for x in some) > 1 for some in WAYS.values()) or set(said) - {x for two in WAYS.values() for x in two}:
         raise ValueError(version)
-    return {"word": VERSIONS[said[0]][0], "need": 0.5 if "plenty" in said else 1.0, "lump": 1 if "small" in said else LUMP, "loose": "loose" in said, "bare": (BEFORE + 1) * ("bare" in said), "patient": "waits" in said, "vast": "vast" in said, "turning": "turning" in said}
+    return {"word": VERSIONS[said[0]][0], "need": 0.5 if "plenty" in said else 1.0, "lump": 1 if "small" in said else LUMP, "loose": "loose" in said, "bare": (BEFORE + 1) * ("bare" in said), "patient": "waits" in said, "vast": "vast" in said, "turning": "turning" in said, "wide": "wide" in said, "most": HUNGRY if "hungry" in said else MOST, "stores": next((x for x in ("apart", "together") if x in said), "")}
 
 
 def morning(seed, version="dear"):

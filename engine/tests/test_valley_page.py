@@ -127,7 +127,7 @@ def test_a_history_with_somebody_who_costs_nothing(version):
     assert w.books == g.books and w.word == (DEAR if version == "dear" else CHEAP)
     x = live.kept(t, "stand-in", version, 207)
     assert x["went"]["days"] == 8 and x["went"]["not readable"] == 0 and json.dumps(x)
-    assert reading.report(g, 21)["brought a day"] > 10
+    assert reading.report(g, 21)["grain a day"] > 10
 
 
 def test_a_history_can_be_watched_and_only_as_it_was():

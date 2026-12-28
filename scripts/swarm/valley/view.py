@@ -6,7 +6,7 @@ promises that rest on promises, and so on.
 
     python -m scripts.swarm.valley.view --stage look_2   # writes .agentworld/runs/valley/view/: index.html and a file per history
 
-Histories of the first look come out as they were only with the code of commit 5385e7b. What was built from them stays in the folder.
+Histories of the first look come out as they were only with the code of commit 5385e7b. Those of the worlds that go on need commit 5f9dece. What was built from them stays in the folder.
 """
 
 import argparse
@@ -57,7 +57,7 @@ def on(d, day):
 
 def kind(d):
     """A name for a deal, for those who watch. Agents never see it."""
-    later = [a for a in d.lines if reading.later(a)]
+    later = [a for a in d.lines if reading.later(d, a)]
     if any(a.kind in ("gets", "say") for a in d.lines):
         return "paper on paper"
     if any(a.kind == "work" for a in d.lines):

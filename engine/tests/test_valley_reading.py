@@ -220,4 +220,4 @@ def test_all_talk_is_counted_and_a_word_alone_makes_nobody_richer():
     g.night()
     assert reading.report(g)["talk a day"] == pytest.approx(DEAR * 25 * 3, abs=1e-3)
     a, b = (reading.report(lives(2, 12, Style("keep", "none"), v).g, first.BEFORE + 1) for v in ("dear", "cheap"))
-    assert a["talk a day"] > 20 * b["talk a day"] and abs(a["brought a day"] - b["brought a day"]) < 0.1 * b["brought a day"]
+    assert a["talk a day"] > 20 * b["talk a day"] and abs(a["grain a day"] - b["grain a day"]) < 0.1 * b["grain a day"]
