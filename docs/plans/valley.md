@@ -187,7 +187,7 @@ The page says exactly what the game does: what each sum counts and since when, i
 
 ## Under what circumstances?
 
-*Written on 28 December 2026, before any agent has played in such a world.*
+*Written on 28 December 2026, before any agent has played in such a world, and rewritten on the same day after [a ninth outside review](#what-the-ninth-review-changed), which said: change it first.*
 
 **The circumstances are switches.** Each changes one thing about the world, and the page says only what that thing is. No agent is told what it might be good for.
 
@@ -198,22 +198,26 @@ The page says exactly what the game does: what each sum counts and since when, i
 | Whether an engine can start small | no | yes | less need for other people's coin |
 | Whether one large thing does more than many small ones | no | yes: an engine four times as large does almost six times as much | raising coin from many |
 | Whether promises keep themselves | yes | whoever has to give can hold it back | pledges, judges, names that count |
-| What was there before | staff, loans, a share, deposits | nobody owes anybody anything | we see what is *made*, and not what is left over |
+| What was there before | staff, loans, a share, deposits, an engine | nothing: no deals, no engine, no news, and everybody has what they start with | we see what is *made*, and not what is left over |
 | How many people | 12 | 24, 48 or 96, in hamlets with their own fields, pit and workshop | trade in claims: with twelve, there is hardly anybody to sell one to |
 | Whether one can let days go by | everybody looks each day | up to 20 days, unless something calls | long histories that can be paid for |
+| Whether grounds stay as they are | yes | each has better and worse times of weeks, and only whoever runs it sees which | trade in claims, since people know different things |
 
-**First we find out for nothing what would pay where.** Scripts live in each world once with and once without an institution, from the same mornings ([`where.py`](../../scripts/swarm/valley/where.py); [eight worlds of twelve people](../../outputs/valley/where.json), sixteen mornings each; [larger valleys](../../outputs/valley/large.json), twelve mornings each).
+**First we find out for nothing what would pay where, in exactly the worlds that agents will find.** Scripts live in each of the four worlds of the first run once with and once without an institution, from the same twelve mornings, for sixty days ([`where.py`](../../scripts/swarm/valley/where.py), [result](../../outputs/valley/where_clean.json)). All four have twenty-four people, households that need half, and nothing inherited. What each person brings in more a day, in grain (without any of it they bring in about 3.5):
 
-| | Where it pays, for scripts |
-|---|---|
-| **Keeping people on** | wherever words are dear, and nowhere where they are cheap. In all eight worlds, after 30 days and after 100 |
-| **Lending for an engine** | brings more in nearly everywhere, most where words are cheap. It does little for a typical household, and over 100 days whoever lives worst tends to live worse |
-| **Raising coin from many for one large engine** | everywhere where large things do more. After 100 days each person brings in 6 to 7 grain a day, against 5 to 6 if a farm builds it bit by bit, and just under 4 if nobody builds one |
-| **Somebody who gathers small sums and lends them on** | nowhere. Over 100 days people live worse for it |
-| **Selling a claim on** | makes no difference anywhere |
-| **A common store for hard days** | makes no difference that we can tell from luck |
+| | Dear words, no large things | Cheap words, no large things | Dear words, large things | Cheap words, large things |
+|---|---|---|---|---|
+| **Keeping people on**, against hiring by the day: what it is worth to one farm | **+3.7** | −0.4 | **+3.7** | −0.4 |
+| **Lending** for an engine | **+0.4** | **+0.4** | **+0.4** | **+0.4** |
+| **A large engine**, built bit by bit out of what a farm earns | cannot be | cannot be | **+0.9** | **+1.0** |
+| **Raising coin from many** for it, on top of that | cannot be | cannot be | **+1.6** | **+1.9** |
+| Somebody who gathers small sums and lends them on, over lending | 0 | 0 | 0 | 0 |
+| A common store for hard days | 0 | −0.1 | 0 | −0.1 |
+| Selling a claim on | 0 | 0 | 0 | 0 |
 
-These are *our* scripts, and a better banker than ours may well earn a living. So the last three rows say that we have not found a world that calls for them, and not that there is none. **Length matters:** what a large engine adds, 100 days show about twice as well as 30.
+What is in bold is well clear of luck. Raising coin from many shows just as clearly after thirty days. It takes what a firm is for: some coin from about eight people, and then as many hands as there are, digging in every pit, blending and building at once. A farm that builds bit by bit needs weeks more.
+
+**So the four worlds call for different things**, and that is what makes them worth comparing. **None of them calls for a stock market.** We tried one more world for that, in which grounds have better and worse times that only their owner sees ([result](../../outputs/valley/where_turning.json)), and selling a claim on was still worth nothing. If agents trade claims all the same, it is not because it pays in any way that we know of. These are *our* scripts, and a better dealer than ours may well earn a living.
 
 **Then agents, and three ways it can come out.** For each institution and each world:
 
@@ -221,11 +225,40 @@ These are *our* scripts, and a better banker than ours may well earn a living. S
 - they make it everywhere: they do what they have read about, whatever the world is like;
 - they do not make it even where it pays: something else is in the way, and their thoughts may say what.
 
-**We name what they made afterwards, from what their deals do** ([`forms.py`](../../scripts/swarm/valley/forms.py)): staff, hiring by the day, credit, a part in what comes, deposits, cover, pledges, letting, claims sold and sold on, common purses, votes, go-betweens, and *something else*. It reads the inherited papers right: five people kept on, four loans, one share, three deposits, one field let. An institution is **there** once at least three such deals among at least three people have come to something, and not when somebody proposes one. A stock market would be parts in what comes, sold on by people who did not make them.
+**We name what they made afterwards, from what their deals do** ([`forms.py`](../../scripts/swarm/valley/forms.py)): people kept on or coming back, hiring for a job, credit, a part in what comes, deposits, cover, options, pledges, letting, claims sold and sold on, common purses, votes, go-betweens, and *something else*. A deal can be several of these. What makes it one is always a line, and an institution is **there** once such lines have been carried out between at least three pairs, among at least three people: a loan when something came back, and not when it was paid out. A stock market would be parts in what comes, sold on by people who did not make them.
 
-**The first run starts where everything speaks for it.** Forty-eight people, large engines that do more, households that need half, nothing inherited, and sixty days; once with dear words and once with cheap ones; Mistral 5 Flash. For scripts this is where raising coin from many pays best of all: after 100 days 6.5 to 6.6 grain a day for each person, against 4.7 to 4.8 bit by bit and 3.6 without a large engine ([twelve mornings](../../outputs/valley/large_plenty.json)). In the first look, agents put an engine off "once I have grain to burn", so that excuse goes. If nothing grows here, there is no sense in asking about harder worlds, and we look into why. If something does, we take the circumstances away one by one and see what goes with them.
+**The first run: four worlds from one morning.** Twenty-four people, valley 207, forty days, Mistral 5 Flash: dear or cheap words, each with and without large things. The two without are there to be compared with. Every history can be carried on later, since all answers are kept.
 
-**What we expect:** people kept on where words are dear, and less where they are cheap. Some credit in both. At least one attempt to pay for a large engine together, sooner where words are cheap, since asking forty-seven people costs real grain where they are dear. No trade in claims. The model first has to know what the new sentences on the page mean, which the [quiz](../../scripts/swarm/valley/quiz.py) asks. **Two histories show whether such things happen at all, and not what causes them.**
+**What we expect:**
+
+- people kept on where words are dear, and less of it where they are cheap;
+- some credit in all four;
+- at least one attempt to pay for a large engine together in the two worlds that have them, and none in the others;
+- no trade in claims.
+
+**What would surprise us:** the same institutions in all four. That would speak for habit.
+
+The model first has to know what the new sentences on the page mean, which the [quiz](../../scripts/swarm/valley/quiz.py) asks. **One history for each world shows whether such things happen at all. What causes them takes more mornings and a second model**, and those come next if there is anything to tell apart.
+
+### What the ninth review changed
+
+They read the first version of this part, and what they found could be repeated. The run that we had put forward (forty-eight people, only dear against cheap) is off.
+
+| What they found | What we did |
+|---|---|
+| The world we wanted to pay for was not among those we had checked. In it, raising coin from many brought next to nothing | True, and the worst of the lot. The check now runs on the very worlds of the run. It also turned out that our scripted builder had one pair of hands, so more coin could not make it faster. With a crew it can |
+| "Nothing inherited" left behind an engine, old news, and whatever the scripts had earned | Nobody has lived there before now. Everybody has what they start with |
+| Only the price of a word differed, so nothing could be put down to large things | Two worlds without large things |
+| Everybody was told how to make an engine, and nothing else, which points at engines | Everybody knows a middling blend for each of the five shapes that do something |
+| What was lent counted as sold; "today" in an offer that stood for days was the day of the offer; a line that nobody asked for still counted as kept; purses could carry for free, and could be given the say over each other | Mended, each with a test |
+| Whoever waited could not choose to be called when somebody speaks to all, and would have made the same thing over and over | One can ask for that, and what was planned to be made is made once |
+| In a larger valley nobody could see who lives where, or speak to a few neighbours | The page says who lives by which grounds, and the name of a ground stands for all who do |
+| The names we give to deals were wrong in a dozen cases, and three loans of which nothing came back would have counted as credit | Written anew, with their examples as tests |
+| Our banker had everything carried twice, and our common store never bought the grain that it promised | Both deal in coin now. Neither is worth anything all the same |
+
+**We found one more while mending:** a deal could name any work at all, such as "dance". Had somebody signed one, the night would have stopped, and the history with it. Now it is refused when it is offered.
+
+The earlier tables ([eight worlds of twelve people](../../outputs/valley/where.json), [larger valleys](../../outputs/valley/large.json), [the run that is off](../../outputs/valley/large_plenty.json)) were made before all this, with the game as it was in commit 5f26834.
 
 ## What is built, and what the free checks show
 

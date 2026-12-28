@@ -51,15 +51,16 @@ def one(todo):
     seed, world, name, days = todo
     s = first.morning(seed, world)
     s.style = (HAVE | ODD)[name]
-    for _ in range(days):
+    g, out, size = s.g, {}, {}
+    for d in range(1, days + 1):
         s.day()
-    g, out = s.g, {}
+        size[d] = max((t.size for t in g.things.values() if t.shape == "engine"), default=0)
     g.audit()
     for n in [n for n in SPANS if n <= days]:
         a, b = BEFORE + 1, BEFORE + n
         lives, all_ = reading.life(g, a, b), reading.there(g, a, b)
         out[n] = {"brought": all_["brought"] / n / len(g.seats), "life": all_["life"], "worst": min(lives.values()), **{f: farm(g, f, n) for f in FARMS}}
-        out[n]["engine"] = max((t.size for t in g.things.values() if t.shape == "engine"), default=0)
+        out[n]["engine"] = size[n]
         out[n]["lenders"] = mean(x) if (x := [len({g.deals[m].lines[0].who for m in s.loans if a <= g.deals[m].born <= b})]) else 0
     return out
 

@@ -26,7 +26,7 @@ OUT, PUBLISHED = ROOT / ".agentworld/runs/valley", ROOT / "outputs/valley"
 SOURCES = ("scripts/swarm/valley", "docs/plans/valley.md", "scripts/swarm/native/matter.py", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 MODELS = ("intellect4", "mistral5flash")
 STAGES = {"look": {"models": MODELS, "valleys": (207,), "versions": ("dear", "cheap"), "days": 30}}  # one valley, on whose first morning four people are kept on and all promises of the last week were kept
-STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": tuple(f"{w} {p} plenty bare waits x2" for p in ("plain", "vast") for w in ("dear", "cheap")), "days": 50}  # twenty-four people who inherit nothing: where words are dear or cheap, and where one large thing does more than many or not
+STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": tuple(f"{w} {p} plenty bare waits x2" for p in ("plain", "vast") for w in ("dear", "cheap")), "days": 40}  # twenty-four people who inherit nothing: where words are dear or cheap, and where one large thing does more than many or not
 STAGES["look_2"] = STAGES["look"] | {"models": ("mistral5flash",)}  # the same morning, after the faults that the first look showed were mended
 REPLY = 12000  # tokens that an answer may take, thinking included
 
