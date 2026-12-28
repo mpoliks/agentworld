@@ -158,6 +158,10 @@ class Valley(Earth):
         self.can_burn(who, x)
         self.move("grain", who, where, x, why)
 
+    def toil(self, who, ground):
+        """Work can always be done. Whoever has too little for what it takes gives what there is, down to the lowest that anybody can be."""
+        self.move("grain", who, "*effort", max(0.0, min(self.effort(who, ground), self.stock(who, "grain") - FLOOR)), "effort")
+
     @contextmanager
     def whole(self, o):
         """All of it, or nothing: if any of it is refused, everything is as it was."""
@@ -514,6 +518,8 @@ class Valley(Earth):
             self.job(t.job)
         if engine is None:
             self.seats[by].doing = t
+            if t.kind != "nothing":
+                self.seats[by].away = False  # what somebody says last holds
             return t
         e = self.things.get(engine)
         if not e or e.shape != "engine" or e.run not in self.acts_for(by):
@@ -562,7 +568,7 @@ class Valley(Earth):
                 self.wear(engine)
             else:
                 power = 1.0
-                self.burn(who, self.effort(who, g.name), "*effort", "effort")
+                self.toil(who, g.name)
             if edge:
                 self.used.add(edge.n)
                 power *= 1 + self.good(edge)
@@ -578,7 +584,6 @@ class Valley(Earth):
         if t.kind == "blend":
             if sum(sum(of.values()) for of, _, _ in t.blends) > BLENDS + 1e-9:
                 raise Refused(f"a day is enough to blend {BLENDS:g} units")
-            self.can_burn(who, self.effort(who, "workshop"))
             why = []
             for of, heat, name in t.blends:
                 try:
@@ -589,14 +594,14 @@ class Valley(Earth):
                 raise Refused("; ".join(why))
             for w in why:
                 self.note("could not", who=who, whose=whose, task=t.text, why=w)
-            self.burn(who, self.effort(who, "workshop"), "*effort", "effort")
+            self.toil(who, "workshop")
             return
         self.make_check(whose, t)
         if t.kind == "add" and (t.n not in self.things or self.things[t.n].owner != whose or self.things[t.n].run != whose or self.things[t.n].stuff != t.stuff):
             raise Refused(f"{whose} has no thing {t.n} made of {t.stuff}")
         if not (0.5 if t.kind == "make" else 0.0) <= t.size <= MAKES or not t.size:
             raise Refused(f"a day is enough to shape {MAKES:g} units, and a new thing takes at least 0.5")
-        self.burn(who, self.effort(who, "workshop"), "*effort", "effort")
+        self.toil(who, "workshop")
         if t.kind == "add":
             self.add(whose, t.n, t.stuff, t.size)
         else:
@@ -604,13 +609,18 @@ class Valley(Earth):
 
     def make_check(self, whose, t):
         if self.stock(whose, t.stuff) < t.size - 1e-9:
-            raise Refused(f"{whose} has {self.stock(whose, t.stuff):.1f} {t.stuff}, and it takes {t.size:g}")
+            raise Refused(f"{whose} has {self.stock(whose, t.stuff):.4g} {t.stuff}, and it takes {t.size:g}")
 
     def work(self):
         """Every evening. Whoever has no work, or whose work comes to nothing, gathers what grows wild."""
         self.taken, self.used, self.showed = set(), set(), {}
         for s in self.seats.values():
-            d = None if s.away else self.work_of(s.name)
+            d = self.work_of(s.name)
+            if s.away:
+                if d:
+                    self.note("home", who=s.name, whose=d[0].holder(d[1].to))
+                self.move("grain", "*ground", s.name, self.wild(s.name), "wild")
+                continue
             whose, t = (d[0].holder(d[1].to), task(d[1].job, self.stuffs)) if d and d[1].job else self.told.get(s.name, (s.name, s.doing)) if d else (s.name, s.doing)
             ok = False
             if t and t.kind != "nothing":

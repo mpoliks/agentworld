@@ -134,7 +134,7 @@ A model passes with 90% of all sentences and 85% of all errands, and more than h
 
 *The second time* ([answers](../../outputs/valley/quiz_2.json)) one item was left for each model. INTELLECT-4 forgot that each message counts as 25 words more, so the page now has the price of a message as one sum. Mistral 5 Flash sold what it gets from a deal "every day from 21 to 200", which was refused, since such a thing is given once. It comes to the same, so the game now takes it. This was the second and last mending.
 
-*The third time* ([answers](../../outputs/valley/quiz.json)) both got everything right: 90 of 90 sentences and 24 of 24 errands each. The errands were mended with these very answers in view, so this shows that the page can be understood and the form used. It does not show that the models would do as well on errands we have not thought of.
+*The third time* ([answers](../../outputs/valley/quiz_3.json)) both got everything right: 90 of 90 sentences and 24 of 24 errands each. The errands were mended with these very answers in view, so this shows that the page can be understood and the form used. It does not show that the models would do as well on errands we have not thought of.
 
 **The first look** is one valley (207), thirty days, once with dear words and once with cheap ones, for each model that passed. We picked that valley since four people are kept on there and all promises of the last week were kept. It is for seeing whether the game can be played: whether answers can be read, how much is refused and why, whether deals come to what their makers meant, whether anybody is stuck. **It says nothing about firms or lift.** Four histories cannot.
 
@@ -156,8 +156,24 @@ The last prices for INTELLECT-4 rest on two sales each.
 
 - **All sixteen old jobs ended, four in each history.** INTELLECT-4 hired nobody to speak of after that, whatever words cost. Mistral 5 Flash hired again and again. With dear words that stayed work in firms. With cheap words more than half of it was work by the day from day 39 on.
 - **Nothing was built on top.** No paper rested on another paper in any of the four. Nobody opened a purse. There were a few loans of some days, and what rested on them was below 1% of what was brought in.
-- **Grain ran short everywhere, and that ruled the rest.** Wages in coin bought less and less food. Whoever is below zero cannot do the work that would bring grain, stays at home and gathers. So fields lay idle while people went hungry. Nobody made a second engine, and nobody tried a blend other than the one that everybody knows.
-- **Two faults of ours.** Whoever says "stay home" and later that day plans to work stays at home all the same (9 times in four histories). And whoever stayed at home is told that they "do not run the field", which is not the reason. Two of the sixteen jobs were ended by a worker who had been misled in this way. Both have to be mended before the next history.
+- **Grain ran short everywhere, and that ruled the rest.** Wages in coin bought less and less food. On 604 evenings somebody had less than 2 grain. On 122 of them they worked, and on 448 they had planned not to, or had nobody to work for. To gather brings 1 or 2 grain, while work for somebody else takes about as much and was mostly paid in coin, which bought less each week. So fields lay idle while people went hungry. The rule that nobody can go below −3 grain stopped people only 18 times. (We first wrote here that it was the rule. We had not counted.) Nobody made a second engine, and nobody tried a blend other than the one that everybody knows.
+- **Two faults of ours.** Whoever says "stay home" and later that day plans to work stays at home all the same (9 times in four histories). And whoever stayed at home is told that they "do not run the field", which is not the reason. Two of the sixteen jobs were ended by a worker who had been misled in this way. Both were mended before the next history.
+
+### Before the second look
+
+This is one round of mending more than the two that we had allowed ourselves. **It takes away what was wrong or untrue, and nothing else.** Wages, prices, what grows wild and what work takes are as they were: that coin buys little when grain is short is the valley's own affair, and for the agents to deal with.
+
+| What | Before | Now |
+|---|---|---|
+| "Stay home", and later work | one stayed at home | what is said last holds |
+| Whoever stayed at home | was told that they do not run the field, or did what they had planned for themselves | is told that they stayed at home, and so is the one who was to get the work |
+| Work at the lowest that anybody can be, −3 grain | refused | can always be done, and takes what is left down to −3 |
+| To plan a job on a field that somebody else runs, without a deal | was found out in the evening | the page says so at once |
+| Being short of a stuff by a sliver | "has 2.0, and it takes 1.98" | the number is not rounded |
+
+**The second look** is the same morning (valley 207), thirty days, dear and cheap words, with Mistral 5 Flash only, which has to pass the quiz on the new page first. The first four histories can be played again only with the code as it was then (commit 5385e7b).
+
+**What we look for, written down before any answer:** nobody is told a wrong reason; nobody who wants to work is refused for want of grain; how often somebody with less than 2 grain in the evening works all the same, against 22 of 77 with dear words and 42 of 151 with cheap words in the first look. **What we expect:** grain stays short and coin keeps losing worth against it, since the rule was seldom what stopped people. As before, two histories show whether the game can be played, and **nothing about firms or lift.**
 
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
 

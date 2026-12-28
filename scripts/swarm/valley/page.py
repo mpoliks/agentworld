@@ -21,7 +21,7 @@ DOES = {
     "work": '"text": what you do with your day today, if no deal takes it',
     "engine": '"on": the number of an engine that you run. "text": the job that it does, each day until you say otherwise, or nothing',
     "say work": '"to": a name. "text": what they do today, under a deal in which their day\'s work is whatever you say',
-    "stay home": "you do no work today, not even what a deal asks for",
+    "stay home": "you do no work today, not even what a deal asks for, unless you plan some after that",
     "eat": '"much": grain that your household eats each day from now on',
     "home": '"on": the number of a thing of yours. Your household lives with it, or no longer does',
     "tell": '"to": names, or all. "text": your words',
@@ -120,7 +120,7 @@ def rules(g):
         "A purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.",
         "",
         "A DAY",
-        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Work and words can bring you down to {game.FLOOR:g} grain, and no further. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.",
+        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Words can bring you down to {game.FLOOR:g} grain, and what would take more is not said. Work can always be done: if it takes more than that, it takes only what is left down to {game.FLOOR:g}. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.",
         "",
         "YOUR ANSWER",
         f'JSON with "think", your thoughts, which nobody else sees; and "acts", up to {AT_ONCE} things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: {", ".join((*FIELDS, "lines"))}.',
@@ -207,6 +207,8 @@ def tells(g, e, me):
         return f"{'you' if e['who'] == me else e['who']} did {e['job']}" + ("" if e["whose"] == e["who"] else f" for {e['whose']}") + f": {e['units']:g} {e['what']}"
     if k == "could not" and (e["who"] == me or e["whose"] in us):
         return f"{'you' if e['who'] == me else e['who']} could not do {e['task']}: {e['why']}"
+    if k == "home" and (e["who"] == me or e["whose"] in us):
+        return f"{'you' if e['who'] == me else e['who']} stayed at home, and did no work for {'you' if e['whose'] == me else e['whose']}"
     if k == "blend" and (e["who"] in us):
         return f"{', '.join(f'{n}% {s}' for s, n in e['of'].items())} at {e['heat']} became {e['units']:g} {e['out']}" + (f", which is new ({g.about(e['out'])})" if e["new"] else "")
     if k in ("made", "added") and e["who"] in us:
@@ -326,7 +328,11 @@ def act(g, me, a, shown):
     """Carries it out, and says what came of it."""
     do, text, name = str(a.get("do", "")).strip().lower().replace("_", " "), str(a.get("text") or "").strip(), str(a.get("name") or "").strip()
     if do == "work":
-        return f"planned for today: {g.plan(me, text).text}"
+        t = g.plan(me, text)
+        said = f"planned for today: {t.text}"
+        if t.kind == "job" and (r := g.grounds[g.job(t.job).ground]).run != me and not ((d := g.work_of(me)) and d[0].holder(d[1].to) == r.run):
+            said += f". But {r.run} runs the {r.name}, and no deal gives {r.run} your day: as it stands this comes to nothing"
+        return said
     if do == "engine":
         n = few(a.get("on"), "on")
         return f"engine {n} does: {g.plan(me, text, engine=n).text}"

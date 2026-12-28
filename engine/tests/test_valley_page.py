@@ -163,3 +163,21 @@ def test_nobody_plays_before_the_quiz_has_been_passed_on_this_very_page(tmp_path
     assert not quiz.missing(["a"]) and "errands" in quiz.missing(["b"]) and quiz.missing(["c"])
     (tmp_path / "quiz.json").write_text(json.dumps({"rules": rules + "!", "wrong": {"a": []}}))
     assert "changed" in quiz.missing(["a"])
+
+
+def test_whoever_stays_at_home_is_told_so_and_not_something_else():
+    g = first.morning(207).g
+    since = len(g.log)
+    d = g.work_of("Fern")[0]
+    do(g, "Fern", do="work", text="upper 2")
+    do(g, "Fern", do="stay home")
+    g.night()
+    for who, says in (("Fern", "you stayed at home, and did no work for Cleo"), ("Cleo", "Fern stayed at home, and did no work for you")):
+        told = "\n".join(page.news(g, who, since))
+        assert says in told and "does not run" not in told and f"not kept, deal {d.n} line" in told
+
+
+def test_a_plan_that_comes_to_nothing_is_said_to_come_to_nothing():
+    g = first.morning(207).g
+    warned = {n: "comes to nothing" in do(g, n, do="work", text="upper 2")[0] for n in ("Cleo", "Fern", "Penn")}
+    assert warned == {"Cleo": False, "Fern": False, "Penn": True}

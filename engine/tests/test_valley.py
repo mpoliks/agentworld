@@ -515,3 +515,32 @@ def test_the_same_history_twice_is_the_same():
         return g.books
 
     assert play() == play()
+
+
+def test_whoever_is_hungry_can_still_work():
+    g = world(grain=0)
+    day = next(d for d in range(1, 40) if g.effort("Cleo", "upper field", d) == 3.0)
+    while g.day < day:
+        nights(g)
+    g.move("grain", "Cleo", "*eaten", g.stock("Cleo", "grain") - FLOOR - 1, "test")  # a third of what the work takes is left
+    j = g.job(good_job(g, "upper field"))
+    g.plan("Cleo", j.name)
+    nights(g)
+    took = [b[4] for b in g.books if b[0] == day and b[5] == "effort"]
+    assert took == [pytest.approx(1.0)] and any(e["kind"] == "work" and e["day"] == day and e["who"] == "Cleo" for e in g.log)
+
+
+def test_what_somebody_says_last_about_the_day_holds():
+    def day(*says):
+        g = world()
+        d = deal(g, "Cleo", [x("Fern", "a day's work", "Cleo", "today")], "Fern")
+        g.direct("Cleo", "Fern", good_job(g, "upper field"))
+        for s in says:
+            g.set("Fern", away=True) if s == "home" else g.plan("Fern", s)
+        nights(g)
+        return g, d.kept[1], {e["kind"] for e in g.log if e.get("who") == "Fern"}
+
+    assert day("home", "upper 2")[1] and day("home", "upper 2")[2] >= {"work"}
+    for says in (("home",), ("upper 2", "home"), ("home", "nothing")):
+        g, kept, seen = day(*says)
+        assert not kept and "home" in seen and not seen & {"work", "could not"} and not [b for b in g.books if b[5] == "effort"]

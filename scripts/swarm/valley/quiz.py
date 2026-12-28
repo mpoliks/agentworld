@@ -230,20 +230,21 @@ def missing(models):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry", action="store_true")
+    parser.add_argument("--models", nargs="+", choices=live.MODELS, default=live.MODELS)
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
     asks = [("sentences", str(t), *sentences(t)) for t in range(TIMES)] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES)]
     if a.dry:
-        print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(live.MODELS)} models")
+        print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(a.models)} models")
         return
     if not (a.spend_approved and a.cap):
         raise SystemExit("This spends money: add --cap and --spend-approved, or --dry")
     live.committed()
     folder = live.OUT / "quiz"
     with hosted.alone(folder):
-        askers = live.voices(live.MODELS, folder, a.cap)
-        todo = [(m, *x) for m in live.MODELS for x in asks]
+        askers = live.voices(a.models, folder, a.cap)
+        todo = [(m, *x) for m in a.models for x in asks]
         with ThreadPoolExecutor(16) as pool:
             replies = list(pool.map(lambda x: askers[x[0]](x[4]), todo))
         rows, kept = defaultdict(list), []
