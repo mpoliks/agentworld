@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from scripts.swarm.firms import hosted
 from scripts.swarm.valley import first, forms, ground, live, page, quiz
 from scripts.swarm.valley.game import CHEAP, DEAR, HAMLETS, NEED, Refused, Valley, again
 from scripts.swarm.valley.players import Style
@@ -292,6 +293,37 @@ def test_nobody_plays_in_a_new_world_before_the_new_sentences_are_known():
     assert {" ".join(v.split()[1:]) for v in s["versions"]} == {quiz.WORLD, quiz.PLAIN}
     a, b = (page.rules(first.morning(quiz.VALLEY, f"dear {w}").g).split("\n") for w in (quiz.WORLD, quiz.PLAIN))
     assert len(a) == len(b) and 1 <= sum(i != j for i, j in zip(a, b, strict=True)) <= 2
+
+
+def test_a_world_has_no_last_day_and_goes_on_from_where_the_money_ran_out():
+    version, answers = "dear vast plenty bare waits x2", {}
+    assert version in live.STAGES["goes_on"]["versions"]
+
+    def played(days, most=None):
+        t = live.Table(None, 207, version)
+        someone, asked = live.stand_in(t), []
+        assert "The valley has no last day." in page.rules(t.g)
+
+        def ask(x):
+            k = json.dumps(x)
+            if k not in answers:
+                if most is not None and len(answers) >= most:
+                    raise hosted.OverBudget
+                asked.append(k)
+                answers[k] = someone(x)
+            return answers[k]
+
+        t.ask = ask
+        try:
+            t.play(days)
+        except hosted.OverBudget:
+            pass
+        return t.g.day, t.g.log, len(asked)
+
+    stopped, log, n = played(6, most=70)
+    end, whole, more = played(6)
+    assert 21 < stopped < end == 27 and more and n + more == len(answers), "nobody is asked twice"
+    assert [e for e in whole if e["day"] < stopped] == [e for e in log if e["day"] < stopped]
 
 
 # --- what an outside review found wrong with the engine, each once

@@ -316,6 +316,22 @@ These are answers on paper, from four pages, and the question itself says what a
 
 **What we got wrong before:** we expected some credit in all four worlds, and one attempt to pay for a large engine together. Neither came. We also called credit "worth it" by what is brought in, which is not what agents were asked to care for.
 
+### Two worlds that go on
+
+*Written before they start.* We play two of the four worlds again: large things are worth far more than small ones in both, and words are dear in one and cheap in the other. The same valley, the same twenty-four people, the same model, the same first morning. Two sentences differ: the page says that the valley has no last day, and the example of a deal runs to day 90. We set no day to stop on. They stop when the money for them runs out, and can go on from there. We look in on day 40, and about every twenty days after that.
+
+**What we look at, each time and in this order:**
+
+1. Has anybody made an engine, or bought the stuff for one? Until day 60 we can set that against the same two worlds without the sentence: no engine in either.
+2. How was it paid for? From one's own store, by a loan, by several together, by wages for those who build it. Whoever says that they cannot pay for it is the one to watch: that is where credit would come from.
+3. Does anything rest on something else that is paper: a share, a claim on what an engine will bring, a claim on a claim?
+4. Who works for whom, and for how long, before and after there are engines?
+5. Do the two part ways? One history of each can show that a thing can happen, and not that dear words are why.
+
+**What we expect:** an engine in at least one of the two by day 60, built from the owner's store and with hired hands. We do not expect shares. If there is no engine by day 60 in either, then what they say on paper is no guide to what they do, and what we change next is how they plan: a turn asks about today.
+
+**What we do not touch while it runs:** the rules and the page. If a fault in the game turns up, we stop, say so, and start again.
+
 ### What the ninth review changed
 
 They read the first version of this part, and what they found could be repeated. The run that we had put forward (forty-eight people, only dear against cheap) is off.

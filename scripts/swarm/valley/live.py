@@ -28,6 +28,7 @@ MODELS = ("intellect4", "mistral5flash")
 STAGES = {"look": {"models": MODELS, "valleys": (207,), "versions": ("dear", "cheap"), "days": 30}}  # one valley, on whose first morning four people are kept on and all promises of the last week were kept
 STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": tuple(f"{w} {p} plenty bare waits x2" for p in ("plain", "vast") for w in ("dear", "cheap")), "days": 40}  # twenty-four people who inherit nothing: where words are dear or cheap, and where one large thing does more than many or not
 STAGES["look_2"] = STAGES["look"] | {"models": ("mistral5flash",)}  # the same morning, after the faults that the first look showed were mended
+STAGES["goes_on"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": ("dear vast plenty bare waits x2", "cheap vast plenty bare waits x2"), "days": 1000}  # two of the four again, now that the page says that there is no last day. They stop when the money does, and go on when there is more
 REPLY = 12000  # tokens that an answer may take, thinking included
 
 
@@ -217,7 +218,7 @@ def main():
         for v in s["versions"]:
             t = Table(None, s["valleys"][0], v)
             t.ask = stand_in(t)
-            t.play(s["days"])
+            t.play(min(s["days"], 60))
             n, size = len(t.turns), sum(len(x["page"]) + len(page.rules(t.g)) + 2600 for x in t.turns) / before.LETTERS
             for m in s["models"]:
                 h = model_screen.host(f"live {m}")
