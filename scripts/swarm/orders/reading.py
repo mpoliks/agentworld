@@ -97,15 +97,16 @@ def shares(pairs, start, key="share"):
 
 def kind(both):
     """What cheap words do to the share, by the numbers alone."""
-    dear, cheap = (mean(x) for x in zip(*both, strict=True))
+    dear, cheap = (round(mean(x), 9) for x in zip(*both, strict=True))  # 0.95 - 0.80 is a hair under 0.15 to a computer
+    apart = round(dear - cheap, 9)
     fell = [a - b for a, b in both]
     if max(dear, cheap) <= FEW:
         return "never"
-    if dear - cheap >= LITTLE and luck(fell) <= LUCK:
+    if apart >= LITTLE and luck(fell) <= LUCK:
         return "gone" if dear >= HALF and cheap <= dear / 2 else "fewer"
-    if cheap - dear >= LITTLE and luck([-x for x in fell]) <= LUCK:
+    if -apart >= LITTLE and luck([-x for x in fell]) <= LUCK:
         return "more"
-    return "stay" if min(dear, cheap) >= MOST and abs(dear - cheap) < LITTLE else "unclear"
+    return "stay" if min(dear, cheap) >= MOST and abs(apart) < LITTLE else "unclear"
 
 
 def verdict(pairs, start):

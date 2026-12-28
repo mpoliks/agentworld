@@ -46,6 +46,7 @@ The latest way to put it: **given a really open game, under what circumstances d
 | Naming institutions afterwards, by what a deal does | `scripts/swarm/valley/forms.py`, `later.py`. **They have missed credit three times. Read by hand as well** |
 | Asking hosted models: replies kept, a hard limit on spending, a run that stops goes on without asking anything twice | `scripts/swarm/firms/hosted.py`, `scripts/swarm/valley/live.py` |
 | Histories that are played again from their answers, to the last entry in the books | `scripts/swarm/valley/view.py` |
+| **Whole economies to start from.** Every morning of the 200-being world and of six workshops, to be loaded, split and carried on. On day 42 Yomur owes the shared well 120 energy, holds 261 and has written the debt down | `scripts/swarm/native/mornings.py` |
 | Governors, coins, lobbying, land, what an agent burns, forgets and passes on | `scripts/swarm/transition/` (`nations.py`, `seats.py`, `minds.py`) |
 | The recorded game that one can watch, with trades and stored talk to click on | `scripts/swarm/valley/view.py`, `scripts/swarm/transition/replay.py` |
 
@@ -99,4 +100,4 @@ Paid runs need `OPENROUTER_API_KEY`, `--cap` and `--spend-approved`, and refuse 
 - **Run on a machine of our own:** `outputs/firms/lambda/`, among them a pilot of gpt-oss-20b that nobody has written up.
 - **Not here:** raw replies with the provider's request numbers, and what runs cost.
 
-Roberto Alonso Trillo works on this too, on branches that begin with `ws/`. Their audits (`ws/H6-…`) have found faults in several of these worlds and are worth reading before building on one.
+Roberto Alonso Trillo works on this too, on branches that begin with `ws/`. **Read [World Lab](https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab) first:** one seat in the sandbox can be handed from a script to a model and back, in a history that is split at a morning. Their audits (`ws/H6-…`) have found faults in several of these worlds and are worth reading before building on one.

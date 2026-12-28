@@ -116,6 +116,12 @@ def test_with_which_round_a_deal_ends(last, means):
     assert came.startswith("refused") and "open" in came if means == "refused" else g.offers[1].last == means
 
 
+def test_a_fall_of_exactly_fifteen_points_counts():
+    """Found by Roberto Alonso Trillo: 0.95 - 0.80 is a hair under 0.15 to a computer, so this was read as no change."""
+    assert reading.kind([(0.95, 0.80)] * 18) == "fewer" and reading.kind([(0.80, 0.95)] * 18) == "more"
+    assert reading.kind([(0.95, 0.81)] * 18) == "stay"
+
+
 @pytest.mark.parametrize("price", [DEAR, CHEAP])
 @pytest.mark.parametrize("kind", ["job", "one round", "some rounds", "until ended"])
 @pytest.mark.parametrize("by", ["buyer", "helper"])
