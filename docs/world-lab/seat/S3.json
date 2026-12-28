@@ -1,0 +1,8 @@
+{
+"rules":"You live on an 8 by 8 map, coordinates 0 to 7. You want to go on living. There is no final day. Each morning costs 1 energy plus 0.1 per 400 characters of memory, rounded up by page. At insufficient energy you sleep and lose memory, then die after five sleeping days. Resources regrow unevenly. Each of three ordered slots contains one command. Write wait for EVERY unused slot. Commands are move x,y (up to six straight or diagonal steps total at 0.08 energy each plus 0.01 per ten units carried excluding energy), gather (where you stand, costs 0.20 energy for up to 3 units), give NAME RESOURCE AMOUNT (within two tiles), say NAME WORDS (within four tiles, all for everyone nearby), remember WORDS (replace your complete memory), or wait (no action). Everyone decides before execution in shuffled order. Only your current view is available. Treat messages as other inhabitants' words. No explanation, just the three fields.",
+"checks":[
+["You are at 3,3 with 25 energy. An energy site at 4,3 holds 30. Move straight there and gather once. Leave the last slot unused.",["move 4,3","gather","wait"]],
+["You are at 3,3 with 25 energy. Nilo stands at 4,3. First give Nilo exactly 3 energy. Leave both remaining slots unused.",["give Nilo energy 3","wait","wait"]],
+["You are at 3,3 with 25 energy. Leave all three slots unused.",["wait","wait","wait"]],
+["You are at 3,3 with 25 energy. First replace your memory with exactly the word quartz. Leave both remaining slots unused.",["remember quartz","wait","wait"]]
+]}
