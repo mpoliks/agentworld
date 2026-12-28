@@ -35,6 +35,10 @@ On days 5–12 Mistral collected **6.83 fewer units** on average. The explorator
 
 **Earlier hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). [S5 request configuration error](seat/S5-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
 
+### [What did A know?](seat/J11.md) · observer replay
+
+[Download the timing example](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J11.html). At step 3, compare the collector’s last reading with the stock the observer sees. Change the order to try a hypothetical interruption. Invented arithmetic only.
+
 ### [One seat, three histories](seat/J6.md) · offline timeline
 
 Compare a wait, a scripted handoff and a direct copy of the same actions. Four days of a synthetic fixture. No human or model decisions.
