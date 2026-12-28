@@ -1,0 +1,1053 @@
+{
+ "valleys": 12,
+ "worlds": {
+  "dear plain plenty bare waits x4, 30 days": {
+   "alone": {
+    "brought": 2.81,
+    "life": 1.44,
+    "worst": 0.35,
+    "engine": 39.24
+   },
+   "people kept on, to the farm": [
+    1.368,
+    5.9
+   ],
+   "credit": {
+    "brought": [
+     0.192,
+     2.8
+    ],
+    "life": [
+     0.094,
+     5.1
+    ],
+    "worst": [
+     0.091,
+     1.5
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 11.1
+   },
+   "a go-between": {
+    "brought": [
+     0.043,
+     3.6
+    ],
+    "life": [
+     0.004,
+     1.0
+    ],
+    "worst": [
+     0.013,
+     0.5
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a common store": {
+    "brought": [
+     -0.01,
+     -0.5
+    ],
+    "life": [
+     -0.007,
+     -0.8
+    ],
+    "worst": [
+     -0.061,
+     -1.4
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.0,
+     0.0
+    ],
+    "life": [
+     0.0,
+     0.0
+    ],
+    "worst": [
+     0.0,
+     0.0
+    ],
+    "over": "nothing",
+    "engine": 39,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     0.192,
+     2.8
+    ],
+    "life": [
+     0.094,
+     5.1
+    ],
+    "worst": [
+     0.091,
+     1.5
+    ],
+    "over": "large, bit by bit",
+    "engine": 40,
+    "lenders": 11.1
+   },
+   "all is lent": {
+    "brought": [
+     0.033,
+     1.7
+    ],
+    "life": [
+     0.004,
+     0.4
+    ],
+    "worst": [
+     0.066,
+     1.7
+    ],
+    "over": "large, from many",
+    "engine": 40,
+    "lenders": 8.8
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.0,
+     -0.2
+    ],
+    "life": [
+     -0.002,
+     -1.5
+    ],
+    "worst": [
+     -0.006,
+     -1.1
+    ],
+    "over": "all is lent",
+    "engine": 40,
+    "lenders": 9
+   }
+  },
+  "dear plain plenty bare waits x4, 60 days": {
+   "alone": {
+    "brought": 3.45,
+    "life": 1.63,
+    "worst": 0.5,
+    "engine": 39.71
+   },
+   "people kept on, to the farm": [
+    3.128,
+    7.5
+   ],
+   "credit": {
+    "brought": [
+     0.252,
+     2.6
+    ],
+    "life": [
+     0.073,
+     2.8
+    ],
+    "worst": [
+     -0.014,
+     -0.2
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a go-between": {
+    "brought": [
+     0.115,
+     3.1
+    ],
+    "life": [
+     0.057,
+     3.2
+    ],
+    "worst": [
+     0.093,
+     2.1
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 14.1
+   },
+   "a common store": {
+    "brought": [
+     -0.002,
+     -0.1
+    ],
+    "life": [
+     -0.023,
+     -1.7
+    ],
+    "worst": [
+     -0.088,
+     -1.4
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.0,
+     0.0
+    ],
+    "life": [
+     0.0,
+     0.0
+    ],
+    "worst": [
+     0.0,
+     0.0
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     0.252,
+     2.6
+    ],
+    "life": [
+     0.073,
+     2.8
+    ],
+    "worst": [
+     -0.014,
+     -0.2
+    ],
+    "over": "large, bit by bit",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "all is lent": {
+    "brought": [
+     0.091,
+     2.4
+    ],
+    "life": [
+     0.023,
+     1.3
+    ],
+    "worst": [
+     0.068,
+     1.0
+    ],
+    "over": "large, from many",
+    "engine": 40,
+    "lenders": 10.3
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     0.02,
+     1.0
+    ],
+    "life": [
+     0.008,
+     1.1
+    ],
+    "worst": [
+     0.006,
+     0.3
+    ],
+    "over": "all is lent",
+    "engine": 40,
+    "lenders": 10.5
+   }
+  },
+  "cheap plain plenty bare waits x4, 30 days": {
+   "alone": {
+    "brought": 2.86,
+    "life": 1.42,
+    "worst": 0.39,
+    "engine": 39.72
+   },
+   "people kept on, to the farm": [
+    -0.667,
+    -2.0
+   ],
+   "credit": {
+    "brought": [
+     0.166,
+     2.5
+    ],
+    "life": [
+     0.085,
+     5.3
+    ],
+    "worst": [
+     0.224,
+     3.8
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 10.4
+   },
+   "a go-between": {
+    "brought": [
+     0.055,
+     1.6
+    ],
+    "life": [
+     0.009,
+     1.2
+    ],
+    "worst": [
+     -0.018,
+     -1.8
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 11.4
+   },
+   "a common store": {
+    "brought": [
+     0.01,
+     0.8
+    ],
+    "life": [
+     0.005,
+     0.6
+    ],
+    "worst": [
+     -0.011,
+     -0.2
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.0,
+     0.0
+    ],
+    "life": [
+     0.0,
+     0.0
+    ],
+    "worst": [
+     0.0,
+     0.0
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     0.166,
+     2.5
+    ],
+    "life": [
+     0.085,
+     5.3
+    ],
+    "worst": [
+     0.224,
+     3.8
+    ],
+    "over": "large, bit by bit",
+    "engine": 40,
+    "lenders": 10.4
+   },
+   "all is lent": {
+    "brought": [
+     0.023,
+     2.4
+    ],
+    "life": [
+     0.002,
+     0.6
+    ],
+    "worst": [
+     -0.005,
+     -0.7
+    ],
+    "over": "large, from many",
+    "engine": 40,
+    "lenders": 7.4
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.002,
+     -1.7
+    ],
+    "life": [
+     0.0,
+     0.2
+    ],
+    "worst": [
+     0.02,
+     2.3
+    ],
+    "over": "all is lent",
+    "engine": 40,
+    "lenders": 7.4
+   }
+  },
+  "cheap plain plenty bare waits x4, 60 days": {
+   "alone": {
+    "brought": 3.51,
+    "life": 1.6,
+    "worst": 0.59,
+    "engine": 39.38
+   },
+   "people kept on, to the farm": [
+    -0.962,
+    -2.4
+   ],
+   "credit": {
+    "brought": [
+     0.248,
+     3.0
+    ],
+    "life": [
+     0.067,
+     3.7
+    ],
+    "worst": [
+     0.127,
+     2.1
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 11.3
+   },
+   "a go-between": {
+    "brought": [
+     0.106,
+     1.8
+    ],
+    "life": [
+     0.05,
+     3.5
+    ],
+    "worst": [
+     0.017,
+     1.1
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a common store": {
+    "brought": [
+     0.033,
+     0.8
+    ],
+    "life": [
+     -0.002,
+     -0.2
+    ],
+    "worst": [
+     -0.041,
+     -0.7
+    ],
+    "over": "nothing",
+    "engine": 39,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.0,
+     0.0
+    ],
+    "life": [
+     0.0,
+     0.0
+    ],
+    "worst": [
+     0.0,
+     0.0
+    ],
+    "over": "nothing",
+    "engine": 39,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     0.248,
+     3.0
+    ],
+    "life": [
+     0.067,
+     3.7
+    ],
+    "worst": [
+     0.127,
+     2.1
+    ],
+    "over": "large, bit by bit",
+    "engine": 40,
+    "lenders": 11.3
+   },
+   "all is lent": {
+    "brought": [
+     0.058,
+     2.9
+    ],
+    "life": [
+     0.01,
+     1.7
+    ],
+    "worst": [
+     0.022,
+     1.0
+    ],
+    "over": "large, from many",
+    "engine": 40,
+    "lenders": 8.4
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.002,
+     -0.6
+    ],
+    "life": [
+     -0.001,
+     -0.7
+    ],
+    "worst": [
+     -0.007,
+     -0.5
+    ],
+    "over": "all is lent",
+    "engine": 40,
+    "lenders": 8.5
+   }
+  },
+  "dear vast plenty bare waits x4, 30 days": {
+   "alone": {
+    "brought": 2.81,
+    "life": 1.44,
+    "worst": 0.35,
+    "engine": 39.24
+   },
+   "people kept on, to the farm": [
+    1.368,
+    5.9
+   ],
+   "credit": {
+    "brought": [
+     0.192,
+     2.8
+    ],
+    "life": [
+     0.094,
+     5.1
+    ],
+    "worst": [
+     0.091,
+     1.5
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 11.1
+   },
+   "a go-between": {
+    "brought": [
+     0.043,
+     3.6
+    ],
+    "life": [
+     0.004,
+     1.0
+    ],
+    "worst": [
+     0.013,
+     0.5
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a common store": {
+    "brought": [
+     -0.01,
+     -0.5
+    ],
+    "life": [
+     -0.007,
+     -0.8
+    ],
+    "worst": [
+     -0.061,
+     -1.4
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.111,
+     3.7
+    ],
+    "life": [
+     -0.014,
+     -3.1
+    ],
+    "worst": [
+     0.02,
+     1.4
+    ],
+    "over": "nothing",
+    "engine": 102,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     1.085,
+     7.3
+    ],
+    "life": [
+     0.128,
+     5.7
+    ],
+    "worst": [
+     0.019,
+     0.3
+    ],
+    "over": "large, bit by bit",
+    "engine": 148,
+    "lenders": 10.9
+   },
+   "all is lent": {
+    "brought": [
+     -0.027,
+     -0.4
+    ],
+    "life": [
+     -0.004,
+     -0.3
+    ],
+    "worst": [
+     -0.06,
+     -2.1
+    ],
+    "over": "large, from many",
+    "engine": 146,
+    "lenders": 8.8
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.029,
+     -0.7
+    ],
+    "life": [
+     -0.009,
+     -1.0
+    ],
+    "worst": [
+     -0.003,
+     -0.3
+    ],
+    "over": "all is lent",
+    "engine": 148,
+    "lenders": 8.8
+   }
+  },
+  "dear vast plenty bare waits x4, 60 days": {
+   "alone": {
+    "brought": 3.45,
+    "life": 1.63,
+    "worst": 0.5,
+    "engine": 39.71
+   },
+   "people kept on, to the farm": [
+    3.128,
+    7.5
+   ],
+   "credit": {
+    "brought": [
+     0.252,
+     2.6
+    ],
+    "life": [
+     0.073,
+     2.8
+    ],
+    "worst": [
+     -0.014,
+     -0.2
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a go-between": {
+    "brought": [
+     0.115,
+     3.1
+    ],
+    "life": [
+     0.057,
+     3.2
+    ],
+    "worst": [
+     0.093,
+     2.1
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 14.1
+   },
+   "a common store": {
+    "brought": [
+     -0.002,
+     -0.1
+    ],
+    "life": [
+     -0.023,
+     -1.7
+    ],
+    "worst": [
+     -0.088,
+     -1.4
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     1.035,
+     10.6
+    ],
+    "life": [
+     0.024,
+     2.5
+    ],
+    "worst": [
+     0.026,
+     0.7
+    ],
+    "over": "nothing",
+    "engine": 149,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     1.367,
+     7.3
+    ],
+    "life": [
+     0.096,
+     2.8
+    ],
+    "worst": [
+     -0.063,
+     -1.5
+    ],
+    "over": "large, bit by bit",
+    "engine": 157,
+    "lenders": 11.2
+   },
+   "all is lent": {
+    "brought": [
+     -0.16,
+     -2.0
+    ],
+    "life": [
+     -0.024,
+     -1.7
+    ],
+    "worst": [
+     -0.026,
+     -1.1
+    ],
+    "over": "large, from many",
+    "engine": 157,
+    "lenders": 9
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.004,
+     -0.1
+    ],
+    "life": [
+     -0.006,
+     -0.5
+    ],
+    "worst": [
+     0.011,
+     0.7
+    ],
+    "over": "all is lent",
+    "engine": 157,
+    "lenders": 9
+   }
+  },
+  "cheap vast plenty bare waits x4, 30 days": {
+   "alone": {
+    "brought": 2.86,
+    "life": 1.42,
+    "worst": 0.39,
+    "engine": 39.72
+   },
+   "people kept on, to the farm": [
+    -0.667,
+    -2.0
+   ],
+   "credit": {
+    "brought": [
+     0.166,
+     2.5
+    ],
+    "life": [
+     0.085,
+     5.3
+    ],
+    "worst": [
+     0.224,
+     3.8
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 10.4
+   },
+   "a go-between": {
+    "brought": [
+     0.055,
+     1.6
+    ],
+    "life": [
+     0.009,
+     1.2
+    ],
+    "worst": [
+     -0.018,
+     -1.8
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 11.4
+   },
+   "a common store": {
+    "brought": [
+     0.01,
+     0.8
+    ],
+    "life": [
+     0.005,
+     0.6
+    ],
+    "worst": [
+     -0.011,
+     -0.2
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     0.183,
+     4.1
+    ],
+    "life": [
+     -0.006,
+     -2.3
+    ],
+    "worst": [
+     -0.001,
+     -0.1
+    ],
+    "over": "nothing",
+    "engine": 118,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     1.239,
+     9.1
+    ],
+    "life": [
+     0.075,
+     3.7
+    ],
+    "worst": [
+     0.222,
+     3.5
+    ],
+    "over": "large, bit by bit",
+    "engine": 137,
+    "lenders": 10.1
+   },
+   "all is lent": {
+    "brought": [
+     -0.108,
+     -1.7
+    ],
+    "life": [
+     -0.008,
+     -1.6
+    ],
+    "worst": [
+     -0.012,
+     -0.5
+    ],
+    "over": "large, from many",
+    "engine": 139,
+    "lenders": 8.2
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     0.002,
+     1.1
+    ],
+    "life": [
+     0.002,
+     0.9
+    ],
+    "worst": [
+     -0.003,
+     -0.3
+    ],
+    "over": "all is lent",
+    "engine": 138,
+    "lenders": 8.2
+   }
+  },
+  "cheap vast plenty bare waits x4, 60 days": {
+   "alone": {
+    "brought": 3.51,
+    "life": 1.6,
+    "worst": 0.59,
+    "engine": 39.38
+   },
+   "people kept on, to the farm": [
+    -0.962,
+    -2.4
+   ],
+   "credit": {
+    "brought": [
+     0.248,
+     3.0
+    ],
+    "life": [
+     0.067,
+     3.7
+    ],
+    "worst": [
+     0.127,
+     2.1
+    ],
+    "over": "nothing",
+    "engine": 40,
+    "lenders": 11.3
+   },
+   "a go-between": {
+    "brought": [
+     0.106,
+     1.8
+    ],
+    "life": [
+     0.05,
+     3.5
+    ],
+    "worst": [
+     0.017,
+     1.1
+    ],
+    "over": "credit",
+    "engine": 40,
+    "lenders": 12.5
+   },
+   "a common store": {
+    "brought": [
+     0.033,
+     0.8
+    ],
+    "life": [
+     -0.002,
+     -0.2
+    ],
+    "worst": [
+     -0.041,
+     -0.7
+    ],
+    "over": "nothing",
+    "engine": 39,
+    "lenders": 0
+   },
+   "large, bit by bit": {
+    "brought": [
+     1.273,
+     13.7
+    ],
+    "life": [
+     -0.001,
+     -0.1
+    ],
+    "worst": [
+     0.024,
+     1.0
+    ],
+    "over": "nothing",
+    "engine": 156,
+    "lenders": 0
+   },
+   "large, from many": {
+    "brought": [
+     1.47,
+     13.5
+    ],
+    "life": [
+     0.031,
+     2.2
+    ],
+    "worst": [
+     -0.004,
+     -0.1
+    ],
+    "over": "large, bit by bit",
+    "engine": 157,
+    "lenders": 10.2
+   },
+   "all is lent": {
+    "brought": [
+     -0.032,
+     -1.2
+    ],
+    "life": [
+     -0.014,
+     -3.9
+    ],
+    "worst": [
+     -0.006,
+     -0.3
+    ],
+    "over": "large, from many",
+    "engine": 158,
+    "lenders": 8.3
+   },
+   "all is lent, and claims sold on": {
+    "brought": [
+     -0.014,
+     -1.7
+    ],
+    "life": [
+     -0.006,
+     -1.3
+    ],
+    "worst": [
+     -0.03,
+     -1.1
+    ],
+    "over": "all is lent",
+    "engine": 157,
+    "lenders": 8.3
+   }
+  }
+ }
+}

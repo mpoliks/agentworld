@@ -284,6 +284,9 @@ def test_every_new_sentence_of_the_quiz_is_played_out():
 def test_nobody_plays_in_a_new_world_before_the_new_sentences_are_known():
     asked = quiz.sentences(1, quiz.WORLD)
     assert sorted(asked[0]) == sorted(quiz.SAYS | quiz.MORE) and "twenty-four" in asked[1]["messages"][1]["content"] and "twelve" not in asked[1]["messages"][1]["content"]
+    halves = [quiz.sentences(1, quiz.WORLD, h) for h in (0, 1)]
+    assert sorted(halves[0][0] + halves[1][0]) == sorted(asked[0]) and halves[0][1]["seed"] != halves[1][1]["seed"]
+    assert all('"wait"' in x["messages"][0]["content"] and '"tell"' in x["messages"][0]["content"] for _, x in halves), "whoever is asked about it has to have read it"
     s = live.STAGES["who_needs_it"]
     assert quiz.missing(s["models"], ["dear vast"]) and quiz.missing(["nobody"], s["versions"])
     assert {" ".join(v.split()[1:]) for v in s["versions"]} == {quiz.WORLD, quiz.PLAIN}

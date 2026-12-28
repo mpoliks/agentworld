@@ -201,13 +201,16 @@ def errand(name, time):
     return x | {"seed": f"errand {name} {time}"}
 
 
-def sentences(time, world=""):
+def sentences(time, world="", half=None):
+    """In another world some sentences are about waiting, and about whom one can speak to. Those rules stand where the page says how to
+    answer, so all of the page is shown. half: 0 or 1, since an answer about all of them at once can run out of room."""
     t = live.Table(None, VALLEY, f"dear {world}".strip())
     says = SAYS | (MORE if world else {})
     order = random.Random(f"valley {time}").sample(list(says), len(says))
+    order = order if half is None else order[half::2]
     numbers = {str(i): {"type": "string", "enum": ["true", "false"]} for i in range(1, len(order) + 1)}
-    said = [{"role": "system", "content": page.rules(t.g).split("\nYOUR ANSWER")[0]}, {"role": "user", "content": ASKS + "\n\n" + "\n".join(f"{i}. {says[k][0].replace('the twelve', f'the {page.MANY[len(t.g.seats)]}')}" for i, k in enumerate(order, 1))}]
-    return order, {"json_schema": page.whole({"think": {"type": "string"}, "answers": page.whole(numbers)}), "seed": f"valley quiz {time}{' ' * bool(world)}{world}", "messages": said, "most": live.REPLY}
+    said = [{"role": "system", "content": page.rules(t.g) if world else page.rules(t.g).split("\nYOUR ANSWER")[0]}, {"role": "user", "content": ASKS + "\n\n" + "\n".join(f"{i}. {says[k][0].replace('the twelve', f'the {page.MANY[len(t.g.seats)]}')}" for i, k in enumerate(order, 1))}]
+    return order, {"json_schema": page.whole({"think": {"type": "string"}, "answers": page.whole(numbers)}), "seed": f"valley quiz {time}{' ' * bool(world)}{world}{'' if half is None else f' {half}'}", "messages": said, "most": live.REPLY}
 
 
 def marked(order, reply):
@@ -255,7 +258,7 @@ def main():
     parser.add_argument("--world", action="store_true")
     a = parser.parse_args()
     world = WORLD if a.world else ""
-    asks = [("sentences", str(t), *sentences(t, world)) for t in range(TIMES)] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES) if not world]
+    asks = [("sentences", f"{t} {h or 0}", *sentences(t, world, h)) for t in range(TIMES) for h in ((0, 1) if world else (None,))] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES) if not world]
     if a.dry:
         print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(a.models)} models")
         return

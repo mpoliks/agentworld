@@ -6,7 +6,7 @@
     "brought": 2.8,
     "life": 1.43,
     "worst": 0.37,
-    "engine": 38.81
+    "engine": 38.99
    },
    "people kept on, to the farm": [
     1.497,
@@ -111,7 +111,7 @@
      -0.9
     ],
     "over": "large, from many",
-    "engine": 40,
+    "engine": 38,
     "lenders": 4.7
    },
    "all is lent, and claims sold on": {
@@ -128,7 +128,7 @@
      0.8
     ],
     "over": "all is lent",
-    "engine": 40,
+    "engine": 38,
     "lenders": 4.8
    }
   },
@@ -268,7 +268,7 @@
     "brought": 2.83,
     "life": 1.4,
     "worst": 0.46,
-    "engine": 39.11
+    "engine": 37.15
    },
    "people kept on, to the farm": [
     -0.758,
@@ -322,7 +322,7 @@
      0.6
     ],
     "over": "nothing",
-    "engine": 39,
+    "engine": 37,
     "lenders": 0
    },
    "large, bit by bit": {
@@ -339,7 +339,7 @@
      0.0
     ],
     "over": "nothing",
-    "engine": 39,
+    "engine": 37,
     "lenders": 0
    },
    "large, from many": {
@@ -530,7 +530,7 @@
     "brought": 2.8,
     "life": 1.43,
     "worst": 0.37,
-    "engine": 38.81
+    "engine": 38.99
    },
    "people kept on, to the farm": [
     1.497,
@@ -601,7 +601,7 @@
      1.7
     ],
     "over": "nothing",
-    "engine": 146,
+    "engine": 65,
     "lenders": 0
    },
    "large, from many": {
@@ -618,7 +618,7 @@
      1.3
     ],
     "over": "large, bit by bit",
-    "engine": 156,
+    "engine": 131,
     "lenders": 8.2
    },
    "all is lent": {
@@ -635,7 +635,7 @@
      -0.3
     ],
     "over": "large, from many",
-    "engine": 155,
+    "engine": 127,
     "lenders": 5.8
    },
    "all is lent, and claims sold on": {
@@ -652,7 +652,7 @@
      -0.4
     ],
     "over": "all is lent",
-    "engine": 154,
+    "engine": 126,
     "lenders": 5.8
    }
   },
@@ -792,7 +792,7 @@
     "brought": 2.83,
     "life": 1.4,
     "worst": 0.46,
-    "engine": 39.11
+    "engine": 37.15
    },
    "people kept on, to the farm": [
     -0.758,
@@ -846,7 +846,7 @@
      0.6
     ],
     "over": "nothing",
-    "engine": 39,
+    "engine": 37,
     "lenders": 0
    },
    "large, bit by bit": {
@@ -863,7 +863,7 @@
      1.7
     ],
     "over": "nothing",
-    "engine": 151,
+    "engine": 84,
     "lenders": 0
    },
    "large, from many": {
@@ -880,7 +880,7 @@
      1.8
     ],
     "over": "large, bit by bit",
-    "engine": 155,
+    "engine": 126,
     "lenders": 7.8
    },
    "all is lent": {
@@ -897,7 +897,7 @@
      1.6
     ],
     "over": "large, from many",
-    "engine": 155,
+    "engine": 127,
     "lenders": 5.8
    },
    "all is lent, and claims sold on": {
@@ -914,7 +914,7 @@
      -1.1
     ],
     "over": "all is lent",
-    "engine": 155,
+    "engine": 127,
     "lenders": 5.8
    }
   },
