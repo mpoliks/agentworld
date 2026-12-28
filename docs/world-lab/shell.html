@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentworld · World Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a181e;color:#eef4ed;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:3vw}header,nav,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}b,em,a{color:#8ce4c7}em,small,label{font:13px/1.6 ui-monospace,monospace;letter-spacing:.04em}small,label,p{color:#b4c9cf}header{border-bottom:1px solid #33505a;padding-bottom:18px}button,select{font:inherit;background:#17323d;color:inherit;border:1px solid #395865;border-radius:8px;padding:8px 14px;cursor:pointer}button:hover,select:hover{border-color:white}[aria-pressed=true]{color:#10262d;background:#90e6ca}h1{font:normal clamp(34px,5vw,62px)/1.07 Georgia;margin:28px 0 12px}h2{font-size:19px;margin:0 0 12px}.tools{margin:22px 0}select{display:block;width:100%}.grid,.cards{display:grid;grid-template-columns:1.55fr 1fr;gap:15px}.cards{grid-template-columns:repeat(4,1fr);margin:18px 0}article{background:#102831;border:1px solid #284651;border-radius:14px;padding:20px;min-width:0}strong{font:normal 32px Georgia;display:block;margin-top:8px}.plot{display:flex;align-items:center;height:190px;background:linear-gradient(transparent 49.6%,#6e8992 50%,transparent 50.4%)}.plot button{position:relative;flex:1;height:100%;border:0;padding:0;background:transparent}.plot i{position:absolute;left:0;width:85%;background:#76d3bd}.plot button:hover,.plot button[aria-pressed=true]{background:#ffffff33}.plot button[aria-pressed=true] i{background:white}.map{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:repeating-radial-gradient(ellipse at 30% 45%,#102831 0 16px,#16343c 17px 18px);padding:10px}.map button{border-radius:44% 56% 61% 39%;padding:0;aspect-ratio:1.17;color:#0c202a;font-size:13px;border:0}.map button[aria-pressed=true]{outline:3px solid white;outline-offset:1px}hr{border:0;border-top:1px solid #33505a;margin:22px 0}input{accent-color:#90e6ca;width:100%}footer{margin:26px 0}a{margin-right:15px}button:focus-visible{outline:3px solid #ffce8b}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}article{padding:13px}.map{padding:3px}.map button{font-size:11px}strong{font-size:25px}}
+</style>
+<main><header><em>AGENTWORLD　/　H6</em><nav><button id="obs">Observatory</button><button id="world">The World</button></nav><small>A1 · SCRIPTED · NO LLM</small></header>
+<h1 id="headline"></h1><p id="intro"></p>
+<div class="tools"><label>Conditions<select id="weather"><option>Mixed weather</option><option>All rough</option></select></label>
+<label>Settlement<select id="policy"><option>Equal split</option><option>Forced gift</option><option>Work ashore</option></select></label>
+<label>History<select id="seed"></select></label></div>
+<div id="view"></div>
+<footer><small>Reconstructed from the frozen script · 128 independent histories × 64 pairs · No agent dialogue</small><hr>
+<a href="https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab">Hourly log ↗</a>
+<a href="https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/PLAN.md">Methods ↗</a></footer></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), seeds=Object.keys(data.runs)
+let mapMode=false, pair=0, phase=2
+$('seed').innerHTML=seeds.map(s=>'<option>'+s+'</option>').join('')
+function codes(s){return $('weather').selectedIndex?'S'.repeat(64):data.runs[s]}
+function outcome(c){
+ if(c==='S'||$('policy').selectedIndex===2)return [2,2]
+ return c==='L'?[0,0]:$('policy').selectedIndex?[6,0]:[3,3]
+}
+function effects(s){
+ let a=0,b=0
+ for(const c of codes(s)){const [x,y]=outcome(c);a+=x-2;b+=y-2}
+ return [(a+b)/64,a/64,b/64]
+}
+const fmt=x=>(x>0?'+':'')+x.toFixed(3)
+const card=(label,x)=>'<article><small>'+label+'</small><strong>'+x+'</strong></article>'
+function render(){
+ $('obs').setAttribute('aria-pressed',!mapMode);$('world').setAttribute('aria-pressed',mapMode)
+ const s=$('seed').value, list=codes(s), mode=$('policy').selectedIndex
+ $('headline').textContent=mapMode?'One voyage, two livelihoods.':'Who gains from a voyage?'
+ $('intro').textContent=mapMode?'Schematic layout · Select a pair and scrub through the three reconstructed stages.':'Archipelago  /  Physical units gained per pair compared with both parties working ashore.'
+ if(!mapMode){
+ const rows=seeds.map(effects), avg=[0,1,2].map(j=>rows.reduce((a,r)=>a+r[j],0)/128)
+ const d=1.96*Math.sqrt(rows.reduce((a,r)=>a+(r[0]-avg[0])**2,0)/127/128)
+ $('view').innerHTML='<div class="cards">'+card('Joint change',fmt(avg[0]))+card('Crew',fmt(avg[1]))+card('Outfitter',fmt(avg[2]))+card('95% margin','±'+d.toFixed(3))+'</div>'+
+ '<div class="grid"><article><h2>Joint change by history</h2><small>Each bar is one seed · centre line is zero · scale ±2</small><div class="plot">'+rows.map(([x],i)=>'<button aria-pressed="'+(s===seeds[i])+'" title="'+seeds[i]+' · '+fmt(x)+'" onclick="selectSeed('+i+')"><i style="bottom:'+Math.min(50,50+25*x)+'%;height:'+Math.max(1,25*Math.abs(x))+'%"></i></button>').join('')+'</div><div class="row"><small>51000</small><small>51127</small></div></article><article><em>HISTORY '+s+'</em><strong>'+fmt(effects(s)[0])+' units</strong><p>'+ (mode===2?'All pairs stay ashore.':list.split('W').length-1+' successful voyages · '+(list.split('L').length-1)+' failed · '+(list.split('S').length-1)+' stayed ashore.')+'</p><button onclick="switchView(true)">Inspect all 64 pairs →</button></article></div><p>Sharing and gifting produce identical total cargo. Repayment is scripted. The forced gift leaves the outfitter worse off in mixed weather. The approximate 95% margin uses variation across history means.</p>'
+ return
+ }
+ const colors={W:'#83ddbe',L:'#ffac80',S:'#90aabb',C:'#e7d495'}
+ const state=c=>mode===2||c==='S'?'S':phase<2?'C':c
+ const c=list[pair], sail=state(c)!=='S', [x,y]=phase===0?[1,1]:phase===1?(sail?[0,0]:[1,1]):outcome(c)
+ $('view').innerHTML='<div class="grid"><article><div class="row"><h2>History '+s+'</h2><small>64 independent pairs</small></div><div class="map">'+[...list].map((v,i)=>'<button style="background:'+colors[state(v)]+'" aria-pressed="'+(i===pair)+'" onclick="choose('+i+')">'+(i+1)+'</button>').join('')+'</div><div class="row">'+Object.entries(colors).map(([k,col],i)=>'<small style="color:'+col+'">● '+['Returned','Lost cargo','Ashore','Clear'][i]+'</small>').join('')+'</div></article><article><em>PAIR '+(pair+1)+'　/　'+(c==='S'?'ROUGH':'CLEAR')+'</em><strong id="stage"></strong><p id="story"></p><hr><div class="row"><span>Crew holdings</span><b id="crew"></b></div><div class="row"><span>Outfitter holdings</span><b id="owner"></b></div><hr><label>Voyage stage<input id="time" type="range" min="0" max="2" value="'+phase+'"></label><div class="row"><small>Signal</small><small>Decision</small><small>Settlement</small></div><hr><button onclick="switchView(false)">← History comparison</button></article></div>'
+ $('stage').textContent=['Signal','Decision','Settlement'][phase]
+ $('story').textContent=phase===0?'Each holds one unit. A voyage requires two.':phase===1?(sail?'Both commit their unit to the voyage.':'Both work ashore.') : !sail?'Each earns one unit ashore.':c==='L'?'The expedition returns empty.':mode?'The crew keeps all six units.':'The crew returns three units to the outfitter.'
+ $('crew').textContent=x;$('owner').textContent=y
+ $('time').onchange=e=>{phase=+e.target.value;render();$('time').focus()}
+}
+function choose(i){pair=i;render()}
+function selectSeed(i){$('seed').selectedIndex=i;render()}
+function switchView(m){mapMode=m;render()}
+$('obs').onclick=()=>switchView(false);$('world').onclick=()=>switchView(true)
+document.querySelectorAll('select').forEach(el=>el.onchange=render);render()
+</script></html>

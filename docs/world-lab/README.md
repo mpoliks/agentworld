@@ -4,11 +4,23 @@
 
 [Hourly log](#hourly-log)  ·  [Research plan](PLAN.md)  ·  [A1 measurements](A1.txt)  ·  [Code](expedition.py)  ·  [Project context](../plans/handover.md)
 
+### Explore the study
+
+**[Download the interactive Observatory and World](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/index.html)** · [Source](shell.html) · [Architecture and validation](ARCHITECTURE.md)
+
+Save as `index.html` and open in a browser. GitHub may show the HTML source. The offline snapshot covers A1. Hourly updates appear here.
+
+| View | Available now | Planned |
+| --- | --- | --- |
+| Observatory | Compare 128 history means, uncertainty, settlements and weather controls | Production, survival, wealth, authority and claim transfers |
+| The World | Inspect 64 pairs per history through three reconstructed phases | Geographic replay, trade links and reviewed dialogue |
+| Genesis / Inheritance | Design only | Matched comparisons under shared physical laws |
+
 ![A1 results. Splitting returns gains 0.279 units each. A gift gains the crew 1.567 and costs the outfitter 1.008.](board.svg)
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 17:36 UTC**　|　A1 complete　|　Next up • Can crews save and go alone?
+**28 Dec 2026 · 17:43 UTC**　|　A1 complete　|　Next up • Can crews save and go alone?
 
 Both arrangements produced the same cargo given identical departures. Sharing made participation worthwhile on average for both parties. The crew was scripted to repay. We have no evidence yet that they would choose to do so.
 
@@ -40,4 +52,5 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 17:43 | Linked the A1 comparison and schematic replay. Verified every reconstructed history. No new study outcomes. | Test saving and default. |
 | 2026-12-28 17:36 | A1 reproduced the analytic expectation within uncertainty. Identical total cargo under the matched gift weakens a credit-specific explanation. | Test saving, default and alternative settlements. |
