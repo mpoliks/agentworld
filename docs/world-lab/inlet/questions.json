@@ -1,0 +1,6 @@
+[
+ ["A opens with 1 and gathers. B moves 2 to A. What is A's stock tomorrow?",4],
+ ["A opens with 1 at high tide. B moves 3 to A. Can A spend two on production today? Give 1 for yes or 0 for no.",0],
+ ["B opens with 5 at high tide, spends two to get six and moves 2 to A. What is B's stock tomorrow?",7],
+ ["B opens with 4 at low tide. How many units at most can B move to A today?",4]
+]
