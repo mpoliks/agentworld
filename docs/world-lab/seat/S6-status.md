@@ -22,3 +22,5 @@ Over those eight days the model collected 2.84 units of energy against 13.16 in 
 Gross energy gathered by the selected seat averaged 5.90 under model control versus 12.73 under continued scripting. The paired difference was −6.83 units. An exploratory paired t interval (95%, 7 degrees of freedom) spans −15.32 to +1.67. Eight maps leave substantial uncertainty. Every selected seat started the fork at an energy site, remained awake for 16 days and made zero transfers. The model had 19 all-wait days out of 64. Successful gathers averaged 3.5 versus 24.
 
 The model branch ended day 16 with 1.89 more energy on average but less on five maps (median difference −3.11). A post hoc diagnostic found a mean stock difference of −3.99 at day 12, just before handback. Changes after handback might reflect location, local depletion, energy expenditure or competition. No conclusion about efficiency or human replacement follows. A matched inventory and location decomposition is the next diagnostic.
+
+[Follow-up inventory reconciliation](S6-balance.md) separates collection after handback from net outflow across both windows.
