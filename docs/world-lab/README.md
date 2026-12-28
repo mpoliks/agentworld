@@ -2,7 +2,7 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). [S5 stopped on format](seat/S5-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
+**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). [S5 request configuration error](seat/S5-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
 
 ### Play the original Sandbox
 
@@ -40,7 +40,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 18:42 UTC**　|　Hosted rehearsal completed　|　Next up • Matched controller comparisons
+**28 Dec 2026 · 19:44 UTC**　|　First synthetic handoff completed　|　Next up • Eight matched histories
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -78,6 +78,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 19:44 | [J2 recovery](seat/J2.md) passed. [S5 corrected](seat/S5-status.md). [S6](seat/S6-status.md) completed its rehearsal with temporary model control and scripted return. | Inspect eight matched maps. |
 | 2026-12-28 18:42 | S3 passed. Two model seats moved and recorded memories. Paired histories launched. | Inspect completion and weather divergence. |
 | 2026-12-28 18:29 | Sandbox seat passed browser rehearsal. Scripted players extinct by day 252 on one map. | Verify decision handoff and replay before mixed play. |
 | 2026-12-28 18:18 | C1 and C2 found a delayed reversal. Inlet retired for long-term lending. Both model checks preserved. | Test switching and repeated support. |
