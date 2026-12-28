@@ -4,14 +4,15 @@
 
 ## Watch offline
 
-Download either HTML file and open the saved copy in a browser. Each works on its own. No repository, Python installation or account required.
+Download any HTML file and open the saved copy in a browser. Each works on its own. No repository, Python installation or account required.
 
 | Question | Open | Try this |
 | --- | --- | --- |
+| When could a receipt affect a decision? | [Download the receipt table](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J15.html) · [J15 notes](J15.md) | Compare the first two rows and the two crowded queues. |
 | What did the collector know? | [Download the timing example](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J11.html) · [J11 notes](J11.md) | Go to step 3. Switch to Observer and change the order. Return to Seat A and try the free check. The interleaved order is hypothetical. |
 | What changes when a script takes over? | [Download the handoff replay](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J6.html) · [J6 notes](J6.md) | Compare B and C on day 3, then inspect day 4. One branch copies the other’s actions directly. Both start from the same history. |
 
-J11 uses invented arithmetic. J6 replays a synthetic Sandbox fixture. Neither viewer accepts decisions or connects to a server. Their data and page structure have been checked. Browser layout and keyboard review are pending.
+J11 uses invented arithmetic. J6 replays a synthetic Sandbox fixture. None of these viewers accept decisions or connects to a server. Their data and page structure have been checked. Browser layout and keyboard review are pending.
 
 ## Try a local session
 

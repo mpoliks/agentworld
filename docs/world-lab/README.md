@@ -16,7 +16,7 @@
 | Did the scorer confuse the two? | [J13](seat/J13.md) found no such error. Its swap count matches reverse transfers of different goods within three days. |
 | When could a receipt affect a decision? | [J14](seat/J14.md) placed the first visible receipt at the second or third decision, or the next morning. A full queue could discard it entirely. |
 
-These are synthetic checks and a source audit. No participant decisions or archived conversations entered them.
+[Compare the six receipt timelines offline](seat/J15.md). These are synthetic checks and a source audit. No participant decisions or archived conversations entered them.
 
 ### Who pays for restraint?
 
