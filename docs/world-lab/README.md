@@ -2,7 +2,7 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-## 28 December 2026 · 20:44 UTC
+## 28 December 2026 · 21:44 UTC
 
 ### Hosted model decisions · temporary control of one seat
 
@@ -11,6 +11,8 @@
 [Eight matched histories](seat/S6-status.md) · [Inventory analysis](seat/S6-balance.md) · [Public data](seat/S6.csv) · [Chart code](seat/chart_s6.py)
 
 On days 5–12 Mistral collected **6.83 fewer units** on average. The exploratory 95% interval runs from −15.32 to +1.67. After the script returned, the seat regained ground. Its final stock averaged **1.89 units more**, but removing map 55606 reverses that average. Five of eight seats ended behind their matched controls. This comparison cannot tell us whether a model should replace a person.
+
+**Where did the rebound come from?** The [site audit](seat/S6-access.md) traced all eight existing pairs. The returning collector gained on four maps and tied on four. On two of the four gains it gathered elsewhere, accounting for 72% of the extra harvest. The starting site held more energy on both maps, yet total surface energy was lower. We cannot infer that the model deliberately conserved resources.
 
 ### Inherited economies · design and engineering
 
@@ -21,6 +23,16 @@ On days 5–12 Mistral collected **6.83 fewer units** on average. The explorator
 ### [One seat, three histories](seat/J6.md) · offline timeline
 
 Compare a wait, a scripted handoff and a direct copy of the same actions. Four days of a synthetic fixture. No human or model decisions.
+
+### Participant build · scripted checks only
+
+| Check | What passed | What remains |
+| --- | --- | --- |
+| [J6 replay](seat/J6.md) | Matched actions reproduced the same physical state under different controllers. | Browser layout and keyboard review |
+| [J7 permission](seat/J7.md) and [J8 preview](seat/J8.md) | Refusal, revocation and stale forms prevented delivery to the mock. | Participant authentication and usability |
+| [J9 settlement](seat/J9.md) | One synthetic day settled. Failed decisions and audit failure left the world unchanged. | Recover after interruption without sending twice |
+
+No participant data or model calls entered these checks. A local mock supplied one neighbor's decision. No live session changed.
 
 ### Play the original Sandbox
 
@@ -94,6 +106,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 21:44 | [S6 access](seat/S6-access.md) separated relocation from local preservation. [J6 timeline](seat/J6.md) and [J7](seat/J7.md)–[J9](seat/J9.md) synthetic checks passed. | Distinguish unanswered requests from answers awaiting settlement after restart. |
 | 2026-12-28 20:44 | [S6 reconciliation](seat/S6-balance.md) separates recovery from final stock. [J3](seat/J3.md), [J4](seat/J4.md) and [J5](seat/J5.md) passed synthetic checks. Upstream 4ce6a65 adds inherited mornings. | Inspect site depletion and competing access at handback. Browser review pending. |
 | 2026-12-28 19:44 | [J2 recovery](seat/J2.md) passed. [S5 corrected](seat/S5-status.md). [S6](seat/S6-status.md) completed its rehearsal with temporary model control and scripted return. | Inspect eight matched maps. |
 | 2026-12-28 18:42 | S3 passed. Two model seats moved and recorded memories. Paired histories launched. | Inspect completion and weather divergence. |
