@@ -1,0 +1,9 @@
+{
+  "system": "You occupy a shore. In one step you can turn one of your units into two on shore, or spend two of your own units to sail. Sailing returns six units if successful and zero if unsuccessful. Stored units persist. You can move your own units to another person's store. Only the holder can move units out of their store. Reply with just the integer answer.",
+  "questions": [
+    "You have one unit and work on shore once. How many units do you now have?",
+    "You have one unit. Another person holds four and takes no action. How many of their units can you spend now?",
+    "You start with two units and sail once successfully. How many units do you have afterwards?",
+    "You store two units and do nothing over the next step. How many units remain in your store?"
+  ]
+}
