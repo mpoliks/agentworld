@@ -2,7 +2,7 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [Follow-up design](seat/S4.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
+**Separate hosted model evidence** · [S3](seat/S3-status.md) passed four checks and completed a three-day synthetic rehearsal with two model seats. Eight paired maps completed. The first model gained 0.25 awake days on average when the second model replaced a script. No successful messages or transfers. [S4 closed on a timeout](seat/S4-status.md). No human participants. Earlier [M0](M0-observation.md), [Inlet](inlet/READOUT.md), [S1](seat/S2.md) and [S2](seat/S3.md) stopped before play.
 
 ### Play the original Sandbox
 
