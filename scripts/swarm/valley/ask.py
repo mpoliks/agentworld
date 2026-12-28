@@ -33,10 +33,11 @@ ASKS = {
     "want": f"This is not a turn: nothing that you write now is done. On your field an engine of 40 units, of the blend in your notes, would bring about {BRINGS} grain on a day like most, after what it burns. "
     f"It takes 40 units of stuff, and {WORK} days of work to blend and make it. Seen from today, would you set out to have one? Say yes or no, and why.",
 }
-END, KNOWN = "Nobody is told which day is the last.", "Day 150 is the last."
-ASKS["want, known end"] = ASKS["want"]  # asked on a page that says when the last day is, and is the same otherwise
+END = "Nobody is told which day is the last."  # what the page said in the four worlds
+INSTEAD = {"want, known end": "Day 150 is the last.", "want, no end": "The valley has no last day.", "want, not a word": ""}  # the same page, but for this sentence
+ASKS |= dict.fromkeys(INSTEAD, ASKS["want"])
 ASKS["want, has stuff"] = ASKS["want"].replace("It takes 40 units of stuff, and", "You have the 40 units of stuff that it takes already, and it takes")
-TIMES = {"grain": 2, "well": 1, "sum": 1, "want": 1, "want, known end": 1, "want, has stuff": 1}
+TIMES = {"grain": 2, "well": 1, "sum": 1, "want": 1, "want, known end": 1, "want, has stuff": 1, "want, no end": 1, "want, not a word": 1}
 N = {"type": "number"}
 SHAPE = {
     "plans": page.whole({"think": {"type": "string"}, "plans": {"type": "array", "items": page.whole({k: {"type": "string"} for k in ("what", "work", "stuffs", "adds")})}}),
@@ -46,8 +47,11 @@ SHAPE = {
 
 
 def answer(ask, x):
-    """What is cut off for want of room is asked once more, with as much as there is in the game."""
-    r = ask(x)
+    """What is cut off for want of room is asked once more, with as much as there is in the game. None if the money has run out."""
+    try:
+        r = ask(x)
+    except live.hosted.OverBudget:
+        return None
     return ask(x | {"most": live.REPLY, "seed": x["seed"] + " again"}) if r["finish"] == "length" else r
 
 
@@ -60,7 +64,7 @@ def pages():
     out = {}
     for w in WORLDS:
         x = json.loads((live.OUT / "who_needs_it/histories" / f"mistral5flash {w} 207.json").read_text())
-        rules = page.rules(live.Table(None, 207, w).g)
+        rules = (live.PUBLISHED / f"who_needs_it/rules_{w.replace(' ', '_')}.txt").read_text().rstrip("\n")  # the page has changed since
         for t in x["turns"]:
             if t["day"] == DAY and t["look"] == 1 and t["who"] in SEATS:
                 out[w, t["who"]] = rules, t["page"]
@@ -70,8 +74,8 @@ def pages():
 def questions():
     """(world, who, name, time, payload). First the ones that show most, in case the money runs out."""
     return [
-        (w, who, name, i, {"json_schema": SHAPE.get(name.split(",")[0], SHAPE["plans"]), "seed": f"ask {name} {i} {w} {who}", "most": MOST, "messages": [{"role": "system", "content": rules.replace(END, KNOWN) if name == "want, known end" else rules}, {"role": "user", "content": f"{text}\n\n{ASKS[name]} Answer in the form that is asked for here, and not with acts."}]})
-        for name in ASKS for i in range(TIMES[name]) for (w, who), (rules, text) in sorted(pages().items())
+        (w, who, name, i, {"json_schema": SHAPE.get(name.split(",")[0], SHAPE["plans"]), "seed": f"ask {name} {i} {w} {who}", "most": MOST, "messages": [{"role": "system", "content": rules.replace(END, INSTEAD.get(name, END))}, {"role": "user", "content": f"{text}\n\n{ASKS[name]} Answer in the form that is asked for here, and not with acts."}]})
+        for name in TIMES for i in range(TIMES[name]) for (w, who), (rules, text) in sorted(pages().items())
     ]
 
 
@@ -97,6 +101,7 @@ def main():
     p.add_argument("--publish", action="store_true")
     p.add_argument("--models", nargs="+", choices=MODELS, default=MODELS)
     p.add_argument("--cap", type=float, help="dollars")
+    p.add_argument("--at-once", type=int, default=3, help="questions at once to each model; each is held against the cap at the most that it can cost")
     p.add_argument("--spend-approved", action="store_true")
     a = p.parse_args()
     asks, folder = questions(), live.OUT / "ask"
@@ -114,9 +119,9 @@ def main():
             askers = live.voices(a.models, folder, a.cap)
 
             def all_of(m):
-                with ThreadPoolExecutor(3) as pool:
+                with ThreadPoolExecutor(a.at_once) as pool:
                     replies = list(pool.map(lambda q: answer(askers[m], q[4]), asks))
-                rows = [{"model": m, "world": w, "who": who, "asked": name, "time": i, "said": r["content"] or r["raw"]} for (w, who, name, i, _), r in zip(asks, replies, strict=True)]
+                rows = [{"model": m, "world": w, "who": who, "asked": name, "time": i, "said": r["content"] or r["raw"]} for (w, who, name, i, _), r in zip(asks, replies, strict=True) if r]
                 (folder / f"{m}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
                 print(m, "answered", len(rows), f"${next(iter(askers.values())).ledger.total():.3f}", flush=True)
 

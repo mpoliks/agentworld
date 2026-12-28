@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from scripts.swarm.valley import ask, first, page
+from scripts.swarm.valley import ask, first
 
 
 def test_the_sum_is_what_the_game_does():
@@ -36,9 +36,14 @@ def test_what_is_cut_off_is_asked_again_with_more_room():
 
 
 def test_only_one_thing_differs_between_the_three_ways_to_ask():
-    rules = page.rules(first.morning(207, "dear plain plenty bare waits x2").g)
-    assert rules.count(ask.END) == 1 and ask.KNOWN not in rules
-    assert ask.ASKS["want, known end"] == ask.ASKS["want"] != ask.ASKS["want, has stuff"]
+    said = {}
+    for w, who, name, _, x in ask.questions():
+        if (w, who) == (ask.WORLDS[0], "Cleo") and name.startswith("want"):
+            said[name] = [m["content"] for m in x["messages"]]
+    rules, asked = said.pop("want")
+    assert rules.count(ask.END) == 1 and len(said) == 4
+    for name, (its_rules, its_asked) in said.items():
+        assert its_rules == rules.replace(ask.END, ask.INSTEAD.get(name, ask.END)) and (its_asked == asked) == (name != "want, has stuff")
 
 
 def test_how_answers_are_read():
