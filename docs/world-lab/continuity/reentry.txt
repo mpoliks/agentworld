@@ -1,0 +1,42 @@
+capacity fee correlation 1 0 0
+overflow 0.95 first 0 margins -0.0 -0.0 0.160899 0.605475 1.083565 1.128125
+full 0.95 first 6 margins -0.34494 -0.34494 -0.09593 0.592104 1.332005 1.400967
+overflow 0.99 first 0 margins 0.0 0.0 0.181937 0.85723 2.873497 6.125625
+full 0.99 first 6 margins -0.3688 -0.3688 -0.094092 0.925533 3.969896 8.880288
+64 average gain pp 9.521484
+512 average gain pp 9.393311
+4096 average gain pp 9.377289
+100000 average gain pp 9.375094
+final window pp 9.375
+capacity fee correlation 1 0 0.75
+overflow 0.95 first 0 margins 0.0 -0.0 0.010056 0.037842 0.067723 0.070508
+full 0.95 first None margins -0.443628 -0.443628 -0.396378 -0.265824 -0.125427 -0.112341
+overflow 0.99 first 0 margins 0.0 -0.0 0.011371 0.053577 0.179594 0.382852
+full 0.99 first 32 margins -0.463709 -0.463709 -0.412085 -0.220473 0.351635 1.274415
+64 average gain pp 1.803589
+512 average gain pp 1.763535
+4096 average gain pp 1.758528
+100000 average gain pp 1.757842
+final window pp 1.757812
+capacity fee correlation 3 1 0
+overflow inactive
+full 0.95 first None margins -0.782766 -0.875677 -1.032486 -1.050212 -0.998729 -0.993877
+overflow inactive
+full 0.99 first None margins -0.853116 -0.966185 -1.166365 -1.251726 -1.233654 -1.202385
+64 average gain pp 0.084261
+512 average gain pp -0.088218
+4096 average gain pp -0.109778
+100000 average gain pp -0.112732
+final window pp -0.112858
+[4, 0] alone 8 [24, 17] 37
+[4, 0] alone 100000 [250004, 249997] 499997
+[4, 0] return 8 [25, 19] 40
+[4, 0] return 100000 [250005, 249999] 500000
+[4, 0] keep 8 [22, 22] 40
+[4, 0] keep 100000 [250002, 250002] 500000
+[2, 2] alone 8 [22, 22] 40
+[2, 2] alone 100000 [250002, 250002] 500000
+[2, 2] return 8 [22, 22] 40
+[2, 2] return 100000 [250002, 250002] 500000
+[2, 2] keep 8 [22, 22] 40
+[2, 2] keep 100000 [250002, 250002] 500000

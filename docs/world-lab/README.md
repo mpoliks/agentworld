@@ -2,7 +2,19 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-**Separate model check** · [M0](M0-observation.md) stopped on a truncated response. No model economy has run in World Lab.
+**Separate model checks** · [M0](M0-observation.md) and [Inlet I1 and I2](inlet/READOUT.md) ended before play. No model economy has run in World Lab.
+
+### What changes over 100,000 turns?
+
+[Long-run findings](continuity/LONG_RUN.md) · [256 paired histories](continuity/README.md) · [Why we retired Inlet](inlet/READOUT.md) · [Research questions](NEXT.md)
+
+| Material service under full support vs private saving | Turn 64 | Turn 100,000 |
+| --- | ---: | ---: |
+| Independent harvests, free delivery | +9.521 pp | +9.375 pp |
+| Correlated harvests, free delivery | +1.804 pp | +1.758 pp |
+| Larger stores, costly delivery | +0.084 pp | −0.113 pp |
+
+Exact expected cumulative differences under imposed policies. In the last case, starting wealth moves the reversal from turn 112 to 171.
 
 [Hourly log](#hourly-log)  ·  [Research plan](PLAN.md)  ·  [A1 measurements](A1.txt)  ·  [Code](expedition.py)  ·  [Project context](../plans/handover.md)
 
@@ -22,7 +34,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 18:12 UTC**　|　M0 halted　|　Next up • Review completion length and format
+**28 Dec 2026 · 18:18 UTC**　|　C2 complete　|　Next up • Can another partner replace lost support?
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
@@ -60,6 +72,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 18:18 | C1 and C2 found a delayed reversal. Inlet retired for long-term lending. Both model checks preserved. | Test switching and repeated support. |
 | 2026-12-28 18:12 | M0 comprehension only. Two accepted responses, third truncated, fourth unasked. | Separate response format from arithmetic before a fresh screen. |
 | 2026-12-28 17:54 | A2 and D1 reproduced. No independent firm advantage identified. | Test unforeseen tasks with revisable rules. |
 | 2026-12-28 17:43 | Linked the A1 comparison and schematic replay. Verified every reconstructed history. No new study outcomes. | Test saving and default. |
