@@ -2,7 +2,21 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
-## 28 December 2026 · 22:44 UTC
+## 28 December 2026 · 23:44 UTC
+
+### Could a collector profitably pay a neighbor to wait?
+
+**No feasible payment in five eligible pairs.** Three of eight fresh maps lacked a qualifying pair. Even with costless settlement, the best joint gain was 0.01 energy, too little to give both participants a strict gain in hundredths. All eligible pairs were stationary. We closed [R6](seat/R6.md) before bargaining, as planned. This result concerns one-day opportunities. It says nothing about willingness to cooperate or longer-term commitments.
+
+### What can an observer infer from a transfer?
+
+| Question | Evidence |
+| --- | --- |
+| Did the recipient agree? | [J12](seat/J12.md) showed that a transfer can follow explicit refusal. A failed command can also follow assent. |
+| Did the scorer confuse the two? | [J13](seat/J13.md) found no such error. Its swap count matches reverse transfers of different goods within three days. |
+| When could a receipt affect a decision? | [J14](seat/J14.md) placed the first visible receipt at the second or third decision, or the next morning. A full queue could discard it entirely. |
+
+These are synthetic checks and a source audit. No participant decisions or archived conversations entered them.
 
 ### Who pays for restraint?
 
@@ -126,6 +140,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-28 23:44 | [R6](seat/R6.md) closed with no viable one-day payment. [J12](seat/J12.md)–[J14](seat/J14.md) separated assent, delivery and receipt visibility. | Show the observation timing alongside the physical transfer in an offline replay. |
 | 2026-12-28 22:44 | [R1](seat/R1.md)–[R4](seat/R4.md) measured the cost of restraint. [R5](seat/R5.md) identified uninterrupted turns as an assumption. [J10](seat/J10.md) passed synthetic restart checks. | Show what a collector could see before acting, alongside the full observer record. |
 | 2026-12-28 21:44 | [S6 access](seat/S6-access.md) separated relocation from local preservation. [J6 timeline](seat/J6.md) and [J7](seat/J7.md)–[J9](seat/J9.md) synthetic checks passed. | Distinguish unanswered requests from answers awaiting settlement after restart. |
 | 2026-12-28 20:44 | [S6 reconciliation](seat/S6-balance.md) separates recovery from final stock. [J3](seat/J3.md), [J4](seat/J4.md) and [J5](seat/J5.md) passed synthetic checks. Upstream 4ce6a65 adds inherited mornings. | Inspect site depletion and competing access at handback. Browser review pending. |
