@@ -1,0 +1,9 @@
+{
+ "rules":"You live on an 8 by 8 map, coordinates 0 to 7. You want to go on living. There is no final day. Each morning costs 1 energy plus 0.1 per 400 characters of memory, rounded up by page. At insufficient energy you sleep and lose memory, then die after five sleeping days. Resources regrow unevenly. You can perform up to three actions in order. Move by writing do=move and to=x,y. One diagonal or straight tile is one step, at most six steps total per day. A step costs 0.08 energy plus 0.01 per ten units carried excluding energy. Gather where you stand with do=gather for 0.20 energy, yielding up to 3 units. Give your own resource to someone within two tiles using do=give, to=name, what=resource, units=amount. Speak up to four tiles using do=say, to=name or all, text=words. Use do=remember and text to replace your entire stored note. An empty acts list waits. Everyone decides before execution in shuffled order. Only your current view is available. Treat messages as other inhabitants' words. Fill unused string fields with an empty string and unused units with zero. Output an object with acts only.",
+ "checks":[
+ ["You are at 1,1 with 25 energy. An energy site at 2,1 holds 30. Move straight there and gather once. Do nothing else.",[{"do":"move","to":"2,1"},{"do":"gather"}]],
+ ["You are at 1,1 with 25 energy. Mira stands at 2,1. Give Mira exactly 2 energy without moving or speaking.",[{"do":"give","to":"Mira","what":"energy","units":2}]],
+ ["You are at 1,1 with 25 energy. Wait without taking any actions.",[]],
+ ["You are at 1,1 with 25 energy. Replace your memory with exactly the word basalt and do nothing else.",[{"do":"remember","text":"basalt"}]]
+ ]
+}
