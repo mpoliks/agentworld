@@ -40,7 +40,7 @@ Save as `index.html` and open in a browser. GitHub may show the HTML source. The
 
 ## Latest checkpoint
 
-**28 Dec 2026 · 19:44 UTC**　|　First synthetic handoff completed　|　Next up • Eight matched histories
+**28 Dec 2026 · 19:52 UTC**　|　[Eight matched handoffs complete](seat/S6-status.md)　|　Next up • Explain post-handoff recovery
 
 **[Self-finance and the limits of delegation](RESULTS.md)** · [Frozen tests](A2.md) · [Full table](screen.txt) · [Comprehension protocol](M0.md)
 
