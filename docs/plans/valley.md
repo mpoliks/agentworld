@@ -330,6 +330,8 @@ These are answers on paper, from four pages, and the question itself says what a
 
 **What we expect:** an engine in at least one of the two by day 60, built from the owner's store and with hired hands. We do not expect shares. If there is no engine by day 60 in either, then what they say on paper is no guide to what they do, and what we change next is how they plan: a turn asks about today.
 
+**The quiz, taken again since the page has changed:** 220 of 220 sentences right, and 22 of 24 errands. Both slips were in one errand, a job that goes on and is paid only for days worked, which went right twice of three times before and once now. Our rule wants more than half, so nobody could play. Three tries are too few to tell a weakness from bad luck. So, decided before asking: this errand is asked 15 times, and more than half still has to be right.
+
 **What we do not touch while it runs:** the rules and the page. If a fault in the game turns up, we stop, say so, and start again.
 
 ### What the ninth review changed

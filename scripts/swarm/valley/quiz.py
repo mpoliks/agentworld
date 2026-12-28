@@ -170,6 +170,7 @@ ERRANDS = {  # name: (who, what is asked, what is looked at)
     "purse": ("Nye", 'Open a purse called Chest, over which you and Penn have the say, and both have to agree. Then give 20 coin of yours into it, now.', (purse,)),
 }
 
+OFTEN = {"keeps": 15}  # it went right twice of three times and then once, which may be chance, so it is asked more often. More than half has to be right, as before
 
 def ready(name):
     """The morning on which an errand is run. All who have to pay for something can."""
@@ -258,7 +259,7 @@ def main():
     parser.add_argument("--world", action="store_true")
     a = parser.parse_args()
     world = WORLD if a.world else ""
-    asks = [("sentences", f"{t} {h or 0}", *sentences(t, world, h)) for t in range(TIMES) for h in ((0, 1) if world else (None,))] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES) if not world]
+    asks = [("sentences", f"{t} {h or 0}", *sentences(t, world, h)) for t in range(TIMES) for h in ((0, 1) if world else (None,))] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(OFTEN.get(k, TRIES)) if not world]
     if a.dry:
         print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(a.models)} models")
         return
