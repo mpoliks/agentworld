@@ -1,0 +1,6 @@
+[4, 0] alone [24, 17] net output 37
+[4, 0] return [25, 19] net output 40
+[4, 0] keep [22, 22] net output 40
+[2, 2] alone [22, 22] net output 40
+[2, 2] return [22, 22] net output 40
+[2, 2] keep [22, 22] net output 40
