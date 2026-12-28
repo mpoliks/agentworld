@@ -61,7 +61,7 @@ dialog header{display:flex;gap:10px;align-items:center;padding:12px 16px;border-
 @media(max-height:520px) and (min-width:641px){#com{display:none}}
 </style></head><body>
 <div id="app">
-<div id="top"><h1>The valley of Corvo</h1><div id="who" class="rs" role="group" aria-label="Which model plays"></div><div id="runs" class="rs" role="group" aria-label="What a word costs"></div><div id="day" class="num" aria-live="off"></div></div>
+<div id="top"><h1>The valley of Corvo</h1><div id="who" class="rs" role="group" aria-label="Which model plays"></div><div id="runs" class="rs" role="group" aria-label="What a word costs"></div><div id="looks" class="rs" role="group" aria-label="Which look"></div><div id="day" class="num" aria-live="off"></div></div>
 <div id="sum"></div>
 <div id="stage"><canvas id="map" role="img" aria-label="The valley from the side. Homes stand on the ground, and deals that still hold hang above them, a storey higher for each promise they rest on."></canvas><div id="ban" hidden></div><div id="load">Loading the valley…</div></div>
 <div id="com"><div id="face"></div><div id="say"></div></div>
@@ -82,7 +82,7 @@ const COAT={Wren:'#6f8fd0',Moss:'#8d7bc4',Hale:'#cf8b4a',Iris:'#d6a24d',Fern:'#c
 const X0={Wren:120,Moss:290,Hale:440,Iris:552,Reed:664,Fern:776,Cora:894,Lark:1006,Nye:1118,Penn:1230,Dean:1356,Cleo:1590};
 const GR={workshop:[120,0],pit:[290,120],'lower field':[1440,0],'upper field':[1690,0]};
 const LX=1800,LY=1010,FL=[0,560,400,250,120],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const data={};let mo='',arm='',D=null,di=0,beat=0,playing=false,speed='Watch',tab='Day',sel='Cleo',pick=0,follow=true,last=0,lastKey='',script=[],files=[];
+const data={};let mo='',arm='',lk='1',D=null,di=0,beat=0,playing=false,speed='Watch',tab='Day',sel='Cleo',pick=0,follow=true,last=0,lastKey='',script=[],files=[];
 
 /* ---------- words ---------- */
 const nf=(x,k=1)=>{x=+x||0;return Math.abs(x)>=100?Math.round(x).toLocaleString('en'):(+x.toFixed(k)).toString()};
@@ -236,13 +236,15 @@ function play(v){playing=v;$('play').textContent=v?'Pause':'Play';if(v&&di==D.da
 function aim(dt){const z0=big();if(!follow)return;let x=LX/2,y=LY/2,z=base();if(z0>base()*1.12){z=z0;const t=turnNow();x=t?X0[t.who]:beat<day().dusk?LX/2:900+400*Math.sin(beat)}const hw=W/2/z,hh=H/2/z;x=hw>LX/2?LX/2:Math.max(hw,Math.min(LX-hw,x));y=hh>LY/2?LY-hh:Math.max(hh,Math.min(LY-hh,y));const k=calm?1:Math.min(1,dt*3);cam.x+=(x-cam.x)*k;cam.y+=(y-cam.y)*k;cam.z+=(z-cam.z)*k}
 function frame(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;if(D){if(playing){beat+=dt/SPEED[speed];const d=day();if(beat>=d.len){if(di<D.days.length-1)seek(di+1);else{beat=d.len;play(false)}}look()}aim(dt);draw()}requestAnimationFrame(frame)}
 function size(){const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(D){aim(9);line();if(tab=='Charts')charts()}}
-const keyOf=()=>files.find(f=>f.startsWith(mo+'-'+arm+'-'));
-async function use(m,a){mo=m;arm=a;const f=keyOf()||files[0];[mo,arm]=[f.split('-')[0],f.replace(/^[^-]+-|-\d+\.json$/g,'')];tabsUp();if(!data[f]){$('load').hidden=false;$('load').style.display='';data[f]=await(await fetch(f)).json()}const old=D?day().day:0,b=D?0:0;D=data[f];$('load').style.display='none';pick=0;seek(old?Math.min(old,D.days.length)-1:D.first-1,b)}
-function tabsUp(){const ms=[...new Set(files.map(f=>f.split('-')[0]))],as=[...new Set(files.map(f=>f.replace(/^[^-]+-|-\d+\.json$/g,'')))];
+const LOOKS={1:'First look',2:'Second look'},parts=f=>{const[,m,a,,k]=f.match(/^([^-]+)-(.+?)-(\d+)(?:-look_(\d+))?\.json$/);return{m,a,k:k||'1',f}};
+const keyOf=()=>{const p=files.map(parts),n=x=>4*(x.m==mo)+2*(x.a==arm)+(x.k==lk);return p.sort((x,y)=>n(y)-n(x)||y.k-x.k)[0]};
+async function use(m,a,k=lk){mo=m;arm=a;lk=k;const p=keyOf(),f=p.f;mo=p.m;arm=p.a;lk=p.k;tabsUp();if(!data[f]){$('load').hidden=false;$('load').style.display='';data[f]=await(await fetch(f)).json()}const old=D?day().day:0,b=D?0:0;D=data[f];$('load').style.display='none';pick=0;seek(old?Math.min(old,D.days.length)-1:D.first-1,b)}
+function tabsUp(){const all=files.map(parts),ms=[...new Set(all.map(p=>p.m))],as=[...new Set(all.map(p=>p.a))],ks=[...new Set(all.filter(p=>p.m==mo).map(p=>p.k))].sort();
+ $('looks').innerHTML=ks.length>1?ks.map(k=>`<button data-look="${k}" aria-pressed="${k==lk}">${LOOKS[k]||'Look '+k}</button>`).join(''):'';
  $('who').innerHTML=ms.map(m=>`<button data-mo="${esc(m)}" aria-pressed="${m==mo}">${esc(NAMES[m]||m)}</button>`).join('');$('runs').innerHTML=as.map(a=>`<button data-arm="${esc(a)}" aria-pressed="${a==arm}">${esc(WORDS[a]||a)}</button>`).join('');
  $('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-tab="${t}" aria-selected="${t==tab}">${t}</button>`).join('');$('speeds').innerHTML=Object.keys(SPEED).map(s=>`<button data-speed="${s}" aria-pressed="${s==speed}">${s}</button>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mo],[data-arm],[data-tab],[data-speed],[data-turn],[data-deal],[data-go]');if(!b||!D)return;const s=b.dataset;
- if(s.mo)use(s.mo,arm);if(s.arm)use(mo,s.arm);if(s.speed){speed=s.speed;tabsUp()}if(s.deal){pick=+s.deal;show('Paper')}if(s.turn){e.preventDefault();play(false);openTurn(s.turn)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mo],[data-arm],[data-look],[data-tab],[data-speed],[data-turn],[data-deal],[data-go]');if(!b||!D)return;const s=b.dataset;
+ if(s.mo)use(s.mo,arm);if(s.arm)use(mo,s.arm);if(s.look)use(mo,arm,s.look);if(s.speed){speed=s.speed;tabsUp()}if(s.deal){pick=+s.deal;show('Paper')}if(s.turn){e.preventDefault();play(false);openTurn(s.turn)}
  if(s.go){const[i,j]=s.go.split(',').map(Number);$('dlg').close();seek(i,j+.6);$('app').classList.remove('sheet')}
  if(s.tab){const same=tab==s.tab;if(same)$('app').classList.toggle('sheet');else $('app').classList.add('sheet');tab=s.tab;if(s.tab=='Paper'&&same)pick=0;lastKey='';look()}tabsUp()});
 $('play').onclick=()=>{$('app').classList.remove('sheet');play(!playing)};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('dx').onclick=()=>$('dlg').close();
@@ -256,6 +258,6 @@ cv.onpointermove=e=>{if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if
 cv.onpointerup=e=>{if(drag&&!drag[4]){const h=hit(e);h?h[4]():follow=true}drag=null};cv.ondblclick=()=>follow=true;
 cv.addEventListener('wheel',e=>{e.preventDefault();follow=false;const[x,y]=world(e),z=Math.max(base()*.9,Math.min(3,cam.z*Math.exp(-e.deltaY*.0014)));cam.x=x-(x-cam.x)*cam.z/z;cam.y=y-(y-cam.y)*cam.z/z;cam.z=z},{passive:false});
 const ro=new ResizeObserver(size);ro.observe($('stage'));
-(async()=>{try{files=await(await fetch('histories.json')).json();paint();size();const f=files.find(f=>f.startsWith('mistral5flash-cheap'))||files[0];await use(f.split('-')[0],f.replace(/^[^-]+-|-\d+\.json$/g,''));aim(9)}catch(e){$('load').textContent='The valley could not be loaded: '+e.message}requestAnimationFrame(frame)})();
+(async()=>{try{files=await(await fetch('histories.json')).json();paint();size();await use('mistral5flash','cheap','2');aim(9)}catch(e){$('load').textContent='The valley could not be loaded: '+e.message}requestAnimationFrame(frame)})();
 }
 </script></body></html>

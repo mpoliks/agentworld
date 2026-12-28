@@ -4,7 +4,9 @@ What the agents answered is played again through the game. If a single entry in 
 The page shows the ground below, the twelve households on it, and above them one storey for each layer of paper: promises, then
 promises that rest on promises, and so on.
 
-    python -m scripts.swarm.valley.view --stage look     # writes .agentworld/runs/valley/view/: index.html and a file per history
+    python -m scripts.swarm.valley.view --stage look_2   # writes .agentworld/runs/valley/view/: index.html and a file per history
+
+Histories of the first look come out as they were only with the code of commit 5385e7b. What was built from them stays in the folder.
 """
 
 import argparse
@@ -150,17 +152,15 @@ def main():
     parser.add_argument("--out", type=Path, default=live.OUT / "view")
     a = parser.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    those = []
     for m, v, n in live.histories(a.stage):
         for f in (live.OUT / a.stage / "histories" / f"{m} {v} {n}.json", live.PUBLISHED / a.stage / f"{m}_{v.replace(' ', '_')}_{n}.json.gz"):
             if f.exists():
                 x = history(json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_text()))
-                name = f"{m}-{v.replace(' ', '-')}-{n}.json"
+                name = f"{m}-{v.replace(' ', '-')}-{n}{'' if a.stage == 'look' else '-' + a.stage}.json"
                 (a.out / name).write_text(json.dumps(x, separators=(",", ":"), ensure_ascii=False))
-                those.append(name)
                 print(f"{name}: {x['went']['days']} days, {(a.out / name).stat().st_size // 1000} KB")
                 break
-    (a.out / "histories.json").write_text(json.dumps(those))
+    (a.out / "histories.json").write_text(json.dumps(sorted(f.name for f in a.out.glob("*-*.json"))))
     shutil.copy(HERE / "view_page.html", a.out / "index.html")
 
 
