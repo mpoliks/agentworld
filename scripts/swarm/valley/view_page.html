@@ -228,7 +228,7 @@ function openTurn(s){const[i,j]=s.split(',').map(Number),d=D.days[i],t=d?.turns[
 
 /* ---------- the clock ---------- */
 function show(t){tab=t;$('app').classList.add('sheet');lastKey='';look()}
-function banner(){const d=day(),a=d.day==D.first&&beat<.9,z=di==D.days.length-1&&!playing&&beat>=d.len-.05,b=$('ban');b.hidden=!(a||z);if(a)b.innerHTML='Agents take over<small>Every household is now run by '+esc(NAMES[D.model]||D.model)+'</small>';if(z)b.innerHTML=`Day ${d.day} is over<small>The last day so far</small>`}
+function banner(){const d=day(),a=d.day==D.first&&beat<.9,z=di==D.days.length-1&&!playing&&beat>=d.len-.05,b=$('ban');b.hidden=!(a||z);if(a)b.innerHTML='Agents take over<small>Every household is now run by '+esc(NAMES[D.model]||D.model)+'</small>';if(z)b.innerHTML=`Day ${d.day} is over<small>The last day of this history</small>`}
 function look(){const d=day(),key=[mo,arm,di,beat<d.dusk?Math.floor(beat):'e'+(beat>=d.dusk+.9),tab,sel,pick].join();banner();if(key==lastKey)return;const only=key.split(',').slice(0,4).join()!=lastKey.split(',').slice(0,4).join();lastKey=key;sums();if(only)comm();if(speed!='Rush'||!playing||tab!='Day'||beat>=d.dusk)side();line()}
 function seek(i,b=0){di=Math.max(0,Math.min(D.days.length-1,i));beat=b;build();lastKey='';look()}
 function step(k){const d=day();play(false);let b=Math.floor(beat+1e-6)+k;if(b<0){if(di){seek(di-1);beat=day().dusk+1;look()}return}if(b>d.dusk+(d.turns.length?0:1)){if(di<D.days.length-1)seek(di+1);return}beat=b+(b<d.dusk?.62:1);if(k<0&&b<d.dusk)beat=b+.62;look()}

@@ -138,6 +138,27 @@ A model passes with 90% of all sentences and 85% of all errands, and more than h
 
 **The first look** is one valley (207), thirty days, once with dear words and once with cheap ones, for each model that passed. We picked that valley since four people are kept on there and all promises of the last week were kept. It is for seeing whether the game can be played: whether answers can be read, how much is refused and why, whether deals come to what their makers meant, whether anybody is stuck. **It says nothing about firms or lift.** Four histories cannot.
 
+### What the first look showed
+
+Four histories of thirty days, all played to the end ([records](../../outputs/valley/look/)). They can be watched with `view.py`. One valley, one history for each model and price: **what follows is what happened, and not what causes what.**
+
+**The game can be played.** 20 of 2,636 answers could not be read. 6 to 15% of what agents tried was refused, mostly since somebody else had been faster or had nothing left.
+
+| | Brought in a day | A typical household's meal | Work for others a day, first six days | last six days | Coin for a grain, first six days | last six days |
+|---|---|---|---|---|---|---|
+| Scripts, going on from the same morning (eight ways) | 42 to 45 | 1.8 to 2.0 | | | | |
+| INTELLECT-4, dear words | 33 | 1.4 | 3.2 | 0 | 3.6 | 4 |
+| INTELLECT-4, cheap words | 37 | 1.5 | 4.0 | 0.5 | 5 | 27 |
+| Mistral 5 Flash, dear words | 40 | 2.0 | 3.2 | 3.3 | 3.6 | 5.5 |
+| Mistral 5 Flash, cheap words | 36 | 2.2 | 2.3 | 2.0 | 4.4 | 35 |
+
+The last prices for INTELLECT-4 rest on two sales each.
+
+- **All sixteen old jobs ended, four in each history.** INTELLECT-4 hired nobody to speak of after that, whatever words cost. Mistral 5 Flash hired again and again. With dear words that stayed work in firms. With cheap words more than half of it was work by the day from day 39 on.
+- **Nothing was built on top.** No paper rested on another paper in any of the four. Nobody opened a purse. There were a few loans of some days, and what rested on them was below 1% of what was brought in.
+- **Grain ran short everywhere, and that ruled the rest.** Wages in coin bought less and less food. Whoever is below zero cannot do the work that would bring grain, stays at home and gathers. So fields lay idle while people went hungry. Nobody made a second engine, and nobody tried a blend other than the one that everybody knows.
+- **Two faults of ours.** Whoever says "stay home" and later that day plans to work stays at home all the same (9 times in four histories). And whoever stayed at home is told that they "do not run the field", which is not the reason. Two of the sixteen jobs were ended by a worker who had been misled in this way. Both have to be mended before the next history.
+
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
 
 A history is twelve agents, twenty to thirty days and two looks a day: 480 to 720 answers.

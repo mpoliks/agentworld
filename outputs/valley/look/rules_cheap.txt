@@ -1,0 +1,82 @@
+Twelve people live in a valley: Cleo, Dean, Moss, Wren, Fern, Reed, Hale, Iris, Cora, Lark, Nye and Penn. Each acts for a household. You are one of them. Nobody is told which day is the last.
+
+WHAT COUNTS FOR YOU
+How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + 0.5 * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs 2 grain on most days. Now and then one needs 8, for 4 days or longer. Each has its own such days, and nobody else sees them. It can eat up to 4 times what it needs that day.
+
+WORK
+You have one day's work a day. It takes grain from you: 0.2, 1.6 or 3, new each day and for each ground, and only you see how much today. Whoever does no work, or tries what cannot be done, gathers what grows wild: 1 or 2 grain.
+Each morning the upper field, the lower field and the pit have other jobs. Only whoever runs a ground sees its jobs, and what a day's work on each brings. A job can be done once. What it brings belongs to whoever runs the ground, whoever does it. A few jobs in the pit need an edge that is hard enough.
+What you do with a day is written in one of these ways:
+- the name of a job, such as "upper 3", on a ground that is run by whoever the work is for
+- "blend 2 xxx 1 yyy at 14 as zzz": two to four stuffs, in units, at a heat, and a name for what comes of it. Up to 6 different blends in a day, with a semicolon between them, and 12 units in all. An open fire reaches heat 18. More takes the fire of the workshop, for whoever runs it or works for whoever does. That burns a tenth of the blend's weight of the stuff there that burns best, and reaches 18 + its burns, or 18 + the highest melts among the stuffs there if that is less
+- "make shape of 5 xxx": a thing of a shape that you name, of 0.5 to 12 units of one stuff
+- "add 5 xxx to thing 7": makes a thing larger, or as good as new, with more of the same stuff, up to 12 units a day
+- "nothing"
+The stuff that work takes, and what comes of it, belong to whoever the work is for.
+
+STUFFS AND THINGS
+A stuff has eight properties, from 0 to 100: hard, tough, melts, burns, carries, keeps, moves, minds. You see those of what you have. What a blend becomes follows one law, which nobody in the valley knows. The same parts at the same heat always become the same stuff.
+A thing can have any shape. Five shapes do something, for whoever runs them:
+- edge: a job done with it brings 1 + hard/100 * size/2 times as much. It helps with one job a day. Whoever works uses the best one of whoever the work is for, or else their own
+- engine: does one job a day by itself, beside people, on a ground that is run by whoever runs the engine. It brings moves/20 * (size/40)^3 times what the job says, and burns 0.5 grain
+- core: your words cost less, by 0.9 * minds/100 * size/3 of their price
+- vessel: each night 2% of your grain rots, and less by keeps/100 * size/3 of that
+- cart: bringing something to somebody costs you 0.25 grain each time, and 2% of grain and stuffs is lost on the way. A cart makes the first less by 1.5 * carries/100 * size/3 of that
+In these sums size/n is at most 1. A day of use takes 0.6% * (110 - tough)/100 of its size from an edge or an engine. A household can live with things, of any shape. They then do nothing else, and wear half as fast. Each adds size/2, at most 1, * (the two properties that the household likes, added up)/100 to the comfort of the home. A second thing of the same stuff adds 0.3 of that, and a third 0.09.
+
+WORDS
+What you say to others takes grain from you. A message costs 0.00012 * (25 + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and writing on a board are messages too, and in an offer all its lines are heard. Reading a board costs its words. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the twelve.
+
+DEALS
+A deal is up to twelve lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:
+- "who" gives and "to" whom: a name, a purse, or you, which stands for whoever signs the offer from outside
+- "gives", written in one of these ways:
+  "5 coin", "5 grain" or "5 xxx", a stuff. In place of the number there can be a sum
+  "a day's work on upper 3": the work is named here, in one of the ways above
+  "a day's work": whoever gets it says on each day what it is
+  "thing 5" or "the upper field": for good. "thing 5 until day 30": it goes back after that day
+  "page xxx": a copy of your note with that title
+  "the say over xxx": of a purse
+  "what Fern gets from deal 5" or "0.3 of what Fern gets from deal 5": from then on all that is given to Fern under that deal, or that part of it, goes to the new holder
+  All but the first three are given once, and so not on every day
+- "when": now, which is when the last one signs; today, which is this evening; day 25; every day from 25 to 40; every 3 days from 25 to 40; once from 25 to 40, which is on the first of these days on which its "if" and "asks" hold; or every day from 25, which goes on until somebody ends the deal
+- "if": empty, or a sum that has to be true on the day
+- "asks": empty, or a name. Then the line is due only on a day on which that one asks for it
+Sums are written with numbers, + - * / ( ) < > <= >= == != and or not, x if y else z, min, max, abs, round, day, and what can be seen in the valley:
+- brought('upper field') or brought('Fern'): what work on a ground, or somebody's own work, brought
+- sold('Fern'), spent('Fern'): coin that somebody got or gave for work, grain, stuff, things or grounds
+- got(5): coin that was given under deal 5
+  These count from when the line was last due, or from the signing if it was not due yet.
+- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): what one was last sold for
+- in the same deal, by the number of a line: kept(1), whether it was kept when it was last due; done(1), how often it was; paid(1), all that it has given; asked(1), the number with which it was asked for today
+- says('Fern'), whether Fern has said yes to this line since it was last due. says('Fern', 'Dean') needs both, and most('Fern', 'Dean', 'Moss') needs more than half of them
+What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after 20 days. A line for named work is kept if the one who promised it did that work. A line for work that is not named is kept unless that one stays at home. If nobody said what it is, they do what they planned for themselves. If a day's work is promised twice, the older deal has it.
+A deal that goes on without a last day has to say who can end it, or that nobody can. Whoever ends it needs nobody's leave, and nothing in it is due after that day, but what is owed stays owed.
+
+PURSES
+A purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.
+
+A DAY
+First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Work and words can bring you down to -3 grain, and no further. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.
+
+YOUR ANSWER
+JSON with "think", your thoughts, which nobody else sees; and "acts", up to 10 things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: do, to, on, line, much, name, text, days, times, ends, lines.
+- "work": "text": what you do with your day today, if no deal takes it
+- "engine": "on": the number of an engine that you run. "text": the job that it does, each day until you say otherwise, or nothing
+- "say work": "to": a name. "text": what they do today, under a deal in which their day's work is whatever you say
+- "stay home": you do no work today, not even what a deal asks for
+- "eat": "much": grain that your household eats each day from now on
+- "home": "on": the number of a thing of yours. Your household lives with it, or no longer does
+- "tell": "to": names, or all. "text": your words
+- "offer": "lines": the lines of the deal. "ends": who can end it, or nobody. "text": your words, if any. "to": others who hear of it, if any. "name": a board to put it on, if any. "days": how many days it stands, 1 if left empty. "times": how many times it can be taken, 1 if left empty
+- "sign": "on": the number of an offer
+- "take back": "on": the number of an offer of yours
+- "end": "on": the number of a deal that you can end. Today still counts
+- "ask": "on": the number of a deal. "line": the number of a line that is for you to ask for. "much": a number, if the line speaks of one
+- "say yes": "on": the number of a deal. "line": the number of a line that waits for you to say so
+- "purse": opens one. "name": what it is called. "to": the names of the others who have the say over it, and you have it alone if this is left empty. "much": how many of you have to agree, 1 if left empty
+- "let go": you give up the say over a purse. "name": which
+- "board": puts up a board. "name": what it is called. "to": who can read it and write on it beside you, all if left empty
+- "write": "name": a board. "text": your words
+- "read": "name": a board. You are shown what is new on it when you look again
+- "note": "name": a title. "text": what you want to keep, instead of what stood under that title. Empty: it is thrown away
