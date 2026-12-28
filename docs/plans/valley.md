@@ -173,6 +173,8 @@ This is one round of mending more than the two that we had allowed ourselves. **
 
 **The second look** is the same morning (valley 207), thirty days, dear and cheap words, with Mistral 5 Flash only, which has to pass the quiz on the new page first. The first four histories can be played again only with the code as it was then (commit 5385e7b).
 
+**Before it began:** Mistral 5 Flash passed the quiz on the new page ([answers](../../outputs/valley/quiz.json)), with 89 of 90 sentences and 24 of 24 errands. The free check on the 32 valleys of the last time holds on nine marks of nine ([result](../../outputs/valley/check_after_mending.txt)). These are the same valleys, so it shows that the mending upset nothing, and is no new evidence. The price of a word changes output by just under 5% where it was 5.2% before, so that mark is as close as it was.
+
 **What we look for, written down before any answer:** nobody is told a wrong reason; nobody who wants to work is refused for want of grain; how often somebody with less than 2 grain in the evening works all the same, against 22 of 77 with dear words and 42 of 151 with cheap words in the first look. **What we expect:** grain stays short and coin keeps losing worth against it, since the rule was seldom what stopped people. As before, two histories show whether the game can be played, and **nothing about firms or lift.**
 
 **No more polishing than this:** two rounds of mending between the quiz and the first histories. If it still does not hold then, we say what does not work and choose again. The small game took six pilots.
