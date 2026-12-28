@@ -26,6 +26,7 @@ PULL, FUEL = 20.0, 0.5  # an engine of full size that moves so much does a whole
 LUMP = 3  # half an engine is no half of one: it does an eighth. So the first ones cost more than one household has
 FIT = {"edge": 2.0, "engine": 40.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # units for a thing that does all that its stuff can do
 WEAR = 0.006  # of a thing of toughness 10, that a day of use takes away
+VAST, GAIN = 160.0, 1.25  # where engines can be larger than full size: how large, and by what power of its size one then does more. One of 160 does as much as 5.7 of 40, and takes what 4 of them take
 SMALL = 0.15  # a thing worn down to this is gone
 KNOWN = (43.0, 47.0)  # how well what people have long made engines of moves: good enough, and by far not the best that there is
 
@@ -180,7 +181,9 @@ class Earth:
 
     def good(self, t):
         """How well a thing does its work, about 0 to 1 or more."""
-        return self.has(t.stuff, SHAPES[t.shape]) / 100 * min(1.0, t.size / FIT[t.shape]) ** (LUMP if t.shape == "engine" else 1) if t.shape in SHAPES else 0.0
+        if t.shape == "engine" and self.vast and t.size > FIT["engine"]:
+            return self.has(t.stuff, "moves") / 100 * (min(VAST, t.size) / FIT["engine"]) ** GAIN
+        return self.has(t.stuff, SHAPES[t.shape]) / 100 * min(1.0, t.size / FIT[t.shape]) ** (self.lump if t.shape == "engine" else 1) if t.shape in SHAPES else 0.0
 
     def best(self, who, shape, free=None):
         some = [t for t in self.things.values() if t.run == who and t.shape == shape and (free is None or t.n not in free) and t.n not in self.homes]

@@ -8,33 +8,49 @@ import argparse
 
 from scripts.swarm.valley import lines as L
 from scripts.swarm.valley.game import CHEAP, DEAR, Valley
-from scripts.swarm.valley.players import Script, Style
+from scripts.swarm.valley.ground import LUMP
+from scripts.swarm.valley.players import Script, Style, Town
 
 BEFORE = 20
 LEAST = 10.0  # grain that everybody has at least on the first morning. The scripts left somebody with next to nothing in 29 of 32 valleys, and whoever has nothing cannot pay for a word
 VERSIONS = {"dear": (DEAR, False), "cheap": (CHEAP, False), "cheap and flat": (CHEAP, True)}
+WAYS = {"word": ("dear", "cheap"), "need": ("lean", "plenty"), "start": ("big", "small"), "promises": ("kept", "loose"), "past": ("old", "bare"), "people": ("x1", "x2", "x4", "x8"), "looks": ("daily", "waits"), "projects": ("plain", "vast")}  # what can differ; the first of each is how it was
 PEOPLE = Style("keep", "pool", most=1)  # one farm has got as far as an engine, and it is not paid off
 
 
 def papers(s):
     """What people had agreed on before we look: Dean's field is Cora's, Lark has a part in what
     Cleo sells, and three keep coin with Nye."""
-    s.pact("Dean", [("Dean", "the lower field", "Cora"), ("Cora", "9 coin", "Dean")], "Cora")
-    s.pact("Dean", [("Cora", "the lower field until day 200", "Dean"), ("Dean", "5 coin", "Cora", "every day from 1 to 200")], "Cora")
-    s.pact("Lark", [("Lark", "60 coin", "Cleo"), ("Cleo", "0.15*sold('Cleo') coin", "Lark", "every 5 days from 5")], "Cleo", ends=("Lark",))
-    for n, q in (("Cora", 60), ("Penn", 30), ("Hale", 8)):
-        rows = [{"who": n, "gives": f"{q} coin", "to": "Nye"}, {"who": "Nye", "gives": "min(asked(2), paid(1) - paid(2)) coin", "to": n, "when": "every day from 2 to 200", "asks": n}, {"who": "Nye", "gives": "0.02*(paid(1) - paid(2)) coin", "to": n, "when": "every 10 days from 10 to 200"}]
-        s.g.sign("Nye", s.g.offer(n, rows).n)
+    (cleo, dean), (cora, lark), nye = s.farms, s.savers, s.bank
+    lower = s.houses[dean]
+    s.pact(dean, [(dean, f"the {lower}", cora), (cora, "9 coin", dean)], cora)
+    s.pact(dean, [(cora, f"the {lower} until day 200", dean), (dean, "5 coin", cora, "every day from 1 to 200")], cora)
+    s.pact(lark, [(lark, "60 coin", cleo), (cleo, f"0.15*sold('{cleo}') coin", lark, "every 5 days from 5")], cleo, ends=(lark,))
+    for n, q in ((cora, 60), (s.trader, 30), (s.hands[2], 8)):
+        rows = [{"who": n, "gives": f"{q} coin", "to": nye}, {"who": nye, "gives": "min(asked(2), paid(1) - paid(2)) coin", "to": n, "when": "every day from 2 to 200", "asks": n}, {"who": nye, "gives": "0.02*(paid(1) - paid(2)) coin", "to": n, "when": "every 10 days from 10 to 200"}]
+        s.g.sign(nye, s.g.offer(n, rows).n)
+
+
+def terms(version):
+    """What a world is like, from words such as "cheap plenty small". What is not said is as it was: lean, big, kept, old."""
+    if version in VERSIONS:
+        return dict(zip(("word", "flat"), VERSIONS[version], strict=True))
+    said = version.split()
+    if not said or said[0] not in WAYS["word"] or len(set(said)) != len(said) or any(sum(x in said for x in some) > 1 for some in WAYS.values()) or set(said) - {x for two in WAYS.values() for x in two}:
+        raise ValueError(version)
+    return {"word": VERSIONS[said[0]][0], "need": 0.5 if "plenty" in said else 1.0, "lump": 1 if "small" in said else LUMP, "loose": "loose" in said, "bare": "bare" in said, "patient": "waits" in said, "vast": "vast" in said}
 
 
 def morning(seed, version="dear"):
     """The scripts are given back too, so that some can go on as people did."""
-    s = Script(Valley(seed, DEAR), PEOPLE)
-    s.taught = s.g.lore
-    papers(s)
+    many = next((int(x[1:]) for x in version.split() if x in WAYS["people"]), 1)
+    s = Town(Valley(seed, DEAR, False, many), PEOPLE) if many > 1 else Script(Valley(seed, DEAR), PEOPLE)
+    for one in s.all if many > 1 else [s]:
+        one.taught = s.g.lore
+        papers(one)
     for _ in range(BEFORE):
         s.day()
-    s.g.turn(*VERSIONS[version], LEAST)
+    s.g.turn(least=LEAST, **terms(version))
     return s
 
 

@@ -1,0 +1,1109 @@
+{
+ "valleys": 16,
+ "worlds": {
+  "dear lean big, 30 days": {
+   "alone": {
+    "brought": 37.94,
+    "life": 1.77,
+    "worst": 0.64,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    1.502,
+    6.1
+   ],
+   "credit": {
+    "brought": [
+     5.319,
+     3.8
+    ],
+    "life": [
+     0.064,
+     0.9
+    ],
+    "worst": [
+     0.014,
+     0.2
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.843,
+     0.6
+    ],
+    "life": [
+     0.033,
+     0.8
+    ],
+    "worst": [
+     -0.009,
+     -0.1
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.06,
+     -1.1
+    ],
+    "life": [
+     0.004,
+     1.0
+    ],
+    "worst": [
+     -0.001,
+     -0.9
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.923,
+     -2.9
+    ],
+    "life": [
+     -0.051,
+     -1.8
+    ],
+    "worst": [
+     -0.116,
+     -1.9
+    ]
+   },
+   "lenders": 3.6
+  },
+  "dear lean big, 100 days": {
+   "alone": {
+    "brought": 46.87,
+    "life": 1.93,
+    "worst": 0.82,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    1.699,
+    3.0
+   ],
+   "credit": {
+    "brought": [
+     4.08,
+     1.8
+    ],
+    "life": [
+     0.041,
+     0.4
+    ],
+    "worst": [
+     -0.235,
+     -2.5
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -2.405,
+     -2.0
+    ],
+    "life": [
+     -0.168,
+     -4.2
+    ],
+    "worst": [
+     -0.039,
+     -0.5
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.675,
+     -1.3
+    ],
+    "life": [
+     -0.032,
+     -1.2
+    ],
+    "worst": [
+     0.032,
+     1.3
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -1.072,
+     -2.0
+    ],
+    "life": [
+     -0.048,
+     -1.3
+    ],
+    "worst": [
+     -0.134,
+     -1.5
+    ]
+   },
+   "lenders": 4.6
+  },
+  "dear lean small, 30 days": {
+   "alone": {
+    "brought": 45.02,
+    "life": 1.94,
+    "worst": 0.75,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    1.586,
+    5.9
+   ],
+   "credit": {
+    "brought": [
+     2.224,
+     1.6
+    ],
+    "life": [
+     -0.043,
+     -1.1
+    ],
+    "worst": [
+     -0.097,
+     -1.2
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.612,
+     -1.1
+    ],
+    "life": [
+     -0.01,
+     -0.3
+    ],
+    "worst": [
+     -0.023,
+     -0.4
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.032,
+     -0.8
+    ],
+    "life": [
+     -0.002,
+     -0.4
+    ],
+    "worst": [
+     -0.0,
+     -0.8
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.759,
+     -2.1
+    ],
+    "life": [
+     -0.035,
+     -1.2
+    ],
+    "worst": [
+     -0.021,
+     -0.3
+    ]
+   },
+   "lenders": 3.1
+  },
+  "dear lean small, 100 days": {
+   "alone": {
+    "brought": 57.0,
+    "life": 2.15,
+    "worst": 0.96,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    1.362,
+    2.8
+   ],
+   "credit": {
+    "brought": [
+     1.374,
+     0.8
+    ],
+    "life": [
+     -0.035,
+     -0.5
+    ],
+    "worst": [
+     -0.25,
+     -2.0
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.475,
+     -0.5
+    ],
+    "life": [
+     -0.182,
+     -3.2
+    ],
+    "worst": [
+     -0.203,
+     -2.4
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.489,
+     -0.8
+    ],
+    "life": [
+     -0.057,
+     -1.4
+    ],
+    "worst": [
+     -0.066,
+     -1.1
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.44,
+     -1.3
+    ],
+    "life": [
+     -0.006,
+     -0.1
+    ],
+    "worst": [
+     -0.122,
+     -1.3
+    ]
+   },
+   "lenders": 4.2
+  },
+  "dear plenty big, 30 days": {
+   "alone": {
+    "brought": 37.64,
+    "life": 2.88,
+    "worst": 1.32,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    1.289,
+    3.7
+   ],
+   "credit": {
+    "brought": [
+     7.508,
+     6.3
+    ],
+    "life": [
+     0.08,
+     1.6
+    ],
+    "worst": [
+     -0.079,
+     -0.6
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.243,
+     0.8
+    ],
+    "life": [
+     -0.011,
+     -0.6
+    ],
+    "worst": [
+     0.038,
+     0.7
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.001,
+     -1.0
+    ],
+    "life": [
+     0.001,
+     1.0
+    ],
+    "worst": [
+     -0.0,
+     -1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.769,
+     -1.9
+    ],
+    "life": [
+     0.019,
+     0.7
+    ],
+    "worst": [
+     0.028,
+     0.7
+    ]
+   },
+   "lenders": 3.6
+  },
+  "dear plenty big, 100 days": {
+   "alone": {
+    "brought": 46.18,
+    "life": 3.24,
+    "worst": 1.4,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    1.392,
+    2.8
+   ],
+   "credit": {
+    "brought": [
+     3.281,
+     1.7
+    ],
+    "life": [
+     0.039,
+     0.3
+    ],
+    "worst": [
+     -0.546,
+     -3.5
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     1.874,
+     1.6
+    ],
+    "life": [
+     -0.155,
+     -2.9
+    ],
+    "worst": [
+     0.062,
+     1.0
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.004,
+     0.9
+    ],
+    "life": [
+     0.001,
+     1.4
+    ],
+    "worst": [
+     -0.001,
+     -1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -1.234,
+     -1.3
+    ],
+    "life": [
+     0.035,
+     0.6
+    ],
+    "worst": [
+     0.09,
+     0.8
+    ]
+   },
+   "lenders": 4.2
+  },
+  "dear plenty small, 30 days": {
+   "alone": {
+    "brought": 44.52,
+    "life": 3.07,
+    "worst": 1.42,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    1.381,
+    3.7
+   ],
+   "credit": {
+    "brought": [
+     3.95,
+     2.6
+    ],
+    "life": [
+     -0.077,
+     -1.4
+    ],
+    "worst": [
+     -0.174,
+     -1.2
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.102,
+     0.4
+    ],
+    "life": [
+     -0.004,
+     -0.2
+    ],
+    "worst": [
+     0.004,
+     0.1
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.009,
+     -1.1
+    ],
+    "life": [
+     -0.001,
+     -0.6
+    ],
+    "worst": [
+     -0.005,
+     -1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -1.201,
+     -2.7
+    ],
+    "life": [
+     -0.003,
+     -0.1
+    ],
+    "worst": [
+     0.052,
+     0.5
+    ]
+   },
+   "lenders": 3.4
+  },
+  "dear plenty small, 100 days": {
+   "alone": {
+    "brought": 55.32,
+    "life": 3.42,
+    "worst": 1.31,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    1.48,
+    2.8
+   ],
+   "credit": {
+    "brought": [
+     6.402,
+     2.7
+    ],
+    "life": [
+     0.077,
+     0.6
+    ],
+    "worst": [
+     -0.136,
+     -0.7
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.191,
+     -0.2
+    ],
+    "life": [
+     -0.238,
+     -4.0
+    ],
+    "worst": [
+     -0.294,
+     -3.0
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.051,
+     1.1
+    ],
+    "life": [
+     0.003,
+     1.4
+    ],
+    "worst": [
+     0.004,
+     1.3
+    ]
+   },
+   "a common store": {
+    "brought": [
+     0.014,
+     0.0
+    ],
+    "life": [
+     0.036,
+     0.8
+    ],
+    "worst": [
+     0.021,
+     0.2
+    ]
+   },
+   "lenders": 4.2
+  },
+  "cheap lean big, 30 days": {
+   "alone": {
+    "brought": 38.36,
+    "life": 1.74,
+    "worst": 0.63,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    -1.605,
+    -4.0
+   ],
+   "credit": {
+    "brought": [
+     7.149,
+     6.8
+    ],
+    "life": [
+     0.098,
+     2.6
+    ],
+    "worst": [
+     0.074,
+     1.0
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.097,
+     0.2
+    ],
+    "life": [
+     0.02,
+     1.0
+    ],
+    "worst": [
+     0.03,
+     0.9
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.047,
+     0.9
+    ],
+    "life": [
+     -0.006,
+     -1.0
+    ],
+    "worst": [
+     0.0,
+     1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.483,
+     -1.5
+    ],
+    "life": [
+     -0.034,
+     -1.1
+    ],
+    "worst": [
+     -0.113,
+     -1.4
+    ]
+   },
+   "lenders": 3.5
+  },
+  "cheap lean big, 100 days": {
+   "alone": {
+    "brought": 47.28,
+    "life": 1.86,
+    "worst": 0.76,
+    "engines": 2.94
+   },
+   "a firm, to the farm": [
+    -2.613,
+    -6.3
+   ],
+   "credit": {
+    "brought": [
+     6.118,
+     2.1
+    ],
+    "life": [
+     0.094,
+     0.9
+    ],
+    "worst": [
+     -0.11,
+     -1.1
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.333,
+     0.3
+    ],
+    "life": [
+     -0.129,
+     -2.9
+    ],
+    "worst": [
+     -0.189,
+     -2.6
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.102,
+     -0.8
+    ],
+    "life": [
+     -0.006,
+     -0.5
+    ],
+    "worst": [
+     0.036,
+     1.3
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.967,
+     -1.7
+    ],
+    "life": [
+     -0.056,
+     -1.7
+    ],
+    "worst": [
+     -0.11,
+     -1.8
+    ]
+   },
+   "lenders": 4.9
+  },
+  "cheap lean small, 30 days": {
+   "alone": {
+    "brought": 46.22,
+    "life": 1.9,
+    "worst": 0.81,
+    "engines": 3
+   },
+   "a firm, to the farm": [
+    -1.228,
+    -3.3
+   ],
+   "credit": {
+    "brought": [
+     3.148,
+     3.1
+    ],
+    "life": [
+     -0.016,
+     -0.6
+    ],
+    "worst": [
+     -0.146,
+     -1.6
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.439,
+     -2.7
+    ],
+    "life": [
+     0.007,
+     0.4
+    ],
+    "worst": [
+     0.106,
+     1.9
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.067,
+     -1.3
+    ],
+    "life": [
+     -0.008,
+     -1.4
+    ],
+    "worst": [
+     -0.007,
+     -1.3
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.926,
+     -2.1
+    ],
+    "life": [
+     -0.056,
+     -2.3
+    ],
+    "worst": [
+     -0.161,
+     -2.1
+    ]
+   },
+   "lenders": 3.5
+  },
+  "cheap lean small, 100 days": {
+   "alone": {
+    "brought": 57.49,
+    "life": 2.02,
+    "worst": 0.83,
+    "engines": 3
+   },
+   "a firm, to the farm": [
+    -2.52,
+    -4.5
+   ],
+   "credit": {
+    "brought": [
+     6.742,
+     3.6
+    ],
+    "life": [
+     0.09,
+     1.2
+    ],
+    "worst": [
+     -0.177,
+     -1.9
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.471,
+     -0.6
+    ],
+    "life": [
+     -0.19,
+     -5.5
+    ],
+    "worst": [
+     -0.231,
+     -3.5
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.08,
+     0.5
+    ],
+    "life": [
+     -0.013,
+     -1.1
+    ],
+    "worst": [
+     -0.019,
+     -1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     0.429,
+     0.5
+    ],
+    "life": [
+     -0.008,
+     -0.1
+    ],
+    "worst": [
+     -0.105,
+     -1.1
+    ]
+   },
+   "lenders": 4.7
+  },
+  "cheap plenty big, 30 days": {
+   "alone": {
+    "brought": 37.59,
+    "life": 2.76,
+    "worst": 1.19,
+    "engines": 3
+   },
+   "a firm, to the farm": [
+    -2.09,
+    -4.2
+   ],
+   "credit": {
+    "brought": [
+     9.106,
+     8.8
+    ],
+    "life": [
+     0.164,
+     2.9
+    ],
+    "worst": [
+     0.279,
+     2.0
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.195,
+     -2.0
+    ],
+    "life": [
+     -0.002,
+     -0.2
+    ],
+    "worst": [
+     0.017,
+     1.2
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.003,
+     0.6
+    ],
+    "life": [
+     0.003,
+     1.0
+    ],
+    "worst": [
+     -0.0,
+     -0.8
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.403,
+     -2.2
+    ],
+    "life": [
+     0.026,
+     1.2
+    ],
+    "worst": [
+     0.132,
+     2.4
+    ]
+   },
+   "lenders": 3.6
+  },
+  "cheap plenty big, 100 days": {
+   "alone": {
+    "brought": 46.83,
+    "life": 3.11,
+    "worst": 1.35,
+    "engines": 3
+   },
+   "a firm, to the farm": [
+    -2.996,
+    -5.3
+   ],
+   "credit": {
+    "brought": [
+     8.006,
+     3.5
+    ],
+    "life": [
+     0.245,
+     2.0
+    ],
+    "worst": [
+     -0.262,
+     -1.3
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.546,
+     -0.7
+    ],
+    "life": [
+     -0.247,
+     -7.5
+    ],
+    "worst": [
+     -0.24,
+     -2.6
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     0.003,
+     0.7
+    ],
+    "life": [
+     0.001,
+     0.8
+    ],
+    "worst": [
+     0.005,
+     1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.651,
+     -1.0
+    ],
+    "life": [
+     0.031,
+     1.1
+    ],
+    "worst": [
+     0.009,
+     0.1
+    ]
+   },
+   "lenders": 4.1
+  },
+  "cheap plenty small, 30 days": {
+   "alone": {
+    "brought": 44.43,
+    "life": 2.93,
+    "worst": 1.46,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    -1.534,
+    -3.9
+   ],
+   "credit": {
+    "brought": [
+     5.361,
+     4.1
+    ],
+    "life": [
+     0.012,
+     0.4
+    ],
+    "worst": [
+     -0.007,
+     -0.1
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     -0.274,
+     -4.0
+    ],
+    "life": [
+     -0.005,
+     -0.6
+    ],
+    "worst": [
+     0.01,
+     0.7
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.199,
+     -1.0
+    ],
+    "life": [
+     -0.002,
+     -0.4
+    ],
+    "worst": [
+     -0.0,
+     -0.2
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.423,
+     -1.0
+    ],
+    "life": [
+     0.036,
+     1.7
+    ],
+    "worst": [
+     0.085,
+     1.1
+    ]
+   },
+   "lenders": 3.4
+  },
+  "cheap plenty small, 100 days": {
+   "alone": {
+    "brought": 56.44,
+    "life": 3.24,
+    "worst": 1.41,
+    "engines": 3.06
+   },
+   "a firm, to the farm": [
+    -1.903,
+    -5.3
+   ],
+   "credit": {
+    "brought": [
+     7.478,
+     3.4
+    ],
+    "life": [
+     0.224,
+     2.0
+    ],
+    "worst": [
+     -0.215,
+     -1.2
+    ]
+   },
+   "a go-between": {
+    "brought": [
+     0.661,
+     0.6
+    ],
+    "life": [
+     -0.206,
+     -3.6
+    ],
+    "worst": [
+     -0.293,
+     -2.4
+    ]
+   },
+   "claims sold on": {
+    "brought": [
+     -0.248,
+     -1.0
+    ],
+    "life": [
+     -0.001,
+     -0.5
+    ],
+    "worst": [
+     0.0,
+     1.0
+    ]
+   },
+   "a common store": {
+    "brought": [
+     -0.389,
+     -1.0
+    ],
+    "life": [
+     0.062,
+     1.8
+    ],
+    "worst": [
+     -0.027,
+     -0.2
+    ]
+   },
+   "lenders": 4.1
+  }
+ }
+}

@@ -2,12 +2,11 @@
 
 from dataclasses import dataclass, field
 
-from scripts.swarm.valley.game import EFFORT, HEAD, NEED, WILD, Valley
+from scripts.swarm.valley.game import EFFORT, HAMLETS, HEAD, NEED, WILD, Valley
 from scripts.swarm.valley.ground import BLENDS, FIT, FUEL, MAKES, OPEN_FIRE, PULL
 from scripts.swarm.valley.lines import Refused
 
-HOUSES = {"Cleo": "upper field", "Dean": "lower field", "Moss": "pit"}
-FARMS, SMITH, HANDS = ("Cleo", "Dean"), "Wren", ("Fern", "Reed", "Hale", "Iris")
+FARMS = ("Cleo", "Dean")  # of the first hamlet
 SIZE, EACH, LOW = FIT["engine"], 3, 40.0  # engines on a farm, at most; and how well a stuff must move to be worth an engine
 SPARE = 45  # coin that nobody lends
 STUFF = 1.0  # grain for a unit of what the pit brings
@@ -24,6 +23,7 @@ class Style:
     trick: str = ""  # ring, swap, idle: paper that rests on nothing
     odd: tuple = ()  # a house that hires in another way than the rest: ("Cleo", "job")
     most: int = 6  # engines in the valley
+    cover: bool = False  # everybody gives a little grain every day to one who keeps a store, and gets some back on a hard day
 
 
 @dataclass
@@ -31,12 +31,21 @@ class Script:
     g: Valley
     style: Style
     p: float = 3.0  # coin for a grain
-    kept: dict = field(default_factory=lambda: {h: {} for h in HOUSES})  # house: {worker: deal}
+    hamlet: int = 0
+    kept: dict = field(default_factory=dict)  # house: {worker: deal}
     orders: dict = field(default_factory=dict)  # farm: the engine that is being made for it
     best: str = ""
     tricks: set = field(default_factory=set)  # the deals that rest on nothing
     loans: list = field(default_factory=list)
     taught: str = ""  # a blend that people knew before the first day
+    covers: dict = field(default_factory=dict)  # who: the deal that looks after them on a hard day
+
+    def __post_init__(self):
+        who, rows = HAMLETS[self.hamlet]
+        n = list(who)
+        self.people, self.farms, self.digger, self.smith_, self.hands, self.savers, self.bank, self.trader = n, tuple(n[:2]), n[2], n[3], tuple(n[4:8]), tuple(n[8:10]), n[10], n[11]
+        self.houses, self.pit = {x[3]: x[0] for x in rows[:3]}, rows[2][0]
+        self.kept = {h: {} for h in self.houses}
 
     def pact(self, by, rows, *others, **how):
         """An offer that the others sign. None if anybody cannot."""
@@ -65,30 +74,35 @@ class Script:
     # --- a day
 
     def day(self):
+        self.act()
+        self.g.night()
+
+    def act(self):
         g = self.g
         self.unpaid = {e["to"] for e in g.log[-300:] if e["kind"] == "broken" and e["day"] == g.day - 1}  # they leave
         self.busy = {w for h in self.kept.values() for w in h} | {o["by"] for o in self.orders.values()}
-        self.free = [n for n in HANDS if n not in self.busy]
+        self.free = [n for n in self.hands if n not in self.busy]
         self.market()
         self.invest()
-        if not self.orders and self.grain(SMITH) < 8 and g.day > 1:  # Wren takes work like others now and then
-            self.free.append(SMITH)
+        if not self.orders and self.grain(self.smith_) < 8 and g.day > 1:  # Wren takes work like others now and then
+            self.free.append(self.smith_)
         if not self.wanted():  # nobody asks for what the pit brings, so Moss looks for other work
-            self.free.append("Moss")
+            self.free.append(self.digger)
         self.posted = []
-        for house in HOUSES:
+        for house in self.houses:
             if house not in self.free:
                 self.run(house)
         self.hiring()
         self.smith()
         if self.style.lend == "sell":
             self.sell()
+        if self.style.cover:
+            self.cover()
         had = set(g.deals)
         getattr(self, self.style.trick or "nothing")()
         self.tricks |= set(g.deals) - had
-        for n in g.seats:
+        for n in self.people:
             g.set(n, table=min(4.0, max(0.75, self.grain(n) / 10)) * g.needs(n))
-        g.night()
 
     def nothing(self):
         pass
@@ -96,13 +110,13 @@ class Script:
     def market(self):
         """Whoever is short of grain buys from whoever has most, and the price follows what is there."""
         g = self.g
-        for n in sorted(g.seats, key=self.grain):
-            seller, want = max(g.seats, key=self.grain), min(30.0, 8 + max(0.0, self.coin(n) / self.p - 60) / 6 + (4 if n in self.busy or n in HOUSES else 0)) * (2 if g.needs(n) > NEED else 1)
+        for n in sorted(self.people, key=self.grain):
+            seller, want = max(g.seats, key=self.grain), min(30.0, 8 + max(0.0, self.coin(n) / self.p - 60) / 6 + (4 if n in self.busy or n in self.houses else 0)) * (2 if g.needs(n) > NEED * g.needing else 1)
             if self.grain(n) < want / 2 and seller != n and self.grain(seller) > 12:
                 q = round(min(want - self.grain(n), self.coin(n) / self.p, self.grain(seller) - 8), 1)
                 if q >= 2:
                     self.pact(n, [(n, f"{q * self.p:.2f} coin", seller), (seller, f"{q} grain", n)], seller)
-        for n in FARMS:  # and a farm that is out of coin sells what it can spare
+        for n in self.farms:  # and a farm that is out of coin sells what it can spare
             buyer, q = max(g.seats, key=self.coin), round(min(10.0, self.grain(n) - 14), 1)
             if self.coin(n) < 25 and q >= 2 and buyer != n and self.coin(buyer) > q * self.p * 0.9:
                 self.pact(n, [(n, f"{q} grain", buyer), (buyer, f"{q * self.p * 0.9:.2f} coin", n)], buyer)
@@ -128,16 +142,16 @@ class Script:
         g = self.g
         if not self.best:
             return []
-        return [s for s in {*self.parts(self.best)[0], max(g.raw[:4], key=lambda s: g.has(s, "burns"))} if g.stock("Moss", s) < 20]
+        return [s for s in {*self.parts(self.best)[0], max(g.raw[:4], key=lambda s: g.has(s, "burns"))} if g.stock(self.digger, s) < 20]
 
     def worth(self, ground):
         """Of a unit, in grain."""
-        return STUFF if ground == "pit" else 1.0
+        return STUFF if ground == self.pit else 1.0
 
     def run(self, house):
-        g, ground = self.g, HOUSES[house]
+        g, ground = self.g, self.houses[house]
         jobs = sorted((j for j in g.jobs(ground) if not j.hard), key=lambda j: -j.units)
-        if ground == "pit":
+        if ground == self.pit:
             jobs = [j for j in jobs if j.what in self.wanted()]
         for t in sorted((t for t in g.things.values() if t.run == house and t.shape == "engine"), key=lambda t: -g.good(t)):
             power = g.good(t) * 100 / PULL
@@ -156,11 +170,11 @@ class Script:
         for w, n in list(team.items()):
             if not g.deals[n].alive(g.day) or w in self.unpaid:
                 self.part(house, w)
-        while len(team) < min(len(jobs), 2 if ground != "pit" else 1) and set(self.free) - {SMITH}:
+        while len(team) < min(len(jobs), 2 if ground != self.pit else 1) and set(self.free) - {self.smith_}:
             wage = self.pay(house, 5.9 * share, 2 * (1 + len(team)))  # whoever keeps somebody on bears the quiet days
             if not wage:
                 break
-            w = next(w for w in self.free if w != SMITH)
+            w = next(w for w in self.free if w != self.smith_)
             self.free.remove(w)
             if d := self.pact(house, [(w, "a day's work", house, f"every day from {g.day}"), (house, wage, w, f"every day from {g.day}", "kept(1)")], w, ends=(house, w)):
                 team[w] = d.n
@@ -214,17 +228,17 @@ class Script:
     def invest(self):
         """A farm buys stuff, and hires Wren for as many days as it takes. It pays from what it has, or with what others lend."""
         g = self.g
-        known = [s for s in g.stuffs if g.stock(SMITH, s) > 0.01 and (g.stuffs[s].layer == 0 or g.stuffs[s].made) and not any(g.stuffs[x].made for x in self.parts(s)[0] if x != s)]
+        known = [s for s in g.stuffs if g.stock(self.smith_, s) > 0.01 and (g.stuffs[s].layer == 0 or g.stuffs[s].made) and not any(g.stuffs[x].made for x in self.parts(s)[0] if x != s)]
         if not known:
             return
         self.best = max(known, key=lambda s: g.has(s, "moves"))
         if g.has(self.best, "moves") < LOW:
             return
-        for farm in sorted(FARMS, key=lambda f: -self.coin(f)):
+        for farm in sorted(self.farms, key=lambda f: -self.coin(f)):
             o = self.orders.get(farm)
             if o and o["n"] not in g.things:  # what was to be made yesterday came to nothing
                 o["n"] = None
-            if o and (g.day - o["since"] > 25 or o["n"] and g.things[o["n"]].size >= SIZE - 1.2):
+            if o and (g.day - o["since"] > 25 or o["n"] and g.things[o["n"]].size >= o["to"] - 1.2):
                 if o["deal"] and g.deals[o["deal"]].alive(g.day):
                     try:
                         g.end(farm, o["deal"])
@@ -239,7 +253,7 @@ class Script:
 
     def order(self, farm):
         g = self.g
-        mine, all_ = ([t for t in g.things.values() if t.shape == "engine" and t.run in who] for who in ((farm,), FARMS))
+        mine, all_ = ([t for t in g.things.values() if t.shape == "engine" and t.run in who] for who in ((farm,), self.farms))
         old = max((t for t in mine if t.size <= SIZE * 0.8 and g.has(t.stuff, "moves") > g.has(self.best, "moves") - 5), key=lambda t: t.size, default=None)  # to mend one takes less than to make one
         size = SIZE - (old.size if old else 0)
         cost = self.p * (size * STUFF * 1.1 + (size / BLENDS + size / MAKES + 1) * 3.6)
@@ -247,9 +261,12 @@ class Script:
             return None
         if self.orders:  # Wren makes one at a time
             return None
+        to = SIZE
         if self.coin(farm) < cost + 20 and not (self.style.lend != "none" and self.fund(farm, cost)):
-            return None
-        return {"farm": farm, "stuff": old.stuff if old else self.best, "n": old.n if old else None, "since": g.day, "deal": None, "by": SMITH}
+            to = (old.size if old else 0) + (self.coin(farm) - 20 - 3.6 * self.p) / (self.p * (STUFF * 1.1 + 3.6 / BLENDS + 3.6 / MAKES))  # as much as there is coin for, where a part does its part
+            if g.lump != 1 or to < 6 + (old.size if old else 0):
+                return None
+        return {"farm": farm, "stuff": old.stuff if old else self.best, "n": old.n if old else None, "since": g.day, "deal": None, "by": self.smith_, "to": to}
 
     def build(self, o):
         g, farm, stuff, by = self.g, o["farm"], o["stuff"], o["by"]
@@ -257,21 +274,21 @@ class Script:
             self.free.remove(by)
         of, heat = self.parts(stuff)
         size = g.things[o["n"]].size if o["n"] else 0.0
-        short = SIZE - size - g.stock(farm, stuff)
+        short = o["to"] - size - g.stock(farm, stuff)
         fuel = max(g.raw[:4], key=lambda s: g.has(s, "burns")) if heat > OPEN_FIRE else None
         if short > 0.4:
             for s, share in {**({fuel: 0.0} if fuel else {}), **of}.items():
                 want = round(short * (share + (0.12 if s == fuel else 0)) * 1.04 + 0.2 - g.stock(farm, s), 1)
-                q = round(min(want, g.stock("Moss", s)), 1)
+                q = round(min(want, g.stock(self.digger, s)), 1)
                 if q > 0.2 and (pay := self.pay(farm, q * STUFF)):
-                    self.pact(farm, [(farm, pay, "Moss"), ("Moss", f"{q} {s}", farm)], "Moss")
+                    self.pact(farm, [(farm, pay, self.digger), (self.digger, f"{q} {s}", farm)], self.digger)
         if o["deal"] is None:
             wage = self.pay(farm, 3.6, 3)
             d = wage and self.pact(farm, [(by, "a day's work", farm, f"every day from {g.day}"), (farm, wage, by, f"every day from {g.day}", "kept(1)")], by, ends=(farm, by))
             if not d:
                 return
             o["deal"] = d.n
-        ready = min(MAKES, g.stock(farm, stuff) - 0.01, SIZE - size)
+        ready = min(MAKES, g.stock(farm, stuff) - 0.01, o["to"] - size)
         if g.stuffs[stuff].made and short > 0.4 and ready < MAKES - 2:
             q = min(BLENDS, short + 0.1, *(g.stock(farm, s) / (share + (0.11 if s == fuel else 0)) for s, share in of.items()), g.stock(farm, fuel) / 0.11 if fuel else 99)
             text = "blend " + " ".join(f"{q * share - 0.002:.3f} {s}" for s, share in of.items()) + f" at {heat}" if q > 0.5 else ""
@@ -287,7 +304,7 @@ class Script:
     def fund(self, who, amount):
         """Those with coin to spare lend what is missing, and are paid back in grain, some every day."""
         g, short = self.g, amount + 60 - self.coin(who)
-        others = sorted((n for n in g.seats if n not in FARMS and n != SMITH), key=lambda n: -self.coin(n))
+        others = sorted((n for n in g.seats if n not in self.farms and n != self.smith_), key=lambda n: -self.coin(n))
         if sum(max(0.0, self.coin(n) - SPARE) for n in others) < short:
             return False
         a, b = g.day + WAIT, g.day + WAIT + SPAN - 1
@@ -299,7 +316,7 @@ class Script:
             return d
 
         if self.style.lend == "pool":
-            pool = max(others, key=lambda n: (n == "Nye", self.coin(n)))
+            pool = max(others, key=lambda n: (n == self.bank, self.coin(n)))
             for n in others:
                 q = min(short - self.coin(pool) + 20, self.coin(n) - SPARE)
                 if n != pool and q > 10:
@@ -314,7 +331,7 @@ class Script:
     def sell(self):
         """Whoever needs grain now sells what is still to come to them, for less than it will be, to whoever has most."""
         g = self.g
-        for n in [n for n in g.seats if g.needs(n) > NEED and self.grain(n) < 2.5 * g.needs(n)]:
+        for n in [n for n in g.seats if g.needs(n) > NEED * g.needing and self.grain(n) < 2.5 * g.needs(n)]:
             for m in self.loans:
                 d, some = g.deals[m], max(g.seats, key=self.grain)
                 part, a = d.gets[d.lines[1].to].get(n, 0.0), d.lines[1]
@@ -325,30 +342,46 @@ class Script:
                 if q > 0.1:
                     self.pact(n, [(n, f"{int(q * part * 100) / 100:g} of what {a.to} gets from deal {m}", some), (some, f"{left * CUT * q:.2f} grain", n)], some)
 
+    def cover(self):
+        """Nye keeps a store. Whoever gives to it every day, in coin since that takes no carrying, can ask for grain on a hard day. Nobody can see whether the day is hard."""
+        g, unit = self.g, self.g.needing
+        for n in self.people:
+            if n != self.bank and n not in self.covers and self.coin(n) > 15 * self.p * unit:
+                rows = [{"who": n, "gives": f"{0.7 * unit * self.p:.2f} coin", "to": self.bank, "when": f"every day from {g.day}"}, {"who": self.bank, "gives": f"{6 * unit:.2f} grain", "to": n, "when": f"every day from {g.day}", "asks": n}]
+                try:
+                    self.covers[n] = g.sign(self.bank, g.offer(n, rows, ends=(n,)).n).n
+                except Refused:
+                    pass
+            if n in self.covers and g.needs(n) > NEED * unit:
+                try:
+                    g.ask(n, self.covers[n], 2)
+                except Refused:
+                    pass
+
     def smith(self):
         """Wren varies what worked best so far, now and then makes something that is good to have at home, or takes work like others."""
         g = self.g
-        if any(o["by"] == SMITH for o in self.orders.values()):
+        if any(o["by"] == self.smith_ for o in self.orders.values()):
             return
         for s in g.raw[:4]:
-            if g.stock(SMITH, s) < 1.0 and self.coin(SMITH) > 8 * self.p:
-                self.pact(SMITH, [(SMITH, f"{2 * self.p * STUFF:.2f} coin", "Moss"), ("Moss", f"2 {s}", SMITH)], "Moss")
-        for t in [t for t in g.things.values() if t.shape == "bowl" and t.owner == SMITH]:
+            if g.stock(self.smith_, s) < 1.0 and self.coin(self.smith_) > 8 * self.p:
+                self.pact(self.smith_, [(self.smith_, f"{2 * self.p * STUFF:.2f} coin", self.digger), (self.digger, f"2 {s}", self.smith_)], self.digger)
+        for t in [t for t in g.things.values() if t.shape == "bowl" and t.owner == self.smith_]:
             price = round(4.5 * self.p, 2)
-            for n in sorted((n for n in g.seats if n != SMITH and self.coin(n) > price + 25), key=lambda n: (g.comfort(n), -self.coin(n)))[:1]:
-                if self.pact(n, [(n, f"{price} coin", SMITH), (SMITH, f"thing {t.n}", n)], SMITH):
+            for n in sorted((n for n in g.seats if n != self.smith_ and self.coin(n) > price + 25), key=lambda n: (g.comfort(n), -self.coin(n)))[:1]:
+                if self.pact(n, [(n, f"{price} coin", self.smith_), (self.smith_, f"thing {t.n}", n)], self.smith_):
                     g.live_with(n, t.n)
-        if g.work_of(SMITH):
+        if g.work_of(self.smith_):
             return
         if g.day == 1 and self.taught:
-            g.plan(SMITH, self.taught)
+            g.plan(self.smith_, self.taught)
             return
-        liked = next(p for p in g.seats[SMITH].likes if all(p in s.likes for s in g.seats.values()))
+        liked = next(p for p in g.seats[self.smith_].likes if all(p in s.likes for s in g.seats.values()))
         nice = max(g.raw[:4], key=lambda s: g.has(s, liked))
-        if g.day % 3 == 0 and g.stock(SMITH, nice) >= 2:
-            g.plan(SMITH, f"make bowl of 2 {nice}")
+        if g.day % 3 == 0 and g.stock(self.smith_, nice) >= 2:
+            g.plan(self.smith_, f"make bowl of 2 {nice}")
             return
-        have = {s: g.stock(SMITH, s) for s in g.stuffs if g.stock(SMITH, s) > 0.45 and not g.stuffs[s].made}
+        have = {s: g.stock(self.smith_, s) for s in g.stuffs if g.stock(self.smith_, s) > 0.45 and not g.stuffs[s].made}
         r, rows = g.luck("tinker", g.day), []
         if len(have) > 1:
             of = [s for s in self.parts(self.best)[0] if s in have] if self.best else []
@@ -360,21 +393,39 @@ class Script:
                 share = r.choice((0.2, 0.35, 0.5, 0.65, 0.8))
                 rows.append(f"blend {0.3 * share:.3f} {a} {0.3 * (1 - share):.3f} {b} at {r.choice((3, 6, 9, 12, 15, 18, 22, 26))}")
         if rows:
-            g.plan(SMITH, "; ".join(rows))
+            g.plan(self.smith_, "; ".join(rows))
 
     # --- paper that rests on nothing
 
     def ring(self):
-        a, b, c = "Cora", "Lark", "Nye"
+        a, b, c = *self.savers, self.bank
         for x, y in ((a, b), (b, c), (c, a)):
             self.pact(x, [(x, "10 coin", y), (y, "10 coin", x, f"day {self.g.day + 5}")], y)
 
     def swap(self):
-        self.pact("Cora", [("Cora", "10 coin", "Lark", f"day {self.g.day + 3}"), ("Lark", "10 coin", "Cora", f"day {self.g.day + 3}")], "Lark")
+        a, b = self.savers
+        self.pact(a, [(a, "10 coin", b, f"day {self.g.day + 3}"), (b, "10 coin", a, f"day {self.g.day + 3}")], b)
 
     def idle(self):
         """To somebody who has coin enough. The same loan to a farm that is short of coin would be a real one."""
-        self.pact("Nye", [("Nye", "5 coin", "Lark"), ("Lark", "5.1 coin", "Nye", f"day {self.g.day + 4}")], "Lark")
+        a, b = self.bank, self.savers[1]
+        self.pact(a, [(a, "5 coin", b), (b, "5.1 coin", a, f"day {self.g.day + 4}")], b)
+
+
+class Town:
+    """The scripts of several hamlets on one morning, in an order that is new each day."""
+
+    def __init__(self, g, style):
+        self.g, self.all = g, [Script(g, style, hamlet=i) for i in range(g.began[3])]
+
+    style = property(lambda self: self.all[0].style, lambda self, x: [setattr(s, "style", x) for s in self.all])
+    loans = property(lambda self: [n for s in self.all for n in s.loans])
+    tricks = property(lambda self: {n for s in self.all for n in s.tricks})
+
+    def day(self):
+        for s in self.g.luck("hamlets", self.g.day).sample(self.all, len(self.all)):
+            s.act()
+        self.g.night()
 
 
 def play(seed, word, style, days=40, flat=False, g=None):

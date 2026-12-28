@@ -17,7 +17,6 @@ from collections import defaultdict
 from pathlib import Path
 
 from scripts.swarm.valley import first, live, page, reading
-from scripts.swarm.valley.game import SEATS
 
 HERE = Path(__file__).parent
 STOREYS = 4
@@ -87,7 +86,7 @@ def state(g):
     for t in g.things.values():
         homes[t.owner].append([t.shape, t.stuff, round(t.size, 1), t.n in g.homes])
     return {
-        "have": {n: {k: round(v, 1) for k in ("grain", "coin", *g.stuffs) if (v := g.stock(n, k)) > 0.05} for n in (*SEATS, *g.purses)},
+        "have": {n: {k: round(v, 1) for k in ("grain", "coin", *g.stuffs) if (v := g.stock(n, k)) > 0.05} for n in (*g.seats, *g.purses)},
         "things": dict(homes),
         "runs": {n: [x.owner, x.run] for n, x in g.grounds.items()},
         "on": [n for n, d in g.deals.items() if on(d, g.day)],
@@ -138,7 +137,7 @@ def history(x):
         texts = next((e["lines"] for e in g.log if e["kind"] == "deal" and e["n"] == n), [])
         deals[n] = {"by": d.by, "who": list(d.parties), "born": d.born, "lines": texts, "kind": kind(d), "up": min(STOREYS, reading.height(g, n)), "on": rests}
     out = {k: x[k] for k in ("model", "version", "valley", "went", "report")}
-    return out | {"first": first.BEFORE + 1, "word": g.word, "seats": list(SEATS), "likes": {n: list(g.seats[n].likes) for n in SEATS if hasattr(g.seats[n], "likes")}, "deals": deals, "days": days, "notes": {n: g.seats[n].notes for n in SEATS}}
+    return out | {"first": first.BEFORE + 1, "word": g.word, "seats": list(g.seats), "likes": {n: list(g.seats[n].likes) for n in g.seats if hasattr(g.seats[n], "likes")}, "deals": deals, "days": days, "notes": {n: g.seats[n].notes for n in g.seats}}
 
 
 def slim(e):

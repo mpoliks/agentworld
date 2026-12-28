@@ -4,7 +4,7 @@ import pytest
 
 from scripts.swarm.valley import first, reading
 from scripts.swarm.valley.game import CHEAP, DEAR, NEED, Refused, Valley, again
-from scripts.swarm.valley.players import FARMS, HANDS, Script, Style
+from scripts.swarm.valley.players import FARMS, Script, Style
 
 
 def x(who, gives, to, when="", cond=""):
@@ -53,7 +53,7 @@ def test_on_most_mornings_there_is_staff_an_engine_a_debt_and_more_coin_with_sav
     for seed in range(1, 17):
         g = first.morning(seed).g
         kept = {l.who for d in first.alive(g).values() for l in d.lines if l.kind == "work" and l.last is None}
-        assert kept <= {*HANDS, "Moss", "Wren"}
+        assert kept <= {*("Fern", "Reed", "Hale", "Iris"), "Moss", "Wren"}
         coin = [sum(g.stock(n, "coin") for n in some) for some in (FARMS, ("Cora", "Lark"))]
         seen.append((len(kept), sum(t.shape == "engine" for t in g.things.values()), coin[1] > coin[0]))
     assert sum(k >= 3 for k, _, _ in seen) >= 13 and sum(e == 1 for _, e, _ in seen) >= 14 and sum(c for _, _, c in seen) >= 13
@@ -110,9 +110,9 @@ def test_a_firm_is_who_says_what_is_done_and_who_keeps_coming_back_and_not_how_t
 
     assert days("often") == (8, 8), "one who is kept on"
     assert days("daily") == (5, 8), "hired anew every morning, and told what to do: a firm as soon as it is the same one again and again"
-    assert days("daily", who=HANDS) == (0, 8), "another one every day, though told"
+    assert days("daily", who=("Fern", "Reed", "Hale", "Iris")) == (0, 8), "another one every day, though told"
     assert days("daily", " on upper 2") == (0, 8), "the same one every day, but the deal says what the work is"
-    assert days("daily", who=HANDS, tomorrow=1) == (0, 7), "agreed on the evening before"
+    assert days("daily", who=("Fern", "Reed", "Hale", "Iris"), tomorrow=1) == (0, 7), "agreed on the evening before"
     assert days("often", who=("Cleo",), house="Cleo and Cleo") == (0, 0), "one who works for a purse of their own"
 
 

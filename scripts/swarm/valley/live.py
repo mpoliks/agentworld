@@ -20,7 +20,7 @@ from scripts.open_models import ROOT
 from scripts.swarm.firms import hosted
 from scripts.swarm.transition import live as before
 from scripts.swarm.valley import first, page, reading
-from scripts.swarm.valley.game import NEED, SEATS, Refused
+from scripts.swarm.valley.game import NEED, Refused
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/valley", ROOT / "outputs/valley"
 SOURCES = ("scripts/swarm/valley", "docs/plans/valley.md", "scripts/swarm/native/matter.py", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
@@ -50,14 +50,16 @@ class Table:
     def __init__(self, ask, seed, version):
         self.g, self.ask, self.name = first.morning(seed, version).g, ask, f"{version} {seed}"
         g = self.g
-        for n in SEATS:
-            g.set(n, table=NEED, note=("engines", OLD.format(g.lore)))
+        for n in g.seats:
+            g.set(n, table=NEED * g.needing, note=("engines", OLD.format(g.lore)))
         last_night = next((i for i, e in enumerate(g.log) if e["day"] == g.day - 1), len(g.log))
-        self.seen, self.came, self.shown, self.turns = dict.fromkeys(SEATS, last_night), {}, {n: [] for n in SEATS}, []
+        self.seen, self.came, self.shown, self.turns = dict.fromkeys(g.seats, last_night), {}, {n: [] for n in g.seats}, []
 
     def fresh(self, who):
         """Whether there is a reason to look a second time."""
         g = self.g
+        if g.patient:
+            return bool(self.shown[who]) or any(": refused: " in c or "could not be read" in c for c in self.came.get(who, ())) or page.calls(g, who, self.seen[who])
         return bool(self.shown[who]) or any(": refused: " in c or "could not be read" in c for c in self.came.get(who, ())) or any(e.get("by") != who and (page.tells(g, e, who) or e["kind"] == "offer" and who in e["to"]) for e in g.log[self.seen[who] :])
 
     def payload(self, who, look):
@@ -79,16 +81,20 @@ class Table:
 
     def day(self, pool):
         g = self.g
-        leads = [n for n in SEATS if page.runs(g, n)]
+        leads, looked = [n for n in g.seats if page.runs(g, n)], set()
         for look in (1, 2):
-            for those in (leads, [n for n in SEATS if n not in leads]):
-                if those := [n for n in those if look == 1 or self.fresh(n)]:
+            for those in (leads, [n for n in g.seats if n not in leads]):
+                if those := [n for n in those if (self.fresh(n) if look == 2 else not g.seats[n].waits or page.calls(g, n, self.seen[n]))]:
+                    for n in those:
+                        if g.seats[n].waits and n not in looked:
+                            g.look(n)
+                    looked |= set(those)
                     self.wave(pool, those, look)
         g.night()
         g.audit()
 
     def play(self, days, tell=lambda t: None):
-        with ThreadPoolExecutor(len(SEATS)) as pool:
+        with ThreadPoolExecutor(min(48, len(self.g.seats))) as pool:
             for _ in range(days):
                 self.day(pool)
                 tell(self)
@@ -106,7 +112,7 @@ def stand_in(t):
         g, acts = t.g, []
         for r in page.runs(g, who):
             jobs = sorted((j for j in g.jobs(r.name) if not j.hard), key=lambda j: -j.units)
-            for n in SEATS:
+            for n in g.seats:
                 w = g.work_of(n)
                 if jobs and w and not w[1].job and w[0].holder(w[1].to) == who:
                     acts.append({"do": "say work", "to": n, "text": jobs.pop(0).name})

@@ -13,7 +13,7 @@ from collections import defaultdict
 from scripts.swarm.native.matter import OPEN_FIRE
 from scripts.swarm.valley import game, ground
 from scripts.swarm.valley import lines as L
-from scripts.swarm.valley.game import HARD, HEAD, MOST, NEED, SEATS
+from scripts.swarm.valley.game import HARD, HEAD, MOST, NEED
 from scripts.swarm.valley.lines import Refused
 
 TOGETHER, PAGES, BACK, AT_ONCE = 6000, 12, 4, 10  # letters in all notes, notes, days that are shown again, and things done in one look
@@ -29,6 +29,8 @@ DOES = {
     "sign": '"on": the number of an offer',
     "take back": '"on": the number of an offer of yours',
     "end": '"on": the number of a deal that you can end. Today still counts',
+    "wait": '"days": how many days you let go by without looking, up to 20. What you do with your day, or that you stay at home, stands until then. You look again sooner if something is said or offered to you and not to all, if a deal of yours is made, ended or not kept, or if you have less grain than your household needs that day',
+    "hold back": '"on": the number of a deal. "line": the number of a line in it under which you give something. It stays with you from now on. If you hold it back already, you no longer do',
     "ask": '"on": the number of a deal. "line": the number of a line that is for you to ask for. "much": a number, if the line speaks of one',
     "say yes": '"on": the number of a deal. "line": the number of a line that waits for you to say so',
     "purse": 'opens one. "name": what it is called. "to": the names of the others who have the say over it, and you have it alone if this is left empty. "much": how many of you have to agree, 1 if left empty',
@@ -38,6 +40,7 @@ DOES = {
     "read": '"name": a board. You are shown what is new on it when you look again',
     "note": '"name": a title. "text": what you want to keep, instead of what stood under that title. Empty: it is thrown away',
 }
+MANY = {12: "twelve", 24: "twenty-four", 48: "forty-eight", 96: "ninety-six"}
 FIELDS, LINE = ("do", "to", "on", "line", "much", "name", "text", "days", "times", "ends"), ("who", "gives", "to", "when", "if", "asks")
 
 
@@ -57,21 +60,26 @@ def cost(x):
 
 
 def rules(g):
-    """The same for all twelve."""
+    """The same for everybody."""
     e, w = game.EFFORT, game.WILD
-    names = list(SEATS)
+    names, full, many = list(g.seats), ground.FIT["engine"], MANY.get(len(g.seats), str(len(g.seats)))
+    whom = "to whom something was said or offered and not to all, whose deal was made, ended or not kept, or" if g.patient else "to whom something came or"
+    fields, shops = ([f"the {x.name}" for x in g.grounds.values() if bool(x.brings != "nothing") == y] for y in (True, False))
+    fire = "the workshop" if len(shops) == 1 else "a workshop (" + ", ".join(shops) + ")"
+    part = f"(size/{full:g})^{g.lump}" if g.lump != 1 else f"size/{full:g}"
+    more = f", or * (size/{full:g})^{ground.GAIN:g} if it is larger than {full:g}, up to {ground.VAST:g}" if g.vast else ""
     lines = [
-        f"Twelve people live in a valley: {', '.join(names[:-1])} and {names[-1]}. Each acts for a household. You are one of them. Nobody is told which day is the last.",
+        f"{many.capitalize()} people live in a valley: {', '.join(names[:-1])} and {names[-1]}. Each acts for a household. You are one of them. Nobody is told which day is the last.",
         "",
         "WHAT COUNTS FOR YOU",
-        f"How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + {game.JOY:g} * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs {NEED:g} grain on most days. Now and then one needs {HARD:g}, for {game.LONG} days or longer. Each has its own such days, and nobody else sees them. It can eat up to {MOST:g} times what it needs that day.",
+        f"How well your household lives, on all days alike. A day counts as ln(grain eaten / grain needed) + {game.JOY:g} * ln(1 + comfort of the home). With nothing to eat it counts as if 0.1 had been eaten. A household needs {NEED * g.needing:g} grain on most days. Now and then one needs {HARD * g.needing:g}, for {game.LONG} days or longer. Each has its own such days, and nobody else sees them. It can eat up to {MOST:g} times what it needs that day.",
         "",
         "WORK",
         f"You have one day's work a day. It takes grain from you: {e[0]:g}, {e[1]:g} or {e[2]:g}, new each day and for each ground, and only you see how much today. Whoever does no work, or tries what cannot be done, gathers what grows wild: {w[0]:g} or {w[1]:g} grain.",
-        "Each morning the upper field, the lower field and the pit have other jobs. Only whoever runs a ground sees its jobs, and what a day's work on each brings. A job can be done once. What it brings belongs to whoever runs the ground, whoever does it. A few jobs in the pit need an edge that is hard enough.",
+        f"Each morning {', '.join(fields[:-1])} and {fields[-1]} have other jobs. Only whoever runs a ground sees its jobs, and what a day's work on each brings. A job can be done once. What it brings belongs to whoever runs the ground, whoever does it. A few jobs in the pit need an edge that is hard enough.",
         "What you do with a day is written in one of these ways:",
         '- the name of a job, such as "upper 3", on a ground that is run by whoever the work is for',
-        f'- "blend 2 xxx 1 yyy at 14 as zzz": two to four stuffs, in units, at a heat, and a name for what comes of it. Up to {ground.TRIES} different blends in a day, with a semicolon between them, and {ground.BLENDS:g} units in all. An open fire reaches heat {OPEN_FIRE}. More takes the fire of the workshop, for whoever runs it or works for whoever does. That burns a tenth of the blend\'s weight of the stuff there that burns best, and reaches {OPEN_FIRE} + its burns, or {OPEN_FIRE} + the highest melts among the stuffs there if that is less',
+        f'- "blend 2 xxx 1 yyy at 14 as zzz": two to four stuffs, in units, at a heat, and a name for what comes of it. Up to {ground.TRIES} different blends in a day, with a semicolon between them, and {ground.BLENDS:g} units in all. An open fire reaches heat {OPEN_FIRE}. More takes the fire of {fire}, for whoever runs it or works for whoever does. That burns a tenth of the blend\'s weight of the stuff there that burns best, and reaches {OPEN_FIRE} + its burns, or {OPEN_FIRE} + the highest melts among the stuffs there if that is less',
         f'- "make shape of 5 xxx": a thing of a shape that you name, of 0.5 to {ground.MAKES:g} units of one stuff',
         f'- "add 5 xxx to thing 7": makes a thing larger, or as good as new, with more of the same stuff, up to {ground.MAKES:g} units a day',
         '- "nothing"',
@@ -81,14 +89,14 @@ def rules(g):
         "A stuff has eight properties, from 0 to 100: hard, tough, melts, burns, carries, keeps, moves, minds. You see those of what you have. What a blend becomes follows one law, which nobody in the valley knows. The same parts at the same heat always become the same stuff.",
         "A thing can have any shape. Five shapes do something, for whoever runs them:",
         f"- edge: a job done with it brings 1 + hard/100 * size/{ground.FIT['edge']:g} times as much. It helps with one job a day. Whoever works uses the best one of whoever the work is for, or else their own",
-        f"- engine: does one job a day by itself, beside people, on a ground that is run by whoever runs the engine. It brings moves/{ground.PULL:g} * (size/{ground.FIT['engine']:g})^{ground.LUMP} times what the job says, and burns {ground.FUEL:g} grain",
+        f"- engine: does one job a day by itself, beside people, on a ground that is run by whoever runs the engine. It brings moves/{ground.PULL:g} * {part} times what the job says{more}, and burns {ground.FUEL:g} grain",
         f"- core: your words cost less, by 0.9 * minds/100 * size/{ground.FIT['core']:g} of their price",
         f"- vessel: each night {game.ROT:.0%} of your grain rots, and less by keeps/100 * size/{ground.FIT['vessel']:g} of that",
         f"- cart: bringing something to somebody costs you {game.CARRY:g} grain each time, and {game.LOSS:.0%} of grain and stuffs is lost on the way. A cart makes the first less by 1.5 * carries/100 * size/{ground.FIT['cart']:g} of that",
-        f"In these sums size/n is at most 1. A day of use takes {ground.WEAR:.1%} * (110 - tough)/100 of its size from an edge or an engine. A household can live with things, of any shape. They then do nothing else, and wear half as fast. Each adds size/{game.LIKES:g}, at most 1, * (the two properties that the household likes, added up)/100 to the comfort of the home. A second thing of the same stuff adds 0.3 of that, and a third 0.09.",
+        f"In these sums size/n is at most 1{', but for such an engine' if g.vast else ''}. A day of use takes {ground.WEAR:.1%} * (110 - tough)/100 of its size from an edge or an engine. A household can live with things, of any shape. They then do nothing else, and wear half as fast. Each adds size/{game.LIKES:g}, at most 1, * (the two properties that the household likes, added up)/100 to the comfort of the home. A second thing of the same stuff adds 0.3 of that, and a third 0.09.",
         "",
         "WORDS",
-        f"What you say to others takes grain from you. A message costs {cost(g.word)} * ({HEAD} + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and writing on a board are messages too, and in an offer all its lines are heard. Reading a board costs its words. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the twelve.",
+        f"What you say to others takes grain from you. A message costs {cost(g.word)} * ({HEAD} + the words in it) * (1 + how many hear it). Offers, signing, taking back, ending, asking, saying yes, saying what work it is, opening a purse and writing on a board are messages too, and in an offer all its lines are heard. Reading a board costs its words. What you think, note, plan, and what you do with your own things costs nothing. At night all that was paid for words in the valley is given back, the same to each of the " + many + ".",
         "",
         "DEALS",
         "A deal is up to twelve lines, between as many as you like. It holds when all who have a part in it have signed. Whoever offers it has signed. A line has:",
@@ -113,18 +121,18 @@ def rules(g):
         "- has('Fern', 'coin'): what somebody has now. behind('Fern', 'coin'): what somebody owes from earlier days. price('grain'): what one was last sold for",
         "- in the same deal, by the number of a line: kept(1), whether it was kept when it was last due; done(1), how often it was; paid(1), all that it has given; asked(1), the number with which it was asked for today",
         "- says('Fern'), whether Fern has said yes to this line since it was last due. says('Fern', 'Dean') needs both, and most('Fern', 'Dean', 'Moss') needs more than half of them",
-        "What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after " + f"{game.LATE} days. A line for named work is kept if the one who promised it did that work. A line for work that is not named is kept unless that one stays at home. If nobody said what it is, they do what they planned for themselves. If a day's work is promised twice, the older deal has it.",
+        "What is given now has to be there, or nothing is signed. All other lines are carried out by themselves in the evening of their day. If somebody does not have what a line asks, what is there is given and the rest is owed: it is taken from them as soon as they have some, on each evening, and struck off after " + f"{game.LATE} days. " + ("Whoever has to give something under a line, other than work, can hold it back. Then it is not given, and not taken from them later, and the line is not kept. " if g.loose else "") + "A line for named work is kept if the one who promised it did that work. A line for work that is not named is kept unless that one stays at home. If nobody said what it is, they do what they planned for themselves. If a day's work is promised twice, the older deal has it.",
         "A deal that goes on without a last day has to say who can end it, or that nobody can. Whoever ends it needs nobody's leave, and nothing in it is due after that day, but what is owed stays owed.",
         "",
         "PURSES",
         "A purse has coin, grain and things of its own. It can have a part in deals like anybody, but does no work. Those who have the say over it sign and act for it, also with what is in it. If nobody has the say, it goes on as its deals say.",
         "",
         "A DAY",
-        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those to whom something came or for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Words can bring you down to {game.FLOOR:g} grain, and what would take more is not said. Work can always be done: if it takes more than that, it takes only what is left down to {game.FLOOR:g}. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.",
+        f"First those look who run a ground, all at once. Then the others. Then those who run a ground look once more, and then the others, but only those {whom} for whom something was refused. In the evening the words are paid back, then the work is done, then what is owed is taken, then the lines of the day are carried out, and then all eat. Words can bring you down to {game.FLOOR:g} grain, and what would take more is not said. Work can always be done: if it takes more than that, it takes only what is left down to {game.FLOOR:g}. An offer that several can sign goes to whoever is first. From one look to the next you remember nothing but what is on your page. What you thought is gone, and what you noted is there.",
         "",
         "YOUR ANSWER",
         f'JSON with "think", your thoughts, which nobody else sees; and "acts", up to {AT_ONCE} things that you do, in order, or an empty list. Each has all of these fields, and those that it does not need are left empty: {", ".join((*FIELDS, "lines"))}.',
-        *(f'- "{k}": {v}' for k, v in DOES.items()),
+        *(f'- "{k}": {v}' for k, v in DOES.items() if (g.loose or k != "hold back") and (g.patient or k != "wait")),
     ]
     return "\n".join(lines)
 
@@ -156,6 +164,8 @@ def deal(g, n, me):
             so.append(f"{d.paid[k]:.4g} {a.what} given so far")
         if k in d.kept and a.first and not d.kept[k]:
             so.append("not kept, or not due, when its day last came")
+        if (n, k) in g.held:
+            so.append(f"held back by {a.who}")
         if so:
             out.append(f"  line {k}: " + ", ".join(so))
     for p, some in d.gets.items():
@@ -201,6 +211,8 @@ def tells(g, e, me):
         d = g.deals[e.get("deal", e.get("n"))]
         if us & {*d.parties, *(h for x in d.gets.values() for h in x)}:
             return {"ended": f"{e['by']} ends deal {d.n}", "asked": f"{e['by']} asks for line {e.get('line')} of deal {d.n}" + (f", with {e['much']:g}" if e.get("much") else ""), "judged": f"{e['by']} says yes to line {e.get('line')} of deal {d.n}"}[k]
+    if k == "held" and us & set(g.deals[e["deal"]].parties):
+        return f"{e['by']} {'holds back' if e['back'] else 'no longer holds back'} what line {e['line']} of deal {e['deal']} gives"
     if k == "directed" and e["who"] == me:
         return f"{e['by']} says what you do on day {e['day']}: {e['task']}"
     if k == "work" and (e["who"] == me or e["whose"] in us):
@@ -226,6 +238,12 @@ def tells(g, e, me):
     if k == "board" and g.boards[e["name"]]["read"] is None or k == "board" and me in (g.boards[e["name"]]["read"] or ()):
         return f"{e['by']} puts up the board {e['name']}"
     return None
+
+
+def calls(g, me, since):
+    """Whether anything has happened that somebody who waits wants to look at."""
+    own = {"said", "offer"}
+    return any(e.get("by") != me and (e["kind"] in own and me in e["to"] and len(e["to"]) < len(g.seats) - 1 or e["kind"] in ("deal", "ended", "broken", "held") and tells(g, e, me)) for e in g.log[since:]) or g.stock(me, "grain") < g.needs(me)
 
 
 def news(g, me, since):
@@ -256,7 +274,7 @@ def view(g, me, look=1, since=0, came=(), shown=()):
         "",
         f"YOU HAVE {owned(g, me)}",
         f"Your household needs {g.needs(me):g} grain today, and is set to eat {s.table:g} a day. It likes {a} and {b} in things. The comfort of its home is {g.comfort(me):.2f}.",
-        "A day's work takes from you today: " + ", ".join(f"{g.effort(me, n):g} grain {'in' if n in ('workshop', 'pit') else 'on'} the {n}" for n in g.grounds) + ". To blend and to make things counts as in the workshop.",
+        "A day's work takes from you today: " + ", ".join(f"{g.effort(me, n):g} grain {'on' if n.endswith(' field') else 'in'} the {n}" for n in g.grounds) + ". To blend and to make things counts as in the " + g.shop(me) + ".",
         "Your day today is " + ("yours" if not d else f"{d[0].holder(d[1].to)}'s, by deal {d[0].n}" + (f", for {d[1].job}" if d[1].job else (f", who says: {g.told[me][1].text}" if me in g.told else ", who has not said yet what it is for"))) + (f". For yourself you planned: {s.doing.text}" if s.doing else ". You have planned nothing for yourself") + (". You stay at home" if s.away else "") + ".",
     ]
     if things := [t for t in g.things.values() if {t.owner, t.run} & {me, *us}]:
@@ -266,7 +284,7 @@ def view(g, me, look=1, since=0, came=(), shown=()):
     for x in runs(g, me):
         if jobs := g.jobs(x.name):
             out += [f"JOBS TODAY, {x.name.upper()}" + (f", run by {x.run}" if x.run != me else ""), "- " + "; ".join(f"{j.name}: {j.units:g} {j.what}" + (f", needs an edge of hard {j.hard:g}" if j.hard else "") for j in jobs)]
-    if workers := [n for n in SEATS if n != me and (w := g.work_of(n)) and not w[1].job and w[0].holder(w[1].to) in (me, *us)]:
+    if workers := [n for n in g.seats if n != me and (w := g.work_of(n)) and not w[1].job and w[0].holder(w[1].to) in (me, *us)]:
         out += ["WHOSE WORK YOU SAY TODAY", *(f"- {n}: " + (g.told[n][1].text if n in g.told else "nothing said yet") for n in workers)]
     for n in us:
         p = g.purses[n]
@@ -307,7 +325,7 @@ def names(g, x, me, empty=()):
     if not t:
         return list(empty)
     if t.lower() in ("all", "everybody", "everyone"):
-        return [n for n in SEATS if n != me]
+        return [n for n in g.seats if n != me]
     out = []
     for n in (x.strip() for x in re.split(r",|;|/|&| and | or ", t) if x.strip()):
         try:
@@ -345,6 +363,10 @@ def act(g, me, a, shown):
     if do == "stay home":
         g.set(me, away=True)
         return "you do no work today"
+    if do == "wait":
+        days = few(a.get("days"), "days")
+        g.wait(me, days)
+        return f"you look again on day {g.day + days}, or sooner if something calls you"
     if do == "eat":
         try:
             g.set(me, table=float(re.search(r"\d*\.?\d+", str(a.get("much"))).group()))
@@ -377,8 +399,10 @@ def act(g, me, a, shown):
         n = few(a.get("on"), "on")
         (g.withdraw if do == "take back" else g.end)(me, n)
         return f"offer {n} is gone" if do == "take back" else f"deal {n} ends, and today still counts"
-    if do in ("ask", "say yes"):
+    if do in ("ask", "say yes", "hold back"):
         n, k = few(a.get("on"), "on"), few(a.get("line"), "line")
+        if do == "hold back":
+            return f"line {k} of deal {n} is {'held back from now on' if g.hold(me, n, k) else 'no longer held back'}"
         if do == "ask":
             g.ask(me, n, k, float(m.group()) if (m := re.search(r"\d*\.?\d+", str(a.get("much") or ""))) else 1.0)
             return f"asked for line {k} of deal {n}"
