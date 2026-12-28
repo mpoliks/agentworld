@@ -12,7 +12,7 @@ Download any HTML file and open the saved copy in a browser. Each works on its o
 | What did the collector know? | [Download the timing example](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J11.html) · [J11 notes](J11.md) | Go to step 3. Switch to Observer and change the order. Return to Seat A and try the free check. The interleaved order is hypothetical. |
 | What changes when a script takes over? | [Download the handoff replay](https://raw.githubusercontent.com/mpoliks/agentworld/ws/H6-world-lab/docs/world-lab/seat/J6.html) · [J6 notes](J6.md) | Compare B and C on day 3, then inspect day 4. One branch copies the other’s actions directly. Both start from the same history. |
 
-J11 uses invented arithmetic. J6 replays a synthetic Sandbox fixture. None of these viewers accept decisions or connects to a server. Their data and page structure have been checked. Browser layout and keyboard review are pending.
+J11 uses invented arithmetic. J6 replays a synthetic Sandbox fixture. J15 compares six scripted cases. All three viewers work offline and accept no player decisions. Their data and page structure have been checked. Browser layout and keyboard review are pending.
 
 ## Try a local session
 
