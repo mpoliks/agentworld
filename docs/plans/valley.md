@@ -242,6 +242,35 @@ What is in bold is well clear of luck. Raising coin from many shows just as clea
 
 The model first has to know what the new sentences on the page mean, which the [quiz](../../scripts/swarm/valley/quiz.py) asks. **One history for each world shows whether such things happen at all. What causes them takes more mornings and a second model**, and those come next if there is anything to tell apart.
 
+### What the four worlds showed
+
+*One morning and one model for each world, so this says what happened, and not why.* Of 5,788 answers, 30 could not be read. ([The days](../../outputs/valley/who_needs_it/), and [our scripts in this same valley](../../outputs/valley/where_207.txt) for comparison.)
+
+| | Dear words | Cheap words | Dear words, large things | Cheap words, large things |
+|---|---|---|---|---|
+| Days of work for others, each day | 6.9 | 3.8 | 5.6 | 7.5 |
+| of which in a firm: somebody else says what to do, and the same people stay on or keep coming back | 87% | 68% | 89% | 94% |
+| Pairs of people under a lasting deal for work | 28 | 13 | 31 | 23 |
+| Loans, wide sense | 0 | 1 | 1 | 2 |
+| Coin raised from several people for one thing | 0 | 0 | 0 | 0 |
+| Engines built | 0 | 0 | 0 | 0 |
+| Claims that rest on a claim | 0 | 0 | 0 | 0 |
+
+**1. Firms came everywhere.** On the first day people offered each other steady work, and a few farms (Abel and Cleo above all) soon had three to five people whom they told each day what to do. We expected less of it where words are cheap. One world with cheap words has the least, and the other has the most. So **the price of a word does not sort these four worlds.** With cheap words, staff cost a farm nothing in our check and brought it nothing, so keeping people on was no mistake there. It looks more like habit than like an answer to what words cost.
+
+**2. There was next to no credit, and nobody raised coin together.** The four loans are grain today against coin or a day's work next week. None paid for something to be built.
+
+**3. The reason lies one step earlier: nobody built an engine.** They made 226 things, most of them to live with, and not one engine. Out of almost 5,800 thoughts 13 mention an engine at all, and none asks what one would bring. It would have brought a lot. From the recipe that stands in everybody's notes, an engine of ordinary size (40) brings about 19 grain a day on the best field. The whole valley brings in about 55. It takes 40 units of stuff and seven or eight days of work, or about two weeks for one person who digs for it too. Our scripts have one within thirty days, in all four worlds. **Whoever sees nothing to build needs no money to build it with**, so this run could not show whether agents would make credit or a stock market. It shows what has to come first.
+
+Two things may be behind that, and the run cannot tell them apart:
+
+- *They do not see it.* An engine of half the size does an eighth of the work, so trying a small one tells you it is useless. One has to do the sum on paper and then keep at it for two weeks, and each look asks only what to do today.
+- *It is worth less to them than to us.* We counted what is brought in. They were told to live well, and grain beyond four times the need cannot be eaten. In our check, joining up for a large engine raises what is brought in by about half and how well people live by about a tenth. Agents without any engine lived as well as our scripts did: 1.37 to 1.60 in the first thirty days, against 1.31 to 1.38 for scripts without credit and 1.39 to 1.52 for those with it.
+
+**4. The same day of work was sold several times.** An offer for work that "can be taken 4 times" is meant for four people. With dear words Hale took all four of Abel's, worked one day for them each day, and was paid for four, for 23 days, until Abel had nothing left. In the other dear world Iris did the same to Dean. That is 118 of the 128 broken lines in one world and most of the 154 in the other. Nothing forbids it, and Abel could have paid only for work that was done, since the page offers such a condition. It means that *deals* overstate how many people were kept on, so the table counts pairs.
+
+**What we got wrong before:** we expected some credit in all four worlds, and one attempt to pay for a large engine together. Neither came. We also called credit "worth it" by what is brought in, which is not what agents were asked to care for.
+
 ### What the ninth review changed
 
 They read the first version of this part, and what they found could be repeated. The run that we had put forward (forty-eight people, only dear against cheap) is off.

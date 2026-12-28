@@ -1,0 +1,15 @@
+Scripts in valley 207, the very morning of the four worlds, for 30 and 60 days: what each person brings in a day, how well people live, the worst off, and the size of the largest engine.
+Made with scripts.swarm.valley.where.one((207, world, style, 60)) for each world and style.
+
+dear plain  nothing {30: {'brought': 2.59, 'life': 1.31, 'worst': 0.37, 'engine': 37.69}, 60: {'brought': 2.93, 'life': 1.43, 'worst': 0.58, 'engine': 40.0}}
+dear plain  credit {30: {'brought': 2.7, 'life': 1.4, 'worst': 0.48, 'engine': 39.74}, 60: {'brought': 3.47, 'life': 1.54, 'worst': 0.67, 'engine': 39.47}}
+dear plain  large, from many {30: {'brought': 2.7, 'life': 1.4, 'worst': 0.48, 'engine': 39.74}, 60: {'brought': 3.47, 'life': 1.54, 'worst': 0.67, 'engine': 39.47}}
+cheap plain nothing {30: {'brought': 2.74, 'life': 1.38, 'worst': 0.34, 'engine': 38.44}, 60: {'brought': 3.39, 'life': 1.47, 'worst': 0.7, 'engine': 39.61}}
+cheap plain credit {30: {'brought': 2.69, 'life': 1.39, 'worst': 0.62, 'engine': 39.74}, 60: {'brought': 3.46, 'life': 1.51, 'worst': 0.77, 'engine': 39.47}}
+cheap plain large, from many {30: {'brought': 2.69, 'life': 1.39, 'worst': 0.62, 'engine': 39.74}, 60: {'brought': 3.46, 'life': 1.51, 'worst': 0.77, 'engine': 39.47}}
+dear vast p nothing {30: {'brought': 2.59, 'life': 1.31, 'worst': 0.37, 'engine': 37.69}, 60: {'brought': 2.93, 'life': 1.43, 'worst': 0.58, 'engine': 40.0}}
+dear vast p credit {30: {'brought': 2.7, 'life': 1.4, 'worst': 0.48, 'engine': 39.74}, 60: {'brought': 3.47, 'life': 1.54, 'worst': 0.67, 'engine': 39.47}}
+dear vast p large, from many {30: {'brought': 4.11, 'life': 1.52, 'worst': 0.73, 'engine': 98.83}, 60: {'brought': 5.85, 'life': 1.71, 'worst': 0.6, 'engine': 154.59}}
+cheap vast  nothing {30: {'brought': 2.74, 'life': 1.38, 'worst': 0.34, 'engine': 38.44}, 60: {'brought': 3.39, 'life': 1.47, 'worst': 0.7, 'engine': 39.61}}
+cheap vast  credit {30: {'brought': 2.69, 'life': 1.39, 'worst': 0.62, 'engine': 39.74}, 60: {'brought': 3.46, 'life': 1.51, 'worst': 0.77, 'engine': 39.47}}
+cheap vast  large, from many {30: {'brought': 4.15, 'life': 1.46, 'worst': 0.82, 'engine': 123.39}, 60: {'brought': 6.02, 'life': 1.55, 'worst': 0.77, 'engine': 156.56}}
