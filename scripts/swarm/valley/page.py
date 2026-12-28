@@ -257,12 +257,25 @@ def news(g, me, since):
     return [f"- {'' if e['day'] == g.day else 'day ' + str(e['day']) + ': '}{x}" for e in g.log[since:] if e.get("by") != me and (x := tells(g, e, me))]
 
 
+def lacks(g, o, me):
+    """What would have to be there when this offer is signed, and is not: of the others who give, and of whoever reads."""
+    out = []
+    for a in o.lines:
+        who = me if a.who == "you" and o.by != me else a.who
+        if a.kind != "amount" or a.first or a.calls or who == "you" or any(b.kind == "amount" and not b.first and b.what == a.what and b.to == a.who for b in o.lines):
+            continue
+        x = float(L.value(L.parse(a.much)[0], None, g.day))
+        if x > g.stock(who, a.what) + 1e-9:
+            out.append(f"{'you do' if who == me else f'{who} does'} not have {x:g} {a.what}")
+    return f" Just now {' and '.join(out)}, so it cannot be signed." if out else ""
+
+
 def stands(g, me):
     out = []
     for o in g.offers.values():
         if o.by == me or me in o.heard:
             waits = [p for p in o.parties if not g.signed(o, p) and p != "you"]
-            out.append(f'- offer {o.n} of {"yours" if o.by == me else o.by}, until the end of day {o.until}: {" ".join(g.said_back(o.lines, o.ends))}' + (f' "{o.text}"' if o.text else "") + (f" Still to sign: {', '.join(waits)}." if waits else " Whoever signs is you in it." if "you" in o.parties else "") + (f" Can be taken {o.times} times." if o.times > 1 else ""))
+            out.append(f'- offer {o.n} of {"yours" if o.by == me else o.by}, until the end of day {o.until}: {" ".join(g.said_back(o.lines, o.ends))}' + (f' "{o.text}"' if o.text else "") + (f" Still to sign: {', '.join(waits)}." if waits else " Whoever signs is you in it." if "you" in o.parties else "") + (f" Can be taken {o.times} times." if o.times > 1 else "") + lacks(g, o, me))
     return out
 
 

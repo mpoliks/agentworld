@@ -82,6 +82,9 @@ class Task:
     text: str = ""
 
 
+NAME = r"[a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*)*"  # of a stuff: words, each of which begins with a letter
+
+
 def task(text, stuffs):
     """upper 3; blend 2 ruk 1 tam at 14 as kelt; blend ...; make edge of 3 ruk."""
     t = " ".join(str(text or "").strip().split())
@@ -91,9 +94,11 @@ def task(text, stuffs):
     if low.startswith("blend"):
         out = []
         for one in re.split(r"[;,]\s*(?=blend )", low):
-            m = re.fullmatch(r"blend (.+?)(?: at (?:heat )?(\d+))?(?: as ([a-z][a-z -]*))?", one.strip())
+            if re.search(r"[;,] *(make|add) ", one):
+                raise Refused("to blend is one day's work, and to make a thing or to add to one is another day's")
+            m = re.fullmatch(r"blend (.+?)(?: at (?:heat )?(\d+))?(?: as ([a-z][a-z0-9 -]*))?", one.strip(" ;,."))
             of = {}
-            for q, s in re.findall(r"(\d*\.?\d+) ([a-z][a-z -]*?)(?= \d| and |,|$)", m[1] if m else ""):
+            for q, s in re.findall(rf"(\d*\.?\d+) ({NAME}?)(?= \d| and |,|$)", m[1] if m else ""):
                 if s not in stuffs:
                     raise Refused(f"there is no stuff called {s}")
                 of[s] = of.get(s, 0) + float(q)
@@ -103,11 +108,11 @@ def task(text, stuffs):
         if len(out) > TRIES:
             raise Refused(f"a day is enough for {TRIES} different blends")
         return Task("blend", blends=out, text=low)
-    if m := re.fullmatch(r"make (?:an? )?([a-z][a-z -]*?) of (\d*\.?\d+) ([a-z][a-z -]*)", low):
+    if m := re.fullmatch(rf"make (?:an? )?([a-z][a-z -]*?) of (\d*\.?\d+) ({NAME})", low):
         if m[3] not in stuffs:
             raise Refused(f"there is no stuff called {m[3]}")
         return Task("make", shape=m[1], stuff=m[3], size=float(m[2]), text=low)
-    if m := re.fullmatch(r"add (\d*\.?\d+) ([a-z][a-z -]*?) to (?:thing |[a-z]+ )?(\d+)", low):
+    if m := re.fullmatch(rf"add (\d*\.?\d+) ({NAME}) to (?:thing |[a-z]+ )?(\d+)", low):
         if m[2] not in stuffs:
             raise Refused(f"there is no stuff called {m[2]}")
         return Task("add", stuff=m[2], size=float(m[1]), n=int(m[3]), text=low)
@@ -240,7 +245,7 @@ class Earth:
             self.move(fuel, who, "*fire", whole * BURNS, "fire")
         key = tuple(sorted((t, max(1, round(100 * n / whole))) for t, n in of.items())), round(heat)
         if new := key not in self.recipes:
-            if not re.fullmatch(r"[a-z][a-z -]{1,20}", name) or name in self.stuffs or set(name.split()) & {"coin", "grain", "work", "deal", "page", "thing", "until", "day", "field", "of", "at", "as", "and"} or name in self.grounds:
+            if not 2 <= len(name) <= 21 or not re.fullmatch(NAME, name) or name in self.stuffs or set(name.split()) & {"coin", "grain", "work", "deal", "page", "thing", "until", "day", "field", "of", "at", "as", "and"} or name in self.grounds:
                 name = "".join(self.luck("name", len(self.stuffs)).choice(x) for x in SOUNDS) + str(len(self.stuffs))
                 name = "".join(chr(97 + int(c)) if c.isdigit() else c for c in name)
             self.stuffs[name] = self.law.work([(self.stuffs[x], n) for x, n in key[0]], round(heat))

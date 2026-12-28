@@ -1,6 +1,7 @@
 """Worlds that differ in one circumstance, larger valleys, and what is recognised in them (scripts/swarm/valley/first.py, forms.py)."""
 
 import json
+import re
 
 import pytest
 
@@ -645,3 +646,28 @@ def test_a_wide_pit_has_more_jobs_of_the_same_kind():
     assert len(two) == ground.WIDE * len(one) and len({j.name for j in two}) == len(two)
     assert sum(j.hard > 0 for j in two) == ground.WIDE * sum(j.hard > 0 for j in one)
     assert a.jobs("upper field") == b.jobs("upper field") and page.rules(a) == page.rules(b)
+
+
+def test_names_with_numbers_and_two_works_in_one():
+    """The rehearsal of the two worlds: six trials of a blend at different heats were refused, since their names had a number in them."""
+    g = first.morning(207, quiz.GAP).g
+    for do in ("blend 0.8 tesh 0.2 trat at 9 as probe9; blend 0.8 tesh 0.2 trat at 12 as probe12", "blend 1 probe9 1 nex and 1 murn at 15 as probe 9 b", "make vessel of 0.5 probe12", "add 0.5 probe12 to thing 1"):
+        t = ground.task(do, {*g.stuffs, "probe9", "probe12"})
+        assert t.kind == do.split()[0] and (t.kind != "blend" or [b[2] for b in t.blends] == re.findall("as ([a-z0-9 ]+)", do)) and t.stuff in ("", "probe12")
+    g.plan("Penn", "blend 0.8 tesh 0.2 trat at 9 as probe9; blend 0.8 tesh 0.2 trat at 12 as probe12")
+    g.night()
+    assert g.stock("Penn", "probe9") == g.stock("Penn", "probe12") == 1
+    deal(g, "Penn", [x("Penn", "0.5 probe12", "Cora"), x("Cora", "price('probe9') + 2 coin", "Penn")], "Cora")
+    assert 0.45 < g.stock("Cora", "probe12") <= 0.5
+    with pytest.raises(Refused, match="another day's"):
+        ground.task("blend 2.4 trat 9.6 nex at 12 as edgestuff; make edge of 12 edgestuff", g.stuffs)
+
+
+def test_an_offer_says_what_is_not_there():
+    g = first.morning(207, quiz.GAP).g
+    g.offer("Fern", [x("Fern", "500 coin", "you"), x("you", "2 nex", "Fern")], to=["Cora", "Moss"])
+    g.offer("Penn", [x("Penn", "3 nex", "Moss"), x("Moss", "5 coin", "Penn", "day 25")])
+    a, b, c = (next(r for r in page.stands(g, n) if "Fern" in r) for n in ("Cora", "Moss", "Fern"))
+    assert "Fern does not have 500 coin and you do not have 2 nex, so it cannot be signed" in a
+    assert "Fern does not have 500 coin, so" in b and "you do not have 500 coin, so" in c
+    assert not any("cannot be signed" in r for r in page.stands(g, "Penn"))
