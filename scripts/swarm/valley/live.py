@@ -20,16 +20,15 @@ from scripts.open_models import ROOT
 from scripts.swarm.firms import hosted
 from scripts.swarm.transition import live as before
 from scripts.swarm.valley import first, page, reading
-from scripts.swarm.valley.game import NEED, Refused
+from scripts.swarm.valley.game import DEAR, NEED, Refused
 
 OUT, PUBLISHED = ROOT / ".agentworld/runs/valley", ROOT / "outputs/valley"
 SOURCES = ("scripts/swarm/valley", "docs/plans/valley.md", "scripts/swarm/native/matter.py", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 MODELS = ("intellect4", "mistral5flash")
 STAGES = {"look": {"models": MODELS, "valleys": (207,), "versions": ("dear", "cheap"), "days": 30}}  # one valley, on whose first morning four people are kept on and all promises of the last week were kept
-STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": ("dear plenty vast bare waits x4", "cheap plenty vast bare waits x4"), "days": 60}  # forty-eight people who inherit nothing, where one large thing does more than many
+STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": tuple(f"{w} {p} plenty bare waits x2" for p in ("plain", "vast") for w in ("dear", "cheap")), "days": 50}  # twenty-four people who inherit nothing: where words are dear or cheap, and where one large thing does more than many or not
 STAGES["look_2"] = STAGES["look"] | {"models": ("mistral5flash",)}  # the same morning, after the faults that the first look showed were mended
 REPLY = 12000  # tokens that an answer may take, thinking included
-OLD = "What people here have long made engines of: {}. Its moves is about 45."
 
 
 def heard(reply):
@@ -51,8 +50,9 @@ class Table:
     def __init__(self, ask, seed, version):
         self.g, self.ask, self.name = first.morning(seed, version).g, ask, f"{version} {seed}"
         g = self.g
+        known = "; ".join(f"{k}s: {v}" for k, v in sorted(g.known().items()))
         for n in g.seats:
-            g.set(n, table=NEED * g.needing, note=("engines", OLD.format(g.lore)))
+            g.set(n, table=NEED * g.needing, note=("what people here have long made things of", known))
         last_night = next((i for i, e in enumerate(g.log) if e["day"] == g.day - 1), len(g.log))
         self.seen, self.came, self.shown, self.turns = dict.fromkeys(g.seats, last_night), {}, {n: [] for n in g.seats}, []
 
@@ -87,8 +87,8 @@ class Table:
             for those in (leads, [n for n in g.seats if n not in leads]):
                 if those := [n for n in those if (self.fresh(n) if look == 2 else not g.seats[n].waits or page.calls(g, n, self.seen[n]))]:
                     for n in those:
-                        if g.seats[n].waits and n not in looked:
-                            g.look(n)
+                        if g.seats[n].waits:
+                            g.look(n, anew=n not in looked)  # what was planned an hour ago still holds
                     looked |= set(those)
                     self.wave(pool, those, look)
         g.night()
@@ -106,7 +106,9 @@ class Table:
 
 
 def stand_in(t):
-    """Fills in the form as an agent would, to try the page and to count. It is no player: scripts that live here are in players.py."""
+    """Fills in the form as agents did in the first look, to try the page and to count: where words are cheap, three in four offers and
+    messages went to all. It is no player: scripts that live here are in players.py."""
+    everybody = t.g.word < DEAR / 10
 
     def go(x):
         _, day, look, who = x["seed"].rsplit(" ", 3)
@@ -121,10 +123,12 @@ def stand_in(t):
                 acts.append({"do": "work", "text": jobs.pop(0).name})
             if len(jobs) > 1 and look == "1" and g.stock(who, "coin") > 40:
                 n = ("Lark", "Penn", "Cora", "Nye")[(int(day) + len(who)) % 4]
-                acts.append({"do": "offer", "text": "one day", "lines": [{"who": n, "gives": f"a day's work on {jobs[0].name}", "to": who, "when": "today"}, {"who": who, "gives": "6 coin", "to": n, "when": "today", "if": "kept(1)"}]})
+                acts.append({"do": "offer", "text": "one day", "to": "all" if everybody else "", "lines": [{"who": n, "gives": f"a day's work on {jobs[0].name}", "to": who, "when": "today"}, {"who": who, "gives": "6 coin", "to": n, "when": "today", "if": "kept(1)"}]})
         acts += [{"do": "sign", "on": str(o.n)} for o in g.offers.values() if who in o.heard and who in o.parties][:2]
         if look == "1":
-            acts += [{"do": "note", "name": "plan", "text": f"On day {day} I did what I always do. " * 6}, {"do": "tell", "to": "Nye", "text": "Is there anything new?"}][: 2 if who == "Reed" else 1]
+            acts += [{"do": "note", "name": "plan", "text": f"On day {day} I did what I always do. " * 6}, {"do": "tell", "to": "all" if everybody else "Nye", "text": "I look for work, or for somebody who sells grain, and would like to hear from you. " * 2}][: 2 if everybody or who == "Reed" else 1]
+            if g.patient and not page.runs(g, who) and not g.work_of(who) and len(who) > 4:
+                acts.append({"do": "wait", "days": "5"})
         text = json.dumps({"think": "", "acts": acts})
         return {"content": text, "raw": text, "tokens": 0, "prompt_tokens": 0, "finish": "stop"}
 

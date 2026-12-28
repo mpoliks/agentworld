@@ -31,6 +31,7 @@ MORE = (  # further hamlets of twelve, with the same trades in the same order, a
     ("Karl Lila Milo Nora Otto Petra Remy Sena Theo Uma Vance Willa", "old field, new field, gully, yard"),
     ("Xena Yosef Zara Amos Blythe Cato Dita Enzo Flora Gael Hedy Isak", "stone field, sandy field, cutting, furnace"),
 )
+SOON = 2  # days: what is given for coin within these is sold. What comes later is a promise, and coin for that is no price
 HAMLETS = ((dict(SEATS), GROUNDS), *((dict(zip(a.split(), SEATS.values(), strict=True)), tuple((n, brings, land, a.split()[i]) for i, (n, (_, brings, land, _)) in enumerate(zip(b.split(", "), GROUNDS, strict=True)))) for a, b in MORE))
 FIRST = {"farm": (40, 60), "pit": (15, 30), "workshop": (15, 30), "work": (12, 20), "saver": (15, 220), "bank": (15, 100), "trader": (25, 120)}  # grain, coin
 NEED, MOST, FLOOR = 2.0, 4.0, -3.0  # grain a day for a household; how many times that it can eat at most; and how far somebody can be behind with it
@@ -71,6 +72,7 @@ class Seat:
     notes: dict = field(default_factory=dict)
     hamlet: int = 0
     waits: int = 0  # the day on which it looks again
+    ears: tuple = ()  # whose words to many it wants to be called for
     mail: list = field(default_factory=list)
 
 
@@ -113,6 +115,7 @@ class Deal:
     asked: dict = field(default_factory=dict)  # line: (day, number)
     yes: dict = field(default_factory=lambda: defaultdict(set))
     over: int | None = None
+    long: tuple = ()  # the lines that were for more than one day when all signed, whatever became of them
 
     def holder(self, party):
         some = self.gets.get(party)
@@ -130,6 +133,7 @@ class Valley(Earth):
     def __init__(self, seed, word=DEAR, flat=False, hamlets=1):
         self.seed, self.word, self.flat, self.day = seed, word, flat, 1
         self.began, some = (seed, word, flat, hamlets), HAMLETS[:hamlets]
+        self.turning = False
         self.needing, self.lump, self.loose, self.held, self.patient, self.vast = 1.0, LUMP, False, set(), False, False  # what else can differ between worlds (see turn), and lines that somebody holds back
         self.days_jobs, self.acts, self.inside, self.without, self.spoken = {}, [], False, frozenset(), 0.0  # without: deals that never come about, to see what rests on them
         self.seats, self.purses, self.stocks = {n: Seat(n, k, hamlet=i) for i, (who, _) in enumerate(some) for n, k in who.items()}, {}, defaultdict(lambda: defaultdict(float))
@@ -300,6 +304,8 @@ class Valley(Earth):
                 a.what = self.named(a.what)
                 if a.n not in self.deals or a.what not in self.deals[a.n].gets:
                     raise Refused(f"{a.what} gets nothing from deal {a.n}")
+                if a.times() != 1 and a.cond:
+                    raise Refused("what somebody gets is given once and for good: with an if, write the day, or once from one day to another")
                 if a.times() != 1:  # on each day from now to the end of that deal, which comes to the same as once and for good
                     ends = [x.last for x in self.deals[a.n].lines]
                     if a.last is not None and (None in ends or a.last < max(ends)):
@@ -309,10 +315,17 @@ class Valley(Earth):
                 a.what = self.named(a.what)
                 if a.what not in self.purses:
                     raise Refused(f"{a.what} is not a purse")
+                if a.to in self.purses:
+                    raise Refused("a purse cannot speak, so it cannot have the say over another")
             if a.kind == "thing" and a.n not in self.things:
                 raise Refused(f"there is no thing {a.n}")
             if a.kind == "work" and a.who in self.purses:
                 raise Refused("a purse has no hands")
+            if a.kind == "work" and a.job:
+                t = task(a.job, self.stuffs)
+                if t.kind == "job":
+                    self.job(t.job)  # there is one of that name
+                a.job = t.text
             for name, args in a.calls:
                 self.check(name, args, len(out), {p for x in out for p in (x.who, x.to)})
             if self.flat and (a.kind == "gets" or any(c in ("got", "price") and (c == "got" or str(x[0]).startswith("deal")) for c, x in a.calls)):
@@ -358,6 +371,9 @@ class Valley(Earth):
         if not set(ends) <= set(parties):
             raise Refused("only those who have a part in a deal can end it")
         said = " ".join(self.said_back(rows, ends)) + " " + str(text)
+        if int(days) <= 1:
+            for a in rows:
+                a.fresh = False  # it is signed today or never
         o = Offer(self.next_offer, by, rows, parties, hear, max(1, int(times)), self.day + max(1, int(days)) - 1, ends, str(text), board=board)
         if board:
             self.may(by, board, "write")
@@ -413,13 +429,15 @@ class Valley(Earth):
         for a in o.lines:
             me = (lambda t: re.sub(r"'you'|\"you\"", f"'{you}'", t)) if you else str
             b = L.Line(**{**a.__dict__, "since": {}, "much": me(a.much), "cond": me(a.cond), "calls": [(c, tuple(you if you and w == "you" else w for w in x)) for c, x in a.calls]})
+            if b.fresh:
+                b.first, b.last, b.fresh = self.day, self.day, False
             for k in ("who", "to", "asks"):
                 if getattr(b, k) == "you":
                     setattr(b, k, you)
             b.since = {c: self.cum[c[0], c[1][0]] for c in b.calls if L.SEEN[c[0]][1]}
             rows.append(b)
         parties = tuple(you if p == "you" else p for p in o.parties)
-        d = Deal(self.next_deal, rows, parties, self.day, tuple(you if p == "you" else p for p in o.ends), o.n, o.by, {a.to: {a.to: 1.0} for a in rows})
+        d = Deal(self.next_deal, rows, parties, self.day, tuple(you if p == "you" else p for p in o.ends), o.n, o.by, {a.to: {a.to: 1.0} for a in rows}, long=tuple(k for k, a in enumerate(rows, 1) if a.times() != 1))
         self.deals[d.n], self.next_deal = d, self.next_deal + 1
         o.times -= 1
         if o.times < 1:
@@ -443,11 +461,12 @@ class Valley(Earth):
         return a.kind != "page" or who in self.seats and a.what in self.seats[who].notes
 
     def priced(self, d):
-        now = [a for a in d.lines if a.first == 0]
+        """What something was sold for: two lines, both given on the same day, one of them coin."""
+        now = [a for k, a in enumerate(d.lines, 1) if a.times() == 1 and not a.once and max(a.first, d.born) == max(d.lines[0].first, d.born) and d.done[k]]
         if len(d.lines) == len(now) == 2:
             coin = next((a for a in now if a.kind == "amount" and a.what == "coin"), None)
             other = next((a for a in now if a is not coin), None)
-            if coin and other and coin.who == other.to and not coin.cond and not other.cond:
+            if coin and other and coin.who == other.to and not coin.asks and not other.asks:
                 x, k = d.paid[d.lines.index(coin) + 1], d.lines.index(other) + 1
                 if other.kind == "amount" and d.paid[k] > 0:
                     self.last[other.what] = x / d.paid[k]
@@ -651,15 +670,17 @@ class Valley(Earth):
                     self.note("home", who=s.name, whose=d[0].holder(d[1].to))
                 self.move("grain", "*ground", s.name, self.wild(s.name), "wild")
                 continue
-            whose, t = (d[0].holder(d[1].to), task(d[1].job, self.stuffs)) if d and d[1].job else self.told.get(s.name, (s.name, s.doing)) if d else (s.name, s.doing)
+            named = d and d[1].job
+            whose, t = (d[0].holder(d[1].to), None) if named else self.told.get(s.name, (s.name, s.doing)) if d else (s.name, s.doing)
             ok = False
-            if t and t.kind != "nothing":
+            if named or t and t.kind != "nothing":
                 try:
+                    t = task(named, self.stuffs) if named else t
                     self.perform(s.name, t, whose)
                     ok = True
-                    self.note("did", who=s.name, whose=whose, work=t.kind, deal=d[0].n if d and whose != s.name else None, named=bool(d and d[1].job), bound=bool(d and d[1].times() != 1), alone=whose != s.name and whose in self.purses and self.purses[whose].say <= {s.name})
+                    self.note("did", who=s.name, whose=whose, work=t.kind, deal=d[0].n if d and whose != s.name else None, named=bool(d and d[1].job), bound=bool(d and d[2] in d[0].long), alone=whose != s.name and whose in self.purses and self.purses[whose].say <= {s.name})
                 except Refused as e:
-                    self.note("could not", who=s.name, whose=whose, task=t.text, why=str(e))
+                    self.note("could not", who=s.name, whose=whose, task=named or t.text, why=str(e))
             if not ok:
                 self.move("grain", "*ground", s.name, self.wild(s.name), "wild")
             if d:
@@ -747,7 +768,7 @@ class Valley(Earth):
                     raise Refused(f"{a.who} does not have {f'{x:g} {a.what}' if a.kind == 'amount' else L.what(a)}")
                 d.kept[k] = False
                 if a.kind == "amount":
-                    some = 0.0 if (n, k) in self.held else max(0.0, min(x, self.stock(a.who, a.what)))
+                    some = 0.0 if (n, k) in self.held else self.brings(a.who, a.what, x)
                     self.pay(d, k, some)
                     self.owed.append({"day": self.day, "deal": n, "line": k, "who": a.who, "what": a.what, "left": x - some})
                 self.note("broken", deal=n, line=k, who=a.who, to=a.to, says=L.says(a), short=round(x, 2) if a.kind == "amount" else None)
@@ -756,14 +777,14 @@ class Valley(Earth):
         if (d.n, k) in self.held:
             return False
         if a.kind == "amount":
-            if x > 1e-9 and self.stock(a.who, a.what) < x - 1e-9:
+            if x > 1e-9 and self.brings(a.who, a.what, x) < x - 1e-9:
                 return False
             self.pay(d, k, x)
             return True
         to = d.holder(a.to)
         if a.kind == "work":
             return bool(self.showed.get((d.n, k)))
-        if not self.can_give(a.who, a):
+        if not self.can_give(a.who, a) or a.kind == "thing" and a.who in self.purses and self.stock(a.who, "grain") < self.carrying(a.who):
             return False
         if a.kind == "thing":
             t = self.things[a.n]
@@ -792,9 +813,11 @@ class Valley(Earth):
 
     def carry(self, who):
         """Matter has to be brought. Whoever is out of grain brings it all the same, and is as far behind as can be."""
+        self.move("grain", who, "*road", min(self.carrying(who), max(0.0, self.stock(who, "grain") - (FLOOR if who in self.seats else 0.0))), "carried")
+
+    def carrying(self, who):
         c = self.best(who, "cart")
-        x = CARRY * (1 - min(1.0, 1.5 * self.good(c)) if c else 1.0)
-        self.move("grain", who, "*road", min(x, max(0.0, self.stock(who, "grain") - FLOOR)), "carried")
+        return CARRY * (1 - min(1.0, 1.5 * self.good(c)) if c else 1.0)
 
     def pay(self, d, k, x):
         if x <= 1e-9:
@@ -807,15 +830,29 @@ class Valley(Earth):
                 self.move(a.what, to, "*road", x * part * LOSS, "lost on the way", d.n)
         if a.what == "coin":
             self.cum["got", d.n] += x
-            if any(b.who == a.to and (not b.cond or d.done[j]) and (b.kind in ("work", "thing", "ground") or b.kind == "amount" and b.what != "coin") for j, b in enumerate(d.lines, 1)):  # a pledge is not a sale
+            if any(b.who == a.to and (b.kind in ("work", "thing", "ground") or b.kind == "amount" and b.what != "coin") and self.sale(d, j, b) for j, b in enumerate(d.lines, 1)):
                 self.cum["sold", a.to] += x
                 self.cum["spent", a.who] += x
         else:
             self.carry(a.who)
 
+    def sale(self, d, j, b):
+        """Whether what a line gives has been given, or is to be given within days, whatever else happens. Coin that comes back as grain
+        much later was lent, and a pledge is not a sale."""
+        sure = not b.asks and (not b.cond or re.fullmatch(r"\s*(?:kept|done)\(\d+\)\s*", b.cond))
+        return bool(d.done[j]) or bool(sure) and b.first == 0 and d.born == self.day or bool(sure) and any(b.due(self.day + i) for i in range(SOON + 1))
+
+    def brings(self, who, what, x):
+        """How much of something somebody can bring. People bring what they have even when they are out of grain. A purse has to pay for it."""
+        has = max(0.0, self.stock(who, what))
+        if who in self.purses and what != "coin":
+            spare = self.stock(who, "grain") - self.carrying(who)
+            has = min(has, max(0.0, spare)) if what == "grain" else has if spare >= 0 else 0.0
+        return min(x, has)
+
     def collect(self):
         for o in self.owed:
-            d, x = self.deals[o["deal"]], 0.0 if (o["deal"], o["line"]) in self.held else min(o["left"], max(0.0, self.stock(o["who"], o["what"])))
+            d, x = self.deals[o["deal"]], 0.0 if (o["deal"], o["line"]) in self.held else self.brings(o["who"], o["what"], o["left"])
             if x > 1e-9:
                 self.pay(d, o["line"], x)
                 o["left"] -= x
@@ -851,7 +888,14 @@ class Valley(Earth):
         self.spoken = 0.0
         self.work()
         self.collect()
+        for d in self.deals.values():
+            for k, a in enumerate(d.lines, 1):
+                if a.asks and a.due(self.day) and not d.wants(k, self.day) and not (a.once and d.done[k]):
+                    d.kept[k] = False  # nobody asked, so nothing is given
         self.settle([(d, k) for d in list(self.deals.values()) for k, a in enumerate(d.lines, 1) if a.due(self.day) and d.wants(k, self.day) and not (a.once and d.done[k])])
+        for d in list(self.deals.values()):
+            if len(d.lines) == 2 and any(a.first for a in d.lines) and all(max(a.first, d.born) == self.day for a in d.lines):
+                self.priced(d)
         row = {"day": self.day, "eaten": {}, "comfort": {}, "needs": {n: self.needs(n) for n in self.seats}}
         for s in self.seats.values():
             x = max(0.0, min(s.table, MOST * row["needs"][s.name], self.stock(s.name, "grain")))
@@ -872,30 +916,27 @@ class Valley(Earth):
         self.day += 1
         for s in self.seats.values():
             if s.waits <= self.day:
-                s.doing, s.away, s.waits = None, False, 0
+                s.doing, s.away, s.waits, s.ears = None, False, 0, ()
+            elif s.doing and s.doing.kind in ("blend", "make", "add"):
+                s.doing = None  # that was done once, and is not done again without a look
 
     @act
-    def turn(self, word, flat=False, least=0.0, need=1.0, lump=None, loose=False, bare=False, patient=False, vast=False):
+    def turn(self, word, flat=False, least=0.0, need=1.0, lump=None, loose=False, bare=0, patient=False, vast=False, turning=False):
         """What the world is like from now on. Everybody has lived through the same days until then.
         word: what a word costs. flat: what one gets from a deal cannot be given on. least: grain that everybody has at least on this
         morning, so that nobody is too poor to speak. need: how much a household needs, beside what it needed before. lump: how much less
         than its part a part of an engine does (1: just its part). loose: whoever has promised something can hold it back.
-        bare: all deals are struck off, nobody owes anything, and each ground is back with whoever had it on the first day.
+        bare: nothing has gone before. Nobody has made or signed anything, and everybody has what they start with.
         patient: whoever wants to can let days go by without looking.
-        vast: an engine can be larger than full size, and then does more than its part."""
-        self.patient, self.vast = patient, vast
+        vast: an engine can be larger than full size, and then does more than its part.
+        turning: each ground has better and worse times, and only whoever runs it sees what its jobs bring."""
+        self.patient, self.vast, self.turning = patient, vast, turning
+        self.days_jobs.clear()
         self.word, self.flat, self.needing, self.lump, self.loose = word, flat, need, lump or self.lump, loose
         if bare:
-            for d in self.deals.values():
-                for a in d.lines:
-                    if a.last is None or a.last >= self.day:
-                        a.first, a.last = min(a.first, self.day), self.day - 1
-                d.over = d.over or self.day - 1
-            self.owed = []
-            for _, rows in HAMLETS[: self.began[3]]:
-                for name, _, _, who in rows:
-                    x = self.grounds[name]
-                    x.owner, x.run, x.until = who, who, None
+            if self.deals or self.things or self.days:
+                raise Refused("something has gone before")
+            self.day = bare  # the same day as in the other worlds, so that jobs and hard days are the same too
         for n in self.seats:
             if (short := least - self.stock(n, "grain")) > 0:
                 self.move("grain", "*before", n, short, "start")
@@ -912,17 +953,19 @@ class Valley(Earth):
             s.notes[str(note[0])[:60]] = str(note[1])[:4000]
 
     @act
-    def wait(self, by, days):
+    def wait(self, by, days, ears=()):
         """What was planned stands until then."""
         if not self.patient or not 1 <= days <= 20:
             raise Refused("one waits 1 to 20 days")
-        self.seats[by].waits = self.day + days
+        self.seats[by].waits, self.seats[by].ears = self.day + days, tuple(self.named(x) for x in ears)
 
     @act
-    def look(self, by):
-        """Somebody who waited looks after all, and plans the day anew."""
+    def look(self, by, anew=True):
+        """Somebody who waited looks after all. anew: and plans the day anew, since the plan was made on another day."""
         s = self.seats[by]
-        s.doing, s.away, s.waits = None, False, 0
+        s.waits, s.ears = 0, ()
+        if anew:
+            s.doing, s.away = None, False
 
     @act
     def forget(self, by, title):
@@ -934,7 +977,7 @@ class Valley(Earth):
         for who, some in self.stocks.items():
             for what, x in some.items():
                 whole[what] += x
-                if not who.startswith("*") and x < (FLOOR if what == "grain" else 0) - 1e-6:
+                if not who.startswith("*") and x < (FLOOR if what == "grain" and who in self.seats else 0) - 1e-6:
                     raise AssertionError(f"{who} has {x} {what}")
         assert all(abs(x) < 1e-6 for x in whole.values()), {k: v for k, v in whole.items() if abs(v) > 1e-6}
         for d in self.deals.values():

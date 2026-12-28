@@ -28,6 +28,7 @@ FIT = {"edge": 2.0, "engine": 40.0, "core": 3.0, "vessel": 3.0, "cart": 3.0}  # 
 WEAR = 0.006  # of a thing of toughness 10, that a day of use takes away
 VAST, GAIN = 160.0, 1.25  # where engines can be larger than full size: how large, and by what power of its size one then does more. One of 160 does as much as 5.7 of 40, and takes what 4 of them take
 SMALL = 0.15  # a thing worn down to this is gone
+TIMES, LEVELS = (14, 28), (0.6, 1.0, 1.4)  # for how many days a ground is better or worse than usual, and by how much
 KNOWN = (43.0, 47.0)  # how well what people have long made engines of moves: good enough, and by far not the best that there is
 
 
@@ -139,6 +140,17 @@ class Earth:
                 return a, b, part, heat
         return None
 
+    def known(self):
+        """What people have long made each of the five shapes of: a blend of two that does about as well as the one for engines, or the best of many that they tried."""
+        out, r = {}, random.Random(f"known {self.seed}")
+        for shape, prop in SHAPES.items():
+            tried = [(r.sample(range(4), 2), r.choice((20, 35, 50, 65, 80)), r.choice((3, 6, 9, 12, 15, 18))) for _ in range(60)]
+            some = [(self.law.work([(self.law.raw[a], part), (self.law.raw[b], 100 - part)], heat).has[prop], a, b, part, heat) for (a, b), part, heat in tried]
+            has, a, b, part, heat = max(some, key=lambda x: (min(x[0], KNOWN[1]) if x[0] <= KNOWN[1] else -x[0]))
+            out[shape] = f"blend {part / 100:.2f} {self.raw[a]} {1 - part / 100:.2f} {self.raw[b]} at {heat}, for {prop} of about {has:.0f}"
+        out["engine"] = f"{self.lore}, for moves of about 45"
+        return out
+
     def luck(self, *key):
         return random.Random(f"{self.seed} {' '.join(map(str, key))}")
 
@@ -155,7 +167,7 @@ class Earth:
         r = self.luck("jobs", ground, day)
         many, some = JOBS[g.brings]
         good = set(r.sample(range(many), some))
-        level = g.land * (0.5 if r.random() < QUIET else 1.0) * (LEFT if self.fails(ground, day) else 1.0)
+        level = g.land * (0.5 if r.random() < QUIET else 1.0) * (LEFT if self.fails(ground, day) else 1.0) * self.time_of(ground, day)
         out = []
         for k in range(many):
             u, short = level * r.uniform(*(GOOD if k in good else POOR)), ground.split()[0]
@@ -165,6 +177,15 @@ class Earth:
                 layer = 0 if k < 4 else k - 3  # two jobs lie deeper, and need something harder
                 out.append(Job(f"{short} {k + 1}", ground, self.raw[layer * RAW + r.randrange(RAW)], round(u * UNITS, 1), HARD[layer]))
         return out
+
+    def time_of(self, ground, day):
+        """How much of what it usually brings a ground brings in these weeks, where grounds have better and worse times."""
+        if not self.turning:
+            return 1.0
+        r, last, now = self.luck("times", ground), 0, 1.0
+        while last < day:
+            last, now = last + r.randint(*TIMES), r.choice([x for x in LEVELS if x != now])
+        return now
 
     def fails(self, ground, day):
         return any(self.luck("spell", ground, d).random() < SPELL for d in range(max(1, day - SPAN + 1), day + 1))

@@ -119,6 +119,7 @@ class Line:
     last: int | None = 0  # None: until it is ended
     every: int = 1
     once: bool = False
+    fresh: bool = False  # today, or the work of today: the day is the one on which the last one signs
     cond: str = ""
     asks: str = ""  # only if this one asks on the day
     calls: list = field(default_factory=list)
@@ -143,8 +144,9 @@ def when(text, today):
     t = " ".join(str(text or "now").lower().split()).rstrip(".")
     t = re.sub(r",? ?until (?:the deal is ended|it is ended|(?:somebody|someone|one) ends (?:it|the deal))$", "", t)
     t = re.sub(r"^(?:on )?each day", "every day", re.sub(r"^once,? on (?:a|one) day", "once", re.sub(r"^(?:on )?every (\d+)(?:st|nd|rd|th) day", r"every \1 days", t)))
+    t = "today" if t in ("on the day on which the last one signs", "the day on which the last one signs") else t
     if t in ("now", "at once", "today"):
-        return {"first": 0, "last": 0} if t != "today" else {"first": today, "last": today}
+        return {"first": 0, "last": 0} if t != "today" else {"first": today, "last": today, "fresh": True}
     if m := re.fullmatch(r"(?:on )?day (\d+)", t):
         d = {"first": int(m[1]), "last": int(m[1])}
     elif m := re.fullmatch(r"(once|every day|every (\d+) days?),?(?: from)?(?: day)? (\d+)(?:(?: to| until)(?: day)? (\d+))?(?: on)?", t):
@@ -196,7 +198,7 @@ def line(x, today, stuffs, grounds):
     if not a.who or not a.to or a.who == a.to:
         raise Refused(f"a line needs somebody who gives and somebody else who gets: {x}")
     if a.kind == "work" and a.first == 0:
-        a.first = a.last = today
+        a.first, a.last, a.fresh = today, today, True
     if a.kind not in ("amount", "work") and a.times() != 1 and not (a.kind == "gets" and a.every == 1):  # on each day: see draft
         raise Refused(f"{x.get('gives')} can be given only once: now, on one day, or once from one day to another")
     if a.asks and a.first == 0:
@@ -210,6 +212,8 @@ def days(a):
         return "at once"
     if a.once:
         return f"once, on a day from {a.first} to {a.last}"
+    if a.fresh:
+        return "on the day on which the last one signs"
     if a.last == a.first:
         return f"on day {a.first}"
     step = "on each day" if a.every == 1 else f"on every {a.every}th day"

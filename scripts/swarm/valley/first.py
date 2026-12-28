@@ -14,7 +14,7 @@ from scripts.swarm.valley.players import Script, Style, Town
 BEFORE = 20
 LEAST = 10.0  # grain that everybody has at least on the first morning. The scripts left somebody with next to nothing in 29 of 32 valleys, and whoever has nothing cannot pay for a word
 VERSIONS = {"dear": (DEAR, False), "cheap": (CHEAP, False), "cheap and flat": (CHEAP, True)}
-WAYS = {"word": ("dear", "cheap"), "need": ("lean", "plenty"), "start": ("big", "small"), "promises": ("kept", "loose"), "past": ("old", "bare"), "people": ("x1", "x2", "x4", "x8"), "looks": ("daily", "waits"), "projects": ("plain", "vast")}  # what can differ; the first of each is how it was
+WAYS = {"word": ("dear", "cheap"), "need": ("lean", "plenty"), "start": ("big", "small"), "promises": ("kept", "loose"), "past": ("old", "bare"), "people": ("x1", "x2", "x4", "x8"), "looks": ("daily", "waits"), "projects": ("plain", "vast"), "grounds": ("steady", "turning")}  # what can differ; the first of each is how it was
 PEOPLE = Style("keep", "pool", most=1)  # one farm has got as far as an engine, and it is not paid off
 
 
@@ -32,25 +32,27 @@ def papers(s):
 
 
 def terms(version):
-    """What a world is like, from words such as "cheap plenty small". What is not said is as it was: lean, big, kept, old."""
+    """What a world is like, from words such as "cheap plenty small". What is not said is as it was: lean, big, kept, old.
+    bare: no scripts have lived there, so there is no engine, no deal and no news, and people have what they start with."""
     if version in VERSIONS:
         return dict(zip(("word", "flat"), VERSIONS[version], strict=True))
     said = version.split()
     if not said or said[0] not in WAYS["word"] or len(set(said)) != len(said) or any(sum(x in said for x in some) > 1 for some in WAYS.values()) or set(said) - {x for two in WAYS.values() for x in two}:
         raise ValueError(version)
-    return {"word": VERSIONS[said[0]][0], "need": 0.5 if "plenty" in said else 1.0, "lump": 1 if "small" in said else LUMP, "loose": "loose" in said, "bare": "bare" in said, "patient": "waits" in said, "vast": "vast" in said}
+    return {"word": VERSIONS[said[0]][0], "need": 0.5 if "plenty" in said else 1.0, "lump": 1 if "small" in said else LUMP, "loose": "loose" in said, "bare": (BEFORE + 1) * ("bare" in said), "patient": "waits" in said, "vast": "vast" in said, "turning": "turning" in said}
 
 
 def morning(seed, version="dear"):
     """The scripts are given back too, so that some can go on as people did."""
     many = next((int(x[1:]) for x in version.split() if x in WAYS["people"]), 1)
-    s = Town(Valley(seed, DEAR, False, many), PEOPLE) if many > 1 else Script(Valley(seed, DEAR), PEOPLE)
+    s, how = Town(Valley(seed, DEAR, False, many), PEOPLE) if many > 1 else Script(Valley(seed, DEAR), PEOPLE), terms(version)
     for one in s.all if many > 1 else [s]:
         one.taught = s.g.lore
-        papers(one)
-    for _ in range(BEFORE):
+        if not how.get("bare"):
+            papers(one)
+    for _ in range(0 if how.get("bare") else BEFORE):
         s.day()
-    s.g.turn(least=LEAST, **terms(version))
+    s.g.turn(least=LEAST, **how)
     return s
 
 

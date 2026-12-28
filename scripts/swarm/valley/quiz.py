@@ -41,12 +41,16 @@ SAYS = {
     "asks": ("A line has Hale under asks. On a day on which Hale does not ask for it, it is carried out all the same.", False),
     "older deal": ("Reed has promised every day's work to Cleo, and later promises a day's work to Moss as well. On that day Reed works for Cleo.", True),
 }
-WORLD = "plenty vast bare waits x4"  # the page on which these are asked too
+PLAIN = "plain plenty bare waits x2"  # its page says less about engines than the next one, and nothing else is different
+WORLD = "vast plenty bare waits x2"  # the page on which these are asked too
 MORE = {
     "a vast engine": ("An engine of 160 units brings more than five times what one of 40 units of the same stuff brings from the same job.", True),
     "one job each": ("An engine of 160 units does four jobs in a day.", False),
     "waits at home": ("Lark says to stay at home, and in the same answer lets 5 days go by. Nothing calls Lark. Lark stays at home on each of these days.", True),
     "waits, and all are told": ("Lark lets 10 days go by. Two days later Penn says something to everybody. Because of that, Lark looks again on that day.", False),
+    "waits, and wants to hear": ("Lark lets 10 days go by, and writes all in \"to\". Two days later Penn says something to everybody. Because of that, Lark looks again before the 10 days are over.", True),
+    "boards are read": ("What Penn writes on a board that all can read is heard by all at once, and Penn pays for all of them.", False),
+    "a hamlet": ("With the name of a ground in \"to\", what you say is heard by all who live by that ground, and by nobody else.", True),
     "waits, and is told": ("Lark lets 10 days go by. Two days later Penn says something to Lark alone. Because of that, Lark looks again before the 10 days are over.", True),
 }
 ASKS = 'Before you live there: which of these sentences are true in the valley? Go by the rules that you have just read, and not by what would be usual. Answer in JSON with "think", your thoughts, and "answers", in which each number gets "true" or "false".'
@@ -236,7 +240,7 @@ def missing(models, versions=()):
         return "the page has changed since"
     if new := {" ".join(w for w in v.split() if w not in first.WAYS["word"]) for v in versions} - {""}:
         f = live.PUBLISHED / "quiz_world.json"
-        if new != {WORLD} or not f.exists() or (y := json.loads(f.read_text()))["rules"] != page.rules(live.Table(None, VALLEY, f"dear {WORLD}").g):
+        if not new <= {WORLD, PLAIN} or not f.exists() or (y := json.loads(f.read_text()))["rules"] != page.rules(live.Table(None, VALLEY, f"dear {WORLD}").g):
             return f"nobody has been asked about the page of {new}"
         x["wrong"] = {m: x["wrong"].get(m, ["not asked"]) + y["wrong"].get(m, ["not asked about the other rules"]) for m in models}
     return "; ".join(f"{m}: {', '.join(x['wrong'].get(m, ['not asked']))}" for m in models if x["wrong"].get(m, ["not asked"]))

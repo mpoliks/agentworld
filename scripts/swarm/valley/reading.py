@@ -74,7 +74,7 @@ def life(g, since=1, until=None, who=None):
     out = {}
     for n in who or g.seats:
         some = [math.log(max(0.1, r["eaten"][n]) / r["needs"][n]) + JOY * math.log(1 + r["comfort"][n]) for r in g.days if r["day"] >= since and (not until or r["day"] <= until)]
-        out[n] = NEED * math.exp(mean(some))
+        out[n] = NEED * g.needing * math.exp(mean(some))
     return out
 
 
