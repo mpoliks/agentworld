@@ -11,6 +11,9 @@ class Day(Fixture):
         self.status = 'waiting'
         self.controllers = {}
 
+    def direct_plan(self):
+        return [dict(do='remember',text='new_direct_note')]
+
     def settle(self, ticket):
         if self.status!='waiting' or self.approved is None or self.approved is not ticket:
             raise ValueError('no active one-day approval')
@@ -25,7 +28,8 @@ class Day(Fixture):
             if n==self.seat:
                 sources[n]='mock'
             elif n==g.name:
-                orders[n]=[dict(do='remember',text='new_direct_note')]
+                orders[n]=self.direct_plan()
+                validate(orders[n])
                 sources[n]='direct-fixture'
             else:
                 orders[n]=collect(view)
