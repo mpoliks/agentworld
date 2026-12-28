@@ -1,6 +1,8 @@
 # The valley: one nation, from the ground to paper on paper
 
-*Designed on 27 December 2026, and rebuilt on the same day after [an outside review](#what-the-outside-review-changed). The valley, its first morning and its measures are [built and checked for nothing](#what-is-built-and-what-the-free-checks-show). No model has played it yet. It comes after [Orders or offers](orders.md) and leads back to [the eight nations](transition.md).*
+*Designed on 27 December 2026, and rebuilt on the same day after [an outside review](#what-the-outside-review-changed). The valley, its first morning and its measures are [built and checked for nothing](#what-is-built-and-what-the-free-checks-show). Models have [had a first look](#what-the-first-look-showed). It comes after [Orders or offers](orders.md) and leads back to [the eight nations](transition.md).*
+
+**The question, put better (28 December).** *Given an open game, under what circumstances do agents make credit, a stock market, firms and the like?* The models know what all of these are. So it is no feat if one of them writes down a loan. What we do not know is **when they bother.** [How we ask that](#under-what-circumstances) comes first in line now. The two questions below are parts of it.
 
 **What it is for.** Two questions, in one place, with the same agents:
 
@@ -182,6 +184,48 @@ This is one round of mending more than the two that we had allowed ourselves. **
 A history is twelve agents, twenty to thirty days and two looks a day: 480 to 720 answers.
 
 The page says exactly what the game does: what each sum counts and since when, in what order things move, what a word costs, who can end what. It has none of our names for things, no examples of deals, and does not tell anybody that they are a bank or a saver. It says what they have. **The view from the side** is built ([`view.py`](../../scripts/swarm/valley/view.py)). It plays the recorded answers through the game once more, checks that every entry in the books comes out the same, and shows the valley as a game that one can watch: the ground below, the homes on it, and every deal that still holds hanging above them, one storey higher for each promise it rests on.
+
+## Under what circumstances?
+
+*Written on 28 December 2026, before any agent has played in such a world.*
+
+**The circumstances are switches.** Each changes one thing about the world, and the page says only what that thing is. No agent is told what it might be good for.
+
+| Switch | As it was | The other way | What it could call for |
+|---|---|---|---|
+| What a word costs | dear | a hundredth | firms, where words are dear |
+| What a household needs | much | half | putting something by at all |
+| Whether an engine can start small | no | yes | less need for other people's coin |
+| Whether one large thing does more than many small ones | no | yes: an engine four times as large does almost six times as much | raising coin from many |
+| Whether promises keep themselves | yes | whoever has to give can hold it back | pledges, judges, names that count |
+| What was there before | staff, loans, a share, deposits | nobody owes anybody anything | we see what is *made*, and not what is left over |
+| How many people | 12 | 24, 48 or 96, in hamlets with their own fields, pit and workshop | trade in claims: with twelve, there is hardly anybody to sell one to |
+| Whether one can let days go by | everybody looks each day | up to 20 days, unless something calls | long histories that can be paid for |
+
+**First we find out for nothing what would pay where.** Scripts live in each world once with and once without an institution, from the same mornings ([`where.py`](../../scripts/swarm/valley/where.py); [eight worlds of twelve people](../../outputs/valley/where.json), sixteen mornings each; [larger valleys](../../outputs/valley/large.json), twelve mornings each).
+
+| | Where it pays, for scripts |
+|---|---|
+| **Keeping people on** | wherever words are dear, and nowhere where they are cheap. In all eight worlds, after 30 days and after 100 |
+| **Lending for an engine** | brings more in nearly everywhere, most where words are cheap. It does little for a typical household, and over 100 days whoever lives worst tends to live worse |
+| **Raising coin from many for one large engine** | everywhere where large things do more. After 100 days each person brings in 6 to 7 grain a day, against 5 to 6 if a farm builds it bit by bit, and just under 4 if nobody builds one |
+| **Somebody who gathers small sums and lends them on** | nowhere. Over 100 days people live worse for it |
+| **Selling a claim on** | makes no difference anywhere |
+| **A common store for hard days** | makes no difference that we can tell from luck |
+
+These are *our* scripts, and a better banker than ours may well earn a living. So the last three rows say that we have not found a world that calls for them, and not that there is none. **Length matters:** what a large engine adds, 100 days show about twice as well as 30.
+
+**Then agents, and three ways it can come out.** For each institution and each world:
+
+- they make it where it pays, and not where it does not: they act on their circumstances;
+- they make it everywhere: they do what they have read about, whatever the world is like;
+- they do not make it even where it pays: something else is in the way, and their thoughts may say what.
+
+**We name what they made afterwards, from what their deals do** ([`forms.py`](../../scripts/swarm/valley/forms.py)): staff, hiring by the day, credit, a part in what comes, deposits, cover, pledges, letting, claims sold and sold on, common purses, votes, go-betweens, and *something else*. It reads the inherited papers right: five people kept on, four loans, one share, three deposits, one field let. An institution is **there** once at least three such deals among at least three people have come to something, and not when somebody proposes one. A stock market would be parts in what comes, sold on by people who did not make them.
+
+**The first run starts where everything speaks for it.** Forty-eight people, large engines that do more, households that need half, nothing inherited, and sixty days; once with dear words and once with cheap ones; Mistral 5 Flash. For scripts this is where raising coin from many pays best of all: after 100 days 6.5 to 6.6 grain a day for each person, against 4.7 to 4.8 bit by bit and 3.6 without a large engine ([twelve mornings](../../outputs/valley/large_plenty.json)). In the first look, agents put an engine off "once I have grain to burn", so that excuse goes. If nothing grows here, there is no sense in asking about harder worlds, and we look into why. If something does, we take the circumstances away one by one and see what goes with them.
+
+**What we expect:** people kept on where words are dear, and less where they are cheap. Some credit in both. At least one attempt to pay for a large engine together, sooner where words are cheap, since asking forty-seven people costs real grain where they are dear. No trade in claims. The model first has to know what the new sentences on the page mean, which the [quiz](../../scripts/swarm/valley/quiz.py) asks. **Two histories show whether such things happen at all, and not what causes them.**
 
 ## What is built, and what the free checks show
 

@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from scripts.swarm.valley import first, forms, live, page
+from scripts.swarm.valley import first, forms, live, page, quiz
 from scripts.swarm.valley.game import CHEAP, DEAR, HAMLETS, NEED, Refused, Valley, again
 from scripts.swarm.valley.players import Style
 
@@ -172,3 +172,53 @@ def test_whoever_waits_is_left_alone_until_something_calls():
     assert seen["Lark"] == [21, 26] and 23 in seen["Penn"] and seen["Cleo"] == [21, 22, 23, 24, 25, 26]
     with pytest.raises(Refused):
         live.Table(None, 207, "cheap").g.wait("Penn", 3)
+
+
+def tells(g, who, what, to):
+    return page.carry(g, who, [dict.fromkeys(page.FIELDS, "") | {"lines": [], "do": "tell", "to": to, "text": what}], [])
+
+
+def test_every_new_sentence_of_the_quiz_is_played_out():
+    g = first.morning(quiz.VALLEY, f"dear {quiz.WORLD}").g
+    did = {}
+    farm = next(r for r in g.grounds.values() if r.brings == "grain")
+    job = next(j for j in g.jobs(farm.name) if not j.hard)
+    stuff = next(s for s in g.stuffs if g.has(s, "moves") > 20)
+    brought = []
+    for size in (40.0, 160.0):
+        w = first.morning(quiz.VALLEY, f"dear {quiz.WORLD}").g
+        u = next(iter(w.things.values()))
+        u.shape, u.stuff, u.size, u.owner, u.run = "engine", stuff, size, farm.run, farm.run
+        w.move("grain", "*before", farm.run, 50, "test")
+        w.plan(farm.run, job.name, engine=u.n)
+        w.night()
+        brought.append([e for e in w.log if e["kind"] == "work" and e["who"] == f"engine {u.n}" and e["day"] > first.BEFORE])
+    did["a vast engine"] = brought[1][0]["units"] / brought[0][0]["units"] > 5
+    did["one job each"] = len(brought[1]) == 4
+    for n in ("Lark", "Penn"):
+        g.move("grain", "*before", n, 80, "test")
+    page.carry(g, "Lark", [dict.fromkeys(page.FIELDS, "") | {"lines": [], "do": do, "days": "5"} for do in ("stay home", "wait")], [])
+    home = []
+    for _ in range(6):
+        home.append(g.seats["Lark"].away)
+        g.night()
+    did["waits at home"] = home == [True] * 5 + [False]
+    for name, to in (("waits, and all are told", "all"), ("waits, and is told", "Lark")):
+        g.wait("Lark", 10)
+        g.night()
+        g.night()
+        since = len(g.log)
+        assert not page.calls(g, "Lark", since)
+        assert ": refused: " not in tells(g, "Penn", "come and see", to)[0]
+        did[name] = page.calls(g, "Lark", since)
+        g.look("Lark")
+    assert did == {k: v[1] for k, v in quiz.MORE.items()}
+
+
+def test_nobody_plays_in_a_new_world_before_the_new_sentences_are_known():
+    asked = quiz.sentences(1, quiz.WORLD)
+    assert sorted(asked[0]) == sorted(quiz.SAYS | quiz.MORE) and "forty-eight" in asked[1]["messages"][1]["content"] and "twelve" not in asked[1]["messages"][1]["content"]
+    s = live.STAGES["who_needs_it"]
+    assert "nobody has been asked" in quiz.missing(s["models"], ["dear vast"])
+    for v in s["versions"]:
+        assert " ".join(v.split()[1:]) == quiz.WORLD

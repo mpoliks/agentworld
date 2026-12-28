@@ -26,6 +26,7 @@ OUT, PUBLISHED = ROOT / ".agentworld/runs/valley", ROOT / "outputs/valley"
 SOURCES = ("scripts/swarm/valley", "docs/plans/valley.md", "scripts/swarm/native/matter.py", "scripts/swarm/firms/hosted.py", "scripts/swarm/transition/live.py", "scripts/swarm/transition/wording.py")
 MODELS = ("intellect4", "mistral5flash")
 STAGES = {"look": {"models": MODELS, "valleys": (207,), "versions": ("dear", "cheap"), "days": 30}}  # one valley, on whose first morning four people are kept on and all promises of the last week were kept
+STAGES["who_needs_it"] = {"models": ("mistral5flash",), "valleys": (207,), "versions": ("dear plenty vast bare waits x4", "cheap plenty vast bare waits x4"), "days": 60}  # forty-eight people who inherit nothing, where one large thing does more than many
 STAGES["look_2"] = STAGES["look"] | {"models": ("mistral5flash",)}  # the same morning, after the faults that the first look showed were mended
 REPLY = 12000  # tokens that an answer may take, thinking included
 OLD = "What people here have long made engines of: {}. Its moves is about 45."
@@ -164,11 +165,17 @@ def kept(t, model, version, seed):
 
 
 def tell(stage):
+    from scripts.swarm.valley import forms, view
+
     for f in sorted((OUT / stage / "histories").glob("*.json")):
         x = json.loads(f.read_text())
         print(f"\n{x['model']}, {x['version']}, valley {x['valley']}: {x['went']}\n  " + ", ".join(f"{k} {v:.3g}" if isinstance(v, float) else f"{k} {v}" for k, v in x["report"].items()))
         why = Counter(c.split(": refused: ")[1][:90] for y in x["turns"] for c in y["came"] if ": refused: " in c)
         print("  refused most:", why.most_common(5))
+        try:
+            print("  institutions:", *(f"\n    {k}: " + ", ".join(f"{a} {b}" for a, b in v.items()) for k, v in forms.forms(view.rebuild(x)[0].g, first.BEFORE + 1).items()))
+        except (SystemExit, KeyError):
+            print("  institutions: these acts play out in another way in today's game, so look at them with the code of their time")
         print("  done:", Counter(str(a.get("do")) for y in x["turns"] for a in y["acts"] or ()).most_common(12))
 
 
@@ -181,7 +188,7 @@ def publish(stage):
             z.write(f.read_bytes())
     s = STAGES[stage]
     for v in s["versions"]:
-        (to / f"rules_{v}.txt").write_text(page.rules(first.morning(s["valleys"][0], v).g))
+        (to / f"rules_{'_'.join(v.split())}.txt").write_text(page.rules(first.morning(s["valleys"][0], v).g))
 
 
 def main():
@@ -218,7 +225,7 @@ def main():
     committed()
     from scripts.swarm.valley import quiz
 
-    if why := quiz.missing(s["models"]):
+    if why := quiz.missing(s["models"], s["versions"]):
         raise SystemExit(f"The quiz has not been passed: {why}")
     folder = OUT / a.stage
     with hosted.alone(folder):

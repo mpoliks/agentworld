@@ -1,0 +1,821 @@
+{
+ "valleys": 12,
+ "worlds": {
+  "dear x1 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.07,
+    "life": 1.78,
+    "largest": 37,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.5,
+    "life": 1.82,
+    "largest": 38,
+    "lenders": 3.5
+   },
+   "bit by bit": {
+    "brought by each": 3.85,
+    "life": 1.85,
+    "largest": 146,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.58,
+    "life": 1.93,
+    "largest": 147,
+    "lenders": 4.0
+   },
+   "credit, over nothing": {
+    "life": [
+     0.044,
+     0.5
+    ],
+    "worst": [
+     -0.051,
+     -0.5
+    ],
+    "brought by each": [
+     0.431,
+     3.0
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.072,
+     1.9
+    ],
+    "worst": [
+     -0.04,
+     -0.9
+    ],
+    "brought by each": [
+     0.776,
+     3.0
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.079,
+     1.6
+    ],
+    "worst": [
+     0.059,
+     0.7
+    ],
+    "brought by each": [
+     0.73,
+     2.0
+    ]
+   }
+  },
+  "dear x1 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.82,
+    "life": 1.9,
+    "largest": 37,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 4.32,
+    "life": 2.0,
+    "largest": 38,
+    "lenders": 4.5
+   },
+   "bit by bit": {
+    "brought by each": 6.14,
+    "life": 2.07,
+    "largest": 146,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 7.1,
+    "life": 2.27,
+    "largest": 147,
+    "lenders": 4.4
+   },
+   "credit, over nothing": {
+    "life": [
+     0.097,
+     0.9
+    ],
+    "worst": [
+     -0.21,
+     -2.0
+    ],
+    "brought by each": [
+     0.499,
+     2.4
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.163,
+     4.6
+    ],
+    "worst": [
+     -0.203,
+     -2.9
+    ],
+    "brought by each": [
+     2.315,
+     8.0
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.201,
+     2.9
+    ],
+    "worst": [
+     0.026,
+     0.3
+    ],
+    "brought by each": [
+     0.959,
+     3.1
+    ]
+   }
+  },
+  "dear x2 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.3,
+    "life": 1.75,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.62,
+    "life": 1.82,
+    "largest": 34,
+    "lenders": 7.0
+   },
+   "bit by bit": {
+    "brought by each": 4.13,
+    "life": 1.86,
+    "largest": 148,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.76,
+    "life": 1.99,
+    "largest": 150,
+    "lenders": 7.7
+   },
+   "credit, over nothing": {
+    "life": [
+     0.067,
+     2.5
+    ],
+    "worst": [
+     -0.005,
+     -0.1
+    ],
+    "brought by each": [
+     0.319,
+     4.6
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.107,
+     2.9
+    ],
+    "worst": [
+     -0.083,
+     -2.1
+    ],
+    "brought by each": [
+     0.836,
+     4.6
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.129,
+     4.3
+    ],
+    "worst": [
+     0.167,
+     2.7
+    ],
+    "brought by each": [
+     0.629,
+     3.0
+    ]
+   }
+  },
+  "dear x2 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.77,
+    "life": 1.88,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.96,
+    "life": 1.85,
+    "largest": 34,
+    "lenders": 9.1
+   },
+   "bit by bit": {
+    "brought by each": 5.63,
+    "life": 2.01,
+    "largest": 148,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 7.03,
+    "life": 2.29,
+    "largest": 150,
+    "lenders": 8.9
+   },
+   "credit, over nothing": {
+    "life": [
+     -0.034,
+     -0.5
+    ],
+    "worst": [
+     -0.328,
+     -3.8
+    ],
+    "brought by each": [
+     0.183,
+     1.0
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.13,
+     5.2
+    ],
+    "worst": [
+     -0.269,
+     -3.2
+    ],
+    "brought by each": [
+     1.855,
+     8.4
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.274,
+     4.9
+    ],
+    "worst": [
+     0.195,
+     2.4
+    ],
+    "brought by each": [
+     1.404,
+     7.3
+    ]
+   }
+  },
+  "dear x4 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.18,
+    "life": 1.69,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.45,
+    "life": 1.72,
+    "largest": 38,
+    "lenders": 13.1
+   },
+   "bit by bit": {
+    "brought by each": 3.87,
+    "life": 1.77,
+    "largest": 152,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.3,
+    "life": 1.8,
+    "largest": 155,
+    "lenders": 13.3
+   },
+   "credit, over nothing": {
+    "life": [
+     0.037,
+     1.7
+    ],
+    "worst": [
+     0.02,
+     0.3
+    ],
+    "brought by each": [
+     0.272,
+     7.6
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.083,
+     3.1
+    ],
+    "worst": [
+     0.057,
+     1.1
+    ],
+    "brought by each": [
+     0.689,
+     4.0
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.033,
+     1.2
+    ],
+    "worst": [
+     0.084,
+     1.9
+    ],
+    "brought by each": [
+     0.432,
+     3.0
+    ]
+   }
+  },
+  "dear x4 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.71,
+    "life": 1.82,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.97,
+    "life": 1.85,
+    "largest": 38,
+    "lenders": 15.2
+   },
+   "bit by bit": {
+    "brought by each": 5.14,
+    "life": 1.98,
+    "largest": 152,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 6.25,
+    "life": 2.08,
+    "largest": 155,
+    "lenders": 14.2
+   },
+   "credit, over nothing": {
+    "life": [
+     0.027,
+     0.7
+    ],
+    "worst": [
+     -0.232,
+     -2.6
+    ],
+    "brought by each": [
+     0.257,
+     2.2
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.155,
+     4.9
+    ],
+    "worst": [
+     -0.125,
+     -1.6
+    ],
+    "brought by each": [
+     1.428,
+     8.7
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.099,
+     2.9
+    ],
+    "worst": [
+     0.024,
+     0.7
+    ],
+    "brought by each": [
+     1.11,
+     3.8
+    ]
+   }
+  },
+  "cheap x1 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.11,
+    "life": 1.74,
+    "largest": 37,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.76,
+    "life": 1.85,
+    "largest": 39,
+    "lenders": 3.6
+   },
+   "bit by bit": {
+    "brought by each": 3.89,
+    "life": 1.81,
+    "largest": 146,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.75,
+    "life": 1.92,
+    "largest": 148,
+    "lenders": 3.7
+   },
+   "credit, over nothing": {
+    "life": [
+     0.108,
+     2.2
+    ],
+    "worst": [
+     0.044,
+     0.5
+    ],
+    "brought by each": [
+     0.645,
+     7.1
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.072,
+     1.9
+    ],
+    "worst": [
+     -0.007,
+     -0.1
+    ],
+    "brought by each": [
+     0.776,
+     3.3
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.109,
+     3.2
+    ],
+    "worst": [
+     0.134,
+     1.4
+    ],
+    "brought by each": [
+     0.857,
+     2.4
+    ]
+   }
+  },
+  "cheap x1 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.85,
+    "life": 1.84,
+    "largest": 37,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 4.61,
+    "life": 2.02,
+    "largest": 39,
+    "lenders": 4.8
+   },
+   "bit by bit": {
+    "brought by each": 6.41,
+    "life": 1.98,
+    "largest": 146,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 7.32,
+    "life": 2.22,
+    "largest": 148,
+    "lenders": 4.2
+   },
+   "credit, over nothing": {
+    "life": [
+     0.184,
+     1.6
+    ],
+    "worst": [
+     -0.053,
+     -0.4
+    ],
+    "brought by each": [
+     0.76,
+     2.8
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.142,
+     3.4
+    ],
+    "worst": [
+     -0.062,
+     -1.1
+    ],
+    "brought by each": [
+     2.56,
+     9.7
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.24,
+     3.6
+    ],
+    "worst": [
+     0.045,
+     0.5
+    ],
+    "brought by each": [
+     0.917,
+     3.5
+    ]
+   }
+  },
+  "cheap x2 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.33,
+    "life": 1.72,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.72,
+    "life": 1.81,
+    "largest": 39,
+    "lenders": 6.7
+   },
+   "bit by bit": {
+    "brought by each": 4.2,
+    "life": 1.84,
+    "largest": 148,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.96,
+    "life": 1.92,
+    "largest": 148,
+    "lenders": 7.9
+   },
+   "credit, over nothing": {
+    "life": [
+     0.096,
+     4.1
+    ],
+    "worst": [
+     -0.058,
+     -0.9
+    ],
+    "brought by each": [
+     0.399,
+     6.0
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.125,
+     3.8
+    ],
+    "worst": [
+     0.066,
+     1.3
+    ],
+    "brought by each": [
+     0.873,
+     4.6
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.076,
+     1.9
+    ],
+    "worst": [
+     0.112,
+     1.1
+    ],
+    "brought by each": [
+     0.761,
+     3.5
+    ]
+   }
+  },
+  "cheap x2 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.9,
+    "life": 1.79,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 4.38,
+    "life": 1.91,
+    "largest": 39,
+    "lenders": 8.3
+   },
+   "bit by bit": {
+    "brought by each": 5.81,
+    "life": 1.93,
+    "largest": 148,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 7.18,
+    "life": 2.16,
+    "largest": 148,
+    "lenders": 8.7
+   },
+   "credit, over nothing": {
+    "life": [
+     0.12,
+     2.3
+    ],
+    "worst": [
+     -0.163,
+     -2.1
+    ],
+    "brought by each": [
+     0.479,
+     2.9
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.133,
+     4.6
+    ],
+    "worst": [
+     -0.029,
+     -0.4
+    ],
+    "brought by each": [
+     1.912,
+     7.8
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.229,
+     4.0
+    ],
+    "worst": [
+     0.065,
+     0.9
+    ],
+    "brought by each": [
+     1.369,
+     5.5
+    ]
+   }
+  },
+  "cheap x4 vast, 30 days": {
+   "nothing": {
+    "brought by each": 3.22,
+    "life": 1.65,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 3.66,
+    "life": 1.74,
+    "largest": 40,
+    "lenders": 11.8
+   },
+   "bit by bit": {
+    "brought by each": 3.99,
+    "life": 1.72,
+    "largest": 154,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 4.31,
+    "life": 1.73,
+    "largest": 155,
+    "lenders": 10.3
+   },
+   "credit, over nothing": {
+    "life": [
+     0.095,
+     6.0
+    ],
+    "worst": [
+     0.0,
+     0.0
+    ],
+    "brought by each": [
+     0.439,
+     7.7
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.078,
+     2.9
+    ],
+    "worst": [
+     0.037,
+     1.4
+    ],
+    "brought by each": [
+     0.767,
+     4.0
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.01,
+     0.3
+    ],
+    "worst": [
+     0.021,
+     0.5
+    ],
+    "brought by each": [
+     0.318,
+     2.5
+    ]
+   }
+  },
+  "cheap x4 vast, 100 days": {
+   "nothing": {
+    "brought by each": 3.77,
+    "life": 1.76,
+    "largest": 39,
+    "lenders": 0.0
+   },
+   "credit": {
+    "brought by each": 4.35,
+    "life": 1.84,
+    "largest": 40,
+    "lenders": 14.4
+   },
+   "bit by bit": {
+    "brought by each": 5.35,
+    "life": 1.87,
+    "largest": 154,
+    "lenders": 0.0
+   },
+   "from many at once": {
+    "brought by each": 6.01,
+    "life": 1.92,
+    "largest": 155,
+    "lenders": 11.5
+   },
+   "credit, over nothing": {
+    "life": [
+     0.077,
+     2.0
+    ],
+    "worst": [
+     -0.226,
+     -4.1
+    ],
+    "brought by each": [
+     0.583,
+     4.2
+    ]
+   },
+   "bit by bit, over nothing": {
+    "life": [
+     0.11,
+     4.9
+    ],
+    "worst": [
+     -0.036,
+     -0.7
+    ],
+    "brought by each": [
+     1.58,
+     8.0
+    ]
+   },
+   "from many at once, over bit by bit": {
+    "life": [
+     0.049,
+     2.0
+    ],
+    "worst": [
+     -0.057,
+     -1.2
+    ],
+    "brought by each": [
+     0.664,
+     2.5
+    ]
+   }
+  }
+ }
+}

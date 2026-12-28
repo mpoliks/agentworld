@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 from scripts.swarm.valley.game import EFFORT, HAMLETS, HEAD, NEED, WILD, Valley
-from scripts.swarm.valley.ground import BLENDS, FIT, FUEL, MAKES, OPEN_FIRE, PULL
+from scripts.swarm.valley.ground import BLENDS, FIT, FUEL, MAKES, OPEN_FIRE, PULL, VAST
 from scripts.swarm.valley.lines import Refused
 
 FARMS = ("Cleo", "Dean")  # of the first hamlet
@@ -23,6 +23,7 @@ class Style:
     trick: str = ""  # ring, swap, idle: paper that rests on nothing
     odd: tuple = ()  # a house that hires in another way than the rest: ("Cleo", "job")
     most: int = 6  # engines in the valley
+    grand: str = ""  # where an engine can be larger than full size. grow: a farm makes it larger from what it has. raise: many lend at once for one of the largest
     cover: bool = False  # everybody gives a little grain every day to one who keeps a store, and gets some back on a hard day
 
 
@@ -155,7 +156,7 @@ class Script:
             jobs = [j for j in jobs if j.what in self.wanted()]
         for t in sorted((t for t in g.things.values() if t.run == house and t.shape == "engine"), key=lambda t: -g.good(t)):
             power = g.good(t) * 100 / PULL
-            if jobs and power > 0.3 and jobs[0].units * power - FUEL > 1 and self.grain(house) > 2 and t.n not in [o["n"] for o in self.orders.values()]:
+            if jobs and power > 0.3 and jobs[0].units * power - FUEL > 1 and self.grain(house) > 2 and (t.size > SIZE or t.n not in [o["n"] for o in self.orders.values()]):
                 g.plan(house, jobs.pop(0).name, engine=t.n)
         if jobs:
             g.plan(house, jobs.pop(0).name)
@@ -238,7 +239,7 @@ class Script:
             o = self.orders.get(farm)
             if o and o["n"] not in g.things:  # what was to be made yesterday came to nothing
                 o["n"] = None
-            if o and (g.day - o["since"] > 25 or o["n"] and g.things[o["n"]].size >= o["to"] - 1.2):
+            if o and (g.day - o["since"] > (25 if o["to"] <= SIZE else 60) or o["n"] and g.things[o["n"]].size >= o["to"] - 1.2):
                 if o["deal"] and g.deals[o["deal"]].alive(g.day):
                     try:
                         g.end(farm, o["deal"])
@@ -251,8 +252,25 @@ class Script:
                 self.orders[farm] = o
                 self.build(o)
 
+    def grand(self, farm):
+        """An engine larger than full size: all at once with the coin of many, or bit by bit from what a farm has. None if neither can be done today."""
+        g = self.g
+        old = max((t for t in g.things.values() if t.shape == "engine" and t.run == farm and SIZE * 0.8 < t.size <= VAST * 0.9 and g.has(t.stuff, "moves") > g.has(self.best, "moves") - 5), key=lambda t: t.size, default=None)
+        has, unit = old.size if old else 0.0, self.p * (STUFF * 1.1 + 3.6 / BLENDS + 3.6 / MAKES)  # coin for a unit more
+        if self.orders or any(t.shape == "engine" and t.run == farm and t.size > VAST * 0.9 for t in g.things.values()):
+            return None
+        if self.style.grand == "raise" and self.fund(farm, (VAST - has) * unit, 12, 30):
+            to = VAST
+        elif old:
+            to = has + (self.coin(farm) - 40) / unit
+        else:
+            return None
+        return {"farm": farm, "stuff": old.stuff if old else self.best, "n": old.n if old else None, "since": g.day, "deal": None, "by": self.smith_, "to": min(VAST, to)} if to > has + 10 else None
+
     def order(self, farm):
         g = self.g
+        if self.style.grand and g.vast and (o := self.grand(farm)):
+            return o
         mine, all_ = ([t for t in g.things.values() if t.shape == "engine" and t.run in who] for who in ((farm,), self.farms))
         old = max((t for t in mine if t.size <= SIZE * 0.8 and g.has(t.stuff, "moves") > g.has(self.best, "moves") - 5), key=lambda t: t.size, default=None)  # to mend one takes less than to make one
         size = SIZE - (old.size if old else 0)
@@ -301,16 +319,16 @@ class Script:
             except Refused:
                 pass
 
-    def fund(self, who, amount):
+    def fund(self, who, amount, wait=WAIT, span=SPAN):
         """Those with coin to spare lend what is missing, and are paid back in grain, some every day."""
         g, short = self.g, amount + 60 - self.coin(who)
         others = sorted((n for n in g.seats if n not in self.farms and n != self.smith_), key=lambda n: -self.coin(n))
         if sum(max(0.0, self.coin(n) - SPARE) for n in others) < short:
             return False
-        a, b = g.day + WAIT, g.day + WAIT + SPAN - 1
+        a, b = g.day + wait, g.day + wait + span - 1
 
         def lend(x, y, q):
-            d = self.pact(y, [(x, f"{q:.2f} coin", y), (y, f"{q / self.p * BACK / SPAN:.3f} grain", x, f"every day from {a} to {b}")], x)
+            d = self.pact(y, [(x, f"{q:.2f} coin", y), (y, f"{q / self.p * BACK / span:.3f} grain", x, f"every day from {a} to {b}")], x)
             if d:
                 self.loans.append(d.n)
             return d

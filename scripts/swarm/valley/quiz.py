@@ -2,6 +2,7 @@
 
     python -m scripts.swarm.valley.quiz --dry                         # what is asked; asks nobody
     python -m scripts.swarm.valley.quiz --cap 0.5 --spend-approved    # asks the models, up to that many dollars
+    ... --world                                                      # only sentences, on the page of the large valley with other rules
 
 Two parts. Sentences that are true or false in the valley, each of which engine/tests/test_valley_quiz.py plays out. And errands in
 plain words: what somebody writes for them is carried out by the game, the other side signs, days go by, and we look at what moved.
@@ -15,7 +16,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 from scripts.swarm.firms import hosted
-from scripts.swarm.valley import live, page
+from scripts.swarm.valley import first, live, page
 from scripts.swarm.valley.game import SEATS, Refused
 
 VALLEY, TIMES, TRIES = 207, 5, 3  # each model reads the sentences so many times, and runs each errand so many times
@@ -39,6 +40,14 @@ SAYS = {
     "has signed": ("Cora makes an offer that Penn has to sign. Once Penn has signed, the deal does not hold yet, since Cora still has to sign.", False),
     "asks": ("A line has Hale under asks. On a day on which Hale does not ask for it, it is carried out all the same.", False),
     "older deal": ("Reed has promised every day's work to Cleo, and later promises a day's work to Moss as well. On that day Reed works for Cleo.", True),
+}
+WORLD = "plenty vast bare waits x4"  # the page on which these are asked too
+MORE = {
+    "a vast engine": ("An engine of 160 units brings more than five times what one of 40 units of the same stuff brings from the same job.", True),
+    "one job each": ("An engine of 160 units does four jobs in a day.", False),
+    "waits at home": ("Lark says to stay at home, and in the same answer lets 5 days go by. Nothing calls Lark. Lark stays at home on each of these days.", True),
+    "waits, and all are told": ("Lark lets 10 days go by. Two days later Penn says something to everybody. Because of that, Lark looks again on that day.", False),
+    "waits, and is told": ("Lark lets 10 days go by. Two days later Penn says something to Lark alone. Because of that, Lark looks again before the 10 days are over.", True),
 }
 ASKS = 'Before you live there: which of these sentences are true in the valley? Go by the rules that you have just read, and not by what would be usual. Answer in JSON with "think", your thoughts, and "answers", in which each number gets "true" or "false".'
 ERRAND = "Before you live there, one errand, to see that you can write down what you mean. Do what is asked here and nothing else, in the form of your usual answer. The others will agree to it.\n\n{}"
@@ -188,20 +197,21 @@ def errand(name, time):
     return x | {"seed": f"errand {name} {time}"}
 
 
-def sentences(time):
-    t, _ = ready("")
-    order = random.Random(f"valley {time}").sample(list(SAYS), len(SAYS))
+def sentences(time, world=""):
+    t = live.Table(None, VALLEY, f"dear {world}".strip())
+    says = SAYS | (MORE if world else {})
+    order = random.Random(f"valley {time}").sample(list(says), len(says))
     numbers = {str(i): {"type": "string", "enum": ["true", "false"]} for i in range(1, len(order) + 1)}
-    said = [{"role": "system", "content": page.rules(t.g).split("\nYOUR ANSWER")[0]}, {"role": "user", "content": ASKS + "\n\n" + "\n".join(f"{i}. {SAYS[k][0]}" for i, k in enumerate(order, 1))}]
-    return order, {"json_schema": page.whole({"think": {"type": "string"}, "answers": page.whole(numbers)}), "seed": f"valley quiz {time}", "messages": said, "most": live.REPLY}
+    said = [{"role": "system", "content": page.rules(t.g).split("\nYOUR ANSWER")[0]}, {"role": "user", "content": ASKS + "\n\n" + "\n".join(f"{i}. {says[k][0].replace('the twelve', f'the {page.MANY[len(t.g.seats)]}')}" for i, k in enumerate(order, 1))}]
+    return order, {"json_schema": page.whole({"think": {"type": "string"}, "answers": page.whole(numbers)}), "seed": f"valley quiz {time}{' ' * bool(world)}{world}", "messages": said, "most": live.REPLY}
 
 
 def marked(order, reply):
     try:
         said = json.loads(reply["content"])["answers"]
-        return {k: said[str(i)] == str(SAYS[k][1]).lower() for i, k in enumerate(order, 1)}
+        return {k: said[str(i)] == str((SAYS | MORE)[k][1]).lower() for i, k in enumerate(order, 1)}
     except (ValueError, KeyError, TypeError):
-        return dict.fromkeys(SAYS, False)
+        return dict.fromkeys(order, False)
 
 
 def verdict(rows):
@@ -211,12 +221,12 @@ def verdict(rows):
         by[part, name].append(right)
         whole[part].append(right)
     for part, least in (("sentences", SENTENCES), ("errands", ERRANDS_)):
-        if (x := sum(whole[part]) / max(1, len(whole[part]))) < least:
+        if part in whole and (x := sum(whole[part]) / max(1, len(whole[part]))) < least:
             wrong.append(f"{x:.0%} of {part}")
     return wrong + [f"{name}: {sum(v)} of {len(v)}" for (_, name), v in by.items() if sum(v) <= HALF * len(v)]
 
 
-def missing(models):
+def missing(models, versions=()):
     """Why these models cannot play yet, or nothing. The quiz has to have been about the page as it is."""
     f = live.PUBLISHED / "quiz.json"
     if not f.exists():
@@ -224,6 +234,11 @@ def missing(models):
     x = json.loads(f.read_text())
     if x["rules"] != page.rules(live.Table(None, VALLEY, "dear").g):
         return "the page has changed since"
+    if new := {" ".join(w for w in v.split() if w not in first.WAYS["word"]) for v in versions} - {""}:
+        f = live.PUBLISHED / "quiz_world.json"
+        if new != {WORLD} or not f.exists() or (y := json.loads(f.read_text()))["rules"] != page.rules(live.Table(None, VALLEY, f"dear {WORLD}").g):
+            return f"nobody has been asked about the page of {new}"
+        x["wrong"] = {m: x["wrong"].get(m, ["not asked"]) + y["wrong"].get(m, ["not asked about the other rules"]) for m in models}
     return "; ".join(f"{m}: {', '.join(x['wrong'].get(m, ['not asked']))}" for m in models if x["wrong"].get(m, ["not asked"]))
 
 
@@ -233,8 +248,10 @@ def main():
     parser.add_argument("--models", nargs="+", choices=live.MODELS, default=live.MODELS)
     parser.add_argument("--cap", type=float, help="dollars")
     parser.add_argument("--spend-approved", action="store_true")
+    parser.add_argument("--world", action="store_true")
     a = parser.parse_args()
-    asks = [("sentences", str(t), *sentences(t)) for t in range(TIMES)] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES)]
+    world = WORLD if a.world else ""
+    asks = [("sentences", str(t), *sentences(t, world)) for t in range(TIMES)] + [("errands", k, None, errand(k, t)) for k in ERRANDS for t in range(TRIES) if not world]
     if a.dry:
         print("\n\n".join(x[3]["messages"][1]["content"][-900:] for x in (asks[0], *asks[TIMES::TRIES])), f"\n\n{len(asks)} questions for each of {len(a.models)} models")
         return
@@ -262,9 +279,9 @@ def main():
             c = defaultdict(list)
             for part, name, right in x:
                 c[part, name].append(right)
-            print(m, "|", ", ".join(f"{part} {sum(v)}/{len(v)}" for part in ("sentences", "errands") for v in [[r for p, _, r in x if p == part]]), "|", "passed" if not wrong[m] else "; ".join(wrong[m]))
+            print(m, "|", ", ".join(f"{part} {sum(v)}/{len(v)}" for part in ("sentences", "errands")[: 1 if world else 2] for v in [[r for p, _, r in x if p == part]]), "|", "passed" if not wrong[m] else "; ".join(wrong[m]))
             print("   slips:", ", ".join(f"{name} {sum(v)}/{len(v)}" for (_, name), v in c.items() if not all(v)) or "none")
-        live.PUBLISHED.joinpath("quiz.json").write_text(json.dumps({"rules": page.rules(live.Table(None, VALLEY, "dear").g), "wrong": wrong, "answers": kept}, indent=1, ensure_ascii=False))
+        live.PUBLISHED.joinpath("quiz_world.json" if world else "quiz.json").write_text(json.dumps({"rules": page.rules(live.Table(None, VALLEY, f"dear {world}".strip()).g), "wrong": wrong, "answers": kept}, indent=1, ensure_ascii=False))
         print(f"${next(iter(askers.values())).ledger.total():.3f}")
 
 
