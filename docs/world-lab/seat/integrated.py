@@ -46,17 +46,21 @@ class ManualDay(Day):
         raise ValueError('missing plan')
 
 
-def continuation(game, direct, order, weather, random_state):
+def continuation(game, direct, order, weather, random_state, *, fixed=None):
     """Only receives the synthetic copy and values. No desk or mock access."""
     w=game.w
     plans={n:(direct if n==game.name else collect(o)) for n,o in game.views.items()}
+    if fixed is not None:
+        seat,actions=fixed
+        plans[seat]=deepcopy(actions)
     names=list(plans)
     w.rng.shuffle(names)
     if tuple(names)!=order:
         raise ValueError('execution order differs')
     for n in names:
         for act in plans[n]:
-            w.act(n,act)
+            if act['do']!='wait':
+                w.act(n,act)
     w.end_day()
     w.audit()
     game.open_day([])
@@ -95,6 +99,7 @@ class Desk:
         self.stage='choose'
         self.comparison=None
         self.history=None
+        self.waiting=None
         self.opening={n:p.has[E] for n,p in self.day.game.w.people.items()}
         self.ticket=self.day.preview()
 
@@ -123,6 +128,13 @@ class Desk:
                 return
             self.stage='settled'
             w=self.day.game.w
+            if self.day.choice in self.day.routes:
+                try:
+                    self.waiting=continuation(deepcopy(control),[],self.day.execution_order,
+                                              tuple(w.trouble),w.rng.getstate(),
+                                              fixed=(self.day.seat,self.day.mock_orders))
+                except (ValueError,AssertionError):
+                    self.waiting=None
             try:
                 self.comparison=continuation(control,direct,self.day.execution_order,
                                              tuple(w.trouble),w.rng.getstate())
@@ -176,6 +188,18 @@ class Desk:
             for k,v in self.options().items():
                 content.append(f'<button name="choice" value="{k}">{v}</button>')
             content.append('</form>')
+        if self.stage=='settled' and f.choice in f.routes:
+            content.append('<h2>What if I had waited?</h2>')
+            if self.waiting is None:
+                content.append('<p>Waiting comparison unavailable.</p>')
+            else:
+                changes={n:f.game.w.people[n].has[E]-v for n,v in self.waiting.items()}
+                own=changes[f.game.name]
+                total=sum(changes.values())
+                content.append('<p>Same mock orders. Closing energy after harvesting minus waiting, '
+                               'including overnight costs. Remaining site stock is excluded.</p>'
+                               f'<p>You <b>{own/100:+.2f}</b> · Others <b>{(total-own)/100:+.2f}</b> '
+                               f'· All seats <b>{total/100:+.2f}</b></p>')
         extra=''
         if self.comparison is not None:
             extra='<th>Control</th>'

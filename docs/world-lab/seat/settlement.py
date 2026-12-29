@@ -40,6 +40,7 @@ class Day(Fixture):
             orders[self.seat]=self.dispatch(ticket)
             for acts in orders.values():
                 validate(acts)
+            mock_orders=deepcopy(orders[self.seat])
             order=list(g.views)
             g.w.rng.shuffle(order)
             feedback=[]
@@ -55,6 +56,7 @@ class Day(Fixture):
             self.status='stopped'
             raise
         self.game=g
+        self.mock_orders=mock_orders
         self.execution_order=tuple(order)
         self.controllers=sources
         self.status='settled'
