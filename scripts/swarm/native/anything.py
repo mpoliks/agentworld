@@ -54,7 +54,7 @@ from scripts.swarm.native.sandbox import (
 )
 
 BIG = 10  # pieces of work a night that the biggest body is good for
-CATCH = {"wind": 500, "sun": 300}  # what a piece of work brings at the best place on a usual day, with a machine that could not be better
+CATCH = {"wind": 700, "sun": 500}  # what a piece of work brings at the best place on a usual day, with a machine that could not be better
 HOLDS = {"wind": (6, 1), "sun": (5, 0)}  # pieces of work that a place has wind or sun for, and how far away others take from the same
 DIG = 3  # how much more than practised hands a machine made for digging gets
 WEARY = 20  # energy for a piece of building
@@ -91,7 +91,7 @@ class Anything(Industry):
 
     def __init__(self, seed, people=50, raw=0.6, flow=4, first=True, **more):
         super().__init__(seed, people=people, raw=raw, flow=flow, **more)
-        self.rated = {}
+        self.rated, self.lives_on = {}, {}
         if first:
             self.begin(random.Random(f"{seed}:beginning"))
 
@@ -142,6 +142,10 @@ class Anything(Industry):
         fields = spots(E)
         for i, p in enumerate(left):
             self.trade(p, E, fields[i % len(fields)])
+        for p in self.living():  # they have lived until today, so they know where from
+            at = min((a for a in fields if self.sites[a]["left"] >= 1500), key=lambda a: (dist(a, p.at), a))
+            p.memory += f" The energy I live on lies at {at[0]},{at[1]}."
+            self.lives_on[p.name] = at
 
     def trade(self, p, what, at):
         p.at, p.habit = at, Counter({what: USED_TO})
@@ -468,6 +472,7 @@ ENERGY
 
 WORK AND MATTER
 - You have {WORKS} pieces of work a day. Gathering, making and building take them, and so does every {self.stride} tiles of way; {FAR} tiles a day are the most. What you do not use is lost.
+- A place that holds {coin(3000)} or more gives {coin(FULL)} for a piece of work in practised hands; one that is nearly empty gives a quarter of that.
 - There are {", ".join(self.matter)}. Iron and glass are made in fire, from ore and sand with a third as much coal; the others are gathered at places. Hands get better at what they do often, up to {round(1 / self.raw, 1):g} times what unused hands get, and forget it bit by bit.
 - You can make a new thing to hold: say what it is and what it is made of. What it does follows from that, as it would in the real world. It can help whoever holds a whole unit of it with one of: {", ".join(KINDS[:-1])}; or, lying at a place, make it grow back faster. Things wear with use. Once something has been made, anybody who knows its name can make it.
 

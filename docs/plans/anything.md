@@ -60,3 +60,14 @@ The rules, fixed before the maps 401 to 416 are looked at, 40 days, 50 beings:
 If one fails, no model is asked to live there.
 
 **What the check cannot show:** whether models will build, trade or found anything. It shows only that they could, without working harder than they did.
+
+**First try: failed.** On the maps 401 to 416, 92% of the loners were awake at the end, but only 72% on the worst map, where rule 1 asks for 80%. Rules 2 and 3 held (`outputs/native/anything_check_1.json`). On further practice maps rule 3 failed as well. The world stood on the edge, so a lucky second try would have said little. What we found and changed, on practice maps 1 to 32 and the used maps 401 to 416:
+
+- Those who fell asleep did not know where any energy lay, although they are supposed to have lived there until that day. Every being now remembers the nearest good place for energy.
+- A rich place gives up to four times as much for a piece of work as an empty one. Neither the page nor our scripts said so, and the scripts sat at nearly empty places beside full ones. The page now tells it, and the scripts know it.
+- Machines paid too little for what they cost. The best wind now brings 7.00 for a piece of work (5.00 before), sun 5.00 (3.00 before).
+- The scripts built windmills where there was no wind. Where sun brings more they now build for sun.
+
+On the 32 practice maps, 97% of loners are now awake (worst map 88%), and crews get more energy on 28 of them.
+
+**Second try**, on the maps 501 to 516, which nobody has looked at. The same three rules. If it fails again, the world goes back to the drawing board and is not tuned further.

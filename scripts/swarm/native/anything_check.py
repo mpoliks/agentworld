@@ -4,7 +4,7 @@ python -m scripts.swarm.native.anything_check    # writes outputs/native/anythin
 
 In the last run a model used 2 of its 3 pieces of work a day, the way included, and went for energy on 6 days of 10 and for other things on 4. These scripts do the same, by
 lot and whether they need it or not, and see 4 tiles. "alone": nobody helps anybody, and nobody but its owner has anything from a machine. "crews": eight who begin near each other
-tell each other what they see, and bring what they dig on the other days to one new windmill, of whatever matter it is; it is a poor one, good for half. What it
+tell each other what they see, and bring what they dig on the other days to one new machine for wind, or for sun where there is little wind, of whatever matter it is; it is a poor one, good for half. What it
 brings has to be fetched on foot. The rules were fixed before this was run: docs/plans/anything.md
 """
 
@@ -15,20 +15,25 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from statistics import mean
 
-from scripts.swarm.native.anything import Anything
+from scripts.swarm.native.anything import CATCH, Anything
 from scripts.swarm.native.regions_check import flip, go
-from scripts.swarm.native.sandbox import REACH, SEE, E, dist
+from scripts.swarm.native.sandbox import FULL, REACH, SEE, E, dist
 
-DAYS, MAPS, CREW = 40, range(401, 417), 8
+DAYS, MAPS, CREW = 40, range(501, 517), 8
 THINK, WORK, FOR_ENERGY = 60, 2, 0.6  # energy for a day's thinking; pieces of work used in a day; the share of days on which it goes for energy
 LOAD = 500  # matter that is worth carrying to the mill
+
+
+def worth(left):
+    """What a piece of work brings there in practised hands, as the page says."""
+    return min(left, FULL * (0.25 + 0.75 * min(1, left / 3000)))
 
 
 def one(job):
     seed, crews = job
     w, rng = Anything(seed), random.Random(f"{seed}:lots")
-    w.engineer = lambda text, shares: ({"wind": 0.5}, "")
-    known, crew, mill = {p.name: set() for p in w.living()}, {}, {}
+    w.engineer = lambda text, shares: ({text: 0.5}, "")
+    known, crew, mill = {n: {a} for n, a in w.lives_on.items()}, {}, {}
     if crews:
         left = sorted(w.living(), key=lambda p: p.at)
         while left:
@@ -48,7 +53,7 @@ def one(job):
             to = (min(w.size - 1, max(0, p.at[0] + rng.randint(-4, 4))), min(w.size - 1, max(0, p.at[1] + rng.randint(-4, 4))))
             go(w, p, to)
             return look(p)
-        at = max(spots, key=lambda a: (min(300, w.sites[a]["left"]) * w.hands(p, w.sites[a]["what"]) - 25 * dist(a, p.at), a))
+        at = max(spots, key=lambda a: (worth(w.sites[a]["left"]) * w.hands(p, w.sites[a]["what"]) - 25 * dist(a, p.at), a))
         go(w, p, at)
         look(p)
         while p.at == at and p.works > idle and w.act(p.name, {"do": "gather"}).startswith("You gathered"):
@@ -96,7 +101,7 @@ def one(job):
                 continue
             look(p)
             if p.works > 0:
-                w.act(p.name, {"do": "build", "to": z.name if z else "new", "what": ", ".join(f"{p.has[t] / 100} {t}" for t in w.matter if t != "salt" and p.has[t]), "text": "" if z else "wind"})
+                w.act(p.name, {"do": "build", "to": z.name if z else "new", "what": ", ".join(f"{p.has[t] / 100} {t}" for t in w.matter if t != "salt" and p.has[t]), "text": "" if z else "wind" if w.wind(at) * CATCH["wind"] > CATCH["sun"] else "sun"})
                 mill[who][1] = z or w.programs[len(w.programs)]
                 if mill[who][1].strength() and who not in first:
                     first[who] = w.day

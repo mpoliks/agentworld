@@ -148,6 +148,7 @@ def test_the_beginning(seed):
     owners = [e for e in began if e["trade"] == "owner"]
     assert len(began) == 50 and len(owners) == 6 and sum(e["trade"] == "building" for e in began) == 5
     assert all(sum(e["trade"] == t for e in began) == 2 for t in w.raws)
+    assert all(w.sites[a]["what"] == E and f"{a[0]},{a[1]}" in w.people[n].memory for n, a in w.lives_on.items()) and len(w.lives_on) == 50
     for e in owners:
         z, p = w.programs[e["owns"]], w.people[e["name"]]
         assert z.strength() >= 2 and z.lock in p.memory and p.at == z.at
