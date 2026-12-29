@@ -3,6 +3,15 @@ from copy import deepcopy
 from html import escape
 from local_map import render_map, STYLE
 from integrated import Desk, PAGE, Plan, Session, service
+from serve import E, dist
+from scripts.swarm.native.sandbox import REACH
+
+
+def recipients(view):
+    if not view['awake'] or view['energy']<1:
+        return {}
+    return {f'give-{i}':p['name'] for i,p in enumerate(view['others'])
+            if dist(view['at'],p['at'])<=REACH}
 
 
 class LocalDay(Plan):
@@ -14,6 +23,11 @@ class LocalDay(Plan):
         self.opening_day=self.game.w.day
         self.approved=None
 
+    def direct_plan(self):
+        if self.choice in self.targets:
+            return [dict(do='give',to=self.targets[self.choice],what=E,units=1)]
+        return super().direct_plan()
+
     def preview(self):
         return self.opening_day
 
@@ -23,6 +37,12 @@ class LocalDay(Plan):
 
 class Participant(Desk):
     day_type=LocalDay
+
+    def prepare(self):
+        super().prepare()
+        self.day.targets=recipients(self.day.game.frames[-1])
+        self.labels.update({k:f'Try giving {name} 1.00 energy'
+                            for k,name in self.day.targets.items()})
 
     def resolve_day(self):
         plan=self.day.direct_plan()
@@ -56,12 +76,18 @@ class Participant(Desk):
             label='Local collector' if d.choice=='delegate' else 'Manual choice'
             out.append(f'<h2>{label} · Day {self.ticket} only</h2><ol>')
             for act in d.direct_plan():
-                item=' '.join(str(v) for v in act.values())
+                item=(self.labels[d.choice] if d.choice in d.targets else
+                      ' '.join(str(v) for v in act.values()))
                 out.append('<li>'+escape(item)+'</li>')
             if not d.direct_plan():
                 out.append('<li>Wait</li>')
-            out.append('</ol><p>Gathering can cost energy even when the site is empty. '
-                       'Approval can be revoked until you play the day.</p>')
+            out.append('</ol>')
+            if d.choice in d.targets:
+                out.append(f'<p>One transfer only. Delivery fails if the recipient moves beyond '
+                           f'{REACH} tiles before your turn. No agreement or repayment is implied.</p>')
+            elif d.physical:
+                out.append('<p>Gathering can cost energy even when the site is empty.</p>')
+            out.append('<p>Approval can be revoked until you play the day.</p>')
         if self.stage=='settled':
             out.append('<p>Day settled. Approval expired.</p>' if self.options() else
                        '<p>Rehearsal complete. The world has no final day.</p>')

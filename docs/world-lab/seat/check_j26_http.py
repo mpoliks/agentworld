@@ -3,7 +3,7 @@ from check_j16 import service,ThreadPoolExecutor,HTTPConnection,re,urlencode
 from check_j26 import clean,Participant
 
 
-def play(s,inherited):
+def play(s,inherited,transfer=False):
     def request(html='',action='',status=200):
         c=HTTPConnection(s.host,timeout=4)
         if action:
@@ -30,9 +30,12 @@ def play(s,inherited):
         d=s.review
         d.day.game.views[list(d.day.game.views)[1]]['view']='SENTINEL'
         d.initial='SENTINEL'
-        for action in ('delegate','approve','revoke','change','delegate','approve','resolve'):
+        plan=next(iter(d.day.targets)) if transfer else 'delegate'
+        for action in (plan,'approve','revoke','change',plan,'approve','resolve'):
             page=request(page,action)
         assert 'Last action report' in page
+        if transfer:
+            assert 'You gave' in page and 'gave you' not in page
         second=request(page,'next')
         request(page,'next',409)
         for action in ('wait','approve','resolve'):
@@ -48,4 +51,8 @@ if __name__=='__main__':
             task=pool.submit(play,s,inherited)
             s.serve_forever(poll_interval=.05)
             task.result()
-    print('Participant HTML passed both flows')
+        with service(two_days=True,desk_type=Participant) as s, ThreadPoolExecutor(max_workers=1) as pool:
+            task=pool.submit(play,s,inherited,True)
+            s.serve_forever(poll_interval=.05)
+            task.result()
+    print('Participant HTML passed delegation and transfer on both openings')
