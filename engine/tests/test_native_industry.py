@@ -96,6 +96,21 @@ def test_fire_turns_ore_to_iron_and_sand_to_glass():
     assert w.program_act(z, {"do": "smelt", "what": "clay"}).startswith("not done")
 
 
+def test_a_being_can_put_its_whole_day_into_gathering():
+    w, p = world()
+    p.at = next(a for a, s in w.sites.items() if s["what"] == "clay")
+    before = p.has["clay"]
+    said = w.act(p.name, {"do": "gather", "units": 3})
+    assert said.count("You gathered") == 3
+    assert p.works == 0
+    assert p.has["clay"] > before + 2 * 60
+    p.works = 2
+    assert "Then no more" in w.act(p.name, {"do": "gather", "units": 9})
+    p.works = 1
+    assert w.act(p.name, {"do": "gather", "units": 0}).count("You gathered") == 1
+    assert "This is your only look today" in w.view(p.name)
+
+
 def test_a_wire_reaches_further_and_loses_on_the_way():
     w, p = world()
     q = w.awake()[1]

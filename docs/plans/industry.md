@@ -72,3 +72,12 @@ One world, seed 1301, fifty beings, 40 days, the same mix of models as world 120
 - **Thinking:** whose machines think, for whom, and what they got for it.
 
 If beings die out before day 20, or nobody has built a body of any use by day 25, the run is stopped there and said to have failed.
+
+### The first start, and why it was stopped
+
+29 December 2026, at 79dc32b, stopped on day 13 by us. It broke no rule above; it was heading for one. The energy held by all had fallen from 1,173 to 303, and three of fifty slept. Two causes:
+
+- **Our page misled them.** With one look a day, an answer is the whole day. The page still said that "more" lets a being see what came of its acts and go on. Half of all answers asked for that and never got it. So on 56% of days a being gathered once and lost its other two pieces of work. Now the page says that this is the only look today and that unused work is lost, and one act can put up to three pieces of work into gathering.
+- **All the salt lies in one far corner,** and seven of fifty began near it. This is what a region means, and it stays. In two days everybody was asking for salt, some at a price: "1 energy per 3 ore delivered".
+
+Nothing else is changed: the same seed, the same ground, the same seats, the same counts and the same rule for stopping. The second start is `industry-1301b`, and both together stay within the cap set for the first. The first is kept, and is not counted.

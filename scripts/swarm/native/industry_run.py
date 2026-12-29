@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--days", type=int, required=True)
     parser.add_argument("--cap", type=float, required=True)
+    parser.add_argument("--again", default="", help="a letter for another run of the same seed, kept apart from the first")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
     if not a.spend_approved:
@@ -26,7 +27,7 @@ def main():
         raise SystemExit("Programs do not run here. With Docker: scripts/in_docker.sh")
     if subprocess.check_output(["git", "status", "--porcelain", "--", "docs/plans/industry.md", *sandbox_run.SOURCES], cwd=sandbox_run.ROOT, text=True):
         raise SystemExit("Commit the plan and the code first")
-    name = f"industry-{a.seed}"
+    name = f"industry-{a.seed}{a.again}"
     deal = handover.seats(a.seed, False)
     sandbox_run.play(name, days=a.days, people=handover.PEOPLE, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=Industry)
     handover.ended(name, a.days + 1)

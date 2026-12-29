@@ -113,8 +113,21 @@ class Industry(Regions):
         return ("deep", DEEP * deep) if deep else ("left", CLUMSY)
 
     def do_gather(self, p, x):
+        """A being can put several pieces of work into it at once, with "units"; a machine has its twenty acts."""
         what = str(x.get("what") or "").strip().lower()
-        return self.catch(p, what) if what in CATCH else super().do_gather(p, x)
+        once = lambda: self.catch(p, what) if what in CATCH else super(Industry, self).do_gather(p, x)
+        said = [once()]
+        try:
+            times = min(WORKS, round(float(x.get("units") or 1))) if p.kind == "being" else 1
+        except (TypeError, ValueError, OverflowError):
+            times = 1
+        for _ in range(times - 1):
+            try:
+                said.append(once())
+            except No as e:
+                said.append(f"Then no more: {e}.")
+                break
+        return " ".join(said)
 
     def fire(self, p):
         part = p.power("fire") if p.kind == "program" else 0
@@ -254,7 +267,9 @@ class Industry(Regions):
         p = self.people[name]
         best = max(((x, y) for x in range(self.size) for y in range(self.size) if dist((x, y), p.at) <= 4), key=lambda t: (self.wind(t), -dist(t, p.at)))
         here = f"Wind here: {self.wind(p.at):.2f} of the most there is" + (f"; in sight it is strongest at {best[0]},{best[1]}, {self.wind(best):.2f}." if self.wind(best) > self.wind(p.at) + 0.05 else ", and nowhere in sight stronger.")
-        return super().view(name).replace("\nPlaces: ", f"\n{here}\nPlaces: ", 1)
+        text = super().view(name).replace("\nPlaces: ", f"\n{here}\nPlaces: ", 1)
+        only = f"This is your only look today, unless a machine thinks for you: what you answer now is all you do until tomorrow. Pieces of work that you do not use are lost. You have {p.works}."
+        return f"{text}\n\n{only}"
 
     def facts(self):
         salt, day, _ = super().facts()
@@ -291,6 +306,8 @@ class Industry(Regions):
     def how(self, text):
         for old, new in (
             ("You get up to 3 looks a day.", f"You get {HEAD} look a day, and more if a machine thinks for you (up to {MOST}). What came of your last acts you see the next morning."),
+            ('"more" is true if you want to see what came of them and act again today, false to end your day.', '"more" counts only if a machine has thought for you today: then it is true if you want to see what came of your acts and act again. Without that your day ends with this answer, so put the whole day into it.'),
+            ("- gather: at a place where you stand.", '- gather: at a place where you stand; "units" is how many pieces of work you put into it, 1 to 3.'),
             ('"what" raw matter, "units".', '"what" matter, "units".'),
             ("\n- guard:", '\n- think: "to" a program that can think; it gives you another look today. Set "more" to true to use it.\n- guard:'),
         ):
