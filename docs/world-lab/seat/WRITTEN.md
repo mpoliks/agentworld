@@ -30,3 +30,22 @@ The [reader](https://github.com/mpoliks/agentworld/blob/0869659/scripts/swarm/na
 ## Model decisions · Extension plan
 
 The [extension](https://github.com/mpoliks/agentworld/blob/0869659/docs/plans/anything.md#letting-it-go-on) was recorded during day 3. Preserve the original 40-day reading separately. For the 20-day durability question, mark agreements too recent to evaluate as pending. Distinguish an agreement with a performance due and observed after 20 days from one with no subsequent obligation. A surviving inscription alone does not establish continued performance.
+
+## Written 1401 · Model decisions · First 40 days
+
+[Upstream interpretation and correction](https://github.com/mpoliks/agentworld/blob/8f91f5e/docs/plans/anything.md) · [Independent public event counts](written_1401.py). Run `python3 written_1401.py` from this directory. One history per version.
+
+**The posted agreement and the running balance are distinct.** On day 34 the windmill owner posted terms naming a priority entitlement ending at 20 energy. On day 37 the contributor received energy before their first recorded construction inputs to that machine. On day 38 they fitted three copper and two fibre.
+
+| Day | Direct energy from owner | Energy taken from mill 29 | Cumulative combined |
+| --- | ---: | ---: | ---: |
+| 37 | 2 | 2 | 4 |
+| 38 | 2 | 2 | 8 |
+| 39 | 2 | 15 | 25 |
+| 40 | 2 | 15 | 42 |
+
+Counting both routes reaches 25 by day 39. Counting withdrawals alone reaches 34 by day 40. Counting direct payments alone reaches eight. The mill was also open to anyone. The records establish receipts, but cannot resolve which withdrawals exercised priority rights or whether the parties treated ordinary access as repayment. Neither a breach nor ownership follows from the combined amount.
+
+**Writing and settlement.** Twelve authors produced 91 entries on 24 pieces, 11 attached to machines. Fifteen explicit reads involving another author cover seven pieces and ten readers. Two were coauthor reads. Preview exposure is unresolved. The upstream reader attributes five errors to participants among roughly 20 resolved deals in Anything and eight among roughly 27 in Written after excluding two and six implementation-related cases respectively. These classifications have not been independently adjudicated. The public logs contain 34 and 40 unread looks, respectively, despite zero lost flags. Those fields alone cannot identify the reported 32 and 39 truncations. Treat any continuation from day 41 separately because the runner changes how it handles unread answers and news.
+
+**Timing and energy.** Mornings 15 and 16 both had 50 awake. Mornings 25 and 26 had 46 and 47. Morning 40 had 41 and morning 41 had 42, all 42 survivors. For days 31–40, gathering alone gives machine shares of 27.24% in Anything and 35.85% in Written. Including burning gives 29.58% and 38.41%, with gross totals of 1,081.55 and 1,684.30. This reconciles the two definitions. Several world rules changed together.
