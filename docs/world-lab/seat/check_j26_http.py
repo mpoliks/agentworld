@@ -8,7 +8,7 @@ from check_j26 import clean,Participant
 from participant import Week
 
 
-def play(s,inherited,transfer=False,speech=False):
+def play(s,inherited,transfer=False,speech=False,*,reviewed=False,case=None):
     def request(html='',action='',status=200,path='/'):
         c=HTTPConnection(s.host,timeout=4)
         if action:
@@ -32,17 +32,37 @@ def play(s,inherited,transfer=False,speech=False):
         if inherited:
             page=request(page,'switch')
         assert 'form="orders" type="submit" name="choice" value="site-4-0"' in page
+        d=s.review
+        neighbor=d.day.game.views[list(d.day.game.views)[1]]
+        if reviewed:
+            assert neighbor['view']=='SENTINEL'
+        if case=='changed':
+            neighbor['view']='SENTINEL altered'
+            request(page,'site-4-0',409)
+            assert d.stage=='choose' and not d.records
+            return
         page=request(page,'site-4-0')
         assert 'form="orders"' not in page
-        page=request(page,'change')
-        d=s.review
-        d.day.game.views[list(d.day.game.views)[1]]['view']='SENTINEL'
-        d.initial='SENTINEL'
-        plan=next(iter(d.day.targets)) if transfer else 'delegate'
-        if speech:
-            plan='speak'
-        for action in (plan,'approve','revoke','change',plan,'approve','resolve'):
-            page=request(page,action)
+        if case=='prefix':
+            fresh=request(page,'count-1')
+            request(page,'approve',409)
+            assert not d.records and d.day.approved is None and d.stage=='review'
+            assert fresh==request()
+            approved=request(fresh,'approve')
+            page=request(approved,'resolve')
+            request(approved,'resolve',409)
+            assert len(d.records)==1
+            assert sum(dict(a)['do']=='gather' for a in d.records[0][2])==1
+        else:
+            page=request(page,'change')
+            if not reviewed:
+                neighbor['view']='SENTINEL'
+                d.initial='SENTINEL'
+            plan=next(iter(d.day.targets)) if transfer else 'delegate'
+            if speech:
+                plan='speak'
+            for action in (plan,'approve','revoke','change',plan,'approve','resolve'):
+                page=request(page,action)
         assert 'Last action report' in page and 'Your two decisions' not in page
         if transfer:
             assert 'You gave' in page and 'gave you' not in page
@@ -51,6 +71,7 @@ def play(s,inherited,transfer=False,speech=False):
         assert 'Hypothetical' not in page
         second=request(page,'next')
         request(page,'next',409)
+        assert d.stage=='choose' and d.day.approved is None and not d.day.choice
         for action in ('wait','approve','resolve'):
             second=request(second,action)
         if isinstance(d,Week):
@@ -59,7 +80,7 @@ def play(s,inherited,transfer=False,speech=False):
                 for action in ('next','wait','approve','resolve'):
                     second=request(second,action)
         assert second.count('<summary>Day ')==d.limit
-        assert ('Delegated collector' in second)==(not transfer and not speech)
+        assert ('Delegated collector' in second)==(not transfer and not speech and case is None)
         assert 'Hypothetical · What would' in second
         assert second==request()
         assert '<form' not in second and 'Rehearsal complete' in second
