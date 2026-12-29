@@ -41,7 +41,7 @@ class Machine(Program):
 
 
 class Regions(Sandbox):
-    raws, critical, machine = MATTER, (KEEPS, FRAME), Machine
+    raws, critical, works, plain = MATTER, (KEEPS, FRAME), Machine, 1
 
     def __init__(self, seed, people=50, size=None, pull=0.7, flow=3, matter=0.5, vein=8, salt=SALT, raw=RAW, stride=STRIDE, **more):
         super().__init__(seed, people=people, size=size or max(12, round(math.sqrt(people * 16))), **more)
@@ -57,7 +57,7 @@ class Regions(Sandbox):
             what.append({"what": E, "left": rng.randint(1500, 4500), "flow": round(rng.randint(90, 330) * self.flow), "most": 5000, "deep": rng.randint(8000, 30000) if i % 2 else 0})
         for i in range(max(5, round(people * matter))):
             kind = self.raws[i % len(self.raws)]
-            v = self.vein if kind in self.critical else 1
+            v = self.vein if kind in self.critical else self.plain
             what.append({"what": kind, "left": round(rng.randint(2000, 5000) * v), "flow": round(150 * v), "most": round(6000 * v)})
         tiles = [(x, y) for x in range(self.size) for y in range(self.size)]
         inside, kinds = [t for t in tiles if all(2 <= v < self.size - 2 for v in t)], (E, *self.critical)
@@ -127,7 +127,7 @@ class Regions(Sandbox):
 
     def do_place(self, p, x):
         said = super().do_place(p, x)
-        self.programs[len(self.programs)].__class__ = self.machine
+        self.programs[len(self.programs)].__class__ = self.works
         return said
 
     def do_copy(self, p, x):

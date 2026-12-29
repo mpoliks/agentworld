@@ -55,3 +55,17 @@ Both faults are mended, and maps 117 to 132 have not been looked at by anybody. 
 - A third world, as Roberto Alonso Trillo proposed: with regions, but hands that are always the same. It shows how much of the gain is practice.
 
 The four rules above stay as they are, on the new maps. Rules 1 and 4 decide whether models may play. The numbers go to `outputs/native/regions_check_2.json`.
+
+### What it showed
+
+16 of 16 maps, no one-sided deal among 23,000. Energy gathered for each being and day:
+
+| | Alone, best of eight ways | Trading | Trading better on |
+|---|---|---|---|
+| With regions | 1.62 | 2.49 | 15 of 16 maps, p < 0.001 |
+| Without | 2.21 | 2.96 | 16 of 16 maps, p < 0.001 |
+| With regions, hands always the same | 3.60 | 2.76 | none |
+
+Rules 1, 2 and 4 passed: trade brings 54% more, every role ends richer than those who live alone, and these are awake on 86% of all days. Rule 3 failed again: the gain is larger with regions by 0.12, on 10 of 16 maps, p = 0.19. **What makes trade pay is practice.** Where hands are always equally good, trading loses on every map, for carrying costs more than it saves.
+
+The first check, at b6b8518, had said 31% with regions and 30% without. The mended one replaces it. The richer world that came out of this is in [industry.md](industry.md).

@@ -20,10 +20,12 @@ from collections import Counter
 
 from scripts.swarm.native.regions import KEEPS, Regions
 from scripts.swarm.native.sandbox import (
+    BODY,
     GATHER,
     HANDS,
     REACH,
     RUB,
+    WORKS,
     E,
     No,
     Program,
@@ -44,8 +46,9 @@ POWERS = {  # what a body can do: the shares of matter that it needs for all of 
     "mind": {"copper": 0.25, "glass": 0.25, "iron": 0.2},
 }
 CLUMSY = 0.3  # what a machine gets of anything it has no power for
-CATCH = {"wind": 220, "sun": 130}  # what a piece of work brings at most, or on a usual day
-FEED, HEAT, YIELD = 300, 150, 0.67  # coal, ore or sand for a piece of work; energy from 1.00 of coal; iron or glass from 1.00
+DEEP = 2  # how much more than practised hands a body made for it brings up from deep down
+CATCH = {"wind": 500, "sun": 300}  # what a piece of work brings at most, or on a usual day
+FEED, HEAT, YIELD = 900, 150, 0.67  # coal, ore or sand for a piece of work; energy from 1.00 of coal; iron or glass from 1.00
 LOOK, HEAD, MOST = 30, 1, 4  # energy for a look that a machine gives; looks a day from one's own head, and at most
 FIT = 1200  # matter that a piece of work fits into a body, for practised hands or a body made for it
 RUST = 0.005  # what every body loses each night
@@ -57,6 +60,11 @@ class Works(Program):
         whole = sum(self.body.values())
         return {k: math.prod(min(1, self.body[m] / whole / share) for m, share in need.items()) if whole else 0 for k, need in POWERS.items()}
 
+    def strength(self):
+        """As in the sandbox, but a body that has lost up to a tenth of a piece's worth is still good for it: rust must not fell it in one night."""
+        whole = sum(self.body.values())
+        return min(WORKS, (min(whole, 2 * (whole - max(self.body.values(), default=0))) + BODY // 10) // BODY) if whole else 0
+
     def power(self, kind):
         return self.powers()[kind]
 
@@ -64,7 +72,8 @@ class Works(Program):
 class Industry(Regions):
     recalls, most_looks = True, MOST
     matter, with_hands = (*RAWS, *FROM.values()), (*HANDS, "burn", "smelt", "build")
-    raws, critical, machine = RAWS, ("ore", "coal", "sand", "copper", KEEPS), Works
+    raws, critical, works = RAWS, ("ore", "coal", "sand", "copper", KEEPS), Works
+    plain = 4  # so much more of what has no region lies at a place, for whole bodies are built of it
 
     def __init__(self, seed, people=50, matter=0.8, **more):
         super().__init__(seed, people=people, matter=matter, **more)
@@ -101,7 +110,7 @@ class Industry(Regions):
         if p.kind == "being":
             return "left", self.hands(p, s["what"])
         deep = p.power("deep") if s.get("deep") else 0
-        return ("deep", deep) if deep else ("left", CLUMSY)
+        return ("deep", DEEP * deep) if deep else ("left", CLUMSY)
 
     def do_gather(self, p, x):
         what = str(x.get("what") or "").strip().lower()
@@ -270,11 +279,11 @@ class Industry(Regions):
 
     def told(self):
         return (
-            "What else a body can do follows from what it is made of, as it would in the real world. Something hard with weight behind it reaches energy deep down. Something broad and light on a firm foot catches wind. "
+            "What else a body can do follows from what it is made of, as it would in the real world. Something hard with weight behind it reaches energy deep down. Something broad and light on a heavy foot catches wind. "
             f"Something clear, on something that conducts, catches the sun. Something that stands heat holds a fire. What conducts, and is shielded, passes energy on to whoever is up to {REACH + WIRE} tiles away, and loses a little on every tile. "
             "Something hard and supple that conducts a little puts other bodies together. And something that conducts, with clear glass and on a hard frame, can think: see THINKING. "
             "Each power needs two or three kinds of matter in the right shares, so a body good at one is seldom good at another; whenever you build on a body or read it, you see its powers. "
-            f"Every body rusts by {100 * RUST:g}% a day and wears with its work, so it has to be kept up. "
+            f"Every body rusts by {100 * RUST:g}% a day and wears with its work, so it has to be kept up; it is good for as much as before until {coin(BODY // 10)} is missing. "
             f'The acts for them: "gather" with "what" as "wind" or "sun", or with "what" empty for what is in the ground; "burn", which turns up to {coin(FEED)} coal from its store into energy; "smelt" with "what" as "ore" or "sand", which turns up to {coin(FEED)} of it, '
             f"with a third as much coal, into iron or glass; \"build\"; and \"give\" for passing on. A body without the power for what is under it gathers only {round(100 * CLUMSY)}% of what practised hands get."
         )

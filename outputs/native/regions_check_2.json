@@ -1,0 +1,79 @@
+{
+ "regions": {
+  "alone": {
+   "gathered": 1.62,
+   "awake": 0.86,
+   "last": 0.67,
+   "held": 21.67
+  },
+  "trading": {
+   "gathered": 2.49,
+   "awake": 0.9,
+   "last": 0.84,
+   "held": 68.91
+  },
+  "held by role": {
+   "salt": 57.0,
+   "carry": 63.1,
+   "energy": 75.2
+  },
+  "trading better on": 15,
+  "maps": 16,
+  "p": 0.0001,
+  "swaps": 7208,
+  "one-sided": 0
+ },
+ "no regions": {
+  "alone": {
+   "gathered": 2.21,
+   "awake": 0.95,
+   "last": 0.93,
+   "held": 46.89
+  },
+  "trading": {
+   "gathered": 2.96,
+   "awake": 0.95,
+   "last": 0.93,
+   "held": 91.32
+  },
+  "held by role": {
+   "salt": 77.5,
+   "carry": 93.0,
+   "energy": 96.4
+  },
+  "trading better on": 16,
+  "maps": 16,
+  "p": 5e-05,
+  "swaps": 9160,
+  "one-sided": 0
+ },
+ "regions, hands always the same": {
+  "alone": {
+   "gathered": 3.6,
+   "awake": 1.0,
+   "last": 1.0,
+   "held": 126.13
+  },
+  "trading": {
+   "gathered": 2.76,
+   "awake": 0.9,
+   "last": 0.85,
+   "held": 85.72
+  },
+  "held by role": {
+   "salt": 62.9,
+   "carry": 67.8,
+   "energy": 99.6
+  },
+  "trading better on": 0,
+  "maps": 16,
+  "p": 5e-05,
+  "swaps": 6732,
+  "one-sided": 0
+ },
+ "gain with regions minus gain without": {
+  "mean": 0.12,
+  "larger on": 10,
+  "p": 0.1929
+ }
+}
