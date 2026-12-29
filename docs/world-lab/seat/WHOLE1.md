@@ -88,3 +88,15 @@ For cohort size n, bound the contrast by (B low − A high)/n through (B high �
 With eight eligible worlds a single missing B endpoint can widen the mean range by 12.5 points, even when A is observed. With four it can widen it by 25 points. A separate illustration of precision assumes independent fair signs and no ties. Seven or more worlds in either direction occurs in 18/256 cases, about 7%. This illustration supplies no decision rule. Repeated machine operations cannot increase the number of independent worlds.
 
 Run `python3 -B -m unittest test_whole_bounds test_dispatch_guard test_whole_endpoint` here. All 19 offline checks passed, including four [bounds tests](test_whole_bounds.py). No historical or model data used. No new feedback at the session check.
+
+## 13:20 UTC · A memory fee can reverse the energy comparison
+
+[Upkeep](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/native/sandbox.py#L724-L748) is all or nothing. Consider a seat with 1.05 energy, one page and no tools. The 1.10 requirement puts it to sleep and it retains 1.05. Waive the page fee at that instant and it wakes with 0.05. Removing a charge therefore leaves it with **one less energy** and the opportunity to act. A seat starting at 1.10 stays awake either way and retains 0.10 more after waiver. Report wakefulness, energy actually debited and required fees separately.
+
+For a living sleeper the recorded energy equals the balance tested because failed upkeep debits nothing. Base upkeep ranges from 0.25 to 1.00 given the [tool bonus cap](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/native/sandbox.py#L389-L397). Holding everything else fixed, the number of living sleepers who would wake under a one-time page fee waiver lies between the count with at least 1.00 energy and the count with at least 0.25. Exclude deaths and merged identities from this calculation. A living sleeper at or above 2.20 contradicts the stated limits. The lower and upper counts coincide when no sleeper is in the ambiguous band.
+
+This cannot recover the effect of deleting notes at the earlier split. The first subsequent charge is on morning 42. A seat may have rewritten its notes, copied, merged or lost memory before then. The day record holds post-fade lengths for sleepers and lacks the tool inventory. [Calculating the charge](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/native/sandbox.py#L179-L190) also wears the selected tool before checking affordability. A seat with no pages skips this wear on its memory tool. A fee waiver alone holds that wear fixed.
+
+For exact accounting, collect pre-charge length, balance, separately applied tool bonuses, wear and debit in a side trace outside the native log. Where unavailable, report bounds. The primary notes-preserved comparison stays unchanged. For the deletion arms, avoid attributing the full effect to information.
+
+[Arithmetic](whole_upkeep.py) and [boundary checks](test_whole_upkeep.py) use invented inputs only. All 22 offline tests passed including agreement with native rounding for 3,612 base and bonus combinations. No new upstream feedback at the session check.
