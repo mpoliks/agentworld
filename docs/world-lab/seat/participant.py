@@ -1,5 +1,7 @@
 """J26. Local scripted neighbors only. No operator endpoint."""
 from copy import deepcopy
+from forks import state
+import local_fork
 from html import escape
 from local_map import render_map, STYLE
 from integrated import Desk, PAGE, Plan, Session, service
@@ -68,6 +70,7 @@ class Participant(Desk):
 
     def prepare(self):
         super().prepare()
+        self.hypothetical=None
         self.day.targets=recipients(self.day.game.frames[-1])
         self.labels.update({k:f'Try giving {name} 1.00 energy'
                             for k,name in self.day.targets.items()})
@@ -78,12 +81,18 @@ class Participant(Desk):
             raise ValueError('unapproved plan')
         self.day.approved=None
         self.stage='stopped'
+        opening_state=state(self.day) if self.previous is not None else None
         selected=deepcopy(self.day.game)
         selected.advance(self.ticket,[dict(a) for a in decision[2]])
         selected.w.audit()
         self.day.record=decision
         self.day.game=selected
         self.stage='settled'
+        if self.previous is not None:
+            try:
+                self.hypothetical=local_fork.compare(self.previous.game,self.day,opening_state)
+            except (ValueError,AssertionError):
+                self.hypothetical='<p>Hypothetical comparison unavailable.</p>'
 
     def options(self):
         options=super().options()
@@ -122,6 +131,7 @@ class Participant(Desk):
                        '<p>Rehearsal complete. The world has no final day.</p>')
             if self.previous is not None:
                 out.append(replay((self.previous.record,d.record),d.game.frames[-3:]))
+                out.append(self.hypothetical)
         elif self.stage in ('declined','revoked','stopped'):
             out.append('<p>No action committed this turn.</p>')
         if self.options():
