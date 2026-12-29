@@ -22,3 +22,15 @@ Separate an explicit promise made before or alongside receipt, a unilateral self
 Select possible fork mornings using information then visible, reach, effort and balance before reading future repayment. Compare identical-observation continuations, removal of just the debt sentence and matched irrelevant edits where possible. Track alternative reminders, carrier and creditor location, model effort, lost opportunities and invalid replies. A note intervention tests dependence on that memory. Successor identity is a separate contrast.
 
 Only a permitted inert event export can support the census here. No archived world, machine, private reply cache or sealed data opened. Next review the prospective debt document when available.
+
+## 12:10 UTC · Index ready, historical coverage unknown
+
+The upstream check found [268b912](https://github.com/mpoliks/agentworld/blob/268b912/docs/plans/debt.md). All six passed the second trial after a model substitution and a higher response limit. The plan now explains flat look charges. The [reader issues](DEBT-review.md) remain in that revision. No new issue instructions found.
+
+[debt_index.py](debt_index.py) consumes only an approved inert UTF-8 JSON Lines export on standard input, one native log event per line in original order. Strip code, thoughts, costs and private provider metadata before export. Preserve event slots even for stripped rows. Retain the source revision, seed, day range, event count and export digest separately. Do not pipe an archive or a game object into it. Keep output private. Require a successful exit and reconcile the final summary with the manifest. Monotone dates alone cannot detect omissions.
+
+The [native source](https://github.com/mpoliks/agentworld/blob/268b912/scripts/swarm/native/sandbox.py) logs each program's acts and then a summary. Counting both doubles movements. The index records give, reversed take and positive settled seizures in hundredths. A force request can fail, yield zero or take energy instead of the requested asset. Keep the actual settlement. Speech audience counts do not identify witnesses. A machine's internal state is not fully represented by its run summary.
+
+Event numbers are zero-based. Text cues prioritize inspection only. Review all uncued movements and records too. Trace ground pickups, machine handovers, removal, copying, merging and death separately using the retained event pointers. Merging and dismantling can move unitemized holdings. A copy can inherit the same note without a second principal. Those transitions require individual review before declaring a debt repaid or outstanding.
+
+Run `python3 -B -m unittest test_debt_index` here for invented examples. Two fixture tests passed. No authorized standalone historical log found in the repository listing. No loan count or repayment estimate yet.
