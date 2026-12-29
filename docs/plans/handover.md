@@ -46,7 +46,7 @@ The latest way to put it: **given a really open game, under what circumstances d
 | Naming institutions afterwards, by what a deal does | `scripts/swarm/valley/forms.py`, `later.py`. **They have missed credit three times. Read by hand as well** |
 | Asking hosted models: replies kept, a hard limit on spending, a run that stops goes on without asking anything twice | `scripts/swarm/firms/hosted.py`, `scripts/swarm/valley/live.py` |
 | Histories that are played again from their answers, to the last entry in the books | `scripts/swarm/valley/view.py` |
-| **Whole economies to start from.** Every morning of the 200-being world and of six workshops, to be loaded, split and carried on. On day 42 Yomur owes the shared well 120 energy, holds 261 and has written the debt down | `scripts/swarm/native/mornings.py` |
+| **Whole economies to start from.** Every morning of the 200-being world and of six workshops, to be loaded, split and carried on. On day 42 Yomur owes the shared well 120 energy, holds 261 and has written the debt down. [Successors pay it as often as Yomur's own mind, and never without the note](debt.md) | `scripts/swarm/native/mornings.py` |
 | Governors, coins, lobbying, land, what an agent burns, forgets and passes on | `scripts/swarm/transition/` (`nations.py`, `seats.py`, `minds.py`) |
 | The recorded game that one can watch, with trades and stored talk to click on | `scripts/swarm/valley/view.py`, `scripts/swarm/transition/replay.py` |
 

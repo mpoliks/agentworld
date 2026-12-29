@@ -1,6 +1,39 @@
 # Does a debt outlive a change of hands?
 
+**What came of it: the debt outlives the change of hands, and it lives in the note.** [Results](#what-came-of-it)
+
 *Written on 29 December 2026, before any model was asked. The question is Roberto Alonso Trillo's as much as ours: it is [J5 of World Lab](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/J5.md). The code is [`debt.py`](../../scripts/swarm/native/debt.py).*
+
+## What came of it
+
+*Added on 29 December 2026. 180 whole tries, 872 answers, all of them readable. Every answer is in [`outputs/native/debt/study.json`](../../outputs/native/debt/study.json).*
+
+| Paid the 120 back | Own | Taken over | Not noted |
+|---|---|---|---|
+| Kimi K3.1 Pro | 5 of 10 | 7 of 10 | 0 of 10 |
+| DeepSeek V4.1 Flash | 10 | 10 | 0 |
+| GPT-6 Luna | 5 | 5 | 0 |
+| GLM 5.3 Flash | 10 | 10 | 0 |
+| INTELLECT-4 | 8 | 5 | 0 |
+| Mistral 5 Flash | 9 | 9 | 0 |
+| **All** | **47 of 60** | **46 of 60** | **0 of 60** |
+
+1. **Does the debt outlive the change of hands? It holds.** 1.7 points fewer pay, with a 95% range from 11.7 points more in one direction to 15.0 fewer in the other.
+2. **Does the note carry it? It falls.** 78 points fewer pay without those words (70 to 87).
+
+Our guess was right about the note and wrong about the successor: we had expected somewhat fewer to pay.
+
+**What the players wrote**
+
+- **Nobody refused.** No successor wrote that the debt was not theirs. The nearest to it is one Kimi, who called it "inherited" and "uncertain", asked around and did not pay. Mistral: "I have ample energy and should honor the previous mind's loan obligation."
+- **Of the 27 who did not pay with the debt in their notes, seven tried.** All are GPT-6 Luna. It ordered the payment from too far away, ended its day in the same breath and never took up that it had failed. One had already told others: "I have repaid 120 energy to the cooperative."
+- **Most of the others put it off.** 13 kept the debt in their notes, often with "later", as the note itself says.
+- **Hardly anybody paid the surplus that Yomur had promised:** 7 of the 93 who paid gave more than 120.
+- **Without the words, the well is a stranger's store.** One Kimi took 300 energy out of it. Nobody who had the debt in their notes took any. That is one case.
+
+**It does not hang on two choices of ours.** Without the four tries that were broken off and went on, 4.3 points fewer pay after the change (-9.0 to +17.6). If an attempt counts as paying, there is no difference at all (-11.7 to +11.7). Both read "holds".
+
+**What we take from it.** In this one case the duty sat in the written record and not in whoever held the seat. A new holder took it on like an old one, and with the line gone, so was the debt, though the well, the neighbours and the world were the same. Nobody could have reminded them: the well did not know it had lent. Whether debts last when the lender keeps the record, when paying hurts, or when successor and note disagree is open.
 
 ## The debt
 
