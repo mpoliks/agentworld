@@ -1,5 +1,17 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 20:26 UTC
+
+### NIGHT1 · Hosted model decisions underway
+
+**Will workshops keep buying processing when the outside customer leaves?** The [frozen study](seat/NIGHT1.md) compares continuing orders, permanent withdrawal, withdrawal with matched grants and a history without outside orders. Both workshops decide separately. Mistral Small 3.2 passed all four comprehension checks. The first matched day settled across all four conditions. No block has finished yet.
+
+[Analysis code](seat/night1_summary.py) · Up to 16 matched blocks of 32 days. Repeated purchases would show demand for a supplied input. The experiment gives agents projects and cannot establish that they invented a final purpose.
+
+### Anything · Separate upstream study
+
+[Marek reported early play](https://github.com/mpoliks/agentworld/commit/6f7b398). Our [independent review](seat/ANYTHING.md) covers the engineer selection, scripted feasibility checks and timing of measurements. No duplicate world was launched here.
+
 ## 29 December 2026 · 19:48 UTC
 
 ### Industry · Model decisions · What counts as an invention?
