@@ -18,6 +18,21 @@ OPTIONS={
 LABELS={'direct-fixture':'Manual fixture','mock':'Local mock','collector':'Collector script'}
 
 
+def routes(view):
+    plans={}
+    for site in view['sites']:
+        if site['what']!=E or site['left']<=0:
+            continue
+        x,y=site['at']
+        target=f'{x},{y}'
+        here=site['at']==view['at']
+        acts=[] if here else [dict(do='move',to=target)]
+        label='Gather here ×3' if here else 'Move toward '+target+' then gather ×2'
+        plans[f'site-{x}-{y}']=(f"{label} · {site['left']:.2f} visible",
+                               acts+[dict(do='gather') for _ in range(3-len(acts))])
+    return plans
+
+
 class ManualDay(Day):
     choice=None
 
@@ -26,6 +41,8 @@ class ManualDay(Day):
             return []
         if self.choice=='note':
             return super().direct_plan()
+        if self.choice in self.routes:
+            return deepcopy(self.routes[self.choice][1])
         raise ValueError('missing plan')
 
 
@@ -57,6 +74,8 @@ class Desk:
         self.day=ManualDay(self.mode)
         self.inherited=inherited
         g=Session() if inherited else self.day.game
+        self.original={n:p.has[E] for n,p in g.w.people.items()}
+        self.original_surface=sum(s['left'] for s in g.w.sites.values() if s['what']==E)
         self.initial=sum(p.has[E] for p in g.w.people.values())
         if inherited:
             for day in range(1,5):
@@ -68,6 +87,9 @@ class Desk:
             self.day.branch='inherited-four'
             self.day.opening_day=g.w.day
             g.views[self.day.seat]['view']+='\ninvented_mail'
+        self.location=g.views[g.name]['at']
+        self.day.routes=routes(g.views[g.name])
+        self.labels={**OPTIONS['choose'],**{k:v[0] for k,v in self.day.routes.items()}}
         self.surface=sum(s['left'] for s in g.w.sites.values() if s['what']==E)
         self.token=token_urlsafe(24)
         self.stage='choose'
@@ -79,6 +101,7 @@ class Desk:
     def options(self):
         options=OPTIONS[self.stage].copy()
         if self.stage=='choose':
+            options.update(self.labels)
             options['switch']='Use Genesis' if self.inherited else 'Inherit four days'
         return options
 
@@ -112,7 +135,7 @@ class Desk:
                 self.history=None
             return
         self.day.decide(self.ticket,allow=choice=='approve')
-        if choice in ('wait','note'):
+        if choice in self.labels:
             self.day.choice=choice
             self.stage='review'
         elif choice=='change':
@@ -130,9 +153,13 @@ class Desk:
                            'They wrote no memories. No transcript goes to the mock. The date and resources '
                            'changed together, so compare controllers within this opening only.</p>')
         content.append(f'<p>Observer summary · Group energy {self.initial/100:.2f} at creation, '
-                       f'{sum(self.opening.values())/100:.2f} at opening. Surface energy {self.surface/100:.2f}.</p>')
+                       f'{sum(self.opening.values())/100:.2f} at opening. Surface energy {self.original_surface/100:.2f} → {self.surface/100:.2f}.</p>')
+        content.append(f'<h2>Your seat · {escape(f.game.name)} at {self.location} at opening</h2>'
+                       '<p>Stock is visible at dawn. A move may fall short. Gathering uses the spot you reach.</p>')
+        if self.stage=='settled':
+            content.append('<p>Action report · '+escape(' / '.join(f.game.frames[-1]['feedback']) or 'Waited.')+'</p>')
         if f.choice:
-            content.append('<p>Your plan · '+OPTIONS['choose'][f.choice]+'</p>')
+            content.append('<p>Your plan · '+self.labels[f.choice]+'</p>')
         if self.stage in ('review','approved'):
             content.append('<h2>Exact observation for the local mock</h2><p>invented_mail is a test marker, not a received message.</p><pre>'+
                            escape(self.ticket.body.decode())+'</pre>')
@@ -157,7 +184,7 @@ class Desk:
                            'instead of the mock. Your choice, opening observations and turn order match.</p>')
         elif self.stage=='settled':
             content.append('<p>Control unavailable. The selected day remains settled.</p>')
-        content.append('<div style="overflow:auto"><table><tr><th>Seat</th><th>Controller</th><th>Opening</th><th>Selected</th>'+extra+'</tr>')
+        content.append('<div style="overflow:auto"><table><tr><th>Seat</th><th>Controller</th><th>Creation</th><th>Opening</th><th>Prior change</th><th>Selected</th>'+extra+'</tr>')
         for n,start in self.opening.items():
             role=('direct-fixture' if n==f.game.name else 'mock' if n==f.seat else 'collector')
             end='—'
@@ -165,7 +192,7 @@ class Desk:
                 role=f.controllers[n]
                 end=f'{f.game.w.people[n].has[E]/100:.2f}'
             other='' if self.comparison is None else f'<td>{self.comparison[n]/100:.2f}</td>'
-            content.append(f'<tr><td>{escape(n)}</td><td>{LABELS[role]}</td><td>{start/100:.2f}</td><td>{end}</td>{other}</tr>')
+            content.append(f'<tr><td>{escape(n)}</td><td>{LABELS[role]}</td><td>{self.original[n]/100:.2f}</td><td>{start/100:.2f}</td><td>{(start-self.original[n])/100:+.2f}</td><td>{end}</td>{other}</tr>')
         content.append('</table></div>')
         if self.comparison is not None:
             content.append(panel(self.history))
