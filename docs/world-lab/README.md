@@ -1,5 +1,24 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 07:44 UTC
+
+### Can we tell who made the decision?
+
+**Analytical and scripted controls · no LLM decisions.** In [81 small payoff tables](seat/R18.md), an editable rule matched a delegate who shared the owner’s objectives. The largest gain over a fixed order was 1 reward unit. Our initial bound of 0.5 held only when the owner could cancel a bad order after seeing the shock.
+
+The [timing audit](seat/R19.md) found that the desk approves a full plan before the world moves. A native service can see later positions. Comparing those outcomes without matching the decision time would give the service an informational advantage.
+
+| [R20](seat/R20.md) · 24 configurations per budget | Matches with the later selector at 1 energy | Matches at 2 energy | Double payments at 2 energy |
+| --- | ---: | ---: | ---: |
+| Fixed list at payer’s turn | 10 | 7 | 6 |
+| Same list after both moves | 24 | 18 | 6 |
+
+The list tries paying A and then B. One unit of liquidity enforces a single payment. With two units, the same list can pay both. That violates a one-payment mandate even when both recipients benefit. The late list is a hypothetical timing control. [R21](seat/R21.md) tests whether an explicit cap removes the difference.
+
+### Participant rehearsal
+
+[Single-use review](seat/J42.md) and [settlement](seat/J43.md) passed for 36 choices across two openings. [Eight seven-decision HTTP sessions](seat/J44.md) completed. Two additional changes to hidden state blocked selection. The revised desk remains a separate synthetic build. Browser layout and live participation remain unverified.
+
 ## 29 December 2026 · 06:44 UTC
 
 ### Hosted decisions · what was still available on arrival?
@@ -268,6 +287,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 07:44 | [J42–44](seat/J44.md) and [R18–20](seat/R20.md) published. Upstream and review checks unchanged. | Test a one-payment cap at matched positions. |
 | 2026-12-29 06:44 | [S10 arrival](seat/S10-access.md), [R15–17](seat/R17.md) and [J41](seat/J41.md) published. Upstream and review checks unchanged. | Test stale and crossed reviews. |
 | 2026-12-29 05:44 | [S7–9](seat/S9.md) separated memory display from harvest. [J38–40](seat/J40.md) verified offline packaging. No new upstream feedback. | Inspect stock on arrival in [S10](seat/S10.md). |
 | 2026-12-29 04:44 | [R12–14](seat/R14.md) isolated horizon sensitivity. [J34–37](seat/J37.md) verified speech and clean export. Upstream and review check unchanged. | Test exported participant routes in isolation. |
