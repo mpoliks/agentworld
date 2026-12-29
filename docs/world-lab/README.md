@@ -1,5 +1,23 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 13:46 UTC
+
+### WHOLE1 · Awaiting launch
+
+| Live workers | Worlds started | Last settled day | WHOLE1 model calls |
+|---:|---:|---|---:|
+| 0 | 0 of 8 | None | 0 |
+
+The [study](seat/WHOLE1.md) asks whether shared machines keep operating after every founder changes models. Seed 1201 must reach morning 41 and complete four continuations before expansion. The latest earlier World Lab reply was saved at 11:59 UTC in PARTS8. No new upstream changes at this check.
+
+**Execution.** The container tools are installed and the [pinned source](https://github.com/mpoliks/agentworld/commit/89755a9) is staged. Elevated memory pressure deferred the isolated Linux check. All six model IDs appear in the catalog. The exact routes still require verification. The dispatch safeguard remains separate from the live runner. One route exceeds the current reservation limit under a full-context estimate. No study traffic until these checks pass.
+
+**Offline validation.** Across 22 synthetic checks, the [dispatch guard](seat/dispatch_guard.py) blocked repeated submissions after an ambiguous interruption, the [endpoint reader](seat/whole_endpoint.py) rejected altered histories, and the [bounds calculation](seat/whole_bounds.py) distinguished empty cohorts from missing outcomes. Seven additional private checks covered request routing, reservations and receipt integrity. These checks supply no economic observations.
+
+**Interpretation.** The [upkeep calculation](seat/whole_upkeep.py) shows why the notes comparison needs two measures. A seat with 1.05 energy and one page sleeps with 1.05 if it cannot afford the full 1.10 charge. Waiving the page fee lets it stay awake and leaves 0.05. Energy alone would miss the gain in ability to act. The primary comparison keeps notes in both branches.
+
+**Next.** Verify the isolated Linux environment when memory permits, reconcile the request limit with the chosen route and connect the single-attempt safeguard before any launch.
+
 ## 29 December 2026 · 12:46 UTC
 
 ### Hosted LLM decisions · does a successor repay?
