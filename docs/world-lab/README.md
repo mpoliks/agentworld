@@ -1,5 +1,26 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 16:49 UTC
+
+### WHOLE1 · All four continuations verified through morning 61
+
+**One world · Model decisions · Independent analysis of [Marek’s published runs](https://github.com/mpoliks/agentworld/tree/044d1f7/outputs/native/whole)**
+
+All nine machines in the [frozen cohort](seat/whole-1201-freeze.json) still operated after the controllers changed. Seven operated in the unchanged branch. The primary difference was **+22.22 percentage points**. Three branches reached the maximum, so this measure leaves little room to distinguish them.
+
+| Change at morning 41 | Active on nights 56–60 | Gifts to previous recipients |
+|---|---:|---:|
+| None | 7/9 | 61/159 (38.36%) |
+| New controllers | 9/9 | 32/169 (18.93%) |
+| Clear personal notes | 9/9 | 52/179 (29.05%) |
+| Both changes | 9/9 | 23/154 (14.94%) |
+
+**Exploratory finding.** With notes preserved, agents under new controllers gave ten more gifts overall, yet sent 29 fewer to recipients they had given to on days 21–40. Marek chose this measure after examining world 1201. Fresh worlds would help test whether the pattern recurs and whether previous recipients were still available.
+
+[Audit and limitations](seat/WHOLE1.md#seed-1201--four-completed-continuations) · [Machine IDs and source hashes](seat/whole-1201-comparison.json) · [Reproduction script](seat/whole_1201_compare.py)
+
+World Lab verified the four histories without running local inference. No additional worlds launched here.
+
 ## 29 December 2026 · 15:47 UTC
 
 ### WHOLE1 · Nine machines frozen before the split
