@@ -1,9 +1,10 @@
 """One local synthetic day. No text inputs or external services."""
+from copy import deepcopy
 from html import escape
 from secrets import token_urlsafe
 from preview import Handler, HTTPServer
 from settlement import Day
-from serve import E
+from serve import E, collect
 
 OPTIONS={
     'choose':{'wait':'Wait','note':'Write a fixed note'},
@@ -27,11 +28,31 @@ class ManualDay(Day):
         raise ValueError('missing plan')
 
 
+def continuation(game, direct, order, weather, random_state):
+    """Only receives the synthetic copy and values. No desk or mock access."""
+    w=game.w
+    plans={n:(direct if n==game.name else collect(o)) for n,o in game.views.items()}
+    names=list(plans)
+    w.rng.shuffle(names)
+    if tuple(names)!=order:
+        raise ValueError('execution order differs')
+    for n in names:
+        for act in plans[n]:
+            w.act(n,act)
+    w.end_day()
+    w.audit()
+    game.open_day([])
+    if tuple(w.trouble)!=weather or w.rng.getstate()!=random_state:
+        raise ValueError('unmatched conditions')
+    return {n:p.has[E] for n,p in w.people.items()}
+
+
 class Desk:
     def __init__(self,mode='ok'):
         self.day=ManualDay(mode)
         self.token=token_urlsafe(24)
         self.stage='choose'
+        self.comparison=None
         self.opening={n:p.has[E] for n,p in self.day.game.w.people.items()}
         self.ticket=self.day.preview()
 
@@ -40,12 +61,21 @@ class Desk:
             raise ValueError('stale form')
         self.token=token_urlsafe(24)
         if choice=='resolve':
+            control=deepcopy(self.day.game)
+            control.token=token_urlsafe(24)
+            direct=self.day.direct_plan()
             self.stage='stopped'
             try:
                 self.day.settle(self.ticket)
             except (TimeoutError,ValueError):
                 return
             self.stage='settled'
+            w=self.day.game.w
+            try:
+                self.comparison=continuation(control,direct,self.day.execution_order,
+                                             tuple(w.trouble),w.rng.getstate())
+            except (ValueError,AssertionError):
+                self.comparison=None
             return
         self.day.decide(self.ticket,allow=choice=='approve')
         if choice in ('wait','note'):
@@ -78,14 +108,23 @@ class Desk:
             for k,v in OPTIONS[self.stage].items():
                 content.append(f'<button name="choice" value="{k}">{v}</button>')
             content.append('</form>')
-        content.append('<table><tr><th>Seat</th><th>Controller</th><th>Opening</th><th>Closing</th></tr>')
+        extra=''
+        if self.comparison is not None:
+            extra='<th>Control</th>'
+            content.append('<h2>One scripted comparison</h2><p>Selected and control show closing energy. '
+                           'Only '+escape(f.seat)+' changes controller. In the control a collector acts '
+                           'instead of the mock. Your choice, opening observations and turn order match.</p>')
+        elif self.stage=='settled':
+            content.append('<p>Control unavailable. The selected day remains settled.</p>')
+        content.append('<div style="overflow:auto"><table><tr><th>Seat</th><th>Controller</th><th>Opening</th><th>Selected</th>'+extra+'</tr>')
         for n,start in self.opening.items():
             role=('direct-fixture' if n==f.game.name else 'mock' if n==f.seat else 'collector')
             end='—'
             if self.stage=='settled':
                 role=f.controllers[n]
                 end=f'{f.game.w.people[n].has[E]/100:.2f}'
-            content.append(f'<tr><td>{escape(n)}</td><td>{LABELS[role]}</td><td>{start/100:.2f}</td><td>{end}</td></tr>')
+            other='' if self.comparison is None else f'<td>{self.comparison[n]/100:.2f}</td>'
+            content.append(f'<tr><td>{escape(n)}</td><td>{LABELS[role]}</td><td>{start/100:.2f}</td><td>{end}</td>{other}</tr>')
         return ('''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One day together · World Lab</title><style>
@@ -99,7 +138,7 @@ th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
 </style><main><small>WORLD LAB　/　SYNTHETIC DAY 1</small><h1>One day together</h1>
 <p>One manual choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
-                ''.join(content)+'</table></main></html>').encode()
+                ''.join(content)+'</table></div></main></html>').encode()
 
 
 def service(port=0,mode='ok'):

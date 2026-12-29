@@ -54,6 +54,7 @@ class Day(Fixture):
             self.status='stopped'
             raise
         self.game=g
+        self.execution_order=tuple(order)
         self.controllers=sources
         self.status='settled'
         return dict(Counter(sources.values()))
