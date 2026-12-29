@@ -1,6 +1,7 @@
 """Two disposable participant flows."""
 from check_j16 import service,ThreadPoolExecutor,HTTPConnection,re,urlencode
 from check_j26 import clean,Participant
+from participant import Week
 
 
 def play(s,inherited,transfer=False):
@@ -41,7 +42,12 @@ def play(s,inherited,transfer=False):
         request(page,'next',409)
         for action in ('wait','approve','resolve'):
             second=request(second,action)
-        assert 'Your two decisions' in second and second.count('<summary>Day ')==2
+        if isinstance(d,Week):
+            for _ in range(5):
+                assert 'Local replay' not in second and 'Hypothetical' not in second
+                for action in ('next','wait','approve','resolve'):
+                    second=request(second,action)
+        assert second.count('<summary>Day ')==d.limit
         assert ('Delegated collector' in second)==(not transfer)
         assert 'Hypothetical · What would' in second
         assert second==request()
@@ -60,4 +66,8 @@ if __name__=='__main__':
             task=pool.submit(play,s,inherited,True)
             s.serve_forever(poll_interval=.05)
             task.result()
-    print('Participant HTML passed delegation and transfer on both openings')
+        with service(two_days=True,desk_type=Week) as s, ThreadPoolExecutor(max_workers=1) as pool:
+            task=pool.submit(play,s,inherited)
+            s.serve_forever(poll_interval=.05)
+            task.result()
+    print('Participant HTML passed two and seven decisions on both openings')

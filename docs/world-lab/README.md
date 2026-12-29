@@ -16,7 +16,7 @@ The replay records who supplied the orders. A manual choice and the collector ru
 
 On morning 6, two different random starting states produced exactly the same order and ending. The shuffle discarded two candidate draws. [Reproduce the example](seat/J31.md). The revised comparisons check the ordered inputs before the shuffle. [Ten deliberately altered cases](seat/J32.md) suppressed the affected comparisons and preserved the selected records. No frozen result changed.
 
-All checks used synthetic instructions. Browser layout remains unverified. Next we will extend the same participant rehearsal to seven decisions.
+All checks used synthetic instructions. Browser layout remains unverified. The [optional seven-decision rehearsal](seat/J33.md) passed both openings and an early stop check.
 
 ## 29 December 2026 · 01:44 UTC
 

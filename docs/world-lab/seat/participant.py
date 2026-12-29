@@ -42,9 +42,10 @@ class LocalDay(Plan):
 
 
 def replay(records,frames):
-    if len(records)!=2 or len(frames)!=3:
+    if not 1<=len(records)<=7 or len(frames)!=len(records)+1:
         return '<p>Replay unavailable.</p>'
-    out=['<h2>Your two decisions</h2><p>Local replay · Energy changes include the night.</p>']
+    heading='Your two decisions' if len(records)==2 else f'Selected decisions · {len(records)}'
+    out=[f'<h2>{heading}</h2><p>Local replay · Energy changes include the night.</p>']
     for (day,choice,actions),start,end in zip(records,frames,frames[1:]):
         if (start['day']!=day or end['day']!=day+1 or start['name']!=end['name']
                 or len(actions)!=len(end['feedback'])):
@@ -67,6 +68,11 @@ def replay(records,frames):
 
 class Participant(Desk):
     day_type=LocalDay
+    limit=2
+
+    def start(self,inherited):
+        self.records=[]
+        super().start(inherited)
 
     def prepare(self):
         super().prepare()
@@ -81,14 +87,16 @@ class Participant(Desk):
             raise ValueError('unapproved plan')
         self.day.approved=None
         self.stage='stopped'
-        opening_state=state(self.day) if self.previous is not None else None
+        final=len(self.records)+1==self.limit and self.previous is not None
+        opening_state=state(self.day) if final else None
         selected=deepcopy(self.day.game)
         selected.advance(self.ticket,[dict(a) for a in decision[2]])
         selected.w.audit()
         self.day.record=decision
         self.day.game=selected
         self.stage='settled'
-        if self.previous is not None:
+        self.records.append(decision)
+        if final and len(selected.views)==8:
             try:
                 self.hypothetical=local_fork.compare(self.previous.game,self.day,opening_state)
             except (ValueError,AssertionError):
@@ -96,6 +104,8 @@ class Participant(Desk):
 
     def options(self):
         options=super().options()
+        if self.two_days and self.stage=='settled' and len(self.records)<self.limit and len(self.day.game.views)==8:
+            options['next']='Continue from this settlement'
         if self.stage=='approved':
             options['resolve']='Play this day'
         return options
@@ -106,6 +116,8 @@ class Participant(Desk):
         opening='Inherited' if self.inherited else 'Genesis'
         out=[PAGE.replace("</style>",STYLE+"</style>"),'<p>Local participant rehearsal · Seven scripted neighbors · No language model</p>',
              f'<h2>{opening} · Morning {frame["day"]} · {escape(frame["name"])}</h2>']
+        if self.two_days:
+            out.append(f'<p>Decisions completed · {len(self.records)} of {self.limit}</p>')
         if self.stage=='settled' or self.previous:
             out.append('<p>Last action report · '+escape(' / '.join(frame['feedback']) or 'Waited.')+'</p>')
         out.append(render_map(frame,self.options()))
@@ -129,9 +141,12 @@ class Participant(Desk):
         if self.stage=='settled':
             out.append('<p>Day settled. Approval expired.</p>' if self.options() else
                        '<p>Rehearsal complete. The world has no final day.</p>')
-            if self.previous is not None:
-                out.append(replay((self.previous.record,d.record),d.game.frames[-3:]))
-                out.append(self.hypothetical)
+            if not self.options() and self.two_days:
+                if len(d.game.views)!=8:
+                    out.append('<p>Stopped because the full roster is no longer awake.</p>')
+                out.append(replay(self.records,d.game.frames[-(len(self.records)+1):]))
+                if self.hypothetical:
+                    out.append(self.hypothetical)
         elif self.stage in ('declined','revoked','stopped'):
             out.append('<p>No action committed this turn.</p>')
         if self.options():
@@ -142,7 +157,15 @@ class Participant(Desk):
         return (''.join(out)+'</main></html>').encode()
 
 
+class Week(Participant):
+    limit=7
+
+
 if __name__=='__main__':
-    with service(8775,two_days=True,desk_type=Participant) as server:
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--week',action='store_true',help='Allow seven decisions instead of two')
+    week=parser.parse_args().week
+    with service(8776 if week else 8775,two_days=True,desk_type=Week if week else Participant) as server:
         print('http://'+server.host,flush=True)
         server.serve_forever()

@@ -20,6 +20,7 @@ Use a checkout of `ws/H6-world-lab` with Python 3.10 or later. Run one command f
 
 | Purpose | Command | Address |
 | --- | --- | --- |
+| [Participant · seven decisions and replay](J33.md) | `python3 docs/world-lab/seat/participant.py --week` | [8776](http://127.0.0.1:8776/) |
 | [Participant · local map, harvesting and transfers](J28.md) | `python3 docs/world-lab/seat/participant.py` | [8775](http://127.0.0.1:8775/) |
 | [Operator · mock preview, balances and comparisons](J25.md) | `python3 docs/world-lab/seat/integrated.py` | [8774](http://127.0.0.1:8774/) |
 | Play a seat with seven scripted neighbors | `python3 docs/world-lab/seat/serve.py` | [8769](http://127.0.0.1:8769/) |
