@@ -2,6 +2,23 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
+## 29 December 2026 · 00:44 UTC
+
+### What can a participant try now?
+
+[Open the rehearsal guide](seat/J20.md) · [Starting conditions](seat/J19.md) · [Seven-day plan](seat/PLAN.md)
+
+Choose a fresh map or inherit four days of scripted activity. Inspect local stocks, attempt a harvest and see the actual receipts. On the inherited morning the seat saw **2.79 energy** at its site and gathered only **0.12**. Other collectors can act first. A visible stock is no guarantee of delivery.
+
+| Step | What has been checked |
+| --- | --- |
+| [Review and settle](seat/J16.md) | Preview the mock neighbor’s observation, revoke permission or resolve one day. Failed replies leave the opening intact. |
+| [Compare controllers](seat/J17.md) | Hold the chosen action fixed and replace the mock with a collector. |
+| [Follow both paths](seat/J18.md) | Project three more days with scripts, keeping the opening date explicit. |
+| [Change the opening](seat/J19.md) and [try a route](seat/J20.md) | Six fresh and five inherited routes passed on **one map**. Both openings passed local HTTP checks. |
+
+These are synthetic software checks. No human or model chose a route. The openings differ in time and resources. The next comparison holds the neighbor fixed and asks what the same seat would have kept by waiting. Browser layout still needs review.
+
 ## 28 December 2026 · 23:44 UTC
 
 ### Could a collector profitably pay a neighbor to wait?
@@ -140,6 +157,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 00:44 | [J16–20](seat/J20.md) integrated two openings, local harvests, settlement and a matched controller comparison. | Compare harvesting with waiting under the same neighbor. |
 | 2026-12-28 23:44 | [R6](seat/R6.md) closed with no viable one-day payment. [J12](seat/J12.md)–[J14](seat/J14.md) separated assent, delivery and receipt visibility. | Show the observation timing alongside the physical transfer in an offline replay. |
 | 2026-12-28 22:44 | [R1](seat/R1.md)–[R4](seat/R4.md) measured the cost of restraint. [R5](seat/R5.md) identified uninterrupted turns as an assumption. [J10](seat/J10.md) passed synthetic restart checks. | Show what a collector could see before acting, alongside the full observer record. |
 | 2026-12-28 21:44 | [S6 access](seat/S6-access.md) separated relocation from local preservation. [J6 timeline](seat/J6.md) and [J7](seat/J7.md)–[J9](seat/J9.md) synthetic checks passed. | Distinguish unanswered requests from answers awaiting settlement after restart. |
