@@ -46,3 +46,11 @@ With three attempts per client call and ten additional starts of the day, a sing
 Before launch, bind every dispatch durably to the world, branch, logical call and exact request, including judge and machine questions. Reject overlapping dispatches. Halt on unresolved status across process restarts. Reuse an answer only with a matching persisted record. Keep a model's documented poor choice in the history. Checkpoint and reply integrity are distinct from endpoint scoring.
 
 The [matched reader](whole_endpoint.py) now checks the full growth prefix, all four continuations, morning sequence, terminal day and recorded losses. Three [synthetic tests](test_whole_endpoint.py) passed. This catches omitted mornings and changed history even if final machine counts agree. It cannot detect a missing event inside an otherwise intact day, prove controller assignment or certify external dispatches. The 12:50 session check found no new upstream feedback.
+
+## 12:55 UTC · Offline interruption check
+
+[Dispatch guard](dispatch_guard.py) is a serial prototype. A single local database records the digest of a stable decision identifier and the exact request before a send would be allowed. One pending entry blocks every new reservation. A confirmed answer requires a separately validated durable receipt. A completed entry can be verified against that receipt, never reserved again. An interruption before transmission also blocks progress deliberately because the database alone cannot establish delivery.
+
+Run `python3 -B -m unittest test_dispatch_guard test_whole_endpoint` from this directory. Four [interlock tests](test_dispatch_guard.py) and three endpoint tests passed using disposable invented data. Four simultaneous attempts admitted one reservation. An abrupt child process exit after reservation left both the same and a different slot blocked. Changed requests, altered receipts, repeated completion and missing storage were rejected.
+
+This prototype has no provider connection. It cannot verify delivery, detect restoration of an older database or prevent retries inside a separate transport. The existing parallel runner is unchanged. Before integration, bind stable identifiers across restarts, enforce one transport attempt per reservation, verify the reply store and reconcile outstanding work independently. No upstream change at this check.
