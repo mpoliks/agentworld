@@ -23,3 +23,7 @@ Consider receipt mornings 2 through 7. Exclude prior bilateral deliveries or spe
 Before sending anything, verify a feasible receipt on a separate constructed fixture. Check four-way parity when choices are identical. Audit opening physical access on the fixed maps using visible, distinct energy options and whether all seats can reach a common tile in one move. A common tile permits later equidistant neighbors even if they do not start nearby. These checks do not predict voluntary transfers. No contact prompts in play. If the required geometry is impossible on all maps, retire without inference.
 
 Name salience remains a competing explanation. Record which name is listed first among neighbors and whether that name is targeted across conditions. No assumption of determinism even under identical inputs. Do not equate any source effect with a loan or a contract.
+
+## Before inference
+
+[Visibility controls](receipt_views.py) and [fork controls](receipt_run.py) passed, including a separate synthetic witness, four equal settlements under identical orders and seven mornings without an event. The initial mock caught a missing exclusion argument on fork dispatch, corrected before observation. The intersection of all three opening six-step reach sets on the fixed maps contains 64, 49, 56 and 49 tiles respectively. Each opening also has three distinct profitable visible harvesting options under the [OPEN1 census](open_opportunity.py). Contact is physically possible and independent work is viable. Neither fact predicts how frequently a receipt will qualify.
