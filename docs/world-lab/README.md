@@ -2,6 +2,23 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
+## 29 December 2026 · 01:44 UTC
+
+### Two mornings, two different views
+
+| Rehearsal | What you see | Who acts alongside you |
+| --- | --- | --- |
+| [Participant](seat/J26.md) | Local observations, your plan and receipts | Seven scripted collectors |
+| [Operator](seat/J25.md) | The mock observation, balances, alternatives and projections | Six scripted collectors and a local mock |
+
+Both start fresh or after four scripted days. Only the selected settlement carries forward. A [collector proposal](seat/J24.md) expires after one day. The next decision requires fresh approval. Both participant paths matched native play. The two views use different neighbors, so comparing their results cannot isolate the effect of information.
+
+### Why did a positive harvest leave the collector worse off?
+
+At (4,0) on the inherited morning, another collector took 2.67 of the visible 2.79 energy first. The remaining 0.12 cost 0.20 to gather. Two more empty attempts cost another 0.40. [Replay the order](seat/J22.md) or [shorten the plan](seat/J23.md). One attempt still left the seat 0.08 below waiting. On the fresh morning, shortening the plan instead sacrificed 1.50.
+
+These are alternative instructions on one synthetic map. No person or model chose them. Browser layout remains unchecked. Next we will show local positions and stocks alongside the original observation.
+
 ## 29 December 2026 · 00:44 UTC
 
 ### What can a participant try now?
@@ -157,6 +174,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 01:44 | [J22–23](seat/J23.md) separated depletion from repeated costs. [J24–26](seat/J26.md) added a second decision and separated participant information. | Map the cached local observation. |
 | 2026-12-29 00:44 | [J16–20](seat/J20.md) integrated two openings, local harvests, settlement and a matched controller comparison. | Trace the costs and competing harvests behind the [waiting comparison](seat/J21.md). |
 | 2026-12-28 23:44 | [R6](seat/R6.md) closed with no viable one-day payment. [J12](seat/J12.md)–[J14](seat/J14.md) separated assent, delivery and receipt visibility. | Show the observation timing alongside the physical transfer in an offline replay. |
 | 2026-12-28 22:44 | [R1](seat/R1.md)–[R4](seat/R4.md) measured the cost of restraint. [R5](seat/R5.md) identified uninterrupted turns as an assumption. [J10](seat/J10.md) passed synthetic restart checks. | Show what a collector could see before acting, alongside the full observer record. |
