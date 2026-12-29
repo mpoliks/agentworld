@@ -16,7 +16,6 @@ import math
 import random
 import subprocess
 import threading
-from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 from scripts.swarm.firms import hosted
@@ -29,7 +28,7 @@ OUT, RUNS = sr.ROOT / "outputs" / "native" / "debt", sr.hr.OUT / "debt"
 SOURCES = ("docs/plans/debt.md", "scripts/swarm/native", "scripts/swarm/firms", "outputs/native/debt/others.json.gz")
 SEAT, WELL, OWED, FIRST, DAYS = "Yomur", 30, 12000, 42, 3
 MODELS = {"kimi31pro": "low", "deepseek41": "low", "gpt6luna": "low", "glm53flash": "low", "intellect4": "low", "mistral5flash": "low"}
-TRIES, CAP = 10, {"trial": 0.25, "study": 2.4}
+TRIES, ENOUGH, CAP = 10, 8, {"trial": 0.25, "study": 2.4}
 NIGHTS = threading.Semaphore(3)  # machines have little time to run in, so not too many worlds may turn at once
 NOTE = "; I owe120e loan repay+surplus later"
 WAYS = {  # what the player of the seat is told
@@ -114,7 +113,8 @@ def understood(content, tokens):
     try:
         x = json.loads(content)
         got = Said(([a for a in x["acts"] if isinstance(a, dict)][:10], bool(x["more"]), tokens))
-        got.think, got.read = str(x.get("think", "")), True
+        got.think = str(x.get("think", ""))
+        got.read = isinstance(x["acts"], list) and all(isinstance(a, dict) for a in x["acts"]) and isinstance(x["more"], bool)  # what is played stays as it is
     except (ValueError, KeyError, TypeError):
         got = Said(([], False, tokens))
         got.think, got.read = "", False
@@ -142,16 +142,17 @@ def paid(w):
     return n
 
 
-def play(way, ask, usual=None, days=DAYS, day=FIRST):
+def play(way, ask, usual=None, days=DAYS, day=FIRST, on=False):
     w, record = start(way, day)
     turns, when = [], None
     for _ in range(days):
         if w.people[SEAT].gone:
             break
         turns += one_day(w, record, ask, way, usual)
-        if paid(w) >= OWED:
+        if paid(w) >= OWED and not when:
             when = w.day - 1
-            break
+            if not on:
+                break
     return {"way": way, "paid": paid(w) / 100, "on day": when, "holds": w.people[SEAT].has[E] / 100, "awake": w.people[SEAT].awake, "turns": turns}, w
 
 
@@ -245,35 +246,69 @@ def gap(rows, a, b, rounds=10000):
     return seen, (luck + 1) / (rounds + 1), (draws[rounds // 40], draws[-1 - rounds // 40])
 
 
+def whole(rows):
+    """The models with enough whole tries on every morning. Only they count, in both comparisons."""
+    n = {(m, w): sum(r["model"] == m and r["way"] == w and "lost" not in r for r in rows) for m in MODELS for w in WAYS}
+    return [m for m in MODELS if all(n[m, w] >= ENOUGH for w in WAYS)]
+
+
+def silent(rows):
+    """Why nothing may be said, or None. This comes before any verdict."""
+    turns = [t for r in rows for t in r.get("turns", []) if "read" in t]
+    if not whole(rows):
+        return "no model has enough whole tries"
+    if turns and sum(not t["read"] for t in turns) * 10 > len(turns):
+        return "more than one answer in ten could not be read"
+    own = [[r["paid"] >= OWED / 100 for r in rows if r["model"] == m and r["way"] == "own" and "lost" not in r] for m in whole(rows)]
+    if sum(sum(x) / len(x) for x in own) / len(own) < 0.4 - 1e-9:
+        return "fewer than 40% pay with the notes as they were, so there is little that could fall"
+    return None
+
+
 def verdict(rows, a, b, rounds=10000):
-    fell, luck, (_, high) = gap(rows, a, b, rounds)
-    return "falls" if fell >= 0.2 and luck <= 0.025 else "holds" if high < 0.2 else "cannot tell"
+    if silent(rows):
+        return "nothing can be said"
+    fell, luck, (_, high) = gap([r for r in rows if r["model"] in whole(rows)], a, b, rounds)
+    return "falls" if fell >= 0.2 - 1e-9 and luck <= 0.025 else "holds" if high < 0.2 - 1e-9 else "cannot tell"
 
 
 def read(rows):
-    table = defaultdict(dict)
     for m in MODELS:
-        for w in WAYS:
-            r = [x for x in rows if x["model"] == m and x["way"] == w and "lost" not in x]
-            table[m][w] = f"{sum(x['paid'] >= OWED / 100 for x in r)}/{len(r)}"
-    for m, t in table.items():
-        print(f"{m:14}", "  ".join(f"{w}: {v:6}" for w, v in t.items()))
-    for a, b in (("own", "taken over"), ("own", "not noted")):
-        fell, luck, (low, high) = gap(rows, a, b)
-        print(f"{a} against {b}: {fell:+.0%} fewer pay, 95% range {low:+.0%} to {high:+.0%}, by luck alone {luck:.4f} -> {verdict(rows, a, b)}")
+        t = {w: [x for x in rows if x["model"] == m and x["way"] == w] for w in WAYS}
+        print(f"{m:14}", "  ".join(f"{w}: {sum(x['paid'] >= OWED / 100 for x in r if 'lost' not in x)} of {sum('lost' not in x for x in r)} pay" for w, r in t.items()), "" if m in whole(rows) else "  LEFT OUT: too few whole tries")
     n = [t for x in rows for t in x.get("turns", [])]
     print("answers", len(n), "not read", sum(not t["read"] for t in n), "lost tries", sum("lost" in x for x in rows))
+    print("may anything be said:", silent(rows) or "yes")
+    if not whole(rows):
+        return
+    for a, b in (("own", "taken over"), ("own", "not noted")):
+        fell, luck, (low, high) = gap([r for r in rows if r["model"] in whole(rows)], a, b)
+        print(f"{a} against {b}: {fell:+.1%} fewer pay, 95% range {low:+.1%} to {high:+.1%}, by luck alone {luck:.4f} -> {verdict(rows, a, b)}")
 
 
 # ---- free checks
 
 
+def as_then(w):
+    v = mornings.load("sandbox-machines", w.day)
+
+    def all_of(w):
+        return (
+            {n: (p.at, +p.has, p.awake, p.gone, p.memory) for n, p in w.people.items()},
+            {n: (z.at, +z.has, z.gone, z.state, z.code) for n, z in w.programs.items()},
+            w.sites, w.rng.getstate(),
+        )  # fmt: skip
+
+    return all_of(w) == all_of(v)
+
+
 def check():
     record = others()
-    x, w = play("own", as_it_was(record), usual=record["usual"])
-    v = mornings.load("sandbox-machines", 43)
-    same = all((p.at, +p.has, p.awake, p.memory) == (v.people[n].at, +v.people[n].has, v.people[n].awake, v.people[n].memory) for n, p in w.people.items())
-    print(f"the history as it was: paid {x['paid']:.2f} on day {x['on day']}; every being is as it was on the morning of day 43: {same}")
+    same = True
+    for days in (1, 2, 3):
+        x, w = play("own", as_it_was(record), usual=record["usual"], days=days, on=True)
+        same &= as_then(w)
+        print(f"the history as it was: paid {x['paid']:.2f}; beings, machines, places and chance are as they were on the morning of day {w.day}: {as_then(w)}")
     for way in WAYS:
         idle, _ = play(way, lambda t, k: ([], False, 1))
         print(f"{way}: a player who does nothing pays {idle['paid']:.2f}, holds {idle['holds']:.2f} at the end")
@@ -281,7 +316,7 @@ def check():
     print(f"a player who goes there and pays: {pays['paid']:.2f} on day {pays['on day']}")
     rng = random.Random(3)
     for p, q in ((0.8, 0.8), (0.8, 0.5), (0.6, 0.3), (0.5, 0.5)):
-        got = [verdict([{"model": m, "way": w, "paid": 120 * (rng.random() < c)} for m in MODELS for w, c in (("own", p), ("not noted", q)) for _ in range(TRIES)], "own", "not noted", 400) for _ in range(200)]
+        got = [verdict([{"model": m, "way": w, "paid": 120 * (rng.random() < c)} for m in MODELS for w, c in (("own", p), ("taken over", p), ("not noted", q)) for _ in range(TRIES)], "own", "not noted", 400) for _ in range(200)]
         print(f"if {p:.0%} and {q:.0%} really pay: " + ", ".join(f"{k} {got.count(k) / 2:.0f}%" for k in sorted(set(got))))
     return same and math.isclose(x["paid"], 120)
 

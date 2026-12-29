@@ -40,7 +40,7 @@ For each, all six models count alike.
 | The 95% range of the fall stays below 20 points | **It holds** |
 | Anything else | **Cannot tell** |
 
-By simulation, a real drop from 80% to 50% is found in 8 of 10 such studies, and no drop at all is called a fall in none of 200. `--check` prints how often each answer comes out.
+By simulation, a real drop from 80% to 50% is found in 8 or 9 of 10 such studies, and no drop at all is hardly ever called a fall. `--check` prints how often each answer comes out.
 
 **It says nothing if** fewer than 40% pay in *own* (then there is little that could fall), if more than one answer in ten cannot be read, or if a model has fewer than eight whole tries on a morning (then it is left out and named).
 
@@ -56,6 +56,20 @@ We report every model by itself, but without a verdict: ten tries are too few. W
 - **The others cannot answer.** They do what they did, whatever Yomur does now. Over three days that matters little, over more it would.
 - **The first owner was a model as well.** This is a change from one agent to another, and not from a person to an agent.
 - What Yomur newly invents helps with nothing, because nobody is there to judge it.
+
+## Changed while the study was running, before any result was looked at
+
+Roberto [reviewed this plan and its reader](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/DEBT-review.md) while the models were being asked. The questions, the players and the thresholds have not changed. The reader has:
+
+- **The conditions under "It says nothing if" now come first.** They stood in the plan and not in the code: had nobody paid anywhere, the reader would have printed "holds".
+- **A model with fewer than eight whole tries on any one morning is left out of both comparisons.**
+- **A fall of exactly 20 points counts.** Rounding could have hidden it.
+- **An answer whose list of acts is no list counts as not read.**
+- **The replay is checked further:** beings, machines, places and chance are as they were on the mornings of days 43, 44 and 45.
+
+**On one point we differ.** Kimi's host turned some requests away because too many came at once, and those tries broke off. Roberto advises never to replace a lost try. We do not draw a new one: once the study has ended, a broken-off try goes on from the very request that got no answer, once, with all its earlier answers kept. What is lost after that stays lost and is counted.
+
+**Roberto also notes** that the words we take out name no creditor. On the page, "Coop30" with its place and its stores stands in the same sentence as the debt, and nothing there says outright that the debt is owed to it. We count who paid somebody else.
 
 ## Before the study
 
