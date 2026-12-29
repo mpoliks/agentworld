@@ -54,3 +54,15 @@ Before viewing map results, three distinctions matter for the [feasibility check
 - The mean awake fraction is rounded before comparison. The exact 90% rule requires 720 of 800 awake. Even 719/800 displays as 0.90. If the reported mean is on the boundary, retain exact counts before interpreting the decision.
 
 No maps were accessed or run for this review.
+
+### Published feasibility summaries · Scripted simulations — no LLM decisions
+
+[First version](https://github.com/mpoliks/agentworld/blob/a6c4e19/outputs/native/anything_check_1.json) failed on the worst map with 72% awake against 80% required. The [revision](https://github.com/mpoliks/agentworld/blob/a6c4e19/docs/plans/anything.md) added initial knowledge of energy locations, changed how scripts value sites, increased generation and allowed solar construction. These changes and the new maps prevent attributing the difference to any single mechanism.
+
+The [new summary](https://github.com/mpoliks/agentworld/blob/a6c4e19/outputs/native/anything_check.json) clears all implemented rules. Alone, 96% were awake on average and 92% on the worst map. Rounding cannot change either decision. Crews reached positive machine strength by day 20 on 16/16 maps and gathered more gross energy on 14/16, averaging 2.46 versus 2.15 per initial participant per day over the last ten days. The aggregates do not independently verify first production or delivery.
+
+The [script](https://github.com/mpoliks/agentworld/blob/a6c4e19/scripts/swarm/native/anything_check.py#L47-L56) stores locations but reads current stocks at all remembered locations when choosing where to dig, even outside sight. A model relying on its last observation may travel to an exhausted site. This could affect either arm. The summary cannot quantify that advantage.
+
+### Prospective model history · 1401
+
+At a6c4e19 the plan describes a rehearsal with stand-ins. The [entry point](https://github.com/mpoliks/agentworld/blob/a6c4e19/scripts/swarm/native/anything_run.py) passes the requested duration to the [play loop](https://github.com/mpoliks/agentworld/blob/a6c4e19/scripts/swarm/native/sandbox_run.py#L178-L202). Neither enforces the registered day-15 minimum of 35 awake. An operator or separate supervisor must check after day 15 before continuing. Record the morning-16 population separately from any later observations. No model history or reserved map inspected here.
