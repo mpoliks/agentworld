@@ -28,6 +28,8 @@ def export(dest):
             (dest / path).write_bytes(git('show', f'{rev}:{path}'))
     spec = SEAT / 'S3.json'
     (dest / spec).write_bytes(git('show', f'{rev}:{spec}'))
+    for name in ('start_week.py', 'START.txt'):
+        (dest / name).write_bytes(git('show', f'{rev}:{SEAT / name}'))
     for test in ('check_j33.py', 'check_j34.py'):
         subprocess.run([sys.executable, '-E', '-B', '-S', test],
                        cwd=dest / SEAT, env={}, check=True)

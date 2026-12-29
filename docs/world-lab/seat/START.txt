@@ -1,0 +1,29 @@
+A DAY TOGETHER   /   Seven mornings
+
+You control one seat. Seven scripted neighbors collect supplies.
+There is no language model. No account or internet connection is needed.
+
+1. Keep the whole folder together. Open a terminal in this folder.
+   With Python 3 installed (tested with 3.10.12), run
+
+       python3 -I -B -S start_week.py
+
+2. Open the printed http://127.0.0.1 address in one browser tab.
+   Use your own trusted computer. Other local users can reach this
+   address. There is no login. Leave other sessions alone.
+
+3. Start on morning 1 or switch to the world after four scripted days.
+   Inspect nearby sites. Choose a move or ask the collector for a plan.
+   Review the exact actions. You can revoke approval until you press
+   “Play this day”. A collector acts for that day only.
+
+4. Read the report before continuing. A nearby recipient can move before
+   your turn. The fixed broadcast is audible locally but the collectors
+   ignore it. The review after seven decisions shows your path and one
+   hypothetical final choice. Play stops early if anyone becomes inactive.
+
+5. To leave, press Ctrl+C in the terminal. Closing the tab alone does
+   not stop the session. Your replay disappears when the process ends.
+   Run the same command again for a fresh rehearsal.
+
+VERIFIED.txt identifies the source commit used during export.
