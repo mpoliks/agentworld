@@ -100,3 +100,11 @@ This cannot recover the effect of deleting notes at the earlier split. The first
 For exact accounting, collect pre-charge length, balance, separately applied tool bonuses, wear and debit in a side trace outside the native log. Where unavailable, report bounds. The primary notes-preserved comparison stays unchanged. For the deletion arms, avoid attributing the full effect to information.
 
 [Arithmetic](whole_upkeep.py) and [boundary checks](test_whole_upkeep.py) use invented inputs only. All 22 offline tests passed including agreement with native rounding for 3,612 base and bonus combinations. No new upstream feedback at the session check.
+
+## Independent growth audit · 29 December, 14:26 UTC
+
+[Marek is growing 1201](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8188482717). The upstream check still showed 89755a9. No growth data were used to prepare [the freeze tool](whole_freeze.py). Four new tests use invented records. The tool reads only a specified growth JSON at a full upstream commit. It never loads serialized worlds. The expected envelope is the native name, seed and log. If publication changes the envelope or omits look records, review that difference before scoring.
+
+From this directory run `python3 whole_freeze.py FULL_COMMIT GROWTH_JSON_PATH`. Verify source provenance separately, including the runner revision and the published morning files. The engine field identifies the planned reference, not independent evidence of which executable ran. Record the input and tool hashes and commit the aggregate evidence and IDs before inspecting any continuation. A missing morning or inconsistent census blocks the freeze. A documented early stop with nobody awake must be reported separately. An empty eligible set at morning 41 makes persistence undefined.
+
+The independent count tracks creators of positive material builds at the time of contribution, even if they later disappear. It reconstructs the surviving machine inventory, checks each morning against the log and requires agreement with the original endpoint. It cannot detect every omitted event, such as a missing individual build that leaves no inconsistency in the census.
