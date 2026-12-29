@@ -1,0 +1,3 @@
+# S10 · What remained at the destination?
+
+Secondary audit of four completed maps. Check all 32 cached observations and full daily summaries against native reconstruction. Use an external trace without adding world events. Compare first arrival after the stored move on V day 2 and E day 3. Record resource type, surface stock that morning and immediately after movement, earlier successful collectors, extracted quantity and realized harvest. On a disposable copy check the gross and net energy of a single gather at that moment even if the seat waited. Stop on mismatch. No model calls, session changes or extensions to later days. This diagnostic can distinguish physical availability at arrival from choice but cannot identify motives.
