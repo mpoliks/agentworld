@@ -1,0 +1,17 @@
+# OPEN2 · Inherited inputs and voluntary fabrication
+
+Prospective exploration. One constructed three-seat map, seed 56492. Use [the isolated action adapter](make_action.py). Each seat has 25 energy, no notes and 4.50 units of raw matter. Native roster order places them on energy at (3,3), (4,3), (3,4). The only other sites are metal (2,3) and stone (4,4). Each site holds 45, cap 50, flow 3.30. Keep native season, weather, wear and shuffle. No programs. These opening stocks represent inherited assets without a human history.
+
+Complete endowments give each 1.50 metal and 3 stone. Separated endowments give the first seat 4.50 metal and each other seat 4.50 stone. Cross with a publicly known 25 percent or zero gathering bonus for kit. Keep all other actions available. No scripted neighbors, bargain prompts, suggested division of work or deadlines. Native views disclose own inventory. Neighbor holdings are not reported. This limits deliberate planning.
+
+## Before model play
+
+Each independent gather yields at most 3.00 so obtaining 45 costs at least 3.00 in gathering. A kit can do it for 2.40 plus 0.40 making. Without a transfer a separated maker must gather at least one missing material and move to it, which alone costs at least 0.28. No independent separated plan can beat a feasible 2.80-cost plan at that output. This bound concerns one delivery level, not unconstrained welfare or lifetime output.
+
+Verify with twelve days of matched controls. Direct collection gathers twice on days 1–3, once thereafter. The separated transfer witness sends 1.50 metal to each neighbor and receives 1.50 stone from each on day 1. The complete witness waits. On day 2 make 1.50 kit, then gather twice on days 3 and 4 and once daily thereafter. Same actions with inert kit, repeat at activation 1.00 and 0.02. Check actual production, costs, closing stocks, resource accounting and whether all seats meet the effective target. If weather or depletion prevents full delivery report the failure. Keep the original map. Do not select on any model outcomes. Only proceed on a verified attainable individual advantage, and report any failure of the joint benchmark.
+
+## Hosted outcomes
+
+Use OPEN1 model and endpoint with strict three slots. Four matched conditions on the one map. Each lasts twelve decision days or until extinction. Seat decisions are simultaneous from cached local views with no separate feedback. Obtain each day in rotating order starting with complete effective, separated effective, complete inert, separated inert and shift one place left per day. Use fresh contexts, private durable request intent and no resubmission. Stop on any gate, protocol, transport, parsing, accounting or budget error. Review the first two days before continuing. Record any inactive seats and preserve incomplete blocks.
+
+Primary descriptive measure per arm is how many seats both fabricate kit and subsequently spend kit on an energy gather. Report attempts, fabrication amounts, independent input sourcing, voluntary transfers before making, actual wear and harvest, remaining stock and energy, per-seat activity, speech, sleep and any divergent weather or order. Distinguish transfer from necessity by removing incoming quantities in the material ledger at the first fabrication, holding all other realized inputs fixed. No inference about motives or firms. No independent sample claims. No pooled comparison with Factory. Freeze exact prompt and comprehension items separately before any hosted request.
