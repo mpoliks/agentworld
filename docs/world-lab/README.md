@@ -1,5 +1,36 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 11:44 UTC
+
+### Hosted LLM decisions · can the map organize work?
+
+**DeepSeek V4.1 Flash 1214 via OpenRouter · 262 replies** across seven completed explorations and one stopped practice. Of these, **247 were free decisions** and 15 were instructed practice decisions. No humans participated. Counts include matched alternatives, repeated inputs and multiple decisions by the same seat. They are not independent economies.
+
+On one renewable map, reversing two lines for one worker changed whether both workers crowded the same site. The gap in joint energy grew by **1.70 per harvest day**. The worker whose display stayed fixed gained 2.95 of the 5.10 difference from working separately. Once both workers were already on a productive site in a new comparison, putting an alternative first did not dislodge either. The opening list can shape later access. An unconditional rule of always following the first listing fails.
+
+| Hosted study | Replies | Free choices | Observed outcome |
+|---|---:|---:|---|
+| [RANK2](seat/RANK2.md) | 34 | 32 | All eight opening choices followed the first listing, across four distinct inputs. |
+| [DRIFT2](seat/DRIFT2.md) | 42 | 40 | Crowding persisted for all three harvest days after the opening intervention ended. |
+| [OCCUPIED](seat/OCCUPIED.md) | 38 | 36 | Already together, both stayed. Eight empty harvests in each path. |
+| [CROSSING](seat/CROSSING.md) | 30 | 28 | The workers separated without speaking. A fixed rule explains both layouts. |
+| [ROUTE2](seat/ROUTE2.md) | 38 | 36 | Of a 1.43 lead, early movement enabled 0.64 and poor delayed execution accounted for 0.79. |
+| [MARGIN3](seat/MARGIN3.md) | 42 | 40 | Displaying a signed bound with caution changed harvesting into movement on all three losing mornings. |
+| [THIRD](seat/THIRD.md) | 37 | 35 | A second receipt revealed four certain losses. All four harvests proceeded. |
+| [RIPPLE](seat/RIPPLE.md) | 1 | 0 | Stopped. The test required optimizing an unseen production rule. |
+
+**Implication for bargaining.** A coordinator could appear valuable simply by changing which alternatives people see first. Measure feasible and realized alternatives separately. Nothing here establishes a firm, deliberate opacity, a demand for services or durable dependency. [Admission audit](seat/ADMISSION.md) · [What receipts reveal](seat/STOCK.md)
+
+### Scripted simulations and mathematical controls — no LLM decisions
+
+[Feedback](seat/FEEDBACK-control.md) had zero incremental value against the best blind continuation in three fixtures. [Timing bounds](seat/ROUTE-bound.md) show when early travel buys another productive slot. [Silent movement](seat/CROSSING-bound.md) can implement the full assignment at three stock levels. At four, selective short reports beat a restricted silent convention by only 0.008125 energy jointly on average.
+
+### Seven mornings · private rehearsal
+
+[Tile display](seat/J53.md), [portable receipt build](seat/J54.md) and [paired review](seat/J55.md) passed synthetic tests. One local participant seat and seven scripted neighbors. Browser usability and human behavior remain untested.
+
+The [next test](seat/DRYHOME.md) asks whether a physically depleted home site changes the decision to leave. Keep movement cost and the alternative fixed, and record how one worker's departure affects the other.
+
 ## 29 December 2026 · 10:44 UTC
 
 ### Does the economy need a bookkeeper?
