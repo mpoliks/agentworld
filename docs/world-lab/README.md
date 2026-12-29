@@ -13,7 +13,7 @@ The [timing audit](seat/R19.md) found that the desk approves a full plan before 
 | Fixed list at payer’s turn | 10 | 7 | 6 |
 | Same list after both moves | 24 | 18 | 6 |
 
-The list tries paying A and then B. One unit of liquidity enforces a single payment. With two units, the same list can pay both. That violates a one-payment mandate even when both recipients benefit. The late list is a hypothetical timing control. [R21](seat/R21.md) tests whether an explicit cap removes the difference.
+The list tries paying A and then B. One unit of liquidity enforces a single payment. With two units, the same list can pay both. That violates a one-payment mandate even when both recipients benefit. The late list is a hypothetical timing control. [R21](seat/R21.md) added an explicit stop after the first success. At matched positions, the rule reproduced every allocation and balance. It still produced refusals that a selector checking reach avoided. We closed this case as a test of discretion.
 
 ### Participant rehearsal
 
