@@ -27,3 +27,9 @@ Name salience remains a competing explanation. Record which name is listed first
 ## Before inference
 
 [Visibility controls](receipt_views.py) and [fork controls](receipt_run.py) passed, including a separate synthetic witness, four equal settlements under identical orders and seven mornings without an event. The initial mock caught a missing exclusion argument on fork dispatch, corrected before observation. The intersection of all three opening six-step reach sets on the fixed maps contains 64, 49, 56 and 49 tiles respectively. Each opening also has three distinct profitable visible harvesting options under the [OPEN1 census](open_opportunity.py). Contact is physically possible and independent work is viable. Neither fact predicts how frequently a receipt will qualify.
+
+## 29 December · closed at comprehension, no map played
+
+The hosted model passed the movement and named-receipt checks. In the anonymous-receipt check it issued a memory write using a placeholder instead of leaving all three slots unused. The action was syntactically valid and failed the frozen scoring rule. Stopped after three checks. No request repeated and no participant data used.
+
+This failure concerns an instruction to translate the absence of a name into inaction. It mixes recognition, conditional reasoning and output formatting. It cannot show that the model believed the sender had been identified. No inference about reciprocity, receipt salience or disposal follows. The four maps were reserved and remain unused. No replacements. The earlier OPEN1 transfer sequence remains descriptive.
