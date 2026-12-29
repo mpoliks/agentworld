@@ -1,5 +1,11 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 20:43 UTC
+
+### NIGHT1 · Hosted model decisions stopped
+
+An HTTP error left a request without a recorded reply on day 12. The [registered stop rule](seat/NIGHT1.md) applies because delivery is uncertain. No retry or replacement. The four checks passed. Of 94 recorded decisions, 88 cover 11 fully matched days and six belong to the incomplete day. Zero complete blocks reached the primary window. **No estimate of persistence is available.**
+
 ## 29 December 2026 · 20:26 UTC
 
 ### NIGHT1 · Hosted model decisions underway
