@@ -15,3 +15,19 @@ Verify with twelve days of matched controls. Direct collection gathers twice on 
 Use OPEN1 model and endpoint with strict three slots. Four matched conditions on the one map. Each lasts twelve decision days or until extinction. Seat decisions are simultaneous from cached local views with no separate feedback. Obtain each day in rotating order starting with complete effective, separated effective, complete inert, separated inert and shift one place left per day. Use fresh contexts, private durable request intent and no resubmission. Stop on any gate, protocol, transport, parsing, accounting or budget error. Review the first two days before continuing. Record any inactive seats and preserve incomplete blocks.
 
 Primary descriptive measure per arm is how many seats both fabricate kit and subsequently spend kit on an energy gather. Report attempts, fabrication amounts, independent input sourcing, voluntary transfers before making, actual wear and harvest, remaining stock and energy, per-seat activity, speech, sleep and any divergent weather or order. Distinguish transfer from necessity by removing incoming quantities in the material ledger at the first fabrication, holding all other realized inputs fixed. No inference about motives or firms. No independent sample claims. No pooled comparison with Factory. Freeze exact prompt and comprehension items separately before any hosted request.
+
+## Physical gate · failed 45 target
+
+The [controls](open2_paths.py) did not attain 45 at any seat. Even including last-night regrowth, initial plus potential energy was only 60.15, 63.60 and 63.60. To get 45 from twelve boosted actions on one site the first eleven must yield 41.25 together and the final one needs more than 29.90 in stock. The corresponding unaided minimum exceeds 42 + 29.90. No map replacement.
+
+| Seat | Direct gross / closing | Complete or swap gross / closing | Independently sourced kit gross / closing | Inert gross / closing |
+| --- | --- | --- | --- | --- |
+| 1 | 40.07 / 50.07 | 40.41 / 50.61 | 40.41 / 50.25 | 34.52 / 44.72 |
+| 2 | 41.58 / 51.58 | 40.87 / 51.07 | 40.87 / 50.55 | 34.80 / 45.00 |
+| 3 | 41.58 / 51.58 | 40.87 / 51.07 | 40.87 / 50.71 | 34.80 / 45.00 |
+
+A separate all-independent path collects the missing raw material on day 1 and returns to the original site before fabrication. The swap saves 0.36, 0.52 and 0.36 relative to that path at identical output. But direct harvest beats the swap for seats 2 and 3 in closing energy. The effective and inert plans ended with identical energy including untapped site stocks (70.35, 71.39 and 71.39), with 2.41 clipped at each of the latter two sites. Neither floor changed delivery. No claim of a collective welfare gain.
+
+### Supplementary bound before any inference
+
+Test the prospectively required attainable individual advantage at actual output separately from the failed 45 benchmark. At the swap’s 2.80 acquisition cost, a separated independent seat using any paid movement without a kit has at most 13 energy harvests (39). Independent fabrication requires two moves, a raw gather and making, leaving at most ten boosted gathers (37.50). For an unaided stationary seat bound 14 gathers by crediting all first eleven nights’ potential growth in advance, ignoring clipping. Check native rounding monotonicity on all relevant balances. If unattainable by this bound at even one seat, report the narrow cost advantage at realized delivery. This is post hoc and does not rescue the original target.
