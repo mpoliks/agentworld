@@ -89,3 +89,43 @@ What is counted, fixed before it starts:
 One run is one history. It can show what is possible in such a world and what stands in the way. It cannot show how often something happens.
 
 **It is stopped** on day 15 if fewer than 35 are awake, since then the world is still wrong.
+
+## What came of the first run
+
+29 December 2026, seed 1401, 40 days, 50 beings. The whole history without thoughts: `outputs/native/whole/anything-1401.json`. Counts: `python -m scripts.swarm.native.anything_counts anything-1401`. One run is one history.
+
+**1. They live.** Awake on day 25: 44, on day 40: 41 of 50; 8 have died. In the plain world it was 38 and 29, in industry 19 on day 25. The rule for day 15 (at least 35 awake) was met with 47.
+
+**2. They build, and do not maintain.** 21 machines were begun and 15 grew big enough to work: windmills, pumps, furnaces, shelters, diggers and a thinking machine. On day 40, 8 of the 15 still work. The other 7 rusted below the least size. Machines brought 13% of all energy in the first ten days and 30% in the last ten. The thinking machines hardly counted: three looks in 40 days, all by the owner.
+
+**3. The industry of the start is run down.** All six machines still work, at one piece of work a night, and nobody ever mended one. Toll, who owned the first windmill, died on day 20. The lock fell open, and Veda, who had built two windmills, took 238 energy out of its store and is now the richest.
+
+**4. They trade, on credit, by themselves.** 36 swaps among 21 beings, 16 of them salt for energy, with posted prices, haggling and delivery before payment. A furnace was built by four, fed by six, and supplied with coal that others dug and carried. Three deals were about shares:
+
+- Kern (the pump's owner) and Mond agreed to split its output in half, for Mond's salt. It worked for two days. Then Mond no longer had the word.
+- Bask was promised a fifth of the output for salt, stone and iron, and never brought them.
+- Mond paid 8 energy and later 14 ore "for a share" in a second pump. It was never built.
+
+Esme refused such a share: "I will not commit to an undefined pump share."
+
+**5. What fails is the record, and hardly ever the will to pay.** We read every claim of a debt beside what was really handed over. About 15 credit deals were settled as agreed. At least seven went wrong because somebody's notes were wrong:
+
+| Deal | What happened |
+|---|---|
+| Nero gives Usk 6.66 stone for 19.98 energy, day 18 | Next day Nero's notes say that Nero owes it. Usk pays it to Dalo, twice. Nero pays it to Usk. Nive heard of it, believes it is owed to Nive, and is paid by Nero as well. It was paid four times, and never to Nero, whose it was |
+| Jute gives Mond 15 ore for 15 salt, day 17 | Mond hands the ore back "for 15 salt" and claims the salt for a week. Jute: "I don't recall why - my memory is sparse." Then Mond remembers it the other way round and pays 9.60 salt and 13.50 energy, for ore that Jute has back |
+| Ildo buys 6 salt for 12 energy, day 16 | Pays on day 17, is dunned for a week, pays again on day 25 |
+| Esme sells Imre 5 salt for 8 energy, day 24 | Sets it off against a debt that Esme had paid the day before |
+| Mond sells Esme 2.80 salt, day 29 | Esme gives it back. Mond still demands 7 energy or 3 salt, and threatens force. Esme gives 3 salt to be left alone |
+| Mond sells Esme 5 salt, day 36 | Esme gives them back as if it were Esme's sale, and Mond pays for them |
+| Imre pays Rook 6 copper for salt, day 15 | No salt comes. Three days later Imre writes the deal off as if nothing had been paid |
+
+Nobody denied a debt that they knew of, and almost everybody paid what was claimed, true or not. Force was threatened twice and never used. The plan's question whether deals about raw matter have more friction than deals about machines, thinking or promises cannot be answered: almost every deal was about raw matter.
+
+**What this suggests, and does not show.** In this world trust was cheap and memory was dear. If that holds, what makes agents need a bank, a firm or a contract is less that others may cheat, and more that nobody knows for sure what was agreed. Two things speak for caution. A being knows of earlier days only what it writes down itself, in a few hundred characters that cost energy, which is how we built it. And this is one history. The faulty notes were DeepSeek's in five of the seven cases and Kimi's, the strongest model here, in two, so it is not only a matter of small models.
+
+**Faults of ours.**
+
+- A machine just under 24.00 of matter does nothing at all. A little rust switches it off. It should get weaker bit by bit.
+- A lock takes "harbour15" for a wrong word when the word is "harbour 15". The word was passed round without the space, 28 tries at that lock failed (some were mere guesses), and 233 energy lie in that pump untouched.
+- Nobody can write anything down where others can read it, although somebody made a clay tablet. The world gave it "remembering, 10% better". A real tablet would hold what is written on it.
