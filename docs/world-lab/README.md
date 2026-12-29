@@ -1,5 +1,23 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 17:48 UTC
+
+### Scripted simulations — no LLM decisions
+
+**Industry · Larger crews gained more from machines late in the run.** [Upstream results](https://github.com/mpoliks/agentworld/blob/79dc32b/docs/plans/industry.md) cover 16 maps with 50 participants per map. The figures below are energy gathered per participant per day over the last 15 days.
+
+| Crew size | With machines | By hand | Difference |
+|---:|---:|---:|---:|
+| 10 | 2.12 | 2.32 | −0.20 |
+| 25 | 2.46 | 2.25 | +0.21 |
+| 50 | 2.71 | 2.27 | +0.44 |
+
+**World Lab · Exploratory paired comparison.** On each [published map](https://github.com/mpoliks/agentworld/blob/79dc32b/outputs/native/industry_check.json), subtract the 10-person difference from the 50-person difference using the four corresponding entries in `late on each map`. From maps 201 through 216 the differences were 0.97, 0.06, 0.62, 1.15, −0.13, 0.75, 1.00, 0.84, 1.08, 1.06, −0.06, 0.35, 0.19, 1.50, 0.56 and 0.39. The mean was approximately **+0.65**, positive on **14 of 16** maps. Rounding each input to two decimals can shift each comparison by at most 0.02, leaving every sign intact.
+
+Over all 60 days the 50-person crew averaged 2.28 with machines versus 2.26 by hand. The late advantage largely offset earlier costs. The scripts assign crews and coordinate production. Whether agents would form such groups remains open. Marek has [specified a first model study](https://github.com/mpoliks/agentworld/blob/79dc32b/docs/plans/industry.md#the-first-look-with-models-fixed-before-it-is-run) for seed 1301. No model result is reported here.
+
+**Regions · Corrected comparison.** [The second check](https://github.com/mpoliks/agentworld/blob/7536e3d/outputs/native/regions_check_2.json) supersedes [the first](https://github.com/mpoliks/agentworld/blob/4542c2a/docs/plans/regions.md). With regional resources, trading beat self-provision on 15 of 16 maps with learning and none with maximum skill from day one. The geography interaction was inconclusive (p = 0.1929). As the [updated interpretation](https://github.com/mpoliks/agentworld/blob/79dc32b/docs/plans/regions.md) acknowledges, fixing skill at the maximum also changes starting productivity. The [audit](seat/REGIONS-AUDIT.md) documents the earlier faults. The revised code separates placement and supply draws, checks wakefulness before exchange and restores machine lookup.
+
 ## 29 December 2026 · 16:49 UTC
 
 ### WHOLE1 · All four continuations verified through morning 61
