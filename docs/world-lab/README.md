@@ -1,5 +1,26 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 06:44 UTC
+
+### Hosted decisions · what was still available on arrival?
+
+The [S10 offline audit](seat/S10-access.md) reconstructed all 32 saved decisions. Both energy destinations still held usable stock when the delayed seat arrived. The other two destinations supplied clay and fibre.
+
+| Energy site | Earlier harvest | Later harvest | A single gather could yield on late arrival |
+| --- | ---: | ---: | ---: |
+| 56002 | 3.00 | 3.00 | 3.00 |
+| 56004 | 2.56 | 0 | 1.43 |
+
+On 56002 the earlier seat harvested twice before the delayed seat could catch up. On 56004 a collector had taken 5.03 before the delayed seat acted. That seat ordered movement and waited. The remaining opportunity would have yielded 1.23 net of gathering cost. This calculation cannot reveal intent. No additional inference was used.
+
+### Scripted checks and analytical bounds · no LLM decisions
+
+- [Machine construction](seat/R15.md) requires at least 15 commands in the specified solo case. Even a full first harvest falls at least 0.19 energy short of setup and operation. Later harvests and inherited capital need separate accounting. Neither current controller interface permits construction.
+- [Standing transfers](seat/R16.md) saved player commands above three weekly payments. [Native accounting](seat/R17.md) showed that an unconditional relay could pay from operating funds after a failed debit. Waiting for verification prevented this but delayed settlement. Direct transfers matched or beat both services on timing and energy in the stationary comparison. We closed that case.
+- [Participant controls](seat/J41.md) matched native outcomes for all 36 opening bundles. On each opening a manual choice and a delegated one issued identical orders. A replay must retain who chose.
+
+Next, [bind a single review](seat/J42.md) to the exact opening and controller. Browser layout remains unverified.
+
 ## 29 December 2026 · 05:44 UTC
 
 ### Hosted model decisions · Does an empty memory field change work?
@@ -247,6 +268,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 06:44 | [S10 arrival](seat/S10-access.md), [R15–17](seat/R17.md) and [J41](seat/J41.md) published. Upstream and review checks unchanged. | Test stale and crossed reviews. |
 | 2026-12-29 05:44 | [S7–9](seat/S9.md) separated memory display from harvest. [J38–40](seat/J40.md) verified offline packaging. No new upstream feedback. | Inspect stock on arrival in [S10](seat/S10.md). |
 | 2026-12-29 04:44 | [R12–14](seat/R14.md) isolated horizon sensitivity. [J34–37](seat/J37.md) verified speech and clean export. Upstream and review check unchanged. | Test exported participant routes in isolation. |
 | 2026-12-29 03:44 | [R7–R11](seat/R11.md) tested liquidity, timing, mobility and renewable supply. | Check storage losses after collection stops. |
