@@ -11,3 +11,9 @@ Following the [Transition approach](../../plans/transition.md#L635-L657), use ac
 Separate validation uses seeds 58410–58415, dry fixtures 58430–58432 and openings 58401 and 58403. Known correct outcomes and alternate wait positions must pass. Wrong direction, wrong recipient, unintended gather, inactivity, broadcast instead of private delivery and wrong quantity must fail. Offline validation tests the evaluator, not whether all controllers interpret the tasks alike.
 
 Stop on failed errand, invalid structure, route, accounting, privacy or transport failure. Keep partial observations and do not retry. Native refusals in ordinary play are data. Inspect each reply manually. No old protocol or stopped history is reopened.
+
+## Disposition · 29 December 2026
+
+Closed after the first native errand. The response was well formed. The controller moved to the first, left-hand site with zero stock rather than the right-hand site with 32.00 and gathered once. Native execution charged the attempt without delivering energy. The required effect was absent. One observation cannot distinguish position bias from coordinate or stock interpretation. No second errand, no map played and no replacement.
+
+This is strong evidence for keeping the native outcome check. A parser looking only for a valid move and gather would have accepted this plan. No inference about voluntary allocation follows.
