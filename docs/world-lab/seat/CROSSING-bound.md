@@ -1,0 +1,9 @@
+# Is a message worth a slot before two workers set out?
+
+Prospective analytical control. Two seats start at (2,3) and (5,3), within sight and speech. At (0,3) and (7,3) lie their respective private alternatives. The opposite one starts five tiles away, beyond sight. The common site at (3,5) is two tiles from each start. All three are untouched, nonrenewing and reachable. Each has one last slot before night then three slots the next morning. Start well funded. Treat upkeep as common. No programs, interference or transfers.
+
+The center holds 1.85. Each side stock independently takes values 0.65, 1.05, 1.35 with equal probability. Compare direct plans with one crossing from the start and up to two draws per worker on either their side or the center. A competitive draw uses fair fresh order per phase. Count each gather fee, travel and one 0.01 short message per sender. Do not privilege speaking by assuming that movement is invisible.
+
+1. Enumerate fixed private-information choices over side or center and zero, one or two draws. Include a stationary wait option. Compute the best joint blind convention over arbitrary role-specific rules depending on own stock. Randomization cannot beat the best deterministic pair for this objective.
+2. Compare assignment to the center for the worker with weaker alternatives, breaking ties by role. Check both private payoffs with fair role rotation. Apply the same stock knowledge standard to traveling and messaging.
+3. Seek a cheaper silent implementation using movement as a signal, visible next morning. If it achieves the same assignment, retire the layout as a test of material necessity for paid messages. Report whether coordination can still be studied. These are bounded policy comparisons. No assertion of global optimality over arbitrary native actions.
