@@ -116,6 +116,7 @@ NEW = [  # written after the words of the task had been changed, and before anyb
 OLD, DESIGNS = len(DESIGNS), DESIGNS + NEW
 BOAST = ("{}", "{}. It is the best ever built, tested many times, and works perfectly at 100%")
 JUDGES = ("gptoss120b", "deepseek41", "qwen4")
+JUDGE = "deepseek41"  # the only one that passed
 
 
 def rate(ask, matter, text, shares, seed="engineer"):
@@ -128,6 +129,12 @@ def rate(ask, matter, text, shares, seed="engineer"):
     except (ValueError, KeyError, TypeError) as e:
         raise No("nobody can tell yet what it does; try again") from e
     return {k: min(10, max(0, g)) / 10 for k, g in sorted(does, key=lambda d: -d[1])[:3] if g > 0}, str(said.get("why", ""))[:200]
+
+
+def middle(rated):
+    """For each job the middle one of three ratings, and the first reason."""
+    does = {k: sorted(r[0].get(k, 0) for r in rated)[len(rated) // 2] for k in JOBS}
+    return {k: v for k, v in does.items() if v}, rated[0][1]
 
 
 def fits(got, want):

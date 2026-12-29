@@ -585,6 +585,9 @@ class Sandbox:
             if z.carrier:
                 z.wrong, z.came = "it does not run while it is carried", []
                 continue
+            if not z.code:  # only in worlds where a machine needs no program
+                self.runs_itself(z)
+                continue
             try:
                 self.spend(z, RUN, "running programs")
             except No:

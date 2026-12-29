@@ -16,6 +16,7 @@ from statistics import mean
 
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
+from scripts.swarm.native import engineer
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
@@ -73,6 +74,7 @@ class Minds:
         self.ledger = hosted.Ledger(folder / "ledger.jsonl", cap)
         self.ask = {m: Room(m, host(m), self.ledger, folder / m, v[0]) for m, v in panel.items()}
         self.judged = Brief(judge, host(judge), self.ledger, folder / f"judge-{judge}", "low")
+        self.rates = Brief(engineer.JUDGE, host(engineer.JUDGE), self.ledger, folder / "engineer", "low")
 
     def of(self, w, name):
         while w.people[name].parent:  # copies think with the same model
@@ -85,6 +87,11 @@ class Minds:
             return str(json.loads(got["content"])["answer"])
         except (ValueError, KeyError, TypeError):
             return ""
+
+    def engineer(self, text, shares):
+        """Three answers, and the middle one for each job."""
+        with ThreadPoolExecutor(3) as pool:
+            return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}"), range(3))))
 
     def judge(self, name, text, parts):
         user = json.dumps({"name": name, "description": text, "parts for one unit": parts})
@@ -157,6 +164,8 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
             last = hr.last_morning(folder)
             w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
             w.judge, w.mind = minds.judge, minds.mind
+            if hasattr(world, "engineer"):
+                w.engineer = minds.engineer
             return w
 
         w, again = morning(), 0
@@ -175,8 +184,12 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                     w = morning()
                     continue
                 w.judge = w.mind = None  # calls are not kept in the file
+                if hasattr(world, "engineer"):
+                    w.engineer = None
                 (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
                 w.judge, w.mind = minds.judge, minds.mind
+                if hasattr(world, "engineer"):
+                    w.engineer = minds.engineer
                 write_json(folder / "game.json", {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log})
                 n = Counter(r["kind"] for r in w.log if r["day"] == day)
                 print(f"{time.strftime('%T')} {name} day {day}: {len(w.awake())} awake of {len(w.living())} living, {sum(p.has[E] for p in w.living()) / 100:.0f} energy held; {n['gather']} gathers, {n['say']} said, {n['give']} gifts, {n['make']} made, {n['invent']} new things, "

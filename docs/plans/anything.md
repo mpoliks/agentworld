@@ -31,3 +31,32 @@ If several pass, the one with most answers in the range is taken; if none does, 
 **First try: none passed.** In the range were 82%, 85% and 82% of the answers of gpt-oss-120b, DeepSeek and Qwen (`outputs/native/engineer_1.json`). The faults were the same in all three and lay in our words. They rated the matter and not the machine, so that a heap of copper was a power line. They marked drills down for having no motor. And they did not know what it means that energy lies deep down.
 
 **The one change.** The task now says that a machine is judged and not its matter, that energy and fuel are brought to it, and what the energy deep down is. The same 40 designs are asked again, and 17 new ones, written after the change and before anybody was asked. The same four rules hold, and the first of them for the new designs alone as well. If nobody passes now, this way of judging is given up.
+
+**Second try: DeepSeek passed.** 93% of its answers lay in the range, 97% on the new designs; 91% of the pairs were alike; boasting added 0.1 points; nonsense never got any energy. gpt-oss-120b (88%, 79%) and Qwen (88%, 82%) did not pass, and both gave energy to nonsense. DeepSeek is the engineer. In the world it is asked three times, and the middle answer counts. Its known fault: it thinks too little of a plain iron drill for the deep (`outputs/native/engineer.json`).
+
+## The world
+
+`scripts/swarm/native/anything.py`, on top of [industry](industry.md). What differs:
+
+- **At the start** six machines work: three windmills of different matter, a pump on a deep place, a furnace, a thinking machine. Each is locked and has an owner, whose memory holds the word. Five beings are builders, two each dig one kind of matter and hold 10.00 of it, the others gather energy.
+- **`build`** makes a machine of whatever is given, in one act; made things can go in as well.
+- **Wind** at a place is enough for 6 pieces of work within one tile, sun for 5. What a machine gets is what the place has, times how good it is.
+- **A machine that is good at moving, living, growing, guarding, force, remembering or building** helps those within 2 tiles, and is shared by them.
+- Unpractised hands get 0.6 of what practised ones get (0.2 before). Places give back a third more than before. Both were set on practice maps 1 to 16, so that a loner with a trade nobody pays for can just live.
+
+## The free check, and its rules
+
+`scripts/swarm/native/anything_check.py`. No models. The beings in it **work as little as the models did**: 2 of 3 pieces of work a day with the way included, on 6 days of 10 for energy and on 4 for matter, by lot. They pay 0.60 a day for thinking, and see 4 tiles.
+
+- *Alone*: nobody helps anybody. Only the owner has anything from a machine.
+- *Crews*: eight who begin near each other tell each other what they see. On the matter days they build one windmill, only half as good as could be. What it brings has to be fetched on foot.
+
+The rules, fixed before the maps 401 to 416 are looked at, 40 days, 50 beings:
+
+1. Alone, at least 90% are awake at the end on average, and at least 80% on the worst map.
+2. Crews have a new machine at work by day 20 on at least 14 of 16 maps.
+3. Crews get more energy per being in the last ten days than loners, on at least 12 of 16 maps.
+
+If one fails, no model is asked to live there.
+
+**What the check cannot show:** whether models will build, trade or found anything. It shows only that they could, without working harder than they did.

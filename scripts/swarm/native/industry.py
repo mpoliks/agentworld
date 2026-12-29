@@ -73,6 +73,7 @@ class Industry(Regions):
     recalls, most_looks, more_acts = True, MOST, ("think",)
     matter, with_hands = (*RAWS, *FROM.values()), (*HANDS, "burn", "smelt", "build")
     raws, critical, works = RAWS, ("ore", "coal", "sand", "copper", KEEPS), Works
+    head = HEAD
     plain = 4  # so much more of what has no region lies at a place, for whole bodies are built of it
     live = 50  # to be awake for a day; at 100 there was no time for anything but gathering energy: docs/plans/industry.md
 
@@ -190,7 +191,7 @@ class Industry(Regions):
         return f"You fitted in {coin(n)} {what}, with {before - p.works} pieces of work. {said}"
 
     def looks(self, p):
-        return min(MOST, HEAD + int(getattr(p, "lent", 0) + 1e-9))
+        return min(self.most_looks, self.head + int(getattr(p, "lent", 0) + 1e-9))
 
     def do_think(self, p, x):
         """A being has a machine think for it today; a machine asks a mind."""
