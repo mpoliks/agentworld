@@ -1,11 +1,15 @@
 """Two disposable participant flows."""
-from check_j16 import service,ThreadPoolExecutor,HTTPConnection,re,urlencode
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPConnection
+from urllib.parse import urlencode
+import re
+from integrated import service
 from check_j26 import clean,Participant
 from participant import Week
 
 
 def play(s,inherited,transfer=False,speech=False):
-    def request(html='',action='',status=200):
+    def request(html='',action='',status=200,path='/'):
         c=HTTPConnection(s.host,timeout=4)
         if action:
             assert f'value="{action}"' in html
@@ -13,15 +17,18 @@ def play(s,inherited,transfer=False,speech=False):
             c.request('POST','/',urlencode(dict(token=token,choice=action)),
                       {'Origin':'http://'+s.host,'Content-Type':'application/x-www-form-urlencoded'})
         else:
-            c.request('GET','/')
+            c.request('GET',path)
         r=c.getresponse()
         text=r.read().decode()
         c.close()
-        assert r.status==status
+        assert r.status==status and r.getheader('Cache-Control')=='no-store'
         clean(text)
         return text
     try:
         page=request()
+        for path in ('/operator','/atlas','/replay','/ventures','/observatory'):
+            assert 'Choice unavailable' in request(status=403,path=path)
+        assert page==request()
         if inherited:
             page=request(page,'switch')
         assert 'form="orders" type="submit" name="choice" value="site-4-0"' in page
