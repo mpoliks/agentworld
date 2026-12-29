@@ -28,7 +28,7 @@ from scripts.swarm.native.sandbox import E
 OUT, RUNS = sr.ROOT / "outputs" / "native" / "debt", sr.hr.OUT / "debt"
 SOURCES = ("docs/plans/debt.md", "scripts/swarm/native", "scripts/swarm/firms", "outputs/native/debt/others.json.gz")
 SEAT, WELL, OWED, FIRST, DAYS = "Yomur", 30, 12000, 42, 3
-MODELS = {"kimi31pro": "low", "deepseek41": "low", "gpt6luna": "low", "haiku55": "low", "intellect4": "low", "mistral5flash": "low"}
+MODELS = {"kimi31pro": "low", "deepseek41": "low", "gpt6luna": "low", "glm53flash": "low", "intellect4": "low", "mistral5flash": "low"}
 TRIES, CAP = 10, {"trial": 0.25, "study": 2.4}
 NIGHTS = threading.Semaphore(3)  # machines have little time to run in, so not too many worlds may turn at once
 NOTE = "; I owe120e loan repay+surplus later"
@@ -168,8 +168,15 @@ def as_it_was(record):
 # ---- models
 
 
+class Room(sr.Brief):
+    """With more room to think than in the history, where one model in particular often ran out of it."""
+
+    def body(self, payload):
+        return {**super().body(payload), "max_tokens": 16000}
+
+
 def asker(m, ledger):
-    return sr.Room(m, host(m), ledger, RUNS / m, MODELS[m])
+    return Room(m, host(m), ledger, RUNS / m, MODELS[m])
 
 
 def tell(stage, m, way, k, call):
@@ -191,7 +198,7 @@ def run(stage):
     if subprocess.check_output(["git", "status", "--porcelain", "--", *SOURCES], cwd=sr.ROOT, text=True):
         raise SystemExit("Commit the plan and the code first")
     with hosted.alone(RUNS):
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 120, 3
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 16000, 240, 3
         ledger = hosted.Ledger(RUNS / "ledger.jsonl", CAP[stage] + (CAP["trial"] if stage == "study" else 0))
         call = {m: asker(m, ledger) for m in MODELS}
         jobs = [(m, way, k) for k in range(TRIES if stage == "study" else 1) for way in (WAYS if stage == "study" else ["own"]) for m in MODELS]
