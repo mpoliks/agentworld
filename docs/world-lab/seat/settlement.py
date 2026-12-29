@@ -2,6 +2,8 @@
 from collections import Counter
 from copy import deepcopy
 from consent import Fixture
+from forks import state
+from types import SimpleNamespace
 from serve import collect, validate
 
 
@@ -44,6 +46,7 @@ class Day(Fixture):
                 validate(acts)
             mock_orders=deepcopy(orders[self.seat])
             order=list(g.views)
+            opening=state(SimpleNamespace(game=g))
             g.w.rng.shuffle(order)
             feedback=[]
             for n in order:
@@ -59,6 +62,7 @@ class Day(Fixture):
             raise
         self.game=g
         self.mock_orders=mock_orders
+        self.opening_state=opening
         self.execution_order=tuple(order)
         self.controllers=sources
         self.status='settled'

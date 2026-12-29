@@ -27,7 +27,7 @@ if __name__=='__main__':
             print(inherited,key,d.day.game.w.people[n].has[E]-expected[n])
         for order,rng in [((),w.rng.getstate()),(ref.day.execution_order,None)]:
             must_fail(lambda:continuation(deepcopy(start),[],order,tuple(w.trouble),rng,
-                                          fixed=(ref.day.seat,ref.day.mock_orders)))
+                                          opening_state=ref.day.opening_state, fixed=(ref.day.seat,ref.day.mock_orders)))
     for fail_wait in (True,False):
         def selective(*args,**kwargs):
             if ('fixed' in kwargs)==fail_wait:

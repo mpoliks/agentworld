@@ -2,7 +2,7 @@
 from copy import deepcopy
 from html import escape
 from types import SimpleNamespace
-from forks import state
+from forks import state, check_opening
 from serve import E, collect
 
 
@@ -19,6 +19,7 @@ def reconstruct(opening, day, direct):
     plans[g.name]=deepcopy(direct)
     plans[day.seat]=deepcopy(day.mock_orders)
     order=list(plans)
+    check_opening(g,day.opening_state,order)
     w.rng.shuffle(order)
     require(tuple(order)==day.execution_order)
     rows=[]

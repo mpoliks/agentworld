@@ -1,6 +1,7 @@
 """Synthetic Sandbox journal forks. No live session integration."""
 from copy import deepcopy
 import json
+from types import SimpleNamespace
 from handoff import Rehearsal
 from journal import digest, must_fail
 
@@ -13,6 +14,14 @@ def state(book):
     return deepcopy((g.name, g.views, g.frames, w.rng.getstate(),
                      {k: v for k, v in vars(w).items() if k not in ('rng','people')},
                      [(name, vars(p)) for name, p in w.people.items()]))
+
+
+def check_opening(game,expected,roster):
+    """The cached views in state()[1] are a dict. Equality ignores iteration order."""
+    keys=tuple(expected[1])
+    if (tuple(roster)!=keys or tuple(game.views)!=keys or
+            state(SimpleNamespace(game=game))!=expected):
+        raise ValueError('different pre-shuffle state or roster')
 
 
 def fork(parent):

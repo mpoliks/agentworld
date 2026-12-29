@@ -4,6 +4,7 @@ from html import escape
 from secrets import token_urlsafe
 from preview import Handler, HTTPServer
 from settlement import Day
+from forks import check_opening
 import harvest_trace
 from projection import project, panel
 from serve import E, collect, Session
@@ -69,7 +70,7 @@ class ManualDay(Plan,Day):
     pass
 
 
-def continuation(game, direct, order, weather, random_state, *, fixed=None):
+def continuation(game, direct, order, weather, random_state, *, opening_state, fixed=None):
     """Only receives the synthetic copy and values. No desk or mock access."""
     w=game.w
     plans={n:(direct if n==game.name else collect(o)) for n,o in game.views.items()}
@@ -77,6 +78,7 @@ def continuation(game, direct, order, weather, random_state, *, fixed=None):
         seat,actions=fixed
         plans[seat]=deepcopy(actions)
     names=list(plans)
+    check_opening(game,opening_state,names)
     w.rng.shuffle(names)
     if tuple(names)!=order:
         raise ValueError('execution order differs')
@@ -196,12 +198,14 @@ class Desk:
             try:
                 self.waiting=continuation(deepcopy(control),[],self.day.execution_order,
                                           tuple(w.trouble),w.rng.getstate(),
+                                          opening_state=self.day.opening_state,
                                           fixed=(self.day.seat,self.day.mock_orders))
             except (ValueError,AssertionError):
                 self.waiting=None
         try:
             self.comparison=continuation(control,direct,self.day.execution_order,
-                                         tuple(w.trouble),w.rng.getstate())
+                                         tuple(w.trouble),w.rng.getstate(),
+                                         opening_state=self.day.opening_state)
         except (ValueError,AssertionError):
             self.comparison=None
             return

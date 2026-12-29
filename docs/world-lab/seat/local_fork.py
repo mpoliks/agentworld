@@ -2,17 +2,19 @@
 from copy import deepcopy
 from html import escape
 from types import SimpleNamespace
-from forks import state
+from forks import state, check_opening
 from projection import matched
 from serve import collect, validate
 
 
-def run(opening,acts):
+def run(opening,acts,expected=None):
     validate(acts)
     branch=deepcopy(opening)
     w=branch.w
     plans={n:(acts if n==branch.name else collect(view)) for n,view in branch.views.items()}
     order=list(plans)
+    if expected is not None:
+        check_opening(branch,expected,order)
     w.rng.shuffle(order)
     feedback=[]
     for n in order:
@@ -27,17 +29,16 @@ def run(opening,acts):
 
 
 def compare(opening,selected,opening_state):
-    if state(SimpleNamespace(game=opening))!=opening_state:
-        raise ValueError('initial state differs')
+    check_opening(opening,opening_state,opening.views)
     day,_,orders=selected.record
     if opening.w.day!=day or len(opening.views)!=8 or opening.name not in opening.views:
         raise ValueError('wrong opening')
     actual=[dict(a) for a in orders]
-    check,sequence=run(opening,actual)
+    check,sequence=run(opening,actual,opening_state)
     if state(check)!=state(selected):
         raise ValueError('selected history differs')
     rule=collect(deepcopy(opening.views[opening.name]))
-    alternate,order=run(opening,rule)
+    alternate,order=run(opening,rule,opening_state)
     matched(selected.game,alternate.game)
     if order!=sequence or (actual==rule and state(alternate)!=state(selected)):
         raise ValueError('inconsistent comparison')
