@@ -115,3 +115,43 @@ class SyntheticCalls(unittest.TestCase):
                      (1201,"both","a",41,1,"machine")]:
             with self.assertRaises(Blocked):
                 decision(*args)
+
+
+class Aliases(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "aliases.sqlite"
+        initialize(self.path)
+
+    def entry(self, actor, kind="machine", day=41, world=1201, branch="both",
+              model="fixture", body=b"question"):
+        from dispatch_guard import bind, decision
+        look = 0 if kind.startswith("machine") else 1
+        slot = decision(world, branch, actor, day, look, kind, int(kind.endswith("judge")))
+        return bind(self.path, slot, model, body)
+
+    def test_unresolved_and_verified(self):
+        first = self.entry("one")
+        reserve(self.path, first, b"question")
+        second = self.entry("two", day=42)
+        self.assertEqual(first, second)
+        with self.assertRaises(Blocked):
+            reserve(self.path, second, b"question")
+        with self.assertRaises(Blocked):
+            verify(self.path, second, b"question", b"unconfirmed")
+        complete(self.path, first, b"question", b"answer")
+        verify(self.path, second, b"question", b"answer")
+        with self.assertRaises(Blocked):
+            reserve(self.path, second, b"question")
+
+    def test_isolation(self):
+        keys = [self.entry("a"), self.entry("b", branch="no-notes"),
+                self.entry("b", world=1202), self.entry("b", model="other"),
+                self.entry("c", body=b"other"), self.entry("a", "seat"),
+                self.entry("b", "seat"), self.entry("a", "judge")]
+        self.assertEqual(len(set(keys)), len(keys))
+        self.assertEqual(keys[-1], self.entry("b", "machine-judge"))
+        for change in (dict(model="other"), dict(body=b"other")):
+            with self.assertRaises(Blocked):
+                self.entry("a", **change)

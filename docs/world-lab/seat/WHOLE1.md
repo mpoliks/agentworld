@@ -62,3 +62,11 @@ The [serial prototype](dispatch_guard.py) now distinguishes the founding seed, b
 Ten offline tests passed across the guard and endpoint reader. The invented timeout case allowed one simulated dispatch and blocked all 33 further attempts. A completed synthetic response was verified from disk, with repeat and modified requests rejected. No provider or original runner was invoked.
 
 One integration constraint matters. The upstream judge and machine callbacks use constant seed labels with the request body as part of the cache key. Equal questions can share an answer. Changing that reuse silently would change the experiment. Keep a separate mapping from decisions to upstream cache entries and test reuse before integration. Distinct decision IDs need not imply distinct model calls. No new upstream feedback at the session check.
+
+## 13:05 UTC · Shared answers in the offline prototype
+
+A logical decision and its cached answer can have different scopes. The [binding check](dispatch_guard.py) keeps seat looks distinct and allows equal machine questions in the same world, branch and model to refer to one request. Identical invention judgments from a being and a machine also share an entry. A second reference to an unresolved request grants no permission to send. After completion the receipt must match. A changed model or body for a bound decision is rejected.
+
+The first isolation fixture accidentally changed the request for a previously assigned decision. The guard blocked it. The corrected fixture uses a separate actor for the distinct request and retains explicit negative tests for reassignment. All twelve offline guard and endpoint tests passed.
+
+This check uses identical bytes. The upstream cache sorts JSON keys. A future adapter must bind the actual transmitted bytes and the upstream canonical cache identity separately, checking any discrepancy before dispatch. The prototype does not yet enforce that every caller uses the binding layer. No provider traffic or new upstream feedback.

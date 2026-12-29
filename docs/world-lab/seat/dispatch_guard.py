@@ -2,6 +2,7 @@
 from contextlib import closing, contextmanager
 from hashlib import sha256
 from pathlib import Path
+import json
 import sqlite3
 
 
@@ -24,6 +25,10 @@ def initialize(path):
             slot TEXT PRIMARY KEY NOT NULL,
             request TEXT NOT NULL,
             receipt TEXT
+        )""")
+        db.execute("""CREATE TABLE bindings (
+            decision TEXT PRIMARY KEY NOT NULL,
+            entry TEXT NOT NULL
         )""")
 
 
@@ -70,7 +75,6 @@ def verify(path, slot, request, receipt):
 
 def decision(world, branch, actor, day, look, kind, ordinal=0):
     """Stable WHOLE1 identity, independent of body, worker, clock and retry."""
-    import json
     if any(type(n) is not int for n in (world, day, look, ordinal)):
         raise Blocked("non-integer decision coordinate")
     if not 1201 <= world <= 1208 or type(actor) is not str or not actor.strip():
@@ -88,3 +92,23 @@ def decision(world, branch, actor, day, look, kind, ordinal=0):
         raise Blocked("invalid call coordinates")
     return json.dumps(["WHOLE1", world, branch, actor, day, look, kind, ordinal],
                       separators=(",", ":")).encode()
+
+
+def bind(path, slot, model, request):
+    """Bind the logical decision before reserving. No authority to send."""
+    fields = json.loads(slot)
+    if decision(*fields[1:]) != slot or type(model) is not str or not model.strip():
+        raise Blocked("invalid decision or model")
+    _, world, branch, actor, day, look, kind, _ = fields
+    if kind == "seat":
+        label = f"{world}:{day}:{look}:{actor}"
+    else:
+        label = "mind" if kind == "machine" else "judge"
+    entry = json.dumps([world, branch, model, label, digest(request)],
+                       separators=(",", ":")).encode()
+    key, target = digest(slot), digest(entry)
+    with transaction(path) as db:
+        db.execute("INSERT OR IGNORE INTO bindings VALUES(?,?)", (key, target))
+        if db.execute("SELECT entry FROM bindings WHERE decision=?", (key,)).fetchone() != (target,):
+            raise Blocked("changed binding")
+    return entry
