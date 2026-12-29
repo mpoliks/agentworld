@@ -21,6 +21,7 @@ from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
 from scripts.swarm.native.sandbox import KINDS, E, Sandbox
 
+WAIT = 60  # seconds, before a day is begun again
 SOURCES = ("docs/plans/sandbox.md", "scripts/swarm/native", "scripts/swarm/firms")
 STEPS, THINK = 3, 60  # looks a being gets each day; energy for a usual day's thinking, in hundredths
 DOES = ("gather", "move", "give", "take", "pick up", "say", "remember", "guard", "force", "make", "place", "build", "lock", "open", "rewrite", "remove", "let", "read", "test", "copy", "merge")
@@ -86,7 +87,8 @@ class Minds:
             return {}
 
 
-def one_day(w, minds, pool):
+def one_day(w, minds, pool, whole=False):
+    """whole: if an answer never came, stop here and say so, instead of taking it for a being that does nothing."""
     rules = w.rules() + HOW
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.awake()}
     for look in range(1, STEPS + 1):
@@ -102,6 +104,9 @@ def one_day(w, minds, pool):
 
         names = list(talk)
         got = dict(zip(names, pool.map(ask, names), strict=True))
+        lost = [n for n in names if got[n].get("lost")]
+        if whole and lost:
+            raise RuntimeError(f"no reply after all tries for {len(lost)} of {len(names)}: {got[lost[0]]['lost']}")
         w.rng.shuffle(names)
         for n in names:
             p, reply = w.people[n], got[n]
@@ -127,19 +132,37 @@ def one_day(w, minds, pool):
     w.end_day()
 
 
-def play(name, days, people, seed, panel, judge, cap):
+def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0):
+    """deal: which model each seat thinks with, if not by the seed. whole: how often a day is begun again when an answer never came;
+    nothing of such a day is kept, and what was answered is not asked twice. At 0 a lost answer is a being that does nothing."""
     folder = hr.OUT / f"sandbox-{name}"
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
         hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 90, 3  # one host that hangs must not hold up a world
         minds = Minds(panel, judge, folder, cap, seed)
-        last = hr.last_morning(folder)
-        w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Sandbox(seed, people=people)  # our own files only
-        w.judge, w.mind = minds.judge, minds.mind
+        minds.panel = deal or minds.panel
+
+        def morning():
+            last = hr.last_morning(folder)
+            w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Sandbox(seed, people=people)  # our own files only
+            w.judge, w.mind = minds.judge, minds.mind
+            return w
+
+        w, again = morning(), 0
         with ThreadPoolExecutor(96) as pool:
             while w.day <= days and w.awake():
                 t, day = time.time(), w.day
-                one_day(w, minds, pool)
+                try:
+                    one_day(w, minds, pool, whole=bool(whole))
+                    again = 0
+                except RuntimeError as e:
+                    if again >= whole or "no reply after" not in str(e):
+                        raise
+                    again += 1
+                    print(f"{time.strftime('%T')} {name} day {day} is begun again ({again} of {whole}): {str(e)[:160]}", flush=True)
+                    time.sleep(WAIT)
+                    w = morning()
+                    continue
                 w.judge = w.mind = None  # calls are not kept in the file
                 (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
                 w.judge, w.mind = minds.judge, minds.mind

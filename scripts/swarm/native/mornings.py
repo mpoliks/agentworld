@@ -11,6 +11,7 @@ it is in the records of each world (outputs/records/README.md). The engine was m
 branch goes on under the engine as it is now. Set w.judge and w.mind if beings are to invent things or programs are to ask a mind.
 
 Programs only run on Linux, in a closed box (problems.py). Elsewhere they fail each night, and a world of machines is not the same.
+On a Mac, put scripts/in_docker.sh before the command.
 
 The files are pickles, which run code when they are opened. Open only those that come with this repository.
 """
