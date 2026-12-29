@@ -4,6 +4,7 @@ from html import escape
 from secrets import token_urlsafe
 from preview import Handler, HTTPServer
 from settlement import Day
+from projection import project, panel
 from serve import E, collect
 
 OPTIONS={
@@ -53,6 +54,7 @@ class Desk:
         self.token=token_urlsafe(24)
         self.stage='choose'
         self.comparison=None
+        self.history=None
         self.opening={n:p.has[E] for n,p in self.day.game.w.people.items()}
         self.ticket=self.day.preview()
 
@@ -76,6 +78,11 @@ class Desk:
                                              tuple(w.trouble),w.rng.getstate())
             except (ValueError,AssertionError):
                 self.comparison=None
+                return
+            try:
+                self.history=project(self.day.game,control,self.day.seat)
+            except (ValueError,AssertionError):
+                self.history=None
             return
         self.day.decide(self.ticket,allow=choice=='approve')
         if choice in ('wait','note'):
@@ -125,6 +132,9 @@ class Desk:
                 end=f'{f.game.w.people[n].has[E]/100:.2f}'
             other='' if self.comparison is None else f'<td>{self.comparison[n]/100:.2f}</td>'
             content.append(f'<tr><td>{escape(n)}</td><td>{LABELS[role]}</td><td>{start/100:.2f}</td><td>{end}</td>{other}</tr>')
+        content.append('</table></div>')
+        if self.comparison is not None:
+            content.append(panel(self.history))
         return ('''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One day together · World Lab</title><style>
@@ -138,7 +148,7 @@ th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
 </style><main><small>WORLD LAB　/　SYNTHETIC DAY 1</small><h1>One day together</h1>
 <p>One manual choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
-                ''.join(content)+'</table></div></main></html>').encode()
+                ''.join(content)+'</main></html>').encode()
 
 
 def service(port=0,mode='ok'):

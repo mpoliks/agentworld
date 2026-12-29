@@ -24,6 +24,7 @@ def client(s,mode,plan):
             return
         assert html.count('Collector script')==6 and 'Manual fixture' in html and 'Local mock' in html
         if '<form' not in html:
+            assert ('Scripted projection' in html)==(mode=='ok')
             assert ('One scripted comparison' in html)==(mode=='ok')
             assert ('Day 1 settled' if mode=='ok' else 'No day committed') in html
             return
