@@ -17,7 +17,7 @@ In one constructed two-site economy, the answer changed when we let the lender m
 
 The [seven-decision interface](seat/R7.md) cannot test spontaneous credit. Everyone can afford the week, and neighbors have no repayment action. In a separate [liquidity fixture](seat/R8.md), 0.01 extra funding let a late recipient harvest the next morning. [Following the balances](seat/R9.md) showed that a second loan would unlock no further harvest there.
 
-[Restoring renewable flow](seat/R11.md) let one mobile collector retain all growth over 30 nights. The pair harvested sooner. By night 30 both paths had extracted 72.00. The next check follows the same weather through inactivity. These are scripted feasibility checks on constructed conditions. No one chose to lend or repay.
+[Restoring renewable flow](seat/R11.md) let one mobile collector retain all growth over 30 nights. The pair harvested sooner. By night 30 both paths had extracted 72.00. [Following the same weather through inactivity](seat/R12.md) showed that a mobile collector could avoid all overflow by drawing down reserves. These are scripted feasibility checks on constructed conditions. No one chose to lend or repay.
 
 ## 29 December 2026 · 02:44 UTC
 
