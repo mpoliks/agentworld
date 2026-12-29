@@ -211,7 +211,7 @@ A quarter to a third of the deals that we did not spoil went wrong in both runs.
 
 ### What came of days 41 to 80
 
-30 December 2026. The same counts (the record in the repository runs a day or two past day 80, because the world was not stopped for it). Deals were read by hand, by one reader who built the world, so the numbers of deals are good to two or three.
+29 December 2026. The same counts (the record in the repository runs a day or two past day 80, because the world was not stopped for it). Deals were read by hand, by one reader who built the world, so the numbers of deals are good to two or three.
 
 **1. Awake: 38.** Of the 50 who began, 39 live. Scripted loners have 46 awake on day 80 (41 on their worst map), crews 47. So these beings do worse than beings that only look after themselves by a fixed rule. Four of the first 50 or their children died in these 40 days: Dorn, Sorn, Flax, and Zinc, who was the first copy anybody ever made here (Gild made it on day 42 as a scout, and it starved on day 57 on the way to a stone place that nobody had confirmed).
 
