@@ -22,7 +22,7 @@ def client(s,mode,plan,inherited=False,shorten=False):
         assert r.status==status and 'invented_private' not in html
         if status!=200:
             return
-        assert html.count('Collector script')==6 and 'Manual fixture' in html and 'Local mock' in html
+        assert html.count('Collector script')==6 and ('Manual fixture' in html or (plan=='delegate' and 'Delegated collector' in html)) and 'Local mock' in html
         if '<form' not in html:
             assert ('Scripted projection' in html)==(mode=='ok')
             assert ('One scripted comparison' in html)==(mode=='ok')

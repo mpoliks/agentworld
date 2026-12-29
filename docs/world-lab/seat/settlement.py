@@ -6,6 +6,8 @@ from serve import collect, validate
 
 
 class Day(Fixture):
+    direct_source="direct-fixture"
+
     def __init__(self, mode='ok'):
         super().__init__('synthetic-day', mode)
         self.opening_day = self.game.w.day
@@ -31,7 +33,7 @@ class Day(Fixture):
             elif n==g.name:
                 orders[n]=self.direct_plan()
                 validate(orders[n])
-                sources[n]='direct-fixture'
+                sources[n]=self.direct_source
             else:
                 orders[n]=collect(view)
                 sources[n]='collector'

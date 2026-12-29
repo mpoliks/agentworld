@@ -16,7 +16,7 @@ OPTIONS={
     'revoked':{'change':'Choose again'},
     'settled':{},'stopped':{}
 }
-LABELS={'direct-fixture':'Manual fixture','mock':'Local mock','collector':'Collector script'}
+LABELS={'delegated':'Delegated collector','direct-fixture':'Manual fixture','mock':'Local mock','collector':'Collector script'}
 
 
 def routes(view):
@@ -44,7 +44,17 @@ class ManualDay(Day):
     def plan_label(self):
         return self.routes[self.choice][0].replace(f'×{self.maximum()}',f'×{self.attempts}')
 
+    @property
+    def direct_source(self):
+        return 'delegated' if self.choice=='delegate' else 'direct-fixture'
+
+    @property
+    def physical(self):
+        return self.choice=='delegate' or self.choice in self.routes
+
     def direct_plan(self):
+        if self.choice=='delegate':
+            return deepcopy(self.proposal)
         if self.choice=='wait':
             return []
         if self.choice=='note':
@@ -102,7 +112,8 @@ class Desk:
             g.views[self.day.seat]['view']+='\ninvented_mail'
         self.location=g.views[g.name]['at']
         self.day.routes=routes(g.views[g.name])
-        self.labels={**OPTIONS['choose'],**{k:v[0] for k,v in self.day.routes.items()}}
+        self.day.proposal=collect(g.views[g.name])
+        self.labels={'delegate':'Review one-day collector rule',**OPTIONS['choose'],**{k:v[0] for k,v in self.day.routes.items()}}
         self.surface=sum(s['left'] for s in g.w.sites.values() if s['what']==E)
         self.token=token_urlsafe(24)
         self.stage='choose'
@@ -142,7 +153,7 @@ class Desk:
                 return
             self.stage='settled'
             w=self.day.game.w
-            if self.day.choice in self.day.routes:
+            if self.day.physical:
                 try:
                     self.trace=harvest_trace.reconstruct(control,self.day,direct)
                 except (ValueError,AssertionError):
@@ -193,7 +204,18 @@ class Desk:
                        '<p>Stock is visible at dawn. A move may fall short. Gathering uses the spot you reach.</p>')
         if self.stage=='settled':
             content.append('<p>Action report · '+escape(' / '.join(f.game.frames[-1]['feedback']) or 'Waited.')+'</p>')
-        if f.choice:
+        if f.choice=='delegate' and self.stage in ('review','approved','settled'):
+            orders=['Move toward '+a['to'] if a['do']=='move' else 'Gather' for a in f.direct_plan()]
+            content.append('<h2>One-day delegation · '+escape(f.game.name)+'</h2>'
+                           '<p>The local script picks the nearest visible energy site above 0.20. '
+                           'Without one it heads toward the center. Only these orders apply today.</p><ol>'+
+                           ''.join('<li>'+escape(order)+'</li>' for order in orders)+'</ol>')
+            if self.stage=='settled':
+                content.append('<p>Authority expired. The projection assumes your seat waits.</p>')
+            else:
+                content.append('<p>Approval covers these orders and one delivery to the mock. '
+                               'You may revoke both before delivery. No later day is authorized.</p>')
+        elif f.choice and f.choice!='delegate':
             label=f.plan_label() if f.choice in f.routes else self.labels[f.choice]
             content.append('<p>Your plan · '+label+'</p>')
             if f.choice in f.routes and self.stage=='review':
@@ -215,7 +237,7 @@ class Desk:
             for k,v in self.options().items():
                 content.append(f'<button name="choice" value="{k}">{v}</button>')
             content.append('</form>')
-        if self.stage=='settled' and f.choice in f.routes:
+        if self.stage=='settled' and f.physical:
             content.append(harvest_trace.panel(self.trace))
             content.append('<h2>What if I had waited?</h2>')
             if self.waiting is None:
@@ -238,7 +260,8 @@ class Desk:
             content.append('<p>Control unavailable. The selected day remains settled.</p>')
         content.append('<div style="overflow:auto"><table><tr><th>Seat</th><th>Controller</th><th>Creation</th><th>Opening</th><th>Prior change</th><th>Selected</th>'+extra+'</tr>')
         for n,start in self.opening.items():
-            role=('direct-fixture' if n==f.game.name else 'mock' if n==f.seat else 'collector')
+            first=f.direct_source if self.stage in ('review','approved') else 'direct-fixture'
+            role=(first if n==f.game.name else 'mock' if n==f.seat else 'collector')
             end='—'
             if self.stage=='settled':
                 role=f.controllers[n]
@@ -260,7 +283,7 @@ table{width:100%;margin:24px 0;border-collapse:collapse;font-size:clamp(12px,3vw
 th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
 </style><main><small>WORLD LAB　/　SYNTHETIC REHEARSAL</small><h1>One day together</h1>
-<p>One manual choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
+<p>One manual or delegated choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
                 ''.join(content)+'</main></html>').encode()
 
 
