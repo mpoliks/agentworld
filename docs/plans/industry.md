@@ -123,3 +123,20 @@ Both starts are kept in full, without thoughts and costs: `outputs/native/whole/
 ### The third start, fixed before it is run
 
 `industry-1301c`: the same seed, ground, seats, counts and rule for stopping as the second start. The one difference is that to be awake costs 0.50 a day instead of 1.00. It is run although two of the three rules of the free check were missed by a little, for the reasons given above. So if beings die out here too, that check was right and we were wrong to go on. All three starts together stay within the cap set for the first.
+
+### The third start failed as well
+
+29 December 2026, `industry-1301c`, stopped after day 25 by the rule: nobody had begun a body, let alone one of any use. 19 of 50 were awake and 16 were dead (42 the time before). The price of a day only put off the end by about a week. So the free check was right to say no, and we were wrong to go on.
+
+**Where the work went**, days 1 to 20, of 3 pieces a day: energy 0.78, other matter 0.56, way about 0.63, and about 1.03 not used at all, though the page says that it is lost. Our scripts for "half of the work on other things" gave energy 1.5. No script should stand for agents that works twice as hard as they do. The next check has to use what was seen here: 0.8 of 3.
+
+**Why no machine.** Not for want of talk: 31 beings wrote 141 messages about bodies and machines. On day 14 seventeen of them stood within 5 tiles of the best wind (0.99) and held 40 copper, 26 coal, 14 stone and 1 fibre.
+
+- *A wrong belief, never tried.* Wind takes something broad and light on a heavy foot: fibre and stone. Kern, day 9: "Need iron+glass+copper for wind body"; day 12: "need glass for wind-catcher body ... Must find sand". Usk, day 13: "Suggest: glass frame + copper conductors + iron fittings". Ceth guessed right on day 15: "fibre+stone maybe?". Building a little and reading what the body can do would have shown it. In two weeks nobody did.
+- *Salt.* 573 of 673 messages name it. Six beings ever dug it, all in one corner, and speech carries 4 tiles.
+- *One look a day.* 115 times somebody gathered where there was nothing, and learned of it the next morning.
+- *Bulk.* A body does one piece of work a night for every 24 of matter. Unused hands bring 0.6 in a piece of work, and fit 2.4.
+
+**The same six models, in the plain world of before** (`grown-1201`, days 1 to 20) gathered energy as rarely, 0.96 a day, but got 1.65 each time instead of 0.46. On day 20 none was dead, 42 were awake, and eleven bodies had been begun. So this is not that the models cannot do it. We piled salt, regions, practice, assembly and one look a day on top of one another, and each takes from the same three pieces of work.
+
+**What the three starts say together:** from bare ground, with hands alone, these agents do not reach industry in 25 days here. They say nothing yet about what agents do with an industry that exists.
