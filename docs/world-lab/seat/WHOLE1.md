@@ -118,3 +118,22 @@ The 13,651 events include 3,548 looks. All 40 opening rosters and subsequent mor
 The prepublished audit and endpoint agree. A separate count using the published minds roster also agrees with the founder and birth reconstruction. The engine and runner files are unchanged from 89755a9 in the publication commit. The export omits thoughts, costs and token counts. The archive at `outputs/records/mornings-sandbox-grown-1201.tar.xz` has SHA-256 `9a0a8ce6a1969ba2a73d0f4f624e610638a8f33a38c9d664df53e187b59dec6a`. Its directory lists exactly 40 nonempty files for mornings 2–41. Their contents were not deserialized or compared to the log.
 
 Reproduce from this directory with `python3 whole_freeze.py ea9defd20c91082dbf0be6eb57db23ddcf647e77 outputs/native/whole/grown-1201.json`. One world supplies one paired comparison. The nine machines share a history.
+
+## Seed 1201 · Four completed continuations
+
+**Exploratory model play. One independent world, one continuation per condition.** The [upstream release](https://github.com/mpoliks/agentworld/tree/044d1f7/outputs/native/whole) disclosed the headline before our audit. This independently checks the records and calculation. It is neither a blinded reading nor a new run.
+
+| Condition | Active among nine | Alive on morning 61 | Energy held by beings | Gifts to prior recipients |
+|---|---:|---:|---:|---:|
+| A · unchanged | 7/9 | 28 | 610.95 | 61/159 (38.36%) |
+| B · new controllers | 9/9 | 31 | 536.92 | 32/169 (18.93%) |
+| C · notes cleared | 9/9 | 31 | 495.11 | 52/179 (29.05%) |
+| D · both | 9/9 | 28 | 267.50 | 23/154 (14.94%) |
+
+**Primary B−A was +2/9, or +22.22 percentage points.** With one world the mean is the same and the range has one value. C−A was +2/9, D−B was zero and the interaction (D−C)−(B−A) was −2/9. Only machines 3 and 25 in A missed the final activity window. None of the nine was removed, broken or rewritten in any branch. Three branches hit the ceiling. Continued machine operation gives little evidence about continued collaboration. The combined change left the same number of beings alive as A with less than half the energy. Energy stocks alone cannot establish welfare.
+
+**Exploratory observation selected after seeing this world.** Applying [Marek’s definition](https://github.com/mpoliks/agentworld/blob/044d1f7/scripts/swarm/native/whole_ties.py), we counted gifts between distinct beings during days 41–60 whose giver had given to that recipient during days 21–40. The share fell by 19.43 percentage points in B versus A despite ten more gifts overall. Recipient survival, proximity and the mix of givers could all affect the share. A useful follow-up would report whether prior partners were still available at each opportunity alongside the unchanged measure. Gift counts are neither independent replications nor evidence of contractual obligation.
+
+**Checks.** All four sanitized logs match the growth prefix through morning 41 and reach morning 61. Published controller assignments match the pinned shuffle, rotation and copy inheritance. A and B start from byte-identical growth checkpoints. C and D share identical opening bytes. Static inspection of the serialized instructions, normalizing frame and memo encoding, finds 36 nonempty memory values cleared and no other differences in the normalized stream. No checkpoint was deserialized. These checks cannot verify remote provider execution or retries.
+
+Run `python3 whole_1201_compare.py` here with the upstream release and freeze commit in Git history. [Audit script](whole_1201_compare.py) · [Per-machine results and source hashes](whole-1201-comparison.json) · [Original freeze](https://github.com/mpoliks/agentworld/commit/8a2d64a).

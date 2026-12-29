@@ -1,0 +1,101 @@
+{
+  "revision": "044d1f73305f2b74f0f56775cb2a5974362d5358",
+  "original_sha256": "4a746ce84c9b02fe6ecbfd1c6e17fbace496c7da8522fbf5856bc4b56960c466",
+  "erased_sha256": "7b4435ac221d8eaf6155cb081a57ab53400dd7259739ab551d371c2ab0f7a8c3",
+  "notes_cleared": 36,
+  "eligible": [
+    2,
+    3,
+    8,
+    11,
+    13,
+    16,
+    20,
+    25,
+    32
+  ],
+  "branches": {
+    "as-it-was": {
+      "log_sha256": "d6f614da4adecb28d7ceaf68691594a3ddbd398de476608e259ba563c269f4d2",
+      "active": [
+        2,
+        8,
+        11,
+        13,
+        16,
+        20,
+        32
+      ],
+      "numerator": 7,
+      "removed": [],
+      "rewritten": [],
+      "old_partner_gifts": 61,
+      "all_gifts": 159,
+      "alive": 28,
+      "energy_hundredths": 61095
+    },
+    "new-minds": {
+      "log_sha256": "6ab0fb0cb5ca07bb981d07fba1fbb42b0a4354174e6f74e13e74cc7c17268ee2",
+      "active": [
+        2,
+        3,
+        8,
+        11,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "numerator": 9,
+      "removed": [],
+      "rewritten": [],
+      "old_partner_gifts": 32,
+      "all_gifts": 169,
+      "alive": 31,
+      "energy_hundredths": 53692
+    },
+    "no-notes": {
+      "log_sha256": "1b0b47718ae703d1cd020fa4e6df7af22ec100fadf4bed5b7949f5459ca99eb0",
+      "active": [
+        2,
+        3,
+        8,
+        11,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "numerator": 9,
+      "removed": [],
+      "rewritten": [],
+      "old_partner_gifts": 52,
+      "all_gifts": 179,
+      "alive": 31,
+      "energy_hundredths": 49511
+    },
+    "both": {
+      "log_sha256": "56d8553aab8e7ba5a0c7b3e467de950c4b68db2359fa13f51947230d8a7077a2",
+      "active": [
+        2,
+        3,
+        8,
+        11,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "numerator": 9,
+      "removed": [],
+      "rewritten": [],
+      "old_partner_gifts": 23,
+      "all_gifts": 154,
+      "alive": 28,
+      "energy_hundredths": 26750
+    }
+  }
+}
