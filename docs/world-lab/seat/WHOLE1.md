@@ -54,3 +54,11 @@ The [matched reader](whole_endpoint.py) now checks the full growth prefix, all f
 Run `python3 -B -m unittest test_dispatch_guard test_whole_endpoint` from this directory. Four [interlock tests](test_dispatch_guard.py) and three endpoint tests passed using disposable invented data. Four simultaneous attempts admitted one reservation. An abrupt child process exit after reservation left both the same and a different slot blocked. Changed requests, altered receipts, repeated completion and missing storage were rejected.
 
 This prototype has no provider connection. It cannot verify delivery, detect restoration of an older database or prevent retries inside a separate transport. The existing parallel runner is unchanged. Before integration, bind stable identifiers across restarts, enforce one transport attempt per reservation, verify the reply store and reconcile outstanding work independently. No upstream change at this check.
+
+## 13:00 UTC · Logical decisions across restarts
+
+The [serial prototype](dispatch_guard.py) now distinguishes the founding seed, branch, actor, day, look, call type and action ordinal. Seat decisions and invention judgments are separate. A machine can also invent during its nightly action sequence. Its judgment uses the machine ID and action index, independent of the question the same machine can ask that night. The identifier excludes worker, time and attempt number. The request comparison independently checks the exact bytes.
+
+Ten offline tests passed across the guard and endpoint reader. The invented timeout case allowed one simulated dispatch and blocked all 33 further attempts. A completed synthetic response was verified from disk, with repeat and modified requests rejected. No provider or original runner was invoked.
+
+One integration constraint matters. The upstream judge and machine callbacks use constant seed labels with the request body as part of the cache key. Equal questions can share an answer. Changing that reuse silently would change the experiment. Keep a separate mapping from decisions to upstream cache entries and test reuse before integration. Distinct decision IDs need not imply distinct model calls. No new upstream feedback at the session check.

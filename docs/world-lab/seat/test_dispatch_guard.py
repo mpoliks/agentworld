@@ -60,3 +60,58 @@ class Interlock(unittest.TestCase):
         with self.assertRaises(sqlite3.OperationalError):
             reserve(absent, b"seat", b"one")
         self.assertFalse(absent.exists())
+
+
+class SyntheticCalls(unittest.TestCase):
+    def setUp(self):
+        from dispatch_guard import decision
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "decisions.sqlite"
+        initialize(self.path)
+        self.slot = decision(1201, "both", "A", 41, 1, "seat")
+        self.sent = []
+
+    def fake(self, key, request, timeout=False):
+        reserve(self.path, key, request)
+        self.sent.append(key)
+        if timeout:
+            raise TimeoutError
+        receipt = self.path.with_name("answer")
+        with receipt.open("xb") as f:
+            f.write(b"synthetic response")
+            f.flush()
+            import os
+            os.fsync(f.fileno())
+        complete(self.path, key, request, receipt.read_bytes())
+
+    def test_timeout(self):
+        from dispatch_guard import decision
+        with self.assertRaises(TimeoutError):
+            self.fake(self.slot, b"example", True)
+        for _ in range(33):
+            with self.assertRaises(Blocked):
+                self.fake(decision(1201, "both", "A", 41, 1, "seat"), b"example")
+        self.assertEqual(self.sent, [self.slot])
+
+    def test_completed(self):
+        self.fake(self.slot, b"example")
+        verify(self.path, self.slot, b"example", self.path.with_name("answer").read_bytes())
+        for body in (b"example", b"altered"):
+            with self.assertRaises(Blocked):
+                self.fake(self.slot, body)
+        self.assertEqual(self.sent, [self.slot])
+
+    def test_coordinates(self):
+        from dispatch_guard import decision
+        ids = {decision(w,b,a,d,l,"seat") for w in (1201,1202) for b in ("both","no-notes")
+               for a in ("a:b","a") for d in (41,42) for l in (1,2)}
+        ids.update(decision(1201,"both","a",41,1,"judge",k) for k in (1,2))
+        ids.add(decision(1201,"both","a",41,0,"machine"))
+        ids.add(decision(1201,"both","a",41,0,"machine-judge",20))
+        self.assertEqual(len(ids), 36)
+        for args in [(1201,"grow","a",41,1,"seat"), (1201,"both","a",40,1,"seat"),
+                     (1201,"both","a",41,True,"seat"), (1201,"both","a",41,1,"judge"),
+                     (1201,"both","a",41,1,"machine")]:
+            with self.assertRaises(Blocked):
+                decision(*args)

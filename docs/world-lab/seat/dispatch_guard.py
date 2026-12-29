@@ -66,3 +66,25 @@ def verify(path, slot, request, receipt):
         row = db.execute("SELECT request,receipt FROM calls WHERE slot=?", (digest(slot),)).fetchone()
         if row != (digest(request), digest(receipt)):
             raise Blocked("receipt mismatch")
+
+
+def decision(world, branch, actor, day, look, kind, ordinal=0):
+    """Stable WHOLE1 identity, independent of body, worker, clock and retry."""
+    import json
+    if any(type(n) is not int for n in (world, day, look, ordinal)):
+        raise Blocked("non-integer decision coordinate")
+    if not 1201 <= world <= 1208 or type(actor) is not str or not actor.strip():
+        raise Blocked("invalid world or actor")
+    if branch == "grow":
+        valid = 1 <= day <= 40
+    else:
+        valid = branch in ("as-it-was", "new-minds", "no-notes", "both") and 41 <= day <= 60
+    if not valid:
+        raise Blocked("branch and day disagree")
+    if not ((kind == "seat" and 1 <= look <= 3 and ordinal == 0)
+            or (kind == "judge" and 1 <= look <= 3 and 1 <= ordinal <= 10)
+            or (kind == "machine-judge" and look == 0 and 1 <= ordinal <= 20)
+            or (kind == "machine" and look == 0 and ordinal == 0)):
+        raise Blocked("invalid call coordinates")
+    return json.dumps(["WHOLE1", world, branch, actor, day, look, kind, ordinal],
+                      separators=(",", ":")).encode()
