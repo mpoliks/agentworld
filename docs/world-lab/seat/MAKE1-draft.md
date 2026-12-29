@@ -17,3 +17,17 @@ Separate physical gains from opportunities to coordinate. If gains arise only fr
 ### Prospective arithmetic audit
 
 Before hosted play verify the threshold calculation in isolation against native help and wear at balances 0 through 200 hundredths. Enumerate all two-owner partitions of 2.00 in hundredths and compare against consumption of 0.02 per use with no activation floor. Separate odd-cent leftovers from the activation floor. The use count is a ceiling assuming enough future actions and supplies. Do not equate it with energy produced.
+
+### Isolated result · 29 December
+
+The first test expected two uses to be the minimum. That assertion **failed**. The formula agreed with the native methods at every balance. The missed case was 0.99 plus 1.01. Only the latter starts above threshold, and one use leaves both at 0.99. We corrected the test to require that exact counterexample and its mirror. All 201 partitions now pass.
+
+| Ownership of the same 2.00 | Native potential uses | Without activation floor |
+| --- | ---: | ---: |
+| 0 + 2.00 | 51 | 100 |
+| 1.00 + 1.00 | 2 | 100 |
+| 0.99 + 1.01 | 1 | 99 |
+
+For each balance n in hundredths, native uses equal max(0, 1 + floor((n − 100)/2)). The floor-free control gives floor(n/2). The remaining one-use difference there reflects indivisible wear. These are isolated counts for fixed holdings, with no later transfers or fabrication. An independent owner could exploit the same threshold by accumulating stock. No conclusion about firm formation, realized output or model choices follows.
+
+Reproduce with [tool_floor.py](tool_floor.py). The fixture supplies one active design and calls native help and wear directly. The engine is unchanged.
