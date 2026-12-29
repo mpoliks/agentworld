@@ -66,6 +66,6 @@ The four rules above stay as they are, on the new maps. Rules 1 and 4 decide whe
 | Without | 2.21 | 2.96 | 16 of 16 maps, p < 0.001 |
 | With regions, hands always the same | 3.60 | 2.76 | none |
 
-Rules 1, 2 and 4 passed: trade brings 54% more, every role ends richer than those who live alone, and these are awake on 86% of all days. Rule 3 failed again: the gain is larger with regions by 0.12, on 10 of 16 maps, p = 0.19. **What makes trade pay is practice.** Where hands are always equally good, trading loses on every map, for carrying costs more than it saves.
+Rules 1, 2 and 4 passed: trade brings 54% more, every role ends richer than those who live alone, and these are awake on 86% of all days. Rule 3 failed again: the gain is larger with regions by 0.12, on 10 of 16 maps, p = 0.19. Where everybody has the best hands from the first day, trading loses on every map. So practice seems to be what makes trade pay, but this does not prove it: as Roberto Alonso Trillo [points out](https://github.com/mpoliks/agentworld/blob/6ead440/docs/world-lab/seat/REGIONS-AUDIT.md), that world takes away learning and makes everybody more productive at once.
 
 The first check, at b6b8518, had said 31% with regions and 30% without. The mended one replaces it. The richer world that came out of this is in [industry.md](industry.md).

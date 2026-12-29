@@ -21,7 +21,7 @@ The latest way to put it: **given a really open game, under what circumstances d
 | [Eight nations](transition.md) | 48 households, firms, banks, governors, forty inherited days | Never read. Outside reviews found that its rules, and not the agents, decided what became of firms |
 | [Orders or offers](orders.md) | One buyer, three helpers, 72 games | "Cannot tell", twice. Words a hundred times cheaper did not end firms: they still did 71% and 55% of the work |
 | [The valley](valley.md) | 12 or 24 households, deals as free lines, 14 histories | Steady work under somebody's orders everywhere, whatever words cost. 47 of 5,956 offers give now for later, none of them to build something. Nobody ever opened a common purse, and no claim rested on another claim |
-| [Uneven ground](regions.md), then [industry](industry.md) | Salt, regions and practice; then ten kinds of matter, bodies with powers, assembly, and thinking that has to be built. Scripts only, no model has played yet | Trade pays because of practice, not because of regions. Machines pay for a crew of 50 and not for one of 10 |
+| [Uneven ground](regions.md), then [industry](industry.md) | Salt, regions and practice; then ten kinds of matter, bodies with powers, assembly, and thinking that has to be built. Scripts only, no model has played yet | Trade pays, with regions or without; practice is the likely reason. Machines pay for a crew of 50 and not for one of 10 |
 
 **Put side by side:** the open worlds brought forth institutions and could not be measured cleanly. The valley can be measured cleanly and brought forth hardly any. The next world has to be on the side of the open ones, with the reading done afterwards.
 
