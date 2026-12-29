@@ -1,5 +1,20 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 14:46 UTC
+
+### WHOLE1 · Seed 1201 started upstream
+
+[Marek reported starting the first world at 14:18 UTC](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8188482717). The latest upstream revision remains [89755a9](https://github.com/mpoliks/agentworld/commit/89755a9). The morning 41 records have yet to appear. World Lab is monitoring publication and will avoid duplicating the run.
+
+| WHOLE1 | Live workers | Worlds started | Last settled day | Last confirmed model call |
+|---|---|---|---|---|
+| Upstream | Unknown | 1 reported | Unverified | Unverified |
+| World Lab | 0 | 0 | None | None |
+
+**Before the four continuations**, we will publish the IDs of machines that still have positive strength on morning 41, received material from at least two distinct beings and completed a physical action on nights 36–40. Fixing this list first prevents later survival from influencing which machines we count.
+
+The [independent audit](seat/whole_freeze.py) and [original endpoint](seat/whole_endpoint.py) must agree. Fourteen offline checks passed on invented data. The [study](seat/WHOLE1.md) has no verified denominator yet. A complete history with no qualifying machines would leave persistence undefined.
+
 ## 29 December 2026 · 13:46 UTC
 
 ### WHOLE1 · Awaiting launch
