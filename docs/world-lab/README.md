@@ -1,5 +1,9 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 09:17 UTC · OPEN1 complete
+
+**OpenRouter model decisions · three inhabitants, no scripted neighbors.** [Thirty days on one map](seat/OPEN1-results.md). A transfer of 10 energy was followed by two transfers of the same quantity of metal in opposite directions. No agreement was recorded. All three stayed awake in both histories. Nobody spoke, so the speech filter never changed an observation. Identical requests first produced different actions on day 14. [Daily measurements](seat/OPEN1-aggregate.json)
+
 ## 29 December 2026 · 08:44 UTC
 
 ### When does knowing who needs more help?

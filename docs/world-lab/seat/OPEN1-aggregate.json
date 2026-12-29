@@ -1,0 +1,1673 @@
+{
+  "report": {
+    "shared": {
+      "totals": {
+        "awake": 18,
+        "asleep": 0,
+        "sleep_onsets": 0,
+        "recoveries": 0,
+        "deaths": 0,
+        "decisions": 18,
+        "harvest": 764,
+        "move_cost": 224,
+        "speech_cost": 0,
+        "gather_cost": 80,
+        "upkeep": 1970,
+        "opening_contacts": 36,
+        "speech_attempts": 0,
+        "contact_slots": 0,
+        "deliveries": 0,
+        "visible": 0,
+        "hidden": 0,
+        "transfers_sent": 3,
+        "transfers_received": 3,
+        "energy_sent": 1000,
+        "energy_received": 1000,
+        "ground_drops": 0,
+        "ground_energy": 0,
+        "self_visible": 0,
+        "self_hidden": 0,
+        "next_view_return_edges": 0
+      },
+      "seats": {
+        "1": {
+          "awake": 6,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 6,
+          "harvest": 241,
+          "move_cost": 56,
+          "speech_cost": 0,
+          "gather_cost": 20,
+          "upkeep": 660,
+          "opening_contacts": 12,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 2005
+        },
+        "2": {
+          "awake": 6,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 6,
+          "harvest": 300,
+          "move_cost": 64,
+          "speech_cost": 0,
+          "gather_cost": 40,
+          "upkeep": 650,
+          "opening_contacts": 12,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 1,
+          "transfers_received": 2,
+          "energy_sent": 0,
+          "energy_received": 1000,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 3046
+        },
+        "3": {
+          "awake": 6,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 6,
+          "harvest": 223,
+          "move_cost": 104,
+          "speech_cost": 0,
+          "gather_cost": 20,
+          "upkeep": 660,
+          "opening_contacts": 12,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 2,
+          "transfers_received": 1,
+          "energy_sent": 1000,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 939
+        }
+      },
+      "lowest_awake": 6,
+      "access": [
+        {
+          "day": 1,
+          "seats": {
+            "1": {
+              "best_net": 428,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 436,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 444,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        }
+      ],
+      "edges": {}
+    },
+    "paired_days": 24,
+    "complete": true,
+    "primary": {
+      "intact": 72,
+      "hidden": 72,
+      "difference": 0,
+      "ceiling": 72
+    },
+    "windows": {
+      "8-13": {
+        "intact": 18,
+        "hidden": 18,
+        "difference": 0,
+        "ceiling": 18
+      },
+      "14-19": {
+        "intact": 18,
+        "hidden": 18,
+        "difference": 0,
+        "ceiling": 18
+      },
+      "20-25": {
+        "intact": 18,
+        "hidden": 18,
+        "difference": 0,
+        "ceiling": 18
+      },
+      "26-31": {
+        "intact": 18,
+        "hidden": 18,
+        "difference": 0,
+        "ceiling": 18
+      }
+    },
+    "exposure": "unexposed",
+    "intact": {
+      "totals": {
+        "awake": 72,
+        "asleep": 0,
+        "sleep_onsets": 0,
+        "recoveries": 0,
+        "deaths": 0,
+        "decisions": 72,
+        "harvest": 10155,
+        "move_cost": 606,
+        "speech_cost": 0,
+        "gather_cost": 1240,
+        "upkeep": 7920,
+        "opening_contacts": 84,
+        "speech_attempts": 0,
+        "contact_slots": 0,
+        "deliveries": 0,
+        "visible": 0,
+        "hidden": 0,
+        "transfers_sent": 1,
+        "transfers_received": 1,
+        "energy_sent": 0,
+        "energy_received": 0,
+        "ground_drops": 0,
+        "ground_energy": 0,
+        "self_visible": 0,
+        "self_hidden": 0,
+        "next_view_return_edges": 0
+      },
+      "seats": {
+        "1": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 3295,
+          "move_cost": 185,
+          "speech_cost": 0,
+          "gather_cost": 360,
+          "upkeep": 2640,
+          "opening_contacts": 20,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 1,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 2115
+        },
+        "2": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 2486,
+          "move_cost": 405,
+          "speech_cost": 0,
+          "gather_cost": 420,
+          "upkeep": 2640,
+          "opening_contacts": 37,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 1,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 2067
+        },
+        "3": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 4374,
+          "move_cost": 16,
+          "speech_cost": 0,
+          "gather_cost": 460,
+          "upkeep": 2640,
+          "opening_contacts": 27,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 2197
+        }
+      },
+      "lowest_awake": 24,
+      "access": [
+        {
+          "day": 7,
+          "seats": {
+            "1": {
+              "best_net": 487,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 434,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 434,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 13,
+          "seats": {
+            "1": {
+              "best_net": 730,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 629,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 426,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 19,
+          "seats": {
+            "1": {
+              "best_net": 441,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 418,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 432,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 25,
+          "seats": {
+            "1": {
+              "best_net": 440,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 418,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 430,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        }
+      ],
+      "edges": {}
+    },
+    "hidden": {
+      "totals": {
+        "awake": 72,
+        "asleep": 0,
+        "sleep_onsets": 0,
+        "recoveries": 0,
+        "deaths": 0,
+        "decisions": 72,
+        "harvest": 10884,
+        "move_cost": 580,
+        "speech_cost": 0,
+        "gather_cost": 1240,
+        "upkeep": 7920,
+        "opening_contacts": 100,
+        "speech_attempts": 0,
+        "contact_slots": 0,
+        "deliveries": 0,
+        "visible": 0,
+        "hidden": 0,
+        "transfers_sent": 0,
+        "transfers_received": 0,
+        "energy_sent": 0,
+        "energy_received": 0,
+        "ground_drops": 0,
+        "ground_energy": 0,
+        "self_visible": 0,
+        "self_hidden": 0,
+        "next_view_return_edges": 0
+      },
+      "seats": {
+        "1": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 4195,
+          "move_cost": 128,
+          "speech_cost": 0,
+          "gather_cost": 320,
+          "upkeep": 2640,
+          "opening_contacts": 26,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 3112
+        },
+        "2": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 2368,
+          "move_cost": 436,
+          "speech_cost": 0,
+          "gather_cost": 460,
+          "upkeep": 2640,
+          "opening_contacts": 42,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 1878
+        },
+        "3": {
+          "awake": 24,
+          "asleep": 0,
+          "sleep_onsets": 0,
+          "recoveries": 0,
+          "deaths": 0,
+          "decisions": 24,
+          "harvest": 4321,
+          "move_cost": 16,
+          "speech_cost": 0,
+          "gather_cost": 460,
+          "upkeep": 2640,
+          "opening_contacts": 32,
+          "speech_attempts": 0,
+          "contact_slots": 0,
+          "deliveries": 0,
+          "visible": 0,
+          "hidden": 0,
+          "transfers_sent": 0,
+          "transfers_received": 0,
+          "energy_sent": 0,
+          "energy_received": 0,
+          "ground_drops": 0,
+          "ground_energy": 0,
+          "self_visible": 0,
+          "self_hidden": 0,
+          "next_view_return_edges": 0,
+          "closing_energy": 2144
+        }
+      },
+      "lowest_awake": 24,
+      "access": [
+        {
+          "day": 7,
+          "seats": {
+            "1": {
+              "best_net": 487,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 434,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 434,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 13,
+          "seats": {
+            "1": {
+              "best_net": 730,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 629,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 426,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 19,
+          "seats": {
+            "1": {
+              "best_net": 730,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 418,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 423,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        },
+        {
+          "day": 25,
+          "seats": {
+            "1": {
+              "best_net": 730,
+              "break_even": false,
+              "profitable": true
+            },
+            "3": {
+              "best_net": 418,
+              "break_even": false,
+              "profitable": true
+            },
+            "2": {
+              "best_net": 420,
+              "break_even": false,
+              "profitable": true
+            }
+          },
+          "distinct_cover": 3,
+          "distinct_profitable": 3
+        }
+      ],
+      "edges": {}
+    },
+    "divergent_days": {
+      "weather_before": [],
+      "weather": [],
+      "order": []
+    },
+    "prefix": {
+      "intact": 72,
+      "hidden": 72,
+      "difference": 0,
+      "ceiling": 72
+    }
+  },
+  "days": [
+    {
+      "day": 1,
+      "arm": "shared",
+      "balances": [
+        2382,
+        2384,
+        2366
+      ],
+      "energy": 0,
+      "gathers": 0,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 2,
+      "arm": "shared",
+      "balances": [
+        2248,
+        2274,
+        2256
+      ],
+      "energy": 0,
+      "gathers": 0,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 3,
+      "arm": "shared",
+      "balances": [
+        2138,
+        2128,
+        2114
+      ],
+      "energy": 0,
+      "gathers": 1,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 4,
+      "arm": "shared",
+      "balances": [
+        2028,
+        3282,
+        988
+      ],
+      "energy": 300,
+      "gathers": 1,
+      "gives": [
+        [
+          "3",
+          "2",
+          "energy",
+          1000
+        ]
+      ],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 1
+    },
+    {
+      "day": 5,
+      "arm": "shared",
+      "balances": [
+        2115,
+        3156,
+        1065
+      ],
+      "energy": 464,
+      "gathers": 2,
+      "gives": [
+        [
+          "2",
+          "3",
+          "metal",
+          288
+        ]
+      ],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 1
+    },
+    {
+      "day": 6,
+      "arm": "shared",
+      "balances": [
+        2005,
+        3046,
+        939
+      ],
+      "energy": 0,
+      "gathers": 0,
+      "gives": [
+        [
+          "3",
+          "2",
+          "metal",
+          288
+        ]
+      ],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 1
+    },
+    {
+      "day": 7,
+      "arm": "hidden",
+      "balances": [
+        1867,
+        3200,
+        829
+      ],
+      "energy": 300,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 7,
+      "arm": "intact",
+      "balances": [
+        1867,
+        3200,
+        829
+      ],
+      "energy": 300,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 8,
+      "arm": "hidden",
+      "balances": [
+        2029,
+        3074,
+        983
+      ],
+      "energy": 600,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 8,
+      "arm": "intact",
+      "balances": [
+        2029,
+        3074,
+        983
+      ],
+      "energy": 600,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 9,
+      "arm": "hidden",
+      "balances": [
+        1919,
+        3228,
+        1153
+      ],
+      "energy": 600,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 9,
+      "arm": "intact",
+      "balances": [
+        1919,
+        3228,
+        1153
+      ],
+      "energy": 600,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 10,
+      "arm": "hidden",
+      "balances": [
+        1809,
+        3082,
+        1323
+      ],
+      "energy": 300,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 10,
+      "arm": "intact",
+      "balances": [
+        1809,
+        3082,
+        1323
+      ],
+      "energy": 300,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 11,
+      "arm": "hidden",
+      "balances": [
+        1966,
+        3236,
+        1493
+      ],
+      "energy": 895,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 11,
+      "arm": "intact",
+      "balances": [
+        1966,
+        3236,
+        1493
+      ],
+      "energy": 895,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 12,
+      "arm": "hidden",
+      "balances": [
+        2128,
+        3090,
+        1663
+      ],
+      "energy": 600,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 12,
+      "arm": "intact",
+      "balances": [
+        2128,
+        3090,
+        1663
+      ],
+      "energy": 600,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 13,
+      "arm": "hidden",
+      "balances": [
+        2018,
+        3210,
+        1820
+      ],
+      "energy": 553,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 13,
+      "arm": "intact",
+      "balances": [
+        2018,
+        3210,
+        1820
+      ],
+      "energy": 553,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 14,
+      "arm": "hidden",
+      "balances": [
+        1908,
+        3064,
+        1938
+      ],
+      "energy": 248,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 14,
+      "arm": "intact",
+      "balances": [
+        1880,
+        3064,
+        1938
+      ],
+      "energy": 248,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 15,
+      "arm": "hidden",
+      "balances": [
+        2070,
+        3148,
+        2022
+      ],
+      "energy": 746,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 15,
+      "arm": "intact",
+      "balances": [
+        2042,
+        3148,
+        2022
+      ],
+      "energy": 746,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 16,
+      "arm": "hidden",
+      "balances": [
+        2232,
+        3000,
+        2110
+      ],
+      "energy": 518,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 16,
+      "arm": "intact",
+      "balances": [
+        1904,
+        3000,
+        2110
+      ],
+      "energy": 218,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 17,
+      "arm": "hidden",
+      "balances": [
+        2394,
+        3072,
+        2183
+      ],
+      "energy": 723,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 17,
+      "arm": "intact",
+      "balances": [
+        2066,
+        3072,
+        2183
+      ],
+      "energy": 723,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 18,
+      "arm": "hidden",
+      "balances": [
+        2556,
+        2924,
+        2257
+      ],
+      "energy": 504,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 18,
+      "arm": "intact",
+      "balances": [
+        1928,
+        2924,
+        2257
+      ],
+      "energy": 204,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 19,
+      "arm": "hidden",
+      "balances": [
+        2718,
+        2964,
+        2330
+      ],
+      "energy": 691,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 19,
+      "arm": "intact",
+      "balances": [
+        2089,
+        2964,
+        2330
+      ],
+      "energy": 691,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 20,
+      "arm": "hidden",
+      "balances": [
+        2880,
+        2816,
+        2375
+      ],
+      "energy": 475,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 20,
+      "arm": "intact",
+      "balances": [
+        1950,
+        2816,
+        2375
+      ],
+      "energy": 175,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 21,
+      "arm": "hidden",
+      "balances": [
+        3042,
+        2819,
+        2408
+      ],
+      "energy": 614,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 21,
+      "arm": "intact",
+      "balances": [
+        2111,
+        2819,
+        2408
+      ],
+      "energy": 614,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 22,
+      "arm": "hidden",
+      "balances": [
+        3204,
+        2671,
+        2418
+      ],
+      "energy": 440,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 22,
+      "arm": "intact",
+      "balances": [
+        1972,
+        2671,
+        2418
+      ],
+      "energy": 140,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 23,
+      "arm": "hidden",
+      "balances": [
+        3094,
+        2652,
+        2409
+      ],
+      "energy": 252,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 23,
+      "arm": "intact",
+      "balances": [
+        2133,
+        2652,
+        2409
+      ],
+      "energy": 552,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 24,
+      "arm": "hidden",
+      "balances": [
+        2984,
+        2502,
+        2392
+      ],
+      "energy": 113,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 24,
+      "arm": "intact",
+      "balances": [
+        1994,
+        2502,
+        2392
+      ],
+      "energy": 113,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 25,
+      "arm": "hidden",
+      "balances": [
+        2874,
+        2450,
+        2368
+      ],
+      "energy": 204,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 25,
+      "arm": "intact",
+      "balances": [
+        2154,
+        2450,
+        2368
+      ],
+      "energy": 504,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 26,
+      "arm": "hidden",
+      "balances": [
+        2736,
+        2300,
+        2330
+      ],
+      "energy": 92,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 26,
+      "arm": "intact",
+      "balances": [
+        2314,
+        2300,
+        2330
+      ],
+      "energy": 392,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 27,
+      "arm": "hidden",
+      "balances": [
+        2898,
+        2236,
+        2259
+      ],
+      "energy": 445,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 27,
+      "arm": "intact",
+      "balances": [
+        2474,
+        2170,
+        2286
+      ],
+      "energy": 386,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 28,
+      "arm": "hidden",
+      "balances": [
+        2788,
+        2086,
+        2217
+      ],
+      "energy": 88,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 28,
+      "arm": "intact",
+      "balances": [
+        2354,
+        2030,
+        2249
+      ],
+      "energy": 93,
+      "gathers": 2,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 29,
+      "arm": "hidden",
+      "balances": [
+        2950,
+        2030,
+        2176
+      ],
+      "energy": 485,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 29,
+      "arm": "intact",
+      "balances": [
+        2234,
+        2189,
+        2219
+      ],
+      "energy": 400,
+      "gathers": 2,
+      "gives": [
+        [
+          "1",
+          "2",
+          "stone",
+          1000
+        ]
+      ],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 1
+    },
+    {
+      "day": 30,
+      "arm": "hidden",
+      "balances": [
+        3112,
+        1878,
+        2144
+      ],
+      "energy": 398,
+      "gathers": 3,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    },
+    {
+      "day": 30,
+      "arm": "intact",
+      "balances": [
+        2115,
+        2067,
+        2197
+      ],
+      "energy": 108,
+      "gathers": 1,
+      "gives": [],
+      "asked": 3,
+      "awake_next": 3,
+      "hidden": 0,
+      "visible": 0,
+      "speech_attempts": 0,
+      "deliveries": 0,
+      "transfers": 0
+    }
+  ]
+}
