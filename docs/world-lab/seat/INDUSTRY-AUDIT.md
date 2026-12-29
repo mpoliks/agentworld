@@ -20,3 +20,22 @@ Both compositions meet the wind proportions. Under the [strength rule](https://g
 Compare each reconstructed strength against the strength recorded on that build. A zero recorded strength rules out a working body at that instant. Positive strength alone cannot establish the proportions. For historical logs lacking surviving composition, mark uncertain milestones explicitly. Keep the original counts alongside any correction. For future histories record the actual post-build composition and powers outside the event stream, indexed by event position. Test a boundary case with rust and another with active wear.
 
 This issue concerns the reporting of first capabilities. It does not establish an error in the scripted energy results, the simulation physics or any particular model outcome.
+
+## 29 December · Two separate model histories at 7f55208
+
+We read the [plain logs](https://github.com/mpoliks/agentworld/tree/7f55208/outputs/native/whole) without executing any recorded programs. The last day record is the following morning. Summing the awake flag and energy in hundredths over living beings gives these checks.
+
+| Attempt | Completed days | Living | Awake | Energy | Programs placed | Build events |
+|---|---:|---:|---:|---:|---:|---:|
+| 1301 | 14 | 50 | 42 | 169.98 | 2 | 10 |
+| 1301b | 25 | 8 | 8 | 19.88 | 2 | 0 |
+
+The second attempt changed the prompt and gathering action together. It met the day 25 stopping rule. Two placements with no builds explain why programs in the log do not imply working machines. The cumulative-material issue above cannot create a build where none occurred.
+
+In 1301b, 101 of 106 give events had beings at both ends. Imre sent Orla 34 salt. Orla returned 12 energy on day 8, 2 on day 17 and 5 on day 23. At the [reported posted rate](https://github.com/mpoliks/agentworld/blob/7f55208/docs/plans/industry.md) of four, even counting all 19 as payment covers only 14% of 136. That calculation assumes a uniform rate. Transfers alone cannot determine what both parties accepted, which transfers were care or what remained legally or socially owed.
+
+## Scripted simulations — no LLM decisions
+
+[The limited-visibility check](https://github.com/mpoliks/agentworld/blob/7f55208/scripts/swarm/native/industry_blind.py) includes development map 1301 alongside the 16 reserved maps. The authors disclose this. The [rounded pooled means](https://github.com/mpoliks/agentworld/blob/7f55208/outputs/native/industry_blind.json) cannot establish either held-out decision independently.
+
+With 50 participants per map, 89% rounded across 850 implies 753–760 awake. Removing a map with at least 36 awake (reported minimum 72%) leaves at most 724/800 or 90.5%. If the removed map were the sole minimum, the remaining worst map could meet 80%. Likewise 83% implies 702–709 awake. Removing a map with at least 28 awake (minimum 56%) leaves at most 681/800 or 85.125%. These upper bounds do not establish a pass. Preserve the reported failures and request the existing per-map counts for a separate, exact check of maps 301–316. No rerun or threshold change is needed if those counts remain available.
