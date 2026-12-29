@@ -89,11 +89,13 @@ def continuation(game, direct, order, weather, random_state, *, fixed=None):
 
 
 class Desk:
-    def __init__(self,mode='ok'):
+    def __init__(self,mode='ok',*,two_days=False):
+        self.two_days=two_days
         self.mode=mode
         self.start(False)
 
     def start(self,inherited):
+        self.previous=None
         self.day=ManualDay(self.mode)
         self.inherited=inherited
         g=Session() if inherited else self.day.game
@@ -110,6 +112,20 @@ class Desk:
             self.day.branch='inherited-four'
             self.day.opening_day=g.w.day
             g.views[self.day.seat]['view']+='\ninvented_mail'
+        self.prepare()
+
+    def advance_selected(self):
+        prior=self.day
+        following=ManualDay(self.mode)
+        following.game=deepcopy(prior.game)
+        following.opening_day=prior.game.w.day
+        following.branch=prior.branch+'-selected'
+        self.previous=prior
+        self.day=following
+        self.prepare()
+
+    def prepare(self):
+        g=self.day.game
         self.location=g.views[g.name]['at']
         self.day.routes=routes(g.views[g.name])
         self.day.proposal=collect(g.views[g.name])
@@ -128,7 +144,11 @@ class Desk:
         options=OPTIONS[self.stage].copy()
         if self.stage=='choose':
             options.update(self.labels)
-            options['switch']='Use Genesis' if self.inherited else 'Inherit four days'
+            if self.previous is None:
+                options['switch']='Use Genesis' if self.inherited else 'Inherit four days'
+        if (self.two_days and self.stage=='settled' and self.previous is None
+                and len(self.day.game.views)==8):
+            options['next']='Continue from this settlement'
         if self.stage=='review' and self.day.choice in self.day.routes:
             for n in range(1,self.day.maximum()+1):
                 if n!=self.day.attempts:
@@ -139,6 +159,9 @@ class Desk:
         if token!=self.token or choice not in self.options():
             raise ValueError('stale form')
         self.token=token_urlsafe(24)
+        if choice=='next':
+            self.advance_selected()
+            return
         if choice=='switch':
             self.start(not self.inherited)
             return
@@ -194,7 +217,16 @@ class Desk:
         f=self.day
         opening='Inheritance' if self.inherited else 'Genesis'
         content=[f'<h2>{opening} · Morning {self.ticket.day}</h2>']
-        if self.inherited:
+        if self.previous is not None:
+            prior=self.previous
+            name=prior.game.name
+            balance=prior.game.w.people[name].has[E]/100
+            feedback=' / '.join(prior.game.frames[-1]['feedback']) or 'Waited.'
+            content.append(f'<h2>Day {prior.opening_day} receipt · {LABELS[prior.controllers[name]]}</h2>'
+                           f'<p>{escape(feedback)} Closing energy {balance:.2f}.</p>'
+                           '<p>Second playable day from the selected settlement. Earlier approval and '
+                           'delegation have expired. Projections did not advance this world.</p>')
+        elif self.inherited:
             content.append('<p>Eight collectors played four days. They passed on positions and supplies. '
                            'They wrote no memories. No transcript goes to the mock. The date and resources '
                            'changed together, so compare controllers within this opening only.</p>')
@@ -222,7 +254,8 @@ class Desk:
                 content.append('<p>Set attempts before approval. Empty gathers can cost energy. '
                                'You cannot see results between attempts.</p>')
         if self.stage in ('review','approved'):
-            content.append('<h2>Exact observation for the local mock</h2><p>invented_mail is a test marker, not a received message.</p><pre>'+
+            marker='<p>invented_mail is a test marker, not a received message.</p>' if self.previous is None else ''
+            content.append('<h2>Exact observation for the local mock</h2>'+marker+'<pre>'+
                            escape(self.ticket.body.decode())+'</pre>')
         messages={'choose':'Choose an invented action for the first seat.',
                   'review':'Nothing sent. Approve only this observation for this day.',
@@ -231,6 +264,8 @@ class Desk:
                   'revoked':'Revoked. No delivery or change to the world.',
                   'stopped':'Stopped. No day committed. No repeat delivery.',
                   'settled':f'Day {self.ticket.day} settled. The balances include overnight costs.'}
+        if self.previous is not None and self.stage=='stopped':
+            messages['stopped']='Second day stopped. First settlement retained. No repeat delivery.'
         content.append('<p role="status">'+messages[self.stage]+'</p>')
         if self.options():
             content.append(f'<form method="post" action="/"><input type="hidden" name="token" value="{self.token}">')
@@ -273,7 +308,7 @@ class Desk:
             content.append(panel(self.history))
         return ('''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One day together · World Lab</title><style>
+<title>A day together · World Lab</title><style>
 body{max-width:780px;margin:4vh auto;padding:0 4%;background:#102535;color:#edf8f7;font:17px/1.5 system-ui}
 small,h2{color:#86e4ce;font-size:15px}h1{font:normal 42px Georgia;margin:.4em 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#193646;font:15px/1.5 monospace}
@@ -282,13 +317,13 @@ button:hover,button:focus-visible{background:#86e4ce;color:#102535}
 table{width:100%;margin:24px 0;border-collapse:collapse;font-size:clamp(12px,3vw,16px);font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
-</style><main><small>WORLD LAB　/　SYNTHETIC REHEARSAL</small><h1>One day together</h1>
+</style><main><small>WORLD LAB　/　SYNTHETIC REHEARSAL</small><h1>A day together</h1>
 <p>One manual or delegated choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
                 ''.join(content)+'</main></html>').encode()
 
 
-def service(port=0,mode='ok'):
-    desk=Desk(mode)
+def service(port=0,mode='ok',*,two_days=False):
+    desk=Desk(mode,two_days=two_days)
     server=HTTPServer(('127.0.0.1',port),Handler)
     server.host=f'127.0.0.1:{server.server_port}'
     server.review=desk
@@ -296,6 +331,6 @@ def service(port=0,mode='ok'):
 
 
 if __name__=='__main__':
-    with service(8774) as server:
+    with service(8774,two_days=True) as server:
         print('http://'+server.host,flush=True)
         server.serve_forever()
