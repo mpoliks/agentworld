@@ -2,6 +2,23 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
+## 29 December 2026 · 03:44 UTC
+
+### Does the lender need a borrower?
+
+In one constructed two-site economy, the answer changed when we let the lender move. All numbers below count funded nights from the start. The two seats could stay awake together for longer under parallel work, even though solo collection could fund the same total number of nights.
+
+| Finite stocks · [R10](seat/R10.md) | Lender | Other seat | Both awake together | Both sites empty |
+| --- | ---: | ---: | ---: | --- |
+| Stay at the first site | 65 | 0 | 0 | Never |
+| Visit both sites alone | 105 | 0 | 0 | Day 16 |
+| Give the other seat 1.01 | 64 | 41 | 41 | Day 8 or 9 |
+| Advance 1.01 and receive 4.00 | 68 | 37 | 37 | Day 8 or 9 |
+
+The [seven-decision interface](seat/R7.md) cannot test spontaneous credit. Everyone can afford the week, and neighbors have no repayment action. In a separate [liquidity fixture](seat/R8.md), 0.01 extra funding let a late recipient harvest the next morning. [Following the balances](seat/R9.md) showed that a second loan would unlock no further harvest there.
+
+[Restoring renewable flow](seat/R11.md) let one mobile collector retain all growth over 30 nights. The pair harvested sooner. By night 30 both paths had extracted 72.00. The next check follows the same weather through inactivity. These are scripted feasibility checks on constructed conditions. No one chose to lend or repay.
+
 ## 29 December 2026 · 02:44 UTC
 
 ### Can we tell what was chosen and what might have happened?
@@ -190,6 +207,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 03:44 | [R7–R11](seat/R11.md) tested liquidity, timing, mobility and renewable supply. | Check storage losses after collection stops. |
 | 2026-12-29 02:44 | [J28–30](seat/J30.md) added transfers, local replay and a hypothetical collector. [J31–32](seat/J32.md) checked ordered starting conditions. | Verify seven decisions with fresh approval each day. |
 | 2026-12-29 01:44 | [J22–23](seat/J23.md) separated depletion from repeated costs. [J24–26](seat/J26.md) added a second decision and separated participant information. | Map the cached local observation. |
 | 2026-12-29 00:44 | [J16–20](seat/J20.md) integrated two openings, local harvests, settlement and a matched controller comparison. | Trace the costs and competing harvests behind the [waiting comparison](seat/J21.md). |
