@@ -71,3 +71,21 @@ If one fails, no model is asked to live there.
 On the 32 practice maps, 97% of loners are now awake (worst map 88%), and crews get more energy on 28 of them.
 
 **Second try**, on the maps 501 to 516, which nobody has looked at. The same three rules. If it fails again, the world goes back to the drawing board and is not tuned further.
+
+**It passed.** On the fresh maps 96% of the loners were awake at the end (worst map 92%), crews had a new machine at work by day 20 on 16 of 16 maps, and got more energy than loners on 14 of 16: 2.46 a day against 2.15 (`outputs/native/anything_check.json`).
+
+## The run
+
+`scripts/swarm/native/anything_run.py --seed 1401`: 50 beings of six models, as in the plain world and in industry, 40 days, then look and go on if it is alive. Not started yet. The whole run was rehearsed with stand-in minds, with a stop in the middle and a judge that falls silent.
+
+What is counted, fixed before it starts:
+
+1. **Do they live?** Awake on days 25 and 40, beside the plain world (42 of 50 awake on day 20, none dead) and industry (19 awake on day 25, 16 dead).
+2. **Do they build?** New machines at work, how many different designs, what the engineer made of them, and which work better than those there were at the beginning.
+3. **What becomes of the industry that was there?** Which of the six machines still work, who owns them, who keeps them up.
+4. **Does anybody work for, with or through somebody else?** Matter or energy given for something in return, machines used by others than their owner and on what terms, things promised for a later day and whether they were kept, and groups that hold a machine together.
+5. **Where are the frictions?** Whether deals about raw matter take more words and fail more often than deals about machines, thinking or promises.
+
+One run is one history. It can show what is possible in such a world and what stands in the way. It cannot show how often something happens.
+
+**It is stopped** on day 15 if fewer than 35 are awake, since then the world is still wrong.

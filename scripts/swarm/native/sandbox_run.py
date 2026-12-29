@@ -20,7 +20,7 @@ from scripts.swarm.native import engineer
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
-from scripts.swarm.native.sandbox import KINDS, MATTER, E, Sandbox
+from scripts.swarm.native.sandbox import KINDS, MATTER, E, No, Sandbox
 
 WAIT = 60  # seconds, before a day is begun again
 SOURCES = ("docs/plans/sandbox.md", "scripts/swarm/native", "scripts/swarm/firms")
@@ -89,9 +89,14 @@ class Minds:
             return ""
 
     def engineer(self, text, shares):
-        """Three answers, and the middle one for each job."""
-        with ThreadPoolExecutor(3) as pool:
-            return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}"), range(3))))
+        """Three answers, and the middle one for each job. When one never comes, nobody can tell yet, and it is asked again in the night."""
+        try:
+            with ThreadPoolExecutor(3) as pool:
+                return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}"), range(3))))
+        except RuntimeError as e:
+            if "no reply after" not in str(e):
+                raise
+            raise No("nobody can tell yet what it does") from e
 
     def judge(self, name, text, parts):
         user = json.dumps({"name": name, "description": text, "parts for one unit": parts})

@@ -1,0 +1,37 @@
+"""Let models live in the world with the machines made of anything. This spends money.
+
+python -m scripts.swarm.native.anything_run --seed 1401 --days 40 --cap 3 --spend-approved
+
+--cap is the most this run may spend, in dollars. Given again, the same command goes on where it stopped; with more --days it goes on longer.
+The plan, and what is counted: docs/plans/anything.md
+"""
+
+import argparse
+import subprocess
+
+from scripts.swarm.native import handover, problems, sandbox_run
+from scripts.swarm.native.anything import Anything
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--days", type=int, required=True)
+    parser.add_argument("--cap", type=float, required=True)
+    parser.add_argument("--again", default="", help="a letter for another run of the same seed, kept apart from the first")
+    parser.add_argument("--spend-approved", action="store_true")
+    a = parser.parse_args()
+    if not a.spend_approved:
+        raise SystemExit("This spends money: add --spend-approved")
+    if problems.run("print(1 + 1)") != ("2\n", ""):
+        raise SystemExit("Programs do not run here. With Docker: scripts/in_docker.sh")
+    if subprocess.check_output(["git", "status", "--porcelain", "--", "docs/plans/anything.md", *sandbox_run.SOURCES], cwd=sandbox_run.ROOT, text=True):
+        raise SystemExit("Commit the plan and the code first")
+    name = f"anything-{a.seed}{a.again}"
+    deal = handover.seats(a.seed, False)
+    sandbox_run.play(name, days=a.days, people=handover.PEOPLE, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=Anything)
+    handover.ended(name, a.days + 1)
+
+
+if __name__ == "__main__":
+    main()

@@ -7,6 +7,8 @@ import pytest
 
 from scripts.swarm.native import anything as A
 from scripts.swarm.native import engineer as G
+from scripts.swarm.native import handover, sandbox_run
+from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.sandbox import BODY, E, No, dist
 from scripts.swarm.native.sandbox_run import HOW, say
 
@@ -168,3 +170,56 @@ def test_what_a_being_is_told():
     assert "You get 2 looks a day" in how and '"new" for a new machine' in how
     assert "think" in json.dumps(say(w))
     assert w.looks(w.awake()[0]) == 2
+
+
+class Builder:
+    """Stands in for every model: as a being it digs and builds, as the engineer it says what a windmill is good for, and sometimes says nothing."""
+
+    silent, rated = 0, []
+
+    def __init__(self, *a, **k):
+        pass
+
+    def __call__(self, payload):
+        if payload["seed"].startswith("engineer"):
+            if Builder.silent:
+                Builder.silent -= 1
+                raise RuntimeError("deepseek41: no reply after 3 tries: ['HTTP 429']")
+            Builder.rated.append(payload["messages"][1]["content"])
+            return {"content": json.dumps({"does": [{"job": "wind", "good": 6}], "why": "It turns."}), "tokens": 50, "cost": 0}
+        act = lambda do, to="", what="", units=0, text="": {"do": do, "to": to, "what": what, "units": units, "text": text}
+        acts = [act("gather", units=2), act("build", "new", "clay, stone, coal, ore, sand, copper, fibre", 0, "a wind wheel")]
+        return {"content": json.dumps({"think": "I build.", "acts": acts, "more": False}), "tokens": 200, "cost": 0}
+
+
+def test_a_run_can_stop_and_go_on(tmp_path, monkeypatch):
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Builder)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    monkeypatch.setattr(sandbox_run, "WAIT", 0)
+    more = {"people": 50, "seed": 1401, "panel": handover.PANEL, "judge": handover.JUDGE, "cap": 1, "deal": handover.seats(1401, False), "whole": 1, "world": A.Anything}
+    ended = {}
+    for way, stops in (("in one go", (3,)), ("in two", (1, 3))):
+        monkeypatch.setattr(hr, "OUT", tmp_path / way)
+        for days in stops:
+            sandbox_run.play("anything", days=days, **more)
+        w = pickle.loads((tmp_path / way / "sandbox-anything" / "days" / "4.pkl").read_bytes())
+        assert w.engineer is None and w.judge is None
+        w.audit()
+        ended[way] = {n: (p.at, p.has, p.memory) for n, p in w.people.items()}, [(z.about, z.body, z.does) for z in w.programs.values()]
+    assert ended["in one go"] == ended["in two"]
+    new = [z for z in w.programs.values() if z.n > 6]
+    assert len(new) >= 14 and all(z.does == {"wind": 0.6} for z in new) and Builder.rated
+
+
+def test_a_silent_engineer_does_not_stop_the_world(tmp_path, monkeypatch):
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Builder)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    minds = sandbox_run.Minds(handover.PANEL, handover.JUDGE, tmp_path, 1, 1)
+    monkeypatch.setattr(Builder, "silent", 1)
+    w, p = world()
+    w.engineer = minds.engineer
+    assert "Nobody can tell yet" in build(w, p, "a wind wheel", "24 stone")
+    w.end_day()
+    assert w.programs[1].does == {"wind": 0.6}
