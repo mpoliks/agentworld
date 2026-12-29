@@ -1,6 +1,7 @@
 """J26. Local scripted neighbors only. No operator endpoint."""
 from copy import deepcopy
 from html import escape
+from local_map import render_map, STYLE
 from integrated import Desk, PAGE, Plan, Session, service
 
 
@@ -45,11 +46,12 @@ class Participant(Desk):
         d=self.day
         frame=d.game.frames[-1]
         opening='Inherited' if self.inherited else 'Genesis'
-        out=[PAGE,'<p>Local participant rehearsal · Seven scripted neighbors · No language model</p>',
+        out=[PAGE.replace("</style>",STYLE+"</style>"),'<p>Local participant rehearsal · Seven scripted neighbors · No language model</p>',
              f'<h2>{opening} · Morning {frame["day"]} · {escape(frame["name"])}</h2>']
         if self.stage=='settled' or self.previous:
             out.append('<p>Last action report · '+escape(' / '.join(frame['feedback']) or 'Waited.')+'</p>')
-        out.append('<pre>'+escape(frame['view'])+'</pre>')
+        out.append(render_map(frame,self.options()))
+        out.append('<details open><summary>Local observation</summary><pre>'+escape(frame['view'])+'</pre></details>')
         if self.stage in ('review','approved'):
             label='Local collector' if d.choice=='delegate' else 'Manual choice'
             out.append(f'<h2>{label} · Day {self.ticket} only</h2><ol>')
@@ -66,7 +68,7 @@ class Participant(Desk):
         elif self.stage in ('declined','revoked','stopped'):
             out.append('<p>No action committed this turn.</p>')
         if self.options():
-            out.append(f'<form method="post" action="/"><input type="hidden" name="token" value="{self.token}">')
+            out.append(f'<form id="orders" method="post" action="/"><input type="hidden" name="token" value="{self.token}">')
             for key,label in self.options().items():
                 out.append(f'<button name="choice" value="{escape(key)}">{escape(label)}</button>')
             out.append('</form>')

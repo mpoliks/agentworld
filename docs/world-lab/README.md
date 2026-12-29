@@ -17,7 +17,7 @@ Both start fresh or after four scripted days. Only the selected settlement carri
 
 At (4,0) on the inherited morning, another collector took 2.67 of the visible 2.79 energy first. The remaining 0.12 cost 0.20 to gather. Two more empty attempts cost another 0.40. [Replay the order](seat/J22.md) or [shorten the plan](seat/J23.md). One attempt still left the seat 0.08 below waiting. On the fresh morning, shortening the plan instead sacrificed 1.50.
 
-These are alternative instructions on one synthetic map. No person or model chose them. Browser layout remains unchecked. Next we will show local positions and stocks alongside the original observation.
+These are alternative instructions on one synthetic map. No person or model chose them. Browser layout remains unchecked. The [local map](seat/J27.md) now shows positions and surface stocks alongside the original observation.
 
 ## 29 December 2026 · 00:44 UTC
 

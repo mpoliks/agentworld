@@ -23,6 +23,10 @@ def play(s,inherited):
         page=request()
         if inherited:
             page=request(page,'switch')
+        assert 'form="orders" type="submit" name="choice" value="site-4-0"' in page
+        page=request(page,'site-4-0')
+        assert 'form="orders"' not in page
+        page=request(page,'change')
         d=s.review
         d.day.game.views[list(d.day.game.views)[1]]['view']='SENTINEL'
         d.initial='SENTINEL'
