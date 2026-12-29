@@ -89,9 +89,9 @@ class Minds:
 
 def one_day(w, minds, pool, whole=False):
     """whole: if an answer never came, stop here and say so, instead of taking it for a being that does nothing."""
-    rules = w.rules() + HOW
+    rules = w.rules() + w.how(HOW)
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.awake()}
-    for look in range(1, STEPS + 1):
+    for look in range(1, w.most_looks + 1):
         def ask(n, look=look):
             try:
                 return minds.ask[minds.of(w, n)]({"json_schema": SAY, "seed": f"{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
@@ -119,14 +119,16 @@ def one_day(w, minds, pool, whole=False):
             w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
             w.spend(p, min(p.has[E], round(THINK / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
             came = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)]
-            if not more or look == STEPS or p.gone:
+            if not more or look >= w.looks(p) or p.gone:
                 talk.pop(n)
+                if w.recalls and came:
+                    p.news.append("What came of your last acts: " + "; ".join(came))
                 continue
             news, p.news = p.news[-8:], []
             mail, p.mail = p.mail[-8:], []
             talk[n] += [{"role": "assistant", "content": reply["content"]},
                         {"role": "user", "content": "WHAT CAME OF IT\n" + ("\n".join(came) or "You did nothing.") + ("\n\nMEANWHILE\n" + "\n".join(f"- {t}" for t in news + mail) if news + mail else "")
-                         + f"\n\nYou hold {p.has[E] / 100:.2f} energy" + "".join(f", {k / 100:.2f} {t}" for t, k in p.has.items() if k and t != E) + f", and have {p.works} pieces of work left. Look {look + 1} of {STEPS} today."}]  # fmt: skip
+                         + f"\n\nYou hold {p.has[E] / 100:.2f} energy" + "".join(f", {k / 100:.2f} {t}" for t, k in p.has.items() if k and t != E) + f", and have {p.works} pieces of work left. Look {look + 1} of {w.looks(p)} today."}]  # fmt: skip
         if not talk:
             break
     w.end_day()

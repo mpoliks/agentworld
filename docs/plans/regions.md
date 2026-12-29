@@ -45,3 +45,13 @@ If 1 or 4 fails, no model plays in it and the world is changed again.
 4. **Nobody is forced: passed.** Awake on 87% of all days when living alone.
 
 **Two faults in the check, found by Roberto Alonso Trillo** in [an audit of the code](https://github.com/mpoliks/agentworld/blob/bac3e10/docs/world-lab/seat/REGIONS-AUDIT.md) and not mended yet. The maps with and without regions also differ in how much lies at their sites, so point 3 is no clean comparison. And a carrier can pay a digger who sleeps and get nothing for it, which is a hidden gift and may flatter trading in points 1 and 2. The check has to be run again without them before a model plays here.
+
+## Second check, fixed before it runs
+
+Both faults are mended, and maps 117 to 132 have not been looked at by anybody. What differs:
+
+- What lies at the sites is drawn apart from where it lies, so a world with regions and one without hold exactly the same.
+- Digger and carrier must both be awake and able, or nothing changes hands. Every deal is read from what both hold; one-sided ones are counted and must be none.
+- A third world, as Roberto Alonso Trillo proposed: with regions, but hands that are always the same. It shows how much of the gain is practice.
+
+The four rules above stay as they are, on the new maps. Rules 1 and 4 decide whether models may play. The numbers go to `outputs/native/regions_check_2.json`.

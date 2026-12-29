@@ -41,6 +41,8 @@ class Machine(Program):
 
 
 class Regions(Sandbox):
+    raws, critical, machine = MATTER, (KEEPS, FRAME), Machine
+
     def __init__(self, seed, people=50, size=None, pull=0.7, flow=3, matter=0.5, vein=8, salt=SALT, raw=RAW, stride=STRIDE, **more):
         super().__init__(seed, people=people, size=size or max(12, round(math.sqrt(people * 16))), **more)
         self.vein = vein
@@ -48,31 +50,29 @@ class Regions(Sandbox):
         self.sites, self.centres = self.lay(people, matter)
 
     def lay(self, people, matter):
-        rng = random.Random(f"{self.seed}:ground")
-        tiles = [(x, y) for x in range(self.size) for y in range(self.size)]
-        inside = [t for t in tiles if all(2 <= v < self.size - 2 for v in t)]
-        sets = [rng.sample(inside, 3) for _ in range(200)]  # the three regions lie as far apart as chance allows
-        centres = dict(zip((E, KEEPS, FRAME), max(sets, key=lambda c: min(dist(c[0], c[1]), dist(c[1], c[2]), dist(c[0], c[2]))), strict=True))
-        rng.shuffle(tiles)
-        sites = {}
-
-        def spot(kind):
-            """A random place, or with the chance `pull` one of the free places around the centre of its kind."""
-            at = tiles.pop()
-            if rng.random() < self.pull and kind in centres:
-                near = min(tiles, key=lambda t: (dist(t, centres[kind]) + rng.random() * self.size / 6, t))
-                tiles.remove(near)
-                tiles.insert(rng.randrange(len(tiles)), at)
-                at = near
-            return at
-
+        """What lies at a site and where it lies are drawn apart, so that worlds with and without regions hold the same."""
+        rng, where = random.Random(f"{self.seed}:ground"), random.Random(f"{self.seed}:where")
+        what = []
         for i in range(max(4, round(people * 0.9))):  # energy lies everywhere; that which goes deep has its region
-            deep = i % 2
-            sites[spot(E if deep else None)] = {"what": E, "left": rng.randint(1500, 4500), "flow": round(rng.randint(90, 330) * self.flow), "most": 5000, "deep": rng.randint(8000, 30000) if deep else 0}
+            what.append({"what": E, "left": rng.randint(1500, 4500), "flow": round(rng.randint(90, 330) * self.flow), "most": 5000, "deep": rng.randint(8000, 30000) if i % 2 else 0})
         for i in range(max(5, round(people * matter))):
-            kind = MATTER[i % len(MATTER)]
-            v = self.vein if kind in centres else 1
-            sites[spot(kind)] = {"what": kind, "left": round(rng.randint(2000, 5000) * v), "flow": round(150 * v), "most": round(6000 * v)}
+            kind = self.raws[i % len(self.raws)]
+            v = self.vein if kind in self.critical else 1
+            what.append({"what": kind, "left": round(rng.randint(2000, 5000) * v), "flow": round(150 * v), "most": round(6000 * v)})
+        tiles = [(x, y) for x in range(self.size) for y in range(self.size)]
+        inside, kinds = [t for t in tiles if all(2 <= v < self.size - 2 for v in t)], (E, *self.critical)
+        sets = [where.sample(inside, len(kinds)) for _ in range(300)]  # the regions lie as far apart as chance allows
+        centres = dict(zip(kinds, max(sets, key=lambda c: min(dist(a, z) for i, a in enumerate(c) for z in c[:i])), strict=True))
+        where.shuffle(tiles)
+        sites = {}
+        for s in what:
+            at, luck = tiles.pop(), where.random()
+            if luck < self.pull and s["what"] in centres and s.get("deep", 1):
+                near = min(tiles, key=lambda t: (dist(t, centres[s["what"]]) + where.random() * self.size / 6, t))
+                tiles.remove(near)
+                tiles.insert(where.randrange(len(tiles)), at)
+                at = near
+            sites[at] = s
         return sites, centres
 
     # ------------------------------------------------------------------ hands
@@ -81,6 +81,10 @@ class Regions(Sandbox):
         if p.kind != "being":
             return 1
         return self.raw + (1 - self.raw) * min(1, getattr(p, "habit", {}).get(what, 0) / USED_TO)
+
+    def reaches(self, p, s):
+        """From which store these hands take, and what part of the most they get."""
+        return ("deep" if p.kind == "program" and s.get("deep") else "left"), self.hands(p, s["what"])
 
     def do_gather(self, p, x):
         s = self.sites.get(p.at)
@@ -92,8 +96,8 @@ class Regions(Sandbox):
         self.spend(p, GATHER, "gathering")
         what = s["what"]
         amount, d = self.help(p, "gather energy" if what == E else "gather matter")
-        store = "deep" if p.kind == "program" and s.get("deep") else "left"
-        n = min(s[store], round(FULL * (0.25 + 0.75 * min(1, s[store] / 3000)) * (100 + amount) / 100 * self.hands(p, what)))
+        store, part = self.reaches(p, s)
+        n = min(s[store], round(FULL * (0.25 + 0.75 * min(1, s[store] / 3000)) * (100 + amount) / 100 * part))
         self.wear(p, d)
         s[store] -= n
         got, lost = n, ""
@@ -123,7 +127,7 @@ class Regions(Sandbox):
 
     def do_place(self, p, x):
         said = super().do_place(p, x)
-        self.programs[len(self.programs)].__class__ = Machine
+        self.programs[len(self.programs)].__class__ = self.machine
         return said
 
     def do_copy(self, p, x):
@@ -138,14 +142,20 @@ class Regions(Sandbox):
                 p.habit[what] = n * (1 - FORGET)
 
     # ------------------------------------------------------------------ what a being is told: the facts, and nothing of where things lie
+    def facts(self):
+        """What is said otherwise than in the sandbox: (its words, ours)."""
+        salt = f"- Energy leaks away as it is gathered: only one part in {LEAK} stays with you. With {KEEPS} at hand all of it stays; each piece of gathering then uses up {coin(self.salt)} {KEEPS}."
+        day = f"- You have {WORKS} pieces of work a day. Gathering and making take one each, and so does every {self.stride} tiles of way; {FAR} tiles a day are the most."
+        skill = f"Whoever gathers one kind of thing often gets better at it, up to {round(1 / self.raw)} times what unused hands get, and forgets it bit by bit."
+        return [
+            ("- Each morning you use", f"{salt}\n- Each morning you use"),
+            ("and are never used up but by wear.", f"and are used up only by wear, and {KEEPS} by keeping energy.\n{day} {skill}"),
+            ("no more than half of it of one kind,", f"no more than half of it of one kind and at least {coin(METAL)} of it {FRAME},"),
+        ]
+
     def rules(self):
         text = super().rules()
-        for old, new in (
-            ("- Each morning you use", f"- Energy leaks away as it is gathered: only one part in {LEAK} stays with you. With {KEEPS} at hand all of it stays; each piece of gathering then uses up {coin(self.salt)} {KEEPS}.\n- Each morning you use"),
-            ("and are never used up but by wear.", (f"and are used up only by wear, and {KEEPS} by keeping energy.\n- You have {WORKS} pieces of work a day. Gathering and making take one each, and so does every {self.stride} tiles of way; {FAR} tiles a day are the most. "
-             f"Whoever gathers one kind of thing often gets better at it, up to {round(1 / self.raw)} times what unused hands get, and forgets it bit by bit.")),
-            ("no more than half of it of one kind,", f"no more than half of it of one kind and at least {coin(METAL)} of it {FRAME},"),
-        ):  # fmt: skip
+        for old, new in self.facts():
             assert text.count(old) == 1, old
             text = text.replace(old, new)
         return text

@@ -1,6 +1,6 @@
 """Can trade pay on uneven ground? Scripted beings only, no models, no cost.
 
-python -m scripts.swarm.native.regions_check    # about a minute; writes outputs/native/regions_check.json
+python -m scripts.swarm.native.regions_check    # about a minute; writes outputs/native/regions_check_2.json
 
 alone    each fetches its own salt, or does without, and goes where it finds the best ground. For every map the best of eight ways, chosen in hindsight
 trading  a quarter only dig salt, 15 in 100 only carry, the rest only gather energy; salt costs 0.50 energy at the pit and 0.90 at the door
@@ -54,12 +54,13 @@ def dig(w, p, what, goal, days=4, tie=0):
 
 
 def swap(w, a, b, what, n, price):
-    """a gives n of what, b pays in energy."""
-    pay = round(n * price)
-    if n >= 10 and b.has[E] >= pay + 150 and a.has[what] >= n and dist(a.at, b.at) <= 2:
+    """a gives n of what, b pays in energy. Both are awake and can do it, or neither does; what changed hands is read from what they hold."""
+    pay = max(1, round(n * price))
+    if n >= 10 and a.awake and b.awake and b.has[E] >= pay + 150 and a.has[what] >= n and dist(a.at, b.at) <= 2:
+        before = b.has[what], a.has[E]
         w.act(a.name, {"do": "give", "to": b.name, "what": what, "units": n / 100})
-        w.act(b.name, {"do": "give", "to": a.name, "what": E, "units": max(0.01, pay / 100)})
-        return True
+        w.act(b.name, {"do": "give", "to": a.name, "what": E, "units": pay / 100})
+        w.swaps["whole" if b.has[what] > before[0] and a.has[E] > before[1] else "one-sided"] += 1
 
 
 def alone(w, m, plan):
@@ -87,7 +88,7 @@ def trading(w, m, plan):
     for p in up:
         if roles[p.name] != "carry":
             dig(w, p, roles[p.name] if roles[p.name] != "salt" or p.has[E] > 200 else E, m["goal"])
-    full = [q for q in w.living() if roles[q.name] == "salt"]
+    full = [q for q in up if roles[q.name] == "salt"]
     want = [q for q in up if roles[q.name] == E]
     told = {}
     for p in sorted((p for p in up if roles[p.name] == "carry"), key=lambda p: p.name):
@@ -113,7 +114,7 @@ def trading(w, m, plan):
 def one(job):
     how, plan, seed, more = job
     w, m = R.Regions(seed, **more), {"mode": {}, "goal": {}, "role": {}, "out": {}}
-    held = []
+    held, w.swaps = [], Counter()
     while w.day <= DAYS:
         for p in w.awake():
             if p.has[E] > THINK:
@@ -125,11 +126,12 @@ def one(job):
     by = {r: round(mean([w.people[k].has[E] / 100 * (not w.people[k].gone) for k in w.people if m["role"].get(k) == r] or [0]), 1) for r in ("salt", "carry", E)} if how == "trading" else {}
     leak = sum(e["lost"] for e in w.log if e["kind"] == "gather") / max(1, sum(e["got"] + e["lost"] for e in w.log if e["kind"] == "gather" and e["what"] == E))
     got = sum(e["got"] for e in w.log if e["kind"] == "gather" and e["what"] == E) / 100
-    return {"how": how, "plan": plan, "seed": seed, "awake": sum(a for a, _ in held) / DAYS / n, "last": held[-1][0] / n, "held": held[-1][1] / n, "gathered": got / n / DAYS, "leak": leak, "by": by}
+    return {"how": how, "plan": plan, "seed": seed, "awake": sum(a for a, _ in held) / DAYS / n, "last": held[-1][0] / n, "held": held[-1][1] / n, "gathered": got / n / DAYS, "leak": leak, "by": by, "one-sided": w.swaps["one-sided"], "swaps": w.swaps["whole"]}
 
 
 PLAN = (0.25, 0.15, 0.5, 0.9, 12)  # shares who dig and who carry; the two prices; salt held at most
-MAPS = range(101, 117)
+MAPS = range(117, 133)  # 101 to 116 were used by the first check, at b6b8518
+WORLDS = {"regions": {"pull": 0.7}, "no regions": {"pull": 0}, "regions, hands always the same": {"pull": 0.7, "raw": 1}}
 
 
 def flip(x, rounds=20000):
@@ -139,28 +141,30 @@ def flip(x, rounds=20000):
 
 
 def check(maps=MAPS):
-    jobs = [(h, p, s, {"pull": pull}) for pull in (0.7, 0) for s in maps for h, p in [*(("alone", p) for p in ALONE), ("trading", PLAN)]]
+    jobs = [(h, p, s, more) for more in WORLDS.values() for s in maps for h, p in [*(("alone", p) for p in ALONE), ("trading", PLAN)]]
     with ProcessPoolExecutor(4) as pool:
         got = list(pool.map(one, jobs, chunksize=4))
     out, gain = {}, {}
-    for pull in (0.7, 0):
-        mine = [r for j, r in zip(jobs, got, strict=True) if j[3]["pull"] == pull]
+    for name, more in WORLDS.items():
+        mine = [r for j, r in zip(jobs, got, strict=True) if j[3] == more]
         solo = [max((r for r in mine if r["seed"] == s and r["how"] == "alone"), key=lambda r: r["gathered"]) for s in maps]
         deal = [r for r in mine if r["how"] == "trading"]
-        gain[pull] = [d["gathered"] - a["gathered"] for d, a in zip(deal, solo, strict=True)]
-        out[f"pull {pull}"] = {
+        gain[name] = [d["gathered"] - a["gathered"] for d, a in zip(deal, solo, strict=True)]
+        out[name] = {
             **{n: {k: round(mean(r[k] for r in v), 2) for k in ("gathered", "awake", "last", "held")} for n, v in (("alone", solo), ("trading", deal))},
             "held by role": {k: round(mean(r["by"][k] for r in deal), 1) for k in deal[0]["by"]},
-            "trading better on": sum(g > 0 for g in gain[pull]),
+            "trading better on": sum(g > 0 for g in gain[name]),
             "maps": len(solo),
-            "p": flip(gain[pull]),
+            "p": flip(gain[name]),
+            "swaps": sum(r["swaps"] for r in deal),
+            "one-sided": sum(r["one-sided"] for r in deal),
         }
-    more = [a - b for a, b in zip(gain[0.7], gain[0], strict=True)]
+    more = [a - b for a, b in zip(gain["regions"], gain["no regions"], strict=True)]
     out["gain with regions minus gain without"] = {"mean": round(mean(more), 2), "larger on": sum(m > 0 for m in more), "p": flip(more)}
     return out
 
 
 if __name__ == "__main__":
     out = check()
-    Path(__file__).resolve().parents[3].joinpath("outputs/native/regions_check.json").write_text(json.dumps(out, indent=1) + "\n")
+    Path(__file__).resolve().parents[3].joinpath("outputs/native/regions_check_2.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

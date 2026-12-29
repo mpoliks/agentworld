@@ -80,6 +80,9 @@ class Ground:
 
 
 class Sandbox:
+    matter, with_hands = MATTER, HANDS  # other worlds may have more
+    recalls, most_looks = False, 3  # is what came of the last acts told the next morning; looks a day
+
     def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):
         self.seed, self.rng, self.day, self.log, self.judge, self.mind = seed, random.Random(seed), 1, [], judge, mind
         self.size = size or max(8, round(math.sqrt(people * 8)))
@@ -127,7 +130,7 @@ class Sandbox:
             held.update(h.has)
             held.update(getattr(h, "body", {}))
         assert held[E] + self.used[E] == self.made[E]
-        for m in MATTER:  # what is in made things still counts
+        for m in self.matter:  # what is in made things still counts
             inside = sum(n * self.designs[d]["parts"].get(m, 0) for d, n in held.items() if d in self.designs)
             lost = sum(n * self.designs[d]["parts"].get(m, 0) for d, n in self.used.items() if d in self.designs)
             assert (held[m] + self.used[m]) * 1000 + inside + lost == self.made[m] * 1000, m
@@ -156,7 +159,7 @@ class Sandbox:
     # ------------------------------------------------------------------ finding things
     def key(self, what):
         t = " ".join(str(what).lower().split())
-        if t == E or t in MATTER or t in self.designs:
+        if t == E or t in self.matter or t in self.designs:
             return t
         raise No(f'there is no such thing as "{t[:40]}"')
 
@@ -355,7 +358,7 @@ class Sandbox:
             for bit in str(x["to"]).lower().replace(" and ", ",").split(","):
                 k, _, what = bit.strip().partition(" ")
                 parts[self.key(what)] += units(k, 2000)
-            if E in parts or not parts or not name or not text or name in MATTER or name in (E, "ground") or name.startswith("program") or name.replace(".", "").isdigit():
+            if E in parts or not parts or not name or not text or name in self.matter or name in (E, "ground") or name.startswith("program") or name.replace(".", "").isdigit():
                 raise No("a new thing needs a name of its own, a description, and parts such as \"2 stone, 1 fibre\"; energy cannot be a part")
         per = old["from"] if old else dict(parts)
         need = {t: math.ceil(k * n / 100) for t, k in per.items()}
@@ -448,8 +451,8 @@ class Sandbox:
 
     def do_build(self, p, x):
         z, what, n = self.machine(p, x["to"]), self.key(x["what"]), units(x["units"])
-        if what not in MATTER:
-            raise No("a body is built of " + ", ".join(MATTER))
+        if what not in self.matter:
+            raise No("a body is built of " + ", ".join(self.matter))
         if p.has[what] < n:
             raise No(f"there is only {coin(p.has[what])} {what}")
         p.has[what] -= n
@@ -621,9 +624,9 @@ class Sandbox:
         """The same acts as a being's, at the same cost; what takes hands takes a body."""
         do = str(x.get("do", "")) if isinstance(x, dict) else ""
         try:
-            if do not in HANDS + ALONE:
+            if do not in self.with_hands + ALONE:
                 raise No(f'a program cannot "{do[:20]}"')
-            if do in HANDS and not z.strength():
+            if do in self.with_hands and not z.strength():
                 raise No(f"it takes a body to {do}")
             full = {"to": "", "what": "", "units": 0, "text": "", **x}
             before = z.works
@@ -749,6 +752,14 @@ class Sandbox:
         self.morning()
 
     # ------------------------------------------------------------------ what a being is told
+    def looks(self, p):
+        """How often p can look at the world today."""
+        return self.most_looks
+
+    def how(self, text):
+        """The runner's words on how a day goes, as they hold in this world."""
+        return text
+
     def rules(self):
         return f"""You are alive. Nobody runs this world, nobody will tell you what it is for, and there is no end at which anything is counted.
 
@@ -760,7 +771,7 @@ ENERGY
 - Asleep, you lose a fifth of your memory each day, and after {round(1 / FADE)} days you are gone, and what you held lies on the ground. Anybody can give you energy while you sleep; if it is enough, you wake the next morning.
 
 MATTER AND MADE THINGS
-- There are {", ".join(MATTER)}. They come from places too, and are never used up but by wear.
+- There are {", ".join(self.matter)}. They come from places too, and are never used up but by wear.
 - You can make a new thing: say what it is and what it is made of. What it does follows from what it is and what it is made of, as it would in the real world. A thing can help whoever holds a whole unit of it with one of: {", ".join(KINDS[:-1])}. A thing that helps to {KINDS[-1]} makes a place grow back faster while a whole unit of it lies on the ground there. It helps more the more fitting it is and the more matter is in it, and a thing made of
   other things can help more than they did. Things wear a little with use. Once something has been made, anybody who knows its name can make it.
 
