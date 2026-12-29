@@ -70,3 +70,9 @@ A logical decision and its cached answer can have different scopes. The [binding
 The first isolation fixture accidentally changed the request for a previously assigned decision. The guard blocked it. The corrected fixture uses a separate actor for the distinct request and retains explicit negative tests for reassignment. All twelve offline guard and endpoint tests passed.
 
 This check uses identical bytes. The upstream cache sorts JSON keys. A future adapter must bind the actual transmitted bytes and the upstream canonical cache identity separately, checking any discrepancy before dispatch. The prototype does not yet enforce that every caller uses the binding layer. No provider traffic or new upstream feedback.
+
+## 13:10 UTC · Same question, different byte order
+
+The offline JSON reservation path groups requests by sorted JSON within their cache scope and checks original bytes independently. Two machines asking the same question with reordered fields reached the same reservation. A mismatch stopped the second attempt, both after a simulated timeout and after completion. Malformed input, duplicate fields and nonfinite numbers were rejected before the synthetic callback. The check is intentionally conservative about byte changes. It assumes the existing branch and model scope and does not import historical caches.
+
+All 15 checks passed with `python3 -B -m unittest test_dispatch_guard test_whole_endpoint`. No provider code, live histories or model calls. The guard remains outside the upstream runner. The 13:10 UTC session check found no new upstream feedback.

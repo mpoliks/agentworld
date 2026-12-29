@@ -112,3 +112,24 @@ def bind(path, slot, model, request):
         if db.execute("SELECT entry FROM bindings WHERE decision=?", (key,)).fetchone() != (target,):
             raise Blocked("changed binding")
     return entry
+
+
+def reserve_json(path, slot, wire):
+    """Offline JSON path. Reserve the canonical cache slot against exact bytes."""
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(pairs) != len(obj):
+            raise Blocked("duplicate field")
+        return obj
+
+    digest(wire)
+    try:
+        body = json.loads(wire.decode("utf-8"), object_pairs_hook=unique)
+        if not isinstance(body, dict) or not isinstance(body.get("model"), str):
+            raise Blocked("missing model")
+        canonical = json.dumps(body, sort_keys=True, allow_nan=False).encode()
+    except (ValueError, RecursionError) as exc:
+        raise Blocked("invalid request") from exc
+    entry = bind(path, slot, body["model"], canonical)
+    reserve(path, entry, wire)
+    return entry

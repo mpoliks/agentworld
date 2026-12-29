@@ -155,3 +155,51 @@ class Aliases(unittest.TestCase):
         for change in (dict(model="other"), dict(body=b"other")):
             with self.assertRaises(Blocked):
                 self.entry("a", **change)
+
+
+class WireTests(unittest.TestCase):
+    def setUp(self):
+        from dispatch_guard import decision
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "wire.sqlite"
+        initialize(self.path)
+        self.first = decision(1201, "both", "machine A", 41, 0, "machine")
+        self.second = decision(1201, "both", "machine B", 41, 0, "machine")
+        self.wire = b'{"model":"fixture","args":{"x":1,"y":2}}'
+        self.reordered = b'{"args":{"y":2,"x":1},"model":"fixture"}'
+        self.calls = []
+
+    def synthetic(self, slot, wire, lost=False):
+        from dispatch_guard import reserve_json
+        entry = reserve_json(self.path, slot, wire)
+        self.calls.append(wire)
+        if lost:
+            raise TimeoutError
+        complete(self.path, entry, wire, b"synthetic receipt")
+        return entry
+
+    def test_wire_alias(self):
+        entry = self.synthetic(self.first, self.wire)
+        for other in (self.first, self.second):
+            with self.assertRaisesRegex(Blocked, "changed request"):
+                self.synthetic(other, self.reordered)
+        with self.assertRaisesRegex(Blocked, "completed slot"):
+            self.synthetic(self.second, self.wire)
+        verify(self.path, entry, self.wire, b"synthetic receipt")
+        self.assertEqual(self.calls, [self.wire])
+
+    def test_wire_timeout(self):
+        with self.assertRaises(TimeoutError):
+            self.synthetic(self.first, self.wire, True)
+        for wire in (self.wire, self.reordered):
+            with self.assertRaises(Blocked):
+                self.synthetic(self.second, wire)
+        self.assertEqual(self.calls, [self.wire])
+
+    def test_invalid_wire(self):
+        for wire in (b'{"model":"a","model":"b"}', b'{"model":"a","n":NaN}',
+                     b'{"model":"a","n":1e999}', b'{}', b'[]', b'bad'):
+            with self.assertRaises(Blocked):
+                self.synthetic(self.first, wire)
+        self.assertFalse(self.calls)
