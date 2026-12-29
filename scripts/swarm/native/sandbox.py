@@ -82,6 +82,7 @@ class Ground:
 class Sandbox:
     matter, with_hands = MATTER, HANDS  # other worlds may have more
     recalls, most_looks = False, 3  # is what came of the last acts told the next morning; looks a day
+    patience, hears = 0, (10, 12)  # how often an answer that was cut off is asked for again, after which what was told is told again; the most news and words told at once
     more_acts = ()  # what a being can do here besides
     live = LIVE  # energy to be awake for a day
 
@@ -819,7 +820,7 @@ OTHERS
         L.append(f"You hold {coin(p.has[E])} energy" + "".join(f", {coin(n)} {t}" for t, n in p.has.items() if n and t != E) + f". Guard on you: {coin(p.guard)}. Pieces of work left today: {p.works}.")
         L += [f"- {t}: {self.about(t)}" for t, n in p.has.items() if n and t in self.designs][:12]
         L.append(f"\nYOUR MEMORY ({len(p.memory)} characters)\n{p.memory or '(empty)'}")
-        got = p.news[-10:] + p.mail[-12:]
+        got = p.news[-self.hears[0] :] + p.mail[-self.hears[1] :]
         p.news, p.mail = [], []
         L.append("\nSINCE YOU LAST LOOKED\n" + ("\n".join(f"- {t}" for t in got) or "Nothing reached you."))
         L.append("\nIN SIGHT")

@@ -107,15 +107,28 @@ class Minds:
             return {}
 
 
+def readable(reply):
+    try:
+        x = json.loads(reply["content"])
+        return isinstance(x["acts"], list) and "more" in x
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def one_day(w, minds, pool, whole=False):
     """whole: if an answer never came, stop here and say so, instead of taking it for a being that does nothing."""
     rules, form = w.rules() + w.how(HOW), say(w)
     minds.matter = w.matter
+    told = {p.name: (list(p.news), list(p.mail)) for p in w.awake()}
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.awake()}
     for look in range(1, w.most_looks + 1):
         def ask(n, look=look):
             try:
-                return minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
+                for again in range(w.patience + 1):
+                    got = minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{look}:{n}" + (f":{again}" if again else ""), "messages": talk[n]})
+                    if readable(got):
+                        break
+                return got
             except hosted.Refused:
                 raise
             except RuntimeError as e:
@@ -140,6 +153,8 @@ def one_day(w, minds, pool, whole=False):
             w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
             w.spend(p, min(p.has[E], round(THINK / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
             came = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)]
+            if w.patience and not x:  # it never took in what it was told
+                p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if look > 1 else ''}."], told[n][1]
             if not more or look >= w.looks(p) or p.gone:
                 talk.pop(n)
                 if w.recalls and came:
@@ -147,6 +162,7 @@ def one_day(w, minds, pool, whole=False):
                 continue
             news, p.news = p.news[-8:], []
             mail, p.mail = p.mail[-8:], []
+            told[n] = (["What came of your acts: " + "; ".join(came), *news], mail)
             talk[n] += [{"role": "assistant", "content": reply["content"]},
                         {"role": "user", "content": "WHAT CAME OF IT\n" + ("\n".join(came) or "You did nothing.") + ("\n\nMEANWHILE\n" + "\n".join(f"- {t}" for t in news + mail) if news + mail else "")
                          + f"\n\nYou hold {p.has[E] / 100:.2f} energy" + "".join(f", {k / 100:.2f} {t}" for t, k in p.has.items() if k and t != E) + f", and have {p.works} pieces of work left. Look {look + 1} of {w.looks(p)} today."}]  # fmt: skip

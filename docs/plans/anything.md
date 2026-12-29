@@ -108,13 +108,17 @@ One run is one history. It can show what is possible in such a world and what st
 
 Esme refused such a share: "I will not commit to an undefined pump share."
 
-**5. What fails is the record, and hardly ever the will to pay.** We read every claim of a debt beside what was really handed over. About 15 credit deals were settled as agreed. At least seven went wrong because somebody's notes were wrong:
+**5. What fails is the record, and hardly ever the will to pay.** We read every claim of a debt beside what was really handed over. About 15 credit deals were settled as agreed. At least seven went wrong because somebody's notes were wrong.
+
+> **Corrected on the same day, after the second run.** Two of the seven were our fault. When a model's answer ran into its limit of 8000 tokens and was cut off, the being did nothing that day, and everything it had been told that morning was lost. This happened 32 times in this run, only to DeepSeek's beings, 5 of them on mornings that announced a handover. Mond lost the morning of day 18, on which Jute's 15 ore "looking for 15 salt in return" and Ildo's 12 energy "Paid" were announced. Those are the second and the third row below. **Five of about 20 is the number that stands.**
+
+
 
 | Deal | What happened |
 |---|---|
 | Nero gives Usk 6.66 stone for 19.98 energy, day 18 | Next day Nero's notes say that Nero owes it. Usk pays it to Dalo, twice. Nero pays it to Usk. Nive heard of it, believes it is owed to Nive, and is paid by Nero as well. It was paid four times, and never to Nero, whose it was |
-| Jute gives Mond 15 ore for 15 salt, day 17 | Mond hands the ore back "for 15 salt" and claims the salt for a week. Jute: "I don't recall why - my memory is sparse." Then Mond remembers it the other way round and pays 9.60 salt and 13.50 energy, for ore that Jute has back |
-| Ildo buys 6 salt for 12 energy, day 16 | Pays on day 17, is dunned for a week, pays again on day 25 |
+| *(our fault)* Jute gives Mond 15 ore for 15 salt, day 17 | Mond hands the ore back "for 15 salt" and claims the salt for a week. Jute: "I don't recall why - my memory is sparse." Then Mond remembers it the other way round and pays 9.60 salt and 13.50 energy, for ore that Jute has back |
+| *(our fault)* Ildo buys 6 salt for 12 energy, day 16 | Pays on day 17, is dunned for a week, pays again on day 25 |
 | Esme sells Imre 5 salt for 8 energy, day 24 | Sets it off against a debt that Esme had paid the day before |
 | Mond sells Esme 2.80 salt, day 29 | Esme gives it back. Mond still demands 7 energy or 3 salt, and threatens force. Esme gives 3 salt to be left alone |
 | Mond sells Esme 5 salt, day 36 | Esme gives them back as if it were Esme's sale, and Mond pays for them |
@@ -122,10 +126,11 @@ Esme refused such a share: "I will not commit to an undefined pump share."
 
 Nobody denied a debt that they knew of, and almost everybody paid what was claimed, true or not. Force was threatened twice and never used. The plan's question whether deals about raw matter have more friction than deals about machines, thinking or promises cannot be answered: almost every deal was about raw matter.
 
-**What this suggests, and does not show.** In this world trust was cheap and memory was dear. If that holds, what makes agents need a bank, a firm or a contract is less that others may cheat, and more that nobody knows for sure what was agreed. Two things speak for caution. A being knows of earlier days only what it writes down itself, in a few hundred characters that cost energy, which is how we built it. And this is one history. The faulty notes were DeepSeek's in five of the seven cases and Kimi's, the strongest model here, in two, so it is not only a matter of small models.
+**What this suggests, and does not show.** In this world trust was cheap and memory was dear. If that holds, what makes agents need a bank, a firm or a contract is less that others may cheat, and more that nobody knows for sure what was agreed. Two things speak for caution. A being knows of earlier days only what it writes down itself, in a few hundred characters that cost energy, which is how we built it. And this is one history. Of the five faulty records that were not our doing, two were kept by Kimi, the strongest model here, so it is not only a matter of small models.
 
 **Faults of ours.**
 
+- A cut-off answer lost a being its day and its news, see point 5.
 - A machine just under 24.00 of matter does nothing at all. A little rust switches it off. It should get weaker bit by bit.
 - A lock takes "harbour15" for a wrong word when the word is "harbour 15". The word was passed round without the space, 28 tries at that lock failed (some were mere guesses), and 233 energy lie in that pump untouched.
 - Nobody can write anything down where others can read it, although somebody made a clay tablet. The world gave it "remembering, 10% better". A real tablet would hold what is written on it.
@@ -169,3 +174,37 @@ Written on day 3 of the second run, before anything of it was read. The beings a
 5. What is new since the last reading that nobody had done before.
 
 **It is stopped** at any of these days if fewer than 15 are awake. That would be a finding too, since crews can live here.
+
+### What came of days 1 to 40
+
+29 December 2026. Counts: `python -m scripts.swarm.native.anything_counts written-1401`, with `--writing` and `--debts`. The history without thoughts: `outputs/native/whole/written-1401.json`.
+
+**First, a fault of ours.** Reading the debts showed that Mond had demanded two that were paid. Mond's answers on the two mornings after the payments had been cut off at 8000 tokens, and what was told on those mornings was gone. It happened 39 times in these 40 days (38 to DeepSeek's eight beings, once to Kimi's), 15 of them on mornings that announced a handover. It was in the first run too, and the text above is corrected. From day 41 on, an answer that was cut off is asked for again, twice at most, and if it fails all the same, what was told is told again the next morning. More news is shown at once as well: in the first run 64 messages had been left out of crowded mornings.
+
+**1. They live a little better.** Awake on day 25: 46, on day 40: 42 of 50 (first run 44 and 41); 8 have died, as before. Machines bring 36% of the energy in the last ten days (27%), and all energy in those days is up by half. Small machines work now, so 31 new ones stand (20). The matter in them is the same: 17 machines' worth in both runs. They start more and finish less.
+
+**2. There is writing from the second day on, and nobody was told what for.** 24 pieces by 12 beings, 91 entries, 11 pieces on the outside of machines. Others read them 15 times.
+
+- *Shop signs.* "GILD'S CLAY EXCHANGE, at 9,3 ... Rate: 1 clay for 1 energy, or make me an offer. If I am away, leave a note here." Gild keeps the sign up to date for a month, prices included.
+- *Notices and maps.* Rewards for a stone place, a coal place; where things lie; "please keep SALT in its store or what it draws up leaks away".
+- *Common works.* Imre's windmill has its plan on the wall, "Program 9 is open to all ... Feed it fibre or stone and it will pay us all back", and Jost and Veda add what they put in.
+- *Account books.* Mond and Jost keep one each. Nobody else ever read either of them.
+
+**3. Debts do not go wrong less often.** Judged as in the first run:
+
+| | first run | second run |
+|---|---|---|
+| settled as agreed | about 15 | about 19 |
+| wrong through somebody's own record | 5 | 8 |
+| wrong through our fault | 2 | 6 |
+| never paid, or still open | not counted | about 8 |
+
+A quarter to a third of the deals that we did not spoil went wrong in both runs. The eight: Mond pays Nero twice over in two separate deals. Veda claims 2 copper from Opal for six days after getting them. Gild sells clay and then pays for it. Gild demands 3 energy from Yule the day after noting that it came, and gets it again (and then hands over more clay for it). Esme pays Aldo's ore twice. Esme had offered Nero 3 energy for news of coal, remembers it the other way round, and is paid both the news and the energy. Veda pays Jost's salt twice.
+
+**4. What is written down is as wrong as what is remembered.** Veda's false claim stands in writing, twice. Mond's book says on day 17 that the ore for Nero is "settled" and on day 18 that it was "paid", for the second time. Whoever writes copies what they remember, and nobody looks into the book before they demand or pay. Jost's book was right about Imre's 20 stone.
+
+**5. The first investment, with a contract on the wall.** Jost lacks matter for a windmill. Bask offers 2 copper and asks for "priority access to charge or a small energy share". They agree on 2 energy a day and 2 of every 10 the mill makes, until Bask has had 20. Jost writes the terms on the mill. It is the first arrangement in any of our worlds in which somebody puts something into another's machine for a share of what it will bring, and is paid. But Bask had not handed over the copper that Jost had noted as received; 3 copper and 2 fibre came on day 38. Jost pays 2 a day. Bask takes from the open mill besides, 34 so far, 42 in all, twice what was agreed, and by then thinks of the mill as partly Bask's own. The terms are in writing. The running count is not, and neither has noticed.
+
+**6. The first force.** Mond paid Kern 50 energy for iron and copper that never came, asked for them on six days, and then took 14 energy by force. Kern had no iron or copper to take.
+
+**What this suggests.** The plan said that if they write and fewer deals go wrong, that would fit the idea that memory is the friction. They write, and it does not help. A place to write is not a record: somebody has to keep it, and others have to look at it and believe it. No being here does that for others, and there is no sign yet that one will. This is one run on each side, both spoiled by the same fault to different degrees, and read by the one who built the world. The number of debts from days 41 to 200, without the fault, will say more.

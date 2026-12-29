@@ -57,6 +57,7 @@ def same(a, b):
 class Written(Anything):
     works = Softer
     more_acts = (*Anything.more_acts, "write")
+    patience, hears = 2, (16, 24)  # from day 41 of the run written-1401 on: until then a day whose answer was cut off was lost, with all that was told that morning
 
     def __init__(self, *a, **k):
         self.writings = {}

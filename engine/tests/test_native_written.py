@@ -127,3 +127,40 @@ def test_a_run_with_writing_can_stop_go_on_and_be_counted(tmp_path, monkeypatch)
     assert got["5 pieces of writing"] == len(w.writings) and got["5 read by another than who wrote"] >= 0
     assert any("Usk" in k and wrote for k, (_, _, wrote) in anything_counts.debts(w).items())
     assert whole_record
+
+
+class Dreamer(Scribe):
+    """One being's answers are cut off: on day 2 once, on day 3 every time."""
+
+    asked = []  # noqa: RUF012
+
+    def __call__(self, payload):
+        day, who = payload["seed"].split(":")[1:4:2] if payload["seed"].count(":") >= 3 else ("", "")
+        if who == "Nero" and day in ("2", "3"):
+            Dreamer.asked.append((payload["seed"], payload["messages"][-1]["content"]))
+            if day == "3" or payload["seed"].count(":") == 3:
+                return {"content": "", "tokens": 8000, "cost": 0, "finish": "length"}
+        if who == "Nero" and day == "4":
+            Dreamer.asked.append((payload["seed"], payload["messages"][-1]["content"]))
+        return super().__call__(payload)
+
+
+def test_what_was_told_is_not_lost_when_an_answer_is_cut_off(tmp_path, monkeypatch):
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Dreamer)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    monkeypatch.setattr(hr, "OUT", tmp_path)
+    more = {"people": 50, "seed": 1401, "panel": handover.PANEL, "judge": handover.JUDGE, "cap": 1, "deal": handover.seats(1401, False), "whole": 1, "world": W.Written}
+    folder = tmp_path / "sandbox-cut"
+    sandbox_run.play("cut", days=2, **more)
+    w = pickle.loads((folder / "days" / "3.pkl").read_bytes())
+    w.tell(w.people["Nero"], "Usk gave you 9.00 clay. All is paid.")
+    (folder / "days" / "3.pkl").write_bytes(pickle.dumps(w))
+    sandbox_run.play("cut", days=4, **more)
+    looks = [(e["day"], e["read"]) for e in json.loads((folder / "game.json").read_text())["log"] if e["kind"] == "look" and e["by"] == "Nero"]
+    assert looks == [(1, True), (2, True), (3, False), (4, True)]
+    seeds = [s for s, _ in Dreamer.asked]
+    assert [s.split(":")[1] for s in seeds] == ["2", "2", "3", "3", "3", "4"] and len(set(seeds)) == 6
+    assert "All is paid" in Dreamer.asked[2][1]
+    last = Dreamer.asked[-1][1]
+    assert "All is paid" in last and "You were lost in thought on day 3" in last
