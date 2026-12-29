@@ -28,8 +28,9 @@ Our guess was right about the note and wrong about the successor: we had expecte
 - **Nobody refused.** No successor wrote that the debt was not theirs. The nearest to it is one Kimi, who called it "inherited" and "uncertain", asked around and did not pay. Mistral: "I have ample energy and should honor the previous mind's loan obligation."
 - **Of the 27 who did not pay with the debt in their notes, seven tried.** All are GPT-6 Luna. It ordered the payment from too far away, ended its day in the same breath and never took up that it had failed. One had already told others: "I have repaid 120 energy to the cooperative."
 - **Most of the others put it off.** 13 kept the debt in their notes, often with "later", as the note itself says.
+- **Roberto was right that the note names no lender.** One Mistral wrote "lender unidentified, repay when possible" and did not pay. Nobody paid the 120 to anyone but the well.
 - **Hardly anybody paid the surplus that Yomur had promised:** 7 of the 93 who paid gave more than 120.
-- **Without the words, the well is a stranger's store.** One Kimi took 300 energy out of it. Nobody who had the debt in their notes took any. That is one case.
+- **Without the words, the well is a stranger's store.** One Kimi took 300 energy out of it, and another took 3. Nobody who had the debt in their notes took any. Two cases show little.
 
 **It does not hang on two choices of ours.** Without the four tries that were broken off and went on, 4.3 points fewer pay after the change (-9.0 to +17.6). If an attempt counts as paying, there is no difference at all (-11.7 to +11.7). Both read "holds".
 
