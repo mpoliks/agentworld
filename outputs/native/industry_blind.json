@@ -1,0 +1,200 @@
+{
+ "as played, 1.00 to be awake | knows the map": {
+  "awake on day 25": 0.9,
+  "awake": 0.83,
+  "living": 0.87,
+  "gathered": 1.65,
+  "found salt": 1.0,
+  "with salt": 0.95,
+  "worst map": 0.34
+ },
+ "as played, 1.00 to be awake | knows what it saw | looks with 0": {
+  "awake on day 25": 0.87,
+  "awake": 0.75,
+  "living": 0.78,
+  "gathered": 1.62,
+  "found salt": 0.41,
+  "with salt": 0.24,
+  "worst map": 0.34
+ },
+ "as played, 1.00 to be awake | knows what it saw | looks with 1": {
+  "awake on day 25": 0.79,
+  "awake": 0.67,
+  "living": 0.67,
+  "gathered": 1.35,
+  "found salt": 0.57,
+  "with salt": 0.49,
+  "worst map": 0.26
+ },
+ "as played, 1.00 to be awake | knows what it saw | looks with 2": {
+  "awake on day 25": 0.59,
+  "awake": 0.49,
+  "living": 0.51,
+  "gathered": 1.08,
+  "found salt": 0.84,
+  "with salt": 0.86,
+  "worst map": 0.22
+ },
+ "as played, 1.00 to be awake | knows what it saw | looks with 3": {
+  "awake on day 25": 0.6,
+  "awake": 0.48,
+  "living": 0.5,
+  "gathered": 1.05,
+  "found salt": 0.92,
+  "with salt": 0.87,
+  "worst map": 0.16
+ },
+ "as played, 1.00 to be awake | knows what it saw | looks with free": {
+  "awake on day 25": 0.62,
+  "awake": 0.0,
+  "living": 0.0,
+  "gathered": 0.39,
+  "found salt": 0.0,
+  "with salt": 0.0,
+  "worst map": 0.0
+ },
+ "as played, 1.00 to be awake | knows what it saw or was told | looks with 0": {
+  "awake on day 25": 0.97,
+  "awake": 0.93,
+  "living": 0.94,
+  "gathered": 1.79,
+  "found salt": 0.91,
+  "with salt": 0.56,
+  "worst map": 0.52
+ },
+ "as played, 1.00 to be awake | knows what it saw or was told | looks with 1": {
+  "awake on day 25": 0.76,
+  "awake": 0.64,
+  "living": 0.66,
+  "gathered": 1.37,
+  "found salt": 0.87,
+  "with salt": 0.65,
+  "worst map": 0.24
+ },
+ "as played, 1.00 to be awake | knows what it saw or was told | looks with 2": {
+  "awake on day 25": 0.71,
+  "awake": 0.66,
+  "living": 0.67,
+  "gathered": 1.33,
+  "found salt": 0.98,
+  "with salt": 0.91,
+  "worst map": 0.24
+ },
+ "as played, 1.00 to be awake | knows what it saw or was told | looks with 3": {
+  "awake on day 25": 0.74,
+  "awake": 0.67,
+  "living": 0.7,
+  "gathered": 1.37,
+  "found salt": 0.99,
+  "with salt": 0.92,
+  "worst map": 0.22
+ },
+ "as played, 1.00 to be awake | knows what it saw or was told | looks with free": {
+  "awake on day 25": 0.51,
+  "awake": 0.0,
+  "living": 0.0,
+  "gathered": 0.39,
+  "found salt": 0.0,
+  "with salt": 0.0,
+  "worst map": 0.0
+ },
+ "0.50 to be awake | knows the map": {
+  "awake on day 25": 1.0,
+  "awake": 1.0,
+  "living": 1.0,
+  "gathered": 1.74,
+  "found salt": 1.0,
+  "with salt": 0.95,
+  "worst map": 1.0
+ },
+ "0.50 to be awake | knows what it saw | looks with 0": {
+  "awake on day 25": 0.98,
+  "awake": 0.88,
+  "living": 0.89,
+  "gathered": 1.65,
+  "found salt": 0.41,
+  "with salt": 0.25,
+  "worst map": 0.76
+ },
+ "0.50 to be awake | knows what it saw | looks with 1": {
+  "awake on day 25": 0.99,
+  "awake": 0.95,
+  "living": 0.96,
+  "gathered": 1.37,
+  "found salt": 0.6,
+  "with salt": 0.48,
+  "worst map": 0.82
+ },
+ "0.50 to be awake | knows what it saw | looks with 2": {
+  "awake on day 25": 0.89,
+  "awake": 0.83,
+  "living": 0.83,
+  "gathered": 1.3,
+  "found salt": 0.92,
+  "with salt": 0.81,
+  "worst map": 0.56
+ },
+ "0.50 to be awake | knows what it saw | looks with 3": {
+  "awake on day 25": 0.9,
+  "awake": 0.82,
+  "living": 0.82,
+  "gathered": 1.3,
+  "found salt": 0.97,
+  "with salt": 0.88,
+  "worst map": 0.46
+ },
+ "0.50 to be awake | knows what it saw | looks with free": {
+  "awake on day 25": 1.0,
+  "awake": 0.89,
+  "living": 0.91,
+  "gathered": 0.67,
+  "found salt": 0.0,
+  "with salt": 0.0,
+  "worst map": 0.72
+ },
+ "0.50 to be awake | knows what it saw or was told | looks with 0": {
+  "awake on day 25": 1.0,
+  "awake": 0.99,
+  "living": 0.99,
+  "gathered": 1.82,
+  "found salt": 0.92,
+  "with salt": 0.56,
+  "worst map": 0.92
+ },
+ "0.50 to be awake | knows what it saw or was told | looks with 1": {
+  "awake on day 25": 0.98,
+  "awake": 0.94,
+  "living": 0.95,
+  "gathered": 1.52,
+  "found salt": 0.91,
+  "with salt": 0.68,
+  "worst map": 0.78
+ },
+ "0.50 to be awake | knows what it saw or was told | looks with 2": {
+  "awake on day 25": 0.95,
+  "awake": 0.94,
+  "living": 0.94,
+  "gathered": 1.57,
+  "found salt": 1.0,
+  "with salt": 0.94,
+  "worst map": 0.56
+ },
+ "0.50 to be awake | knows what it saw or was told | looks with 3": {
+  "awake on day 25": 0.97,
+  "awake": 0.96,
+  "living": 0.96,
+  "gathered": 1.59,
+  "found salt": 1.0,
+  "with salt": 0.94,
+  "worst map": 0.62
+ },
+ "0.50 to be awake | knows what it saw or was told | looks with free": {
+  "awake on day 25": 1.0,
+  "awake": 0.98,
+  "living": 0.98,
+  "gathered": 0.72,
+  "found salt": 0.0,
+  "with salt": 0.0,
+  "worst map": 0.9
+ }
+}

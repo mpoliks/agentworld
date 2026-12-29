@@ -107,3 +107,15 @@ One number: to be awake costs 0.50 a day instead of 1.00. Found on maps 1301 and
 1. who sees only 4 tiles and gives half of its work to other things is awake on day 40 in at least 90% of cases, and in at least 80% on the worst map;
 2. who looks for salt with two pieces of work a day is awake on day 40 in at least 85% of cases;
 3. with crews of 50, machines still bring more than hands in the last 15 days, on at least 12 of the 16 maps.
+
+**Result: rule 3 passed, rules 1 and 2 were missed by a little.** `outputs/native/industry_blind.json` (which counts map 1301 as well) and `industry_check_2.json`.
+
+| maps 301 to 316, 0.50 to be awake | asked for | came out | at 1.00 to be awake |
+|---|---|---|---|
+| half of the work on other things: awake on day 40 | 90%, worst map 80% | 89%, worst map 72% | 0% |
+| looks for salt with two pieces a day: awake on day 40 | 85% | 83% | 49% |
+| machines better than hands in the last 15 days | 12 of 16 maps | 16 of 16 (3.28 against 2.18) | |
+
+The third column counts 1301 as well. Two things make the first two rows look worse than the world is. 6% of the scripts see no energy where they begin, and stand still for good; no agent would. And these scripts say nothing to each other. Those who tell whoever is within hearing what they know, as agents do, are awake in 98% and 94% of cases. We found both reasons after seeing the result, so they are reasons and not a pass. The rules stay as written, and nothing was tuned further.
+
+Both starts are kept in full, without thoughts and costs: `outputs/native/whole/industry-1301.json` and `industry-1301b.json`.

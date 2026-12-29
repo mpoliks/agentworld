@@ -228,3 +228,19 @@ def test_a_day_of_models_with_made_up_answers():
     assert "Look 2 of 2 today" in next(text for who, _, text in asked if who == p.name and "Look 2" in text)
     other = next(q for q in w.awake() if q is not p)
     assert "What came of your last acts: 1. gather: " in w.view(other.name)
+
+
+def test_a_day_awake_costs_half_here_and_the_rules_say_so():
+    w, p = world()
+    assert "Each morning you use 0.50 to be awake" in w.rules()
+    p.memory, before = "", p.has["energy"]
+    w.end_day()
+    assert before - p.has["energy"] == 50
+
+
+def test_who_sees_only_what_is_near_can_live_and_still_try_things():
+    from scripts.swarm.native.industry_blind import one
+
+    now, then = (one((201, "what it saw", "free", {"live": v})) for v in (50, 100))
+    assert now["awake"] > 0.8
+    assert then["awake"] < 0.2
