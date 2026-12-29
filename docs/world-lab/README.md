@@ -1,5 +1,22 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 18:48 UTC
+
+### Industry · Model decisions
+
+Marek [registered a third start](https://github.com/mpoliks/agentworld/blob/b341c30/docs/plans/industry.md) on the same map. Only daily energy needed to stay awake changes from 1 to 0.50 relative to 1301b. This isolates upkeep on one seed. No third outcome was published at that revision.
+
+| History | End | Alive | Awake | Build events |
+| --- | --- | ---: | ---: | ---: |
+| 1301 | Manually stopped after 14 days | 50 | 42 | 10 |
+| 1301b | Stopping rule on day 25 | 8 | 8 | 0 |
+
+Our [independent audit](seat/INDUSTRY-AUDIT.md) checked the [two reported histories](https://github.com/mpoliks/agentworld/blob/7f55208/docs/plans/industry.md) from public records. No local inference ran. The second start changed both instructions and gathering. Its 101 transfers between participants do not establish agreed credit. Two programs were placed, but neither received material. For future builds, measuring usable capacity requires deducting wear and rust.
+
+### Scripted simulations — no LLM decisions
+
+At half upkeep the limited-visibility check missed two survival criteria. The published totals include development map 1301. Keep both failures on record. Per-map counts would resolve whether the 16 fresh maps alone also missed the thresholds.
+
 ## 29 December 2026 · 17:48 UTC
 
 ### Scripted simulations — no LLM decisions
