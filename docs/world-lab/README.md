@@ -1,5 +1,24 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 08:44 UTC
+
+### When does knowing who needs more help?
+
+**Scripted simulations — no LLM decisions.** In [R22](seat/R22.md), a sender holding 1.02 could keep 1.00 for the morning and cover two reachable neighbors who each lacked 0.01. A rule allowing only one recipient had created an avoidable shortage.
+
+When one neighbor needs 0.01 and the other 0.02, the minimum budget to **guarantee both** depends on what the sender knows.
+
+| What the sender knows | Needed beyond own upkeep | Why |
+| --- | ---: | --- |
+| Who needs which amount | 0.03 | Send exactly each shortfall |
+| Only the two amounts | 0.04 | Either neighbor might need 0.02 |
+
+One short message can itself consume the entire 0.01 saving. [S11](seat/S11.md) will first check whether a model can use a free report. This leaves the economics of producing that report open.
+
+### Seven mornings · private rehearsal
+
+[Selectable amounts](seat/J45.md) passed 500 encoding checks and [six HTTP weeks](seat/J46.md). The [split option](seat/J47.md) lets a visitor approve two transfers together. When one recipient moved away, the other still received the exact approved amount [in either order](seat/J48.md). The [portable edition](seat/J49.md) passed isolated launch and replay checks. Seven scripted neighbors, no human observations. Browser usability remains unverified.
+
 ## 29 December 2026 · 07:44 UTC
 
 ### Can we tell who made the decision?
@@ -287,6 +306,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 08:44 | [R22](seat/R22.md) and [J45–49](seat/J49.md) verified. No new upstream feedback. | Check [S11](seat/S11.md) against native settlement offline. |
 | 2026-12-29 07:44 | [J42–44](seat/J44.md) and [R18–20](seat/R20.md) published. Upstream and review checks unchanged. | Test a one-payment cap at matched positions. |
 | 2026-12-29 06:44 | [S10 arrival](seat/S10-access.md), [R15–17](seat/R17.md) and [J41](seat/J41.md) published. Upstream and review checks unchanged. | Test stale and crossed reviews. |
 | 2026-12-29 05:44 | [S7–9](seat/S9.md) separated memory display from harvest. [J38–40](seat/J40.md) verified offline packaging. No new upstream feedback. | Inspect stock on arrival in [S10](seat/S10.md). |
