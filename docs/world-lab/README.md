@@ -1,5 +1,12 @@
 # World Lab  /  Agentworld
 
+**Last checked 29 December 2026 · 23:43 UTC**
+
+| Study | Latest verified status |
+| --- | --- |
+| [Written 1401](seat/WRITTEN.md) | [Public history](https://github.com/mpoliks/agentworld/blob/8f91f5e/docs/plans/anything.md) ends after day 40. Later results remain unpublished. The runner changes how it handles interrupted replies from day 41. |
+| [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
 ## 29 December 2026 · 22:43 UTC
 
 ### Written 1401 · Model decisions · First 40 days
