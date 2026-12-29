@@ -39,3 +39,36 @@ In 1301b, 101 of 106 give events had beings at both ends. Imre sent Orla 34 salt
 [The limited-visibility check](https://github.com/mpoliks/agentworld/blob/7f55208/scripts/swarm/native/industry_blind.py) includes development map 1301 alongside the 16 reserved maps. The authors disclose this. The [rounded pooled means](https://github.com/mpoliks/agentworld/blob/7f55208/outputs/native/industry_blind.json) cannot establish either held-out decision independently.
 
 With 50 participants per map, 89% rounded across 850 implies 753–760 awake. Removing a map with at least 36 awake (reported minimum 72%) leaves at most 724/800 or 90.5%. If the removed map were the sole minimum, the remaining worst map could meet 80%. Likewise 83% implies 702–709 awake. Removing a map with at least 28 awake (minimum 56%) leaves at most 681/800 or 85.125%. These upper bounds do not establish a pass. Preserve the reported failures and request the existing per-map counts for a separate, exact check of maps 301–316. No rerun or threshold change is needed if those counts remain available.
+
+## Third start · Model decisions · 1301c
+
+The [third report](https://github.com/mpoliks/agentworld/blob/e59b632/docs/plans/industry.md) combines two time windows. The [registered](https://github.com/mpoliks/agentworld/blob/b341c30/docs/plans/industry.md) day-25 failure stands. Seven programs were placed but there were zero build events. Halving daily upkeep left 19 awake compared with eight in 1301b on the same map. One history per condition cannot separate the effect of upkeep from variation in decisions.
+
+| Through completed day | Morning | Alive | Awake | Messages mentioning salt / all |
+| --- | --- | ---: | ---: | ---: |
+| 25 · decision point | 26 | 34 | 19 | 570 / 669 |
+| 26 · end of published log | 27 | 30 | 17 | 573 / 673 |
+
+The release contains 19 looks on day 26. The reported population matches the decision point, while the message totals include the extra day. The log alone cannot explain why play continued. Keep that day separate. Six distinct participants successfully gathered salt in either window. Frequent mentions alone do not identify a cause of failure.
+
+Reproduce from the public event log without running the world, from this directory in a checkout with the upstream commit available.
+
+```sh
+python3 - <<'PY'
+import json, subprocess
+rows = json.loads(subprocess.check_output([
+    "git", "show", "e59b632:outputs/native/whole/industry-1301c.json"
+]))["log"]
+for day in (25, 26):
+    people, = [r["people"] for r in rows if r["kind"] == "day" and r["day"] == day + 1]
+    events = [r for r in rows if r["day"] <= day]
+    messages = [r["text"].lower() for r in events if r["kind"] == "say"]
+    print(day, len(people), sum(v[1] for v in people.values()),
+          sum("salt" in m for m in messages), len(messages),
+          len({r["by"] for r in events if r["kind"] == "gather"
+               and r["what"] == "salt" and r["got"] > 0}),
+          sum(r["kind"] == "program" for r in events),
+          sum(r["kind"] == "build" for r in events),
+          sum(r["kind"] == "look" and r["day"] == day for r in events))
+PY
+```
