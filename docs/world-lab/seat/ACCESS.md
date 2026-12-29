@@ -9,3 +9,9 @@ Primary observation in C is how many initially unequipped seats achieve an energ
 [Factory Stage 5](../../plans/factory_v2_stage5_results.md) cautions against reading production as use. Here staying awake consumes energy independently of fabrication. Even a useful transfer could be a gift and the survival objective remains supplied. Five idle mornings are affordable. A null result cannot establish an absence of long-run demand.
 
 Offline checks verify equal physical totals and initial random state, use after transfer, independent production and activation boundaries. One full synthetic wait-only rehearsal validates the host path. No model data in those checks.
+
+## Disposition · 29 December 2026
+
+Closed on check one. The response was valid JSON with three strings. The transfer omitted the resource name, leaving the intended asset unspecified. The command parser rejected it before any action. No history began, no second check or retry. This is a command encoding failure. The economic question remains unanswered.
+
+For future work make the resource a required field in the transfer variant of a structured action. Test unambiguous decoding and rejection of missing quantities offline. No repair, inferred defaults, or reuse of this response. Keep understanding the world separate from encoding a command.
