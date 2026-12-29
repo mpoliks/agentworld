@@ -108,3 +108,13 @@ For exact accounting, collect pre-charge length, balance, separately applied too
 From this directory run `python3 whole_freeze.py FULL_COMMIT GROWTH_JSON_PATH`. Verify source provenance separately, including the runner revision and the published morning files. The engine field identifies the planned reference, not independent evidence of which executable ran. Record the input and tool hashes and commit the aggregate evidence and IDs before inspecting any continuation. A missing morning or inconsistent census blocks the freeze. A documented early stop with nobody awake must be reported separately. An empty eligible set at morning 41 makes persistence undefined.
 
 The independent count tracks creators of positive material builds at the time of contribution, even if they later disappear. It reconstructs the surviving machine inventory, checks each morning against the log and requires agreement with the original endpoint. It cannot detect every omitted event, such as a missing individual build that leaves no inconsistency in the census.
+
+## Frozen cohort · seed 1201 · morning 41
+
+**IDs 2, 3, 8, 11, 13, 16, 20, 25 and 32. Denominator 9 for each continuation.** [Frozen evidence and SHA-256 hashes](whole-1201-freeze.json). The [upstream growth publication](https://github.com/mpoliks/agentworld/commit/ea9defd20c91082dbf0be6eb57db23ddcf647e77) reports no branch played. We inspected only growth data before this freeze.
+
+The 13,651 events include 3,548 looks. All 40 opening rosters and subsequent morning censuses reconcile. Morning 41 has 36 living beings, 29 awake and 27 program IDs. Of the 13 with positive strength, 7, 18 and 29 each had only one being contribute material. Machine 17 had nine contributors but no qualifying action in the last five nights. Machine 3 qualified on night 36 alone and 32 on night 40 alone. Both remain included.
+
+The prepublished audit and endpoint agree. A separate count using the published minds roster also agrees with the founder and birth reconstruction. The engine and runner files are unchanged from 89755a9 in the publication commit. The export omits thoughts, costs and token counts. The archive at `outputs/records/mornings-sandbox-grown-1201.tar.xz` has SHA-256 `9a0a8ce6a1969ba2a73d0f4f624e610638a8f33a38c9d664df53e187b59dec6a`. Its directory lists exactly 40 nonempty files for mornings 2–41. Their contents were not deserialized or compared to the log.
+
+Reproduce from this directory with `python3 whole_freeze.py ea9defd20c91082dbf0be6eb57db23ddcf647e77 outputs/native/whole/grown-1201.json`. One world supplies one paired comparison. The nine machines share a history.

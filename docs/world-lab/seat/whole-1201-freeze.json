@@ -1,0 +1,128 @@
+{
+  "engine": "89755a9837f438ad1e5ebd1c821467cd6f8f9472",
+  "revision": "ea9defd20c91082dbf0be6eb57db23ddcf647e77",
+  "path": "outputs/native/whole/grown-1201.json",
+  "seed": 1201,
+  "sha256": "4a77c1f043fe4bbc46bb85f3aa75e56b69666d24b03fea183fc22da0e7ded186",
+  "tools": {
+    "whole_freeze.py": "95ce8ef04f82e0387765b6f5e4a418e230b5ade33bc6c44e1fd335fb01a8a674",
+    "whole_endpoint.py": "62e4ee7dbbcaf7d36aa5195c7c239fff7210c026231577b271c2374fc1119fd3"
+  },
+  "morning": 41,
+  "eligible_ids": [
+    2,
+    3,
+    8,
+    11,
+    13,
+    16,
+    20,
+    25,
+    32
+  ],
+  "denominator": 9,
+  "evidence": [
+    {
+      "number": 2,
+      "strength": 2,
+      "being_builders": 13,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 3,
+      "strength": 1,
+      "being_builders": 2,
+      "active_nights": [
+        36
+      ]
+    },
+    {
+      "number": 8,
+      "strength": 2,
+      "being_builders": 3,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 11,
+      "strength": 2,
+      "being_builders": 3,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 13,
+      "strength": 1,
+      "being_builders": 2,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 16,
+      "strength": 3,
+      "being_builders": 3,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 20,
+      "strength": 1,
+      "being_builders": 2,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 25,
+      "strength": 3,
+      "being_builders": 4,
+      "active_nights": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "number": 32,
+      "strength": 1,
+      "being_builders": 3,
+      "active_nights": [
+        40
+      ]
+    }
+  ],
+  "status": "eligible",
+  "awake": 29
+}
