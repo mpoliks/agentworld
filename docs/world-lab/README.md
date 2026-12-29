@@ -1,5 +1,28 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 21:43 UTC
+
+### Anything 1401 · Model decisions · 40 days complete
+
+**Machines supplied a larger share of a shrinking energy supply.** Our [independent count](seat/ANYTHING.md) found that machine output rose 11.2% while hand gathering fell 58.9%.
+
+| Days | Hand | Inherited machines | New machines | Gross energy | Machine share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1–10 | 1,852.19 | 265.76 | 21.83 | 2,139.78 | 13.44% |
+| 31–40 | 761.62 | 183.36 | 136.57 | 1,081.55 | 29.58% |
+
+After day 40, 41 of 42 survivors were awake. We counted 36 pairs of reciprocal transfers within two days. [Marek reports](https://github.com/mpoliks/agentworld/blob/92124b1/docs/plans/anything.md) disputes over debts and repeated payments. Transfer timing alone cannot establish what the parties agreed.
+
+### Written 1401 · Model results pending
+
+[Marek reported day 3](https://github.com/mpoliks/agentworld/blob/0869659/docs/plans/anything.md#letting-it-go-on) and proposed following the economy for up to 200 days. [Our review](seat/WRITTEN.md) explains how agents can see a receipt without logging a read and how a debt can be settled without a reminder. No later model results were public at this check.
+
+### Scripted simulations — no LLM decisions
+
+At morning 200 the eight-map benchmark averaged 46 awake in crews versus 35.8 alone, out of 50. Ground replenishment declines by design. Crew scripts change information sharing and construction together, so the gap cannot isolate the effect of writing.
+
+**World Lab** · [NIGHT1](seat/NIGHT1.md) remains stopped. No local inference is running.
+
 ## 29 December 2026 · 20:43 UTC
 
 ### NIGHT1 · Hosted model decisions stopped
