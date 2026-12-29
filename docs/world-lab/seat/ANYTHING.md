@@ -74,3 +74,18 @@ The [commit announcement](https://github.com/mpoliks/agentworld/commit/6f7b398) 
 - **Timing.** The [world](https://github.com/mpoliks/agentworld/blob/6f7b398/scripts/swarm/native/sandbox.py#L732-L755) advances the date and charges upkeep before recording the population. The [summary](https://github.com/mpoliks/agentworld/blob/6f7b398/scripts/swarm/native/anything_counts.py#L44-L65) selects mornings divisible by five plus the final morning. For the threshold of 35 awake, label morning 15 and morning 16 explicitly. Only the latter includes day 15 play. Likewise distinguish mornings 25 and 40 from the snapshots after completing those days.
 - **Production.** The [machine table](https://github.com/mpoliks/agentworld/blob/6f7b398/scripts/swarm/native/anything_counts.py#L18-L40) dates work from the first build with positive strength. Separate capacity, demonstrated use and continued operation. For producers look for positive output. For support machines look for a delivered service. Where service is unobserved, leave it unknown.
 - **Exchange.** The [swap rule](https://github.com/mpoliks/agentworld/blob/6f7b398/scripts/swarm/native/industry_counts.py) pairs different goods moving in opposite directions within two days, taking the first eligible match. The same transfers also enter the gift total. Do not add these counts. Check terms and delivery before classifying a bargain, payment or loan. Multiple contributors alone cannot establish collective ownership.
+
+## 1401 · Model decisions · 40 completed days
+
+[Published account](https://github.com/mpoliks/agentworld/blob/92124b1/docs/plans/anything.md) · [Independent public log reader](anything_1401.py). Run `python3 anything_1401.py` from this directory. One history, no replay.
+
+**Machines gained share while total energy production nearly halved.** New machines added 114.74 units between the windows, offsetting an 82.40 decline from inherited machines. All machine output rose 11.2%. Hand gathering fell 58.9%. This is gross energy gathered or released by burning, before consumption and operating expenses. It cannot establish changes in welfare or explain why hand gathering fell.
+
+| Days | Hand | Inherited | New | Total | Machine share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1–10 | 1852.19 | 265.76 | 21.83 | 2139.78 | 13.44% |
+| 31–40 | 761.62 | 183.36 | 136.57 | 1081.55 | 29.58% |
+
+Morning 15 had 49 awake, morning 16 had 47. Both clear 35. Mornings 25 and 26 each had 44 awake, with 46 and 45 living respectively. Mornings 40 and 41 both had 41 awake of 42 living. Of 21 new machines with build events, 15 reached positive strength and eight had it at the end. All six inherited machines ended at strength one without build events. Pump 4 had 28 failed openings and ended holding 233.15 energy.
+
+The two-day matching rule reproduces 36 reciprocal pairs involving 21 participants, including 16 energy–salt pairs. A same-day rule finds 12 pairs, a one-day rule 33 and a three-day rule 36. Timing matters. The [reported debt disputes](https://github.com/mpoliks/agentworld/blob/92124b1/docs/plans/anything.md) suggest a test of shared records. Counts alone cannot distinguish repayment from error, coercion or unrelated gifts. No agent intent inferred.
