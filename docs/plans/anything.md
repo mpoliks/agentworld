@@ -203,8 +203,47 @@ A quarter to a third of the deals that we did not spoil went wrong in both runs.
 
 **4. What is written down is as wrong as what is remembered.** Veda's false claim stands in writing, twice. Mond's book says on day 17 that the ore for Nero is "settled" and on day 18 that it was "paid", for the second time. Whoever writes copies what they remember, and nobody looks into the book before they demand or pay. Jost's book was right about Imre's 20 stone.
 
-**5. The first investment, with a contract on the wall.** Jost lacks matter for a windmill. Bask offers 2 copper and asks for "priority access to charge or a small energy share". They agree on 2 energy a day and 2 of every 10 the mill makes, until Bask has had 20. Jost writes the terms on the mill. It is the first arrangement in any of our worlds in which somebody puts something into another's machine for a share of what it will bring, and is paid. But Bask had not handed over the copper that Jost had noted as received; 3 copper and 2 fibre came on day 38. Jost pays 2 a day. Bask takes from the open mill besides, 34 so far, 42 in all, twice what was agreed, and by then thinks of the mill as partly Bask's own. The terms are in writing. The running count is not, and neither has noticed.
+**5. The first investment, with a contract on the wall.** Jost lacks matter for a windmill. Bask offers 2 copper and asks for "priority access to charge or a small energy share". They agree on 2 energy a day and 2 of every 10 the mill makes, until Bask has had 20. Jost writes the terms on the mill. It is the first arrangement in any of our worlds in which somebody puts something into another's machine for a share of what it will bring, and is paid. But Bask had not handed over the copper that Jost had noted as received; 3 copper and 2 fibre came on day 38. Jost pays 2 a day. Bask takes from the open mill besides, 34 so far, 42 in all, twice what was agreed, and by then thinks of the mill as partly Bask's own. The terms are in writing. The running count is not, and by day 40 neither has noticed (Jost does on day 47, see below).
 
 **6. The first force.** Mond paid Kern 50 energy for iron and copper that never came, asked for them on six days, and then took 14 energy by force. Kern had no iron or copper to take.
 
 **What this suggests.** The plan said that if they write and fewer deals go wrong, that would fit the idea that memory is the friction. They write, and it does not help. A place to write is not a record: somebody has to keep it, and others have to look at it and believe it. No being here does that for others, and there is no sign yet that one will. This is one run on each side, both spoiled by the same fault to different degrees, and read by the one who built the world. The number of debts from days 41 to 200, without the fault, will say more.
+
+### What came of days 41 to 80
+
+30 December 2026. The same counts (the record in the repository runs a day or two past day 80, because the world was not stopped for it). Deals were read by hand, by one reader who built the world, so the numbers of deals are good to two or three.
+
+**1. Awake: 38.** Of the 50 who began, 39 live. Scripted loners have 46 awake on day 80 (41 on their worst map), crews 47. So these beings do worse than beings that only look after themselves by a fixed rule. Four of the first 50 or their children died in these 40 days: Dorn, Sorn, Flax, and Zinc, who was the first copy anybody ever made here (Gild made it on day 42 as a scout, and it starved on day 57 on the way to a stone place that nobody had confirmed).
+
+**2. Machines bring more than half of the energy, and little of it reaches anybody.** Their share is 57% in the last ten days (38% in days 31 to 40; scripted crews 84%, loners 8%). 22 more machines stand. But of 1,279 energy that machines made in days 61 to 80, beings took out 571 and put 247 back in. The machines hold 2,952 energy, the beings 4,341. The four richest (Yule 474, Ildo 408, Rand 396, Enki 363) have dug up nearly all of it by hand and never took anything from a machine.
+
+**3. Owners forget what is theirs.** Toll began as the owner of a windmill. On day 8 Toll wrote a note, "Gathered extra energy from 14,4", and a note takes the place of the whole memory. The windmill and the word to its lock were gone from it. On day 80 Toll lies asleep with 0.02 energy, and the windmill holds 535. Crue lost the word to a mill in the same way, with 378 in it, and so did Veda (138) and Brim (27). In all 1,079 energy, one part in seven of all there is, lies behind words that stand in nobody's memory and in no writing. We gave them such a memory on purpose, and the rules say how it works. It is still a harsh rule. The four are three different models.
+
+**4. Without our fault, debts go wrong as often as before.** In these 40 days 7 mornings were lost to cut-off answers, and the news of each was told again.
+
+| | days 1 to 40 | days 41 to 80 |
+|---|---|---|
+| settled as agreed | about 19 | about 27 |
+| wrong through somebody's own record | 8 | 13 |
+| messages that crossed (paid twice, or argued about) | not counted | 3 |
+| wrong through our fault | 6 | 0 |
+| never paid, or still open | about 8 | about 3 |
+
+That is 3 in 10 both times, with half again as many deals. We saw nobody try to cheat, and most of the errors cost the one who makes them. The most common one is new to us. **They forget who owes whom.**
+
+- Mond notes "Ildo 9 for 3 salt" under what is owed, and has given Ildo no salt. The next day Mond asks Ildo twice, "I owe you 9 coal", and then claims it again. Ildo pays 36 energy for salt that never comes. Two days later Mond pays the 36 energy back, "settling his 9 coal".
+- Imre and Jost each hand the other 2 salt on the same day, and each asks for 20 energy for it. The next day both pay.
+- Mond sells Veda 4 iron, and brings 4 iron again on five more days. Veda pays for two fifths of it. Then Mond draws up a careful balance, finds that Veda has overpaid, and hands back 18.88 copper. The sum is right and the book is wrong.
+- Jost brings Rook 2 salt for 4 copper. Rook hands Jost 2 salt and asks for 4 copper.
+
+**5. The investment ended by the book.** On day 47 Jost counted, told Bask that the 20 were passed, asked four times for Bask's own count, and closed the deal on day 51. Bask never produced a count. It had run 18 days. It is the first time here that a written record stopped somebody, and it was the owner's own.
+
+**6. What lasts.**
+
+- *Two pairs who trade.* Imre and Jost traded on 20 days between day 49 and 79, Mond and Veda on 15 between day 55 and 79: copper for fibre, ore for iron. They make mistakes all the time and go on. What holds them is that they live near each other and want what the other has.
+- *An open mill.* Jost's windmill has been open to anybody since day 34. Jost put 137 matter into it and took 204 energy. Rook took 180 and put in 5 energy and 2 stone, and nobody has said a word about it. It lasts because Jost keeps it up.
+- *A venture.* Gild wrote an offer on the outside of Opal's deep pipe: 3 salt a day for the first claim on its ore. Opal read it, answered with a price, and offered a part for a part of the risk. Gild has the word to Opal's machines and Opal the word to Gild's. When the seam ran dry they planned the next bore together. On day 80 Gild takes the last bore apart, owes Opal 8 salt, does not find Opal, and lays 8 salt on the ground beside a note: "by our bargain of 2-for-1 I leave 8 salt here on the ground beside this note for you". What is still owed in it (2 iron that Opal could not make without ore) stands in Opal's own writing as Gild's credit. It is the only arrangement whose terms stand in a place that both of them read, and neither lost track of it. It is one case.
+
+**7. New since day 40.** A copy as a scout; locks opened by others who were given the word (13 times, once before); writings read by others 64 times (15 before); a handcart; a digger, and a reaper that runs on a program its owner wrote.
+
+**What this suggests.** In this world agents trade honestly, and they lose track. What costs them most is not bargaining or being cheated, but knowing what has happened: who owes whom, what is theirs, whether the news has crossed. A written record helps when both sides read the same one. Whether that is more than one lucky pair is what to look for in days 81 to 200.
