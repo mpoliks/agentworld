@@ -27,3 +27,7 @@ The other reasons were ours as well. Salt, regions, practice, assembly and one l
 - and no nonsense ever gets more than 3 for any way of getting energy.
 
 If several pass, the one with most answers in the range is taken; if none does, the words of the task may be changed once, and the test is then run on new designs as well.
+
+**First try: none passed.** In the range were 82%, 85% and 82% of the answers of gpt-oss-120b, DeepSeek and Qwen (`outputs/native/engineer_1.json`). The faults were the same in all three and lay in our words. They rated the matter and not the machine, so that a heap of copper was a power line. They marked drills down for having no motor. And they did not know what it means that energy lies deep down.
+
+**The one change.** The task now says that a machine is judged and not its matter, that energy and fuel are brought to it, and what the energy deep down is. The same 40 designs are asked again, and 17 new ones, written after the change and before anybody was asked. The same four rules hold, and the first of them for the new designs alone as well. If nobody passes now, this way of judging is given up.
