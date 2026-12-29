@@ -16,3 +16,19 @@ Keep the original decision rule. Separately flag cases where an unscored job out
 ## What a world comparison would establish
 
 Inherited machines, automatic operation, survival rules, observation frequency and the judge all change together relative to Industry. Even if production continues, distinguish output of inherited machines, repairs and newly built replacements. A functioning inherited economy alone cannot show whether open material choice enabled invention.
+
+## First panel · Model judgments
+
+[Published results](https://github.com/mpoliks/agentworld/blob/3d15165/outputs/native/engineer_1.json) report all 480 answers readable. Subtracting the listed errors from 160 per judge and checking energy ratings in the error records confirms two independent reasons to reject each candidate.
+
+| Judge | In range (need 144) | Highest energy score on nonsense (maximum 3) | Repeat agreement reported |
+| --- | ---: | ---: | ---: |
+| GPT-OSS-120B | 132 | 7 | 92.5% |
+| DeepSeek | 136 | 4 | 96.25% |
+| Qwen | 132 | 5 | 85% |
+
+DeepSeek repeatedly assigned fire to meaningless text. Agreement alone can reward a consistent error. These are engineering judgments, with no economic decisions observed. Prompt wording is a candidate explanation. The first panel alone cannot establish the cause.
+
+### Second panel · Prospective check
+
+The [revised plan](https://github.com/mpoliks/agentworld/blob/3d15165/docs/plans/anything.md) adds 17 designs. With complete responses, at least 206 of 228 overall and 62 of 68 fresh answers must fit. The [new scorer](https://github.com/mpoliks/agentworld/blob/3d15165/scripts/swarm/native/engineer.py#L152-L159) divides by scheduled answers overall but only by readable answers on fresh designs. With one missing fresh answer, 61/67 passes while 61/68 fails. If any readings are missing, report the implemented decision alongside a scheduled-denominator sensitivity check. No such discrepancy affected the first panel.
