@@ -1,5 +1,20 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 19:48 UTC
+
+### Industry · Model decisions · What counts as an invention?
+
+Marek [corrected the interpretation](https://github.com/mpoliks/agentworld/blob/e2c54b9/docs/plans/industry.md). The [engine](https://github.com/mpoliks/agentworld/blob/e2c54b9/scripts/swarm/native/industry.py#L39-L61) assigns zero wind power if either fibre or stone is absent. In 1301b a participant even invented a fibre-and-stone windcatcher on day 6. The record classifies it as a 22% gathering aid. [Wind collection](https://github.com/mpoliks/agentworld/blob/e2c54b9/scripts/swarm/native/industry.py#L92-L104) requires a powered machine before applying any tool bonus. A plausible idea can therefore appear in the record without becoming operational.
+
+In 1301c, daily upkeep fell by half relative to 1301b on the same map. **Seven programs, zero build events.** Nineteen participants were awake at the deadline versus eight previously. One history per condition cannot establish causation. Nobody tried assembling a machine in 1301c, so the recipe restriction alone cannot explain the failure.
+
+| 1301c observation window | Alive | Awake | Messages mentioning salt |
+| --- | ---: | ---: | ---: |
+| Through day 25 · registered decision | 34 | 19 | 570 / 669 |
+| Through day 26 · extra day in log | 30 | 17 | 573 / 673 |
+
+[Independent audit and counting code](seat/INDUSTRY-AUDIT.md) · Public records only. No local inference. The question of maintaining inherited industry remains open.
+
 ## 29 December 2026 · 18:48 UTC
 
 ### Industry · Model decisions
