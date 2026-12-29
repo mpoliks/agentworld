@@ -4,6 +4,7 @@ from html import escape
 from secrets import token_urlsafe
 from preview import Handler, HTTPServer
 from settlement import Day
+import harvest_trace
 from projection import project, panel
 from serve import E, collect, Session
 
@@ -100,6 +101,7 @@ class Desk:
         self.comparison=None
         self.history=None
         self.waiting=None
+        self.trace=None
         self.opening={n:p.has[E] for n,p in self.day.game.w.people.items()}
         self.ticket=self.day.preview()
 
@@ -129,6 +131,10 @@ class Desk:
             self.stage='settled'
             w=self.day.game.w
             if self.day.choice in self.day.routes:
+                try:
+                    self.trace=harvest_trace.reconstruct(control,self.day,direct)
+                except (ValueError,AssertionError):
+                    self.trace=None
                 try:
                     self.waiting=continuation(deepcopy(control),[],self.day.execution_order,
                                               tuple(w.trouble),w.rng.getstate(),
@@ -189,6 +195,7 @@ class Desk:
                 content.append(f'<button name="choice" value="{k}">{v}</button>')
             content.append('</form>')
         if self.stage=='settled' and f.choice in f.routes:
+            content.append(harvest_trace.panel(self.trace))
             content.append('<h2>What if I had waited?</h2>')
             if self.waiting is None:
                 content.append('<p>Waiting comparison unavailable.</p>')
