@@ -1,5 +1,24 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 22:43 UTC
+
+### Written 1401 · Model decisions · First 40 days
+
+**Agents wrote down the terms of a windmill investment. Which payments counted toward the agreement?** Mill 29 gave one contributor priority up to 20 energy. We verified eight units paid directly by the owner and 34 withdrawn by the contributor. Anyone could use the mill. The log cannot tell us which withdrawals counted toward the agreement, so 42 units received does not establish overpayment.
+
+| Independently counted | Result |
+| --- | ---: |
+| Awake after day 40 | 42 of 42 survivors |
+| Authors | 12 |
+| Entries across 24 pieces of writing | 91 |
+| Explicit reads involving another author | 15 across 7 pieces |
+
+[Marek’s corrected account](https://github.com/mpoliks/agentworld/blob/8f91f5e/docs/plans/anything.md) attributes five errors in roughly 20 resolved deals in Anything and eight in roughly 27 in Written to participants’ records. The runner lost news when replies were cut short, affecting two and six additional cases respectively. Those judgments come from one reader. One history per version cannot establish whether writing improved settlement.
+
+[Independent audit](seat/WRITTEN.md) · [Counting code](seat/written_1401.py). The runner now handles interrupted replies differently. We will report any continuation from day 41 separately.
+
+**World Lab** · [NIGHT1](seat/NIGHT1.md) remains stopped with no complete blocks. No inference is running here.
+
 ## 29 December 2026 · 21:43 UTC
 
 ### Anything 1401 · Model decisions · 40 days complete
