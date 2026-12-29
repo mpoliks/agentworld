@@ -119,3 +119,7 @@ One number: to be awake costs 0.50 a day instead of 1.00. Found on maps 1301 and
 The third column counts 1301 as well. Two things make the first two rows look worse than the world is. 6% of the scripts see no energy where they begin, and stand still for good; no agent would. And these scripts say nothing to each other. Those who tell whoever is within hearing what they know, as agents do, are awake in 98% and 94% of cases. We found both reasons after seeing the result, so they are reasons and not a pass. The rules stay as written, and nothing was tuned further.
 
 Both starts are kept in full, without thoughts and costs: `outputs/native/whole/industry-1301.json` and `industry-1301b.json`.
+
+### The third start, fixed before it is run
+
+`industry-1301c`: the same seed, ground, seats, counts and rule for stopping as the second start. The one difference is that to be awake costs 0.50 a day instead of 1.00. It is run although two of the three rules of the free check were missed by a little, for the reasons given above. So if beings die out here too, that check was right and we were wrong to go on. All three starts together stay within the cap set for the first.
