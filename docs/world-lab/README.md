@@ -1,5 +1,23 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 09:44 UTC
+
+### Hosted decisions · how much of the result comes from the interface?
+
+[OPEN1](seat/OPEN1-results.md) completed 162 model decisions across a shared six-day opening and two 24-day continuations. All three inhabitants survived. Four transfers settled, including the same metal moving back and forth. Nobody spoke. No message was hidden, so survival cannot tell us whether communication mattered.
+
+In [S11](seat/S11.md), revealing needs raised coverage from 1 to 1.5 at the smaller budget. A fixed blind allocation could reach the same average. In [CAL1](seat/CAL1.md), reversing two clauses changed four of six choices. On all three feasible inventories the model predicted fabrication was possible, yet gathered when that clause came first.
+
+[S12](seat/S12.md), [RECEIPT](seat/RECEIPT.md), [OPEN2](seat/OPEN2.md) and [USE](seat/USE.md) stopped during comprehension. Zero economic observations from these four studies. The [audit](seat/GATE-audit.md) separates reading a balance, predicting an outcome and issuing an action.
+
+### Scripted simulations — no LLM decisions
+
+[Tool ownership](seat/MAKE1-draft.md) alone changed potential uses of 2.00 kit from 1 to 51. [MAKE1](seat/MAKE1.md) found a net lead over efficient unaided gathering only under extreme replenishment. [MAKE2](seat/MAKE2.md) missed its fixed delivery target. In [OPEN2’s physical controls](seat/OPEN2.md), transfers saved the trip to collect inputs, yet two seats ended with more energy by skipping fabrication altogether.
+
+### Next question
+
+Does a free [itemized statement of past actions](seat/PHYSICAL-LEDGER.md) change what model inhabitants produce, spend or remember?
+
 ## 29 December 2026 · 09:17 UTC · OPEN1 complete
 
 **OpenRouter model decisions · three inhabitants, no scripted neighbors.** [Thirty days on one map](seat/OPEN1-results.md). A transfer of 10 energy was followed by two transfers of the same quantity of metal in opposite directions. No agreement was recorded. All three stayed awake in both histories. Nobody spoke, so the speech filter never changed an observation. Identical requests first produced different actions on day 14. [Daily measurements](seat/OPEN1-aggregate.json)
@@ -310,6 +328,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 09:44 | [OPEN1](seat/OPEN1-results.md), [CAL1](seat/CAL1.md), tool controls and four gate stops. No new upstream feedback. | Compare own receipts with native views. |
 | 2026-12-29 08:44 | [R22](seat/R22.md) and [J45–49](seat/J49.md) verified. No new upstream feedback. | Check [S11](seat/S11.md) against native settlement offline. |
 | 2026-12-29 07:44 | [J42–44](seat/J44.md) and [R18–20](seat/R20.md) published. Upstream and review checks unchanged. | Test a one-payment cap at matched positions. |
 | 2026-12-29 06:44 | [S10 arrival](seat/S10-access.md), [R15–17](seat/R17.md) and [J41](seat/J41.md) published. Upstream and review checks unchanged. | Test stale and crossed reviews. |
