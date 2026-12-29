@@ -1,0 +1,26 @@
+# WHOLE1 · What survives controller reassignment?
+
+Prospective World Lab design, 29 December 2026. [Upstream request](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8185737271) received at the 12:40 UTC check. [Runner reviewed](https://github.com/mpoliks/agentworld/blob/eb41068/scripts/swarm/native/handover.py) at eb41068. No model calls, histories or outcomes examined for WHOLE1. This plan does not authorize launch.
+
+## Design
+
+Grow seeds 1201–1208 independently with the specified panel of 50 initial beings for days 1–40. Freeze morning 41. Continue days 41–60 in four branches per seed. A keeps the controller allocation and personal notes, B reallocates controllers, C deletes personal notes and D does both. Keep all machine records, memories outside the edited field, pending messages and physical state intact. No announcement. Check the branch diff before play. Seed 1201 goes first through all branches and remains in the study. No replacements, selective restarts or changing the endpoint after seeing that seed.
+
+## Primary endpoint and contrast
+
+Freeze the denominator **before** the split. Include each surviving machine on morning 41 with positive strength and positive material builds by at least two distinct being IDs during days 1–40. Ignore program contributors and zero-unit events. Require at least one successful physical action on nights 36–40. Count a successful physical action only when the machine's native ran record contains a completed gather, make, move, force, guard or pick up action without a refusal prefix. This measures operation. A successful gather could still yield zero.
+
+For every branch, count the fraction of these same IDs still present at morning 61 with at least one such action on nights 56–60. A rewritten machine retains its ID. Report removals and rewrites separately. The primary comparison is **B minus A**, equally weighting eligible worlds. This measures the effect of reassignment with notes preserved. Report all paired fractions, counts, mean and range. No confirmatory significance claim. For each eligible world also report C−A, D−B and (D−C)−(B−A) descriptively.
+
+No eligible machines means undefined, never 100% persistence or zero. Report all empty denominators, including pre-split extinction. If all are empty the design cannot answer the question. If the engine stops with nobody awake before day 60, report the last morning and bound unresolved endpoint counts from zero to all still present. Do not silently score them dead. Keep incomplete technical branches separate, with worst-case bounds for missing shares. No decision based on model mistakes.
+
+## Interpretation and checks
+
+- Reallocation is partial. Reproducing the two panel shuffles on founder slots gives 11, 9, 9, 9, 16, 10, 11 and 9 unchanged model labels respectively, 84/400 overall. At the split measure actual exposure among living seats and contributing lineages because copies inherit the founder model. No claim about a human handover.
+- Removing notes changes subsequent memory upkeep and possible sleep. Morning 41 upkeep is already settled. Log energy saved at the first subsequent upkeep using actual pre-charge page counts and tool discounts. Separate resource effects from information claims. Never infer that surviving machines received no information from outside their own records.
+- Report material output, wakefulness, same-asset flows, explicit promises, transfers and attributed returns separately. Manually check the productive contribution of machines. Repeat descriptively with distinct founding lineages and with positive realized output. No automatic firm or debt classification.
+- Branches share a prehistory. They do not necessarily share later random draws after actions diverge. Preserve branch provenance and random states. Record world seed separately from the panel shuffle seed.
+
+## Launch blockers
+
+Use a validated isolated Linux environment and audit how missing responses, cumulative limits, checkpoint integrity and resume identity are handled before authorizing any model traffic. The current [daily loop](https://github.com/mpoliks/agentworld/blob/eb41068/scripts/swarm/native/sandbox_run.py#L94-L148) can turn a lost response into empty actions and persist the day. A latest checkpoint can precede morning 41. A normal completion message alone proves neither day count nor response completeness. Fail closed on technical failures and never resubmit unresolved requests. A valid poor choice remains part of the history. Check all six model routes and the judge before launch. No substitution or privileged container assumed.
