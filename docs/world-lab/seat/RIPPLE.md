@@ -15,3 +15,17 @@ Seed 59403, same starting layout, daily base flows 1.80 and 0.60 capped at start
 Preassigned request order by morning DBC, BCD, CDB, BDC, DCB. Carry forward only B,D,D,B,D respectively, independently of outcomes. Stop if either seat sleeps, a request fails, or a reply cannot be parsed. No substitution or retries. Report partials. A legal but ineffective order counts. Max 42 calls including practice.
 
 Primary descriptive contrast is joint closing energy D minus B after upkeep per matched morning. Also record each seat, gross harvest, empty attempts, refusals, changes of tail and B versus C variability. Inspect whether opening actions generated relevant feedback. A difference alone cannot establish response to receipts. Five comparisons share one mixed trajectory. No independent-day inference, long-run policy ranking or conclusions about demand from silence. Read decisions privately before interpretation.
+
+## Closed after the first practice decision
+
+The protocol was committed at c9ccdd3 and the [runner](ripple.py) at 3aefc6f before inference. All nine fixed gather, wait and switch pairs fail at least one fork. Synthetic responsive play passed both. Five disposable mornings checked equal treatment of identical actions and exact B/C prompt equality. At 0.60 away the best blind, own-report and full-information mean closing energies with a 25.00 opening are 24.925, 25.010 and 25.095. At 0.80 the own-report gain vanishes. These are native calculations under the stated prior.
+
+One hosted decision, no free mornings. After the engine took 0.88, the receipt showed 0.92 remaining. The controller gathered twice more. It received 0.82 then 0.10, paying 0.20 each time. It closed at 6.20 versus 6.30 for gathering once and waiting. Stop stands. No second practice, no comparison of disclosure against blindness. This was an extra costly action on the right tile.
+
+### What the controller could know
+
+The interface says yield falls with stock. It does not disclose the yield curve. Suppose the next gross harvest is x, leaving 0.92 − x. A second harvest can pay only if x is below 0.72. The receipt at stock 1.80 places an upper bound of 0.88 on x under monotonicity, but supplies no lower bound of 0.72. For example, a monotone rule giving 0.60 at stock 0.92 and 0.32 at stock 0.32 agrees with the receipt and makes the extra action profitable. The native rule gives 0.82 instead. Both are consistent with the displayed evidence.
+
+Thus the frozen gate tested an exact optimum conditional on an undisclosed technology. A failure cannot establish misunderstanding of feedback. Conversely the right location alone cannot establish that the controller read the report. With both continuation commands locked together there is no chance to react to the 0.10 remainder. Retire this gate. A future study should separate feasible physical execution from choice quality and measure learning about returns during play. Do not recruit by repeating variants until a policy passes.
+
+Session comparison through 10:55 UTC found only the World Lab branch advance, no new feedback from Marek.
