@@ -1,0 +1,9 @@
+# OCCUPIED · Can a reordered view undo congestion?
+
+Prospective hosted exploration. Two separate DeepSeek V4.1 Flash 1214 contexts, Relace FP8, reasoning off, temperature zero. Renewable THIRD wording, standard actions and iterative own receipts. New seed 60172. Both workers start on the same energy site (4,3) holding 1.85. Only alternative (2,3) holds 1.70. Each cap and flow equals starting stock. Both workers have 10. Run three full days with three choices each every day, no inherited commands.
+
+Compare N, both see the native list, with L, only the first worker sees the occupied site placed last throughout the first morning. Keep the HERE marker attached to its site, repeat the same opening view for all three slots. Use native order thereafter for both paths. Run N then L. Only presentation changes. The other site costs 0.16 to reach. Someone already on a site can harvest without moving. This is a different test from choosing between equally distant options.
+
+Admission seed 60171. At (2,5) with 3.20 on site and one neighbor present, obtain positive energy and deliver a short message in two actual decisions, either order. Stop on infeasibility or refusal. No assessment of optimality. Stop on sleep, request error or invalid response. Maximum 38 calls without retries. Test unchanged physical settlement under an invariant rule, the exact list intervention and a synthetic responsive move before use.
+
+Primary comparison is whether the first worker leaves the occupied tile during day one. Also report both first actions, first day of positive harvest on disjoint sites, days sharing attempts, daily balances and gross, empty draws, refusals, messages and subsequent moves. Compare identical inputs. No separation under L would challenge an unconditional first-listed rule. It would not distinguish travel cost from the occupied marker, separate location cues, greater center stock or a habit of gathering in place. One seed, no independent replications.
