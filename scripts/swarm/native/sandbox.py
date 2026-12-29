@@ -82,6 +82,7 @@ class Ground:
 class Sandbox:
     matter, with_hands = MATTER, HANDS  # other worlds may have more
     recalls, most_looks = False, 3  # is what came of the last acts told the next morning; looks a day
+    more_acts = ()  # what a being can do here besides
 
     def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):
         self.seed, self.rng, self.day, self.log, self.judge, self.mind = seed, random.Random(seed), 1, [], judge, mind

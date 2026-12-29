@@ -35,3 +35,40 @@ Scripted beings, no models: `scripts/swarm/native/industry_check.py`, 16 new map
 If all four hold, models may play. If one fails, the world is changed and checked again on maps not yet used. Reported whatever they show: the same for crews of 10 and 25, and whether one alone ever builds anything.
 
 What this cannot show: whether agents who are told none of this find it out. The scripts know the map, are honest and never quarrel.
+
+## What the check showed
+
+29 December 2026, maps 201 to 216, at 7536e3d. Numbers: `outputs/native/industry_check.json`. Energy gathered for each being and day:
+
+| | Whole 60 days | Last 15 days | Awake | Bodies built | Thinking machine by day 40 |
+|---|---|---|---|---|---|
+| Alone, best of eight ways | 1.91 | 1.43 | 92% | none | none |
+| Alone, trying to build | 1.15 | 0.63 | 78% | none | none |
+| Crews of 10, by hand | 2.38 | 2.32 | 98% | | |
+| Crews of 10, machines | 1.74 | 2.12 | 78% | 9 in five crews | none |
+| Crews of 25, by hand | 2.26 | 2.25 | 98% | | |
+| Crews of 25, machines | 2.05 | 2.46 | 85% | 11 in two crews | 8 of 16 maps |
+| Crew of 50, by hand | 2.26 | 2.27 | 98% | | |
+| Crew of 50, machines | 2.28 | 2.71 | 92% | 10 | 16 of 16 maps |
+
+1. **One can live alone: passed.** 92% awake.
+2. **The whole chain can be climbed: passed.** On all 16 maps: the first mill around day 11, fire 14, a machine that thinks 27, one that catches the sun 35.
+3. **Working together pays: passed.** 0.37 more than the better lone way, on 13 of 16 maps, p = 0.001.
+4. **Machines pay once they stand: passed.** 0.44 more than the same crew by hand, on 15 of 16 maps, p = 0.002.
+
+**Size matters, and nobody put it in.** With these scripts machines cost a crew of 10 more than they bring (0.20 less, p = 0.10), pay a little for 25 (0.21 more, p = 0.04) and well for 50. Somebody has to dig each thing, carry, smelt and assemble, and a small crew cannot spare the hands. That is where firms could come from here.
+
+Two warnings. Over the whole 60 days a crew of 50 with machines gathers no more than the same crew by hand (2.28 and 2.26): the gain comes late. And other scripts might do better, above all for small crews, so the size at which machines begin to pay belongs to this script and not to the world.
+
+## The first look with models, fixed before it is run
+
+One world, seed 1301, fifty beings, 40 days, the same mix of models as world 1201: `scripts/swarm/native/industry_run.py`. One world is one observation, so this looks and tests nothing. Counted, whatever it shows:
+
+- **Life:** beings awake and living, day by day.
+- **How far up the chain:** the first day of a body with each power at 50% or more; iron and glass made; energy by source; looks thought by machines.
+- **Who makes what:** for each being the share of its gathering that is its commonest thing, against the same with things dealt out at random; how many beings gave matter for, and fitted, each body.
+- **Exchange:** gifts; swaps, two different things given both ways within two days; messages that name a price or a rate.
+- **Longer ties:** promises to give later, and whether they were kept; claims on a share of what a machine brings; agreements among three or more. These are read, and quoted with day and names.
+- **Thinking:** whose machines think, for whom, and what they got for it.
+
+If beings die out before day 20, or nobody has built a body of any use by day 25, the run is stopped there and said to have failed.

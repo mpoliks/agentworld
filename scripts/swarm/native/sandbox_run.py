@@ -19,13 +19,20 @@ from scripts.swarm.firms import hosted
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
-from scripts.swarm.native.sandbox import KINDS, E, Sandbox
+from scripts.swarm.native.sandbox import KINDS, MATTER, E, Sandbox
 
 WAIT = 60  # seconds, before a day is begun again
 SOURCES = ("docs/plans/sandbox.md", "scripts/swarm/native", "scripts/swarm/firms")
 STEPS, THINK = 3, 60  # looks a being gets each day; energy for a usual day's thinking, in hundredths
 DOES = ("gather", "move", "give", "take", "pick up", "say", "remember", "guard", "force", "make", "place", "build", "lock", "open", "rewrite", "remove", "let", "read", "test", "copy", "merge")
 SAY = thing(think=T, acts=many(thing(do={"type": "string", "enum": list(DOES)}, to=T, what=T, units=N, text=T)), more={"type": "boolean"})
+
+
+def say(w):
+    """The form of an answer: the acts there are in this world."""
+    return thing(think=T, acts=many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T)), more={"type": "boolean"}) if w.more_acts else SAY
+
+
 JUDGE = thing(helps={"type": "string", "enum": ["nothing", *KINDS]}, good=I, why=T)
 HOW = f"""
 
@@ -59,6 +66,7 @@ class Minds:
     """Which model each being thinks with, and the calls. panel: {model: (effort, how many, tokens of a usual look)}"""
 
     def __init__(self, panel, judge, folder, cap, seed=0):
+        self.matter = MATTER
         self.usual = {m: v[2] for m, v in panel.items()}
         self.panel = [m for m, v in panel.items() for _ in range(v[1])]
         random.Random(seed).shuffle(self.panel)  # who gets which mind is a matter of chance
@@ -81,7 +89,7 @@ class Minds:
     def judge(self, name, text, parts):
         user = json.dumps({"name": name, "description": text, "parts for one unit": parts})
         try:
-            got = self.judged({"json_schema": JUDGE, "seed": "judge", "messages": [{"role": "system", "content": JUDGING}, {"role": "user", "content": user}]})
+            got = self.judged({"json_schema": JUDGE, "seed": "judge", "messages": [{"role": "system", "content": JUDGING.replace("stone, clay, fibre, metal, salt", ", ".join(self.matter))}, {"role": "user", "content": user}]})
             return json.loads(got["content"])
         except ValueError:
             return {}
@@ -89,12 +97,13 @@ class Minds:
 
 def one_day(w, minds, pool, whole=False):
     """whole: if an answer never came, stop here and say so, instead of taking it for a being that does nothing."""
-    rules = w.rules() + w.how(HOW)
+    rules, form = w.rules() + w.how(HOW), say(w)
+    minds.matter = w.matter
     talk = {p.name: [{"role": "system", "content": rules}, {"role": "user", "content": w.view(p.name)}] for p in w.awake()}
     for look in range(1, w.most_looks + 1):
         def ask(n, look=look):
             try:
-                return minds.ask[minds.of(w, n)]({"json_schema": SAY, "seed": f"{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
+                return minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{look}:{n}", "messages": talk[n]})
             except hosted.Refused:
                 raise
             except RuntimeError as e:
@@ -134,8 +143,8 @@ def one_day(w, minds, pool, whole=False):
     w.end_day()
 
 
-def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0):
-    """deal: which model each seat thinks with, if not by the seed. whole: how often a day is begun again when an answer never came;
+def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=Sandbox):
+    """world: which kind of world it is. deal: which model each seat thinks with, if not by the seed. whole: how often a day is begun again when an answer never came;
     nothing of such a day is kept, and what was answered is not asked twice. At 0 a lost answer is a being that does nothing."""
     folder = hr.OUT / f"sandbox-{name}"
     with hosted.alone(folder):
@@ -146,7 +155,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0):
 
         def morning():
             last = hr.last_morning(folder)
-            w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else Sandbox(seed, people=people)  # our own files only
+            w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
             w.judge, w.mind = minds.judge, minds.mind
             return w
 

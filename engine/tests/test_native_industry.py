@@ -175,3 +175,41 @@ def test_a_world_can_be_kept_and_taken_up_again():
     v = pickle.loads(pickle.dumps(w))
     assert v.programs[1].powers() == w.programs[1].powers()
     assert v.wind((3, 3)) == w.wind((3, 3))
+
+
+def test_a_day_of_models_with_made_up_answers():
+    """The runner as it is, no calls: one look from the head, more from a machine, and the last acts are told the next morning."""
+    w, p = world(people=6)
+    z = machine(w, p, "mind")
+    w.boxed = lambda code, given=None: ('{"acts": []}', "")
+    asked = []
+
+    class Minds:
+        usual, matter = {"x": 100}, ()
+
+        def of(self, w, n):
+            return "x"
+
+        @property
+        def ask(self):
+            return {"x": self.reply}
+
+        def reply(self, payload):
+            who = re.search(r"You are (\w+)", payload["messages"][1]["content"])[1]
+            asked.append((who, payload["json_schema"]["properties"]["acts"]["items"]["properties"]["do"]["enum"], payload["messages"][-1]["content"]))
+            acts = [{"do": "think", "to": z.name, "what": "", "units": 0, "text": ""}] if who == p.name else [{"do": "gather", "to": "", "what": "", "units": 0, "text": ""}]
+            return {"content": json.dumps({"think": "", "acts": acts, "more": True}), "tokens": 100}
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    from scripts.swarm.native.sandbox_run import one_day
+
+    with ThreadPoolExecutor(4) as pool:
+        one_day(w, Minds(), pool, whole=True)
+    looks = [who for who, _, _ in asked]
+    assert looks.count(p.name) == 4
+    assert all(looks.count(q.name) == 1 for q in w.awake() if q is not p)
+    assert all("think" in acts for _, acts, _ in asked)
+    assert "Look 2 of 2 today" in next(text for who, _, text in asked if who == p.name and "Look 2" in text)
+    other = next(q for q in w.awake() if q is not p)
+    assert "What came of your last acts: 1. gather: " in w.view(other.name)

@@ -70,7 +70,7 @@ class Works(Program):
 
 
 class Industry(Regions):
-    recalls, most_looks = True, MOST
+    recalls, most_looks, more_acts = True, MOST, ("think",)
     matter, with_hands = (*RAWS, *FROM.values()), (*HANDS, "burn", "smelt", "build")
     raws, critical, works = RAWS, ("ore", "coal", "sand", "copper", KEEPS), Works
     plain = 4  # so much more of what has no region lies at a place, for whole bodies are built of it
@@ -289,6 +289,11 @@ class Industry(Regions):
         )
 
     def how(self, text):
-        old = "You get up to 3 looks a day."
-        assert text.count(old) == 1
-        return text.replace(old, f"You get {HEAD} look a day, and more if a machine thinks for you (up to {MOST}). What came of your last acts you see the next morning.")
+        for old, new in (
+            ("You get up to 3 looks a day.", f"You get {HEAD} look a day, and more if a machine thinks for you (up to {MOST}). What came of your last acts you see the next morning."),
+            ('"what" raw matter, "units".', '"what" matter, "units".'),
+            ("\n- guard:", '\n- think: "to" a program that can think; it gives you another look today. Set "more" to true to use it.\n- guard:'),
+        ):
+            assert text.count(old) == 1, old
+            text = text.replace(old, new)
+        return text
