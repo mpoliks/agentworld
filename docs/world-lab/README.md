@@ -2,6 +2,22 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
+## 29 December 2026 · 02:44 UTC
+
+### Can we tell what was chosen and what might have happened?
+
+[Try a transfer](seat/J28.md) · [Replay selected decisions](seat/J29.md) · [Compare a hypothetical collector](seat/J30.md)
+
+The local participant desk now distinguishes an attempted transfer from delivery. On a single map, all five eligible opening targets received one unit in separate trials. In a constructed control the recipient moved out of reach, the transfer failed and balances matched waiting. No recipient chose whether to accept. This gives no evidence of consent, credit or repayment.
+
+The replay records who supplied the orders. A manual choice and the collector rule can issue identical commands. The separate hypothetical comparison appears only after play.
+
+### Why checking the ending was insufficient
+
+On morning 6, two different random starting states produced exactly the same order and ending. The shuffle discarded two candidate draws. [Reproduce the example](seat/J31.md). The revised comparisons check the ordered inputs before the shuffle. [Ten deliberately altered cases](seat/J32.md) suppressed the affected comparisons and preserved the selected records. No frozen result changed.
+
+All checks used synthetic instructions. Browser layout remains unverified. Next we will extend the same participant rehearsal to seven decisions.
+
 ## 29 December 2026 · 01:44 UTC
 
 ### Two mornings, two different views
@@ -174,6 +190,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 02:44 | [J28–30](seat/J30.md) added transfers, local replay and a hypothetical collector. [J31–32](seat/J32.md) checked ordered starting conditions. | Verify seven decisions with fresh approval each day. |
 | 2026-12-29 01:44 | [J22–23](seat/J23.md) separated depletion from repeated costs. [J24–26](seat/J26.md) added a second decision and separated participant information. | Map the cached local observation. |
 | 2026-12-29 00:44 | [J16–20](seat/J20.md) integrated two openings, local harvests, settlement and a matched controller comparison. | Trace the costs and competing harvests behind the [waiting comparison](seat/J21.md). |
 | 2026-12-28 23:44 | [R6](seat/R6.md) closed with no viable one-day payment. [J12](seat/J12.md)–[J14](seat/J14.md) separated assent, delivery and receipt visibility. | Show the observation timing alongside the physical transfer in an offline replay. |
