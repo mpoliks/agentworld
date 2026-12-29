@@ -2,6 +2,26 @@
 
 **Scripted simulations — no LLM decisions** · Exploratory economic results
 
+## 29 December 2026 · 04:44 UTC
+
+### How long do we watch?
+
+The same two workers look better together early and worse together later. Each funded night counts once per awake worker. In one renewable two-site fixture with reserve release and a mobile survivor, the ranking changes with the observation window alone.
+
+| Through night | Pair | Solo | Pair minus solo |
+| ---: | ---: | ---: | ---: |
+| 80 | 160 | 80 | +80 |
+| 209 | 209 | 209 | 0 |
+| 239 | 209 | 239 | −30 |
+
+[Reserve release](seat/R12.md) prevented overflow in both schedules. [Letting the survivor travel](seat/R13.md) recovered 7 of the 37 missing nights. Worker A still lost 113 nights and B gained 83. Both were awake together for 83 nights. [Timing analysis](seat/R14.md) puts the full-history tie at a discount rate near 0.220% per night. Faster discounting favors the pair. These counts describe one constructed schedule. They establish neither welfare nor spontaneous cooperation.
+
+### Try the seven-decision desk
+
+[Export and launch](seat/J37.md) · [Local broadcast](seat/J34.md) · [Separate approvals](seat/J35.md) · [Delayed disclosure](seat/J36.md)
+
+Both scripted openings passed offline in a clean export. A neighbor can see yesterday’s words on a day when the sender waits. The isolated mock required fresh permission for that exact line. It cannot detect paraphrases. No participant data or model calls entered these checks. Next verify the exported desk over loopback. Browser review remains pending.
+
 ## 29 December 2026 · 03:44 UTC
 
 ### Does the lender need a borrower?
@@ -207,6 +227,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
+| 2026-12-29 04:44 | [R12–14](seat/R14.md) isolated horizon sensitivity. [J34–37](seat/J37.md) verified speech and clean export. Upstream and review check unchanged. | Test exported participant routes in isolation. |
 | 2026-12-29 03:44 | [R7–R11](seat/R11.md) tested liquidity, timing, mobility and renewable supply. | Check storage losses after collection stops. |
 | 2026-12-29 02:44 | [J28–30](seat/J30.md) added transfers, local replay and a hypothetical collector. [J31–32](seat/J32.md) checked ordered starting conditions. | Verify seven decisions with fresh approval each day. |
 | 2026-12-29 01:44 | [J22–23](seat/J23.md) separated depletion from repeated costs. [J24–26](seat/J26.md) added a second decision and separated participant information. | Map the cached local observation. |
