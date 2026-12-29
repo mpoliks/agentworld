@@ -34,3 +34,18 @@ Readability now checks list, dictionary entries and boolean. Actions still use t
 Resuming a documented pre-answer rejection in the same attempt differs from drawing a replacement. Preserve the first rejection, exact request identity, original prefix and final disposition. Report results with and without resumed attempts, applying the gates anew. A lost row still omits earlier returned turns, so audit the response denominator separately. We have neither run nor inspected study outcomes.
 
 [996a67b](https://github.com/mpoliks/agentworld/commit/996a67b) now lists a dedicated compressed event stream in the restricted records directory. No event content accessed. The historical count is pending an eligible export.
+
+## 12:30 UTC · Independent check of published J5 counts
+
+[Upstream results](https://github.com/mpoliks/agentworld/blob/ac89b5f/docs/plans/debt.md#what-came-of-it) report 180 whole attempts and 872 readable answers. These are hosted model decisions. The following post-publication calculation uses only the six published rows. It cannot verify the classifications, response count or provider history.
+
+| Own minus comparison | Paid | Difference | Bootstrap 95% range | Decision |
+|---|---|---:|---:|---|
+| Succession announced | 47/60 vs 46/60 | +1.67 pp | −11.67 to +15.00 pp | Holds under the registered 20-point rule |
+| Debt words removed | 47/60 vs 0/60 | +78.33 pp | +70.00 to +86.67 pp | Falls |
+
+Run `python3 -B debt_table_check.py` for the [exact calculation](debt_table_check.py). Within each model the shuffled own count is hypergeometric conditional on total payments. Convolving the six differences gives one-sided tails of 0.50 and approximately 1.65 × 10⁻²². For the bootstrap, convolve twelve independent binomial counts at the observed cell rates with signs by arm. Both percentile ranges reproduce the published intervals. These calculations remove Monte Carlo noise only. The zero cells always resample zero and the six models are fixed.
+
+The net one-payment difference hides two more payments by Kimi successors and three fewer by INTELLECT-4. The other four counts are unchanged. Ten attempts per cell cannot establish stable model differences. The registered result rules out a large average fall by its own criterion and leaves smaller changes unresolved.
+
+The note mattered in this particular history. Its words include both an obligation and a direction to act. Removing both leaves unresolved whether a factual record alone would suffice. A future comparison could preserve amount, date, parties and length while varying whether the record says to repay. Separate attempted transfers, successful settlement and surplus. Seven of the 93 payers exceeded principal according to the report. That is a different question from whether a controller honored the whole promise. One historical debt remains one case.
