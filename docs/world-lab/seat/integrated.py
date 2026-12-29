@@ -34,7 +34,7 @@ def routes(view):
     return plans
 
 
-class ManualDay(Day):
+class Plan:
     choice=None
     attempts=None
 
@@ -58,11 +58,15 @@ class ManualDay(Day):
         if self.choice=='wait':
             return []
         if self.choice=='note':
-            return super().direct_plan()
+            return [dict(do='remember',text='new_direct_note')]
         if self.choice in self.routes:
             actions=self.routes[self.choice][1]
             return deepcopy(actions[:len(actions)-self.maximum()+self.attempts])
         raise ValueError('missing plan')
+
+
+class ManualDay(Plan,Day):
+    pass
 
 
 def continuation(game, direct, order, weather, random_state, *, fixed=None):
@@ -89,6 +93,8 @@ def continuation(game, direct, order, weather, random_state, *, fixed=None):
 
 
 class Desk:
+    day_type=ManualDay
+
     def __init__(self,mode='ok',*,two_days=False):
         self.two_days=two_days
         self.mode=mode
@@ -96,7 +102,7 @@ class Desk:
 
     def start(self,inherited):
         self.previous=None
-        self.day=ManualDay(self.mode)
+        self.day=self.day_type(self.mode)
         self.inherited=inherited
         g=Session() if inherited else self.day.game
         self.original={n:p.has[E] for n,p in g.w.people.items()}
@@ -111,12 +117,13 @@ class Desk:
             self.day.game=g
             self.day.branch='inherited-four'
             self.day.opening_day=g.w.day
-            g.views[self.day.seat]['view']+='\ninvented_mail'
+            if self.day_type is ManualDay:
+                g.views[self.day.seat]['view']+='\ninvented_mail'
         self.prepare()
 
     def advance_selected(self):
         prior=self.day
-        following=ManualDay(self.mode)
+        following=self.day_type(self.mode)
         following.game=deepcopy(prior.game)
         following.opening_day=prior.game.w.day
         following.branch=prior.branch+'-selected'
@@ -166,38 +173,45 @@ class Desk:
             self.start(not self.inherited)
             return
         if choice=='resolve':
-            control=deepcopy(self.day.game)
-            control.token=token_urlsafe(24)
-            direct=self.day.direct_plan()
-            self.stage='stopped'
-            try:
-                self.day.settle(self.ticket)
-            except (TimeoutError,ValueError):
-                return
-            self.stage='settled'
-            w=self.day.game.w
-            if self.day.physical:
-                try:
-                    self.trace=harvest_trace.reconstruct(control,self.day,direct)
-                except (ValueError,AssertionError):
-                    self.trace=None
-                try:
-                    self.waiting=continuation(deepcopy(control),[],self.day.execution_order,
-                                              tuple(w.trouble),w.rng.getstate(),
-                                              fixed=(self.day.seat,self.day.mock_orders))
-                except (ValueError,AssertionError):
-                    self.waiting=None
-            try:
-                self.comparison=continuation(control,direct,self.day.execution_order,
-                                             tuple(w.trouble),w.rng.getstate())
-            except (ValueError,AssertionError):
-                self.comparison=None
-                return
-            try:
-                self.history=project(self.day.game,control,self.day.seat)
-            except (ValueError,AssertionError):
-                self.history=None
+            self.resolve_day()
             return
+        self.review_choice(choice)
+
+    def resolve_day(self):
+        control=deepcopy(self.day.game)
+        control.token=token_urlsafe(24)
+        direct=self.day.direct_plan()
+        self.stage='stopped'
+        try:
+            self.day.settle(self.ticket)
+        except (TimeoutError,ValueError):
+            return
+        self.stage='settled'
+        w=self.day.game.w
+        if self.day.physical:
+            try:
+                self.trace=harvest_trace.reconstruct(control,self.day,direct)
+            except (ValueError,AssertionError):
+                self.trace=None
+            try:
+                self.waiting=continuation(deepcopy(control),[],self.day.execution_order,
+                                          tuple(w.trouble),w.rng.getstate(),
+                                          fixed=(self.day.seat,self.day.mock_orders))
+            except (ValueError,AssertionError):
+                self.waiting=None
+        try:
+            self.comparison=continuation(control,direct,self.day.execution_order,
+                                         tuple(w.trouble),w.rng.getstate())
+        except (ValueError,AssertionError):
+            self.comparison=None
+            return
+        try:
+            self.history=project(self.day.game,control,self.day.seat)
+        except (ValueError,AssertionError):
+            self.history=None
+        return
+
+    def review_choice(self,choice):
         self.day.decide(self.ticket,allow=choice=='approve')
         if choice.startswith('count-'):
             self.day.attempts=int(choice[-1])
@@ -306,7 +320,11 @@ class Desk:
         content.append('</table></div>')
         if self.comparison is not None:
             content.append(panel(self.history))
-        return ('''<!doctype html><html lang="en"><meta charset="utf-8">
+        return (PAGE+'''<p>One manual or delegated choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
+                ''.join(content)+'</main></html>').encode()
+
+
+PAGE='''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A day together · World Lab</title><style>
 body{max-width:780px;margin:4vh auto;padding:0 4%;background:#102535;color:#edf8f7;font:17px/1.5 system-ui}
@@ -318,12 +336,11 @@ table{width:100%;margin:24px 0;border-collapse:collapse;font-size:clamp(12px,3vw
 th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
 </style><main><small>WORLD LAB　/　SYNTHETIC REHEARSAL</small><h1>A day together</h1>
-<p>One manual or delegated choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
-                ''.join(content)+'</main></html>').encode()
+'''
 
 
-def service(port=0,mode='ok',*,two_days=False):
-    desk=Desk(mode,two_days=two_days)
+def service(port=0,mode='ok',*,two_days=False,desk_type=Desk):
+    desk=desk_type(mode,two_days=two_days)
     server=HTTPServer(('127.0.0.1',port),Handler)
     server.host=f'127.0.0.1:{server.server_port}'
     server.review=desk
