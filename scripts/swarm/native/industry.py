@@ -74,6 +74,7 @@ class Industry(Regions):
     matter, with_hands = (*RAWS, *FROM.values()), (*HANDS, "burn", "smelt", "build")
     raws, critical, works = RAWS, ("ore", "coal", "sand", "copper", KEEPS), Works
     plain = 4  # so much more of what has no region lies at a place, for whole bodies are built of it
+    live = 50  # to be awake for a day; at 100 there was no time for anything but gathering energy: docs/plans/industry.md
 
     def __init__(self, seed, people=50, matter=0.8, **more):
         super().__init__(seed, people=people, matter=matter, **more)

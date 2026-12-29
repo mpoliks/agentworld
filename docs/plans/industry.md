@@ -81,3 +81,29 @@ If beings die out before day 20, or nobody has built a body of any use by day 25
 - **All the salt lies in one far corner,** and seven of fifty began near it. This is what a region means, and it stays. In two days everybody was asking for salt, some at a price: "1 energy per 3 ore delivered".
 
 Nothing else is changed: the same seed, the same ground, the same seats, the same counts and the same rule for stopping. The second start is `industry-1301b`, and both together stay within the cap set for the first. The first is kept, and is not counted.
+
+### The second start failed
+
+29 December 2026, `industry-1301b`, stopped after day 25 by the rule above: nobody had built a body of any use. 42 of 50 were dead; from day 14 to day 19 the awake fell from 36 to 8. No iron, no glass, no machine.
+
+**Why.** All three pieces of work were now used more often, 1.41 a day instead of about 0.9, but only 0.73 of them for energy. The rest went to salt, matter and way. A day cost 1.89 (to be awake 1.00, to think 0.37, the rest work), and a piece of work without salt kept 0.25 in the first days and 0.45 by day 13. Those who gathered most energy lived longest: the ten who gathered least first slept on day 15, the ten who gathered most on day 22 or later. Eight of fifty ever held salt; four of them lived, and four of the other 42.
+
+**What was wrong with our free check.** Its scripts knew the whole map. `industry_blind.py` plays the same worlds with scripts that see 4 tiles, as agents do. On this very map 90% are awake on day 25 if they do nothing but gather energy, 44% if they look for salt with two pieces of work a day. And on four maps **nobody at all is awake on day 40 who gives half of its work to anything else**. So the world could be lived in, but only by doing one thing all day. It punished looking around, making and trying, which is what we want to see.
+
+**What there was to see before that.** All of it lies around the salt, where six or seven beings met:
+
+- A standing price: Imre sold salt at 4.00 energy each from day 6 on, and said so to all near.
+- Credit that nobody kept book of: Imre gave Orla 34.00 salt, "as before", for 136.00 energy at that price. Orla paid 12.00, and later 7.00 to wake and feed Imre. Orla wrote on day 10 that it could not pay in full. Imre never asked and went on delivering. Its own notes put the sales down as done ("Gave 4 salt for 16e"), while its energy fell from 26.40 on day 8 to 1.00 on day 16; living took a part of that too.
+- A venture with shares: a deep digger at 16,1. Imre to Esme: "Share deep energy 50/50". Wold gave 4.23 ore: "please record Wold's share of deep energy". Imre laid 15.64 salt and 5.23 ore on the site. Nobody had stone or copper, and nothing was built.
+- Care without a price: Wold, Orla and Imre woke each other and Pell with gifts of energy from day 17 on; all four lived.
+- Counted: 101 gifts, 10 swaps within two days between 11 beings, 18 messages with a price, no force.
+
+These are stories from one world, not findings.
+
+### What we change, and the check fixed before it is run
+
+One number: to be awake costs 0.50 a day instead of 1.00. Found on maps 1301 and 201 to 203, among eight settings. Everything else stays, so salt still triples what is kept and machines bring what they brought. On sixteen maps not used before, 301 to 316, it passes if
+
+1. who sees only 4 tiles and gives half of its work to other things is awake on day 40 in at least 90% of cases, and in at least 80% on the worst map;
+2. who looks for salt with two pieces of work a day is awake on day 40 in at least 85% of cases;
+3. with crews of 50, machines still bring more than hands in the last 15 days, on at least 12 of the 16 maps.

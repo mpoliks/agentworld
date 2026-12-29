@@ -83,6 +83,7 @@ class Sandbox:
     matter, with_hands = MATTER, HANDS  # other worlds may have more
     recalls, most_looks = False, 3  # is what came of the last acts told the next morning; looks a day
     more_acts = ()  # what a being can do here besides
+    live = LIVE  # energy to be awake for a day
 
     def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):
         self.seed, self.rng, self.day, self.log, self.judge, self.mind = seed, random.Random(seed), 1, [], judge, mind
@@ -729,7 +730,7 @@ class Sandbox:
         for p in self.living():
             p.works, p.gone_today, p.held = WORKS, 0, p.held if p.held and p.held >= self.day else False
             pages = math.ceil(len(p.memory) / PAGE)
-            need = self.cost(p, "live", LIVE) + (self.cost(p, "remember", PAGE_COST * pages) if pages else 0)
+            need = self.cost(p, "live", self.live) + (self.cost(p, "remember", PAGE_COST * pages) if pages else 0)
             if p.has[E] >= need:
                 self.spend(p, need, "staying awake")
                 if p.asleep:
@@ -768,7 +769,7 @@ You want to go on. Energy is what keeps you here: without it you fall asleep, an
 
 ENERGY
 - It comes from places on the ground and from nowhere else, and what is used is gone. Every place grows back a little each day, less and less as the days go by. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days.
-- Each morning you use {coin(LIVE)} to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory. Thinking takes more the longer you think. When it is not enough, you sleep.
+- Each morning you use {coin(self.live)} to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory. Thinking takes more the longer you think. When it is not enough, you sleep.
 - Asleep, you lose a fifth of your memory each day, and after {round(1 / FADE)} days you are gone, and what you held lies on the ground. Anybody can give you energy while you sleep; if it is enough, you wake the next morning.
 
 MATTER AND MADE THINGS
