@@ -14,7 +14,7 @@ On six fresh maps, Mistral Small 3.2 24B saw three versions of the same morning.
 
 **The model usually still moved when shown an empty field.** It wrote a note every time and never ordered gathering. Every response left one action slot unused. The identity note showed no advantage over arithmetic on the primary measure. These are six matched maps and one decision per condition. A response to an empty field could be mistaken for an economic preference.
 
-Earlier, [S7](seat/S7.md) found an apparent improvement driven entirely by a declining scripted comparator. In [S8](seat/S8.md), hiding a model-written identity note on one map coincided with rewriting it instead of gathering. The studies use different openings and remain separate. [S10](seat/S10.md) will restore each branch’s natural view after one intervention and follow four decisions.
+Earlier, [S7](seat/S7.md) found an apparent improvement driven entirely by a declining scripted comparator. In [S8](seat/S8.md), hiding a model-written identity note on one map coincided with rewriting it instead of gathering. The studies use different openings and remain separate. [S10](seat/S10.md) then restored each branch’s natural view after one intervention. On four fresh maps, every initially masked seat moved one day later to the same tile as its counterpart. On the two maps with an immediate energy shortfall, neither caught up by day 5. Four decisions cannot establish permanent loss.
 
 ### Scripted rehearsal · no LLM decisions
 
@@ -247,7 +247,7 @@ Times are UTC. Each entry is a snapshot. Refresh this page for the latest publis
 
 | Time | Change | Next |
 | --- | --- | --- |
-| 2026-12-29 05:44 | [S7–9](seat/S9.md) separated memory display from harvest. [J38–40](seat/J40.md) verified offline packaging. No new upstream feedback. | [S10](seat/S10.md) tests delayed harvest. |
+| 2026-12-29 05:44 | [S7–9](seat/S9.md) separated memory display from harvest. [J38–40](seat/J40.md) verified offline packaging. No new upstream feedback. | Inspect stock on arrival in [S10](seat/S10.md). |
 | 2026-12-29 04:44 | [R12–14](seat/R14.md) isolated horizon sensitivity. [J34–37](seat/J37.md) verified speech and clean export. Upstream and review check unchanged. | Test exported participant routes in isolation. |
 | 2026-12-29 03:44 | [R7–R11](seat/R11.md) tested liquidity, timing, mobility and renewable supply. | Check storage losses after collection stops. |
 | 2026-12-29 02:44 | [J28–30](seat/J30.md) added transfers, local replay and a hypothetical collector. [J31–32](seat/J32.md) checked ordered starting conditions. | Verify seven decisions with fresh approval each day. |
