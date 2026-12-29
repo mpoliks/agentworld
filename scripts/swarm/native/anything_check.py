@@ -1,6 +1,7 @@
 """Can beings live, and get somewhere, that work as little and know as little as the models did? Scripted beings, no models, no cost.
 
-python -m scripts.swarm.native.anything_check    # writes outputs/native/anything_check.json
+python -m scripts.swarm.native.anything_check              # writes outputs/native/anything_check.json
+python -m scripts.swarm.native.anything_check --written    # the world with writing, on other maps; writes outputs/native/written_check.json
 
 In the last run a model used 2 of its 3 pieces of work a day, the way included, and went for energy on 6 days of 10 and for other things on 4. These scripts do the same, by
 lot and whether they need it or not, and see 4 tiles. "alone": nobody helps anybody, and nobody but its owner has anything from a machine. "crews": eight who begin near each other
@@ -10,6 +11,7 @@ brings has to be fetched on foot. The rules were fixed before this was run: docs
 
 import json
 import random
+import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -18,6 +20,7 @@ from statistics import mean
 from scripts.swarm.native.anything import CATCH, Anything
 from scripts.swarm.native.regions_check import flip, go
 from scripts.swarm.native.sandbox import FULL, REACH, SEE, E, dist
+from scripts.swarm.native.written import Written
 
 DAYS, MAPS, CREW = 40, range(501, 517), 8
 THINK, WORK, FOR_ENERGY = 60, 2, 0.6  # energy for a day's thinking; pieces of work used in a day; the share of days on which it goes for energy
@@ -30,8 +33,8 @@ def worth(left):
 
 
 def one(job):
-    seed, crews = job
-    w, rng = Anything(seed), random.Random(f"{seed}:lots")
+    seed, crews, World = job
+    w, rng = World(seed), random.Random(f"{seed}:lots")
     w.engineer = lambda text, shares: ({text: 0.5}, "")
     known, crew, mill = {n: {a} for n, a in w.lives_on.items()}, {}, {}
     if crews:
@@ -116,8 +119,8 @@ def one(job):
             "held": sum(p.has[E] for p in w.living()) / 100 / n}  # fmt: skip
 
 
-def check(maps=MAPS):
-    jobs = [(s, c) for c in (False, True) for s in maps]
+def check(maps=MAPS, World=Anything):
+    jobs = [(s, c, World) for c in (False, True) for s in maps]
     with ProcessPoolExecutor(4) as pool:
         got = list(pool.map(one, jobs))
     alone, crews = got[: len(got) // 2], got[len(got) // 2 :]
@@ -132,6 +135,7 @@ def check(maps=MAPS):
 
 
 if __name__ == "__main__":
-    out = check()
-    Path(__file__).resolve().parents[3].joinpath("outputs/native/anything_check.json").write_text(json.dumps(out, indent=1) + "\n")
+    written = "--written" in sys.argv
+    out = check(range(601, 617), Written) if written else check()
+    Path(__file__).resolve().parents[3].joinpath(f"outputs/native/{'written' if written else 'anything'}_check.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

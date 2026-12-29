@@ -7,7 +7,8 @@ python -m scripts.swarm.native.anything_counts anything-1401 --talk     # what w
 import argparse
 import json
 import pickle
-from collections import Counter
+import re
+from collections import Counter, defaultdict
 
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST
@@ -38,6 +39,24 @@ def machines(w):
         elif e["kind"] == "give" and str(e["to"]).startswith("program"):
             rows[int(e["to"].split()[1])]["fed by"][e["by"]] += e["units"] / 100
     return {n: r for n, r in rows.items() if r["built by"] or r["there from the start"]}
+
+
+CLAIM = re.compile(r"\b(owe|owes|owed|owing|debt|still waiting|please pay|repay)\b", re.IGNORECASE)
+
+
+def debts(w):
+    """For every two beings between whom a debt was claimed: all that was handed over, what was claimed, and what was written, to be read by hand."""
+    claims, gave, wrote = defaultdict(list), defaultdict(list), defaultdict(list)
+    for e in w.log:
+        if e["kind"] in ("say", "wrote") and CLAIM.search(e["text"]):
+            ears = e["to"] if isinstance(e.get("to"), list) else []
+            who = {n for n in w.people if n != e["by"] and re.search(rf"\b{n}\b", e["text"])} | (set(ears) if len(ears) == 1 else set())
+            at = CLAIM.search(e["text"]).start()
+            for n in who:
+                (wrote if e["kind"] == "wrote" else claims)[tuple(sorted((e["by"], n)))].append(f"day {e['day']} {e['by']}: {' '.join(e['text'][max(0, at - 90) : at + 130].split())}")
+        elif e["kind"] == "give" and e["by"] in w.people and e["to"] in w.people:
+            gave[tuple(sorted((e["by"], e["to"])))].append(f"day {e['day']} {e['by']} > {e['to']} {e['units'] / 100:g} {e['what']}" + (f' "{e["text"][:90]}"' if e["text"] else ""))
+    return {k: (gave[k], claims[k], wrote[k]) for k in sorted({*claims, *wrote})}
 
 
 def count(g, w):
@@ -78,6 +97,13 @@ def count(g, w):
         "4 messages": len(S),
         "4 with a price": sum(bool(PRICE.search(e["text"])) for e in S),
         "4 of later or together": sum(bool(LATER.search(e["text"])) for e in S),
+        "5 pieces of writing": len({e["number"] for e in of("wrote")}),
+        "5 on machines": len({e["number"] for e in of("wrote") if e["on"]}),
+        "5 lines written": len(of("wrote")),
+        "5 beings who wrote": len({e["by"] for e in of("wrote")}),
+        "5 pieces in several hands": sum(len({e["by"] for e in of("wrote") if e["number"] == n}) > 1 for n in {e["number"] for e in of("wrote")}),
+        "5 read by another than who wrote": sum(e["hands"] != [e["by"]] for e in of("read")),
+        "5 handed on": len(of("writing handed")),
         "things invented": [(e["thing"], e["by"], e["helps"], e["amount"]) for e in of("invent")],
         "copies, merged": [len(of("born")), len(of("merged"))],
         "force": len(of("force")),
@@ -91,6 +117,8 @@ def main():
     parser.add_argument("name")
     parser.add_argument("--talk", action="store_true")
     parser.add_argument("--machines", action="store_true", help="one line for each new machine")
+    parser.add_argument("--debts", action="store_true", help="every claim of a debt beside what was handed over")
+    parser.add_argument("--writing", action="store_true", help="all that was written")
     a = parser.parse_args()
     folder = hr.OUT / f"sandbox-{a.name}"
     last = max((folder / "days").glob("*.pkl"), key=lambda f: int(f.stem))
@@ -99,6 +127,15 @@ def main():
         for e in w.log:
             if e["kind"] == "say" and (PRICE.search(e["text"]) or LATER.search(e["text"])):
                 print(f"{e['day']:>3} {e['by']} to {e['to']}: {e['text'][:400]}")
+        return
+    if a.debts:
+        for k, (gave, claims, wrote) in debts(w).items():
+            print("##", " and ".join(k), *(f"\n   {t}: {x}" for t, v in (("gave", gave), ("wrote", wrote), ("claim", claims[:12])) for x in v))
+        return
+    if a.writing:
+        for e in w.log:
+            if e["kind"] == "wrote":
+                print(f"{e['day']:>3} {e['by']}, writing {e['number']}" + (f" on program {e['on']}" if e["on"] else f" of {e['of']}") + f": {' '.join(e['text'].split())}")
         return
     if a.machines:
         for n, r in machines(w).items():

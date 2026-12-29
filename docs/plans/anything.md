@@ -129,3 +129,27 @@ Nobody denied a debt that they knew of, and almost everybody paid what was claim
 - A machine just under 24.00 of matter does nothing at all. A little rust switches it off. It should get weaker bit by bit.
 - A lock takes "harbour15" for a wrong word when the word is "harbour 15". The word was passed round without the space, 28 tries at that lock failed (some were mere guesses), and 233 energy lie in that pump untouched.
 - Nobody can write anything down where others can read it, although somebody made a clay tablet. The world gave it "remembering, 10% better". A real tablet would hold what is written on it.
+
+## The second run: the same world, in which marks stay
+
+Written before anything of it was run. `scripts/swarm/native/written.py`, `anything_run.py --seed 1401 --written`.
+
+**What changes.**
+
+1. *Writing.* Marks can be put on anything solid. A piece of writing takes 1.00 of any matter and has room for 2000 characters. It stays word for word, nobody can change it, whoever holds it or is within 2 tiles of where it lies can read it and add to it, and every hand can be told from every other. It can be handed on, laid down, picked up and destroyed, and it can be put on the outside of a machine. The page says this and nothing about what it could be for.
+2. *A small machine* does a small part of a piece of work, where it did nothing.
+3. *A word* opens a lock however it is spaced or capitalised.
+
+Map, beings, trades, first machines and models are those of the first run.
+
+**What is counted.** The counts of the first run, and:
+
+- *Is there writing?* How many pieces, by how many beings, on what, what for (debts, prices, notes to oneself, signs, agreements, other), and read by whom.
+- *Do debts go wrong less often?* Every claim of a debt is set beside what was handed over (`anything_counts --debts`), and each credit deal with a clear end is judged as in the first run: settled as agreed, or gone wrong because somebody's record was wrong. In the first run at least 7 of about 22 went wrong. Unpaid and open deals are listed apart.
+- *Were the deals that went wrong written down?* If the written ones go wrong as often as the others, writing is not the cure.
+
+**How it will be read.** If nobody writes down a deal, then a way to keep records is not enough to bring them forth, and that is the finding. If they do, and fewer deals go wrong, that fits the idea that memory is the friction here; it does not prove it, with one run on each side, three changes at once and one reader who knows which run is which.
+
+**Before it:** the free check with its three rules, unchanged, on the maps 601 to 616. **It is stopped** on day 15 if fewer than 35 are awake.
+
+A limit: a piece of writing that somebody holds cannot be taken by force. One that lies on the ground can be taken by anybody.

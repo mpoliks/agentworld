@@ -84,6 +84,10 @@ class Machine(Works):
     def strength(self):
         return min(BIG, (sum(self.body.values()) + BODY // 10) // BODY) if self.body else 0
 
+    def pieces(self):
+        """The same, as it is told."""
+        return self.strength()
+
 
 class Anything(Industry):
     works, head, most_looks, plain = Machine, 2, 5, 4
@@ -160,7 +164,7 @@ class Anything(Industry):
         if sum(z.at == p.at and not z.gone for z in self.programs.values()) >= 8:
             raise No("there is no room for another machine here")
         n = len(self.programs) + 1
-        z = self.programs[n] = Machine(n, tuple(p.at), p.name, "", text, self.day)
+        z = self.programs[n] = self.works(n, tuple(p.at), p.name, "", text, self.day)
         self.note("program", number=n, by=p.name, at=z.at, about=text, code="")
         return z
 
@@ -443,13 +447,13 @@ class Anything(Industry):
     def frame(self, z):
         good = [f"{k} {round(100 * v)}%" for k, v in z.powers().items() if v >= 0.005]
         made = ", ".join(f"{coin(n)} {t}" for t, n in z.body.items() if n) or "nothing"
-        return f"{z.about or 'a machine'}, made of {made}. It is good for {z.strength()} pieces of work a night, and at: {', '.join(good) or 'nothing'}"
+        return f"{z.about or 'a machine'}, made of {made}. It is good for {z.pieces()} pieces of work a night, and at: {', '.join(good) or 'nothing'}"
 
     def show(self, p, z):
         good = ", ".join(f"{k} {round(100 * v)}%" for k, v in z.powers().items() if v >= 0.005) or "good at nothing"
         n = z.strength()
         text = Sandbox.show(self, p, z)
-        return text.replace(f"body good for {n}", f"{n} pieces of work a night ({good})", 1) if n else text.replace("body of ", f"{good}, but too small to work yet: ", 1)
+        return text.replace(f"body good for {n}", f"{z.pieces()} pieces of work a night ({good})", 1) if n else text.replace("body of ", f"{good}, but too small to work yet: ", 1)
 
     def view(self, name):
         text = super().view(name)
