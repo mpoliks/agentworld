@@ -1,5 +1,25 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 12:46 UTC
+
+### Hosted LLM decisions · does a successor repay?
+
+[Upstream J5](https://github.com/mpoliks/agentworld/blob/ac89b5f/docs/plans/debt.md#what-came-of-it) reports **47/60** payments with the original memory, **46/60** after announcing a successor, and **0/60** with the debt words removed. Six models, 180 attempts, one selected historical obligation. The team incorporated our [reader review](seat/DEBT-review.md) before examining outcomes. Our [independent calculation](seat/debt_table_check.py) reproduces the published 95% ranges for the fall in payments, −11.67 to +15.00 points for succession and +70.00 to +86.67 points for removing the words. These are aggregate checks. Smaller succession effects remain possible.
+
+### World Lab · two-worker investigations stopped
+
+[DRYHOME](seat/DRYHOME.md) stopped in practice. In [LIQUID8](seat/LIQUID8.md), both low-balance seats slept and died. The visible survivor observations initially matched across conditions. In [PARTS8](seat/PARTS8.md), 32 freely chosen three-action bundles produced stockpiles without fabrication, speech or transfer. Neither design establishes how often agents would cooperate in an open economy. These studies are closed.
+
+**Offline controls and source audits** · [Speech](seat/SPEECH-audit.md) · [Balances](seat/LIQUID-bound.md) · [Restart](seat/RESTART.md) · [Tool lifetime](seat/KITLIFE.md)
+
+### Inherited histories and participants
+
+[Debt census](seat/DEBT-audit.md) indexing and allocation passed five synthetic checks. Marek identified a separate event stream. No historical count yet. [Seven mornings](seat/J54.md) has a [participant guide](seat/J57.md) and an [inherited-seat design](seat/J56.md). No human observations. The [open-world proposal](seat/OPEN-WORLD.md) starts with existing machines and separates visible capacity from what agents learn by inspection.
+
+### Next · eight whole economies
+
+[Marek lifted the upstream hold](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8185737271). [WHOLE1](seat/WHOLE1.md) specifies 50 founding seats per world, 40 days of growth and four 20-day continuations. The primary comparison tracks working shared machines under model reassignment with notes preserved. [The revised runner](https://github.com/mpoliks/agentworld/commit/89755a9) changes **400 of 400** founder model labels across eight seeds. We checked the allocation independently. The 84 unchanged slots applied only to the earlier version. The revised runner checks the split morning and interrupts incomplete days. No WHOLE1 model calls. Next verify endpoint scoring on synthetic events and review unresolved requests before launch.
+
 ## 29 December 2026 · 11:44 UTC
 
 ### Hosted LLM decisions · can the map organize work?

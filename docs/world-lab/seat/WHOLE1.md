@@ -16,11 +16,19 @@ No eligible machines means undefined, never 100% persistence or zero. Report all
 
 ## Interpretation and checks
 
-- Reallocation is partial. Reproducing the two panel shuffles on founder slots gives 11, 9, 9, 9, 16, 10, 11 and 9 unchanged model labels respectively, 84/400 overall. At the split measure actual exposure among living seats and contributing lineages because copies inherit the founder model. No claim about a human handover.
+- **Revised before play at 89755a9.** All 400 founder slots change model in B and D. The runner groups identical models contiguously around a circle of 50 seats and rotates by 15. No group exceeds 15 and the reverse distance is 35. The rotation preserves each count and cannot overlap a group with itself. Independent arithmetic verified zero unchanged slots for each specified seed. Surviving lineages can have a different mix from the full founder panel. **Historical check on superseded eb41068 only.** Reproducing the two panel shuffles on founder slots gives 11, 9, 9, 9, 16, 10, 11 and 9 unchanged model labels respectively, 84/400 overall. At the split measure actual exposure among living seats and contributing lineages because copies inherit the founder model. No claim about a human handover.
 - Removing notes changes subsequent memory upkeep and possible sleep. Morning 41 upkeep is already settled. Log energy saved at the first subsequent upkeep using actual pre-charge page counts and tool discounts. Separate resource effects from information claims. Never infer that surviving machines received no information from outside their own records.
 - Report material output, wakefulness, same-asset flows, explicit promises, transfers and attributed returns separately. Manually check the productive contribution of machines. Repeat descriptively with distinct founding lineages and with positive realized output. No automatic firm or debt classification.
 - Branches share a prehistory. They do not necessarily share later random draws after actions diverge. Preserve branch provenance and random states. Record world seed separately from the panel shuffle seed.
 
-## Launch blockers
+## Original launch review at eb41068
 
 Use a validated isolated Linux environment and audit how missing responses, cumulative limits, checkpoint integrity and resume identity are handled before authorizing any model traffic. The current [daily loop](https://github.com/mpoliks/agentworld/blob/eb41068/scripts/swarm/native/sandbox_run.py#L94-L148) can turn a lost response into empty actions and persist the day. A latest checkpoint can precede morning 41. A normal completion message alone proves neither day count nor response completeness. Fail closed on technical failures and never resubmit unresolved requests. A valid poor choice remains part of the history. Check all six model routes and the judge before launch. No substitution or privileged container assumed.
+
+## Revision before play · 89755a9
+
+[Marek agreed with the endpoint](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8185907636). Use the [new allocation](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/native/handover.py), require the explicit morning 41 split and verify completion at morning 61. The outcome, comparison and seeds are unchanged. Disallow mixed-version checkpoints.
+
+The revised whole-world loop aborts before applying a batch with a missing seat response. It can restart the day up to ten times from a morning checkpoint. That protects settlement, but automatic transport retries still need a separate check against unresolved requests. A missing response does not prove that the provider never processed it. Preserve all answered calls and stop on ambiguity.
+
+The new Docker wrapper uses a Linux environment with additional permissions and a writable repository mount. Its upstream Linux check does not establish local compatibility. No Docker or model execution here. The first seed still needs all four continuations before expanding.
