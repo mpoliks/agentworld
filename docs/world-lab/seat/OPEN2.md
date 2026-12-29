@@ -37,3 +37,9 @@ Test the prospectively required attainable individual advantage at actual output
 ### Hosted gate
 
 Freeze [six exact checks and arm-specific prompts](open2_rules.py) before sending any request. Use the same native activation floor in the four hosted arms. Require all six exact parsed action matches. Each check uses an isolated context. CE and SE have effective kit. CI and SI have inert kit. Daily reports preserve matched day order. At most 150 requests including checks. No replacement map, retry or expansion.
+
+## Hosted result · stopped, no economic decisions
+
+Mistral Small 3.2 24B Instruct on Parasail BF16 through OpenRouter produced the requested fractional fabrication and two gathers on the first check. On the second check the stated inventory contained metal and no stone. The model attempted fabrication before gathering. The frozen condition required gathering first and leaving two slots unused. Both responses parsed. Stopped at check 2 without a retry. No arm was played.
+
+The prompt also omitted what was on the current tile. It determined which command to issue but did not guarantee the fallback gather could physically succeed. The failed check combined an inventory comparison, conditional instruction and slot ordering. It did not independently test these skills. No conclusion about a model’s propensity to cooperate, fabricate or select efficient plans is warranted. The physical results above remain scripted.

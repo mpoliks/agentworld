@@ -5,7 +5,7 @@ from scripts.swarm.native.sandbox import dist
 
 
 def harvest(x):
-    return min(x, round(300*(0.25 + 0.75*min(1,x/3000))))
+    return min(x, round(300*(0.25 + 0.75*min(1,x/3000))*100/100))
 
 
 def bounds():
@@ -23,6 +23,7 @@ def bounds():
         assert supply <= 10000
         for _ in range(14):
             left -= harvest(left)
+        assert max(3900,3750,supply-left) < rows[-1]['seats'][i]['gross']
         print(i, supply, supply-left, rows[-1]['seats'][i]['gross'])
 
 
