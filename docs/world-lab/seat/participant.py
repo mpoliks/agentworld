@@ -6,7 +6,13 @@ from html import escape
 from local_map import render_map, STYLE
 from integrated import Desk, PAGE, Plan, Session, service
 from serve import E, dist
-from scripts.swarm.native.sandbox import REACH
+from scripts.swarm.native.sandbox import REACH, HEAR, TALK
+
+BROADCAST='I am here.'
+SPEECH_COST=(TALK*len(BROADCAST)+99)//100
+SPEECH_NOTE=(f'Broadcast to awake neighbors within {HEAR} tiles when you act. '
+             f'Cost if delivered · {SPEECH_COST/100:.2f} energy. '
+             '“Heard” counts deliveries. The collectors ignore messages and cannot reply.')
 
 
 def recipients(view):
@@ -26,6 +32,8 @@ class LocalDay(Plan):
         self.approved=None
 
     def direct_plan(self):
+        if self.choice=='speak':
+            return [dict(do='say',to='all',text=BROADCAST)]
         if self.choice in self.targets:
             return [dict(do='give',to=self.targets[self.choice],what=E,units=1)]
         return super().direct_plan()
@@ -78,6 +86,7 @@ class Participant(Desk):
         super().prepare()
         self.hypothetical=None
         self.day.targets=recipients(self.day.game.frames[-1])
+        self.labels['speak']=f'Broadcast “{BROADCAST}”'
         self.labels.update({k:f'Try giving {name} 1.00 energy'
                             for k,name in self.day.targets.items()})
 
@@ -120,6 +129,8 @@ class Participant(Desk):
             out.append(f'<p>Decisions completed · {len(self.records)} of {self.limit}</p>')
         if self.stage=='settled' or self.previous:
             out.append('<p>Last action report · '+escape(' / '.join(frame['feedback']) or 'Waited.')+'</p>')
+        if any(record[1]=='speak' for record in self.records):
+            out.append('<p>'+escape(SPEECH_NOTE)+'</p>')
         out.append(render_map(frame,self.options()))
         out.append('<details open><summary>Local observation</summary><pre>'+escape(frame['view'])+'</pre></details>')
         if self.stage in ('review','approved'):
@@ -132,7 +143,9 @@ class Participant(Desk):
             if not d.direct_plan():
                 out.append('<li>Wait</li>')
             out.append('</ol>')
-            if d.choice in d.targets:
+            if d.choice=='speak' and not any(record[1]=='speak' for record in self.records):
+                out.append('<p>'+escape(SPEECH_NOTE)+'</p>')
+            elif d.choice in d.targets:
                 out.append(f'<p>One transfer only. Delivery fails if the recipient moves beyond '
                            f'{REACH} tiles before your turn. No agreement or repayment is implied.</p>')
             elif d.physical:

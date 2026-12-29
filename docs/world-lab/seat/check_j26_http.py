@@ -4,7 +4,7 @@ from check_j26 import clean,Participant
 from participant import Week
 
 
-def play(s,inherited,transfer=False):
+def play(s,inherited,transfer=False,speech=False):
     def request(html='',action='',status=200):
         c=HTTPConnection(s.host,timeout=4)
         if action:
@@ -32,11 +32,15 @@ def play(s,inherited,transfer=False):
         d.day.game.views[list(d.day.game.views)[1]]['view']='SENTINEL'
         d.initial='SENTINEL'
         plan=next(iter(d.day.targets)) if transfer else 'delegate'
+        if speech:
+            plan='speak'
         for action in (plan,'approve','revoke','change',plan,'approve','resolve'):
             page=request(page,action)
         assert 'Last action report' in page and 'Your two decisions' not in page
         if transfer:
             assert 'You gave' in page and 'gave you' not in page
+        if speech:
+            assert 'heard you.' in page and 'ignore messages' in page and 'said to all near' not in page
         assert 'Hypothetical' not in page
         second=request(page,'next')
         request(page,'next',409)
@@ -48,7 +52,7 @@ def play(s,inherited,transfer=False):
                 for action in ('next','wait','approve','resolve'):
                     second=request(second,action)
         assert second.count('<summary>Day ')==d.limit
-        assert ('Delegated collector' in second)==(not transfer)
+        assert ('Delegated collector' in second)==(not transfer and not speech)
         assert 'Hypothetical · What would' in second
         assert second==request()
         assert '<form' not in second and 'Rehearsal complete' in second
@@ -64,6 +68,10 @@ if __name__=='__main__':
             task.result()
         with service(two_days=True,desk_type=Participant) as s, ThreadPoolExecutor(max_workers=1) as pool:
             task=pool.submit(play,s,inherited,True)
+            s.serve_forever(poll_interval=.05)
+            task.result()
+        with service(two_days=True,desk_type=Participant) as s, ThreadPoolExecutor(max_workers=1) as pool:
+            task=pool.submit(play,s,inherited,False,True)
             s.serve_forever(poll_interval=.05)
             task.result()
         with service(two_days=True,desk_type=Week) as s, ThreadPoolExecutor(max_workers=1) as pool:
