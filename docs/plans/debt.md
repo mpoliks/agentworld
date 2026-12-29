@@ -61,4 +61,4 @@ We report every model by itself, but without a verdict: ten tries are too few. W
 
 One day for each model on another morning, day 39, before there was a debt, to see that answers can be read. It has a limit on spending of its own, and so has the study.
 
-**Changed after the first trial, before the study.** Claude Haiku 5.5 was to play as well. Its host's content filter stopped its only answer, so it is left out and GLM 5.3 Flash plays instead. DeepSeek thought until its 8,000 tokens were used up and said nothing, so every model may now write 16,000. The other four answered as they should.
+**Changed after the first trial, before the study.** Claude Haiku 5.5 was to play as well. Its host's content filter stopped its only answer, so it is left out and GLM 5.3 Flash plays instead. DeepSeek thought until its 8,000 tokens were used up and said nothing, so every model may now write 16,000. The other four answered as they should, and in a second trial all six did. In the new seat every look costs Yomur the energy of a usual look, however long the player thinks, so that long thinkers do not go hungry for it.
