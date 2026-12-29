@@ -1,0 +1,51 @@
+{
+ "pull 0.7": {
+  "alone": {
+   "gathered": 1.67,
+   "awake": 0.87,
+   "last": 0.69,
+   "held": 23.11
+  },
+  "trading": {
+   "gathered": 2.19,
+   "awake": 0.87,
+   "last": 0.78,
+   "held": 55.37
+  },
+  "held by role": {
+   "salt": 42.3,
+   "carry": 35.8,
+   "energy": 65.8
+  },
+  "trading better on": 13,
+  "maps": 16,
+  "p": 0.0003
+ },
+ "pull 0": {
+  "alone": {
+   "gathered": 2.3,
+   "awake": 0.98,
+   "last": 0.97,
+   "held": 49.65
+  },
+  "trading": {
+   "gathered": 3.0,
+   "awake": 0.96,
+   "last": 0.94,
+   "held": 93.06
+  },
+  "held by role": {
+   "salt": 74.6,
+   "carry": 90.7,
+   "energy": 101.1
+  },
+  "trading better on": 16,
+  "maps": 16,
+  "p": 5e-05
+ },
+ "gain with regions minus gain without": {
+  "mean": -0.18,
+  "larger on": 5,
+  "p": 0.1164
+ }
+}

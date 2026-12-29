@@ -29,3 +29,19 @@ Beings are told these facts, and not that there are regions, nor where. Nothing 
 If 1 or 4 fails, no model plays in it and the world is changed again.
 
 **What it cannot show.** The scripts know the whole map, keep every bargain and never meet a thief. So it shows that trade can pay, not that anybody will find it out. Machines are in the world and in its tests, but not in this check. And we have seen models give away what they could have asked a price for, even when they had a reason to ask ([deep_physics.md](deep_physics.md)). A world where trade pays may still turn out to have none, and only then would that say something about the agents.
+
+## Result of the free check
+
+29 December 2026, maps 101 to 116, at b6b8518. Numbers: `outputs/native/regions_check.json`. Energy gathered for each being and day:
+
+| | Alone, best of eight ways in hindsight | Trading | Trading better on |
+|---|---|---|---|
+| With regions | 1.67 | 2.19 | 13 of 16 maps, p < 0.001 |
+| Without | 2.30 | 3.00 | 16 of 16 maps, p < 0.001 |
+
+1. **Trade pays: passed.** 31% more with regions, 30% without.
+2. **It pays everybody: passed.** With regions diggers hold 42 on the last day, carriers 36, gatherers 66, and those who live alone 23.
+3. **Regions matter: failed.** The gain is not larger with them (0.18 less, p = 0.12). On three maps we had seen it grow with the regions, and that did not hold. They make life harder with and without trade.
+4. **Nobody is forced: passed.** Awake on 87% of all days when living alone.
+
+**Two faults in the check, found by Roberto Alonso Trillo** in [an audit of the code](https://github.com/mpoliks/agentworld/blob/bac3e10/docs/world-lab/seat/REGIONS-AUDIT.md) and not mended yet. The maps with and without regions also differ in how much lies at their sites, so point 3 is no clean comparison. And a carrier can pay a digger who sleeps and get nothing for it, which is a hidden gift and may flatter trading in points 1 and 2. The check has to be run again without them before a model plays here.
