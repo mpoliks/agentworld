@@ -40,3 +40,13 @@ A separate comparison with identical fixed skills in both arms would isolate how
 ## Reproduction
 
 From this directory run `python3 regions_inputs.py` and `python3 -m unittest test_regions_inputs`. The [draw-count calculation](regions_inputs.py) and [explicit placement check](test_regions_inputs.py) agree on the eight development layouts. Both are independent reconstructions of the pinned generator. No canonical engine files changed.
+
+## Follow-up · 29 December 2026 · ff5227f
+
+**Static review of the development branch.** The [map code](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/regions.py#L50-L78) separates site contents from placement. The [swap helper](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/regions_check.py#L56-L64) checks wakefulness and records whether both recipients gained. The [third condition](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/regions_check.py#L134) gives everyone maximum skill. This changes average productivity as well as removing learning. Interpret the difference as sensitivity to that joint change. No new maps were run here.
+
+### Machine lookup is shadowed
+
+Before model play, check a separate regression. [Regions.machine](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/regions.py#L43-L44) and [Industry.machine](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/industry.py#L64-L67) are now classes. Both shadow [Sandbox.machine](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/sandbox.py#L256), the method that finds an existing program. A [build](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/sandbox.py#L452-L453) calls the class with two arguments. The inherited [constructor](https://github.com/mpoliks/agentworld/blob/ff5227f/scripts/swarm/native/sandbox.py#L63) needs six. The action handler catches TypeError and can log a valid action as unclear. Similar calls occur in reading, rewriting and picking up machines.
+
+Rename the class selector to `machine_type` in both subclasses and use it in `do_place`, leaving the lookup method intact. In each world, place a program, read it, build with available material and verify the material ledger and the stored program ID. A salt-only benchmark does not exercise this path. This observation concerns the draft, with no change to the completed WHOLE1 results.
