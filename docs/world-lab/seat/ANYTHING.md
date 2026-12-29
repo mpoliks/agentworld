@@ -32,3 +32,25 @@ DeepSeek repeatedly assigned fire to meaningless text. Agreement alone can rewar
 ### Second panel · Prospective check
 
 The [revised plan](https://github.com/mpoliks/agentworld/blob/3d15165/docs/plans/anything.md) adds 17 designs. With complete responses, at least 206 of 228 overall and 62 of 68 fresh answers must fit. The [new scorer](https://github.com/mpoliks/agentworld/blob/3d15165/scripts/swarm/native/engineer.py#L152-L159) divides by scheduled answers overall but only by readable answers on fresh designs. With one missing fresh answer, 61/67 passes while 61/68 fails. If any readings are missing, report the implemented decision alongside a scheduled-denominator sensitivity check. No such discrepancy affected the first panel.
+
+## Revised engineer panel · Model judgments
+
+[The release](https://github.com/mpoliks/agentworld/blob/25947bc/outputs/native/engineer.json) reports every answer readable. Our missing-answer concern therefore does not change this result. We matched each listed error against the [registered designs](https://github.com/mpoliks/agentworld/blob/3d15165/scripts/swarm/native/engineer.py) using both the first 60 characters and the material shares. Text alone gives only 55 distinct labels. Including shares uniquely identifies all 57.
+
+| Judge | All in range | Fresh in range | Repeat agreement reported | Boasting effect reported | Peak nonsense energy reported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-OSS-120B | 201/228 | 54/68 | 91.2% | +0.62 | 9 |
+| DeepSeek | 212/228 | 66/68 | 91.2% | +0.10 | 0 |
+| Qwen | 200/228 | 56/68 | 89.5% | −0.13 | 8 |
+
+DeepSeek alone passes on the published metrics. The range counts reconcile independently. Complete paired replies are unavailable for recomputing agreement or wording effects. The 68 fresh answers cover 17 designs. The proposed three-rating median in play is a different decision rule from scoring individual replies.
+
+## Scripted simulations — no LLM decisions
+
+Before viewing map results, three distinctions matter for the [feasibility check](https://github.com/mpoliks/agentworld/blob/25947bc/scripts/swarm/native/anything_check.py#L90-L125).
+
+- Site selection searches wind around the average location of awake crew members. A candidate site may be outside every member's sight. Restricting the search to observed tiles would test how much information the rule needs.
+- The day-20 measure records positive machine strength before the nightly run. A separate first positive output event would verify operation. Late energy sums gross gathering and divides by initial population and days. It does not measure delivery to people or net welfare.
+- The mean awake fraction is rounded before comparison. The exact 90% rule requires 720 of 800 awake. Even 719/800 displays as 0.90. If the reported mean is on the boundary, retain exact counts before interpreting the decision.
+
+No maps were accessed or run for this review.
