@@ -34,3 +34,9 @@ The [native source](https://github.com/mpoliks/agentworld/blob/268b912/scripts/s
 Event numbers are zero-based. Text cues prioritize inspection only. Review all uncued movements and records too. Trace ground pickups, machine handovers, removal, copying, merging and death separately using the retained event pointers. Merging and dismantling can move unitemized holdings. A copy can inherit the same note without a second principal. Those transitions require individual review before declaring a debt repaid or outstanding.
 
 Run `python3 -B -m unittest test_debt_index` here for invented examples. Two fixture tests passed. No authorized standalone historical log found in the repository listing. No loan count or repayment estimate yet.
+
+## Allocation check · invented flows only
+
+[debt_allocate.py](debt_allocate.py) checks manually linked same-asset principal against indexed movements. Pass all claims for a history together. A 15-unit payment can retire five and advance ten. Using all fifteen as new money as well would overspend the event. An eight-unit return leaves two outstanding. If three subsequently move back and two are linked, the last unit stays unclassified. Neither timing nor direction alone establishes intent.
+
+Keep ambiguous readings in separate allocation scenarios. Record disputed or coerced recovery apart from voluntary payment. Retain the promise, evidence pointers, consent, maturity and reader disagreement separately. Third-party payments, assignment, conversion, interest and inheritance require explicit review outside this checker. Outstanding at cutoff does not mean default. Run `python3 -B -m unittest test_debt_allocate test_debt_index` for five synthetic checks. All passed. No historical observations used.
