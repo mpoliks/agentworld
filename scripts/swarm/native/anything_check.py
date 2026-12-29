@@ -2,6 +2,7 @@
 
 python -m scripts.swarm.native.anything_check              # writes outputs/native/anything_check.json
 python -m scripts.swarm.native.anything_check --written    # the world with writing, on other maps; writes outputs/native/written_check.json
+python -m scripts.swarm.native.anything_check --long       # the same world for 200 days, on eight more maps; writes outputs/native/written_long.json
 
 In the last run a model used 2 of its 3 pieces of work a day, the way included, and went for energy on 6 days of 10 and for other things on 4. These scripts do the same, by
 lot and whether they need it or not, and see 4 tiles. "alone": nobody helps anybody, and nobody but its owner has anything from a machine. "crews": eight who begin near each other
@@ -12,8 +13,9 @@ brings has to be fetched on foot. The rules were fixed before this was run: docs
 import json
 import random
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 from statistics import mean
 
@@ -32,8 +34,9 @@ def worth(left):
     return min(left, FULL * (0.25 + 0.75 * min(1, left / 3000)))
 
 
-def one(job):
+def one(job, days=None):
     seed, crews, World = job
+    days = days or DAYS
     w, rng = World(seed), random.Random(f"{seed}:lots")
     w.engineer = lambda text, shares: ({text: 0.5}, "")
     known, crew, mill = {n: {a} for n, a in w.lives_on.items()}, {}, {}
@@ -62,7 +65,7 @@ def one(job):
         while p.at == at and p.works > idle and w.act(p.name, {"do": "gather"}).startswith("You gathered"):
             pass
 
-    while w.day <= DAYS:
+    while w.day <= days:
         for p in w.awake():
             look(p)
         for p in w.awake():
@@ -111,12 +114,32 @@ def one(job):
         w.end_day()
         awake.append(len(w.awake()))
     for e in w.log:
-        if e["kind"] == "gather" and e["what"] == E and e["day"] > DAYS - 10:
+        if e["kind"] == "gather" and e["what"] == E and e["day"] > days - 10:
             energy["wind" if e.get("source") else "ground"] += e["got"] / 100
     w.audit()
     n = len(w.people)
+    if days > DAYS:
+        return by_twenty(w, days)
     return {"seed": seed, "awake on day 25": awake[24] / n, "awake": awake[-1] / n, "living": len(w.living()) / n, "energy, last 10 days": sum(energy.values()) / n / 10, "new machines at work": len(first), "first on day": min(first.values(), default=None),
             "held": sum(p.has[E] for p in w.living()) / 100 / n}  # fmt: skip
+
+
+def by_twenty(w, days):
+    """Every 20 days: how many are awake, and how much of the energy machines brought in."""
+    awake = {e["day"]: sum(v[1] for v in e["people"].values()) for e in w.log if e["kind"] == "day"}
+    got = defaultdict(Counter)
+    for e in w.log:
+        if e["kind"] == "gather" and e["what"] == E:
+            got[(e["day"] - 1) // 20 * 20 + 20]["machine" if str(e["by"]).startswith("program") else "hand"] += e["got"]
+    return {d: (awake.get(d, awake[max(awake)]), got[d]["machine"] / max(1, sum(got[d].values()))) for d in range(20, days + 1, 20)}
+
+
+def long(maps=range(701, 709), days=200):
+    jobs = [(s, c, Written) for c in (False, True) for s in maps]
+    with ProcessPoolExecutor(4) as pool:
+        got = list(pool.map(partial(one, days=days), jobs))
+    half = len(got) // 2
+    return {name: {d: {"awake": round(mean(r[d][0] for r in rows), 1), "fewest": min(r[d][0] for r in rows), "energy from machines": round(mean(r[d][1] for r in rows), 2)} for d in rows[0]} for name, rows in (("alone", got[:half]), ("crews", got[half:]))}
 
 
 def check(maps=MAPS, World=Anything):
@@ -135,6 +158,11 @@ def check(maps=MAPS, World=Anything):
 
 
 if __name__ == "__main__":
+    if "--long" in sys.argv:
+        out = long()
+        Path(__file__).resolve().parents[3].joinpath("outputs/native/written_long.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out))
+        raise SystemExit
     written = "--written" in sys.argv
     out = check(range(601, 617), Written) if written else check()
     Path(__file__).resolve().parents[3].joinpath(f"outputs/native/{'written' if written else 'anything'}_check.json").write_text(json.dumps(out, indent=1) + "\n")

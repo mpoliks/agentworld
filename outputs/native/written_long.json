@@ -1,0 +1,106 @@
+{
+ "alone": {
+  "20": {
+   "awake": 49.8,
+   "fewest": 49,
+   "energy from machines": 0.22
+  },
+  "40": {
+   "awake": 48.2,
+   "fewest": 45,
+   "energy from machines": 0.16
+  },
+  "60": {
+   "awake": 46.5,
+   "fewest": 42,
+   "energy from machines": 0.13
+  },
+  "80": {
+   "awake": 45.9,
+   "fewest": 41,
+   "energy from machines": 0.08
+  },
+  "100": {
+   "awake": 45.2,
+   "fewest": 41,
+   "energy from machines": 0.06
+  },
+  "120": {
+   "awake": 44.9,
+   "fewest": 41,
+   "energy from machines": 0.05
+  },
+  "140": {
+   "awake": 42.2,
+   "fewest": 37,
+   "energy from machines": 0.03
+  },
+  "160": {
+   "awake": 40.6,
+   "fewest": 34,
+   "energy from machines": 0.02
+  },
+  "180": {
+   "awake": 38.4,
+   "fewest": 31,
+   "energy from machines": 0.01
+  },
+  "200": {
+   "awake": 35.8,
+   "fewest": 27,
+   "energy from machines": 0.01
+  }
+ },
+ "crews": {
+  "20": {
+   "awake": 50,
+   "fewest": 50,
+   "energy from machines": 0.4
+  },
+  "40": {
+   "awake": 48.5,
+   "fewest": 46,
+   "energy from machines": 0.69
+  },
+  "60": {
+   "awake": 48,
+   "fewest": 45,
+   "energy from machines": 0.78
+  },
+  "80": {
+   "awake": 47.2,
+   "fewest": 45,
+   "energy from machines": 0.84
+  },
+  "100": {
+   "awake": 47.2,
+   "fewest": 45,
+   "energy from machines": 0.86
+  },
+  "120": {
+   "awake": 46.9,
+   "fewest": 44,
+   "energy from machines": 0.87
+  },
+  "140": {
+   "awake": 46.9,
+   "fewest": 44,
+   "energy from machines": 0.89
+  },
+  "160": {
+   "awake": 46.6,
+   "fewest": 43,
+   "energy from machines": 0.89
+  },
+  "180": {
+   "awake": 46.4,
+   "fewest": 43,
+   "energy from machines": 0.89
+  },
+  "200": {
+   "awake": 46,
+   "fewest": 42,
+   "energy from machines": 0.91
+  }
+ }
+}

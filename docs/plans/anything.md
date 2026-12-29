@@ -153,3 +153,19 @@ Map, beings, trades, first machines and models are those of the first run.
 **Before it:** the free check with its three rules, unchanged, on the maps 601 to 616. It passed: alone 97% awake (worst map 88%), a new machine at work by day 20 on 16 of 16 maps, and crews get more energy on all 16 (`outputs/native/written_check.json`). **It is stopped** on day 15 if fewer than 35 are awake.
 
 A limit: a piece of writing that somebody holds cannot be taken by force. One that lies on the ground can be taken by anybody.
+
+### Letting it go on
+
+Written on day 3 of the second run, before anything of it was read. The beings are never told of an end, so the same world can go on from day 40 as if nothing had happened. What is said above is read from days 1 to 40 and stays as it was fixed. Going on to day 200 is a second question.
+
+**Why it is worth it.** Energy in the ground grows back a little less each day: 70% of the first rate on day 40, 40% on day 100, 16% on day 200. Wind and sun stay. So a world that lives by gathering runs down slowly, and one that lives by machines does not. Scripted beings show it (`anything_check --long`, eight maps, `outputs/native/written_long.json`): alone, 36 of 50 are awake on day 200 and 27 on the worst map; crews that build a machine together keep 46, 42 on the worst map, and get nine tenths of their energy from machines.
+
+**What is read at days 40, 80, 120, 160 and 200.**
+
+1. How many are awake, beside the scripted loners and crews.
+2. The share of energy that comes from machines, and who owns, feeds and mends them.
+3. Whether arrangements between beings last: any share, debt, wage, or common machine that is still honoured 20 days after it was agreed, and what holds it (memory, writing, a lock, a program).
+4. How unequal energy is, and whether what the richest have comes from work, from machines or from others.
+5. What is new since the last reading that nobody had done before.
+
+**It is stopped** at any of these days if fewer than 15 are awake. That would be a finding too, since crews can live here.
