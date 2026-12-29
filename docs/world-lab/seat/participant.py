@@ -31,8 +31,36 @@ class LocalDay(Plan):
     def preview(self):
         return self.opening_day
 
+    def decision(self):
+        return (self.opening_day,self.choice,
+                tuple(tuple(sorted(a.items())) for a in self.direct_plan()))
+
     def decide(self,ticket,*,allow):
-        self.approved=self.direct_plan() if allow and ticket==self.opening_day else None
+        self.approved=self.decision() if allow and ticket==self.opening_day else None
+
+
+def replay(records,frames):
+    if len(records)!=2 or len(frames)!=3:
+        return '<p>Replay unavailable.</p>'
+    out=['<h2>Your two decisions</h2><p>Local replay · Energy changes include the night.</p>']
+    for (day,choice,actions),start,end in zip(records,frames,frames[1:]):
+        if (start['day']!=day or end['day']!=day+1 or start['name']!=end['name']
+                or len(actions)!=len(end['feedback'])):
+            return '<p>Replay unavailable.</p>'
+        source='Delegated collector' if choice=='delegate' else 'Manual choice'
+        delta=round(end['energy']*100)-round(start['energy']*100)
+        out.append(f'<details><summary>Day {day} · {source} · {delta/100:+.2f} energy</summary>')
+        out.append(f'<p>Morning {day} · {start["at"]} · {start["energy"]:.2f} energy</p>')
+        out.append(render_map(start,{}))
+        out.append('<ol>')
+        for command,result in zip(actions,end['feedback']):
+            a=dict(command)
+            parts=[a.pop('do')]+[f'{k}={v}' for k,v in a.items()]
+            out.append('<li><b>'+escape(' '.join(parts))+'</b><br>'+escape(result)+'</li>')
+        if not actions:
+            out.append('<li>Wait · No action issued.</li>')
+        out.append(f'</ol><p>Morning {day+1} · {end["at"]} · {end["energy"]:.2f} energy</p></details>')
+    return ''.join(out)
 
 
 class Participant(Desk):
@@ -45,14 +73,15 @@ class Participant(Desk):
                             for k,name in self.day.targets.items()})
 
     def resolve_day(self):
-        plan=self.day.direct_plan()
-        if self.day.approved!=plan:
+        decision=self.day.decision()
+        if self.day.approved!=decision or self.ticket!=decision[0]:
             raise ValueError('unapproved plan')
         self.day.approved=None
         self.stage='stopped'
         selected=deepcopy(self.day.game)
-        selected.advance(self.ticket,plan)
+        selected.advance(self.ticket,[dict(a) for a in decision[2]])
         selected.w.audit()
+        self.day.record=decision
         self.day.game=selected
         self.stage='settled'
 
@@ -91,6 +120,8 @@ class Participant(Desk):
         if self.stage=='settled':
             out.append('<p>Day settled. Approval expired.</p>' if self.options() else
                        '<p>Rehearsal complete. The world has no final day.</p>')
+            if self.previous is not None:
+                out.append(replay((self.previous.record,d.record),d.game.frames[-3:]))
         elif self.stage in ('declined','revoked','stopped'):
             out.append('<p>No action committed this turn.</p>')
         if self.options():

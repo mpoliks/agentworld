@@ -33,13 +33,16 @@ def play(s,inherited,transfer=False):
         plan=next(iter(d.day.targets)) if transfer else 'delegate'
         for action in (plan,'approve','revoke','change',plan,'approve','resolve'):
             page=request(page,action)
-        assert 'Last action report' in page
+        assert 'Last action report' in page and 'Your two decisions' not in page
         if transfer:
             assert 'You gave' in page and 'gave you' not in page
         second=request(page,'next')
         request(page,'next',409)
         for action in ('wait','approve','resolve'):
             second=request(second,action)
+        assert 'Your two decisions' in second and second.count('<summary>Day ')==2
+        assert ('Delegated collector' in second)==(not transfer)
+        assert second==request()
         assert '<form' not in second and 'Rehearsal complete' in second
     finally:
         s.shutdown()
