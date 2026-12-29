@@ -1,0 +1,30 @@
+{
+ "alone": {
+  "awake on day 25": 0.99,
+  "awake": 0.97,
+  "living": 0.98,
+  "energy, last 10 days": 2.24,
+  "new machines at work": 0,
+  "held": 50.76,
+  "worst map": 0.88
+ },
+ "crews": {
+  "awake on day 25": 1.0,
+  "awake": 0.98,
+  "living": 0.98,
+  "energy, last 10 days": 2.77,
+  "new machines at work": 7,
+  "held": 58.35,
+  "worst map": 0.94
+ },
+ "maps with a new machine at work by day 20": 16,
+ "crews get more energy on": 16,
+ "maps": 16,
+ "mean gain": 0.53,
+ "p": 5e-05,
+ "rules": {
+  "1 living alone": true,
+  "2 machines": true,
+  "3 worth it": true
+ }
+}

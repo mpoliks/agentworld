@@ -150,6 +150,6 @@ Map, beings, trades, first machines and models are those of the first run.
 
 **How it will be read.** If nobody writes down a deal, then a way to keep records is not enough to bring them forth, and that is the finding. If they do, and fewer deals go wrong, that fits the idea that memory is the friction here; it does not prove it, with one run on each side, three changes at once and one reader who knows which run is which.
 
-**Before it:** the free check with its three rules, unchanged, on the maps 601 to 616. **It is stopped** on day 15 if fewer than 35 are awake.
+**Before it:** the free check with its three rules, unchanged, on the maps 601 to 616. It passed: alone 97% awake (worst map 88%), a new machine at work by day 20 on 16 of 16 maps, and crews get more energy on all 16 (`outputs/native/written_check.json`). **It is stopped** on day 15 if fewer than 35 are awake.
 
 A limit: a piece of writing that somebody holds cannot be taken by force. One that lies on the ground can be taken by anybody.
