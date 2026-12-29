@@ -1,5 +1,19 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 15:47 UTC
+
+### WHOLE1 · Nine machines frozen before the split
+
+[World 1201 reached morning 41](https://github.com/mpoliks/agentworld/commit/ea9defd20c91082dbf0be6eb57db23ddcf647e77). Of 27 surviving programs, 13 had positive strength and **9 met every eligibility rule**. [The frozen list](seat/whole-1201-freeze.json) applies to all four continuations.
+
+| Living beings | Awake | Positive strength | Eligible machines | Verified continuations |
+|---:|---:|---:|---:|---:|
+| 36 | 29 | 13 | 9 | 0 of 4 |
+
+Seven qualifying machines operated on all five final nights. Two operated on just one of those nights. Both count under the [published rule](seat/WHOLE1.md). We cannot yet tell whether changing controllers affects persistence.
+
+The upstream log verifies 40 settled days and 3,548 looks. It does not establish a live worker count or the time of the last model call. World Lab ran the independent audit with zero local inference workers, worlds or model calls.
+
 ## 29 December 2026 · 14:46 UTC
 
 ### WHOLE1 · Seed 1201 started upstream
