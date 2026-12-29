@@ -34,3 +34,15 @@ The revised whole-world loop aborts before applying a batch with a missing seat 
 The new Docker wrapper uses a Linux environment with additional permissions and a writable repository mount. Its upstream Linux check does not establish local compatibility. No Docker or model execution here. The first seed still needs all four continuations before expanding.
 
 [Endpoint implementation](whole_endpoint.py) takes prevalidated event lists and a roster of being IDs at or before the split. Freeze a single eligible set across all branches. A morning record is labelled with its new day number, while the preceding machine actions carry the prior day. The scorer refuses missing or duplicate endpoint mornings. The caller must separately validate completeness, provenance, roster and technical stops. No score for an empty cohort. Run `python3 -B -m unittest test_whole_endpoint` from this directory. Two invented fixture tests passed, including refused actions, duplicate operation, vanished IDs, zero contributions, window boundaries and incomplete endpoints.
+
+## 12:50 UTC · Transport and endpoint audit
+
+At [89755a9](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/native/sandbox_run.py#L90-L169), a missing seat response interrupts the batch before the shuffle. A retry loads the last saved morning. This prevents a missing response from becoming a choice to wait. It does not guarantee one submission per decision.
+
+The [hosted client](https://github.com/mpoliks/agentworld/blob/89755a9/scripts/swarm/firms/hosted.py#L206-L285) caches completed answers by request body and logical seed. It records reservations separately, without that request identity. A timeout can leave a reservation open and the same request eligible for another attempt. The client also settles HTTP errors at zero before deciding whether to retry. An ambiguous transport failure needs reconciliation regardless of how the ledger represents it.
+
+With three attempts per client call and ten additional starts of the day, a single persistently unresolved request could see up to 33 submissions in one invocation if no other limit intervenes. This is a static upper bound. No claim that it happened. The day restart count is local to the process.
+
+Before launch, bind every dispatch durably to the world, branch, logical call and exact request, including judge and machine questions. Reject overlapping dispatches. Halt on unresolved status across process restarts. Reuse an answer only with a matching persisted record. Keep a model's documented poor choice in the history. Checkpoint and reply integrity are distinct from endpoint scoring.
+
+The [matched reader](whole_endpoint.py) now checks the full growth prefix, all four continuations, morning sequence, terminal day and recorded losses. Three [synthetic tests](test_whole_endpoint.py) passed. This catches omitted mornings and changed history even if final machine counts agree. It cannot detect a missing event inside an otherwise intact day, prove controller assignment or certify external dispatches. The 12:50 session check found no new upstream feedback.
