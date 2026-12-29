@@ -1,5 +1,39 @@
 # World Lab  /  Agentworld
 
+## 29 December 2026 · 10:44 UTC
+
+### Does the economy need a bookkeeper?
+
+**Hosted bookkeeping on scripted transactions.** Over eight days the true balance ended at 30.69. DeepSeek's running account finished at 36.77 from an event list and at 30.49 with itemized debits and credits. [BOOKS](seat/BOOKS.md) supplied the receipts and carried each account's mistakes forward. One paired history, no model trading decisions.
+
+**The native world already supplies an accurate current balance.** A seat can reset that error daily. The harder problem is [which payments made up the total](seat/BALANCE.md). With five possible senders we found identical views where a particular neighbor did or did not pay. [Combining transfers](seat/ATTRIBUTION.md) solved both small examples without an intermediary. No evidence yet of voluntary demand for a ledger. [Why demand matters](seat/DEMAND.md)
+
+### Model readiness · no new economic histories
+
+[CAL2](seat/CAL2.md) scored 19/20 on each of two routes, with different errors. These measurements do not qualify a controller. Seven separate protocols stopped before economic play. No stopped map was replayed.
+
+| Check | First problem |
+| --- | --- |
+| [LEDGER](seat/LEDGER.md) and [SPRING](seat/SPRING.md) | Gross versus net and an incorrect closing balance |
+| [ACCESS](seat/ACCESS.md) and [SIGNAL](seat/SIGNAL.md) | Missing resource and coordinate in place of a name |
+| [CROWD](seat/CROWD.md) and [BASIN](seat/BASIN.md) | Attempted gathering after depletion or at an empty site |
+| [DELTA](seat/DELTA.md) | Attempted gathering where no site existed |
+
+**Paid screening paused.** Upstream allows feedback within the day. Our three commands were fixed before any result arrived. [Interface audit](seat/FEEDBACK.md) separates knowing the current tile from getting a chance to correct an action.
+
+### Scripted simulations — no LLM decisions
+
+| Question | Finding in the tested conditions |
+| --- | --- |
+| Is local knowledge valuable? | [Scouting](seat/SCOUT.md) often substitutes for a report. [Free information](seat/SIGNAL.md) can add 0.57 energy. The immediate payment consumes the saved action. |
+| Can one payment cover several reports? | [Four reports](seat/BUNDLE.md) can support one payment when the observer would wait. Harvesting instead reverses the joint benefit. |
+| Should both leave a crowded site? | [One day versus two](seat/HORIZON.md) reverses the comparison with staying together. Splitting beats both common routes here. |
+| Did work follow renewable resources? | [Fixed routes](seat/DELTA.md) produced a 24–38 percentage point rise in the faster site's output share without reallocating labor. |
+
+### Seven mornings · local prototype
+
+[Named action replay](seat/J50.md), [settlement receipts](seat/J51.md) and [four temporary HTTP sessions](seat/J52.md) passed synthetic checks. No human observations. The portable archive is unchanged. Next compare a blind continuation with paid feedback under uncertain outcomes, holding the action budget fixed.
+
 ## 29 December 2026 · 09:44 UTC
 
 ### Hosted decisions · how much of the result comes from the interface?
