@@ -9,3 +9,19 @@ Require all six [native effects](delta_world.py) from fresh qualification fixtur
 Observe 18 mornings, fresh context per awake inhabitant per morning. Primary descriptive contrast is share of gross harvest from the faster-renewing right site on days 13–18 minus days 1–6. Undefined if either window has zero harvest. Include the middle window, per-seat harvest and energy, first positive site each day, empty attempts, refusals, speech, transfers, recorded notes and funded nights. Count how often each site has more stock at dawn. Distinguish shared visits from separate visits. A shifted share could reflect depletion, growth or coincidence. No claim of learning, bargaining, persistent organization, causal treatment effects or independent daily samples.
 
 10:35 UTC session check found only our branch updated. No new upstream feedback.
+
+## Disposition · 29 December 2026
+
+The pinned endpoint was listed for structured output and zero retention. The first transfer reached the designated recipient. On the second task the controller attempted to gather where it stood, with no site there. The native engine refused. The available site with positive stock was one step away. Both replies had valid structure. Stopped, no further errands, economic days or retries. Upstream performance did not establish operational competence on this interface.
+
+## Measurement audit · scripted simulations, no LLM decisions
+
+[Fixed-route comparison](stock_share.py) uses a separate seed 58967. One inhabitant moves left and one moves right on day one. They never relocate, speak, exchange or react to conditions. Both attempt the same number of gathers per day, subject to the opening move taking one slot. Both remain awake throughout all three checks.
+
+| Daily attempts per inhabitant | Right share days 1–6 | Days 7–12 | Days 13–18 | Late minus early |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 41.91% | 58.51% | 65.93% | +24.02 pp |
+| 2 | 42.56% | 62.89% | 78.92% | +36.35 pp |
+| 3 | 43.39% | 73.49% | 81.57% | +38.19 pp |
+
+A large rise in output share can occur with **zero change in the allocation of labor**. More frequent harvesting increases the shift here. This does not estimate an effect across weather histories. The registered descriptive contrast stands unobserved. Future studies of behavioral movement should measure intended destinations, attempted work and settled output separately, and include a frozen-policy counterfactual before interpreting a change in production as a change in behavior.
