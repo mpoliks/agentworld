@@ -8,7 +8,7 @@ from forks import state
 from check_j9_reference import reference
 
 
-def client(s,mode,plan):
+def client(s,mode,plan,inherited=False):
     def submit(token=None,choice=None,status=200):
         c=HTTPConnection(s.host,timeout=4)
         if token is None:
@@ -26,11 +26,16 @@ def client(s,mode,plan):
         if '<form' not in html:
             assert ('Scripted projection' in html)==(mode=='ok')
             assert ('One scripted comparison' in html)==(mode=='ok')
-            assert ('Day 1 settled' if mode=='ok' else 'No day committed') in html
+            settled='Day 5 settled' if inherited else 'Day 1 settled'
+            assert (settled if mode=='ok' else 'No day committed') in html
             return
         return re.search('name="token" value="([^"]+)"',html)[1]
     try:
         start=submit()
+        if inherited:
+            old=start
+            start=submit(old,'switch')
+            submit(old,'wait',409)
         review=submit(start,'note')
         new=submit(review,'change')
         submit(review,'approve',409)
@@ -66,4 +71,10 @@ if __name__=='__main__':
                     assert not day.game.w.people[day.game.name].memory
             else:
                 assert day.status=='stopped' and state(day)==before
-    print('J16 four integrated synthetic checks passed')
+    with service() as s, ThreadPoolExecutor(max_workers=1) as pool:
+        task=pool.submit(client,s,'ok','wait',True)
+        s.serve_forever(poll_interval=.05)
+        task.result()
+        assert s.review.day.game.w.day==6
+        assert s.review.day.mock.received==[s.review.ticket.body]
+    print('Four Genesis and one inherited loopback checks passed')

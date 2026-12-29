@@ -28,7 +28,7 @@ def project(selected,control,neighbor):
     a,b=deepcopy(selected),deepcopy(control)
     matched(a,b)
     histories=[]
-    for day in (2,3,4):
+    for day in range(a.w.day,a.w.day+3):
         rows=[]
         for game in (a,b):
             w=game.w
@@ -48,9 +48,9 @@ def project(selected,control,neighbor):
 
 def panel(history):
     if history is None:
-        return '<p>Projection unavailable. Day 1 is unchanged.</p>'
-    out=['''<h2>Days 2–4 · Scripted projection</h2>
-<p>Day 1 stays saved in memory. In both copies the first seat waits and all seven neighbors collect.
+        return '<p>Projection unavailable. The settled day is unchanged.</p>'
+    out=[f'''<h2>Days {history[0][0].day}–{history[-1][0].day} · Scripted projection</h2>
+<p>The settled day stays saved in memory. In both copies the first seat waits and all seven neighbors collect.
 Neighbor tracks the seat that used the mock in the selected branch. Group holdings include that seat.
 Harvest and spending cover one day each.</p>''']
     for i,title in enumerate(('Selected','Control')):

@@ -8,6 +8,7 @@ from serve import collect, validate
 class Day(Fixture):
     def __init__(self, mode='ok'):
         super().__init__('synthetic-day', mode)
+        self.opening_day = self.game.w.day
         self.status = 'waiting'
         self.controllers = {}
 
@@ -18,12 +19,12 @@ class Day(Fixture):
         if self.status!='waiting' or self.approved is None or self.approved is not ticket:
             raise ValueError('no active one-day approval')
         g = deepcopy(self.game)
-        if g.w.day!=1 or len(g.views)!=8 or self.preview()!=ticket:
+        if g.w.day!=self.opening_day or len(g.views)!=8 or self.preview()!=ticket:
             raise ValueError('stale fixture')
         orders = {}
         sources = {}
         for n,view in g.views.items():
-            if view['day']!=1 or view['name']!=n:
+            if view['day']!=self.opening_day or view['name']!=n:
                 raise ValueError('mixed opening')
             if n==self.seat:
                 sources[n]='mock'

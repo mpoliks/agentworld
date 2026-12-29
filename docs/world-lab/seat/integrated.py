@@ -5,7 +5,7 @@ from secrets import token_urlsafe
 from preview import Handler, HTTPServer
 from settlement import Day
 from projection import project, panel
-from serve import E, collect
+from serve import E, collect, Session
 
 OPTIONS={
     'choose':{'wait':'Wait','note':'Write a fixed note'},
@@ -50,7 +50,25 @@ def continuation(game, direct, order, weather, random_state):
 
 class Desk:
     def __init__(self,mode='ok'):
-        self.day=ManualDay(mode)
+        self.mode=mode
+        self.start(False)
+
+    def start(self,inherited):
+        self.day=ManualDay(self.mode)
+        self.inherited=inherited
+        g=Session() if inherited else self.day.game
+        self.initial=sum(p.has[E] for p in g.w.people.values())
+        if inherited:
+            for day in range(1,5):
+                g.advance(day,collect(g.views[g.name]))
+                g.w.audit()
+            if len(g.views)!=8:
+                raise ValueError('incomplete inherited roster')
+            self.day.game=g
+            self.day.branch='inherited-four'
+            self.day.opening_day=g.w.day
+            g.views[self.day.seat]['view']+='\ninvented_mail'
+        self.surface=sum(s['left'] for s in g.w.sites.values() if s['what']==E)
         self.token=token_urlsafe(24)
         self.stage='choose'
         self.comparison=None
@@ -58,10 +76,19 @@ class Desk:
         self.opening={n:p.has[E] for n,p in self.day.game.w.people.items()}
         self.ticket=self.day.preview()
 
+    def options(self):
+        options=OPTIONS[self.stage].copy()
+        if self.stage=='choose':
+            options['switch']='Use Genesis' if self.inherited else 'Inherit four days'
+        return options
+
     def choose(self,token,choice):
-        if token!=self.token or choice not in OPTIONS[self.stage]:
+        if token!=self.token or choice not in self.options():
             raise ValueError('stale form')
         self.token=token_urlsafe(24)
+        if choice=='switch':
+            self.start(not self.inherited)
+            return
         if choice=='resolve':
             control=deepcopy(self.day.game)
             control.token=token_urlsafe(24)
@@ -96,11 +123,18 @@ class Desk:
 
     def render(self):
         f=self.day
-        content=[]
+        opening='Inheritance' if self.inherited else 'Genesis'
+        content=[f'<h2>{opening} · Morning {self.ticket.day}</h2>']
+        if self.inherited:
+            content.append('<p>Eight collectors played four days. They passed on positions and supplies. '
+                           'They wrote no memories. No transcript goes to the mock. The date and resources '
+                           'changed together, so compare controllers within this opening only.</p>')
+        content.append(f'<p>Observer summary · Group energy {self.initial/100:.2f} at creation, '
+                       f'{sum(self.opening.values())/100:.2f} at opening. Surface energy {self.surface/100:.2f}.</p>')
         if f.choice:
             content.append('<p>Your plan · '+OPTIONS['choose'][f.choice]+'</p>')
         if self.stage in ('review','approved'):
-            content.append('<h2>Exact observation for the local mock</h2><pre>'+
+            content.append('<h2>Exact observation for the local mock</h2><p>invented_mail is a test marker, not a received message.</p><pre>'+
                            escape(self.ticket.body.decode())+'</pre>')
         messages={'choose':'Choose an invented action for the first seat.',
                   'review':'Nothing sent. Approve only this observation for this day.',
@@ -108,11 +142,11 @@ class Desk:
                   'declined':'Declined. No delivery or change to the world.',
                   'revoked':'Revoked. No delivery or change to the world.',
                   'stopped':'Stopped. No day committed. No repeat delivery.',
-                  'settled':'Day 1 settled. The balances include overnight costs.'}
+                  'settled':f'Day {self.ticket.day} settled. The balances include overnight costs.'}
         content.append('<p role="status">'+messages[self.stage]+'</p>')
-        if OPTIONS[self.stage]:
+        if self.options():
             content.append(f'<form method="post" action="/"><input type="hidden" name="token" value="{self.token}">')
-            for k,v in OPTIONS[self.stage].items():
+            for k,v in self.options().items():
                 content.append(f'<button name="choice" value="{k}">{v}</button>')
             content.append('</form>')
         extra=''
@@ -146,7 +180,7 @@ button:hover,button:focus-visible{background:#86e4ce;color:#102535}
 table{width:100%;margin:24px 0;border-collapse:collapse;font-size:clamp(12px,3vw,16px);font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:7px 3px;border-bottom:1px solid #456478}
 td:nth-child(n+3),th:nth-child(n+3){text-align:right}
-</style><main><small>WORLD LAB　/　SYNTHETIC DAY 1</small><h1>One day together</h1>
+</style><main><small>WORLD LAB　/　SYNTHETIC REHEARSAL</small><h1>One day together</h1>
 <p>One manual choice, a mock neighbor and six scripted collectors. Nothing leaves this computer. No language model or live session.</p>'''+
                 ''.join(content)+'</main></html>').encode()
 
