@@ -20,6 +20,7 @@ To open one: `tar xJf outputs/records/native.tar.xz -C some-new-folder`
 | `native-homes-games` | Swarms with homes: the pilot, and 24 games on six maps, all at once or in turns, offered goods set aside or not | `docs/plans/native_offers.md`, `native_turns.md` |
 | `native-sandbox` | The sandbox: a first trial, 100 beings for 100 days, and the trial of machines (14 beings, 11 days). Costs were taken out | `docs/plans/sandbox.md` |
 | `native-sandbox-200` | The sandbox with machines: 200 beings, 84 days. Costs were taken out | `docs/plans/sandbox.md` |
+| `native-sandbox-200-events.jsonl.xz` | The same world as a plain list of its events, one JSON line each in their order, 108,392 in all, for looking up who gave what to whom. Without thoughts, programs' code and costs. SHA-256 when unpacked: `4677f8db973d2f5f4f4b4df54bd0599b0eeb68cf268d759e1551eff01aa6439` | `docs/plans/sandbox.md` |
 | `mornings-*` | The open worlds as they stood each morning: the sandbox of 200 (days 2 to 85) and of 100, and six workshops of the deep world. Any of them can be loaded, split and carried on: `scripts/swarm/native/mornings.py` | `docs/plans/sandbox.md`, `docs/plans/deep_physics.md` |
 | `native-sandbox-replies` | Every reply in full for the four sandbox worlds, with its day, look, being and model: whole thoughts, every act as it was written, and every memory a being wrote for itself, which the event logs leave out | `docs/plans/sandbox.md` |
 | `native-deep` | The workshops of the deep world: event logs, and every reply in full as above | `docs/plans/deep_physics.md` |
