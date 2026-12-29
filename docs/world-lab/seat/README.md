@@ -20,7 +20,7 @@ Use a checkout of `ws/H6-world-lab` with Python 3.10 or later. Run one command f
 
 | Purpose | Command | Address |
 | --- | --- | --- |
-| [Choose an opening, try a visible resource and inspect the harvest](J20.md) | `python3 docs/world-lab/seat/integrated.py` | [8774](http://127.0.0.1:8774/) |
+| [Choose an opening, site and number of harvest attempts](J23.md) | `python3 docs/world-lab/seat/integrated.py` | [8774](http://127.0.0.1:8774/) |
 | Play a seat with seven scripted neighbors | `python3 docs/world-lab/seat/serve.py` | [8769](http://127.0.0.1:8769/) |
 | Delegate one day to a collector and regain control | `python3 docs/world-lab/seat/rehearsal.py` | [8771](http://127.0.0.1:8771/) |
 | Refuse or revoke a mock request | `python3 docs/world-lab/seat/preview.py` | [8773](http://127.0.0.1:8773/) |

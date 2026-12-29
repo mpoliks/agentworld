@@ -8,7 +8,7 @@ from forks import state
 from check_j9_reference import reference
 
 
-def client(s,mode,plan,inherited=False):
+def client(s,mode,plan,inherited=False,shorten=False):
     def submit(token=None,choice=None,status=200):
         c=HTTPConnection(s.host,timeout=4)
         if token is None:
@@ -45,7 +45,14 @@ def client(s,mode,plan,inherited=False):
         revoked=submit(ok,'revoke')
         submit(ok,'resolve',409)
         assert not s.review.day.mock.received
-        final=submit(submit(submit(revoked,'change'),plan),'approve')
+        ready=submit(submit(revoked,'change'),plan)
+        if shorten:
+            old=ready
+            ready=submit(old,'count-1')
+            submit(old,'approve',409)
+        final=submit(ready,'approve')
+        if shorten:
+            submit(final,'count-2',409)
         assert final==submit()
         assert submit(final,'resolve') is None
         submit(final,'resolve',409)

@@ -36,6 +36,13 @@ def routes(view):
 
 class ManualDay(Day):
     choice=None
+    attempts=None
+
+    def maximum(self):
+        return sum(a['do']=='gather' for a in self.routes[self.choice][1])
+
+    def plan_label(self):
+        return self.routes[self.choice][0].replace(f'×{self.maximum()}',f'×{self.attempts}')
 
     def direct_plan(self):
         if self.choice=='wait':
@@ -43,7 +50,8 @@ class ManualDay(Day):
         if self.choice=='note':
             return super().direct_plan()
         if self.choice in self.routes:
-            return deepcopy(self.routes[self.choice][1])
+            actions=self.routes[self.choice][1]
+            return deepcopy(actions[:len(actions)-self.maximum()+self.attempts])
         raise ValueError('missing plan')
 
 
@@ -110,6 +118,10 @@ class Desk:
         if self.stage=='choose':
             options.update(self.labels)
             options['switch']='Use Genesis' if self.inherited else 'Inherit four days'
+        if self.stage=='review' and self.day.choice in self.day.routes:
+            for n in range(1,self.day.maximum()+1):
+                if n!=self.day.attempts:
+                    options[f'count-{n}']=f'Change gather attempts to {n}'
         return options
 
     def choose(self,token,choice):
@@ -153,11 +165,16 @@ class Desk:
                 self.history=None
             return
         self.day.decide(self.ticket,allow=choice=='approve')
+        if choice.startswith('count-'):
+            self.day.attempts=int(choice[-1])
+            return
         if choice in self.labels:
             self.day.choice=choice
+            self.day.attempts=self.day.maximum() if choice in self.day.routes else None
             self.stage='review'
         elif choice=='change':
             self.day.choice=None
+            self.day.attempts=None
             self.stage='choose'
         else:
             self.stage={'approve':'approved','revoke':'revoked','decline':'declined'}[choice]
@@ -177,7 +194,11 @@ class Desk:
         if self.stage=='settled':
             content.append('<p>Action report · '+escape(' / '.join(f.game.frames[-1]['feedback']) or 'Waited.')+'</p>')
         if f.choice:
-            content.append('<p>Your plan · '+self.labels[f.choice]+'</p>')
+            label=f.plan_label() if f.choice in f.routes else self.labels[f.choice]
+            content.append('<p>Your plan · '+label+'</p>')
+            if f.choice in f.routes and self.stage=='review':
+                content.append('<p>Set attempts before approval. Empty gathers can cost energy. '
+                               'You cannot see results between attempts.</p>')
         if self.stage in ('review','approved'):
             content.append('<h2>Exact observation for the local mock</h2><p>invented_mail is a test marker, not a received message.</p><pre>'+
                            escape(self.ticket.body.decode())+'</pre>')
