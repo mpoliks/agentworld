@@ -9,3 +9,18 @@ Each of 12 days has three slots. Compare staying home and gathering three times 
 Record actions, gross harvest, attempts yielding nothing, movement, gathering, fabrication, upkeep, remaining kit and materials, stock, replenishment, closing balance and its sum with remaining energy stock. Do not assign arbitrary terminal value to materials. Record first overtake and final difference. Report any difference in growth lost to the capacity cap. Do not infer joint production from a solo gain.
 
 An unaided owner can harvest at most 36 × 3, with net gain at most 36 × 2.8 − 12 = 88.8. In the abundant condition the 29 boosted attempts have a ceiling of 29 × 3.55 − 1.24 − 12 = 89.71 net including input harvesting, travel and making. Check whether the 0.91 gain survives site accounting and the floor control. At moderate flow the maximal-attempt path is only a comparator, not necessarily optimal. A gain only under extreme replenishment would establish a physical possibility with limited external validity. Require a feasible non-artificial opportunity before interpreting a hosted comparison as productive dependence.
+
+## Physical controls · no model decisions
+
+All 24 route checks passed. Both activation floors gave identical outcomes because every maker retained at least 1.42 kit. Movement cost 0.24, material gathering 0.60 and making 0.40, in addition to energy gathering and 12 upkeep. The route extracted 3 metal and 6 stone and left 1 and 2 unused. No material salvage credit was added.
+
+| Replenishment and action rule | Unaided close | Effective close | Inert close | Effective minus unaided | Same gap including remaining site energy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None, fixed attempts | 55.80 | 55.96 | 55.96 | +0.16 | +0.16 |
+| None, skip unprofitable attempts | 58.00 | 57.76 | 56.76 | −0.24 | −0.24 |
+| Factor 1 | 108.01 | 102.37 | 92.17 | −5.64 | −11.07 |
+| Factor 100 | 113.80 | 114.71 | 92.96 | +0.91 | +0.91 |
+
+The first apparent lead on day 9 without regrowth also occurred with the inert tool. Eleven empty attempts cost the unaided owner 2.20. Avoiding wasted effort reversed the comparison. At factor 1, total potential regrowth was 75.38. The unaided site clipped zero, the effective site 11.23 and the inert site 11.38. The kit gained 10.20 relative to inert fabrication but only 0.15 once remaining energy was counted. Both lagged independent gathering. Factor 1 here uses a constructed flow of 5, already higher than the default native maximum of 3.30. Only the artificial saturation case first beat a nonwasteful unaided comparison on day 12. That result cannot support an inference about interdependence.
+
+Reproduce with [make_action.py](make_action.py) and [make_paths.py](make_paths.py) under Python 3 with assertions enabled. The latter emits daily and slot measurements including actual and potential regrowth. The isolated action adapter passed 2,000 amount encodings and 24 fabrication and wear controls.
