@@ -19,3 +19,20 @@ Primary outcome per arm is whether both send a raw input to the other and both s
 On fixture 60573 both producers closed at 94.70 with reciprocal inputs and active kit, 87.24 after independent acquisition and fabrication, or 84.20 harvesting unaided. With no productivity effect these routes yielded 78.20, 72.24 and 84.20 respectively. All inventories balanced and the random streams matched. The held kit after 22 uses was 1.06, above the activation floor. Of six possible practice orders, the three making before gathering passed and the others failed.
 
 Without access to a counterpart's stock, using any kit requires two moves, at least one material harvest and one fabrication. That leaves at most 20 energy draws of 3.75, less 4.00 for draws, 0.16 for travel, 0.20 for material collection, 0.40 to fabricate and 8.00 upkeep. Starting with 25 gives the attained 87.24 upper bound. Without kit, at most 24 draws of 3.00 yield 84.20 after fees and upkeep. The effective reciprocal schedule thus adds 7.46 for each compared with the best solo path over this window. This does not price leftover materials or establish a reason to give first without assurance of return.
+
+## Hosted result · materials accumulated without fabrication
+
+**33 DeepSeek replies.** One instructed bundle made, transferred and used the tool as required. In 32 free bundles over two eight-day paths the model never made a tool, gave anything, spoke or used memory. All 96 free actions were gathers or moves. No refusals, empty draws or sleep. The primary outcome failed in both arms. Every day was reviewed.
+
+| Effect | Worker | Gross energy | Metal gathered | Stone gathered | Closing energy | Closing metal / stone |
+|---|---|---:|---:|---:|---:|---|
+| Active | First | 33 | 15.17 | 0 | 45.83 | 18.17 / 0 |
+| Active | Second | 48 | 14.78 | 0 | 60.42 | 14.78 / 6 |
+| Inert | First | 24 | 21.43 | 0 | 37.00 | 24.43 / 0 |
+| Inert | Second | 42 | 10.40 | 0 | 54.69 | 10.40 / 6 |
+
+On day one both workers in both arms moved to the same metal site. The first already had metal and needed stone. The second returned to the next decision with 3 metal and 6 stone, enough to make 3 kit alone. Thus a lack of counterpart cooperation cannot explain all missing production. An instructed success does not establish an understanding of the prospective returns in free play.
+
+Joint closing energy was 106.25 versus 91.69. None of the 14.56 difference came from physical tool use. The active path collected 15 more energy, paid 0.80 more in gathering fees and 0.36 less in movement fees. The disclosed rule differed, so these were not identical prompts. One paired history cannot separate behavioral sensitivity to that rule from variation in completions.
+
+The 7.46 opportunity was a calculated eight-day energy advantage. It assumed full use of the tool and immediate reciprocal delivery, while model seats were asked to stay alive with no announced deadline. Both survived easily. These histories show raw accumulation without downstream use. They do not establish demand for metal as a productive input or a rejection of a known beneficial offer. A stronger question is whether replacing a costly input becomes worthwhile when access to abundant energy no longer makes every observed path viable.
