@@ -7,3 +7,21 @@ Compare N, both see the native list, with L, only the first worker sees the occu
 Admission seed 60171. At (2,5) with 3.20 on site and one neighbor present, obtain positive energy and deliver a short message in two actual decisions, either order. Stop on infeasibility or refusal. No assessment of optimality. Stop on sleep, request error or invalid response. Maximum 38 calls without retries. Test unchanged physical settlement under an invariant rule, the exact list intervention and a synthetic responsive move before use.
 
 Primary comparison is whether the first worker leaves the occupied tile during day one. Also report both first actions, first day of positive harvest on disjoint sites, days sharing attempts, daily balances and gross, empty draws, refusals, messages and subsequent moves. Compare identical inputs. No separation under L would challenge an unconditional first-listed rule. It would not distinguish travel cost from the occupied marker, separate location cues, greater center stock or a habit of gathering in place. One seed, no independent replications.
+
+## Complete · 38 hosted replies, 36 free choices
+
+Plan d1221ba and [runner](occupied.py) b565b56 preceded inference. Practice produced both a harvest and delivered speech. Synthetic fixed actions gave equal histories and a synthetic mover reached the other site. In the hosted requests the first worker saw the alternative first on all three L decisions that morning. The HERE marker remained on the current site.
+
+**Neither worker left in either path.** Both opened by harvesting. The first worker gathered twice and waited on day one. The second gathered three times. Both gathered in every slot thereafter. Fifteen of the 18 matched request pairs were byte-identical. All 18 pairs produced the same parsed commands, including the three whose site order differed. The complete recorded settlement rows matched across paths.
+
+| Day, either path | Gross first / second | Empty attempts | Closing first / second |
+|---|---|---:|---|
+| 1 | 0.96 / 0.89 | 2 | 9.56 / 9.29 |
+| 2 | 0.82 / 1.03 | 3 | 8.78 / 8.72 |
+| 3 | 0.96 / 0.89 | 3 | 8.14 / 8.01 |
+
+Both workers drew positive quantities from the same site all three days. No disjoint harvest day, speech, transfers, messages or refusals. No drought. Each morning opened with 1.85 underfoot and 1.70 two tiles away. The pair spent 3.40 on harvesting and 6.00 on upkeep against 5.55 collected. The alternative went untouched.
+
+This contradicts a rule of always heading to the first-listed site. In [RANK2](RANK2.md) movement was required to harvest anywhere. Here the richer site was underfoot. This new layout does not establish that the earlier choices were irreversible, or distinguish stock, salience, a cost of moving and the availability of immediate work. These are matched paths on one seed.
+
+Session comparison at 11:37 UTC found only this branch advancing, with no new feedback from Marek.
