@@ -1,0 +1,185 @@
+{
+ "surface, energy a day, days 61 to 100": {
+  "nobody digs": 2.17,
+  "half dig": 1.172
+ },
+ "does it pay to dig, energy a day, days 61 to 100": {
+  "for the first, when nobody else does": [
+   2.0,
+   16
+  ],
+  "for the last, when all others do": [
+   2.53,
+   16
+  ]
+ },
+ "awake days of 100": {
+  "nobody digs": 99.3,
+  "half dig": 95.8,
+  "all dig": 95.8,
+  "all for themselves": 98.0
+ },
+ "those who dig, the same": {
+  "half dig": 3.78,
+  "all dig": 3.54
+ },
+ "one well for eight against eight wells": [
+  4.09,
+  1.14,
+  15,
+  5e-05
+ ],
+ "one well for eight against the sun for each": [
+  4.38,
+  1.35,
+  16
+ ],
+ "credit, gain a day over 100 days": {
+  "a fifth on top": {
+   "crew": 0.51,
+   "lender": -0.02,
+   "both better off on": 7,
+   "the same crew and its lender": {
+    "crew gains": 64,
+    "lender gains": 40,
+    "both": 33,
+    "all paid": 76,
+    "pairs": 80
+   }
+  },
+  "4 energy for one of matter": {
+   "crew": 0.35,
+   "lender": 0.93,
+   "both better off on": 12,
+   "the same crew and its lender": {
+    "crew gains": 45,
+    "lender gains": 74,
+    "both": 44,
+    "all paid": 73,
+    "pairs": 80
+   }
+  },
+  "a crew, when all five borrow": 0.28
+ },
+ "awake on day 100": {
+  "nobody digs": [
+   0.98,
+   0.92
+  ],
+  "half dig": [
+   0.84,
+   0.64
+  ],
+  "one or own": [
+   0.69,
+   0.5
+  ],
+  "own or one": [
+   0.75,
+   0.5
+  ],
+  "one or sun": [
+   0.74,
+   0.52
+  ],
+  "sun or one": [
+   0.75,
+   0.52
+  ],
+  "all lend": [
+   0.91,
+   0.7
+  ],
+  "none lends": [
+   0.87,
+   0.7
+  ],
+  "all dig": [
+   0.87,
+   0.66
+  ],
+  "six at the surface": [
+   0.99,
+   0.98
+  ],
+  "all for themselves": [
+   0.92,
+   0.5
+  ]
+ },
+ "how deep on day 100": {
+  "nobody digs": 2.85,
+  "half dig": 4.32,
+  "one or own": 4.32,
+  "own or one": 4.46,
+  "one or sun": 4.34,
+  "sun or one": 4.32,
+  "all lend": 6.24,
+  "none lends": 5.83,
+  "all dig": 6.39,
+  "six at the surface": 2.84,
+  "all for themselves": 2.9
+ },
+ "wells on the first map": {
+  "nobody digs": {},
+  "half dig": {
+   "2": 1,
+   "10": 2
+  },
+  "one or own": {
+   "1": 11,
+   "2": 4,
+   "3": 1,
+   "10": 2
+  },
+  "own or one": {
+   "1": 14,
+   "2": 8,
+   "10": 3
+  },
+  "one or sun": {
+   "1": 13,
+   "2": 11,
+   "3": 1,
+   "9": 1,
+   "10": 1
+  },
+  "sun or one": {
+   "1": 14,
+   "2": 10,
+   "10": 3
+  },
+  "all lend": {
+   "3": 1,
+   "4": 1,
+   "10": 3
+  },
+  "none lends": {
+   "2": 5,
+   "3": 2,
+   "10": 3
+  },
+  "all dig": {
+   "2": 1,
+   "3": 1,
+   "10": 4
+  },
+  "six at the surface": {},
+  "all for themselves": {
+   "1": 16,
+   "2": 12,
+   "3": 2,
+   "4": 2
+  }
+ },
+ "maps": 16,
+ "rules": {
+  "1 standing still costs": true,
+  "2 together beats alone": true,
+  "3 an advance pays for both, with a fifth on top": false,
+  "3b there is a price at which it does": true,
+  "4 not the end of everybody": true,
+  "5 the sun is no way round it": true,
+  "6 they would dig of their own accord": true
+ }
+}

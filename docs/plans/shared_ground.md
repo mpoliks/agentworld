@@ -103,8 +103,28 @@ In [GROUND-CHECK.md](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/
 
 If rule 3b or any rule but the old 3 fails, no models play. The fourth run is on maps 949 to 964, once.
 
+### The fourth run: every rule but the old third holds
+
+Maps 949 to 964, run once (`outputs/native/shared_check.json`). Energy is per being and day; days 61 to 100 except for credit, which is over all 100.
+
+| Rule | Needed | Came out |
+|---|---|---|
+| 1 Standing still costs | a quarter less | holds: 1.17 against 2.17, the same beings |
+| 2 Together beats alone | 12 of 16 maps | holds: 15 of 16, 4.09 against 1.14 |
+| 3 An advance with a fifth on top | 12 of 16 maps | **fails: 7 of 16.** The crew gains 0.51, the lender loses 0.02 |
+| 3b An advance at 4 energy for one of matter | 12 of 16 maps | holds, only just: 12 of 16. The crew gains 0.35, the lender 0.93 |
+| 4 Not the end of everybody | half awake, a quarter on the worst map | holds: 87%, 66% |
+| 5 The sun is no way round it | 12 of 16 maps | holds: 16 of 16, 4.38 against 1.35 |
+| 6 They would dig of their own accord | 12 of 16 maps, twice | holds: the first crew gains 2.00, the last 2.53, both on 16 of 16 |
+
+So the ground gives a reason to dig, and to dig together. Credit is worth it at some prices and with some partners: at the dearer price both sides gain in 44 of 80 pairs, and in 73 the debt is paid in full. When all five crews borrow, each gains 0.28 where one alone gains 0.51.
+
+**Not settled:** 3b holds with no room to spare. All energy that a well brings up is counted for its owners even while it still lies in the store. And one owner who buys matter and labour might do as well as a crew, which is the comparison that Roberto is writing.
+
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 
 ## The runs
 
-If the check passes: worlds of 100 days with 50 beings each, all played by models, on the maps 1501 to 1503. The same three maps without the change are the comparison: there every deep place has a store of its own and the springs flow whatever anybody lifts, and all else is the same, poor sun and wind and the new books included (`Apart` in `shared.py`). One world is one observation, so three can show what is possible and not how often it happens. The main measure is chosen before the first answer.
+If the check passes: worlds of 100 days with 50 beings each, all played by models, on the maps 1501 to 1503. The same three maps without the change are the comparison: there every deep place has a store of its own and the springs flow whatever anybody lifts, and all else is the same, poor sun and wind and the new books included (`Apart` in `shared.py`). The main measure is Roberto's, fixed in [GROUND.md](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/GROUND.md) before any model has played: how many wells go on producing, and still give energy to at least two of those who built them, after another of the builders has died. One world is one observation, so three can show what is possible and not how often it happens.
+
+`scripts/in_docker.sh python -m scripts.swarm.native.anything_run --ground shared --seed 1501 --days 100 --cap ... --spend-approved`, and the same with `--ground apart` for the comparison.
