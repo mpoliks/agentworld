@@ -92,3 +92,15 @@ An awake agent starts with less than three energy and has an unlocked machine ho
 | Four agents observed both ways | 1/7 | 6/12 |
 
 Only four agents contribute to a within-agent comparison. Three slept less often after withdrawing and one slept more often. Starting energy, movement and the opportunity to finish an action can differ even for the same agent. The comparison cannot tell us what would have happened had we changed a decision. Run `python3 written_use.py` from this directory.
+
+## Fuel gauge · A paired test of showing tomorrow’s energy requirement
+
+[Plan](https://github.com/mpoliks/agentworld/commit/12758d8) · [Published outcomes](https://github.com/mpoliks/agentworld/commit/1e93d8e) · [Independent count](gauge_check.py). Run `python3 gauge_check.py` here. No prompts or decisions were replayed.
+
+**The line missed the prespecified threshold.** Across 39 selected mornings from 16 agents, acquiring any energy on the first look rose from 19.66% to 20.94% (+1.28 percentage points, exact two-sided p = 0.9492). The rule required at least +20 points and p below 0.05. We averaged paired rounds within each morning and flipped all mornings of each agent together using exact rational arithmetic.
+
+Of 153 records, 75 pairs were complete (39, 30 and 6 by round). Three unread records were inside those pairs and retained as scored. Three separate third-round records lacked a counterpart. The concurrency change left the scoring code unchanged.
+
+**Exploratory sensitivity.** The fully paired first round alone gave +2.56 points. Assigning the three absent counterparts every worst or best binary outcome for the contrast gives −0.43 to +2.14 points. This range covers only the three partial pairs. It excludes wholly unasked pairs and is not a confidence interval.
+
+The test selected mornings before fatal sleep and measured a single decision in isolation. It gives little support for this particular reminder as a remedy. It cannot establish zero effect, survival impact or why the agents continued other work.
