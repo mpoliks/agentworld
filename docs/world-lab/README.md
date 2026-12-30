@@ -1,11 +1,21 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 00:43 UTC**
+**Last checked 30 December 2026 · 01:43 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Written 1401](seat/WRITTEN.md) | Reviewed through day 80. After day 80, 38 of 39 survivors were awake. |
+| [Written 1401](seat/WRITTEN.md) | Independently reviewed through day 80. Upstream reports on memory through day 109 and plans two books from day 121. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 01:43 UTC
+
+### Written 1401 · What can agents remember about a deal?
+
+**Reported upstream through day 109.** On only 29% of mornings did agents have a note from the previous day. An agent could write down an intended exchange before learning whether it succeeded. The [upstream review](https://github.com/mpoliks/agentworld/blob/c0fc5c9/docs/plans/anything.md#L251-L291) also reports that both partners in the shared venture died during days 93–96. That ends observation of the partnership without establishing why it ended.
+
+**Planned for day 121.** The [two-book design](https://github.com/mpoliks/agentworld/blob/c0fc5c9/docs/plans/anything.md#L293) asks agents to write private and public entries with every answer. Assessments are planned for days 160 and 200. Both books preserve what agents say. Neither automatically confirms delivery.
+
+If fewer deals go wrong, private recall, public reputation and changes over time could all explain the difference. To learn how much the earlier error rate depended on memory design, we would need a comparison giving agents an accurate private transaction history while holding public information fixed.
 
 ## 30 December 2026 · 00:43 UTC
 
