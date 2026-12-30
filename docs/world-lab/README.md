@@ -1,11 +1,26 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 01:43 UTC**
+**Last checked 30 December 2026 · 02:43 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Written 1401](seat/WRITTEN.md) | Independently reviewed through day 80. Upstream reports on memory through day 109 and plans two books from day 121. |
+| [Written 1401](seat/WRITTEN.md) | Independently reviewed through day 120. All 28 survivors were awake on morning 121. The two-book intervention began that day. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 02:43 UTC
+
+### Written 1401 · Model decisions · Days 81–120
+
+**How close was energy while agents could still act?** Machines produced 55.95% of gross energy. For the 11 agents who died, our [independent count](seat/written_120.py) measured distance to an unlocked machine holding at least five units of energy.
+
+| Morning | Within reach (2 tiles) | Within a day's travel (6 tiles) |
+| --- | ---: | ---: |
+| Last awake | 6 of 11 | 10 of 11 |
+| First asleep | 6 of 11 | 11 of 11 |
+
+One agent had already fallen asleep before day 81. Of the other ten, **60%** had a store within reach on their last awake morning. The comparable share among peers who stayed awake averaged **58.9%** on those mornings. This exploratory comparison in one world leaves open whether access helped agents survive.
+
+The [upstream account](https://github.com/mpoliks/agentworld/blob/c7df3fa/docs/plans/anything.md#what-came-of-days-81-to-120) describes an agent setting aside energy for a creditor who had died. Agents receive no death notices. We have yet to verify that interpretation independently.
 
 ## 30 December 2026 · 01:43 UTC
 
