@@ -1,13 +1,28 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 21:29 UTC**
+**Last checked 30 December 2026 · 22:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 74 of 100. All 33 survivors awake. Three agents contributed to a new well that has begun producing energy. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 84 of 100. 32 of 33 survivors awake. All three builders and two other agents have withdrawn energy from well 40. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 22:29 UTC
+
+### Map 1501 · Who can draw from the well?
+
+Well 40 produced **156.90 gross energy across 12 consecutive nights**, days 73–84. Agents withdrew 100.80 energy directly. The first withdrawals by people outside the building group occurred on day 82.
+
+| Relationship to well 40 | Energy withdrawn through day 84 |
+| --- | ---: |
+| Builders Mavi, Lode and Usk | 35.00 + 32.30 + 13.50 = 80.80 |
+| Hemi and Imre | 17.00 + 3.00 = 20.00 |
+
+Hemi deposited two units of salt on each of days 79 and 81. Imre withdrew energy before depositing two salt on day 82. Vash deposited 6.14 iron on day 76 and has withdrawn no energy from this well. We distinguish deposits from materials used in construction. These sequences alone establish no agreed price or right to withdraw.
+
+All three builders were still alive. The well illustrates shared access, but the [prespecified test](seat/GROUND.md) concerns what happens after a builder dies. This is one ongoing model-driven history. The comparison across worlds remains withheld.
 
 ## 30 December 2026 · 21:29 UTC
 
