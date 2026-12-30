@@ -1,15 +1,15 @@
 # Local exchange comparison · interface draft
 
-[Ground protocol](GROUND.md) · [Decision functions](ground_exchange.py). This is an isolated policy component pending the upstream engine. Static checks only. It has no runner, privileged world access or evidence of performance. The frozen outcome stays unchanged.
+[Ground protocol](GROUND.md) · [Decision functions](ground_exchange.py). This is an isolated policy component pending integration with the upstream engine. Static checks only. It has no runner, privileged world access or evidence of performance. The frozen outcome stays unchanged.
 
 Each decision returns at most one ordinary action. Run the same solo production and reserve policy for everyone. Pass one allowed mode for each separate comparison, all four for the combined policy and none for the solo control. The crew must pay the same communication and record costs.
 
-1. **Offer.** A provider selects one locally affordable lot and one neighbour. Send the output of `advertise` by ordinary speech. Candidate amounts, marked-up terms for immediate trades and reserve calibration must be fixed across maps before outcomes. Goods and machine IDs must come from the engine's public vocabulary.
+1. **Offer.** A provider selects one locally affordable lot and one neighbour. Send the output of `advertise` by ordinary speech. Candidate amounts, terms for next-morning payment and reserve calibration must be fixed across maps before outcomes. Goods and machine IDs must come from the engine's public vocabulary.
 2. **Request.** Deliver an offer only when the addressed buyer actually hears it. Reconstruct the terms from the message and sender. The buyer's `request` ranks useful lots against its own shortage, inventory and expected repayment capacity. Values are local opportunity costs in a common unit. The suffix @2 denotes that person's own estimate two days ahead. No actual future stock enters the decision.
 3. **Deliver.** Require the same dated quote in the seller's own records and a matching request from its buyer. `supply` rechecks available stock. Gifts use disposable surplus. Swaps deliver before payment. Rent here means metered service from an accessible well, with the operator withdrawing then delivering the energy. This does not convey a key or ownership. Debt advances the requested good against a fifth more of that good in two days. The provider may decline.
 4. **Pay.** Only a completed delivery creates a bill. Call `settle` for due bills before making new offers. Exclude the current bill from other commitments when computing free holdings. Failure to pay when due counts as delinquency even if paid later. Keep death, refusal, distance and insufficient stock visible. Never transfer through the observer.
 
-**Adapter contract.** At most one outstanding quote per ordered pair per day. Expire unfilled offers that evening. Persist the parties' own dated messages and receipts through the same memory mechanism as the comparison arm. Never hand a provider the buyer's private stock, counterpart trust or identity of future survivors. A quote, request, collection, delivery or repayment advances only on a successful engine receipt and cannot be consumed twice. Recompute inventory and range after each action. If collection succeeds but handover fails, record retained stock and failed service, with no buyer bill. Count speech, travel, memory, access, work and failed attempts. Use a separate observer outside the world log.
+**Adapter contract.** At most one outstanding quote per ordered pair per day. Expire each unfilled stage at the end of its designated day. Persist the parties' own dated messages and receipts through the same memory mechanism as the comparison arm. Never hand a provider the buyer's private stock, counterpart trust or identity of future survivors. A quote, request, collection, delivery or repayment advances only on a successful engine receipt and cannot be consumed twice. Recompute inventory and range after each action. If collection succeeds but handover fails, record retained stock and failed service, with no buyer bill. Count speech, travel, memory, access, work and failed attempts. Use a separate observer outside the world log.
 
 **Limits.** The current functions assume valid local observations, a priced quotation channel, private estimates of reliability and no impersonation. They do not generate forecasts, find optimal terms, guarantee payment or implement an engine adapter. The exchange of messages itself needs liquid energy. A participant too poor to speak may still receive an unsolicited gift under the ordinary engine rules. Include that fallback in the adapter before interpreting rescue failures.
 
@@ -92,4 +92,19 @@ Even in the best ordering, the offer needs look one, fitting needs look two, a t
 
 For collection pass d+2 as the last excluded day. Include a lost return if the builder cannot act, lacks a record, or has left. Use the actual morning message limits and paid records. Never use an observer receipt to reconstruct a missing message. The builder reads the current day's well and values it anew. Keep the original date in any report. No conditioning offers on the experiment's last day. Report incomplete end-of-window obligations as censored. Hold the fee through day d+3, then release any unpaid reservation while recording default separately.
 
-The existing same-day ordinary exchange draft also needs timing review before use. Its local message functions must not be chained into an instantaneous marketplace. Cash here denotes energy settlement after work, including two days of supplier exposure. It cannot stand in for simultaneous barter.
+The ordinary exchange schedule below likewise precludes an instantaneous marketplace. Cash here denotes energy settlement after work, including two days of supplier exposure. It cannot stand in for simultaneous barter.
+
+## Ordinary exchange schedule · Single morning decision
+
+The issue date d stays in every message. The seller speaks on d. A buyer who actually receives that offer can request it on d+1. A seller who receives the matching request rechecks terms on d+2. The following deadlines replace same-day expiry.
+
+| Mode | d+2 | d+3 | d+4 |
+| --- | --- | --- | --- |
+| Gift | Deliver | — | — |
+| Swap | Deliver first good | Return second good | — |
+| Metered service | Collect at well | Deliver energy | Pay |
+| In-kind debt | Advance good | — | Repay with premium |
+
+The earliest payment for a swap comes after the buyer sees delivery. It entails one night of exposure. Debt has two nights of exposure. For debt the provider estimates value four days ahead when advertising and two days ahead when delivering. The requester forecasts three days ahead. The forecast suffix counts from the current decision. A swap or service requires present means at request time and a fresh stock check at payment. A missed nonpayment stage expires the order. Late payment of an existing debt remains possible and does not erase delinquency.
+
+The seller must remember a successful service collection locally until the next morning. A failed transfer can leave the seller with inventory. The observer checks dates and physical changes separately. Silence, expired messages and failed actions never authorize a substitute delivery. Speech-dependent gifts do not cover emergency rescue for a buyer unable to speak.

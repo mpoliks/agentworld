@@ -24,7 +24,7 @@ def decode(sender: str, receiver: str, day: int, text: str, goods: frozenset[str
         q = Need(buyer, seller, int(issued), mode, good, int(amount), pay, int(price), int(due), " ".join(well))
     except ValueError:
         return None
-    if q.day != day or not valid(q) or ("offer " if offer else "") + q.text() != text:
+    if q.day + (1 if offer else 2) != day or not valid(q) or ("offer " if offer else "") + q.text() != text:
         return None
     return q
 

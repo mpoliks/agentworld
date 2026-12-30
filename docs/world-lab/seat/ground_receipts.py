@@ -7,9 +7,9 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 if __package__:
-    from .ground_exchange import ENERGY, Need, valid
+    from .ground_exchange import ENERGY, Need, delivery, valid
 else:
-    from ground_exchange import ENERGY, Need, valid
+    from ground_exchange import ENERGY, Need, delivery, valid
 
 
 @dataclass(frozen=True)
@@ -28,7 +28,8 @@ def observe(q: Need, previous: Receipt, day: int, events: Sequence[Mapping],
     stage = previous.phase
     if stage not in {"quote", "request", "collect", "deliver", "pay"}:
         raise ValueError("closed or unknown order")
-    if day != q.day and stage != "pay" or stage == "pay" and day < q.due:
+    dates = {"quote": q.day, "request": q.day + 1, "collect": q.day + 2, "deliver": delivery(q)}
+    if (stage != "pay" and day != dates[stage]) or (stage == "pay" and day < q.due):
         raise ValueError("expired order or early repayment")
     if len(events) == 1 and events[0]["kind"] == "refused":
         return previous
