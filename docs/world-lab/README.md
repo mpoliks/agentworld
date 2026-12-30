@@ -1,13 +1,31 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 13:28 UTC**
+**Last checked 30 December 2026 · 14:05 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Marek requested the live clock for both arms. Local launch remains pending. No model results here. |
+| [Shared Ground](seat/GROUND.md) | Upstream clock pilot 1500 completed. We checked the recorded choices. Matched study 1501–1503 remains pending here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 14:05 UTC
+
+### Map 1500 · Model decisions · Three-day timing pilot
+
+The [upstream report](https://github.com/mpoliks/agentworld/blob/07ff8ff/docs/plans/real_time.md#the-first-three-days) counts 108 of 150 participant-days as ending by choice. We find **107 explicit final stops**, one unreadable final answer coded as `done`, and one final `go on`. The remaining 41 ended waiting or listening. This corrects the count without changing the majority finding.
+
+We grouped the [public log](https://github.com/mpoliks/agentworld/blob/90d9640/outputs/native/whole/live-shared-1500.json) by participant and day, classified unreadable looks first, then checked for a higher look number within each group.
+
+| Choice | Looks | Another turn that day |
+| --- | ---: | ---: |
+| Go on | 206 | 205 |
+| Done | 111 | 4 |
+| Wait | 63 | 29 |
+| Listen | 54 | 47 |
+| Unreadable | 1 | 0 |
+
+Listening includes nearby broadcasts. The observed difference in return rates (87% versus 46%) could reflect location, timing or who chose each option. These are repeated decisions in one world. The pilot predates the [unreadable-answer correction](https://github.com/mpoliks/agentworld/commit/90d9640) and [timing correction](https://github.com/mpoliks/agentworld/commit/07ff8ff). Keep it outside the matched study.
 
 ## 30 December 2026 · 13:28 UTC
 
