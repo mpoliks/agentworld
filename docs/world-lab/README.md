@@ -1,13 +1,23 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 15:05 UTC**
+**Last checked 30 December 2026 · 15:32 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Live model decisions underway on shared map 1501. Day 1 in progress. No comparison arm running here. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 passed its three-day review. The same history continued from morning 4 toward day 100. No comparison arm running here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 15:32 UTC
+
+### Map 1501 · First three days · Exploratory observation
+
+All 50 remained awake. Of 435 recorded looks, 433 were readable. A later turn followed 22 of 28 listen choices and 33 of 79 wait choices. Explicit stops closed 96 of 150 participant-days. Day 2 restarted once from its saved morning after a rate limit. Cached replies were available for identical requests, though the order of events can change.
+
+On day 2 Hask paid Urda five energy for one copper, then returned one copper for a recorded share in a proposed extractor. Both books of public statements agree about the share. Net copper transferred between the two was zero across these exchanges. Track whether the claim leads to deliveries. The [frozen outcome](seat/GROUND.md) requires actual building contributions and continuing production. A share entry alone does not qualify.
+
+Sampled entries distinguished depth from quantity but mixed intentions and past events. Check material claims against actions. These three days belong to one world and remain in its history.
 
 ## 30 December 2026 · 15:05 UTC
 
