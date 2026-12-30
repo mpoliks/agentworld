@@ -115,7 +115,7 @@ def one_day(w, minds, pool, whole=False):
     rules, form = w.rules() + w.how(run.HOW), run.say(w)
     minds.matter = w.matter
     due = {p.name: w.rng.uniform(0, MORNING) for p in w.awake()}
-    turn, talk, came_of, waits, told, busy, flying = Counter(), {}, {}, {}, {}, {}, {}
+    turn, talk, came_of, waits, told, busy, flying, reached = Counter(), {}, {}, {}, {}, {}, {}, Counter()
     pairs, read = contacts(w, [e for e in w.log if e.get("day", 0) >= w.day - 1]), len(w.log)
 
     def page(n):
@@ -164,13 +164,18 @@ def one_day(w, minds, pool, whole=False):
         w.note("look", by=n, look=turn[n], hour=round(w.hour, 2), then=then if x else None, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
         tokens = max(0, tokens - sum(len(str(x.get(k) or "")) for k in w.writes) // 4)  # what goes into the books is no thinking
         w.spend(p, min(p.has[E], round(run.THINK / run.STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
-        works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in due}
+        works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in [*due, *busy]}
         wrote = w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over
         came_of[n] = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)] + wrote
         pairs.update(contacts(w, w.log[read:]))
         read = len(w.log)
+        for q, k in had.items():  # nobody goes on at an hour before that of the last words or things that reached it, also if it was thinking then
+            if len(w.people[q].news) + len(w.people[q].mail) > k:
+                reached[q] = max(reached[q], w.hour)
+                if q in due:
+                    due[q] = max(due[q], w.hour)
         talk[n].append({"role": "assistant", "content": reply["content"]})
-        free = w.hour + MOMENT + WORK * max(0, works - p.works)
+        free = max(w.hour + MOMENT + WORK * max(0, works - p.works), reached[n])
         if not x:  # it never took in what it was told
             p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if turn[n] > 1 else ''}."], told[n][1]
         elif p.gone or turn[n] >= w.looks(p) or free >= DAY:
@@ -190,9 +195,6 @@ def one_day(w, minds, pool, whole=False):
         if then not in THEN[1:3] and n in waits:
             waits.pop(n)
             close(n)
-        for q, k in had.items():  # nobody hears a word before it was said
-            if len(w.people[q].news) + len(w.people[q].mail) > k:
-                due[q] = max(due[q], w.hour)
 
     while due or flying:
         for n in sorted(due, key=lambda n: (due[n], n)):

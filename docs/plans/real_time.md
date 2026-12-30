@@ -60,5 +60,6 @@ Map 1500, 50 beings, `--ground shared --live`, played on 30 December 2026. It is
 - **Some work out the depth of the store, others learn it by building.** Sabe and Orla reckoned beforehand what size they need. Hask built too small, saw that it brought up nothing, and added to it the next day.
 - **A quarter of the words still came too late:** 42 of 171 were read only the next morning, all because the other had already ended its day. That happened on 108 of 150 days of a being. Of those who chose to wait or listen, 76 of 117 were called. We leave this as it is: being out of reach is their own choice.
 - One of 435 answers could not be read. Since then such an answer is no longer noted as "done", as Roberto asked for.
+- **A slip of ours, corrected afterwards:** whoever was spoken to while it was still thinking could go on up to an hour before the words had been said. At most 6 of the 166 words and gifts with a later answer on the same day were touched by this. Now nobody goes on at an earlier hour than that of the last thing that reached it. Any world begun with the code before this note should be told apart from later ones.
 
 Three days say nothing about whether wells, credit or lasting groups come about.
