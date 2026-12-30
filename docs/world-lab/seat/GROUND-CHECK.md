@@ -17,3 +17,11 @@ At two work units per day, without building aids, even fully practised hands fit
 **Metering gap.** A distant wire withdrawal in [anything.py](https://github.com/mpoliks/agentworld/blob/3f9941a/scripts/swarm/native/anything.py#L408-L429) logs the requested quantity even though the source can supply less and transmission loses energy. Record requested, actually debited and actually received units separately outside the world log. For a wire deposit use delivered plus loss as the sender's expense. If a necessary transfer cannot be resolved, follow [the freeze](GROUND.md) and withhold the ambiguous score. No change to the primary measure.
 
 For comparison players, the current loop directly reads world stock and group state. The [local policies](GROUND-EXCHANGE.md) need a separate observation and receipt adapter. They cannot be treated as an equivalent arm simply by replacing the work function.
+
+## Revision 5415c26 · Scripted simulations — no LLM decisions
+
+[Published summary](https://github.com/mpoliks/agentworld/blob/5415c26/outputs/native/shared_check.json) · [Revision history](https://github.com/mpoliks/agentworld/blob/5415c26/docs/plans/shared_ground.md). The first check failed two rules. The second passed before a small-machine depletion correction. The third reports five passes on fresh maps 933–948. These are aggregate upstream results. No maps rerun here.
+
+The credit comparison now covers five positions and limits each collection to half the store. It still compares separately averaged gains, leaves the five-unit cutoff and uses the same restricted alternative investments. The published 13/16 therefore measures joint positivity of two map averages. It does not disclose how many actual lender–crew pairs both gained after full payment. Retain the five reported decisions and publish the unrounded matched records before interpreting credit.
+
+The reported awake fraction falls from 97% with surface gathering to 77% with intensive drilling. That is a comparison of scripted regimes, including changes in work allocation. It cannot isolate depletion or show that an individual would start drilling.
