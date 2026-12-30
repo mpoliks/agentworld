@@ -1,13 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 18:29 UTC**
+**Last checked 30 December 2026 · 19:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 31 of 100. 43 alive, 41 awake. The first ten-day observation window closes on morning 34. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 43 of 100. 41 alive, 39 awake. Two sites produced energy using different machines after a builder died. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 19:29 UTC
+
+### Map 1501 · A site can keep producing even when a well stops
+
+**The first [prespecified window](seat/GROUND.md) closed on morning 34.** Well 17 was still there. Hale, Hode and Eir were alive. Over days 24–33 it produced 3.46 deep energy, all in the first four days. None of the three surviving builders received energy directly from it. Veda made the only withdrawal, 2.27 on day 27.
+
+**Exploratory follow-up through day 43.** At both sites, a different machine began drawing deep energy. We kept each machine’s records separate.
+
+| Site | Earlier well and last deep output | Later well and deep output | Who built both? |
+| --- | --- | --- | --- |
+| (23, 8) | 17 · day 27 | 18 · 57.23 over days 33–43 | Eir and Hale |
+| (17, 18) | 12 · day 30 | 16 · 46.46 over days 31–43 | Nobody |
+
+Withdrawals tell a different story. From day 31 through day 43, Fara, Wisp and Zane withdrew 32.50 energy in total from well 12 despite no further deep production there. Well 16 resumed production on day 43 after six days without deep output, so a pause alone cannot establish permanent failure.
+
+**Delayed access.** Machine 2 unlocked when Kova died on morning 13. Its first subsequent energy withdrawal came on day 43, when Lode took 15.00 from a morning balance of 59.20.
+
+These are observations within one unfinished world. Shared locations and overlapping builders do not establish ownership, succession agreements or the cause of the changes.
 
 ## 30 December 2026 · 18:29 UTC
 
