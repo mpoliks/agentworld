@@ -112,12 +112,12 @@ def check():
         print("\n".join(morning(n, day, "with")[1]["messages"][1]["content"].split("\n")[:4])[:700], "\n")
 
 
-def run():
+def run(at_once=8):
     if subprocess.check_output(["git", "status", "--porcelain", "--", "scripts/swarm/native", "docs/plans/anything.md"], cwd=ROOT, text=True):
         raise SystemExit("Commit the plan and code first")
     hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 90, 3
     who, stop = minds(), []
-    with hosted.alone(OUT), ThreadPoolExecutor(8) as pool:
+    with hosted.alone(OUT), ThreadPoolExecutor(at_once) as pool:
         ask, rows = rooms(hosted.Ledger(OUT / "ledger.jsonl", CAP), sorted({who[n] for n, _ in CASES})), []
 
         def one(job):
@@ -186,12 +186,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     for k in ("--check", "--run", "--read", "--spend-approved"):
         parser.add_argument(k, action="store_true")
+    parser.add_argument("--at-once", type=int, default=8)  # calls on their way count at their worst: few at once come nearer to the limit
     a = parser.parse_args()
     if a.check:
         check()
     if a.run:
         if not a.spend_approved:
             raise SystemExit("This spends money: add --spend-approved")
-        run()
+        run(a.at_once)
     if a.read:
         print(json.dumps(read(json.loads((OUT / "answers.json").read_text())), indent=1))
