@@ -104,3 +104,18 @@ Of 153 records, 75 pairs were complete (39, 30 and 6 by round). Three unread rec
 **Exploratory sensitivity.** The fully paired first round alone gave +2.56 points. Assigning the three absent counterparts every worst or best binary outcome for the contrast gives −0.43 to +2.14 points. This range covers only the three partial pairs. It excludes wholly unasked pairs and is not a confidence interval.
 
 The test selected mornings before fatal sleep and measured a single decision in isolation. It gives little support for this particular reminder as a remedy. It cannot establish zero effect, survival impact or why the agents continued other work.
+
+## End of Written 1401 · Two books from day 121
+
+[Public release](https://github.com/mpoliks/agentworld/commit/5b48692) · [Independent count](written_end.py). Run `python3 written_end.py` here. The earlier event prefix is intact. Day 177 was the last day played, morning 178 the closing snapshot. Day 200 was never reached.
+
+| Days | Awake at close | Machine energy / total | Transfers between agents | Of energy | Involving busiest participant | Explicit searches |
+|---|---:|---:|---:|---:|---:|---:|
+| 121–160 | 22 | 54.2% | 249 | 5 | 118 | 50 |
+| 161–177 | 20 | 38.6% | 67 | 1 | 41 | 6 |
+
+Across both intervals one participant appeared in 159 of 316 transfers. The upstream reader identifies a merchant. A transfer alone does not establish a sale, margin or beneficial intermediation. The largest personal energy share rose from 11.6% to 29.0% as the population fell from 28 to 20.
+
+Of 2,065 looks, 2,055 had private entries and 2,039 public ones. Median nonempty lengths were 200 and 77 characters by Python length (upstream reports 76 public). Of 56 explicit searches, 21 concerned one's own records. Automatic display also exposes writing. The reported 17 errors among 63 classified overnight deals are a reader's judgment. Books record intentions before execution and the intervention lacks a parallel untreated world.
+
+For the narrower days 121–176 in [the economic question](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8208424116), hands gathered 4,388.32 nonenergy units, builds used 247.90 and smelting produced 340.91 iron. These flows differ in composition and include transactions involving earlier stocks. Their ratio cannot measure waste.
