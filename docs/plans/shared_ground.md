@@ -39,7 +39,7 @@ An entry used to be written in the same answer as the acts, before it was known 
 
 ## The free check, and its rules
 
-Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916 at first, then 917 to 932), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
+Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916 at first, then 917 to 932, then 933 to 948), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
 
 1. **Standing still costs.** Beings that only gather at the surface get at least a quarter less energy in days 61 to 100 when others dig (24 of the 50) than when nobody does.
 2. **Together beats alone at the same expense.** Crews of eight that sink one well get more energy per being in days 61 to 100 than eight who put the same work into wells of their own, on at least 12 of 16 maps. [Both kinds live on the same map. The same expense is the same number of pieces of work a day.]
@@ -68,6 +68,10 @@ The rules stay as they are. Changed before the second run, on practice maps 801 
 - **All five crews of a map are measured,** each in a world in which it alone gets the advance. It was three of them.
 
 The second run is on maps 917 to 932, once. **If it fails as well, no models play,** and the world is thought through again with Roberto.
+
+### The second run passed, and does not count
+
+On maps 917 to 932 all five rules held. Then a rehearsal of the real loop with made-up answers showed a hole in the engine: a machine of 3 stone brought up almost nothing but took as much out of the store as a large one, so anybody could have emptied a region at no cost. Now reach, what is lifted, what leaves the store and the salt all follow the true size of a machine. Because this changes the world, the check is run again, on maps 933 to 948, once, with the rules as they are.
 
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 

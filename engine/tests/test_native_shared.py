@@ -56,10 +56,10 @@ def test_a_small_machine_does_not_reach_and_is_told_so():
     s = w.stores[w.of[small.at]]
     s["left"] = round(s["most"] * (1 - 5 / DEPTH))
     w.level()
-    with pytest.raises(No, match="5.0 deep here, and this machine reaches 2"):
+    with pytest.raises(No, match="5.0 deep here, and this machine reaches 2.0"):
         w.dig(small, free=True)
     w.runs_itself(small)
-    assert "it reaches 2" in small.came[-1] and not small.has[E]
+    assert "it reaches 2.0" in small.came[-1] and not small.has[E]
     assert w.dig(big, free=True).startswith("You gathered")
 
 
@@ -72,6 +72,20 @@ def test_a_poor_machine_loses_on_the_way_up_what_a_good_one_brings():
         w.dig(z, free=True)
         left.append(before - s["left"])
     assert left == [FULL * DEEP] * 2 and b.has[E] == 2 * a.has[E]
+
+
+def test_a_heap_of_small_machines_cannot_drain_a_store_for_nothing():
+    w = Shared(5)
+    z = well(w, body=300)
+    s = w.stores[w.of[z.at]]
+    s["left"] = s["most"]
+    w.dig(z, free=True)
+    assert s["most"] - s["left"] == round(FULL * DEEP / 8) and z.has[E] == round(FULL * DEEP / 8 * 0.5)
+    w.level()
+    z.works = 1
+    s["left"] = round(s["most"] * (1 - 0.5 / DEPTH))
+    with pytest.raises(No, match=r"reaches 0\.1"):
+        w.dig(z, free=True)
 
 
 def test_an_empty_store_fills_faster_than_a_full_one():

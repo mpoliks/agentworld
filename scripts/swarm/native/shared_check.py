@@ -25,7 +25,7 @@ from scripts.swarm.native.regions_check import flip, go
 from scripts.swarm.native.sandbox import BODY, FULL, REACH, E, dist
 from scripts.swarm.native.shared import Shared
 
-DAYS, LATE, MAPS, CREW = 100, 60, range(917, 933), 8
+DAYS, LATE, MAPS, CREW = 100, 60, range(933, 949), 8
 THINK, WORK, SAFE, KNOWS = 60, 2, 900, 8  # energy for a day's thinking; pieces of work used in a day; four days' energy; how far from its first place one knows the ground
 GOOD, LOAN, BACK = 0.7, 6000, 1.2 / 0.6  # how good every machine is; matter that is lent; energy paid back for one of it: unused hands dig 0.6 of matter in the time in which they gather 1 of energy, and a fifth on top
 

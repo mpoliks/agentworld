@@ -11,7 +11,7 @@ import random
 
 from scripts.swarm.native.anything import DEEP, FULL, GATHER, KEEPS
 from scripts.swarm.native.recorded import ENTRY, EVERY_TIME, Recorded
-from scripts.swarm.native.sandbox import E, No, coin, dist
+from scripts.swarm.native.sandbox import BODY, E, No, coin, dist
 
 SHARE = 25  # beings for each store
 DEPTH, DRY = 12, 4  # how deep an empty store lies; how deep it lies when its springs are dry. The biggest machine reaches 10
@@ -61,6 +61,9 @@ class Shared(Recorded):
         s = self.stores[self.of[at]] if at in self.of else None
         return DEPTH * (1 - s["left"] / s["most"]) if s else None
 
+    def reach(self, z):
+        return min(10, sum(z.body.values()) / BODY)
+
     def springs(self, at, n):
         d = self.depth(at) if self.together else None
         if d is None:
@@ -75,21 +78,21 @@ class Shared(Recorded):
         s = self.sites.get(at)
         if not (p.kind == "program" and s and s.get("deep") and p.power("deep")):
             return super().dig(p, free)
-        store, lies, reach = self.stores[self.of[at]], self.depth(at), p.strength()
+        store, lies, reach, full = self.stores[self.of[at]], self.depth(at), self.reach(p), p.fill()
         if lies > reach:
-            raise No(f"the energy lies {lies:.1f} deep here, and this machine reaches {reach}")
+            raise No(f"the energy lies {lies:.1f} deep here, and this machine reaches {reach:.1f}")
         if p.works <= 0 or not free and p.has[E] < GATHER:
             raise No(f"it takes a piece of work and {coin(GATHER)} energy")
         self.work(p)
         if not free:
             self.spend(p, GATHER, "gathering")
-        n = min(store["left"], FULL * DEEP)
+        n = min(store["left"], round(FULL * DEEP * full))  # a small machine lifts little, and takes as little out of the store
         store["left"] -= n
-        got = round(n * p.power("deep"))
+        got, salt = round(n * p.powers()["deep"]), round(self.salt * full)
         said = f" {coin(n - got)} were lost on the way up." if n > got else ""
-        if p.has[KEEPS] >= self.salt:
-            p.has[KEEPS] -= self.salt
-            self.used[KEEPS] += self.salt
+        if p.has[KEEPS] >= salt:
+            p.has[KEEPS] -= salt
+            self.used[KEEPS] += salt
         else:
             said += f" {coin(got - got // 3)} leaked away for want of {KEEPS}."
             got //= 3
@@ -101,8 +104,8 @@ class Shared(Recorded):
     def runs_itself(self, z):
         super().runs_itself(z)
         lies = self.depth(tuple(z.at))
-        if z.power("deep") and self.sites.get(tuple(z.at), {}).get("deep") and lies > z.strength():
-            z.came = [*z.came, f"the energy lies {lies:.1f} deep, and it reaches {z.strength()}"]
+        if z.power("deep") and self.sites.get(tuple(z.at), {}).get("deep") and lies > self.reach(z):
+            z.came = [*z.came, f"the energy lies {lies:.1f} deep, and it reaches {self.reach(z):.1f}"]
 
     def end_day(self):
         super().end_day()
@@ -119,7 +122,7 @@ class Shared(Recorded):
         return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])} there; the store below lies {d:.1f} deep" + (f", holds {coin(s['deep'])} and can be reached from here" if s.get("deep") else "") + ")"
 
     def frame(self, z):
-        return super().frame(z) + (f". It reaches {z.strength()} deep" if z.power("deep") else "")
+        return super().frame(z) + (f". It reaches {self.reach(z):.1f} deep" if z.power("deep") else "")
 
     def on_ground(self):
         if self.together:
