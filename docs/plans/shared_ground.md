@@ -1,6 +1,6 @@
 # The ground hangs together: a world in which standing still costs something
 
-Begun on 30 December 2026, before anything was built. The check has passed; no model has lived there yet. Marek chose the direction in one word: rivalry.
+Begun on 30 December 2026, before anything was built. No model has lived there yet. Marek chose the direction in one word: rivalry.
 
 ## Why
 
@@ -39,7 +39,7 @@ An entry used to be written in the same answer as the acts, before it was known 
 
 ## The free check, and its rules
 
-Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916 at first, then 917 to 932, then 933 to 948), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
+Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916 at first, then 917 to 932, then 933 to 948, then 949 to 964), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
 
 1. **Standing still costs.** Beings that only gather at the surface get at least a quarter less energy in days 61 to 100 when others dig (24 of the 50) than when nobody does.
 2. **Together beats alone at the same expense.** Crews of eight that sink one well get more energy per being in days 61 to 100 than eight who put the same work into wells of their own, on at least 12 of 16 maps. [Both kinds live on the same map. The same expense is the same number of pieces of work a day.]
@@ -73,7 +73,7 @@ The second run is on maps 917 to 932, once. **If it fails as well, no models pla
 
 On maps 917 to 932 all five rules held. Then a rehearsal of the real loop with made-up answers showed a hole in the engine: a machine of 3 stone brought up almost nothing but took as much out of the store as a large one, so anybody could have emptied a region at no cost. Now reach, what is lifted, what leaves the store and the salt all follow the true size of a machine. Because this changes the world, the check is run again, on maps 933 to 948, once, with the rules as they are.
 
-### The third run: all five rules hold
+### The third run: all five rules held, one of them wrongly
 
 Maps 933 to 948, run once, with the engine as the models will find it (`outputs/native/shared_check.json`). Energy is per being and day.
 
@@ -90,6 +90,18 @@ Three things that we did not look for:
 - **Credit is worth most to those who would lose the race.** On the practice maps most crews gained little from an advance. Those who got least without it gained most, because it brought them to the store before it sank out of reach.
 - **How a debt is paid matters as much as whether it is given.** When the well had to pay everything first, the borrowers often lost. When it paid with at most half of what was in it, they nearly always gained.
 - **Digging makes the diggers richer and costs lives.** When nobody digs 97% are awake on day 100, when all do 77%. This world is harsher than the last one.
+
+### Roberto found a fault: rule 3 had not passed
+
+In [GROUND-CHECK.md](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/GROUND-CHECK.md) Roberto Alonso Trillo read the script and found that the lender's other choices were cut short. The one who wanted a machine for the sun gave up before it was built, and the one with a well stopped after the first load. So lending was held against too little, and **the pass of rule 3 in the third run does not count.** What is changed, set on the practice maps 801 to 816:
+
+- All three uses of the savings go on until the 60 units are in place. A debt is paid to the last cent, and only what really came counts as paid.
+- With that, lending with a fifth on top brings the lender a little less than its own machine for the sun does, while the crew gains much. **Rule 3 fails there as it was written, and it stays in the check as it was written.**
+- The fifth was our guess. What matters for the world is whether there is any price at which both gain, for the beings will settle the price themselves. So there is a **rule 3b:** at 4 energy for a unit of matter, fixed before the run, both are better off on at least 12 of 16 maps. On the practice maps this was so on 13. Looked at pair by pair both gain in only about half the cases, so whom one lends to matters.
+- **Rule 6** is new and answers the doubt in [GROUND.md](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/GROUND.md) that rivalry may only be forced on them: one crew that digs when nobody else does gets more than if it stayed at the surface, and one crew that stays at the surface when all others dig gets less than if it dug, each on at least 12 of 16 maps, days 61 to 100.
+- Rule 1 now compares the same beings in both worlds, and all rules are judged on unrounded numbers.
+
+If rule 3b or any rule but the old 3 fails, no models play. The fourth run is on maps 949 to 964, once.
 
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 

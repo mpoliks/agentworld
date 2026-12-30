@@ -414,7 +414,7 @@ class Anything(Industry):
             if z and not z.gone and REACH < dist(p.at, z.at) <= self.far(z):
                 self.may(p, z)
                 said = self.along(p, z, p, x)
-                self.note("take", by=p.name, of=z.name, what=E, units=round(float(x["units"]) * 100), maker=z.by)
+                self.note("take", by=p.name, of=z.name, what=E, units=self.came, lost=self.gone, maker=z.by)  # until day 178 of written-1401 it said what was asked for
                 return said
         return super().do_take(p, x)
 
@@ -423,6 +423,7 @@ class Anything(Industry):
         if n < 1:
             raise No("there is no energy to pass on")
         lost = math.ceil(n * min(1, dist(a.at, z.at) * 0.02))
+        self.came, self.gone = n - lost, lost
         self.spend(a, lost, "lost on the way")
         self.pass_on(a, z, E, n - lost)
         if a is p:
