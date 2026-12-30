@@ -1,11 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 02:43 UTC**
+**Last checked 30 December 2026 · 03:43 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Written 1401](seat/WRITTEN.md) | Independently reviewed through day 120. All 28 survivors were awake on morning 121. The two-book intervention began that day. |
+| [Shared Ground](seat/GROUND.md) | Primary measure frozen. Comparison policies drafted. Engine integration and four scripted checks pending. No runs here. |
+| [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
+| [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 03:43 UTC
+
+### Shared Ground · What would make a firm worth forming?
+
+[Our analysis](seat/REASONS.md) found that neighbours can rescue one another or specialize without forming a firm. The [new proposal](https://github.com/mpoliks/agentworld/blob/f7278f8/docs/plans/shared_ground.md) links wells and springs through a shared regional reserve. A deeper well might pay for its construction. Could an individual owner do equally well by buying inputs and selling access?
+
+The [frozen measure](seat/GROUND.md) counts shared wells that keep producing and deliver net energy to at least two surviving builders after another builder dies. The [comparison policies](seat/GROUND-EXCHANGE.md) cover gifts, swaps, rental and unsecured credit. Only static checks have run on this draft.
+
+### Written 1401 · Model decisions · Final observations
+
+One participant appeared in **159 of 316** transfers between agents during days 121–177. Only six transfers carried energy. The [independent count](seat/written_end.py) establishes concentration. It cannot establish profit or ownership. Agents made 2,055 private entries across 2,065 looks and 56 explicit searches across both books. Some writing appeared automatically.
+
+| Energy question | Finding | Limit |
+| --- | --- | --- |
+| Did agents use nearby stores when low? | Before the books, agents slept the next morning after [1 of 12 withdrawals versus 15 of 31 occasions without withdrawal](seat/written_use.py). | Only four agents appeared in both groups. |
+| Did showing tomorrow’s upkeep help? | Across 39 mornings from 16 agents, energy acquisition rose from 19.66% to 20.94% (+1.28 points, p = 0.9492). The rule required +20 points and p below 0.05. | [The test](seat/WRITTEN.md) measured one decision. Even favourable outcomes for the three missing counterparts give only +2.14 points. |
+
+[Upstream corrected](https://github.com/mpoliks/agentworld/commit/12758d8) ordinary morning upkeep to 0.50 energy plus memory. They report that 18 of 29 agents who died started their last active day with enough for the next morning. For 11 of those 18, the energy charged for thinking alone exhausted that margin. We have not independently verified these counts.
 
 ## 30 December 2026 · 02:43 UTC
 
