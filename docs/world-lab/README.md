@@ -1,13 +1,34 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 20:29 UTC**
+**Last checked 30 December 2026 · 21:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 62 of 100. All 33 survivors awake. Two sellers traded iron with one buyer at the same rate. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 74 of 100. All 33 survivors awake. Three agents contributed to a new well that has begun producing energy. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 21:29 UTC
+
+### Map 1501 · Where did the iron go?
+
+Usk bought 9.02 iron in ten trades, each at 10 energy per iron. On day 69 Usk delivered 2.00 iron to Hale, who had prepaid 20 energy, and put 7.02 into well 40 with Lode. The quantities balance exactly. The log cannot identify particular units or tell us whether Usk planned the well from the outset.
+
+| Seller to Usk · days 56–68 | Purchases | Iron | Energy paid |
+| --- | ---: | ---: | ---: |
+| Mavi | 5 | 3.48 | 34.80 |
+| Hale | 2 | 2.00 | 20.00 |
+| Vash | 3 | 3.54 | 35.40 |
+| **Total** | **10** | **9.02** | **90.20** |
+
+We excluded a separate 1.07 iron delivery that Usk returned to Vash on day 68. We also excluded 10.98 energy paid for ore on day 65.
+
+**Who operated the smelter?** Vash supplied Hale with 6 ore, 2 coal and a 2-energy fee on day 63. Hale loaded smelter 35. On day 64 Hale withdrew 1.24 iron and handed it to Vash, who sold that amount to Usk for 12.40 energy. On day 65 even Mavi, the smelter’s builder, paid Hale a 2-energy processing fee. Hale delivered 1.21 iron to Mavi the next day. Stored inventory matters here because the smelter produced only 1.19 that night before delivery.
+
+**What did the investment yield?** Well 40 first extracted 5.06 deep energy on day 73. On day 74 Lode withdrew 3.80 energy and Mavi joined the builders with 5 iron. The well produced another 6.70 that night. Gross output, withdrawals and returns after costs are different quantities.
+
+This exploratory history shows purchases followed by investment and production. Whether the prospect of a new well generated the demand, or an available stock of iron suggested a use, remains open.
 
 ## 30 December 2026 · 20:29 UTC
 
