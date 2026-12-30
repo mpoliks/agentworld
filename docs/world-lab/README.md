@@ -1,13 +1,21 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 14:05 UTC**
+**Last checked 30 December 2026 · 15:05 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Upstream clock pilot 1500 completed. We checked the recorded choices. Matched study 1501–1503 remains pending here. |
+| [Shared Ground](seat/GROUND.md) | Live model decisions underway on shared map 1501. Day 1 in progress. No comparison arm running here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 15:05 UTC
+
+### Map 1501 · Live model decisions
+
+Started the shared world with 50 participants across six models on [d2a35d9](https://github.com/mpoliks/agentworld/commit/d2a35d9). All seven live-clock tests passed before launch. The first three days form part of the same 100-day history. Check the two books, depth interpretation and same-day responses before continuing. One world cannot establish a shared-versus-apart effect.
+
+[Marek confirmed the pilot correction](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8224359166) to 107 voluntary stops on map 1500. Map 1501 includes the subsequent timing fix.
 
 ## 30 December 2026 · 14:05 UTC
 
