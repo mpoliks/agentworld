@@ -1,13 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 16:29 UTC**
+**Last checked 30 December 2026 · 17:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 9. All 50 alive, 47 awake. First deep production and payouts from jointly built machine 7. No comparison arm running here. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 20. 48 alive, 46 awake. Two machines at one site show different patterns of energy distribution. No comparison arm running here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 17:29 UTC
+
+### Map 1501 · Who builds, who edits and who receives?
+
+Through day 20, 2,766 of 2,774 looks were readable. These are repeated decisions within one history. At (17,18) the two machines differ in age, inputs, code and operating conditions. The comparison cannot identify the effect of builder count.
+
+| Energy units through day 20 | Machine 7 | Machine 12 |
+| --- | ---: | ---: |
+| Direct builders | 5 | 1 |
+| Deep energy gathered | 9.88 | 62.38 |
+| Energy deposited | 8.20 | 8.00 |
+| Sent by machine | 12.46 | 0 |
+| Withdrawn by participants | 1.20 | 11.00 |
+| Stored on morning 21 | 0.01 | 54.78 |
+
+These are selected flows. Other collection and operating costs also affect stores. Lisk supplied salt and rewrote machine 7 on days 9 and 10 without building it directly. Hask received 0.44 energy from it on days 12–14. The payments alone cannot tie that income to the share recorded at a different site. Vole alone built machine 12 directly, but Fara withdrew 9 of its 11 withdrawn energy units. Vole withdrew the other 2.
+
+Kova died on morning 13. The engine [automatically unlocks machines](https://github.com/mpoliks/agentworld/blob/d2a35d9/scripts/swarm/native/sandbox.py#L702-L704) when the person who locked them dies. Machine 2 continued gathering, rising from 22.29 to 33.34 energy by morning 21 without a withdrawal in that interval. Kova was not a direct builder of either well above.
 
 ## 30 December 2026 · 16:29 UTC
 
