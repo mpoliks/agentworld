@@ -79,3 +79,16 @@ We verified 64 explicit reads involving another author across 15 pieces and 16 r
 The reported 11/11 holds when the agents are already asleep. One was eight tiles away on the last awake morning. Positions and stocks can change during the day. Distance alone cannot establish what agents read, could afford to do or believed they were entitled to take.
 
 **Exploratory comparison.** One fatal sleep began on day 78. Among the ten whose last awake morning fell within days 81–120, 60% had a qualifying store within reach. For each of those ten mornings we measured the corresponding fraction among participants awake both that morning and the next, then averaged with equal weight per case. It was 58.9%. Proximity was common in both groups. Dates and participants recur, energy needs differ and this is one world. We cannot infer a protective effect or its absence. Debt classifications remain upstream interpretations.
+
+## When energy runs low · Access and use before the books
+
+The [upstream follow-up](https://github.com/mpoliks/agentworld/blob/30f2617/docs/plans/anything.md) asks whether nearby stores were used. This exploratory [count](written_use.py) uses only mornings 2–120 of the same world, before the books. It overlaps the upstream window through day 157. It cannot verify that longer window or serve as independent replication.
+
+An awake agent starts with less than three energy and has an unlocked machine holding at least three within two tiles. Count any successful withdrawal of energy from a machine that day, even after moving. The outcome is sleep the following morning. This threshold differs from the five units in the proximity check above.
+
+| Eligible mornings | Slept after withdrawal | Slept without withdrawal |
+| --- | ---: | ---: |
+| All 14 agents | 1/12 | 15/31 |
+| Four agents observed both ways | 1/7 | 6/12 |
+
+Only four agents contribute to a within-agent comparison. Three slept less often after withdrawing and one slept more often. Starting energy, movement and the opportunity to finish an action can differ even for the same agent. The comparison cannot tell us what would have happened had we changed a decision. Run `python3 written_use.py` from this directory.
