@@ -290,6 +290,27 @@ It also matters who needs a memory. The two models that keep notes deal with oth
 
 Gild and Opal, whose shared writing was the one arrangement that stayed straight, both died between days 93 and 96. That case ends there.
 
+### What came of days 81 to 120
+
+Read on 30 December 2026, from the record as it stood on the morning of day 121, before anybody had a book.
+
+**1. Awake: 28,** all that live. Scripted loners have 45 awake on this day (41 on the worst map), scripted crews 47. Eleven died in these 40 days: Toll, Opal, Silt, Lumo, Gild, Inge, Wold, Nero, Drue, Fenn and Veda.
+
+**They starve beside full stores.** On the morning on which each of the eleven fell asleep, an open machine with at least 5 energy in it, enough for days, stood within 6 tiles, one day's walk. For six of them it stood within 2 tiles, where a hand can reach in. The page shows them the store and what it holds, and taking is not forbidden. Silt had 0.30 left, and Dalo's old furnace, open and with 21 in it, stood one tile away; Silt tried to dig ore. Fenn stood on the same tile as Jost's open windmill, with 62 in it, had 0.58 left, and put 0.08 into the mill. The world of 200 showed the same (61 of 95 who died there). We don't know whether they do not see it, do not think it theirs to take, or do not think of tomorrow. It is not a matter of memory.
+
+**2. Machines bring 56% of the energy** of these days (57% in days 71 to 80). Of 1,624 energy that they made, beings took out 1,057 in all, 270 of it Brim and 230 Jost. 3,386 lie in machines and 4,217 with beings.
+
+**3. What lasts.** Imre and Jost, who had 20 days of trade with each other until day 79, met again on day 109 and settled seven more deals in eleven days, with one mistake: Jost paid for the same 20 coal twice, in fibre and ten days later in copper. Both write notes on most days. The venture of Gild and Opal ended when its deep place gave nothing; each asked the other whether the salt in the store had been taken, neither had. Opal died on day 93 and Gild on day 96.
+
+**4. Energy is spread a little more evenly:** Gini 0.49 (0.56), the five richest hold 46%. Three of the four richest are still those who dig by hand.
+
+**Debts.** By our reading about 30 were settled, 12 went wrong through somebody's own records, and some five are open or unclear. That is again near 3 in 10. Two slips make nearly all of it:
+
+- *Who owes whom,* four times. Jute gives Aldo 4 coal for 8 iron, and the next day Aldo asks Jute for 8 iron. Veda owes Aldo 8 coal; within two days each of them has said that Aldo owes it.
+- *It was paid already,* seven times. Veda pays Rand 8 iron for the same 4 coal twice. Mond pays Marl the same 8 salt three times. Nero pays Vint 5 salt three times for one lot of coal. Nero pays Aldo on day 86, and both still speak of that debt on days 87 to 90.
+
+**5. New: a debt to the dead.** On day 85 Esme borrowed 15 energy from a furnace that Dalo had built. Until day 122 Esme says again and again that the 15 are owed to Dalo, sets them aside, and asks how to find Dalo. Dalo died on day 27. Veda too promised Dalo and Nive to make good what it took; Nive died on day 31. Nobody in this world knows who has died.
+
 ## From day 121 on: everybody keeps two books
 
 Decided on 30 December 2026, on day 113 of the run, after "Why they forget", and written before any day with the books. A history that the beings themselves do not record is lost to them, and in part to us: we see what they did and not what they held to be so. So recording is no longer one act among 26 that a being may think of. It is a part of every answer (`scripts/swarm/native/recorded.py`).
