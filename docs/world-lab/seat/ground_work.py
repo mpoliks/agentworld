@@ -59,7 +59,7 @@ def fit(p: Local, machine: int, good: str, amount: int, work: int,
 def accept(p: Local, j: Job, work: int, solids: frozenset[str], visible: frozenset[int],
            outside: int, reliability: int) -> Action | None:
     """Only for an offer heard from the principal. outside includes material and forgone work."""
-    if not acceptable(j, solids) or p.name != j.builder or j.principal not in p.near or j.day != p.day:
+    if not acceptable(j, solids) or p.name != j.builder or j.principal not in p.near or p.day != j.day + 1:
         return None
     if not 0 <= reliability <= 100 or outside < 0:
         return None
@@ -71,7 +71,7 @@ def accept(p: Local, j: Job, work: int, solids: frozenset[str], visible: frozens
 
 def report(p: Local, j: Job, fitted: int) -> Action | None:
     """Builder's successful action result only. No observer-to-principal signal."""
-    if p.name != j.builder or j.principal not in p.near or p.day != j.day or not 0 < fitted <= j.lot:
+    if p.name != j.builder or j.principal not in p.near or p.day != j.day + 2 or not 0 < fitted <= j.lot:
         return None
     text = j.message("fitted", fitted)
     if p.free.get(ENERGY, 0) < speech(text):
@@ -81,7 +81,7 @@ def report(p: Local, j: Job, fitted: int) -> Action | None:
 
 def wage(p: Local, j: Job, sender: str, heard: str, claimed: int) -> Action | None:
     """Use only the principal's own outstanding quote and a matching message."""
-    if p.name != j.principal or sender != j.builder or sender not in p.near or p.day != j.day:
+    if p.name != j.principal or sender != j.builder or sender not in p.near or p.day != j.day + 3:
         return None
     if not 0 < claimed <= j.lot or heard != j.message("fitted", claimed):
         return None

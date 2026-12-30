@@ -74,3 +74,22 @@ At that first decision the coordinator compares eight times the increase in turn
 Pass only the delivered text and sender to the builder. Both offers use the same material replacement, work, travel and reliability rule. A builder can evaluate a fixed payment without forecasting the well, while a future turn needs an independent forecast. Report the subset with forecasts available on both sides to separate that information requirement from disagreement over price. The offer function returns an intended action. It cannot certify delivery, acceptance or installation. In particular, do not call the response function directly from the proposal without actual message delivery.
 
 This is a fixed quotation convention, not a search for the best feasible price. A failed cash offer could reflect price choice. Compare lower and higher quotes prospectively before calling it a liquidity failure. The components remain unexecuted pending validation and scheduling.
+
+## Timing correction before integration · Construction only
+
+**Same-day cash settlement is impossible under the ordinary two-look budget in this draft.** In [the native loop](https://github.com/mpoliks/agentworld/blob/84e475d/scripts/swarm/native/sandbox_run.py#L121-L178) the entire round answers before actions execute. Within a batch, later actions cannot condition on earlier results. Follow-up messages are assembled during shuffled execution. A late speaker can miss the listener's next update. [Anything](https://github.com/mpoliks/agentworld/blob/84e475d/scripts/swarm/native/anything.py#L93) provides two ordinary looks. Extra looks consume machine resources.
+
+Even in the best ordering, the offer needs look one, fitting needs look two, a truthful completion message needs look three and payment needs look four. Treating the observer's receipt as instant notification would favour the cash arm. The crew also needs three looks for a confirmed contribution. This affects our draft policies. It does not change the upstream gate scores or the frozen model endpoint.
+
+**Replacement schedule for both construction arms.** The date in a Job or Seat always means offer day. Use one decision round on each of four consecutive mornings, without requesting extra looks. Keep unrelated subsistence actions under the same schedule in both arms. Never use a later action in a batch as a response to an earlier one.
+
+| Day | Cash | Rota |
+| --- | --- | --- |
+| d | Offer and reserve fee | Invite and reserve slot |
+| d+1 | Evaluate delivered offer and fit if accepted | Evaluate delivered invitation and fit if accepted |
+| d+2 | Report own successful fitting | Confirm own successful fitting |
+| d+3 | Pay against matching delivered report | Record confirmation and permit first scheduled collection |
+
+For collection pass d+2 as the last excluded day. Include a lost return if the builder cannot act, lacks a record, or has left. Use the actual morning message limits and paid records. Never use an observer receipt to reconstruct a missing message. The builder reads the current day's well and values it anew. Keep the original date in any report. No conditioning offers on the experiment's last day. Report incomplete end-of-window obligations as censored. Hold the fee through day d+3, then release any unpaid reservation while recording default separately.
+
+The existing same-day ordinary exchange draft also needs timing review before use. Its local message functions must not be chained into an instantaneous marketplace. Cash here denotes energy settlement after work, including two days of supplier exposure. It cannot stand in for simultaneous barter.

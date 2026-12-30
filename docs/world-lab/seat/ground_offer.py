@@ -91,7 +91,7 @@ def respond(p: Local, sender: str, message: str, belief: Belief, solids: frozens
             return None
     except ValueError:
         return None
-    if terms.day != p.day:
+    if p.day != terms.day + 1:
         return None
     cost = outside(terms.lot, raw_yield, energy_yield, travel)
     if cost is None:

@@ -47,7 +47,7 @@ def contribute(p: Local, s: Seat, sender: str, message: str, work: int,
                solids: frozenset[str], visible: frozenset[int], outside: int,
                expected: int, reliability: int) -> Action | None:
     """Decide on an invitation actually heard. expected is own conditional slot yield."""
-    if not valid_seat(s, solids) or p.name != s.builder or p.day != s.day:
+    if not valid_seat(s, solids) or p.name != s.builder or p.day != s.day + 1:
         return None
     if sender != s.coordinator or sender not in p.near or message != s.message("invite"):
         return None
@@ -61,7 +61,7 @@ def contribute(p: Local, s: Seat, sender: str, message: str, work: int,
 
 def confirm(p: Local, s: Seat, fitted: int) -> Action | None:
     """Only the builder's own result establishes that the agreed lot was fitted."""
-    if p.name != s.builder or p.day != s.day or fitted != s.lot or s.coordinator not in p.near:
+    if p.name != s.builder or p.day != s.day + 2 or fitted != s.lot or s.coordinator not in p.near:
         return None
     text = s.message("joined")
     if p.free.get(ENERGY, 0) < speech(text):
