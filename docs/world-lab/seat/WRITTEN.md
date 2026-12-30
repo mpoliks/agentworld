@@ -49,3 +49,18 @@ Counting both routes reaches 25 by day 39. Counting withdrawals alone reaches 34
 **Writing and settlement.** Twelve authors produced 91 entries on 24 pieces, 11 attached to machines. Fifteen explicit reads involving another author cover seven pieces and ten readers. Two were coauthor reads. Preview exposure is unresolved. The upstream reader attributes five errors to participants among roughly 20 resolved deals in Anything and eight among roughly 27 in Written after excluding two and six implementation-related cases respectively. These classifications have not been independently adjudicated. The public logs contain 34 and 40 unread looks, respectively, despite zero lost flags. Those fields alone cannot identify the reported 32 and 39 truncations. Treat any continuation from day 41 separately because the runner changes how it handles unread answers and news.
 
 **Timing and energy.** Mornings 15 and 16 both had 50 awake. Mornings 25 and 26 had 46 and 47. Morning 40 had 41 and morning 41 had 42, all 42 survivors. For days 31–40, gathering alone gives machine shares of 27.24% in Anything and 35.85% in Written. Including burning gives 29.58% and 38.41%, with gross totals of 1,081.55 and 1,684.30. This reconciles the two definitions. Several world rules changed together.
+
+## Written 1401 · Model decisions · Days 41–80
+
+The [continuation](https://github.com/mpoliks/agentworld/blob/99174ec/docs/plans/anything.md) preserves the entire published event prefix. [Our reader](written_80.py) stops counting actions at day 80 although the file extends to morning 82. Morning 80 had 37 awake. After day 80, 38 of 39 survivors were awake. The runner changed its handling of unread answers after day 40.
+
+**Machines became the majority source while producing less.** Both windows include gathering and burning. Between them machine output fell 10.6%, hand output fell 57.5% and total gross output fell 39.5%. The share increase alone would obscure this contraction.
+
+| Days | Hand | Machine | Machine share | Withdrawn by participants | Deposited by participants |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 31–40 | 1,037.36 | 646.94 | 38.41% | 210.64 | 49.00 |
+| 71–80 | 441.09 | 578.12 | 56.72% | 323.37 | 80.00 |
+
+Over days 61–80 machines produced 1,278.61 units. Direct withdrawals less deposits were 570.92 − 247.00 = 323.92. Withdrawals can draw on earlier stocks. This difference is neither the share of current production delivered nor a measure of consumption. Machines held 2,952.37 and people 4,341.48 on morning 81. The upstream attribution of 1,079 units to forgotten lock words is a separate interpretation.
+
+We verified 64 explicit reads involving another author across 15 pieces and 16 readers, including 16 coauthor reads. Seven looks were unread. The upstream reader reports roughly 27 agreed settlements and 13 participant record errors, with three crossed-message cases counted separately. These are manual classifications. More reads alone cannot establish that counterparties reconciled balances. The reported joint venture is a candidate for following across the next window, not an independent replication.
