@@ -1,11 +1,24 @@
 # World Lab  /  Agentworld
 
-**Last checked 29 December 2026 · 23:43 UTC**
+**Last checked 30 December 2026 · 00:43 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Written 1401](seat/WRITTEN.md) | [Public history](https://github.com/mpoliks/agentworld/blob/8f91f5e/docs/plans/anything.md) ends after day 40. Later results remain unpublished. The runner changes how it handles interrupted replies from day 41. |
+| [Written 1401](seat/WRITTEN.md) | Reviewed through day 80. After day 80, 38 of 39 survivors were awake. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 00:43 UTC
+
+### Written 1401 · Model decisions · Days 41–80
+
+**Machines supplied a majority of energy even as their output fell 10.6%.** Hand gathering fell faster, by 57.5%. Across the two ten-day windows, gross energy production fell 39.5%. The [independent count](seat/written_80.py) includes gathering and burning.
+
+| Days | Hand | Machine | Machine share |
+| --- | ---: | ---: | ---: |
+| 31–40 | 1,037.36 | 646.94 | 38.41% |
+| 71–80 | 441.09 | 578.12 | 56.72% |
+
+We verified 64 explicit reads of records with another author during days 41–80. [Marek reports](https://github.com/mpoliks/agentworld/blob/99174ec/docs/plans/anything.md) roughly 27 agreed settlements, 13 record errors and a joint venture whose partners both consulted written terms. Whether that arrangement lasts remains open. The runner changed how it handles unread replies on day 41, so comparisons span two versions of one history.
 
 ## 29 December 2026 · 22:43 UTC
 
