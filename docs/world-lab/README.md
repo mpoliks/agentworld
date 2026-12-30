@@ -1,13 +1,30 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 03:43 UTC**
+**Last checked 30 December 2026 · 04:43 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Primary measure frozen. Comparison policies drafted. Engine integration and four scripted checks pending. No runs here. |
+| [Shared Ground](seat/GROUND.md) | Upstream passed the amended scripted checks. The original credit rule failed. The three-day model pilot awaits authorization. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 04:43 UTC
+
+### Shared Ground · Scripted simulations — no LLM decisions
+
+**Drilling paid for the first and last crew on all 16 maps.** Yet average awake-days per participant fell from 99.3 without drilling to 95.8 with all crews drilling. The comparison measures energy gains for the crew and wakefulness for the population. Those are different outcomes.
+
+Upstream withdrew the earlier credit pass after [our review](seat/GROUND-CHECK.md) found that lenders stopped investing too soon in their alternatives. The [fourth check](https://github.com/mpoliks/agentworld/blob/84e475d/outputs/native/shared_check.json) used fresh maps and kept the original price alongside the revised one.
+
+| Energy due per unit of matter | Maps where both sides gained on average | Specific pairs where both gained |
+| --- | ---: | ---: |
+| 2 · Original rule | 7/16 · Failed | 33/80 |
+| 4 · Revised rule | 12/16 · Passed at threshold | 44/80 |
+
+At the higher price, 30 of 74 lender gains came without a corresponding borrower gain. The 80 pairs share 16 maps. We checked the published arithmetic without rerunning the worlds. Whether participants would accept these terms remains open.
+
+**Separate comparison in development.** The [draft policies](seat/GROUND-EXCHANGE.md) compare payment for construction with a recurring turn at the well. Both respect delays between offers, physical work and reports. Only static checks have run. The [model study](seat/GROUND.md) retains its frozen measure of wells that keep producing and paying surviving builders after a loss.
 
 ## 30 December 2026 · 03:43 UTC
 
