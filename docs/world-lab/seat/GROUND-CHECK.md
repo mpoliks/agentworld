@@ -33,3 +33,20 @@ The reported awake fraction falls from 97% with surface gathering to 77% with in
 Keep original rule 3 separate from 3b. The latter doubles the energy promised per unit of matter from two to four. It was chosen using practice maps. On fresh maps 949–964 the plan requires 3b and rules 1, 2, 4, 5 and 6. Original rule 3 is reported but no longer blocks play. Rule 6 tests first and last drilling incentives at crew level. Neither a positive average nor a unilateral crew gain establishes individual consent.
 
 The revised script counts joint pair gains and full settlement separately. If B of N pairs gain together and P are fully paid, the number meeting both conditions lies between max(0, B + P − N) and min(B, P). Without exact positive principal, zero outstanding debt can also mean no advance. Report actual initial delivery, both gains and settlement in one row per position before interpreting the intersection. Five positions on one map are dependent.
+
+## Fourth check · Scripted simulations — no LLM decisions
+
+[Published aggregates](https://github.com/mpoliks/agentworld/blob/84e475d/outputs/native/shared_check.json) · [Decision rules before the fourth check](https://github.com/mpoliks/agentworld/blob/930dc1b/docs/plans/shared_ground.md). The engine and scoring script did not change between these commits. We checked the aggregate arithmetic without replaying any maps. The 80 positions are nested within 16 maps.
+
+**The higher price moves the bottleneck from lender to borrower.** The original 20% premium failed on the fresh maps (7/16 positive for both map averages). The alternative payment of four energy per matter met the amended threshold exactly (12/16). This supports investigating a feasible price. It leaves open whether participants would choose that price or agree on the same partner.
+
+| Payment per matter | Both gain | Crew alone gains | Lender alone gains | Neither gains | Zero balance | Both gain and zero balance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 energy | 33 | 31 | 7 | 9 | 76 | 29–33 |
+| 4 energy | 44 | 1 | 30 | 5 | 73 | 37–44 |
+
+Subtract joint wins from each marginal win count to recover the two exclusive categories. The intersection bounds above imply at least four more jointly positive, zero-balance positions at the higher price. They do not identify which positions changed, whether all principal was deployed, or whether the improved terms would survive refusal. At the higher price 30 of 74 lender wins have no corresponding crew win. An offer chosen by a lender alone is a poor proxy for a deal.
+
+Both the first and last drilling comparisons favour drilling on 16/16 maps. Yet average awake-days fall from 99.3 without drilling to 95.8 with all crews drilling. End-of-run wakefulness falls from 98% to 87%. A private production incentive can coexist with lower collective survival. The measures differ, so this alone does not establish a social dilemma under a common payoff. The open comparison is still a proprietor purchasing inputs versus an enduring crew.
+
+**Disposition.** Retain rule 3 as failed. Use 3b as a feasibility screen only. The fourth check clears the amended scripted criteria. It says nothing about spontaneous borrowing or organization by models.
