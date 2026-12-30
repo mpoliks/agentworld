@@ -25,3 +25,11 @@ For comparison players, the current loop directly reads world stock and group st
 The credit comparison now covers five positions and limits each collection to half the store. It still compares separately averaged gains, leaves the five-unit cutoff and uses the same restricted alternative investments. The published 13/16 therefore measures joint positivity of two map averages. It does not disclose how many actual lender–crew pairs both gained after full payment. Retain the five reported decisions and publish the unrounded matched records before interpreting credit.
 
 The reported awake fraction falls from 97% with surface gathering to 77% with intensive drilling. That is a comparison of scripted regimes, including changes in work allocation. It cannot isolate depletion or show that an individual would start drilling.
+
+## Fourth check · Protocol change before results
+
+[930dc1b](https://github.com/mpoliks/agentworld/commit/930dc1b) withdraws the third check's credit pass. The revised code allows continued investment, credits actual balance changes, allows small final payments, compares the same surface cohort, scores before rounding and logs wire losses. These changes supersede the corresponding concerns above for new runs only.
+
+Keep original rule 3 separate from 3b. The latter doubles the energy promised per unit of matter from two to four. It was chosen using practice maps. On fresh maps 949–964 the plan requires 3b and rules 1, 2, 4, 5 and 6. Original rule 3 is reported but no longer blocks play. Rule 6 tests first and last drilling incentives at crew level. Neither a positive average nor a unilateral crew gain establishes individual consent.
+
+The revised script counts joint pair gains and full settlement separately. If B of N pairs gain together and P are fully paid, the number meeting both conditions lies between max(0, B + P − N) and min(B, P). Without exact positive principal, zero outstanding debt can also mean no advance. Report actual initial delivery, both gains and settlement in one row per position before interpreting the intersection. Five positions on one map are dependent.
