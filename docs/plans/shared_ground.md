@@ -1,6 +1,6 @@
 # The ground hangs together: a world in which standing still costs something
 
-Written on 30 December 2026, before anything is built. Marek chose the direction in one word: rivalry.
+Begun on 30 December 2026, before anything was built. The check has passed; no model has lived there yet. Marek chose the direction in one word: rivalry.
 
 ## Why
 
@@ -72,6 +72,24 @@ The second run is on maps 917 to 932, once. **If it fails as well, no models pla
 ### The second run passed, and does not count
 
 On maps 917 to 932 all five rules held. Then a rehearsal of the real loop with made-up answers showed a hole in the engine: a machine of 3 stone brought up almost nothing but took as much out of the store as a large one, so anybody could have emptied a region at no cost. Now reach, what is lifted, what leaves the store and the salt all follow the true size of a machine. Because this changes the world, the check is run again, on maps 933 to 948, once, with the rules as they are.
+
+### The third run: all five rules hold
+
+Maps 933 to 948, run once, with the engine as the models will find it (`outputs/native/shared_check.json`). Energy is per being and day.
+
+| Rule | Needed | Came out |
+|---|---|---|
+| 1 Standing still costs | a quarter less | 1.01 against 2.21 when nobody digs: 54% less |
+| 2 Together beats alone | 12 of 16 maps | 16 of 16, 3.94 against 1.03 |
+| 3 An advance pays for both | 12 of 16 maps | 13 of 16; the crew gains 0.76, the lender 0.34 |
+| 4 Not the end of everybody | half awake, a quarter on the worst map | 77%, 48% |
+| 5 The sun is no way round it | 12 of 16 maps | 16 of 16, 4.29 against 1.32 |
+
+Three things that we did not look for:
+
+- **Credit is worth most to those who would lose the race.** On the practice maps most crews gained little from an advance. Those who got least without it gained most, because it brought them to the store before it sank out of reach.
+- **How a debt is paid matters as much as whether it is given.** When the well had to pay everything first, the borrowers often lost. When it paid with at most half of what was in it, they nearly always gained.
+- **Digging makes the diggers richer and costs lives.** When nobody digs 97% are awake on day 100, when all do 77%. This world is harsher than the last one.
 
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 

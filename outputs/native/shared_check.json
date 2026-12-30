@@ -1,126 +1,126 @@
 {
  "surface, energy a day, days 61 to 100": {
-  "nobody digs": 2.22,
-  "half dig": 1.04
+  "nobody digs": 2.21,
+  "half dig": 1.01
  },
  "those who dig, the same": {
-  "half dig": 3.51,
-  "all dig": 3.12
+  "half dig": 3.68,
+  "all dig": 3.11
  },
  "one well for eight against eight wells": [
-  4.04,
-  0.88,
+  3.94,
+  1.03,
   16,
   5e-05
  ],
  "one well for eight against the sun for each": [
-  4.22,
-  1.27,
+  4.29,
+  1.32,
   16
  ],
  "credit, gain a day over 100 days": {
-  "crew": 0.6,
-  "lender": 0.38,
+  "crew": 0.76,
+  "lender": 0.34,
   "both better off on": 13,
-  "crew, when all five borrow": 0.34
+  "crew, when all five borrow": 0.36
  },
  "awake on day 100": {
   "nobody digs": [
-   0.96,
+   0.97,
    0.9
   ],
   "half dig": [
-   0.8,
-   0.5
+   0.81,
+   0.62
   ],
   "one or own": [
-   0.69,
+   0.67,
    0.52
   ],
   "own or one": [
-   0.67,
+   0.72,
    0.5
   ],
   "one or sun": [
-   0.78,
+   0.71,
    0.52
   ],
   "sun or one": [
-   0.68,
-   0.52
+   0.77,
+   0.54
   ],
   "all lend": [
-   0.83,
-   0.52
+   0.86,
+   0.68
   ],
   "none lends": [
-   0.76,
-   0.5
+   0.78,
+   0.52
   ],
   "all dig": [
-   0.78,
-   0.46
+   0.77,
+   0.48
   ],
   "all for themselves": [
-   0.95,
-   0.86
+   0.96,
+   0.88
   ]
  },
  "how deep on day 100": {
-  "nobody digs": 2.86,
-  "half dig": 4.31,
-  "one or own": 4.67,
-  "own or one": 4.37,
-  "one or sun": 4.51,
-  "sun or one": 4.34,
-  "all lend": 6.06,
-  "none lends": 5.58,
-  "all dig": 6.26,
-  "all for themselves": 3.09
+  "nobody digs": 2.88,
+  "half dig": 4.21,
+  "one or own": 4.41,
+  "own or one": 4.22,
+  "one or sun": 4.41,
+  "sun or one": 4.38,
+  "all lend": 5.96,
+  "none lends": 5.32,
+  "all dig": 6.03,
+  "all for themselves": 2.98
  },
  "wells on the first map": {
   "nobody digs": {},
   "half dig": {
-   "1": 1,
-   "10": 2
+   "10": 3
   },
   "one or own": {
-   "1": 15,
-   "2": 1,
-   "9": 1,
-   "10": 2
+   "1": 17,
+   "2": 7,
+   "10": 3
   },
   "own or one": {
-   "1": 21,
-   "2": 4,
+   "1": 12,
+   "2": 12,
+   "3": 1,
    "10": 2
   },
   "one or sun": {
-   "1": 23,
+   "1": 24,
    "10": 3
   },
   "sun or one": {
-   "1": 18,
-   "2": 7,
-   "10": 2
+   "1": 15,
+   "2": 9,
+   "10": 3
   },
   "all lend": {
-   "2": 1,
-   "10": 4
+   "10": 5
   },
   "none lends": {
-   "1": 6,
-   "10": 4
+   "1": 5,
+   "8": 2,
+   "10": 3
   },
   "all dig": {
-   "1": 1,
    "2": 1,
-   "10": 4
+   "10": 5
   },
   "all for themselves": {
-   "1": 9,
-   "2": 30,
-   "3": 1
+   "1": 10,
+   "2": 16,
+   "3": 18,
+   "4": 3,
+   "5": 1
   }
  },
  "maps": 16,
