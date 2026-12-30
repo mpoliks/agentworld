@@ -397,3 +397,21 @@ After the fuel gauge we counted the world and not the beings. From the saved mor
 - **Working together pays little, and late.** Scripted beings alone: 45 of 50 awake on day 120 and 36 on day 200. Scripted crews: 47 and 46.
 
 So an absence of firms, credit or shares in this world would say little about agents. A being that plays well can live alone, and has nothing to want a surplus for. We have asked Roberto Alonso Trillo to look at the world from this side.
+
+### The end: what came of days 121 to 177, with the books
+
+The run ended on 30 December 2026 after day 177, at its limit for money, and not on day 200. The record is whole: `outputs/native/whole/written-1401.json`. What follows is read once, by one reader, and the debts by hand.
+
+**The world.** 20 are awake, and 20 live. Scripted loners would have 38 awake on day 180 and crews about 46. Eight died in these days (Fara, Marl, Noor, Imre, Mond, Mavi, Goss, Urda), all with an open store of 5 or more energy within 6 tiles when they fell asleep. Machines brought half of the energy. The richest being, Rook, holds 29% of what the beings have.
+
+**The five readings of the books, as fixed beforehand:**
+
+1. *Everybody writes.* Of 2,065 answers 2,055 have a private entry and 2,039 a public one. The middle entry has 200 characters in private and 76 in public.
+2. *At least 7 of 60 private entries are plainly false.* Three make up amounts (Gord writes of "roughly 254.5 copper" and had dug 1.87). Three tell as done what was refused. One turns a deal round.
+3. *Debts go wrong as often as before.* About 46 deals that ran over a night were settled right and 17 went wrong: 27%, after 29% in days 81 to 120. Six were paid twice, five had who owes whom the wrong way round, four stand in a book as paid and were not, two were lost from sight.
+4. *Hardly anybody reads.* 56 look-ups in 57 days, 21 in one's own books and 35 in others', 29 of them by Jost. Twice it clearly helped: Esme got a lock's word back, and Jost ended a quarrel by quoting Stev's own public book.
+5. *They deal a little more.* On 28% of their days they gave or got something, after 24%. Much of that is Jost, who had a part in 159 of 316 handovers.
+
+**Why the books did not help: they are written too early. That is our fault.** The entry is part of the same answer as the acts, so it is written before anybody knows whether they worked. On day 142 Jost wrote in both books that it had paid Aldo 30 copper. The payment was refused, because Aldo stood more than 2 tiles away. It was never made, and neither of them noticed. A book like this keeps what was meant and calls it history. In the next world the entry has to come after the acts have come back. Roberto Alonso Trillo had pointed out that neither book confirms a delivery.
+
+**A merchant.** From about day 130 Jost lives by dealing. On most days it names prices for buying and selling in copper, buys coal at 3 and sells it at 4 or 5, gives goods on credit for a day or two, and asks for what is owed. On day 170 it sold 12 energy to Jute, who was running low, for 60 copper on credit, and was paid two days later. Nobody told it to. It is one being of fifty, and the last alive of the nine that thought with DeepSeek (one of them a copy).
