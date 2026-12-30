@@ -1,13 +1,31 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 17:29 UTC**
+**Last checked 30 December 2026 · 18:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 20. 48 alive, 46 awake. Two machines at one site show different patterns of energy distribution. No comparison arm running here. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 31 of 100. 43 alive, 41 awake. The first ten-day observation window closes on morning 34. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 18:29 UTC
+
+### Map 1501 · Who receives the energy after a builder dies?
+
+Enki, Hale, Hode and Eir built well 17. It produced deep energy on days 21 and 22. Enki died on day 23, starting the first [prespecified observation window](seat/GROUND.md) on day 24.
+
+| Well 17 · days 24–31 | Observed so far |
+| --- | --- |
+| Deep energy produced | 3.46 across days 24–27, then none through day 31 |
+| Direct withdrawals | Veda withdrew 2.27 on day 27. Veda had supplied no building material to this well. |
+| Surviving builders | Hale, Hode and Eir were alive on morning 32. None received energy directly from the well during these eight days. |
+
+Well 12 had only one direct builder, Vole, so it falls outside this test. After Vole died on morning 30, the well produced 2.75 that day. Fara withdrew 2.00 on each of days 30 and 31. Stored energy can fund withdrawals even on days without production.
+
+**First invention.** On day 29 Urda made a spring probe for gathering energy. Its recipe uses 1.91 copper and 1.80 fibre. One unit made by its inventor leaves demand from other participants an open question.
+
+This is one exploratory history with 4,044 readable decisions in 4,056 looks. Days 32 and 33 remain in the window. No world score or comparison between arms yet.
 
 ## 30 December 2026 · 17:29 UTC
 
