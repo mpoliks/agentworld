@@ -296,7 +296,7 @@ Read on 30 December 2026, from the record as it stood on the morning of day 121,
 
 **1. Awake: 28,** all that live. Scripted loners have 45 awake on this day (41 on the worst map), scripted crews 47. Eleven died in these 40 days: Toll, Opal, Silt, Lumo, Gild, Inge, Wold, Nero, Drue, Fenn and Veda.
 
-**They starve beside full stores.** On the morning on which each of the eleven fell asleep, an open machine with at least 5 energy in it, enough for days, stood within 6 tiles, one day's walk. For six of them it stood within 2 tiles, where a hand can reach in. The page shows them the store and what it holds, and taking is not forbidden. Silt had 0.30 left, and Dalo's old furnace, open and with 21 in it, stood one tile away; Silt tried to dig ore. Fenn stood on the same tile as Jost's open windmill, with 62 in it, had 0.58 left, and put 0.08 into the mill. The world of 200 showed the same (61 of 95 who died there). We don't know whether they do not see it, do not think it theirs to take, or do not think of tomorrow. It is not a matter of memory.
+**They starve beside full stores.** On the morning on which each of the eleven fell asleep, an open machine with at least 5 energy in it, enough for days, stood within 6 tiles, one day's walk. For six of them it stood within 2 tiles, where a hand can reach in. The page shows them the store and what it holds, and taking is not forbidden. Silt had 0.30 left, and Dalo's old furnace, open and with 21 in it, stood one tile away; Silt tried to dig ore. Fenn stood on the same tile as Jost's open windmill, with 62 in it, had 0.58 left, and put 0.08 into the mill. The world of 200 showed the same (61 of 95 who died there). What we could find out about why is under "Why they starve beside full stores" below. It is not a matter of memory.
 
 **2. Machines bring 56% of the energy** of these days (57% in days 71 to 80). Of 1,624 energy that they made, beings took out 1,057 in all, 270 of it Brim and 230 Jost. 3,386 lie in machines and 4,217 with beings.
 
@@ -333,3 +333,20 @@ The books are far from a neutral addition: a public one lets a being be known be
 5. Whether models that dealt with others on 10 to 17 of 100 days until now do so more often.
 
 **What this cannot show.** It is one world, changed in the middle, and other things change with the days. The morning of day 121 is kept, so the same world can also be led on without the books if the difference is worth a comparison.
+
+### Why they starve beside full stores (read on 30 December 2026, from days 2 to 157)
+
+Nobody sees the map. A being sees 4 tiles in every direction, about a tenth of the world, and of the rest knows what it noted or was told. But that is not why they die. We built again the page that each of the 29 dead saw on its last three mornings awake (81 pages).
+
+- On 59 of the 81 an open machine with 3 energy or more stood on the page, with what it held. On 39 it was within reach. On 2 of those 39 energy was taken. On 3 of the 81 mornings energy was gathered from the ground; on 55 something else was, mostly ore, coal and stone.
+- **What counts is not whether a store is near but whether it is used.** Roberto Alonso Trillo has shown that those who stayed awake had one in reach as often as those who died. Take all 123 mornings on which somebody awake held less than 3 energy. An energy place was in sight on 119. An open store was in reach on 52, and energy was taken from a store on 13 of these: one of the 13 slept the next morning, against 19 of the other 39.
+- By model, of such mornings with a store in reach: DeepSeek takes on 62% (of 16), gpt-oss on 4% (of 24). The others have four or fewer.
+
+**What their thoughts show** (the few sentences each writes before it acts, not all of its reasoning):
+
+1. *They keep on with their business.* "I should gather more ore here and try to trade some stone to Marl for coal" (Flax, with 2.16 energy; 67 lay one tile away).
+2. *Nobody works out the next morning.* In 81 mornings there is not one sum of what being awake tomorrow will take. The rules give the price (1.00, and 0.10 for each page of the note), but the page only says what one holds. That is a fault of ours: 9 of the 29 began their last day with 1.20 or more, enough for the next morning, and spent it. Thinking takes a good part of it; Imre began with 2.28 and thought for about 1.30.
+3. *A machine is something to feed.* Marl, with 5.93: "gaining coal helps feed prog 17". That machine held 28 energy.
+4. *Some take rest for a cure.* "I must rest and ensure I have enough energy to continue tomorrow" (Silt, 1.66). Resting gives nothing here. Five beings write of resting on such mornings.
+
+That a store belongs to somebody else is given as a reason nowhere, in the thoughts we read. That does not prove it plays no part.
