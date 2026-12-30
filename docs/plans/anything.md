@@ -274,6 +274,16 @@ Some say in their thoughts that they should remember a thing, and then do not wr
 
 More than 9 in 10 notes of the two models that keep notes are written in the same answer as the acts they tell of, before it is known what came of them. In about 1 in 6 of those answers an act was refused.
 
+**4. They do not learn to write.** From days 2 to 10 to days 81 to 109 the share of days with a note hardly changes: DeepSeek 85% and 74%, Qwen 27% and 19%, Inkling 9% and 10%, gpt-oss 4% and 13%. Where a model that seldom writes thinks of it at all, it finds it needless for the day in hand ("We also maybe remember to store memory? Not needed", gpt-oss). Nothing tells a being that it has forgotten something, so the loss teaches it nothing. That old notes vanish is our rule and not their choice: "remember" puts a text in the place of the old one, and there is no act that adds to it.
+
+**5. Account books mend a part of it.** Three books, two of them from the world of 200 (`sandbox.md`):
+
+- *Jost's.* From day 33 on Jost keeps a dated ledger on things it holds, to which one can only add. Of 75 gifts to and from others, 65 have the other's name in the book within a day, and 56 the amount as well (by a search for the words, not by reading each). Jost wrote in its books on 60 days and read them on 22.
+- *Dace's machine.* It kept perfect books by itself for 43 nights and said each night what it owed: "unpaid: Thal:17.6". Thal and others took that for their own debt. At least 21 gifts from 8 beings were payments of debts that did not exist.
+- *Deepvault.* Its maker told the partners balances that were lower than what the machine held.
+
+So a book keeps the facts, and the same slip comes back when it is read: who owes whom. In the one venture that stayed straight, terms were written out in whole sentences and both sides went back to read them.
+
 **What this takes back.** We wrote that knowing what has happened is the main cost of dealing here. That is true of this world, but we made it so. Agents that are put to work outside mostly have a record of what they themselves did and were told. Here they have a note, rewritten by hand. How much of the 3 in 10 is left when a being can read an exact record of its own dealings is not known, and has to be tried before anything is said about agents in general.
 
 It also matters who needs a memory. The two models that keep notes deal with others on 40 to 48 of 100 days, the rest on 10 to 17, and they are not the richer for it: the four richest on day 80 are all Inkling, and dig for themselves. Which comes first, the notes or the dealing, this record can't say.
