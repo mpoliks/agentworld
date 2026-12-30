@@ -35,6 +35,8 @@ def say(w):
     acts = many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T))
     if not w.more_acts:
         return SAY
+    if hasattr(w, "one_day"):  # a world with hours
+        return thing(think=T, **books, acts=acts, then={"type": "string", "enum": ["go on", "wait", "listen", "done"]})
     return thing(think=T, **books, acts=acts, more={"type": "boolean"}) if w.looks_back else thing(think=T, acts=acts, **books, more={"type": "boolean"})
 
 
@@ -114,7 +116,7 @@ class Minds:
 def readable(reply):
     try:
         x = json.loads(reply["content"])
-        return isinstance(x["acts"], list) and "more" in x
+        return isinstance(x["acts"], list) and ("more" in x or "then" in x)
     except (ValueError, KeyError, TypeError):
         return False
 
@@ -203,7 +205,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
             while w.day <= days and w.awake():
                 t, day = time.time(), w.day
                 try:
-                    one_day(w, minds, pool, whole=bool(whole))
+                    getattr(w, "one_day", one_day)(w, minds, pool, whole=bool(whole))
                     again = 0
                 except RuntimeError as e:
                     if again >= whole or "no reply after" not in str(e):

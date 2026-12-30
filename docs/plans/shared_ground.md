@@ -127,4 +127,6 @@ So the ground gives a reason to dig, and to dig together. Credit is worth it at 
 
 If the check passes: worlds of 100 days with 50 beings each, all played by models, on the maps 1501 to 1503. The same three maps without the change are the comparison: there every deep place has a store of its own and the springs flow whatever anybody lifts, and all else is the same, poor sun and wind and the new books included (`Apart` in `shared.py`). The main measure is Roberto's, fixed in [GROUND.md](https://github.com/mpoliks/agentworld/blob/ws/H6-world-lab/docs/world-lab/seat/GROUND.md) before any model has played: how many wells go on producing, and still give energy to at least two of those who built them, after another of the builders has died. One world is one observation, so three can show what is possible and not how often it happens.
 
-`scripts/in_docker.sh python -m scripts.swarm.native.anything_run --ground shared --seed 1501 --days 100 --cap ... --spend-approved`, and the same with `--ground apart` for the comparison.
+**Since 30 December with `--live`:** time then passes within the day, so that a deal need not take several. See [real_time.md](real_time.md).
+
+`scripts/in_docker.sh python -m scripts.swarm.native.anything_run --ground shared --live --seed 1501 --days 100 --cap ... --spend-approved`, and the same with `--ground apart` for the comparison.
