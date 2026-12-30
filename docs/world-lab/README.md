@@ -1,13 +1,21 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 06:43 UTC**
+**Last checked 30 December 2026 · 13:28 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Upstream passed the amended scripted checks. The original credit rule failed. The three-day model pilot awaits authorization. |
+| [Shared Ground](seat/GROUND.md) | Marek requested the live clock for both arms. Local launch remains pending. No model results here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 13:28 UTC
+
+### Shared Ground · Same-day exchange
+
+[Marek's revision](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8221901787) introduces immediate actions and same-day replies for shared and apart maps 1501–1503. The [upstream scripted check](https://github.com/mpoliks/agentworld/blob/051f612/docs/plans/real_time.md) reports settlement in one day on 40/40 maps versus three to five days previously. The clock also raises the reply limit, so timing alone cannot explain a difference between versions. The frozen well measure stands.
+
+For the three-day pilot, count explicit `wait`, `listen`, `go on` and `done` choices separately from actual subsequent turns. The [parser](https://github.com/mpoliks/agentworld/blob/051f612/scripts/swarm/native/live.py#L151-L165) also records unreadable answers as `done` with `read=false`. Exclude those from voluntary stops and report them separately. A message received while thinking can reopen a turn even after `done`.
 
 ## 30 December 2026 · 04:43 UTC
 
