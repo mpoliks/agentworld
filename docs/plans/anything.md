@@ -246,4 +246,36 @@ That is 3 in 10 both times, with half again as many deals. We saw nobody try to 
 
 **7. New since day 40.** A copy as a scout; locks opened by others who were given the word (13 times, once before); writings read by others 64 times (15 before); a handcart; a digger, and a reaper that runs on a program its owner wrote.
 
-**What this suggests.** In this world agents trade honestly, and they lose track. What costs them most is not bargaining or being cheated, but knowing what has happened: who owes whom, what is theirs, whether the news has crossed. A written record helps when both sides read the same one. Whether that is more than one lucky pair is what to look for in days 81 to 200.
+**What this suggests** (read it with "Why they forget" below, which takes some of it back)**.** In this world agents trade honestly, and they lose track. What costs them most is not bargaining or being cheated, but knowing what has happened: who owes whom, what is theirs, whether the news has crossed. A written record helps when both sides read the same one. Whether that is more than one lucky pair is what to look for in days 81 to 200.
+
+### Why they forget (read on 30 December 2026, from days 1 to 109)
+
+A language model remembers nothing from one day to the next. What a being knows in the morning is what we show it: what it holds and sees, its own note, what reached it since it last looked, and what came of its last acts. Nothing else of earlier days is kept for it, not even what it did or said itself. The note has room for 4,800 characters, and a new note takes the place of the whole old one. The rules say so.
+
+**1. Most of them do not write.** A being that begins its day with a note from the day before does so on 29 of 100 mornings. On 31 of 100 the note is more than a week old. It depends on the model far more than on the being:
+
+| model | mornings with a note from the day before | with one older than a week | days with something given or got between beings |
+|---|---|---|---|
+| Kimi K3.1 Pro (1 being) | 94% | 0% | 48% |
+| DeepSeek V4.1 Flash (9) | 78% | 1% | 40% |
+| Gemma 4 (4) | 52% | 1% | 11% |
+| Qwen 4 (11) | 20% | 26% | 15% |
+| Inkling 2 Mini (15) | 12% | 48% | 10% |
+| gpt-oss-120b (11) | 10% | 49% | 17% |
+
+Some say in their thoughts that they should remember a thing, and then do not write it ("I should remember that Veda knows ore and coal locations; I will ask again tomorrow", Fenn, day 28).
+
+**2. Room and price are not the reason.** The longest note in 109 days has 1,317 characters of the 4,800, and the middle one 449. A page of 400 costs a tenth of what a day awake costs.
+
+**3. Those who do write leave out what matters.** Both double payments of days 71 to 77 can be followed to one line.
+
+- Mond offers Ildo 3 salt for 9 coal. Before Ildo has agreed, Mond notes "Owed coal: ... Ildo 9 for 3 salt". The next morning Mond reads this as a debt of its own: "I owe you 9 coal". That evening the note says "Ildo owes me 9 coal (gave 3 salt)". No salt was ever given. An offer has become a debt, and the debt has become a delivery that never happened.
+- Imre offers 20 energy for 2 salt of Jost's and notes "2 salt for 20 energy". The line does not say who buys. The next morning Imre takes itself for the seller, and brings salt.
+
+More than 9 in 10 notes of the two models that keep notes are written in the same answer as the acts they tell of, before it is known what came of them. In about 1 in 6 of those answers an act was refused.
+
+**What this takes back.** We wrote that knowing what has happened is the main cost of dealing here. That is true of this world, but we made it so. Agents that are put to work outside mostly have a record of what they themselves did and were told. Here they have a note, rewritten by hand. How much of the 3 in 10 is left when a being can read an exact record of its own dealings is not known, and has to be tried before anything is said about agents in general.
+
+It also matters who needs a memory. The two models that keep notes deal with others on 40 to 48 of 100 days, the rest on 10 to 17, and they are not the richer for it: the four richest on day 80 are all Inkling, and dig for themselves. Which comes first, the notes or the dealing, this record can't say.
+
+Gild and Opal, whose shared writing was the one arrangement that stayed straight, both died between days 93 and 96. That case ends there.
