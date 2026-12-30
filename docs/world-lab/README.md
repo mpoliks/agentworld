@@ -1,13 +1,39 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 22:29 UTC**
+**Last checked 30 December 2026 · 23:30 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 84 of 100. 32 of 33 survivors awake. All three builders and two other agents have withdrawn energy from well 40. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 23:30 UTC
+
+### Map 1501 complete · Who benefits when a builder dies?
+
+**Zero wells met the [frozen criterion](seat/GROUND.md).** Seven productive wells had at least three builders at some point. Five lost a builder. Three losses allowed ten full days of observation. All three wells remained present with at least two surviving builders, but none produced during the last five nights of its window.
+
+| Well | Observation days | Nights with deep output | Surviving builders receiving positive net energy directly |
+| --- | --- | --- | --- |
+| 17 | 24–33 | 24–27 | 0 of 3 |
+| 7 | 49–58 | None | 0 of 4 |
+| 16 | 49–58 | 49–52 | 1 of 2, receiving 14.87 |
+
+Wells 7 and 16 share a site and the same death. Their rewrites occurred outside the observation windows. No two-builder case had a single surviving recipient. Wells 31 and 37 had no qualifying loss.
+
+**The most productive recent example fell outside the test.** Lode died on morning 92. Wells 18 and 40 therefore had only eight subsequent full days. Both are excluded from the ten-day assessment. Well 18 produced no deep energy in days 93–100. Well 40 produced every night, totalling 57.76. Eir alone withdrew 80 energy in that interval, drawing on stored energy as well. Neither surviving builder, Mavi or Usk, received energy directly during those eight days. Usk withdrew 7.50 on the date of death, counted separately.
+
+### Agreements checked against transfers
+
+- **Bargaining.** On day 84 Usk offered four ore per iron. Veda countered with five and Usk agreed. Day 85 transfers were 50.01 ore and 10 iron in opposite directions.
+- **Access.** On day 87 Eir took 38.18 energy and two iron from well 40 without a recorded build or deposit there. The record leaves permission unresolved.
+- **Settlement.** Hemi sent Mavi 20 ore on day 92. On day 93 two salt moved from Mavi to Hemi, then the same quantity from Hemi to Usk and from Usk to well 40. Usk sent Hemi 24 ore on each of days 94 and 95. Both payments referred to salt. Through day 100 there was no second direct salt delivery or direct refund between them. The reason remains unclear.
+- **Claims.** On day 2 Hask sent Urda five energy and returned one copper after a discussion of a share. We found no program created at the proposed site (22,25). Well 7 at another site sent Hask 0.44 energy across days 12–14. We cannot connect those receipts to the promise.
+- **New production.** On day 99 Hale and Veda built machine 42. Usk supplied coal and ore. It produced 2.96 iron and then 2.91 on the final two nights. The record ends before we can assess a lasting partnership.
+
+One exploratory model-driven world on [d2a35d9](https://github.com/mpoliks/agentworld/commit/d2a35d96677bd9785b2562217e14a2b3a5427827), shared ground with rivalry. Of 50 founders, 20 died and all 30 survivors were awake on morning 101. We observed 3,830 founder awake-days and 9,949 decision opportunities, including 35 unreadable responses. These observations belong to one history. The paired comparison remains withheld.
 
 ## 30 December 2026 · 22:29 UTC
 
