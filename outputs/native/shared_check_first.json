@@ -1,0 +1,149 @@
+{
+ "surface, energy a day, days 61 to 100": {
+  "nobody digs": 2.21,
+  "half dig": 1.79
+ },
+ "those who dig, the same": {
+  "half dig": 3.85,
+  "all dig": 3.6
+ },
+ "one well for eight against eight wells": [
+  4.28,
+  1.36,
+  16,
+  5e-05
+ ],
+ "one well for eight against the sun for each": [
+  4.44,
+  1.56,
+  16
+ ],
+ "credit, gain a day over 100 days": {
+  "crew": 0.27,
+  "lender": 0.62,
+  "both better off on": 11,
+  "crew, when all five borrow": -0.12
+ },
+ "awake on day 100": {
+  "nobody digs": [
+   0.96,
+   0.88
+  ],
+  "half dig": [
+   0.91,
+   0.78
+  ],
+  "one or own": [
+   0.8,
+   0.56
+  ],
+  "own or one": [
+   0.78,
+   0.54
+  ],
+  "one or sun": [
+   0.84,
+   0.54
+  ],
+  "sun or one": [
+   0.83,
+   0.58
+  ],
+  "all lend": [
+   0.8,
+   0.56
+  ],
+  "none lends": [
+   0.88,
+   0.62
+  ],
+  "all dig": [
+   0.9,
+   0.66
+  ],
+  "all for themselves": [
+   0.91,
+   0.74
+  ]
+ },
+ "how deep on day 100": {
+  "nobody digs": 2.87,
+  "half dig": 4.68,
+  "one or own": 4.76,
+  "own or one": 5.06,
+  "one or sun": 4.55,
+  "sun or one": 4.78,
+  "all lend": 5.53,
+  "none lends": 5.75,
+  "all dig": 6.47,
+  "all for themselves": 2.94
+ },
+ "wells on the first map": {
+  "nobody digs": {},
+  "half dig": {
+   "1": 1,
+   "2": 1,
+   "10": 1
+  },
+  "one or own": {
+   "1": 10,
+   "2": 4,
+   "3": 9,
+   "4": 1,
+   "5": 1,
+   "10": 1
+  },
+  "own or one": {
+   "1": 13,
+   "9": 1,
+   "10": 3
+  },
+  "one or sun": {
+   "1": 5,
+   "2": 15,
+   "3": 3,
+   "5": 3,
+   "10": 1
+  },
+  "sun or one": {
+   "1": 12,
+   "2": 9,
+   "3": 2,
+   "5": 1,
+   "9": 1,
+   "10": 2
+  },
+  "all lend": {
+   "2": 1,
+   "4": 1,
+   "5": 1,
+   "10": 2
+  },
+  "none lends": {
+   "1": 6,
+   "5": 1,
+   "9": 1,
+   "10": 2
+  },
+  "all dig": {
+   "1": 1,
+   "5": 1,
+   "9": 1,
+   "10": 3
+  },
+  "all for themselves": {
+   "1": 15,
+   "2": 4,
+   "3": 11,
+   "4": 1
+  }
+ },
+ "maps": 16,
+ "rules": {
+  "1 standing still costs": false,
+  "2 together beats alone": true,
+  "3 an advance pays for both": false,
+  "4 not the end of everybody": true,
+  "5 the sun is no way round it": true
+ }
+}

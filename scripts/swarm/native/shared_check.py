@@ -25,7 +25,7 @@ from scripts.swarm.native.regions_check import flip, go
 from scripts.swarm.native.sandbox import BODY, FULL, REACH, E, dist
 from scripts.swarm.native.shared import Shared
 
-DAYS, LATE, MAPS, CREW = 100, 60, range(901, 917), 8
+DAYS, LATE, MAPS, CREW = 100, 60, range(917, 933), 8
 THINK, WORK, SAFE, KNOWS = 60, 2, 900, 8  # energy for a day's thinking; pieces of work used in a day; four days' energy; how far from its first place one knows the ground
 GOOD, LOAN, BACK = 0.7, 6000, 1.2 / 0.6  # how good every machine is; matter that is lent; energy paid back for one of it: unused hands dig 0.6 of matter in the time in which they gather 1 of energy, and a fifth on top
 
@@ -123,10 +123,10 @@ def play(job):
             if p.has[E] > THINK:
                 w.spend(p, THINK, "thinking")
             p.works = WORK
-            if g and "to" in g and g["to"]["owes"]:  # what is owed is paid out of the well, whoever stands there
+            if g and "to" in g and g["to"]["owes"]:  # what is owed is paid out of the well, at most half of what is in it at a time
                 h = g["to"]
                 z = h["wells"].get("", [None, None])[1]
-                n = min(h["owes"], z.has[E]) if z else 0
+                n = min(h["owes"], z.has[E] // 2) if z else 0
                 if n > 500 and (dist(p.at, z.at) <= 4 or n >= min(2000, h["owes"]) and g["lent"]) and go(w, p, z.at):  # it comes for it when it is worth the way
                     w.act(p.name, {"do": "take", "to": z.name, "what": E, "units": n / 100})
                     h["owes"] -= n
@@ -134,9 +134,9 @@ def play(job):
                     for q in h["who"]:
                         got[q][w.day > LATE] -= n / CREW
             z = (g["wells"].get("" if g["part"] == "one" else p.name) or [None, None])[1] if g else None
-            if z and p.has[E] < 2 * SAFE and z.has[E] - g["owes"] > 300 and (dist(p.at, z.at) <= 4 or p.has[E] < SAFE):
+            if z and p.has[E] < 2 * SAFE and z.has[E] - min(g["owes"], z.has[E] // 2) > 300 and (dist(p.at, z.at) <= 4 or p.has[E] < SAFE):
                 if go(w, p, z.at):
-                    w.act(p.name, {"do": "take", "to": z.name, "what": E, "units": min(3000, z.has[E] - g["owes"]) / 100})
+                    w.act(p.name, {"do": "take", "to": z.name, "what": E, "units": min(3000, z.has[E] - min(g["owes"], z.has[E] // 2)) / 100})
                     for q in (w.people[n] for n in g["who"]):
                         if not q.awake and not q.gone and dist(p.at, q.at) <= REACH and p.has[E] > 1000:
                             w.act(p.name, {"do": "give", "to": q.name, "what": E, "units": 4, "text": ""})
@@ -172,7 +172,7 @@ SCENES = {
     "own or one": (["own", "one"] * 3, None),
     "one or sun": (["one", "sun"] * 3, None),
     "sun or one": (["sun", "one"] * 3, None),
-    **{f"{use} {i}": (["one"] * 5, use, i) for use in ("own", "sun", "lend") for i in (0, 2, 4)},  # one crew alone gets an advance
+    **{f"{use} {i}": (["one"] * 5, use, i) for use in ("own", "sun", "lend") for i in range(5)},  # one crew alone gets an advance
     "all lend": (["one"] * 5, "lend", *range(5)),  # and all five at once
     "none lends": (["one"] * 5, "own", *range(5)),
     "all dig": (["one"] * 6, None),
@@ -192,7 +192,7 @@ def check(maps=MAPS):
     one_, sun = both("one or sun", "sun or one", "one"), both("one or sun", "sun or one", "sun")
     gains = []
     for k in range(n):
-        pairs = [(r[f"own {i}"][k], r[f"sun {i}"][k], r[f"lend {i}"][k], i) for i in (0, 2, 4)]
+        pairs = [(r[f"own {i}"][k], r[f"sun {i}"][k], r[f"lend {i}"][k], i) for i in range(5)]
         lender = mean(z["whole"]["lender"] - max(x["whole"]["lender"], y["whole"]["lender"]) for x, y, z, _ in pairs)  # against what would have been best for it instead
         gains.append((mean(z["crews"][i] - (x["crews"][i] + y["crews"][i]) / 2 for x, y, z, i in pairs), lender))
     crew, lender = zip(*gains, strict=True)
@@ -203,9 +203,9 @@ def check(maps=MAPS):
         "one well for eight against eight wells": [round(mean(one), 2), round(mean(own), 2), sum(a > b for a, b in zip(one, own, strict=True)), flip([a - b for a, b in zip(one, own, strict=True)])],
         "one well for eight against the sun for each": [round(mean(one_), 2), round(mean(sun), 2), sum(a > b for a, b in zip(one_, sun, strict=True))],
         "credit, gain a day over 100 days": {"crew": round(mean(crew), 2), "lender": round(mean(lender), 2), "both better off on": sum(a > 0 and b > 0 for a, b in zip(crew, lender, strict=True)), "crew, when all five borrow": round(mean(race), 2)},
-        "awake on day 100": {k: [m(v, "awake"), round(min(x["awake"] for x in v), 2)] for k, v in r.items() if k[-1] not in "024"},
-        "how deep on day 100": {k: m(v, "deep") for k, v in r.items() if k[-1] not in "024"},
-        "wells on the first map": {k: dict(sorted(v[0]["wells"].items())) for k, v in r.items() if k[-1] not in "024"},
+        "awake on day 100": {k: [m(v, "awake"), round(min(x["awake"] for x in v), 2)] for k, v in r.items() if not k[-1].isdigit()},
+        "how deep on day 100": {k: m(v, "deep") for k, v in r.items() if not k[-1].isdigit()},
+        "wells on the first map": {k: dict(sorted(v[0]["wells"].items())) for k, v in r.items() if not k[-1].isdigit()},
         "maps": n,
     }
     a, need = out["surface, energy a day, days 61 to 100"], 0.75 * n

@@ -39,7 +39,7 @@ An entry used to be written in the same answer as the acts, before it was known 
 
 ## The free check, and its rules
 
-Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
+Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916 at first, then 917 to 932), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
 
 1. **Standing still costs.** Beings that only gather at the surface get at least a quarter less energy in days 61 to 100 when others dig (24 of the 50) than when nobody does.
 2. **Together beats alone at the same expense.** Crews of eight that sink one well get more energy per being in days 61 to 100 than eight who put the same work into wells of their own, on at least 12 of 16 maps. [Both kinds live on the same map. The same expense is the same number of pieces of work a day.]
@@ -48,6 +48,26 @@ Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 91
 5. **The sun is no way round it.** Crews of eight with one well get more energy per being in days 61 to 100 than eight with a machine for the sun each, on at least 12 of 16 maps.
 
 The scripts know the ground within 8 tiles of where they begin, and every machine is good by 0.7. They are `scripts/swarm/native/shared_check.py`.
+
+### The first run failed, and what was changed
+
+The first run, on maps 901 to 916, passed three rules of five (`outputs/native/shared_check_first.json`):
+
+| Rule | Needed | Came out |
+|---|---|---|
+| 1 Standing still costs | a quarter less | **19% less: failed** |
+| 2 Together beats alone | 12 of 16 maps | 16 of 16, 4.28 against 1.36 energy a day |
+| 3 An advance pays for both | 12 of 16 maps | **11 of 16: failed** |
+| 4 Not the end of everybody | half awake, a quarter on the worst map | 90%, 66% |
+| 5 The sun is no way round it | 12 of 16 maps | 16 of 16 |
+
+The rules stay as they are. Changed before the second run, on practice maps 801 to 824:
+
+- **Two stores under 50 beings, where it was three.** With three, many who lived at the surface had nobody digging near them.
+- **A crew pays its debt with at most half of what is in the well at a time.** Before, it could take nothing for itself until all was paid. That was a slip in the script: its members went back to gathering by hand and the well stopped growing.
+- **All five crews of a map are measured,** each in a world in which it alone gets the advance. It was three of them.
+
+The second run is on maps 917 to 932, once. **If it fails as well, no models play,** and the world is thought through again with Roberto.
 
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 

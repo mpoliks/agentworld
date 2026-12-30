@@ -13,7 +13,7 @@ from scripts.swarm.native.anything import DEEP, FULL, GATHER, KEEPS
 from scripts.swarm.native.recorded import ENTRY, EVERY_TIME, Recorded
 from scripts.swarm.native.sandbox import E, No, coin, dist
 
-SHARE = 17  # beings for each store
+SHARE = 25  # beings for each store
 DEPTH, DRY = 12, 4  # how deep an empty store lies; how deep it lies when its springs are dry. The biggest machine reaches 10
 HOLDS, FILLS = 400000, 45000  # energy in all full stores together, and what would flow into them in a day if they were empty, for 50 beings
 POOR = {"wind": 200, "sun": 100}  # what a piece of work brings at most, or on a usual day; it was 700 and 500
