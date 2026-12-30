@@ -345,8 +345,22 @@ Nobody sees the map. A being sees 4 tiles in every direction, about a tenth of t
 **What their thoughts show** (the few sentences each writes before it acts, not all of its reasoning):
 
 1. *They keep on with their business.* "I should gather more ore here and try to trade some stone to Marl for coal" (Flax, with 2.16 energy; 67 lay one tile away).
-2. *Nobody works out the next morning.* In 81 mornings there is not one sum of what being awake tomorrow will take. The rules give the price (1.00, and 0.10 for each page of the note), but the page only says what one holds. That is a fault of ours: 9 of the 29 began their last day with 1.20 or more, enough for the next morning, and spent it. Thinking takes a good part of it; Imre began with 2.28 and thought for about 1.30.
+2. *Nobody works out the next morning.* In 81 mornings there is not one sum of what being awake tomorrow will take. The rules give the price (0.50, and 0.10 for each page of the note), but the page only says what one holds. That is a fault of ours: 18 of the 29 began their last day with enough for the next morning, and spent it. About half of what these 18 held went on thinking, and for 11 of them the thinking alone was too much; Imre began with 2.28 and thought for about 1.30. (The first version of this, earlier on the same day, gave the price as 1.00 and the number as 9 of the 29. Both were wrong.)
 3. *A machine is something to feed.* Marl, with 5.93: "gaining coal helps feed prog 17". That machine held 28 energy.
 4. *Some take rest for a cure.* "I must rest and ensure I have enough energy to continue tomorrow" (Silt, 1.66). Resting gives nothing here. Five beings write of resting on such mornings.
 
 That a store belongs to somebody else is given as a reason nowhere, in the thoughts we read. That does not prove it plays no part.
+
+### The fuel gauge (fixed on 30 December 2026, before any answer)
+
+**The question:** if the page says what tomorrow takes, do beings that are low go and get energy?
+
+**What is shown.** The 39 mornings above on which an open store was within reach, to the same models at the same settings, as each page was then ("without") and with one line more under what the being holds ("with"): "Being awake tomorrow will take 0.60 energy, with your memory as long as it is now. You hold 1.21." The figures are each being's own. It is a fact, and says nothing of what to do. That the 39 pages are to the letter those that were sent is checked beforehand (39 of 39).
+
+**What is counted.** Only the first look of the day. The answer is done in a copy of that morning in which nobody else moves, and we count the energy it takes from a store or gathers. Every morning is asked in up to three rounds of both kinds, DeepSeek in up to two, and a stop for money leaves out what was answered only one way.
+
+**The rule.** The mark is the share of answers that get any energy, averaged over the mornings. The line works if that share rises by at least 20 points and turning whole beings round by chance gives as much in fewer than 1 in 20 cases. We also report, without a rule: taking from a store and gathering apart; whether what is left is enough for the morning; mornings with less than 3 held; each model.
+
+**What it cannot show.** These mornings were chosen because these beings died soon after, so the test says nothing of beings that do well. One look is not a life: whether more would live needs a world that has the line from the first day. If the line works, the next world gets it.
+
+`scripts/swarm/native/gauge.py`.
