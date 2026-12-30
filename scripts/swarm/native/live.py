@@ -161,7 +161,7 @@ def one_day(w, minds, pool, whole=False):
         except (ValueError, KeyError, TypeError):
             x, acts, then = {}, [], "done"
         tokens = reply.get("tokens") or 0
-        w.note("look", by=n, look=turn[n], hour=round(w.hour, 2), then=then, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
+        w.note("look", by=n, look=turn[n], hour=round(w.hour, 2), then=then if x else None, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
         tokens = max(0, tokens - sum(len(str(x.get(k) or "")) for k in w.writes) // 4)  # what goes into the books is no thinking
         w.spend(p, min(p.has[E], round(run.THINK / run.STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
         works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in due}
