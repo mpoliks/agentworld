@@ -32,3 +32,13 @@ Allow one dated job per ordered pair. Reserve the offered fee until expiry and r
 **Implication for the frozen measure.** A paid installer is still a material builder. A later wage paid out of the proprietor's personal balance is not a direct machine withdrawal. Report paid installation and owner-financed redistribution separately from direct payouts. Preserve the primary definition. Neither a high count nor a low one distinguishes ownership from teamwork by itself.
 
 These functions are decision components only. The caller still needs a local scheduler, opportunity estimates, a comparable crew rule and private order state. No engine execution or evidence of performance.
+
+## A voluntary crew · Matched local rule
+
+[The crew component](ground_crew.py) offers a turn at the well instead of a fixed payment. The coordinator proposes one unused day in a repeating eight-day cycle by speaking to a nearby builder. Slot zero is the coordinator's. A builder accepts only if their own expected withdrawals, discounted for reliability, exceed the same material, work, fitting and communication test used for a contractor. These are policy assumptions. The schedule itself is supplied to scripted players and cannot count as spontaneous organization.
+
+Use the same initial coordinator, prospective partners, location, lot, reserve, information radius, horizon for valuing output and work allowance in both arms. One controller keeps the entire schedule in the proprietor arm. In the crew arm the coordinator reserves a slot on dispatch and does not secretly reassign it after silence or death. The builder keeps the turn locally upon fitting the full lot and attempts to report it. An invitation alone pays nothing. Partial work remains a real expenditure. Nobody receives a global list of contributors or automatic access. Keep offer, build, confirmation and withdrawal outcomes separate. Charge record retention equally. Missing memories can leave slots unused.
+
+For both arms use ordinary take actions with the same per-visit cap and buffer. A crew member must return on their own day after joining. Nobody teleports, receives a retroactive credit or gets a machine key free. Other users remain physically able to withdraw from open wells. Count actual receipts and missed opportunities. A surviving arrangement could reflect scripted compliance. A failure could reflect a rigid rota. Compare a permissive open-access rule with identical production before attributing either result to ownership.
+
+This is a fixed team-size benchmark. Keep the primary Shared Ground outcome unchanged. Compare founder awake-days and individual net receipts separately, since a rotation distributes machine withdrawals directly while wages can arrive through another person.
