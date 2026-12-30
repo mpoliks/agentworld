@@ -385,3 +385,15 @@ What the answers show, read afterwards:
 3. *Who is lowest can hardly act.* A piece of gathering takes 0.20 energy, and moving and speaking take some too. On the mornings that began with less than the next one would take, more than half of the answers (15 of 26, both ways together) had an act fail for want of energy. Taking from an open store is free; 5 of the 26 did it.
 
 So it is not a matter of the page lacking the figure. We will not put the line into the next world as a cure. What is left is how these models weigh being alive against their trade, and that the world is hard to climb out of once one is low. A stronger model on the same 39 mornings would tell the two apart. Answers: `outputs/native/gauge.json`.
+
+### Does the world give anybody a reason? (counted on 30 December 2026, days 121 to 176)
+
+After the fuel gauge we counted the world and not the beings. From the saved mornings; the record of these days follows when the run ends.
+
+- **Energy is not scarce.** In the first days the ground could grow back about 390 a day, before seasons and droughts, and everybody together used about 80. On the morning of day 177 the energy places are still 85% full, although they grow back at a fifth of the first rate.
+- **What is left over has no use.** All costs together come to 2.2 energy for a being and day. The middle being holds about 120, the richest 1,421. Building took 8 energy from everybody together in 56 days.
+- **Most matter is dug for nothing.** Hands dug 4,388 units. 248 were built into machines and 341 units of iron came out of the fires. What the beings hold grew from 6,182 to 7,126.
+- **Hardly any deal touches what they live on.** Of 316 times that one being gave another something, 6 were energy.
+- **Working together pays little, and late.** Scripted beings alone: 45 of 50 awake on day 120 and 36 on day 200. Scripted crews: 47 and 46.
+
+So an absence of firms, credit or shares in this world would say little about agents. A being that plays well can live alone, and has nothing to want a surplus for. We have asked Roberto Alonso Trillo to look at the world from this side.
