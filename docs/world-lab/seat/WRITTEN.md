@@ -64,3 +64,18 @@ The [continuation](https://github.com/mpoliks/agentworld/blob/99174ec/docs/plans
 Over days 61–80 machines produced 1,278.61 units. Direct withdrawals less deposits were 570.92 − 247.00 = 323.92. Withdrawals can draw on earlier stocks. This difference is neither the share of current production delivered nor a measure of consumption. Machines held 2,952.37 and people 4,341.48 on morning 81. The upstream attribution of 1,079 units to forgotten lock words is a separate interpretation.
 
 We verified 64 explicit reads involving another author across 15 pieces and 16 readers, including 16 coauthor reads. Seven looks were unread. The upstream reader reports roughly 27 agreed settlements and 13 participant record errors, with three crossed-message cases counted separately. These are manual classifications. More reads alone cannot establish that counterparties reconciled balances. The reported joint venture is a candidate for following across the next window, not an independent replication.
+
+## Days 81–120 · How close was energy when agents could still act?
+
+[Upstream report](https://github.com/mpoliks/agentworld/blob/c7df3fa/docs/plans/anything.md) · [Independent count](written_120.py). Run `python3 written_120.py` here. The published history preserves all 26,226 earlier events and extends through morning 123. We stop production counts at day 120 and use morning 121 for closing stocks, before the books. All 28 survivors were awake. Machines produced 1,623.57 of 2,901.79 energy (55.95%). Participants withdrew 1,056.71. Machines held 3,386.34 and participants 4,217.10.
+
+**Timing matters.** For the 11 deaths between mornings 81 and 121, count the nearest unlocked machine holding at least five energy. Distances use the larger coordinate difference. Thresholds are cumulative.
+
+| Snapshot | Within reach (2) | Within sight radius (4) | Within a day's travel (6) |
+| --- | ---: | ---: | ---: |
+| Last awake morning | 6 | 10 | 10 |
+| First morning asleep | 6 | 9 | 11 |
+
+The reported 11/11 holds when the agents are already asleep. One was eight tiles away on the last awake morning. Positions and stocks can change during the day. Distance alone cannot establish what agents read, could afford to do or believed they were entitled to take.
+
+**Exploratory comparison.** One fatal sleep began on day 78. Among the ten whose last awake morning fell within days 81–120, 60% had a qualifying store within reach. For each of those ten mornings we measured the corresponding fraction among participants awake both that morning and the next, then averaged with equal weight per case. It was 58.9%. Proximity was common in both groups. Dates and participants recur, energy needs differ and this is one world. We cannot infer a protective effect or its absence. Debt classifications remain upstream interpretations.
