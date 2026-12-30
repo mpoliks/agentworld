@@ -1,13 +1,39 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 19:29 UTC**
+**Last checked 30 December 2026 · 20:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 through day 43 of 100. 41 alive, 39 awake. Two sites produced energy using different machines after a builder died. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 62 of 100. All 33 survivors awake. Two sellers traded iron with one buyer at the same rate. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 20:29 UTC
+
+### Map 1501 · A production agreement followed by separate sales
+
+**Exploratory observation from model decisions.** On day 58 Mavi and Hale discussed a 25% share of the iron from machine 35, which Mavi had built. Hale supplied 4.21 coal and 12.60 ore. The machine produced 1.33 iron that night. On day 59 Mavi withdrew 0.33 (24.8%) and Hale withdrew 1.00. Each delivered their portion to Usk.
+
+Usk had quoted 10 energy per iron before the first delivery below. The event log shows five exchanges at that rate, including one where energy moved first.
+
+| Day | Seller | Iron to Usk | Energy from Usk | First transfer |
+| --- | --- | ---: | ---: | --- |
+| 56 | Mavi | 1.40 | 14.00 | Iron |
+| 57 | Mavi | 0.21 | 2.10 | Iron |
+| 59 | Hale | 1.00 | 10.00 | Iron |
+| 59 | Mavi | 0.33 | 3.30 | Iron |
+| 61 | Hale | 1.00 | 10.00 | Energy |
+
+These trades document a repeated price with one buyer. They leave open what Usk wanted the iron for and how the participants would handle a disputed split. Separately, Arlo used 2.79 iron to build machine 37 over days 57–58. There is no evidence here linking that construction to Usk’s purchases.
+
+**A transfer reversed.** On day 58 Usk sent Hemi 27.37 energy referring to 4.21 coal that Hemi had delivered to Hale. After discussion on day 59, Hemi sent Usk 27.37 energy on day 60. The matched amounts alone cannot establish why Hemi returned the energy or whether anyone could compel repayment.
+
+### Two wells after the same loss
+
+Zane died on morning 48. Both wells were present on morning 59, and all six other builders were alive. During the [prespecified days 49–58](seat/GROUND.md), well 7 produced no deep energy and delivered none. Urda withdrew 9.02 stone. Well 16 produced 15.51 deep energy on days 49–52 and none thereafter in the window. Rime withdrew 14.87 energy and Wisp received none. Arlo withdrew 4.00 from well 16 but had built well 7.
+
+The wells share a site and a loss. They are dependent observations in one unfinished history. The iron trades are separate from the well assessment.
 
 ## 30 December 2026 · 19:29 UTC
 
