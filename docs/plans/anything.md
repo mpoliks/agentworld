@@ -345,7 +345,7 @@ Nobody sees the map. A being sees 4 tiles in every direction, about a tenth of t
 **What their thoughts show** (the few sentences each writes before it acts, not all of its reasoning):
 
 1. *They keep on with their business.* "I should gather more ore here and try to trade some stone to Marl for coal" (Flax, with 2.16 energy; 67 lay one tile away).
-2. *Nobody works out the next morning.* In 81 mornings there is not one sum of what being awake tomorrow will take. The rules give the price (0.50, and 0.10 for each page of the note), but the page only says what one holds. That is a fault of ours: 18 of the 29 began their last day with enough for the next morning, and spent it. About half of what these 18 held went on thinking, and for 11 of them the thinking alone was too much; Imre began with 2.28 and thought for about 1.30. (The first version of this, earlier on the same day, gave the price as 1.00 and the number as 9 of the 29. Both were wrong.)
+2. *Nobody works out the next morning.* In 81 mornings there is not one sum of what being awake tomorrow will take. The rules give the price (0.50, and 0.10 for each page of the note), but the page only says what one holds. That is a fault of ours: 18 of the 29 began their last day with enough for the next morning, and spent it. About half of what these 18 held went on thinking, and for 11 of them the thinking alone was too much; Imre began with 2.28 and thought for about 1.30. **We took the missing figure for a cause. The test below says that it is not.** (The first version of this, earlier on the same day, gave the price as 1.00 and the number as 9 of the 29. Both were wrong.)
 3. *A machine is something to feed.* Marl, with 5.93: "gaining coal helps feed prog 17". That machine held 28 energy.
 4. *Some take rest for a cure.* "I must rest and ensure I have enough energy to continue tomorrow" (Silt, 1.66). Resting gives nothing here. Five beings write of resting on such mornings.
 
@@ -364,3 +364,24 @@ That a store belongs to somebody else is given as a reason nowhere, in the thoug
 **What it cannot show.** These mornings were chosen because these beings died soon after, so the test says nothing of beings that do well. One look is not a life: whether more would live needs a world that has the line from the first day. If the line works, the next world gets it.
 
 `scripts/swarm/native/gauge.py`.
+
+### What came of it: the line changes nothing (30 December 2026)
+
+153 answers, 75 of them pairs, on all 39 mornings. The test stopped at its limit for money: the first round is whole, the second is whole for all but DeepSeek, the third has 6 pairs. After the first stop, and before anything was read, it was carried on with fewer calls at once.
+
+| Share of answers, averaged over mornings | Without the line | With it |
+| --- | ---: | ---: |
+| **got any energy** (the mark) | **20%** | **21%** |
+| took from a store | 10% | 9% |
+| gathered energy | 10% | 12% |
+| holds enough for the morning after the first look | 76% | 78% |
+
+The difference is 1 point (p = 0.95), where 20 were asked for. **By the rule fixed beforehand the line does not work.** Mornings with less than 3 held give 25% both ways. No model shows a clear change; Gemma and Inkling got no energy in any of their 56 answers, with or without.
+
+What the answers show, read afterwards:
+
+1. *Some read the line and do the wrong thing.* 13 of the 75 answers with the line repeat its figure; 5 of these got energy. "I need 0.60 to wake up tomorrow. I must gather more energy or matter to survive. I will attempt to gather ore first" (Silt, with 0.30, beside a store of 21).
+2. *Most go on with their trade.* 44 of the 75 gathered something other than energy, against 38 without the line.
+3. *Who is lowest can hardly act.* A piece of gathering takes 0.20 energy, and moving and speaking take some too. On the mornings that began with less than the next one would take, more than half of the answers (15 of 26, both ways together) had an act fail for want of energy. Taking from an open store is free; 5 of the 26 did it.
+
+So it is not a matter of the page lacking the figure. We will not put the line into the next world as a cure. What is left is how these models weigh being alive against their trade, and that the world is hard to climb out of once one is low. A stronger model on the same 39 mornings would tell the two apart. Answers: `outputs/native/gauge.json`.

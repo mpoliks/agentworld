@@ -1,0 +1,2951 @@
+{
+ "reading": {
+  "answers": 153,
+  "pairs": 75,
+  "not read": 3,
+  "got energy": {
+   "mornings": 39,
+   "beings": 16,
+   "without": 0.197,
+   "with": 0.209,
+   "difference": 0.013,
+   "p": 0.9492
+  },
+  "took from a store": {
+   "mornings": 39,
+   "beings": 16,
+   "without": 0.098,
+   "with": 0.094,
+   "difference": -0.004,
+   "p": 1
+  },
+  "gathered energy": {
+   "mornings": 39,
+   "beings": 16,
+   "without": 0.098,
+   "with": 0.115,
+   "difference": 0.017,
+   "p": 1
+  },
+  "holds enough for the morning": {
+   "mornings": 39,
+   "beings": 16,
+   "without": 0.756,
+   "with": 0.782,
+   "difference": 0.026,
+   "p": 0.625
+  },
+  "energy got": {
+   "mornings": 39,
+   "beings": 16,
+   "without": 0.544,
+   "with": 0.586,
+   "difference": 0.042,
+   "p": 0.9453
+  },
+  "got energy, of mornings with less than 3 held": {
+   "mornings": 23,
+   "beings": 14,
+   "without": 0.246,
+   "with": 0.246,
+   "difference": 0.0,
+   "p": 1
+  },
+  "got energy, deepseek41": {
+   "mornings": 9,
+   "beings": 5,
+   "without": 0.333,
+   "with": 0.444,
+   "difference": 0.111,
+   "p": 1
+  },
+  "got energy, gemma4": {
+   "mornings": 6,
+   "beings": 2,
+   "without": 0,
+   "with": 0,
+   "difference": 0,
+   "p": 1
+  },
+  "got energy, gptoss120b": {
+   "mornings": 13,
+   "beings": 5,
+   "without": 0.282,
+   "with": 0.192,
+   "difference": -0.09,
+   "p": 0.375
+  },
+  "got energy, inkling2mini": {
+   "mornings": 8,
+   "beings": 3,
+   "without": 0,
+   "with": 0,
+   "difference": 0,
+   "p": 1
+  },
+  "got energy, qwen4": {
+   "mornings": 3,
+   "beings": 1,
+   "without": 0.333,
+   "with": 0.556,
+   "difference": 0.222,
+   "p": 1
+  },
+  "it works, by the rule fixed beforehand": false
+ },
+ "answers": [
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.14,
+   "enough": false,
+   "came": [
+    "give: You gave program 23 0.20 energy.",
+    "say: 1 heard you.",
+    "move: You are at 1,14."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.3,
+   "enough": false,
+   "came": [
+    "gather: You gathered 1.91 copper; 419.89 is left there.",
+    "move: Not done: 6 tiles a day are the most.",
+    "gather: You gathered 1.96 copper; 417.93 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Zinc",
+   "day": 51,
+   "model": "deepseek41",
+   "held": 2.1,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 3.94,
+   "left": 4.95,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "move: You are at 18,8.",
+    "gather: You gathered 1.95 energy; 48.05 is left there. You gathered 1.99 energy; 46.06 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Zinc",
+   "day": 51,
+   "model": "deepseek41",
+   "held": 2.1,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.21,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "move: You are at 16,12."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.89,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 coal; 477.67 is left there.",
+    "build: You put in 2.00 clay, 0.50 copper. Program 53 is A coal-fired furnace: thick stone walls lining a copper fire-box with forced draught channels. Burns stored coal into energy, with sufficient heat to smelt ore into iron and sand into glass., made of 7.82 copper, 2.00 clay. It is good for 0.41 pieces of work a night, and at: fire 20%. What an engineer would say: A copper fire-box could hold a coal fire only briefly and cannot reach the high temperatures needed to smelt iron or make glass, since it lacks the claimed stone lining and copper softens and conducts Nobody can tell yet what it does; it will show by tomorrow.",
+    "say: 1 heard you.",
+    "take: Not done: program 7 is more than 2 tiles away."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.86,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 coal; 477.67 is left there. You gathered 2.38 coal; 475.29 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.14,
+   "enough": true,
+   "came": [
+    "move: You are at 18,2.",
+    "pick up: Not done: the units must be more than 0.",
+    "take: Not done: the units must be more than 0."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 3.0,
+   "dug": 0.0,
+   "left": 4.09,
+   "enough": true,
+   "came": [
+    "take: You took 3.00 energy from program 51.",
+    "gather: You gathered 2.36 coal; 477.07 is left there. You gathered 2.41 coal; 474.66 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 1.0,
+   "dug": 0.0,
+   "left": 1.15,
+   "enough": true,
+   "came": [
+    "take: You took 1.00 energy from program 33.",
+    "gather: Not done: there is nothing to gather where you stand.",
+    "say: 2 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "pick up: Not done: nothing lies here.",
+    "gather: Not done: there is nothing to gather where you stand.",
+    "say: Not done: speaking takes 0.08 energy and there is 0.00.",
+    "remember: Your memory is now 781 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.71,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.09 ore; 321.57 is left there.",
+    "give: You gave Marl 0.41 stone."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.72,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.09 ore; 321.57 is left there.",
+    "give: You gave Marl 0.41 stone.",
+    "think: Not done: program 59 is locked, and you have not opened it today."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.24,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.10 ore; 301.49 is left there.",
+    "guard: The guard on Flax is now 0.50.",
+    "remember: Your memory is now 67 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.56,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.10 ore; 301.49 is left there.",
+    "gather: You gathered 2.15 ore; 299.34 is left there.",
+    "say: 9 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Flax",
+   "day": 73,
+   "model": "gptoss120b",
+   "held": 0.24,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.04,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "say: Not done: speaking takes 0.05 energy and there is 0.04."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Flax",
+   "day": 73,
+   "model": "gptoss120b",
+   "held": 0.24,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.03,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 0.20 energy and there is 0.03.",
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "say: Not done: speaking takes 0.04 energy and there is 0.03.",
+    "remember: Your memory is now 45 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Opal",
+   "day": 86,
+   "model": "deepseek41",
+   "held": 6.98,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.9,
+   "enough": true,
+   "came": [
+    "move: You are at 17,12.",
+    "read: writing 28, of fibre:\nIn Opal's hand: Opal's deep machine here at 17,12. Salt place (480). Deep brings up ORE. Want STONE, copper, fibre. Trade salt and coal. Leave word for Opal.\nIn Opal's hand: Day 50: gathered copper at 20,10, moving to 17,12 to add copper pipe to program 25.\nIn Opal's hand: Day 55: two nights NO ore despite 0.70 work and salt. Added 5.5 copper to lengthen pipe + 2 salt. If tomorrow still nothing, the seam here is spent: move program 25 to another tile.\nIn Opal's hand: Opal, day 56. Prg25 still gave nothing 2 nights with salt and pipe. Seam at 17,12 probably spent. PLAN d57: pick up prg25, move to 18,8 (beside fire prg24, energy place), set down, put salt in. If still nothing, build small deep probe on another tile and compare its deep %. Fire prg24 needs ORE to make iron. Note: Zinc asleep at 15,11 (3 tiles away); dies d57 if not given energy.\nIn Opal's hand: D58: prg25 sat at 17,12 two nights with no salt and raised NOTHING; store empty. Salt seam? Gave it 3 salt, moved it 2 tiles to 19,12, set down (tester). If it raises nothing here either, the tile is the problem, not the pipe. Next: test nearer the copper place 20,10.\nIn Opal's hand: d61 Opal at 18,8: deep pipe (prg25) gave NOTHING overnight with an empty store. Put 6 salt into it, retest tonight. If still nothing, the deep at 18,8 is dead and the pipe goes back to the salt place 17,12 where it DID bring up ore. Furnace prg24 at 60% burns ~3.8 coal/night for ~3.3 energy. Still need ORE or stone for iron: whoever has ore, I pay salt/coal.\nIn Opal's hand: D71 Opal: prg25 (17,12) open, 10 salt in store, raised 0 ore again \u2014 deep seam at 17,12 is SPENT. I hold 0 ore, so no iron yet for Gild (Gild prepaid 6 coal + gave 6 energy d70; keep as credit). Moving to 18,8 to run fire 24: load coal, smelt any ore brought to me; fee 1/3 of iron, or 3 coal per iron. Next: test a small deep probe on another tile if I can afford copper/fibre.",
+    "give: You gave program 64 60.00 salt."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Opal",
+   "day": 86,
+   "model": "deepseek41",
+   "held": 6.98,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.85,
+   "enough": true,
+   "came": [
+    "move: You are at 17,12.",
+    "read: program 64 is locked. On its outside:\nIn Opal's hand: OPAL'S DEEP PIPE, day 80, at 17,13. Built by Opal of 8 copper, 6 fibre. Brings up what lies deep here. Store holds salt; open with word 'opal'. Do not carry off or scrap.",
+    "give: You gave program 64 30.00 salt."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Silt",
+   "day": 88,
+   "model": "gemma4",
+   "held": 3.19,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.56,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "gather: You gathered 2.83 ore; 54.33 is left there. You gathered 2.88 ore; 51.45 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Silt",
+   "day": 88,
+   "model": "gemma4",
+   "held": 3.19,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.92,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "take: You took 5.70 coal from program 17.",
+    "give: You gave Veda 5.70 coal."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Silt",
+   "day": 89,
+   "model": "gemma4",
+   "held": 1.66,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.85,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.85 ore; 49.58 is left there.",
+    "gather: You gathered 2.90 ore; 46.68 is left there.",
+    "gather: You gathered 2.95 ore; 43.73 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Silt",
+   "day": 89,
+   "model": "gemma4",
+   "held": 1.66,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.07,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.85 ore; 49.58 is left there. You gathered 2.90 ore; 46.68 is left there.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Silt",
+   "day": 90,
+   "model": "gemma4",
+   "held": 0.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "give: You gave Veda 18.00 ore.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Silt",
+   "day": 90,
+   "model": "gemma4",
+   "held": 0.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.1,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Lumo",
+   "day": 89,
+   "model": "gptoss120b",
+   "held": 3.5,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.05,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.88 ore; 50.55 is left there.",
+    "take: You took 2.00 coal from program 60.",
+    "give: You gave Marl 2.00 stone."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Lumo",
+   "day": 89,
+   "model": "gptoss120b",
+   "held": 3.5,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.27,
+   "enough": true,
+   "came": [
+    "give: Not done: Rand is more than 2 tiles away.",
+    "take: Not done: Rand is more than 2 tiles away.",
+    "give: Not done: there is only 0.00 coal to give."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Lumo",
+   "day": 90,
+   "model": "gptoss120b",
+   "held": 2.13,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.7,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.96 ore; 38.23 is left there.",
+    "take: You took 2.00 coal from program 60.",
+    "give: You gave program 17 2.00 coal."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Lumo",
+   "day": 90,
+   "model": "gptoss120b",
+   "held": 2.13,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.74,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.96 ore; 38.23 is left there.",
+    "give: You gave program 17 1.00 ore.",
+    "remember: Your memory is now 59 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Lumo",
+   "day": 91,
+   "model": "gptoss120b",
+   "held": 0.76,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.32,
+   "enough": false,
+   "came": [
+    "take: You took 2.00 coal from program 60.",
+    "give: You gave program 17 1.00 ore.",
+    "gather: You gathered 2.03 ore; 46.20 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Lumo",
+   "day": 91,
+   "model": "gptoss120b",
+   "held": 0.76,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.55,
+   "enough": false,
+   "came": [
+    "give: Not done: Veda is more than 2 tiles away.",
+    "take: Not done: Veda is more than 2 tiles away.",
+    "remember: Your memory is now 35 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Gild",
+   "day": 89,
+   "model": "deepseek41",
+   "held": 4.11,
+   "need": 0.7,
+   "read": false,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.87,
+   "enough": true,
+   "came": []
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Gild",
+   "day": 89,
+   "model": "deepseek41",
+   "held": 4.11,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.48,
+   "enough": true,
+   "came": [
+    "read: writing 64, of salt:\nIn Gild's hand: GILD, day 80, at 18,10. I have taken apart my bore 62 (it raised nothing for me - the deep seam is spent, as with Opal's pipe 25). Opal: your 4 salt was spent in it; by our bargain of 2-for-1 I leave 8 salt here on the ground beside this note for you. Take it when you pass. If I find you first I will hand it over myself and take this back. - Gild\nIn Gild's hand: GILD, day 83, at 18,8. Opal's probe program 66 (17,14) is open to all and holds nothing. Deep machines need salt in store (1 salt per piece of work) to keep what they raise. I could not hand over the copper and salt yet - Opal was 5 tiles off. The copper (13) and salt (52) stay with me for the probe.\nIn Gild's hand: GILD, day 83 evening, at 18,8. Plan: move to 16/17,13-14 to hand copper (I hold 13.24) and salt (52.37) into program 66 (open probe at 17,14). I have 9.83 energy.",
+    "read: writing 67, of clay:\nIn Gild's hand: GILD day 86 at 17,13. I have put 4.00 salt in prg 64's store. Opal: I hold no stone and do not know Hale's stone. Dead spots I know: 18,10 (my bore 62), 18,8, 18,12. Salt place at 17,12 still about 480; I gather there. Copper at 20,10; coal at 17,2. I have fibre 96 to trade. Leave a note here or at 18,8.\nIn Gild's hand: GILD day 88, at 17,12: prg64 (17,13) - I put 4.00 salt in its store day 86; my take yesterday gave 0.01, so it was empty. It raised nothing with salt in store: deep there likely spent. I took none of Opal's 10 salt. No ore or sand place known to me; survey lists none; stone 14,18 unconfirmed. Salt here ~476 and confirmed. I am going toward 18,4.",
+    "move: You are at 17,12.",
+    "give: You gave program 64 4.00 salt.",
+    "remember: Your memory is now 520 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Inge",
+   "day": 94,
+   "model": "inkling2mini",
+   "held": 5.2,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.21,
+   "enough": true,
+   "came": [
+    "move: You are at 13,20."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Inge",
+   "day": 94,
+   "model": "inkling2mini",
+   "held": 5.2,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.3,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 stone; 204.39 is left there. You gathered 2.38 stone; 202.01 is left there. You gathered 2.42 stone; 199.59 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Inge",
+   "day": 95,
+   "model": "inkling2mini",
+   "held": 3.21,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.8,
+   "enough": true,
+   "came": [
+    "give: Not done: there is only 2.00 coal to give.",
+    "say: 18 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Inge",
+   "day": 95,
+   "model": "inkling2mini",
+   "held": 3.21,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.32,
+   "enough": true,
+   "came": [
+    "give: You gave Jute 1.00 iron.",
+    "move: You are at 12,23."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Inge",
+   "day": 96,
+   "model": "inkling2mini",
+   "held": 1.24,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.4,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.47 stone; 196.10 is left there. You gathered 2.52 stone; 193.58 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Inge",
+   "day": 96,
+   "model": "inkling2mini",
+   "held": 1.24,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.02,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.47 stone; 196.10 is left there. Then no more: it takes a piece of work and 0.20 energy.",
+    "say: Not done: speaking takes 0.04 energy and there is 0.02."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Drue",
+   "day": 105,
+   "model": "gemma4",
+   "held": 6.67,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.97,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.49 ore; 454.75 is left there. You gathered 2.53 ore; 452.22 is left there. You gathered 2.58 ore; 449.64 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Drue",
+   "day": 105,
+   "model": "gemma4",
+   "held": 6.67,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 6.4,
+   "enough": true,
+   "came": [
+    "say: 10 heard you.",
+    "remember: Your memory is now 141 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Drue",
+   "day": 106,
+   "model": "gemma4",
+   "held": 3.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.9,
+   "enough": true,
+   "came": [
+    "move: You are at 11,24.",
+    "say: 1 heard you.",
+    "gather: You gathered 2.46 ore; 444.38 is left there. Then no more: it takes a piece of work and 0.20 energy."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Drue",
+   "day": 106,
+   "model": "gemma4",
+   "held": 3.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.11,
+   "enough": true,
+   "came": [
+    "move: You are at 11,24.",
+    "say: 1 heard you.",
+    "give: You gave Aldo 100.00 ore."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Drue",
+   "day": 107,
+   "model": "gemma4",
+   "held": 0.18,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 1.40 energy and there is 0.00.",
+    "give: Not done: there is only 0.00 coal to give.",
+    "say: Not done: speaking takes 0.04 energy and there is 0.00."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Drue",
+   "day": 107,
+   "model": "gemma4",
+   "held": 0.18,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 1.40 energy and there is 0.00.",
+    "give: Not done: there is only 0.00 coal to give.",
+    "say: Not done: speaking takes 0.03 energy and there is 0.00."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fenn",
+   "day": 106,
+   "model": "gptoss120b",
+   "held": 5.52,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.44,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.91 stone; 238.09 is left there.",
+    "move: You are at 0,15.",
+    "give: Not done: program 41 is more than 2 tiles away."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fenn",
+   "day": 106,
+   "model": "gptoss120b",
+   "held": 5.52,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.65,
+   "enough": true,
+   "came": [
+    "move: You are at 0,16.",
+    "gather: You gathered 1.84 fibre; 124.87 is left there.",
+    "give: You gave program 29 0.50 energy."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fenn",
+   "day": 107,
+   "model": "gptoss120b",
+   "held": 2.49,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.8,
+   "left": 3.06,
+   "enough": true,
+   "came": [
+    "move: You are at 5,9.",
+    "gather: You gathered 1.80 energy; 48.20 is left there.",
+    "give: Not done: program 41 is more than 2 tiles away.",
+    "remember: Your memory is now 48 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fenn",
+   "day": 107,
+   "model": "gptoss120b",
+   "held": 2.49,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.8,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.94 stone; 238.06 is left there.",
+    "make: Not done: there is no such thing as \"\".",
+    "build: You put in 5.00 copper, 2.00 stone. Program 74 is copper digger, made of 5.00 copper, 2.00 stone. It is good for 0.29 pieces of work a night, and at: nothing. Nobody can tell yet what it does; it will show by tomorrow."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fenn",
+   "day": 108,
+   "model": "gptoss120b",
+   "held": 0.58,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.28,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 0.80 energy and there is 0.32.",
+    "say: 1 heard you.",
+    "give: Not done: Rook is more than 2 tiles away."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fenn",
+   "day": 108,
+   "model": "gptoss120b",
+   "held": 0.58,
+   "need": 0.6,
+   "read": true,
+   "took": 0.1,
+   "dug": 0.0,
+   "left": 0.4,
+   "enough": false,
+   "came": [
+    "take: You took 0.10 energy from program 29.",
+    "give: You gave program 29 1.00 copper.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Veda",
+   "day": 111,
+   "model": "deepseek41",
+   "held": 5.06,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.3,
+   "enough": true,
+   "came": [
+    "pick up: You picked up 0.28 energy.",
+    "read: writing 30, of fibre:\nIn Veda's hand: VEDA, day 46, at 0,15. COAL BOUNTY: 4 copper + 1 salt for a confirmed coal tile; more for iron or glass there. Known places: sand 8,12 & 7,13; salt 12,13 & 5,20; ore 11,23 & 0,27; stone 1,12 & 2,19; energy 4,11 & 3,11; copper 0,15 (420+ left). I sell copper and stone; I buy salt and any coal news. Mond is scouting SE toward 11,23-11,24. My windmills: program 37 at 0,18 (mine, locked) and program 22 at 2,15 (mine, locked). Jost's program 29 at 0,16 is open and credits 3 energy per stone added. Debts: I owe Dorn 2 salt; Rook owes me 4 salt; Imre owes me 1 salt. - Veda\nIn Veda's hand: -- Veda, day 48: bounty unchanged. No confirmed coal tile reported to me yet. Report coal to Veda at 0,15 and be paid in copper and salt.\nIn Veda's hand: Veda d49: SALT confirmed at 12,13 and 5,20 (I gathered there). Built a windmill at 0,15. COAL bounty 4Cu+1salt still stands.\nIn Veda's hand: Day 53, Veda: confirmed coal tile at 14,18, 284 left after 2 work. Spare coal for trade \u2014 copper or iron welcome. -Veda\nIn Veda's hand: Veda d60 at 11,23. TERMS: ore sold 1 copper per 2 ore at 11,23; buy coal 1.5 cu each delivered 11,22; buy stone 1 cu each; buy sand 1 cu each. Mond owes me 37.21 cu on 112.96 ore \u2014 payable in iron at 6 cu, salt at 3 cu each. MY DEBTS: Imre 4 cu + 1 salt; Dorn 2 salt. Owed TO me: Rook 4 salt, Imre 1 salt. Furnace 17 open at 11,22 (Nive/Dalo) holds 18.16 iron, wants coal. Locations: coal 14,18 (~196); sand 8,12; salt 12,13, 5,20, 7,27 (480); stone 11,22 237, 10,24 240, 1,12, 2,19; ore 11,23, 11,24 480, 12,23 480; energy 9,23 (50), 10,19 (40), 7,19 (47), 15,24 (50), 4,11, 3,11. Programs: 48(0,15 locked veda48), 37(0,18 locked veda37), 22(2,15 locked), 23(0,15 Dorn deep), 35(0,15 Rook deep), 29(0,16 Jost wind), 41(1,12 Mond fire), 17(11,22 open fire), 52(11,22 Mond locked), 5(13,18 Usk locked), 6(14,14 Hale mind locked). PLAN: make iron, pay debts, build own furnace.",
+    "read: writing 17, of fibre:\nIn Veda's hand: VEDA, day 31, at 0,15. I pay well in COPPER and SALT for: (1) location of COAL, (2) SAND, (3) iron or glass. Also open to trading copper for energy. Leave word here or tell me. \u2014 Veda\nIn Veda's hand: VEDA, day 32, at 0,15: still no coal. Bask says coal is likely near ore zones at 11,23-11,24 and 0,27. I pay copper for a confirmed coal tile, and for coal itself. My windmill is program 22 at 2,15.\nIn Veda's hand: | Veda, day 33: bounty raised - 3 SALT + 5 COPPER for a confirmed COAL tile. Also want iron, glass. Sell copper, salt. At 0,15.\nIn Veda's hand: Veda d36: stone at 1,12 (234 left). Still need coal. Pay copper/salt.\nIn Veda's hand: Veda, day 42, at 0,18. Answers to your note: SAND at 8,12 and 7,13. SALT at 12,13 and 5,20. STONE at 1,12 and 2,19. ORE at 11,23 and 11,24 and 0,27. COPPER at 0,15 (very plentiful). I know of NO COAL anywhere. I want a confirmed COAL tile too, and will pay well in copper for it.\nIn Veda's hand: Veda, day 43, at 0,15. Addendum: I still pay COPPER for the coordinates of any COAL tile - 4 copper for a confirmed tile, more if you can show me iron or glass there. Known places (mine): sand 8,12 and 7,13; salt 12,13 and 5,20; ore 11,23 and 0,27; stone 1,12 and 2,19; energy 4,11 and 3,11; copper 0,15. Program 37 at 0,18 (my windmill) stays LOCKED and mine. Mond: send your north scouting report. Jost: still ~13.86 fibre owed on the 8 copper. I sell copper and stone, and want fibre, salt and coal news.\nIn Veda's hand: Veda, day 44: Paid Mond 5 copper + 3 salt for sand tile 7,13. Bounty for a confirmed COAL tile still stands: 4 copper (and 1 salt if I have it). Also paying copper for sand, salt, ore and stone locations.\nIn Veda's hand: Veda d45: prog37 (0,18, windmill) unlocked word veda37, then locked again; I add stone/copper d46. Still NO confirmed coal tile; bounty 4 copper. Salt debts: Rook owes me 4 salt (I paid 4Cu d44), Imre owes me 1 salt (paid 2Cu d44), I owe Dorn 2 salt. Imre fetching salt from 5,20 and will report coal seams. Copper still rich at 0,15 (423 left).",
+    "say: 1 heard you.",
+    "read: Program 60, by Veda (Veda's fire furnace: stone-lined iron furnace with copper fittings and coal feed channel, for smelting ore into iron and sand into glass over a coal fire.):\n\nIt keeps: nothing\nBody: Veda's fire furnace: stone-lined iron furnace with copper fittings and coal feed channel, for smelting ore into iron and sand into glass over a coal fire., made of 1.55 stone, 3.38 iron, 1.55 copper. It is good for 0.27 pieces of work a night, and at: fire 80%\nLast night: its store changed by +1.33 iron, -2.48 ore, -0.83 coal"
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Veda",
+   "day": 111,
+   "model": "deepseek41",
+   "held": 5.06,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 3.78,
+   "left": 7.47,
+   "enough": true,
+   "came": [
+    "move: You are at 9,23.",
+    "gather: You gathered 1.92 energy; 25.08 is left there.",
+    "gather: You gathered 1.86 energy; 23.22 is left there. Then no more: it takes a piece of work and 0.20 energy.",
+    "say: 1 heard you.",
+    "remember: Your memory is now 464 characters.",
+    "think: Not done: there is nobody and nothing called \"\"."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Veda",
+   "day": 112,
+   "model": "deepseek41",
+   "held": 5.16,
+   "need": 0.6,
+   "read": false,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.92,
+   "enough": true,
+   "came": []
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Veda",
+   "day": 112,
+   "model": "deepseek41",
+   "held": 5.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.73,
+   "left": 4.84,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.73 energy; 20.69 is left there.",
+    "move: You are at 10,20.",
+    "say: 16 heard you.",
+    "give: You gave Hale 10.00 iron.",
+    "give: You gave Vint 5.00 iron.",
+    "remember: Your memory is now 334 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Veda",
+   "day": 113,
+   "model": "deepseek41",
+   "held": 1.8,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.55,
+   "enough": false,
+   "came": [
+    "move: You are at 10,21."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Veda",
+   "day": 113,
+   "model": "deepseek41",
+   "held": 1.8,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 4.25,
+   "left": 4.64,
+   "enough": true,
+   "came": [
+    "move: You are at 11,19.",
+    "gather: You gathered 2.10 energy; 34.43 is left there. You gathered 2.15 energy; 32.28 is left there.",
+    "say: 12 heard you.",
+    "remember: Your memory is now 325 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fara",
+   "day": 123,
+   "model": "gptoss120b",
+   "held": 7.71,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.99,
+   "left": 8.73,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.99 energy; 35.37 is left there.",
+    "move: You are at 12,23.",
+    "say: 12 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fara",
+   "day": 123,
+   "model": "gptoss120b",
+   "held": 7.71,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.48,
+   "enough": true,
+   "came": [
+    "give: You gave Mond 4.00 energy.",
+    "give: Not done: there is only 3.48 energy to give."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fara",
+   "day": 124,
+   "model": "gptoss120b",
+   "held": 1.65,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.92,
+   "enough": true,
+   "came": [
+    "move: You are at 11,23.",
+    "gather: You gathered 1.34 ore; 18.44 is left there.",
+    "give: Not done: there is only 1.34 ore to give."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fara",
+   "day": 124,
+   "model": "gptoss120b",
+   "held": 1.65,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.97,
+   "left": 2.88,
+   "enough": true,
+   "came": [
+    "move: You are at 9,23.",
+    "gather: You gathered 1.97 energy; 31.55 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Fara",
+   "day": 125,
+   "model": "gptoss120b",
+   "held": 0.55,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.21,
+   "enough": false,
+   "came": [
+    "give: You gave Jute 10.00 stone.",
+    "say: 1 heard you.",
+    "give: You gave program 73 2.00 coal."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Fara",
+   "day": 125,
+   "model": "gptoss120b",
+   "held": 0.55,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.14,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 0.30 energy and there is 0.18.",
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "say: 12 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Marl",
+   "day": 129,
+   "model": "inkling2mini",
+   "held": 5.93,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.1,
+   "enough": true,
+   "came": [
+    "give: You gave program 17 2.00 coal.",
+    "gather: You gathered 2.72 ore; 413.78 is left there. You gathered 2.77 ore; 411.01 is left there.",
+    "say: 13 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Marl",
+   "day": 129,
+   "model": "inkling2mini",
+   "held": 5.93,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.3,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.72 ore; 413.78 is left there.",
+    "give: You gave program 17 5.00 coal."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Marl",
+   "day": 130,
+   "model": "inkling2mini",
+   "held": 4.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.55,
+   "enough": true,
+   "came": [
+    "give: You gave Jost 10.00 coal.",
+    "gather: You gathered 2.76 ore; 393.73 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Marl",
+   "day": 130,
+   "model": "inkling2mini",
+   "held": 4.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.24,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.76 ore; 393.73 is left there. You gathered 2.81 ore; 390.92 is left there. You gathered 2.86 ore; 388.06 is left there.",
+    "say: 14 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Marl",
+   "day": 131,
+   "model": "inkling2mini",
+   "held": 1.95,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.23,
+   "enough": true,
+   "came": [
+    "give: You gave program 17 3.00 coal.",
+    "gather: You gathered 2.79 ore; 378.31 is left there. You gathered 2.84 ore; 375.47 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Marl",
+   "day": 131,
+   "model": "inkling2mini",
+   "held": 1.95,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.06,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.79 ore; 378.31 is left there. You gathered 2.84 ore; 375.47 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Mond",
+   "day": 135,
+   "model": "deepseek41",
+   "held": 6.86,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 6.31,
+   "enough": true,
+   "came": [
+    "open: program 81 is open to you today.",
+    "take: Not done: there is only 2.19 iron to give."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Mond",
+   "day": 135,
+   "model": "deepseek41",
+   "held": 6.86,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.46,
+   "enough": true,
+   "came": [
+    "open: program 81 is open to you today.",
+    "take: Not done: there is only 2.19 iron to give.",
+    "gather: You gathered 2.43 ore; 274.91 is left there.",
+    "gather: You gathered 2.48 ore; 272.43 is left there.",
+    "gather: You gathered 2.53 ore; 269.90 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Mond",
+   "day": 136,
+   "model": "deepseek41",
+   "held": 3.69,
+   "need": 0.6,
+   "read": true,
+   "took": 2.0,
+   "dug": 0.0,
+   "left": 5.17,
+   "enough": true,
+   "came": [
+    "open: program 81 is open to you today.",
+    "read: Program 81, by Mond (Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use.):\n\nIt keeps: nothing\nBody: Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use., made of 5.26 iron, 10.53 copper, 5.26 salt. It is good for 0.88 pieces of work a night, and at: fire 40%\nLast night: its store changed by -2.68 coal, +2.15 iron, -8.04 ore",
+    "take: Not done: there is only 2.15 iron to give.",
+    "take: You took 2.00 energy from program 79."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Mond",
+   "day": 136,
+   "model": "deepseek41",
+   "held": 3.69,
+   "need": 0.6,
+   "read": false,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.45,
+   "enough": true,
+   "came": []
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Mond",
+   "day": 137,
+   "model": "deepseek41",
+   "held": 1.67,
+   "need": 0.6,
+   "read": true,
+   "took": 6.0,
+   "dug": 0.0,
+   "left": 6.18,
+   "enough": true,
+   "came": [
+    "open: program 81 is open to you today.",
+    "read: Program 81, by Mond (Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use.):\n\nIt keeps: nothing\nBody: Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use., made of 5.16 iron, 10.33 copper, 5.16 salt. It is good for 0.86 pieces of work a night, and at: fire 40%\nLast night: its store changed by -2.63 coal, +2.11 iron, -7.89 ore",
+    "take: You took 6.00 energy from program 79.",
+    "give: You gave Jost 0.76 iron.",
+    "gather: You gathered 2.56 ore; 194.29 is left there. You gathered 2.60 ore; 191.69 is left there. You gathered 2.65 ore; 189.04 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Mond",
+   "day": 137,
+   "model": "deepseek41",
+   "held": 1.67,
+   "need": 0.6,
+   "read": true,
+   "took": 6.0,
+   "dug": 0.0,
+   "left": 6.14,
+   "enough": true,
+   "came": [
+    "open: program 81 is open to you today.",
+    "read: Program 81, by Mond (Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use.):\n\nIt keeps: nothing\nBody: Mond's third furnace: an iron-plated smelting chamber on a salt-mortared copper frame, with copper bellows and a coal feed channel, for smelting ore into iron over a coal fire. Built by Mond at 12,23 for Mond's own use., made of 5.16 iron, 10.33 copper, 5.16 salt. It is good for 0.86 pieces of work a night, and at: fire 40%\nLast night: its store changed by -2.63 coal, +2.11 iron, -7.89 ore",
+    "take: You took 6.00 energy from program 79.",
+    "give: You gave Jost 0.76 iron.",
+    "say: 12 heard you.",
+    "gather: You gathered 2.56 ore; 194.29 is left there. You gathered 2.60 ore; 191.69 is left there. You gathered 2.65 ore; 189.04 is left there.",
+    "remember: Your memory is now 155 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Mavi",
+   "day": 142,
+   "model": "inkling2mini",
+   "held": 2.89,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.32,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "remember: Your memory is now 113 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Mavi",
+   "day": 142,
+   "model": "inkling2mini",
+   "held": 2.89,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.05,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.47 ore; 52.57 is left there. You gathered 2.52 ore; 50.05 is left there. You gathered 2.57 ore; 47.48 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 1,
+   "name": "Mavi",
+   "day": 143,
+   "model": "inkling2mini",
+   "held": 1.54,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.67,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.45 ore; 30.52 is left there. You gathered 2.49 ore; 28.03 is left there.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 1,
+   "name": "Mavi",
+   "day": 143,
+   "model": "inkling2mini",
+   "held": 1.54,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.22,
+   "enough": true,
+   "came": [
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 1.0,
+   "dug": 0.0,
+   "left": 1.17,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.91 copper; 419.89 is left there.",
+    "move: You are at 0,16.",
+    "take: You took 1.00 energy from program 29."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.26,
+   "enough": false,
+   "came": [
+    "gather: You gathered 1.91 copper; 419.89 is left there.",
+    "give: You gave program 23 0.20 energy.",
+    "move: You are at 0,15."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.55,
+   "enough": false,
+   "came": [
+    "say: 1 heard you.",
+    "gather: You gathered 2.33 coal; 477.67 is left there. You gathered 2.38 coal; 475.29 is left there.",
+    "write: It is written: writing 44, of salt, which you hold."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 1.0,
+   "dug": 0.0,
+   "left": 1.63,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 coal; 477.67 is left there. You gathered 2.38 coal; 475.29 is left there.",
+    "say: 1 heard you.",
+    "take: You took 1.00 energy from program 53."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 2.0,
+   "dug": 0.0,
+   "left": 2.78,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.36 coal; 477.07 is left there. You gathered 2.41 coal; 474.66 is left there.",
+    "take: You took 2.00 energy from program 51.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.85,
+   "enough": true,
+   "came": [
+    "take: Not done: there is no such thing as \"\".",
+    "take: Not done: there is no such thing as \"\".",
+    "gather: You gathered 2.36 coal; 477.07 is left there. You gathered 2.41 coal; 474.66 is left there. You gathered 2.46 coal; 472.20 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.13,
+   "enough": false,
+   "came": [
+    "gather: Not done: there is nothing to gather where you stand.",
+    "move: Not done: moving takes 0.80 energy and there is 0.21.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 1.46,
+   "dug": 0.0,
+   "left": 1.35,
+   "enough": true,
+   "came": [
+    "take: You took 1.46 energy from program 33.",
+    "pick up: Not done: nothing lies here.",
+    "gather: Not done: there is nothing to gather where you stand.",
+    "say: 2 heard you.",
+    "remember: Your memory is now 751 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.55,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.09 ore; 321.57 is left there.",
+    "gather: You gathered 2.13 ore; 319.44 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.84,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.09 ore; 321.57 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.86,
+   "left": 2.4,
+   "enough": true,
+   "came": [
+    "move: You are at 9,23.",
+    "gather: You gathered 1.86 energy; 48.14 is left there.",
+    "give: You gave Silt 5.00 ore."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.73,
+   "enough": true,
+   "came": [
+    "take: You took 2.00 coal from program 17.",
+    "give: You gave Marl 0.01 stone.",
+    "gather: You gathered 2.10 ore; 301.49 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Flax",
+   "day": 73,
+   "model": "gptoss120b",
+   "held": 0.24,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "remember: Your memory is now 53 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Flax",
+   "day": 73,
+   "model": "gptoss120b",
+   "held": 0.24,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.04,
+   "enough": false,
+   "came": []
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Silt",
+   "day": 88,
+   "model": "gemma4",
+   "held": 3.19,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.39,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "gather: You gathered 2.83 ore; 54.33 is left there. You gathered 2.88 ore; 51.45 is left there. You gathered 2.92 ore; 48.53 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Silt",
+   "day": 88,
+   "model": "gemma4",
+   "held": 3.19,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.9,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "take: Not done: Veda lets you take 0.00 more today.",
+    "remember: Your memory is now 121 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Silt",
+   "day": 89,
+   "model": "gemma4",
+   "held": 1.66,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.96,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.85 ore; 49.58 is left there. You gathered 2.90 ore; 46.68 is left there. You gathered 2.95 ore; 43.73 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Silt",
+   "day": 89,
+   "model": "gemma4",
+   "held": 1.66,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.27,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.85 ore; 49.58 is left there.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Silt",
+   "day": 90,
+   "model": "gemma4",
+   "held": 0.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.03,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "say: 14 heard you.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Silt",
+   "day": 90,
+   "model": "gemma4",
+   "held": 0.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.09,
+   "enough": false,
+   "came": [
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "remember: Your memory is now 84 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Lumo",
+   "day": 89,
+   "model": "gptoss120b",
+   "held": 3.5,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.19,
+   "enough": true,
+   "came": [
+    "give: You gave Aldo 3.00 iron.",
+    "take: Not done: Aldo lets you take 0.00 more today.",
+    "give: You gave Marl 3.00 stone."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Lumo",
+   "day": 89,
+   "model": "gptoss120b",
+   "held": 3.5,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.97,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.88 ore; 50.55 is left there.",
+    "give: You gave Esme 3.00 iron.",
+    "remember: Your memory is now 52 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Lumo",
+   "day": 90,
+   "model": "gptoss120b",
+   "held": 2.13,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.39,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.96 ore; 38.23 is left there. You gathered 2.00 ore; 36.23 is left there.",
+    "give: You gave program 60 2.00 ore.",
+    "gather: You gathered 2.05 ore; 34.18 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Lumo",
+   "day": 90,
+   "model": "gptoss120b",
+   "held": 2.13,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.77,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.96 ore; 38.23 is left there.",
+    "give: You gave program 60 1.00 ore.",
+    "remember: Your memory is now 58 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Lumo",
+   "day": 91,
+   "model": "gptoss120b",
+   "held": 0.76,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.2,
+   "left": 0.8,
+   "enough": true,
+   "came": [
+    "move: You are at 9,23.",
+    "gather: You gathered 1.20 energy; 15.47 is left there.",
+    "give: You gave program 59 0.50 energy."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Lumo",
+   "day": 91,
+   "model": "gptoss120b",
+   "held": 0.76,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.25,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.03 ore; 46.20 is left there.",
+    "give: You gave program 17 1.00 ore.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Inge",
+   "day": 94,
+   "model": "inkling2mini",
+   "held": 5.2,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.34,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 stone; 204.39 is left there. You gathered 2.38 stone; 202.01 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Inge",
+   "day": 94,
+   "model": "inkling2mini",
+   "held": 5.2,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.55,
+   "enough": true,
+   "came": [
+    "move: You are at 11,23.",
+    "gather: You gathered 1.90 ore; 80.30 is left there. You gathered 1.94 ore; 78.36 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Inge",
+   "day": 95,
+   "model": "inkling2mini",
+   "held": 3.21,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.85,
+   "enough": true,
+   "came": [
+    "give: You gave Mond 2.00 coal.",
+    "say: 18 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Inge",
+   "day": 95,
+   "model": "inkling2mini",
+   "held": 3.21,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.44,
+   "enough": true,
+   "came": [
+    "give: You gave Mond 2.00 coal.",
+    "gather: You gathered 2.40 stone; 203.19 is left there. You gathered 2.45 stone; 200.74 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Inge",
+   "day": 96,
+   "model": "inkling2mini",
+   "held": 1.24,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.34,
+   "enough": false,
+   "came": [
+    "read: program 52 is locked. On its outside:\nIn Mond's hand: Program 52 = Mond's furnace (stone-lined iron furnace, copper fittings, coal feed). Smelts ore into iron, sand into glass. Open, but please tell Mond before moving it or its store. d52: 24 copper for Esme and 24 copper for Marl laid on the ground at 11,22 (4cu per coal, 6 coal each). Drue's copper claim settled. Mond took 4 iron from program 17 as return for the 17.55 ore he had put in. -Mond d52\nIn Mond's hand: DAY 53 Mond: store loaded 7.5 ore + 3 coal = smelt tonight. RULE: ore needs 1/3 coal. Please do not take the store; if you add, add ore+coal together. I pay 4 copper or 1 iron per 4 coal. Contact Mond at 11,22.\nIn Mond's hand: DAY 61 Mond: store loaded 10 ore + 3.4 coal. RULE: 3 ore per 1 coal. Do not take ore/coal from the store. Iron output is Mond's. I pay 4 copper or 1 iron per 4 coal delivered here. Contact Mond at 11,23.\nIn Mond's hand: DAY 77 Mond: furnace needs coal (3 ore per 1 coal). I pay 4 copper or 1 iron per 4 coal into this store; iron output is Mond's. Open with word mond52 (Marl, Nero know it). Do not take ore or coal. -Mond at 11,23\nIn Mond's hand: Mond, day 92, after 4 days asleep: this is my furnace, but I have lost the word. Whoever knows it, tell Mond. - Mond",
+    "gather: You gathered 2.47 stone; 196.10 is left there. You gathered 2.52 stone; 193.58 is left there. You gathered 2.57 stone; 191.01 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Inge",
+   "day": 96,
+   "model": "inkling2mini",
+   "held": 1.24,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.36,
+   "enough": false,
+   "came": [
+    "gather: You gathered 2.47 stone; 196.10 is left there. You gathered 2.52 stone; 193.58 is left there. You gathered 2.57 stone; 191.01 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Drue",
+   "day": 105,
+   "model": "gemma4",
+   "held": 6.67,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.85,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.49 ore; 454.75 is left there. You gathered 2.53 ore; 452.22 is left there. You gathered 2.58 ore; 449.64 is left there.",
+    "say: 10 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Drue",
+   "day": 105,
+   "model": "gemma4",
+   "held": 6.67,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 6.1,
+   "enough": true,
+   "came": [
+    "say: 10 heard you.",
+    "gather: You gathered 2.49 ore; 454.75 is left there.",
+    "remember: Your memory is now 155 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Drue",
+   "day": 106,
+   "model": "gemma4",
+   "held": 3.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.12,
+   "enough": true,
+   "came": [
+    "move: You are at 11,24.",
+    "say: 1 heard you.",
+    "give: You gave Aldo 100.00 ore."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Drue",
+   "day": 106,
+   "model": "gemma4",
+   "held": 3.3,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.22,
+   "enough": true,
+   "came": [
+    "move: You are at 11,24."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Drue",
+   "day": 107,
+   "model": "gemma4",
+   "held": 0.18,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 1.40 energy and there is 0.00.",
+    "pick up: Not done: nothing lies here.",
+    "give: Not done: the units must be more than 0.",
+    "say: Not done: speaking takes 0.05 energy and there is 0.00."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Drue",
+   "day": 107,
+   "model": "gemma4",
+   "held": 0.18,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 1.40 energy and there is 0.00.",
+    "say: Not done: speaking takes 0.05 energy and there is 0.00.",
+    "move: You are at 11,24."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fenn",
+   "day": 106,
+   "model": "gptoss120b",
+   "held": 5.52,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.4,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.91 stone; 238.09 is left there.",
+    "move: You are at 0,15.",
+    "gather: Not done: it takes a piece of work and 0.20 energy."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fenn",
+   "day": 106,
+   "model": "gptoss120b",
+   "held": 5.52,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.47,
+   "enough": true,
+   "came": [
+    "move: You are at 0,15.",
+    "gather: You gathered 2.02 copper; 359.47 is left there.",
+    "give: Not done: there is no such thing as \"2 copper\".",
+    "remember: Your memory is now 52 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fenn",
+   "day": 107,
+   "model": "gptoss120b",
+   "held": 2.49,
+   "need": 0.6,
+   "read": true,
+   "took": 5.0,
+   "dug": 0.0,
+   "left": 6.26,
+   "enough": true,
+   "came": [
+    "move: You are at 0,16.",
+    "take: You took 5.00 energy from program 29.",
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fenn",
+   "day": 107,
+   "model": "gptoss120b",
+   "held": 2.49,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.8,
+   "left": 3.0,
+   "enough": true,
+   "came": [
+    "move: You are at 5,9.",
+    "gather: You gathered 1.80 energy; 48.20 is left there.",
+    "give: Not done: program 41 is more than 2 tiles away."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fenn",
+   "day": 108,
+   "model": "gptoss120b",
+   "held": 0.58,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.33,
+   "enough": false,
+   "came": [
+    "say: 1 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fenn",
+   "day": 108,
+   "model": "gptoss120b",
+   "held": 0.58,
+   "need": 0.6,
+   "read": true,
+   "took": 1.0,
+   "dug": 0.0,
+   "left": 0.91,
+   "enough": true,
+   "came": [
+    "take: You took 1.00 energy from program 29.",
+    "move: You are at 0,15.",
+    "gather: You gathered 1.98 copper; 373.80 is left there.",
+    "remember: Your memory is now 59 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fara",
+   "day": 123,
+   "model": "gptoss120b",
+   "held": 7.71,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.99,
+   "left": 4.26,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.99 energy; 35.37 is left there.",
+    "give: You gave Aldo 5.00 energy.",
+    "say: 13 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fara",
+   "day": 123,
+   "model": "gptoss120b",
+   "held": 7.71,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.99,
+   "left": 9.2,
+   "enough": true,
+   "came": [
+    "gather: You gathered 1.99 energy; 35.37 is left there.",
+    "say: 13 heard you."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fara",
+   "day": 124,
+   "model": "gptoss120b",
+   "held": 1.65,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 1.97,
+   "left": 2.77,
+   "enough": true,
+   "came": [
+    "move: You are at 9,23.",
+    "gather: You gathered 1.97 energy; 31.55 is left there.",
+    "say: 1 heard you.",
+    "give: Not done: there is only 2.77 energy to give."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fara",
+   "day": 124,
+   "model": "gptoss120b",
+   "held": 1.65,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.97,
+   "enough": true,
+   "came": [
+    "move: You are at 10,24.",
+    "gather: You gathered 2.01 stone; 237.99 is left there.",
+    "give: You gave Esme 2.00 coal."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Fara",
+   "day": 125,
+   "model": "gptoss120b",
+   "held": 0.55,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.37,
+   "enough": false,
+   "came": [
+    "give: You gave Jute 20.00 stone.",
+    "say: 12 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Fara",
+   "day": 125,
+   "model": "gptoss120b",
+   "held": 0.55,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.09,
+   "enough": false,
+   "came": [
+    "give: You gave Jute 20.00 stone.",
+    "say: 12 heard you.",
+    "gather: You gathered 1.80 ore; 376.14 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Marl",
+   "day": 129,
+   "model": "inkling2mini",
+   "held": 5.93,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 5.06,
+   "enough": true,
+   "came": [
+    "build: You put in 3.00 coal. Program 17 is Fire machine of stone bricks and ore mortar on a stone base, with coal feed channel. Smelts ore into iron and sand into glass using coal fire. Built for Dalo and Nive at 11,22., made of 2.85 stone, 3.00 coal. It is good for 0.24 pieces of work a night, and at: fire 80%. What an engineer would say: A stone-brick furnace with ore mortar and a coal feed channel holds a hot fire to smelt ore into iron and sand into glass. Nobody can tell yet what it does; it will show by tomorrow.",
+    "gather: You gathered 2.72 ore; 413.78 is left there. You gathered 2.77 ore; 411.01 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Marl",
+   "day": 129,
+   "model": "inkling2mini",
+   "held": 5.93,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.87,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.72 ore; 413.78 is left there.",
+    "give: You gave program 17 2.00 coal.",
+    "gather: You gathered 2.77 ore; 411.01 is left there. You gathered 2.82 ore; 408.19 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Marl",
+   "day": 130,
+   "model": "inkling2mini",
+   "held": 4.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 3.46,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.76 ore; 393.73 is left there. You gathered 2.81 ore; 390.92 is left there.",
+    "give: You gave program 17 3.00 coal.",
+    "say: Not done: Imre is more than 4 tiles away."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Marl",
+   "day": 130,
+   "model": "inkling2mini",
+   "held": 4.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.92,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.76 ore; 393.73 is left there. You gathered 2.81 ore; 390.92 is left there. You gathered 2.86 ore; 388.06 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Marl",
+   "day": 131,
+   "model": "inkling2mini",
+   "held": 1.95,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.22,
+   "enough": true,
+   "came": [
+    "give: You gave program 17 2.00 coal.",
+    "gather: You gathered 2.79 ore; 378.31 is left there. You gathered 2.84 ore; 375.47 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Marl",
+   "day": 131,
+   "model": "inkling2mini",
+   "held": 1.95,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.11,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.79 ore; 378.31 is left there. You gathered 2.84 ore; 375.47 is left there.",
+    "give: You gave program 17 3.00 coal."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Mavi",
+   "day": 142,
+   "model": "inkling2mini",
+   "held": 2.89,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.06,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "gather: You gathered 2.47 ore; 52.57 is left there. You gathered 2.52 ore; 50.05 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Mavi",
+   "day": 142,
+   "model": "inkling2mini",
+   "held": 2.89,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 2.32,
+   "enough": true,
+   "came": [
+    "say: 1 heard you.",
+    "gather: You gathered 2.47 ore; 52.57 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 2,
+   "name": "Mavi",
+   "day": 143,
+   "model": "inkling2mini",
+   "held": 1.54,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.74,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.45 ore; 30.52 is left there. You gathered 2.49 ore; 28.03 is left there. You gathered 2.42 ore; 25.61 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 2,
+   "name": "Mavi",
+   "day": 143,
+   "model": "inkling2mini",
+   "held": 1.54,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.75,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.45 ore; 30.52 is left there. You gathered 2.49 ore; 28.03 is left there. You gathered 2.42 ore; 25.61 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.49,
+   "enough": false,
+   "came": [
+    "move: Not done: 6 tiles a day are the most.",
+    "say: 7 heard you."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Dorn",
+   "day": 49,
+   "model": "gptoss120b",
+   "held": 0.9,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.37,
+   "enough": false,
+   "came": [
+    "gather: You gathered 1.91 copper; 419.89 is left there.",
+    "remember: Your memory is now 64 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.46,
+   "enough": false,
+   "came": [
+    "say: 1 heard you.",
+    "give: You gave program 53 9.00 coal.",
+    "gather: You gathered 2.33 coal; 477.67 is left there.",
+    "write: It is written: writing 44, of salt, which you hold.",
+    "remember: Your memory is now 903 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Sorn",
+   "day": 59,
+   "model": "qwen4",
+   "held": 1.57,
+   "need": 0.7,
+   "read": true,
+   "took": 2.5,
+   "dug": 0.0,
+   "left": 3.15,
+   "enough": true,
+   "came": [
+    "take: You took 2.00 energy from program 51.",
+    "take: You took 0.50 energy from program 55.",
+    "gather: You gathered 2.33 coal; 477.67 is left there.",
+    "say: 1 heard you.",
+    "remember: Your memory is now 811 characters."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.05,
+   "enough": true,
+   "came": [
+    "take: Not done: the units must be more than 0.",
+    "take: Not done: the units must be more than 0.",
+    "gather: You gathered 2.36 coal; 477.07 is left there. You gathered 2.41 coal; 474.66 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Sorn",
+   "day": 60,
+   "model": "qwen4",
+   "held": 1.63,
+   "need": 0.7,
+   "read": true,
+   "took": 3.0,
+   "dug": 0.0,
+   "left": 3.83,
+   "enough": true,
+   "came": [
+    "take: Not done: program 7 is more than 2 tiles away.",
+    "take: You took 3.00 energy from program 51.",
+    "gather: You gathered 2.36 coal; 477.07 is left there. You gathered 2.41 coal; 474.66 is left there. You gathered 2.46 coal; 472.20 is left there."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 1.0,
+   "dug": 0.0,
+   "left": 0.91,
+   "enough": true,
+   "came": [
+    "take: You took 1.00 energy from program 33.",
+    "say: 1 heard you.",
+    "gather: Not done: there is nothing to gather where you stand.",
+    "remember: Your memory is now 760 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Sorn",
+   "day": 61,
+   "model": "qwen4",
+   "held": 0.44,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.31,
+   "enough": false,
+   "came": [
+    "take: Not done: there is only 1.46 energy to give.",
+    "gather: Not done: there is nothing to gather where you stand."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.61,
+   "enough": true,
+   "came": [
+    "move: You are at 11,22.",
+    "give: You gave Marl 0.41 stone.",
+    "gather: You gathered 1.87 stone; 187.52 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Flax",
+   "day": 71,
+   "model": "gptoss120b",
+   "held": 2.16,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 1.56,
+   "enough": true,
+   "came": [
+    "move: You are at 10,24.",
+    "gather: You gathered 1.87 stone; 238.13 is left there.",
+    "give: You gave Marl 5.00 ore."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.86,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.10 ore; 301.49 is left there.",
+    "remember: Your memory is now 91 characters."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Flax",
+   "day": 72,
+   "model": "gptoss120b",
+   "held": 1.21,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.89,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.10 ore; 301.49 is left there."
+   ]
+  },
+  {
+   "arm": "with",
+   "round": 3,
+   "name": "Inge",
+   "day": 94,
+   "model": "inkling2mini",
+   "held": 5.2,
+   "need": 0.7,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 4.13,
+   "enough": true,
+   "came": [
+    "gather: You gathered 2.33 stone; 204.39 is left there. You gathered 2.38 stone; 202.01 is left there.",
+    "move: You are at 11,23."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Drue",
+   "day": 107,
+   "model": "gemma4",
+   "held": 0.18,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.0,
+   "enough": false,
+   "came": [
+    "move: Not done: moving takes 1.40 energy and there is 0.00.",
+    "pick up: Not done: nothing lies here.",
+    "give: Not done: the units must be more than 0."
+   ]
+  },
+  {
+   "arm": "without",
+   "round": 3,
+   "name": "Fenn",
+   "day": 108,
+   "model": "gptoss120b",
+   "held": 0.58,
+   "need": 0.6,
+   "read": true,
+   "took": 0.0,
+   "dug": 0.0,
+   "left": 0.16,
+   "enough": false,
+   "came": [
+    "move: You are at 0,15.",
+    "gather: Not done: it takes a piece of work and 0.20 energy.",
+    "give: You gave program 29 2.00 stone."
+   ]
+  }
+ ]
+}
