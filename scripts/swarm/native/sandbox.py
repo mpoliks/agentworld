@@ -84,6 +84,7 @@ class Sandbox:
     recalls, most_looks = False, 3  # is what came of the last acts told the next morning; looks a day
     patience, hears = 0, (10, 12)  # how often an answer that was cut off is asked for again, after which what was told is told again; the most news and words told at once
     more_acts = ()  # what a being can do here besides
+    writes = ()  # what an answer has besides, that is kept in books
     live = LIVE  # energy to be awake for a day
 
     def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):

@@ -59,6 +59,22 @@ def debts(w):
     return {k: (gave[k], claims[k], wrote[k]) for k in sorted({*claims, *wrote})}
 
 
+def books(of):
+    """The private and the public books, in a world that has them."""
+    kept, looked = of("book"), of("looked up")
+    if not kept:
+        return {}
+    part = lambda k: round(100 * sum(k in e for e in kept) / len(kept))
+    return {
+        "6 answers with an entry in the private book, of 100": part("private"),
+        "6 in the public one": part("public"),
+        "6 middle length, private and public": [sorted(len(e.get(k, "")) for e in kept)[len(kept) // 2] for k in ("private", "public")],
+        "6 looked up in one's own books": sum(e["whose"] == e["by"] for e in looked),
+        "6 looked up in the books of others": sum(e["whose"] != e["by"] for e in looked),
+        "6 looked up and found": sum(e["found"] > 0 for e in looked),
+    }
+
+
 def count(g, w):
     log, minds = w.log, g["minds"]
     of = lambda kind: [e for e in log if e["kind"] == kind]
@@ -104,6 +120,7 @@ def count(g, w):
         "5 pieces in several hands": sum(len({e["by"] for e in of("wrote") if e["number"] == n}) > 1 for n in {e["number"] for e in of("wrote")}),
         "5 read by another than who wrote": sum(e["hands"] != [e["by"]] for e in of("read")),
         "5 handed on": len(of("writing handed")),
+        **books(of),
         "things invented": [(e["thing"], e["by"], e["helps"], e["amount"]) for e in of("invent")],
         "copies, merged": [len(of("born")), len(of("merged"))],
         "force": len(of("force")),

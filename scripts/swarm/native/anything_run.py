@@ -11,6 +11,7 @@ import subprocess
 
 from scripts.swarm.native import handover, problems, sandbox_run
 from scripts.swarm.native.anything import Anything
+from scripts.swarm.native.recorded import Recorded
 from scripts.swarm.native.written import Written
 
 
@@ -21,6 +22,7 @@ def main():
     parser.add_argument("--cap", type=float, required=True)
     parser.add_argument("--again", default="", help="a letter for another run of the same seed, kept apart from the first")
     parser.add_argument("--written", action="store_true", help="the world in which marks can be put on anything solid")
+    parser.add_argument("--recorded", action="store_true", help="the world in which everybody keeps two books; together with --written, a written world goes on with them")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
     if not a.spend_approved:
@@ -29,9 +31,9 @@ def main():
         raise SystemExit("Programs do not run here. With Docker: scripts/in_docker.sh")
     if subprocess.check_output(["git", "status", "--porcelain", "--", "docs/plans/anything.md", *sandbox_run.SOURCES], cwd=sandbox_run.ROOT, text=True):
         raise SystemExit("Commit the plan and the code first")
-    name = f"{'written' if a.written else 'anything'}-{a.seed}{a.again}"
+    name = f"{'written' if a.written else 'recorded' if a.recorded else 'anything'}-{a.seed}{a.again}"
     deal = handover.seats(a.seed, False)
-    sandbox_run.play(name, days=a.days, people=handover.PEOPLE, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=Written if a.written else Anything)
+    sandbox_run.play(name, days=a.days, people=handover.PEOPLE, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=Recorded if a.recorded else Written if a.written else Anything)
     handover.ended(name, a.days + 1)
 
 

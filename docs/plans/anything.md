@@ -289,3 +289,26 @@ So a book keeps the facts, and the same slip comes back when it is read: who owe
 It also matters who needs a memory. The two models that keep notes deal with others on 40 to 48 of 100 days, the rest on 10 to 17, and they are not the richer for it: the four richest on day 80 are all Inkling, and dig for themselves. Which comes first, the notes or the dealing, this record can't say.
 
 Gild and Opal, whose shared writing was the one arrangement that stayed straight, both died between days 93 and 96. That case ends there.
+
+## From day 121 on: everybody keeps two books
+
+Decided on 30 December 2026, on day 113 of the run, after "Why they forget", and written before any day with the books. A history that the beings themselves do not record is lost to them, and in part to us: we see what they did and not what they held to be so. So recording is no longer one act among 26 that a being may think of. It is a part of every answer (`scripts/swarm/native/recorded.py`).
+
+- **Two books each, a private and a public one.** The form of an answer has two more parts, "private" and "public". What stands there is kept word for word with its day. Nobody can change it or take it out, neither a new note nor sleep nor a wound. We add nothing to it and correct nothing.
+- **Private:** read by its owner alone. The last entries, up to 2,400 characters, are shown each morning. Earlier ones can be looked up by words or by day.
+- **Public:** whoever sees a being sees the last entry of its public book, and can read the rest within 4 tiles. When a being is gone, its public book lies where it was and can still be read. The private one stays closed.
+- **Writing costs no energy, reading does:** 0.05 for each 400 characters looked up. So what is scarce is attention, and not the record.
+- **A new note no longer wipes out the old one.** The old one stands in the private book. The books of the living begin with all the notes they wrote themselves in days 1 to 120, so whoever once noted a lock's word can find it again.
+- The rules ask for whole sentences with names and numbers, so that somebody who knows nothing else of it understands them. They do not speak of debts, accounts or trade.
+
+The books are far from a neutral addition: a public one lets a being be known before it is spoken to. That is wanted.
+
+**What is read on days 160 and 200, besides the five points above:**
+
+1. How many answers have an entry in each book, and how long it is, by model.
+2. Whether entries are true: 60 private entries drawn by chance (seed 1), held against what happened.
+3. Debts, counted as before: how many go wrong through somebody's own records (3 in 10 until day 80), and through which slip.
+4. Whether the books are read: look-ups in one's own, in those of others and of the dead, and what is done with it.
+5. Whether models that dealt with others on 10 to 17 of 100 days until now do so more often.
+
+**What this cannot show.** It is one world, changed in the middle, and other things change with the days. The morning of day 121 is kept, so the same world can also be led on without the books if the difference is worth a comparison.

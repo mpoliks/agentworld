@@ -31,7 +31,7 @@ SAY = thing(think=T, acts=many(thing(do={"type": "string", "enum": list(DOES)}, 
 
 def say(w):
     """The form of an answer: the acts there are in this world."""
-    return thing(think=T, acts=many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T)), more={"type": "boolean"}) if w.more_acts else SAY
+    return thing(think=T, acts=many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T)), **dict.fromkeys(w.writes, T), more={"type": "boolean"}) if w.more_acts else SAY
 
 
 JUDGE = thing(helps={"type": "string", "enum": ["nothing", *KINDS]}, good=I, why=T)
@@ -151,8 +151,11 @@ def one_day(w, minds, pool, whole=False):
                 x, acts, more = {}, [], False
             tokens = reply.get("tokens") or 0
             w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
+            tokens = max(0, tokens - sum(len(str(x.get(k) or "")) for k in w.writes) // 4)  # what goes into the books is no thinking
             w.spend(p, min(p.has[E], round(THINK / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
             came = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)]
+            if w.writes and x and not p.gone:
+                came += w.write_down(p, x)
             if w.patience and not x:  # it never took in what it was told
                 p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if look > 1 else ''}."], told[n][1]
             if not more or look >= w.looks(p) or p.gone:
@@ -184,6 +187,8 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
         def morning():
             last = hr.last_morning(folder)
             w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
+            if hasattr(world, "take_over") and type(w) is not world:  # a world that began without what this kind has
+                w = world.take_over(w)
             w.judge, w.mind = minds.judge, minds.mind
             if hasattr(world, "engineer"):
                 w.engineer = minds.engineer
