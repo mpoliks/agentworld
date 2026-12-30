@@ -1,13 +1,23 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 15:32 UTC**
+**Last checked 30 December 2026 · 16:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Shared Ground](seat/GROUND.md) | Map 1501 passed its three-day review. The same history continued from morning 4 toward day 100. No comparison arm running here. |
+| [Shared Ground](seat/GROUND.md) | Map 1501 through day 9. All 50 alive, 47 awake. First deep production and payouts from jointly built machine 7. No comparison arm running here. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 30 December 2026 · 16:29 UTC
+
+### Map 1501 · Five builders, eleven recipients
+
+Arlo began machine 7 at (17,18) on day 3. Fara contributed directly on day 4, Hode on day 6, Zane on day 8 and Urda on day 9. On day 9 it first extracted deep energy (2.07 units) and sent 0.11 each to all five builders and six others (1.21 total). Zane also deposited 5 energy, for a direct net flow of −4.89 to Zane. The payments alone cannot establish profitability or who owned the output.
+
+Urda contributed 8.50 copper here. The earlier share recorded for Hask concerned a different site at (22,25). Hask received no day-9 payout from machine 7. No builder has died, so the [continuity test](seat/GROUND.md) remains open.
+
+Elsewhere, on day 6 Anso took 0.50 stone from Kova by force. Kova was asleep on morning 7 and awake again on morning 8. The sequence alone cannot establish causation.
 
 ## 30 December 2026 · 15:32 UTC
 
