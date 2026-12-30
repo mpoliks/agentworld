@@ -91,6 +91,7 @@ class Machine(Works):
 
 class Anything(Industry):
     works, head, most_looks, plain = Machine, 2, 5, 4
+    catches = CATCH  # what a piece of work brings at most from wind and from sun
     engineer = None  # (text, shares) -> ({job: 0 to 1}, why). Without one, as in scripts and tests, a machine does well what its first word names.
 
     def __init__(self, seed, people=50, raw=0.6, flow=4, first=True, **more):
@@ -299,14 +300,14 @@ class Anything(Industry):
         self.work(p)
         if not free:
             self.spend(p, GATHER, "gathering")
-        n = round(CATCH[what] * part * (self.wind(p.at) * self.weather() if what == "wind" else self.season()) * min(1, most / want))
+        n = round(self.catches[what] * part * (self.wind(p.at) * self.weather() if what == "wind" else self.season()) * min(1, most / want))
         self.bring(p, E, n)
         self.note("gather", by=p.name, what=E, got=n, lost=0, at=tuple(p.at), source=what)
         return f"You gathered {coin(n)} energy from the {what}."
 
     def do_gather(self, p, x):
         what = str(x.get("what") or "").strip().lower()
-        once = lambda: self.catch(p, what) if what in CATCH else self.dig(p)
+        once = lambda: self.catch(p, what) if what in self.catches else self.dig(p)
         said = [once()]
         try:
             times = min(WORKS, round(float(x.get("units") or 1))) if p.kind == "being" else 1
@@ -328,7 +329,7 @@ class Anything(Industry):
         for job in sorted((k for k in BY_ITSELF if z.power(k)), key=lambda k: -z.power(k)):
             try:
                 while z.works > 0:
-                    if job in CATCH:
+                    if job in self.catches:
                         self.catch(z, job, free=True)
                     elif job == "deep" and not self.sites.get(tuple(z.at), {}).get("deep") or job == "dig" and self.sites.get(tuple(z.at), {"left": 0})["left"] < 30:
                         break
@@ -486,7 +487,7 @@ MACHINES
 {jobs}
 - It can do one piece of work a night for each {coin(BODY)} of matter in it, up to {BIG}. In practised hands a piece of your work puts in {coin(FIT)}, in unused ones {coin(FIT * self.raw)}.
 - By itself a machine does what it is best at, every night, where it stands: it gathers from wind, sun, the ground or the deep into its own store, or turns ore, sand and coal in its store into iron, glass or, if there is only coal, energy. What helps those who are near helps them without being asked.
-- For one piece of work, a machine that could not be better gets {coin(CATCH["wind"])} energy from the strongest wind on a usual day, {coin(CATCH["sun"])} from the sun, up to {coin(FULL * DEEP)} from deep down, {coin(FEED * HEAT // 100)} from {coin(FEED)} coal, or {coin(FULL * DIG)} of matter at a full place. One that is half as good gets half. A place has wind for {HOLDS["wind"][0]} pieces of work a night, together with the tiles next to it, and sun for {HOLDS["sun"][0]}.
+- For one piece of work, a machine that could not be better gets {coin(self.catches["wind"])} energy from the strongest wind on a usual day, {coin(self.catches["sun"])} from the sun, up to {coin(FULL * DEEP)} from deep down, {coin(FEED * HEAT // 100)} from {coin(FEED)} coal, or {coin(FULL * DIG)} of matter at a full place. One that is half as good gets half. A place has wind for {HOLDS["wind"][0]} pieces of work a night, together with the tiles next to it, and sun for {HOLDS["sun"][0]}.
 - What comes from deep down leaks away, all but a third, unless there is salt in the machine's store; each piece of work uses up {coin(self.salt)} of it.
 - Every machine rusts by {100 * RUST:g}% a day, and loses {coin(RUB)} with every piece of work, so it has to be kept up.
 - A machine belongs to nobody. It is called "program" and a number. Whoever is within {REACH} tiles can give to its store and take from it, build on it or take it apart; or pick it up, carry it off, hand it on or set it down (it does not work while it is carried).

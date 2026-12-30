@@ -85,6 +85,7 @@ class Sandbox:
     patience, hears = 0, (10, 12)  # how often an answer that was cut off is asked for again, after which what was told is told again; the most news and words told at once
     more_acts = ()  # what a being can do here besides
     writes = ()  # what an answer has besides, that is kept in books
+    looks_back = False  # books come before the acts in an answer, and are about what is over
     live = LIVE  # energy to be awake for a day
 
     def __init__(self, seed, people=12, size=None, energy=2500, judge=None, mind=None, dearer=0.009, regrow=1.0):
@@ -705,6 +706,10 @@ class Sandbox:
         for t, n in list(z.has.items()):
             self.pass_on(z, g, t, n)
 
+    def springs(self, at, n):
+        """What of n that would grow back at a place really comes."""
+        return n
+
     def season(self):
         return 1 + 0.45 * math.sin(2 * math.pi * self.day / 30)
 
@@ -728,7 +733,7 @@ class Sandbox:
                 tool = self.help(lies, "grow")
                 self.wear(lies, tool[1])
             grow = (100 + tool[0]) / 100 * s["flow"] * self.regrow * (fade * self.season() if s["what"] == E else 1) * (0.1 if bad else 1)
-            s["left"] = min(max(s["left"], round(s["most"])), s["left"] + round(grow))
+            s["left"] = min(max(s["left"], round(s["most"])), s["left"] + self.springs(at, round(grow)))
         for z in [*self.people.values(), *self.programs.values()]:
             z.guard -= z.guard // 10
         self.day += 1

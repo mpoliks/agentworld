@@ -21,7 +21,13 @@ One change in the physics, and nobody is told what it is for.
 3. **A machine reaches as deep as its body allows.** When the level falls below its reach it brings up nothing, however much is left. So below a certain size a well is worth nothing, and what one being can carry together is soon too little.
 4. **A better machine loses less on the way up.** Two wells of the same reach can take the same from the ground and give very different amounts. Otherwise rivalry would only move energy about and burn some of it.
 
-Wind, sun, coal, hunger, writing and talk stay as they are. The rules say these four things as facts about the ground, and say nothing of competing, owning, lending or sharing.
+Hunger, writing, talk, matter and force stay as they are. The rules say these things as facts about the ground, and say nothing of competing, owning, lending or sharing.
+
+**Three things had to change besides,** which we found while building it, on maps 801 to 812 that are not used for the check:
+
+- **Sun and wind were a way round everything.** As the world was, the sun alone could have given 13,720 energy a day, and 50 beings need about 110. About 24 units of matter in a machine for the sun fed one being for good, so whoever thought it through needed nobody. Now a piece of work brings at most 1.00 from the sun and 2.00 from the wind, where it was 5.00 and 7.00. Both are a poor living that nobody can take away.
+- **Digging only moved energy about.** At first a store filled up by the same amount every day, and what the wells brought the springs lost. Now a store fills the faster the more is missing in it, as groundwater does. So digging can bring more for all, up to a point.
+- **A well took so much salt** that bringing it used up what the well gave. A piece of lifting now takes 0.30 salt, where it was 1.00.
 
 **What could come of it, none of it promised:** wells that several build, advances to be there before others, parts in what a well brings, work for those whose spring is dry, limits that a region agrees on and breaks, and fights.
 
@@ -29,19 +35,22 @@ Wind, sun, coal, hunger, writing and talk stay as they are. The rules say these 
 
 ## The books, put right
 
-An entry used to be written in the same answer as the acts, before it was known whether they worked. In the new world it is asked for after the acts have come back.
+An entry used to be written in the same answer as the acts, before it was known whether they worked. In the new world the entry comes first in the answer, before the acts, and is about what is over: the page tells what came of the last acts, and what a being is about to do it can write down only the next time. This takes no extra calls.
 
 ## The free check, and its rules
 
-Scripted beings only, 50 on each of 16 maps that nobody has looked at, 100 days. All four must hold, or no model is asked to live there:
+Scripted beings only, 50 on each of 16 maps that nobody has looked at (901 to 916), 100 days. All five must hold, or no model is asked to live there. Rules 1 to 4 were published before anything was built. Rule 5 and the words in brackets were added while building, before any of the 16 maps was run.
 
-1. **Standing still costs.** Beings that only gather at the surface get at least a quarter less energy in days 61 to 100 when others dig than when nobody does.
-2. **Together beats alone at the same expense.** Crews of eight that sink one well get more energy per being in days 61 to 100 than eight who put the same matter into wells of their own, on at least 12 of 16 maps.
-3. **An advance can pay for both.** A crew that is short of matter and gets it on credit, and the being that gives it, are both better off after the debt is paid with a fifth on top, on at least 12 of 16 maps.
+1. **Standing still costs.** Beings that only gather at the surface get at least a quarter less energy in days 61 to 100 when others dig (24 of the 50) than when nobody does.
+2. **Together beats alone at the same expense.** Crews of eight that sink one well get more energy per being in days 61 to 100 than eight who put the same work into wells of their own, on at least 12 of 16 maps. [Both kinds live on the same map. The same expense is the same number of pieces of work a day.]
+3. **An advance can pay for both.** A crew that is short of matter and gets it on credit, and the being that gives it, are both better off after the debt is paid with a fifth on top, on at least 12 of 16 maps. [The lender has 60 units saved. It is compared with the better of two other uses: a well of its own, or a machine for the sun. Matter is priced by the work it takes: unused hands dig 0.6 of it while they gather 1 of energy. One crew of five gets the advance. When all five do, on the practice maps nobody gains, because all of them only race one another.]
 4. **It is not the end of everybody.** When all dig as fast as they can, at least half are awake on day 100 on average, and at least a quarter on the worst map.
+5. **The sun is no way round it.** Crews of eight with one well get more energy per being in days 61 to 100 than eight with a machine for the sun each, on at least 12 of 16 maps.
+
+The scripts know the ground within 8 tiles of where they begin, and every machine is good by 0.7. They are `scripts/swarm/native/shared_check.py`.
 
 **What the check cannot show:** that an organisation is needed. For that, a crew has to be held against the best that swaps, rent, gifts and plain debt can do. Roberto's note sets out how.
 
 ## The runs
 
-If the check passes: worlds of 100 days with 50 beings each, all played by models, on the maps 1501 to 1503. The same three maps without the change are the comparison. One world is one observation, so three can show what is possible and not how often it happens. The main measure is chosen before the first answer.
+If the check passes: worlds of 100 days with 50 beings each, all played by models, on the maps 1501 to 1503. The same three maps without the change are the comparison: there every deep place has a store of its own and the springs flow whatever anybody lifts, and all else is the same, poor sun and wind and the new books included (`Apart` in `shared.py`). One world is one observation, so three can show what is possible and not how often it happens. The main measure is chosen before the first answer.

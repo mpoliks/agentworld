@@ -31,7 +31,11 @@ SAY = thing(think=T, acts=many(thing(do={"type": "string", "enum": list(DOES)}, 
 
 def say(w):
     """The form of an answer: the acts there are in this world."""
-    return thing(think=T, acts=many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T)), **dict.fromkeys(w.writes, T), more={"type": "boolean"}) if w.more_acts else SAY
+    books = dict.fromkeys(w.writes, T)
+    acts = many(thing(do={"type": "string", "enum": [*DOES, *w.more_acts]}, to=T, what=T, units=N, text=T))
+    if not w.more_acts:
+        return SAY
+    return thing(think=T, **books, acts=acts, more={"type": "boolean"}) if w.looks_back else thing(think=T, acts=acts, **books, more={"type": "boolean"})
 
 
 JUDGE = thing(helps={"type": "string", "enum": ["nothing", *KINDS]}, good=I, why=T)
