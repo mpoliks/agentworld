@@ -1,14 +1,30 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 20:22 UTC**
+**Last checked 31 December 2026 · 20:37 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 reached day 97 and is running. Maps 1601 and 1603 paused after days 85 and 92. All three histories remain incomplete. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 completed 100 days. Zero wells met the continuity criterion. Maps 1601 and 1603 paused after days 85 and 92 and remain unscored. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 20:37 UTC
+
+### Free words · Map 1602 completed 100 days
+
+The morning 101 checkpoint and history passed validation. All 44,487 model decisions were readable. **Zero wells met the [registered continuity criterion](seat/GROUND.md).** Neither of the two cases with enough follow-up had two surviving original builders at the close of its window.
+
+| What the records establish | Wells |
+| --- | ---: |
+| Produced deep energy and had multiple builders | 12 |
+| Subsequently lost a builder | 5 |
+| Lost a builder too late for ten days of follow-up | 3 |
+| Had a full ten-day window | 2 |
+| Had at least two surviving members of the original group at window close | 0 |
+
+Well 13 lost a second builder the next morning. Well 61 had only two builders before the loss. Neither case could show whether two survivors would share the proceeds. Three late cases remain unclassified. This is one completed history at revision 756ee34. The three-world comparison remains inconclusive.
 
 ## 31 December 2026 · 20:22 UTC
 
