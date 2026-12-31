@@ -216,6 +216,10 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                 try:
                     getattr(w, "one_day", one_day)(w, minds, pool, whole=bool(whole))
                     again = 0
+                except hosted.OverBudget:
+                    game = {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
+                    cost_ledger.write_for_run(folder, game, cap_usd=cap, world_class=world.__name__, stop_reason="cap_reached")
+                    raise
                 except RuntimeError as e:
                     if again >= whole or "no reply after" not in str(e):
                         raise

@@ -220,6 +220,7 @@ def write_for_run(
     *,
     cap_usd: float | None = None,
     world_class: str | None = None,
+    stop_reason: str | None = None,
     out_path: Path | None = None,
 ) -> Path:
     """Compute and write cost_ledger.json inside a run folder (or to out_path)."""
@@ -229,6 +230,7 @@ def write_for_run(
         ledger_path=ledger_path if ledger_path.exists() else None,
         cap_usd=cap_usd,
         world_class=world_class,
+        stop_reason=stop_reason,
     )
     target = out_path or (folder / "cost_ledger.json")
     write_json(target, data)
