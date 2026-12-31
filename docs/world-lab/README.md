@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 15:23 UTC**
+**Last checked 31 December 2026 · 16:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. Well 13 restarted outside the ten-day window. Two people who had never built it withdrew energy. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. At day 50, well 13 had produced for seven consecutive nights after its surviving original builder returned. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 16:23 UTC
+
+### Free words · Who drew energy after the second restart?
+
+On day 44 in 1602, the last surviving original builder supplied well 13 with 1 energy and 1.45 salt. The well retained **19.36 energy over seven consecutive nights** through day 50. The builder withdrew 1 energy. Two people who had never built the well withdrew 9 and 0.80 respectively.
+
+The original builder put in as much energy as they withdrew during those seven days. The records establish who used the well, but leave open the terms of access and any indirect compensation. Both restarts came after the [frozen observation window](seat/GROUND.md) closed on day 34.
+
+**First 50 days of model decisions.** All 77,303 recorded decisions were readable. Each row represents one continuing history with 200 founding agents. Energy totals exclude inherited machines and account for leakage.
+
+| Map | New wells that produced | Active on at least one of days 46–50 | Energy retained, days 46–50 | Energy retained, days 1–50 |
+| --- | ---: | ---: | ---: | ---: |
+| 1601 | 9 | 4 | 117.13 | 531.99 |
+| 1602 | 8 | 4 | 122.28 | 492.81 |
+| 1603 | 7 | 5 | 176.54 | 680.55 |
+
+The world with the fewest productive wells retained the most deep energy. These totals alone cannot tell us whether the difference came from local resources, machine design or coordination.
 
 ## 31 December 2026 · 15:23 UTC
 
