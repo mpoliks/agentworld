@@ -103,7 +103,7 @@ Map 1600, 50 beings, `--ground shared --live --words free`, played on 31 Decembe
 
 DeepSeek's long thoughts were read to see what it is at. It plans, and turns back; it does not go round in circles. But it also guesses at our rules, and one guess was wrong nearly every time:
 
-- **Way.** A slanting step is one tile here, and nobody was told. Of 38 slanting ways that beings of map 1600 put a number to in what they wrote and said, 31 were counted without slanting steps, so as too long, and 3 were right. In DeepSeek's thoughts it was 167 of 213. In map 1502 it was 22 of 35. One who takes 5 tiles for 8 takes a delivery of one day for one of two. All worlds before this one have the fault, and part of what looked like dear carriage there may be a miscount.
+- **Way.** A slanting step is one tile here, and nobody was told. Of 38 slanting ways that beings of map 1600 put a number to, in their books, their words and their notes on an answer, 31 were counted without slanting steps, so as too long, and 3 were right. In DeepSeek's thoughts it was 167 of 213. In map 1502 it was 22 of 35. One who counts a way of 5 tiles as 8 takes a delivery of one day for one of two. All worlds before this one have the fault, and part of what looked like dear carriage there may be a miscount.
 - **Prices of acts.** Gathering, building, making and going take energy, and no rule said how much.
 - **The price of thinking** was called "more the longer you think", without a number, and nobody was told what an answer had taken. And one who was cut off paid only for the short answer after it.
 
