@@ -244,9 +244,23 @@ export class UnifiedPlanetEngine {
 
   _buildPlanetSphere() {
     const loader = new THREE.TextureLoader();
-    const detailNormal = makeGroundDetailNormal();
+    const loadTile = (url, srgb = true, rx = 88, ry = 44) => {
+      const t = loader.load(url);
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(rx, ry);
+      t.anisotropy = 8;
+      return t;
+    };
 
-    // 1. Displaced 3D Terrain Planet Sphere (160x96 segments = crisp 3D mesas, craters & coastlines!)
+    const desertTex = loadTile('/world_lab/assets/planet/ground_desert.jpg', true, 1, 1);
+    const basaltTex = loadTile('/world_lab/assets/planet/ground_basalt.jpg', true, 1, 1);
+    const basinTex = loadTile('/world_lab/assets/planet/ground_basin.jpg', true, 1, 1);
+    const desertNorm = loadTile('/world_lab/assets/planet/ground_desert_n.jpg', false, 96, 48);
+    const waterNorm = makeGroundDetailNormal();
+
+    // 1. Displaced 3D Terrain Planet Sphere with GPU Tri-Biome Ground Detail Splatting!
     const landGeo = new THREE.SphereGeometry(PLANET_R, 160, 96);
     const albedoTex = loader.load('/world_lab/assets/planet/albedo.jpg', (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -255,13 +269,79 @@ export class UnifiedPlanetEngine {
       tex.anisotropy = 8;
       this._displacePlanetFromImage(landGeo, tex.image);
     });
+
+    this._groundUniforms = {
+      uDetailDesert: { value: desertTex },
+      uDetailBasalt: { value: basaltTex },
+      uDetailBasin: { value: basinTex },
+      uDetailStrength: { value: 0.2 },
+    };
+
     const landMat = new THREE.MeshStandardMaterial({
       map: albedoTex,
-      normalMap: detailNormal,
-      normalScale: new THREE.Vector2(0.75, 0.75),
-      roughness: 0.86,
-      metalness: 0.08,
+      normalMap: desertNorm,
+      normalScale: new THREE.Vector2(0.85, 0.85),
+      roughness: 0.88,
+      metalness: 0.06,
     });
+
+    // Inject AAA dual-octave anti-tiling tri-biome ground splatting directly into Three.js PBR shader!
+    landMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uDetailDesert = this._groundUniforms.uDetailDesert;
+      shader.uniforms.uDetailBasalt = this._groundUniforms.uDetailBasalt;
+      shader.uniforms.uDetailBasin = this._groundUniforms.uDetailBasin;
+      shader.uniforms.uDetailStrength = this._groundUniforms.uDetailStrength;
+
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <map_pars_fragment>',
+        `#include <map_pars_fragment>
+        uniform sampler2D uDetailDesert;
+        uniform sampler2D uDetailBasalt;
+        uniform sampler2D uDetailBasin;
+        uniform float uDetailStrength;`,
+      );
+
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#ifdef USE_MAP
+          vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+          vec3 macro = sampledDiffuseColor.rgb;
+          float lum = dot(macro, vec3(0.299, 0.587, 0.114));
+          float isWater = clamp((macro.b - macro.r - 0.03) * 8.0, 0.0, 1.0) * clamp((0.64 - lum) * 3.5, 0.0, 1.0);
+          float landMask = 1.0 - isWater;
+
+          // Biome splat weights derived directly from satellite geography
+          float wBasalt = smoothstep(0.38, 0.14, lum) * landMask;
+          float wBasin = smoothstep(-0.02, 0.07, macro.g - macro.r * 0.86) * landMask;
+          float wDesert = max(0.08, 1.0 - wBasalt - wBasin) * landMask;
+          float wSum = max(0.001, wDesert + wBasalt + wBasin);
+          wDesert /= wSum; wBasalt /= wSum; wBasin /= wSum;
+
+          // Dual-octave rotated UV tiling eliminates repetition while keeping pebbles & sand ripples razor-sharp!
+          vec2 uvHi = vMapUv * vec2(96.0, 48.0);
+          mat2 rot2 = mat2(0.82, -0.57, 0.57, 0.82);
+          vec2 uvMed = (rot2 * vMapUv) * vec2(31.0, 15.5);
+
+          vec3 dDesert = mix(texture2D(uDetailDesert, uvHi).rgb, texture2D(uDetailDesert, uvMed).rgb, 0.32);
+          vec3 dBasalt = mix(texture2D(uDetailBasalt, uvHi).rgb, texture2D(uDetailBasalt, uvMed).rgb, 0.32);
+          vec3 dBasin  = mix(texture2D(uDetailBasin,  uvHi).rgb, texture2D(uDetailBasin,  uvMed).rgb, 0.32);
+          vec3 detailCol = dDesert * wDesert + dBasalt * wBasalt + dBasin * wBasin;
+
+          // High-contrast luminance-preserving blend: replaces satellite blur with crisp tactile rock & sand
+          // while preserving exact macro continents, craters, and regional color variation!
+          vec3 macroTint = macro / max(vec3(0.08), vec3(lum));
+          vec3 tintedDetail = detailCol * mix(vec3(1.0), clamp(macroTint, 0.65, 1.38), 0.52) * clamp(0.65 + lum * 0.95, 0.55, 1.32);
+          // Subtle warm damp sand right along ocean shorelines
+          float shore = smoothstep(0.02, 0.25, isWater) * (1.0 - smoothstep(0.25, 0.65, isWater));
+          tintedDetail = mix(tintedDetail, tintedDetail * vec3(0.72, 0.78, 0.76), shore * 0.5);
+
+          sampledDiffuseColor.rgb = mix(macro, tintedDetail, uDetailStrength * landMask);
+          diffuseColor *= sampledDiffuseColor;
+        #endif`,
+      );
+    };
+
+    this.landMat = landMat;
     this.landMesh = new THREE.Mesh(landGeo, landMat);
     this.landMesh.receiveShadow = true;
     this.landMesh.castShadow = false;
@@ -270,14 +350,14 @@ export class UnifiedPlanetEngine {
     // 2. Reflective Sapphire Ocean Sphere sitting cleanly at sea level
     const waterGeo = new THREE.SphereGeometry(PLANET_R + 0.04, 96, 64);
     const waterMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b3a58,
-      emissive: 0x031828,
+      color: 0x0b3e5e,
+      emissive: 0x031a2c,
       metalness: 0.22,
       roughness: 0.14,
       transparent: true,
       opacity: 0.88,
-      normalMap: detailNormal,
-      normalScale: new THREE.Vector2(0.18, 0.18),
+      normalMap: waterNorm,
+      normalScale: new THREE.Vector2(0.26, 0.26),
     });
     this.waterMesh = new THREE.Mesh(waterGeo, waterMat);
     this.waterMesh.receiveShadow = true;
@@ -408,7 +488,68 @@ export class UnifiedPlanetEngine {
     }
     pos.needsUpdate = true;
     geo.computeVertexNormals();
+    this._scatterGroundRocks();
     this._syncKey = '';
+  }
+
+  _scatterGroundRocks() {
+    // Scatter 420 real 3D faceted desert boulders & basalt crags across land continents (1 GPU draw call!)
+    if (this.rockInstanced) {
+      this.planetGroup.remove(this.rockInstanced);
+      this.rockInstanced.geometry.dispose();
+    }
+    const rockGeo = new THREE.DodecahedronGeometry(0.45, 0);
+    const rockMat = new THREE.MeshStandardMaterial({
+      color: 0x7c6554,
+      roughness: 0.90,
+      metalness: 0.08,
+      flatShading: true,
+    });
+    const matrices = [];
+    const colors = [];
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+    let seed = 1701;
+    const rand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 900 && matrices.length < 420; i++) {
+      const u = rand();
+      const v = 0.12 + rand() * 0.76;
+      const h = this._sampleHeightUV(u, v);
+      if (h < 0.24) continue; // Only place boulders on dry continents & ridges!
+      const n = this._uvToNormal(u, v);
+      dummy.position.copy(n).multiplyScalar(PLANET_R + h + 0.06);
+      const q = new THREE.Quaternion().setFromUnitVectors(WORLD_UP, n);
+      q.multiply(new THREE.Quaternion().setFromAxisAngle(WORLD_UP, rand() * Math.PI * 2));
+      dummy.quaternion.copy(q);
+      const sx = 0.55 + rand() * 1.4;
+      const sy = 0.35 + rand() * 0.75;
+      const sz = 0.55 + rand() * 1.3;
+      dummy.scale.set(sx, sy, sz);
+      dummy.updateMatrix();
+      matrices.push(dummy.matrix.clone());
+      // Vary between ochre sandstone boulders & dark basalt crags
+      const dark = rand() < 0.4;
+      tmpCol.setRGB(
+        dark ? 0.38 + rand() * 0.12 : 0.56 + rand() * 0.14,
+        dark ? 0.35 + rand() * 0.10 : 0.43 + rand() * 0.10,
+        dark ? 0.33 + rand() * 0.10 : 0.33 + rand() * 0.08,
+      );
+      colors.push(tmpCol.clone());
+    }
+    const inst = new THREE.InstancedMesh(rockGeo, rockMat, matrices.length);
+    inst.castShadow = true;
+    inst.receiveShadow = true;
+    for (let i = 0; i < matrices.length; i++) {
+      inst.setMatrixAt(i, matrices[i]);
+      inst.setColorAt(i, colors[i]);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+    if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+    this.rockInstanced = inst;
+    this.planetGroup.add(inst);
   }
 
   _sampleHeightUV(u, v) {
@@ -887,6 +1028,17 @@ export class UnifiedPlanetEngine {
     this.sun.position.copy(focusPos).addScaledVector(this.sunDir, 110);
     this.sun.target.position.copy(focusPos);
     this.sun.target.updateMatrixWorld();
+
+    // Distance-adaptive ground detail splatting & micro-normal strength:
+    // High orbit = crisp satellite continents; Ground level = razor-sharp pebbles, ripples & rocky strata!
+    const detailT = Math.max(0, Math.min(1, (88 - this.camAlt) / (88 - 16)));
+    if (this._groundUniforms) {
+      this._groundUniforms.uDetailStrength.value = 0.14 + detailT * 0.80;
+    }
+    if (this.landMat) {
+      const ns = 0.38 + detailT * 1.25;
+      this.landMat.normalScale.set(ns, ns);
+    }
 
     // Animate 3D clouds (gently drifting + fading cleanly as you dive below the cloud deck!)
     if (this.cloudMesh && this.cloudMat) {
