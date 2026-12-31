@@ -139,6 +139,9 @@ from Factory V2 and Firms through `anything`, `shared_ground`, `real_time`,
 ([`docs/plans/bare_hands.md`](docs/plans/bare_hands.md)).
 
 ```bash
+# Launch the live Alpha Centauri-style visual console (watch + intervene + replay):
+.venv/bin/python -m scripts.swarm.native.console --port 8777
+
 # Score any committed history on the v2 institutional scorecard:
 .venv/bin/python -m scripts.swarm.native.institutions_v2 outputs/native/whole/free-live-shared-1600.json
 
