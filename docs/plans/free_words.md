@@ -66,3 +66,35 @@ By `anything_counts`, `whole_record` and the measure in Roberto's GROUND.md, as 
 - **Size and free words come together.** A difference from maps 1501 and 1502 can come from either.
 - Three worlds show what is possible and not how often it happens.
 - Reading still takes one of the 6 answers a day. News is free, attention is not.
+
+## The first days
+
+Map 1600, 50 beings, `--ground shared --live --words free`, played on 31 December 2026. It is a trial of the rules and none of the worlds to be compared. Record: `outputs/native/whole/free-live-shared-1600.json`. Beside it the first three days of the two worlds in which words had a price, on other maps:
+
+| Days 1 to 3 | 1500 | 1502 | **1600, free words** |
+|---|---|---|---|
+| Lines that others can read | 4, by 3 beings | 4, by 2 | **140, by 25** |
+| Reading them | 0 | 0 | **46** |
+| Looking things up in what others wrote | 5 | 3 | **20** |
+| Said aloud or to somebody | 265 | 249 | 319 |
+| Texts with a price, said and written | 41 | 47 | **113** |
+| Things handed from one to another | 37 | 34 | 28 |
+| Matter for energy, both ways done | 12 | 11 | **5** |
+
+- **They took to it at once.** The rules only say that anybody can begin a writing. On the first morning Pell began a page to coordinate, Wren one headed "Marketplace", Zinc one for "terms and records for the deep machine at 8,5", and Usk a list of places. The first page had 106 lines in 23 hands after three days.
+- **There is a loan with written terms.** Vint asked for stone for a deep machine and wrote the terms on Zinc's page: Jarl lends 12 stone and is owed 6 energy, paid out of what the machine brings up, in its first four nights at work, after salt and upkeep, and only if it brings up that much; no lasting share. Jarl refused to commit until the terms stood there, then accepted, and delivered on day 3. Vint wrote a receipt. Hode was offered 5 energy for 5 salt on the same terms and accepted. Zinc had offered sand for a price or for a twentieth of the machine's output, and Vint wanted no sand. By the morning of day 4 the machine was not built: 12 of 48 stone were there.
+- **There is not more trade yet, but less.** More is agreed and less is handed over than in the two older worlds. Three days on one other map do not show that this is due to the free words. It is what to watch: whether planning takes the place of doing.
+- **Two of the six models never wrote on a page** in these three days: gpt-oss and Gemma, 15 of the 50 beings.
+
+**Day 4,** played with what is mended below:
+
+- **The loan became a small company's books.** Five beings brought Vint matter that day. On the page stands what each has delivered and is owed: Jarl 8.92 energy, 6.00 for the first loan and 2.92 for more stone; Goss 2.77 for 5.54 stone. Cavo asked for 10 stone for his salt; Vint refused and took the other terms Cavo had named, 5 energy. As the store had sunk to 2.3 deep, Vint raised the size of the machine from 48 to 72 matter. It is still not built.
+- **Prices differ by place, and they reckon with it.** Zinc offers sand at 2.00 where it lies, Zeld pays 6.00 for it landed at 12,18, and both advertise the 4.00 between for whoever carries it. Others sell for delivery on day 5 at a named hour.
+- **A second pool** is being raised by Usk: 24 ore, 18 clay, 18 copper and 12 fibre from four beings, for a machine of 72 matter.
+- **What one learns, all learn.** Pram reckoned that a machine of 48 matter reaches only 2 deep and warned "all pump builders" on the page; the same day Kova, Usk and Vint planned for 72 as well. Orla built a pump of salt, which did nothing, and wrote that down as well.
+- **Still hardly any machine is at work that was not there at the start.** Deals are quick and carriage is slow: 6 tiles a day.
+
+**Mended after it:**
+
+- 14 attempts to write to "public" or "private" were refused. Now they go into one's book.
+- **DeepSeek, with so much more to read, thought until it was cut off** in 16 of 92 answers, against 4 of 84 in map 1502, and each time a minute was lost. The third day took 12 minutes, where it had been 4. More room did not help: it was cut off at 14,000 tokens too. It ignores a limit on its thinking. Now an answer may take 5,000 tokens, and one that is cut off is asked for again without thinking. On 8 real mornings all 8 such answers could be read, after 7 seconds. Day 4 took 5 minutes, where day 3 had taken 12, and all of its 161 answers could be read.
