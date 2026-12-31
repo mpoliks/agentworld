@@ -111,8 +111,8 @@ export class WorldLabHUD {
     }
 
     if (viewBtn) {
-      viewBtn.textContent = state.viewMode === 'sc2' ? '3D ORBIT' : 'SC2 3D GROUND';
-      viewBtn.classList.toggle('active', state.viewMode === 'sc2');
+      viewBtn.textContent = state.viewMode === 'ground' ? 'PULL TO ORBIT' : 'DIVE TO GROUND';
+      viewBtn.classList.toggle('active', state.viewMode === 'ground');
     }
     if (sfxBtn) {
       sfxBtn.textContent = state.sfxOn ? 'SFX: ON' : 'SFX: OFF';
@@ -788,7 +788,7 @@ export class WorldLabHUD {
     `;
   }
 
-  renderMinimap(globe, snap, nowSec, sc2 = null) {
+  renderMinimap(planet, snap, nowSec) {
     const ctx = this._minimapCtx;
     const canvas = this._minimapCanvas;
     if (!ctx || !canvas) return;
@@ -796,21 +796,17 @@ export class WorldLabHUD {
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Draw 2K satellite planetary albedo map cleanly into the spinning X-COM radar minimap
-    if (globe.minimapAlbedo && globe.minimapAlbedo.complete && globe.minimapAlbedo.naturalWidth > 0) {
-      ctx.drawImage(globe.minimapAlbedo, 0, 0, w, h);
-    } else if (globe._texCanvas) {
-      ctx.drawImage(globe._texCanvas, 0, 0, w, h);
+    if (planet.minimapAlbedo && planet.minimapAlbedo.complete && planet.minimapAlbedo.naturalWidth > 0) {
+      ctx.drawImage(planet.minimapAlbedo, 0, 0, w, h);
     } else {
       ctx.fillStyle = '#06151c';
       ctx.fillRect(0, 0, w, h);
     }
 
-    // Dark emerald radar tint
-    ctx.fillStyle = 'rgba(4, 24, 28, 0.38)';
+    ctx.fillStyle = 'rgba(4, 24, 28, 0.36)';
     ctx.fillRect(0, 0, w, h);
 
-    const gSize = Math.max(1, (sc2 ? sc2.worldSize : globe._worldSize.w) || 200);
+    const gSize = Math.max(1, planet.worldSize || 200);
     if (snap) {
       ctx.fillStyle = '#7ff2ff';
       for (const m of (snap.machines || [])) {
@@ -827,7 +823,6 @@ export class WorldLabHUD {
       }
     }
 
-    // Rotating X-COM radar sweep line
     const sweepX = ((nowSec * 0.25) % 1) * w;
     const sg = ctx.createLinearGradient(sweepX - 18, 0, sweepX, 0);
     sg.addColorStop(0, 'rgba(78, 245, 123, 0)');
@@ -835,24 +830,13 @@ export class WorldLabHUD {
     ctx.fillStyle = sg;
     ctx.fillRect(sweepX - 18, 0, 18, h);
 
-    // Current camera viewport trapezoid/box
-    let cx;
-    let cy;
-    let boxW = 24;
-    let boxH = 16;
-    if (sc2) {
-      const g = sc2.worldToGrid(sc2.focus.x, sc2.focus.z);
-      cx = ((g.x + 0.5) / gSize) * w;
-      cy = (0.11 + ((g.y + 0.5) / gSize) * 0.78) * h;
-      boxW = Math.max(8, Math.min(48, (sc2.camDist / 120) * 44));
-      boxH = boxW * 0.68;
-    } else {
-      let uCam = (-globe.rotLon / (Math.PI * 2) + 0.5) % 1;
-      if (uCam < 0) uCam += 1;
-      const vCam = Math.max(0.08, Math.min(0.92, 0.5 - globe.rotLat / Math.PI));
-      cx = uCam * w;
-      cy = vCam * h;
-    }
+    // Unified camera reticle scaling smoothly with altitude!
+    const uCam = (((planet.camLon / (Math.PI * 2)) % 1) + 1) % 1;
+    const vCam = Math.max(0.06, Math.min(0.94, 0.5 - planet.camLat / Math.PI));
+    const cx = uCam * w;
+    const cy = vCam * h;
+    const boxW = Math.max(8, Math.min(44, (planet.camAlt / 140) * 38));
+    const boxH = boxW * 0.68;
     ctx.strokeStyle = '#6eff9a';
     ctx.lineWidth = 1.3;
     ctx.strokeRect(cx - boxW * 0.5, cy - boxH * 0.5, boxW, boxH);

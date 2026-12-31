@@ -30,13 +30,11 @@
     font-family: var(--mono); font-size: 11px;
   }
 
-  /* Full-bleed Multi-Layer GPU WebGL Planet + SC2 3D Three.js + Tactical Overlay */
-  #wl-gl, #wl-sc2, #wl-canvas {
+  /* Full-bleed Unified Three.js 3D PBR Planet + Crisp HUD Overlay */
+  #wl-sc2, #wl-canvas {
     position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
   }
-  #wl-gl { z-index: 0; pointer-events: none; }
-  #wl-sc2 { z-index: 1; pointer-events: none; display: none; }
-  #wl-sc2.active { display: block; }
+  #wl-sc2 { z-index: 0; pointer-events: none; }
   #wl-canvas { z-index: 2; cursor: grab; background: transparent; }
   #wl-canvas:active { cursor: grabbing; }
 
@@ -383,7 +381,6 @@
 </style>
 </head>
 <body>
-  <canvas id="wl-gl"></canvas>
   <canvas id="wl-sc2"></canvas>
   <canvas id="wl-canvas"></canvas>
 
