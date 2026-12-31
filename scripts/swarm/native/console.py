@@ -33,7 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-from scripts.swarm.native import console_events, handover, institutions_v2
+from scripts.swarm.native import console_archive, console_events, handover, institutions_v2
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST
 from scripts.swarm.native.bare_hands import BareHands
@@ -718,6 +718,7 @@ class ConsoleEngine:
         self.awaiting_human: bool = False
         self._tailer: console_events.LiveRunTailer | None = None
         self._tail_path: str | None = None
+        self._archive: tuple[tuple[str, float], console_archive.Archive] | None = None
         self._stop = threading.Event()
         self.start_live(world_kind="bare_hands", seed=1701, people=50, size=200)
         self._thread = threading.Thread(target=self._loop, daemon=True)
@@ -977,6 +978,24 @@ class ConsoleEngine:
             game = self._live_game_dict_unlocked()
         return institutions_v2.score(game, audit_limit=audit_limit)
 
+    def archive(self, rec_id: str = "") -> console_archive.Archive:
+        """All the words of a recorded world, of the run being followed (``tail``), or of the demo (no id)."""
+        if not rec_id:
+            with self.lock:
+                return console_archive.Archive(self._live_game_dict_unlocked())
+        with self.lock:
+            tailed = self._tail_path
+        if rec_id == "tail" and not tailed:
+            raise KeyError("no run is being followed")
+        path = Path(tailed) if rec_id == "tail" else next((Path(r["path"]) for r in list_recordings() if r["id"] == rec_id), None)
+        if path is None:
+            raise KeyError(f"no recorded world called {rec_id!r}")
+        stamp = (str(path), path.stat().st_mtime)
+        with self.lock:
+            if self._archive is None or self._archive[0] != stamp:
+                self._archive = (stamp, console_archive.Archive(json.loads(path.read_text())))
+            return self._archive[1]
+
     def export_snapshot(self) -> dict:
         with self.lock:
             game = self._live_game_dict_unlocked()
@@ -1182,6 +1201,16 @@ def make_handler(engine: ConsoleEngine):
                 payload = build_recorded_payload(rp)
                 rec_cache[rec_id] = (mtime, payload)
                 self._send_json(payload)
+                return
+
+            if p.startswith("/api/archive/"):
+                asked = {k: v[0] for k, v in qs.items()}
+                try:
+                    self._send_json(console_archive.answer(engine.archive(asked.get("id", "")), p.removeprefix("/api/archive/"), asked))
+                except KeyError as e:
+                    self._send_json({"error": str(e.args[0])}, HTTPStatus.NOT_FOUND)
+                except ValueError as e:
+                    self._send_json({"error": str(e)}, HTTPStatus.BAD_REQUEST)
                 return
 
             if p == "/api/live/state":
