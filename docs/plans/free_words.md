@@ -121,3 +121,32 @@ Now the rules say how way is counted, what each act takes, how a place yields be
 **Map 1600 changes over on the morning of day 6.** Days 1 to 5 were played with the old wording (code of `e51f99c`), days 6 to 30 are played with the new one (`71d0cfc`). The words on sleepers and stores came later, on the morning of day 11. Land, beings, machines, books and debts are the same; only what the beings are told is plainer. So its first days cannot be set beside maps 1601 to 1603, and a change in it after day 6 can have other causes than the wording.
 
 The older worlds (`--ground shared` without `--words free`) keep their old wording, so that their records can still be replayed word for word. A new world should be begun with `--words free`.
+
+## Map 1600 to day 30
+
+Played to the end on 31 December 2026. 49 of 50 beings are alive on the morning of day 31, 37 of them awake. The wording changed on days 6 and 11 (above), and it is one world, so all of this is something to look for in the next worlds and not a result. Record: `outputs/native/whole/free-live-shared-1600.json`.
+
+| Days | 1–5 | 6–10 | 11–15 | 16–20 | 21–25 | 26–30 |
+|---|---|---|---|---|---|---|
+| Matter for energy, both ways done | 8 | 19 | 10 | 26 | 33 | 15 |
+| Lines on common pages | 195 | 89 | 40 | 20 | 38 | 41 |
+
+37 of 50 beings took part in at least one such exchange. Slanting ways that got a number were right in 3 of 40 cases up to day 5 and in 223 of 249 after it.
+
+**An enterprise.** Usk began a well on day 7, with matter bought or got from Elko, Xani, Ossa, Ugo, Stev and Eir, and has run it since.
+- It brought up about 4 energy a night at first and about 25 at the end, 264 in all. The leap came on day 21, when Usk lined it with salt bought from Pram, for 20 energy on credit that was paid off in full by day 22. Usk put in more ore and copper from day to day: it has grown to 178 matter.
+- Usk buys ore from many at 2.00 a unit and salt at 3.00 to 5.00, names prices for each leg of a way, has had a furnace ordered from Zinc for 8.00, and on day 21 locked the well. Elko, Eir and Pram know the word, and Elko and Eir have drawn from it since.
+- **It also lives on those who reckon badly.** Usk paid Pram 57.5 and Zinc 60.7 energy. Ugo gave 63 ore and 12 energy and got 8 energy; Ossa gave 55 ore and 8 energy and got 0.5, and drew 2.5 from the well. On day 30 Ugo, out of energy, gave 25 ore for 0.50. At Usk's own price that was worth 50. Both think with gpt-oss.
+
+**Debts set off against each other, and money left with a third.** On day 28 Zinc took 10 salt of Zeld's along to sell to Usk. Zeld owed Zinc 2.00 and could not pay, so they agreed to take it off the 30.00 that the salt would bring. Usk took all the salt for 68.70, paid Zinc 40.70, and holds 28.00 for Zeld, "whenever he calls". All three have it in writing.
+
+**Debts that nobody pays.**
+- Vint's well has brought up 59 energy. Of the lenders of the stone nobody has got any: 21.885 are owed to Jarl, 9.915 to Goss, 8.735 to Hode. The debts stood in Vint's morning note until day 8 and then no more. No message was found in which a lender asks for it, though Jarl still had the sum in the book on day 18.
+- Zeld has owed Isko 22.00 for ore since day 12, and writes it down every day. When Zeld fell asleep, Isko gave 0.50 with the words "Wake up - you owe me 22.00!"
+
+**Sleeping has become a way of life.** Since the words on sleepers were changed nobody has died. There were 83 more falls into sleep. In 70 cases the being was awake again the next morning, in one it took longer, and 12 fell asleep on the very last morning. Most were woken with 0.50, and hardly anybody gave more; the most was 5.00. Yaro slept 10 times, Ugo, Rudo and Stev 8 times each. One who is woken with 0.50 has nothing left to work with, and sleeps again.
+
+**More and more unequal.** The ten richest held 35% of the energy on the morning of day 6 and 67% on that of day 31. The one in the middle had 30 and now has 11. The richest keep to themselves: Ceth, Opal and Nive dug energy at their springs, hold 157 to 183, and have not made one exchange of matter for energy nor given any energy away. So far one who digs alone does better than nearly all who trade. As long as that holds, the world does not need firms, and that is a matter of its rules as much as of the beings.
+
+**What to look for in the worlds of 200:** whether more wells like Usk's arise and whom they pay; whether deposits and set-off spread; whether somebody asks for what is owed; and whether the poor are only kept awake.
+
