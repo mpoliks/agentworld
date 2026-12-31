@@ -98,13 +98,14 @@ export class WorldLabHUD {
       const costPill = state.costLedger && typeof state.costLedger.total_usd === 'number'
         ? `<div class="lcd-pill accent-amber"><span>SPEND</span><b>$${state.costLedger.total_usd.toFixed(2)}</b></div>`
         : '';
+      const mapSz = snap.terrain?.size || 64;
       statsEl.innerHTML = `
         <div class="lcd-pill"><span>DAY</span><b>${esc(dayLabel)}</b></div>
+        <div class="lcd-pill accent-cyan"><span>MAP</span><b>${mapSz}×${mapSz}</b></div>
         <div class="lcd-pill"><span>AWAKE</span><b>${m.awake ?? 0}/${m.living ?? 0}</b></div>
         <div class="lcd-pill"><span>SITES</span><b>${m.machines_count ?? 0}</b></div>
         <div class="lcd-pill accent-cyan"><span>DEEP E</span><b>${fmtNum(m.deep_energy ?? 0, 1)}</b></div>
         <div class="lcd-pill"><span>GINI</span><b>${fmtNum(m.gini ?? 0, 2)}</b></div>
-        ${snap.by_hand !== undefined ? `<div class="lcd-pill"><span>HAND</span><b>${Math.round(snap.by_hand * 100)}%</b></div>` : ''}
         ${costPill}
       `;
     }
@@ -557,6 +558,14 @@ export class WorldLabHUD {
                 <option value="200">200 Beings (Full Study)</option>
               </select>
             </label>
+            <label>PLANET MAP SIZE
+              <select id="m-size" class="wl-input">
+                <option value="64" selected>64×64 · 4,096 tiles (10×)</option>
+                <option value="96">96×96 · 9,216 tiles (23×)</option>
+                <option value="128">128×128 · 16,384 tiles (41×)</option>
+                <option value="20">20×20 · 400 tiles (Classic)</option>
+              </select>
+            </label>
           </div>
           <button class="xbtn active full" id="m-launch">DEPLOY LIVE SIMULATION</button>
 
@@ -588,7 +597,8 @@ export class WorldLabHUD {
         const world_kind = el.querySelector('#m-kind').value;
         const seed = Number(el.querySelector('#m-seed').value) || 1701;
         const people = Number(el.querySelector('#m-people').value) || 50;
-        this.cb.onStartLive({ world_kind, seed, people });
+        const size = Number(el.querySelector('#m-size').value) || 64;
+        this.cb.onStartLive({ world_kind, seed, people, size });
         this.closeDrawer();
       });
       el.querySelectorAll('[data-load-rec]').forEach((b) => {
@@ -784,8 +794,10 @@ export class WorldLabHUD {
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Draw baked planetary crust texture cleanly into the radar screen
-    if (globe._texCanvas) {
+    // Draw 2K satellite planetary albedo map cleanly into the spinning X-COM radar minimap
+    if (globe.minimapAlbedo && globe.minimapAlbedo.complete && globe.minimapAlbedo.naturalWidth > 0) {
+      ctx.drawImage(globe.minimapAlbedo, 0, 0, w, h);
+    } else if (globe._texCanvas) {
       ctx.drawImage(globe._texCanvas, 0, 0, w, h);
     } else {
       ctx.fillStyle = '#06151c';

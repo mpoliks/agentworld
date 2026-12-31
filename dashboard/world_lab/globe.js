@@ -6,6 +6,7 @@
 
 import { getFactionSkin } from './sprites.js';
 import { drawTargetLock, drawTradeArcs } from './fx.js';
+import { PlanetWebGLRenderer } from './planet_gl.js';
 
 const TEX_W = 1024;
 const TEX_H = 512;
@@ -83,11 +84,18 @@ function buildSphereLUT(size) {
 const SPHERE_LUT = buildSphereLUT(SPHERE_RES);
 
 export class WorldGlobeRenderer {
-  constructor(canvas, sprites, fx) {
+  constructor(canvas, sprites, fx, glCanvas = null) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext('2d', { alpha: false });
+    this.glPlanet = glCanvas ? new PlanetWebGLRenderer(glCanvas) : null;
+    this.useGL = Boolean(this.glPlanet && this.glPlanet.ready);
+    this.ctx = canvas.getContext('2d', { alpha: this.useGL });
     this.sprites = sprites;
     this.fx = fx;
+
+    // Satellite albedo preview image for the X-COM radar minimap
+    this.minimapAlbedo = new Image();
+    this.minimapAlbedo.decoding = 'async';
+    this.minimapAlbedo.src = '/world_lab/assets/planet/albedo.jpg';
 
     // Camera state
     this.viewMode = 'globe'; // 'globe' | 'flat'
@@ -109,6 +117,7 @@ export class WorldGlobeRenderer {
       grid: true,
       labels: true,
       aquifers: true,
+      clouds: true,
     };
 
     // Cached planetary crust texture
@@ -177,6 +186,38 @@ export class WorldGlobeRenderer {
     const lon = (u - 0.5) * Math.PI * 2;
     const lat = (0.5 - v) * (Math.PI * 0.78);
     return { lon, lat };
+  }
+
+  gridToUnitVec(gx, gy) {
+    const { lon, lat } = this.gridToLonLat(gx, gy);
+    const cosL = Math.cos(lat);
+    return {
+      x: cosL * Math.sin(lon),
+      y: -Math.sin(lat),
+      z: cosL * Math.cos(lon),
+    };
+  }
+
+  unitVecToScreen(ux, uy, uz) {
+    // Rotate by rotLon around Y, then rotLat around X
+    const cosL = Math.cos(this.rotLon);
+    const sinL = Math.sin(this.rotLon);
+    const x1 = ux * cosL + uz * sinL;
+    const z1 = -ux * sinL + uz * cosL;
+    const y1 = uy;
+
+    const cosP = Math.cos(this.rotLat);
+    const sinP = Math.sin(this.rotLat);
+    const x = x1;
+    const y = y1 * cosP - z1 * sinP;
+    const z = y1 * sinP + z1 * cosP;
+
+    const R = this._globeRadius;
+    return {
+      sx: this._globeCenter.x + x * R,
+      sy: this._globeCenter.y + y * R,
+      z,
+    };
   }
 
   slewTo(gx, gy) {
@@ -597,31 +638,15 @@ export class WorldGlobeRenderer {
 
   render(snapshot, selection, nowSec) {
     const { w, h } = this.resize();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const ctx = this.ctx;
     this.hitTargets.length = 0;
 
-    if (snapshot) this.bakePlanetTexture(snapshot);
-
-    // 1. Deep-space starfield backdrop
-    ctx.fillStyle = '#03080d';
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle deep-space tactical radial vignette
-    const bgGrad = ctx.createRadialGradient(w * 0.44, h * 0.46, 40, w * 0.44, h * 0.46, Math.max(w, h) * 0.72);
-    bgGrad.addColorStop(0, '#0a1c26');
-    bgGrad.addColorStop(0.55, '#050d14');
-    bgGrad.addColorStop(1, '#020508');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    for (let i = 0; i < this._stars.length; i++) {
-      const s = this._stars[i];
-      const tw = 0.65 + 0.35 * Math.sin(nowSec * 1.4 + s.twinkle);
-      ctx.globalAlpha = s.a * tw;
-      ctx.fillStyle = s.tint;
-      ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
+    if (snapshot?.terrain) {
+      const sz = Math.max(4, Number(snapshot.terrain.size || 64));
+      this._worldSize = { w: sz, h: sz };
+      if (!this.useGL) this.bakePlanetTexture(snapshot);
     }
-    ctx.globalAlpha = 1;
 
     // Reserve clean visual center factoring in X-COM right rail (174px) & StarCraft bottom bridge (132px)
     const rightRail = w > 900 ? 174 : 0;
@@ -632,33 +657,77 @@ export class WorldGlobeRenderer {
     const cx = availW * 0.5;
     const cy = topStrip + availH * 0.5 + 4;
 
-    if (this.viewMode === 'globe') {
-      const baseR = Math.min(availW, availH) * 0.455;
-      this._globeCenter = { x: cx, y: cy };
-      this._globeRadius = Math.max(120, baseR * this.zoom);
-      this._drawGlobeSurface(ctx, nowSec);
-    } else {
-      const aspect = Math.max(0.8, Math.min(1.6, this._worldSize.w / Math.max(1, this._worldSize.h)));
-      let fw = availW * 0.88 * this.zoom;
-      let fh = fw / aspect;
-      if (fh > availH * 0.88 * this.zoom) {
-        fh = availH * 0.88 * this.zoom;
-        fw = fh * aspect;
+    const baseR = Math.min(availW, availH) * 0.455;
+    this._globeCenter = { x: cx, y: cy };
+    this._globeRadius = Math.max(120, baseR * this.zoom);
+
+    const aspect = Math.max(0.8, Math.min(1.6, this._worldSize.w / Math.max(1, this._worldSize.h)));
+    let fw = availW * 0.88 * this.zoom;
+    let fh = fw / aspect;
+    if (fh > availH * 0.88 * this.zoom) {
+      fh = availH * 0.88 * this.zoom;
+      fw = fh * aspect;
+    }
+    this._flatBounds = {
+      x: cx - fw * 0.5 + this.flatPanX,
+      y: cy - fh * 0.5 + this.flatPanY,
+      w: fw,
+      h: fh,
+    };
+
+    if (this.useGL && this.glPlanet) {
+      ctx.clearRect(0, 0, w, h);
+      this.glPlanet.updateOverlay(snapshot, this._worldSize.w, this.layers.aquifers);
+      this.glPlanet.render({
+        width: w,
+        height: h,
+        dpr,
+        center: this._globeCenter,
+        radius: this._globeRadius,
+        rotLon: this.rotLon,
+        rotLat: this.rotLat,
+        nowSec,
+        seed: snapshot?.seed || 1701,
+        viewMode: this.viewMode,
+        flatBounds: this._flatBounds,
+        layers: this.layers,
+        worldSize: this._worldSize.w,
+      });
+      if (this.viewMode === 'globe') {
+        this._drawOrbitalBezel(ctx);
+      } else {
+        const b = this._flatBounds;
+        ctx.strokeStyle = 'rgba(104, 232, 255, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(b.x, b.y, b.w, b.h);
       }
-      this._flatBounds = {
-        x: cx - fw * 0.5 + this.flatPanX,
-        y: cy - fh * 0.5 + this.flatPanY,
-        w: fw,
-        h: fh,
-      };
-      this._drawFlatSurface(ctx);
+    } else {
+      // Canvas2D fallback backdrop + surface
+      ctx.fillStyle = '#03080d';
+      ctx.fillRect(0, 0, w, h);
+      const bgGrad = ctx.createRadialGradient(w * 0.44, h * 0.46, 40, w * 0.44, h * 0.46, Math.max(w, h) * 0.72);
+      bgGrad.addColorStop(0, '#0a1c26');
+      bgGrad.addColorStop(0.55, '#050d14');
+      bgGrad.addColorStop(1, '#020508');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < this._stars.length; i++) {
+        const s = this._stars[i];
+        const tw = 0.65 + 0.35 * Math.sin(nowSec * 1.4 + s.twinkle);
+        ctx.globalAlpha = s.a * tw;
+        ctx.fillStyle = s.tint;
+        ctx.fillRect(s.x * w, s.y * h, s.r, s.r);
+      }
+      ctx.globalAlpha = 1;
+      if (this.viewMode === 'globe') this._drawGlobeSurface(ctx, nowSec);
+      else this._drawFlatSurface(ctx);
     }
 
     if (!snapshot) return;
 
     const proj = (gx, gy) => this.projectGrid(gx, gy);
 
-    // 2. Trade & comms orbital arcs
+    // 2. True 3D Spherical Geodesic Trade & Comms Orbital Arcs
     if (this.layers.arcs && snapshot.arcs && snapshot.arcs.length) {
       drawTradeArcs(
         ctx,
@@ -668,6 +737,10 @@ export class WorldGlobeRenderer {
         this._globeCenter,
         this._globeRadius,
         nowSec,
+        this.viewMode === 'globe' ? {
+          gridToUnitVec: (x, y) => this.gridToUnitVec(x, y),
+          unitVecToScreen: (x, y, z) => this.unitVecToScreen(x, y, z),
+        } : null,
       );
     }
 
@@ -794,6 +867,25 @@ export class WorldGlobeRenderer {
         drawTargetLock(ctx, pt.sx, pt.sy, 16 * pt.scale, '#5ceeff', nowSec);
       }
     }
+  }
+
+  _drawOrbitalBezel(ctx) {
+    const { x: cx, y: cy } = this._globeCenter;
+    const R = this._globeRadius;
+    ctx.save();
+    // Subtle X-COM orbital degree reticle ticks around inscribed sphere
+    ctx.strokeStyle = 'rgba(104, 224, 248, 0.24)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const major = i % 6 === 0;
+      const len = major ? 9 : 4;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (R + 5), cy + Math.sin(a) * (R + 5));
+      ctx.lineTo(cx + Math.cos(a) * (R + 5 + len), cy + Math.sin(a) * (R + 5 + len));
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   _drawGlobeSurface(ctx, nowSec) {
@@ -951,14 +1043,50 @@ export class WorldGlobeRenderer {
   _drawMachine(ctx, item, selection, nowSec) {
     const { machine: m, pt } = item;
     const isSel = selection && selection.type === 'machine' && Number(selection.id) === Number(m.id);
-    const sz = 44 * pt.scale;
+    const scaleBoost = this._worldSize.w >= 64 ? 0.92 : 1.0;
+    const sz = 46 * pt.scale * scaleBoost;
     const running = (m.strength || 0) >= 0.4 || (m.deep_energy || 0) > 0 || (m.energy || 0) > 0;
 
-    // Ground cast shadow
+    // Volumetric ground light pool beneath active buildings (cyan for deep wells, molten amber for foundries)
     ctx.save();
-    ctx.fillStyle = 'rgba(2, 6, 10, 0.55)';
+    if (running) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const pulse = 0.8 + 0.2 * Math.sin(nowSec * 3.6 + m.id);
+      const glowR = sz * (m.kind === 'deep' ? 0.82 : 0.65);
+      const lg = ctx.createRadialGradient(pt.sx, pt.sy, 0, pt.sx, pt.sy, glowR);
+      if (m.kind === 'deep') {
+        lg.addColorStop(0, `rgba(48, 240, 255, ${(0.34 * pulse).toFixed(3)})`);
+        lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else if (m.kind === 'fire') {
+        lg.addColorStop(0, `rgba(255, 138, 42, ${(0.36 * pulse).toFixed(3)})`);
+        lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else if (m.kind === 'mind') {
+        // Rotating holographic sensor sweep cone!
+        const swAng = nowSec * 1.6 + m.id;
+        ctx.fillStyle = 'rgba(72, 236, 255, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(pt.sx, pt.sy - sz * 0.35);
+        ctx.arc(pt.sx, pt.sy - sz * 0.35, sz * 0.95, swAng, swAng + 0.72);
+        ctx.closePath();
+        ctx.fill();
+        lg.addColorStop(0, 'rgba(72, 236, 255, 0.22)');
+        lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      } else {
+        lg.addColorStop(0, 'rgba(130, 224, 255, 0.16)');
+        lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      }
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.arc(pt.sx, pt.sy, glowR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Ground cast shadow
+    ctx.fillStyle = 'rgba(2, 6, 10, 0.58)';
     ctx.beginPath();
-    ctx.ellipse(pt.sx + 2 * pt.scale, pt.sy + 3 * pt.scale, sz * 0.38, sz * 0.17, 0, 0, Math.PI * 2);
+    ctx.ellipse(pt.sx + 2.5 * pt.scale, pt.sy + 3 * pt.scale, sz * 0.40, sz * 0.18, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // StarCraft green/amber operational ring beneath structure

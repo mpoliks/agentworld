@@ -20,9 +20,10 @@ async function apiJson(url, opts = {}) {
 
 class WorldLabApp {
   constructor() {
+    this.glCanvas = document.getElementById('wl-gl');
     this.canvas = document.getElementById('wl-canvas');
     this.fx = new TacticalFX();
-    this.globe = new WorldGlobeRenderer(this.canvas, sprites, this.fx);
+    this.globe = new WorldGlobeRenderer(this.canvas, sprites, this.fx, this.glCanvas);
 
     this.state = {
       mode: 'live', // 'live' | 'recorded' | 'tail'
@@ -238,11 +239,11 @@ class WorldLabApp {
 
     document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.zoom = Math.min(2.6, this.globe.zoom * 1.18);
+      this.globe.zoom = Math.min(4.2, this.globe.zoom * 1.22);
     });
     document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.zoom = Math.max(0.72, this.globe.zoom / 1.18);
+      this.globe.zoom = Math.max(0.72, this.globe.zoom / 1.22);
     });
     document.getElementById('btn-zoom-reset')?.addEventListener('click', () => {
       sfx.click();
@@ -312,8 +313,8 @@ class WorldLabApp {
 
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.1 : 0.91;
-      this.globe.zoom = Math.max(0.72, Math.min(2.6, this.globe.zoom * factor));
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      this.globe.zoom = Math.max(0.72, Math.min(4.2, this.globe.zoom * factor));
     }, { passive: false });
   }
 
@@ -613,11 +614,12 @@ class WorldLabApp {
       this.state.playing = false;
       this.state.liveScorecard = null;
       this.state.selection = null;
-      this.state.missionTitle = `${String(cfg.world_kind).toUpperCase()} · SEED ${cfg.seed} (${cfg.people})`;
+      const sz = snap?.terrain?.size || cfg.size || 64;
+      this.state.missionTitle = `${String(cfg.world_kind).toUpperCase()} · ${sz}×${sz} · ${cfg.people}P`;
       this._seenIncidentIds.clear();
       this.fx.clear();
       this._applyLiveSnapshot(snap, false);
-      this.toast(`Live world deployed (${cfg.people} beings)`, 'ok');
+      this.toast(`Live world deployed (${sz}×${sz} = ${(sz * sz).toLocaleString()} sectors, ${cfg.people} beings)`, 'ok');
     } catch (err) {
       this.toast(`Deploy failed: ${err.message}`, 'warn');
     }

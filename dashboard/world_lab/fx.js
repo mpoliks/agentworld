@@ -305,55 +305,114 @@ export function drawTargetLock(ctx, sx, sy, radius, color, nowSec) {
   ctx.restore();
 }
 
-export function drawTradeArcs(ctx, arcs, projectFn, isGlobe, globeCenter, globeRadius, nowSec) {
+export function drawTradeArcs(ctx, arcs, projectFn, isGlobe, globeCenter, globeRadius, nowSec, project3D = null) {
   if (!arcs || !arcs.length) return;
   ctx.save();
   const limit = Math.min(arcs.length, 140);
   for (let i = 0; i < limit; i++) {
     const a = arcs[i];
-    const p1 = projectFn(a.x1, a.y1);
-    const p2 = projectFn(a.x2, a.y2);
-    if (!p1 || !p2 || (!p1.visible && !p2.visible)) continue;
-
     const isEnergy = a.kind === 'give' && a.what === 'energy';
     const isMatter = a.kind === 'give' && a.what !== 'energy';
     const stroke = isEnergy
-      ? 'rgba(255, 210, 74, 0.58)'
+      ? 'rgba(255, 214, 84, 0.66)'
       : isMatter
-        ? 'rgba(72, 224, 255, 0.56)'
-        : 'rgba(130, 245, 168, 0.40)';
-    const packetColor = isEnergy ? '#ffe47a' : isMatter ? '#7ff2ff' : '#8cffb0';
+        ? 'rgba(72, 232, 255, 0.62)'
+        : 'rgba(130, 245, 168, 0.42)';
+    const glowCol = isEnergy ? 'rgba(255, 200, 64, 0.28)' : isMatter ? 'rgba(60, 224, 255, 0.25)' : 'rgba(110, 245, 160, 0.18)';
+    const packetColor = isEnergy ? '#fff1a8' : isMatter ? '#a8f8ff' : '#b2ffd0';
 
-    const mx = (p1.sx + p2.sx) * 0.5;
-    const my = (p1.sy + p2.sy) * 0.5;
-    let cpx = mx;
-    let cpy = my - 22;
-    if (isGlobe && globeCenter && globeRadius) {
-      const dx = mx - globeCenter.x;
-      const dy = my - globeCenter.y;
-      const dist = Math.hypot(dx, dy) || 1;
-      const lift = Math.min(globeRadius * 0.28, Math.hypot(p2.sx - p1.sx, p2.sy - p1.sy) * 0.34 + 14);
-      cpx = mx + (dx / dist) * lift;
-      cpy = my + (dy / dist) * lift;
+    if (isGlobe && project3D) {
+      // True 3D spherical geodesic elevated into low orbit with horizon occlusion!
+      const v1 = project3D.gridToUnitVec(a.x1, a.y1);
+      const v2 = project3D.gridToUnitVec(a.x2, a.y2);
+      const dot = Math.max(-1, Math.min(1, v1.x * v2.x + v1.y * v2.y + v1.z * v2.z));
+      const ang = Math.acos(dot);
+      const altPeak = Math.min(0.28, 0.045 + ang * 0.13);
+      const steps = 16;
+      const pts = [];
+      let anyVisible = false;
+      for (let s = 0; s <= steps; s++) {
+        const f = s / steps;
+        let vx, vy, vz;
+        if (ang > 0.002) {
+          const sinA = Math.sin(ang);
+          const w1 = Math.sin((1 - f) * ang) / sinA;
+          const w2 = Math.sin(f * ang) / sinA;
+          vx = v1.x * w1 + v2.x * w2;
+          vy = v1.y * w1 + v2.y * w2;
+          vz = v1.z * w1 + v2.z * w2;
+        } else {
+          vx = v1.x; vy = v1.y; vz = v1.z;
+        }
+        const lift = 1.0 + Math.sin(Math.PI * f) * altPeak;
+        const scr = project3D.unitVecToScreen(vx * lift, vy * lift, vz * lift);
+        if (scr.z > -0.05) anyVisible = true;
+        pts.push(scr);
+      }
+      if (!anyVisible) continue;
+
+      // Subtle additive ribbon glow + crisp core filament
+      for (const pass of [0, 1]) {
+        ctx.strokeStyle = pass === 0 ? glowCol : stroke;
+        ctx.lineWidth = pass === 0 ? (isEnergy ? 4.2 : 3.2) : (isEnergy ? 1.5 : 1.15);
+        ctx.beginPath();
+        let pen = false;
+        for (let s = 0; s < pts.length; s++) {
+          const p = pts[s];
+          if (p.z > -0.04) {
+            if (!pen) { ctx.moveTo(p.sx, p.sy); pen = true; } else ctx.lineTo(p.sx, p.sy);
+          } else {
+            pen = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Luminous orbital cargo shuttle / energy comet travelling along geodesic
+      const t = ((nowSec * 0.42) + (i * 0.173)) % 1;
+      const fIdx = t * steps;
+      const idx0 = Math.min(steps - 1, Math.floor(fIdx));
+      const frac = fIdx - idx0;
+      const pA = pts[idx0];
+      const pB = pts[idx0 + 1];
+      const pz = pA.z + (pB.z - pA.z) * frac;
+      if (pz > -0.03) {
+        const px = pA.sx + (pB.sx - pA.sx) * frac;
+        const py = pA.sy + (pB.sy - pA.sy) * frac;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = glowCol;
+        ctx.beginPath();
+        ctx.arc(px, py, isEnergy ? 6.5 : 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = packetColor;
+        ctx.beginPath();
+        ctx.arc(px, py, isEnergy ? 2.5 : 2.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      continue;
     }
 
+    const p1 = projectFn(a.x1, a.y1);
+    const p2 = projectFn(a.x2, a.y2);
+    if (!p1 || !p2 || (!p1.visible && !p2.visible)) continue;
+    const mx = (p1.sx + p2.sx) * 0.5;
+    const my = (p1.sy + p2.sy) * 0.5 - 24;
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = isEnergy ? 1.5 : 1.2;
-    ctx.globalAlpha = (p1.visible && p2.visible) ? 0.85 : 0.35;
+    ctx.lineWidth = isEnergy ? 1.6 : 1.2;
     ctx.beginPath();
     ctx.moveTo(p1.sx, p1.sy);
-    ctx.quadraticCurveTo(cpx, cpy, p2.sx, p2.sy);
+    ctx.quadraticCurveTo(mx, my, p2.sx, p2.sy);
     ctx.stroke();
 
-    // Animated cargo/energy packet travelling along the quadratic Bezier curve
     const t = ((nowSec * 0.45) + (i * 0.173)) % 1;
     const inv = 1 - t;
-    const px = inv * inv * p1.sx + 2 * inv * t * cpx + t * t * p2.sx;
-    const py = inv * inv * p1.sy + 2 * inv * t * cpy + t * t * p2.sy;
-    ctx.globalAlpha = 0.96;
+    const px = inv * inv * p1.sx + 2 * inv * t * mx + t * t * p2.sx;
+    const py = inv * inv * p1.sy + 2 * inv * t * my + t * t * p2.sy;
     ctx.fillStyle = packetColor;
     ctx.beginPath();
-    ctx.arc(px, py, isEnergy ? 2.6 : 2.2, 0, Math.PI * 2);
+    ctx.arc(px, py, isEnergy ? 2.7 : 2.2, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();

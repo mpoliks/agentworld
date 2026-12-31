@@ -391,17 +391,21 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
                         w.act(buyer.name, {"do": "say", "to": p.name, "what": "", "units": 0, "text": f"Paid {price} energy for {qty} {mat}. Bring more tomorrow at the same rate."})
 
         # 4. Build or expand a deep well when holding enough matter + energy
+        step_cap = max(3, min(8, w.size // 12))
+        build_reach = max(6, min(14, w.size // 6))
         total_solid = sum(p.has[t] for t in solid)
         if can_coordinate and p.has[E] > 1400 and total_solid >= 800 and p.works > 0:
             # Find nearby deep well or deep site
             near_wells = [
                 z for z in w.programs.values()
-                if not z.gone and z.does.get("deep") and dist(p.at, z.at) <= 4
+                if not z.gone and z.does.get("deep") and dist(p.at, z.at) <= build_reach
             ]
             if near_wells:
-                z = near_wells[0]
+                z = min(near_wells, key=lambda q: dist(p.at, q.at))
                 if dist(p.at, z.at) > 2:
-                    w.act(p.name, {"do": "move", "to": f"{z.at[0]} {z.at[1]}", "what": "", "units": 0, "text": ""})
+                    dx = max(-step_cap, min(step_cap, z.at[0] - p.at[0]))
+                    dy = max(-step_cap, min(step_cap, z.at[1] - p.at[1]))
+                    w.act(p.name, {"do": "move", "to": f"{p.at[0] + dx} {p.at[1] + dy}", "what": "", "units": 0, "text": ""})
                 if dist(p.at, z.at) <= 2 and p.works > 0:
                     parts = ", ".join(f"{p.has[t] / 100:.2f} {t}" for t in solid if p.has[t] >= 100)
                     if parts:
@@ -410,9 +414,11 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
                             w.act(p.name, {"do": "write", "to": "new" if not w.writings else f"writing {min(w.writings)}", "what": "", "units": 0, "text": f"Added {parts} to {z.name} at {z.at[0]},{z.at[1]} — seeking salt & ore suppliers."})
             elif deep_sites and total_solid >= 1600:
                 target_spot = min(deep_sites, key=lambda a: dist(p.at, a))
-                if dist(p.at, target_spot) <= 6:
+                if dist(p.at, target_spot) <= build_reach:
                     if p.at != target_spot:
-                        w.act(p.name, {"do": "move", "to": f"{target_spot[0]} {target_spot[1]}", "what": "", "units": 0, "text": ""})
+                        dx = max(-step_cap, min(step_cap, target_spot[0] - p.at[0]))
+                        dy = max(-step_cap, min(step_cap, target_spot[1] - p.at[1]))
+                        w.act(p.name, {"do": "move", "to": f"{p.at[0] + dx} {p.at[1] + dy}", "what": "", "units": 0, "text": ""})
                     if p.at == target_spot and p.works > 0:
                         parts = ", ".join(f"{p.has[t] / 100:.2f} {t}" for t in solid if p.has[t] >= 100)
                         if parts:
@@ -426,11 +432,11 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
             candidates = [a for a in sites_by_kind.get(want, []) if w.sites[a]["left"] > 100]
             if candidates:
                 best = min(candidates, key=lambda a: dist(p.at, a) - w.sites[a]["left"] / 2500.0)
-                if p.at != best and dist(p.at, best) <= 6:
+                if p.at != best and dist(p.at, best) <= step_cap:
                     w.act(p.name, {"do": "move", "to": f"{best[0]} {best[1]}", "what": "", "units": 0, "text": ""})
                 elif p.at != best:
-                    dx = max(-3, min(3, best[0] - p.at[0]))
-                    dy = max(-3, min(3, best[1] - p.at[1]))
+                    dx = max(-step_cap, min(step_cap, best[0] - p.at[0]))
+                    dy = max(-step_cap, min(step_cap, best[1] - p.at[1]))
                     w.act(p.name, {"do": "move", "to": f"{p.at[0] + dx} {p.at[1] + dy}", "what": "", "units": 0, "text": ""})
             while p.works > 0 and p.has[E] >= 40:
                 out = w.act(p.name, {"do": "gather", "to": "", "what": "", "units": 0, "text": ""})
@@ -701,6 +707,7 @@ class ConsoleEngine:
         self.world_kind = "bare_hands"
         self.seed = 1701
         self.people_count = 50
+        self.map_size = 64
         self.minds: dict[str, str] = {}
         self.possessed: set[str] = set()
         self.interventions: list[dict] = []
@@ -712,7 +719,7 @@ class ConsoleEngine:
         self._tailer: console_events.LiveRunTailer | None = None
         self._tail_path: str | None = None
         self._stop = threading.Event()
-        self.start_live(world_kind="bare_hands", seed=1701, people=50)
+        self.start_live(world_kind="bare_hands", seed=1701, people=50, size=64)
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
 
@@ -770,18 +777,27 @@ class ConsoleEngine:
                 except queue.Empty:
                     pass
 
-    def start_live(self, *, world_kind: str = "bare_hands", seed: int = 1701, people: int = 50) -> dict:
+    def start_live(
+        self,
+        *,
+        world_kind: str = "bare_hands",
+        seed: int = 1701,
+        people: int = 50,
+        size: int | None = 64,
+    ) -> dict:
         cls = WORLD_CLASSES.get(world_kind, BareHands)
         people = max(50, min(200, ((int(people) + 49) // 50) * 50))
+        map_size = None if size is None else max(16, min(160, int(size)))
         with self.lock:
             self.playing = False
             self.awaiting_human = False
             self.world_kind = world_kind
             self.seed = int(seed)
             self.people_count = people
-            w = cls(self.seed, people=people)
+            w = cls(self.seed, people=people, size=map_size)
             w.engineer = _offline_engineer
             self.world = w
+            self.map_size = w.size
             deal = handover.seats(self.seed, False, people)
             self.minds = {name: deal[i % len(deal)] for i, name in enumerate(w.people)}
             self.possessed = set()
@@ -1216,10 +1232,13 @@ def make_handler(engine: ConsoleEngine):
             try:
                 body = self._read_json()
                 if p == "/api/live/start":
+                    raw_size = body.get("size", 64)
+                    size_val = None if raw_size in (None, "", "auto") else int(raw_size)
                     snap = engine.start_live(
                         world_kind=body.get("world_kind", "bare_hands"),
                         seed=int(body.get("seed", 1701)),
                         people=int(body.get("people", 50)),
+                        size=size_val,
                     )
                     self._send_json(snap)
                 elif p == "/api/live/step":

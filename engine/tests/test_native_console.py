@@ -405,9 +405,11 @@ def test_live_run_tailer_detects_new_day_and_cost_ledger(tmp_path: Path):
 def test_bare_hands_200_beings_console_live_start_and_step():
     eng = console.ConsoleEngine()
     try:
-        snap0 = eng.start_live(world_kind="bare_hands", seed=1701, people=200)
+        assert eng.snapshot()["terrain"]["size"] == 64
+        snap0 = eng.start_live(world_kind="bare_hands", seed=1701, people=200, size=96)
         assert snap0["mode"] == "live"
         assert snap0["day"] == 1
+        assert snap0["terrain"]["size"] == 96
         assert snap0["by_hand"] == 0.6
         assert len(snap0["people"]) == 200
         assert snap0["metrics"]["start"] == 200

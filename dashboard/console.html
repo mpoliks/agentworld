@@ -30,11 +30,12 @@
     font-family: var(--mono); font-size: 11px;
   }
 
-  /* Full-bleed Planetary Viewport Canvas */
-  #wl-canvas {
-    position: fixed; inset: 0; width: 100vw; height: 100vh;
-    display: block; cursor: grab;
+  /* Full-bleed Dual-Layer GPU WebGL + Tactical Overlay Canvas */
+  #wl-gl, #wl-canvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
   }
+  #wl-gl { z-index: 0; pointer-events: none; }
+  #wl-canvas { z-index: 1; cursor: grab; background: transparent; }
   #wl-canvas:active { cursor: grabbing; }
 
   /* Beveled 90s Metallic X-COM / StarCraft Panel Chrome */
@@ -380,6 +381,7 @@
 </style>
 </head>
 <body>
+  <canvas id="wl-gl"></canvas>
   <canvas id="wl-canvas"></canvas>
 
   <!-- TOP X-COM TACTICAL HEADER -->
@@ -407,11 +409,11 @@
       <div class="rail-title"><span>GEOSCAPE OPTICS</span></div>
       <div class="layer-grid">
         <button class="xbtn sm active" data-layer="spin">SPIN</button>
+        <button class="xbtn sm active" data-layer="clouds">CLOUDS</button>
         <button class="xbtn sm active" data-layer="arcs">ARCS</button>
         <button class="xbtn sm active" data-layer="resources">NODES</button>
         <button class="xbtn sm active" data-layer="grid">GRID</button>
         <button class="xbtn sm active" data-layer="labels">LABELS</button>
-        <button class="xbtn sm active" data-layer="aquifers">DEEP</button>
       </div>
       <div class="btn-row">
         <button class="xbtn sm" id="btn-zoom-out">−</button>
