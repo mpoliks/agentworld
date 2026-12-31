@@ -102,6 +102,14 @@ def test_what_is_too_long_is_cut_and_said_to_be(far):
     assert "Only the first" in w.act(a.name, act("say", b.name, text="x" * (SAID + 1)))
 
 
+def test_one_can_add_to_ones_own_books_as_an_act_too(far):
+    w, a, b, _ = far
+    for to, book in (("public", "public"), ("my book", "private")):
+        assert w.act(a.name, act("write", to, text=f"In the {book} one.")) == f"It is written in your {book} book."
+        assert w.book(a.name)[book][-1] == (1, f"In the {book} one.")
+    assert "In the public one." in w.act(b.name, act("read", "all", text="public one")) and not w.writings
+
+
 def test_long_words_are_no_thinking(far):
     w, *_ = far
     x = {"private": "a" * 10, "public": "b" * 10, "acts": [act("write", "new", text="c" * 400), act("say", "all", text="d" * 80), act("build", text="e" * 999), "odd"]}
@@ -169,9 +177,10 @@ def test_a_world_is_played_counted_and_published(tmp_path, monkeypatch):
 
     class Scripted:
         def __init__(self, m, *a, **k):
-            self.m = m
+            self.m, self.most = m, 0
 
         def __call__(self, payload):
+            assert self.most == FreeWords.thinks == sandbox_run.hosted.LIMIT
             first = payload["seed"].split(":")[2] == "1"
             acts = [act("write", "writing 1" if ":2:" in payload["seed"] else "new", text="I sell ore for 1.2 energy."), act("read", "all", text="ore")] if first else [act("read", "writing 1")]
             return {"content": json.dumps({"think": "", "private": "a", "public": "b", "acts": acts, "then": "go on" if first else "done"}), "tokens": 200, "cost": 0}

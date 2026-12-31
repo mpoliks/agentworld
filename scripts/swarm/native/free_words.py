@@ -10,7 +10,7 @@ import re
 from typing import ClassVar
 
 from scripts.swarm.native.live import Live
-from scripts.swarm.native.recorded import ENTRY, newest
+from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
 from scripts.swarm.native.sandbox import HEAR, PAGE, PAGE_COST, SEE, TALK, No, coin, dist
 from scripts.swarm.native.written import ROOM, Writing
 
@@ -43,6 +43,7 @@ class Open(Writing):
 
 class FreeWords(Live):
     hears = (24, 60)
+    thinks = 14000  # with so much to read, one answer in six of the slowest model was cut off at 8,000 tokens just before its end, and asked for again
     rooms: ClassVar = {"private": 6000, "public": 1200, "found": READ}
 
     def __init__(self, *a, **k):
@@ -91,6 +92,11 @@ class FreeWords(Live):
         text, to = str(x["text"]).strip(), str(x["to"]).strip()
         if not text:
             raise No('say in "text" what you write')
+        book = "private" if to.lower() in MINE else "public" if to.lower() in OPEN else None
+        if book:
+            self.book(p.name)[book].append((self.day, text[:POST]))
+            self.note("added to book", by=p.name, **{book: text[:POST]})
+            return f"It is written in your {book} book." + (f" Only the first {POST} characters were taken." if len(text) > POST else "")
         if self.is_writing(to):
             r = self.open_one(to)
         elif to.lower() in ("", "new", "a new writing", "new writing", "writing"):
@@ -254,7 +260,7 @@ class FreeWords(Live):
         text = super().how(text)
         a, b = text.index('\n- write: "to" is "new"'), text.index("\n- think: ")
         text = text[:a] + (
-            f'\n- write: "to" is "new" to begin a writing, "writing 3" to add to one, or "program 3" for the outside of a machine; "text" is what you write, up to {POST} characters. read: "to" is "writing 3", a name for the public book of that being, '
+            f'\n- write: "to" is "new" to begin a writing, "writing 3" to add to one, "public" or "private" to add to your own books, or "program 3" for the outside of a machine; "text" is what you write, up to {POST} characters. read: "to" is "writing 3", a name for the public book of that being, '
             '"private" or "public" for your own books, "all" to search all writings and all public books, or a program; "text" is words or a day to look for, like "salt Usk" or "day 12", or "" for the last lines.'
         ) + text[b:]
         said = '- say: "to" a name or "all"; "text".'

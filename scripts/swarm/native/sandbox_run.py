@@ -65,8 +65,10 @@ ANSWER = thing(answer=T)
 class Room(Brief):
     """With room to think before it writes."""
 
+    most = 8000
+
     def body(self, payload):
-        return {**super().body(payload), "max_tokens": 8000}
+        return {**super().body(payload), "max_tokens": self.most}
 
 
 class Minds:
@@ -186,8 +188,11 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
     folder = hr.OUT / f"sandbox-{name}"
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = 8000, 90, 3  # one host that hangs must not hold up a world
+        most = getattr(world, "thinks", 8000)  # tokens for an answer
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = most, 90 * most // 8000, 3  # one host that hangs must not hold up a world
         minds = Minds(panel, judge, folder, cap, seed)
+        for r in minds.ask.values():
+            r.most = most
         minds.panel = deal or minds.panel
 
         def morning():
