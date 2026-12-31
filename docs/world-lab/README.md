@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 18:22 UTC**
+**Last checked 31 December 2026 · 19:22 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. In 1603, well 15 kept producing after two builders died. One builder made all three withdrawals on days 77–82. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Two worlds running at 756ee34. Map 1603 paused after day 92. All three histories remain incomplete. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 19:22 UTC
+
+### Free words · The well kept working. Who took the energy?
+
+In 1603, well 15 retained **20.20 energy over ten productive nights** on days 77–86. One of the 17 builders still alive on morning 87 withdrew 3. An agent outside the original builder group withdrew 20 on day 85 and 30 on day 86. The well held 108.50 at the start of the window, so withdrawals could exceed new production.
+
+The [registered continuity measure](seat/GROUND.md) requires two surviving builders to benefit directly. We observed only one. The transfers leave open whether the other agent had permission or shared energy indirectly. Map 1603 paused after day 92, so the 100-day result remains inconclusive.
+
+In 1601, well 67 lost a builder on morning 75 after 33 productive nights. Output had already fallen from 19.41 on day 72 to 6.21 on day 74. The well retained 28.80 over days 76–80, the first half of its observation window.
+
+**First 80 days of model decisions.** All 114,114 decisions were readable. Each row represents one continuing history. Deep energy totals exclude inherited machines and account for leakage.
+
+| Map | Decisions | Deep energy retained, days 71–80 | Deep energy retained, days 1–80 |
+| --- | ---: | ---: | ---: |
+| 1601 | 38,399 | 460.19 | 1,694.21 |
+| 1602 | 37,659 | 352.80 | 1,541.71 |
+| 1603 | 38,056 | 280.38 | 1,419.82 |
 
 ## 31 December 2026 · 18:22 UTC
 
