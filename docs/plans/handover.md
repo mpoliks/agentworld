@@ -61,6 +61,18 @@ The latest way to put it: **given a really open game, under what circumstances d
 
 ## What a next world should be able to do
 
+### Scope lock & Phase 2 backlog (31 December 2026)
+
+Decisions locked by Marek to close out exploratory churn and ship a defensible empirical study:
+
+- **Canonical track:** `main`'s open-physics worlds (`scripts/swarm/native/`, currently `bare_hands.md`) are the core engine; Roberto's `ws/H6-world-lab` is the independent QA layer and eventual Observatory / human-seat interface (syncing toward integration with `main`).
+- **Retired / archived tracks:** `lab-week1` (double-auction experiment generator), `live-engine` (3D spatial sandbox), `astra/testing`, and completed `ws/*` audit branches are archived as read-only reference tags.
+- **Immediate compute focus:** Maps `1601–1603` (`free_words`) are closed as diagnostic pilots. Next model compute goes to `bare_hands` (`1701–1703`) once the open depth parameter and v2 scorecard are confirmed with Roberto.
+- **Definition of done for Phase 1:** A defensible empirical study (methods preprint / Antikythera piece) grounded in emergent institutions (`institutions_v2.py`: revised continuity, firms/enterprises, credit/set-off, lift, panel diagnostics), committed plain histories (`outputs/native/whole/`), and committed sanitized cost ledgers (`outputs/native/costs/`).
+- **Phase 2 backlog (explicitly deferred until pure physics reliably produces firms and credit):** pre-existing inherited firms at day 1, ~8 nations with governors/money/lobbying, non-hunger stakes (memory/copies/dependents), and the *Alpha Centauri*-style HUD.
+
+### Original long-range wishlist (Phase 2 reference)
+
 Drawn from what Marek has asked for in the course of this, in our words:
 
 - **Physics only.** Nothing named for a purpose, no menu of institutions, no hints. Agents find the rules out by living there, and what they know is something they can sell.

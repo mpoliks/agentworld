@@ -16,7 +16,7 @@ from statistics import mean
 
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
-from scripts.swarm.native import engineer
+from scripts.swarm.native import cost_ledger, engineer
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
@@ -231,7 +231,9 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                 w.judge, w.mind = minds.judge, minds.mind
                 if hasattr(world, "engineer"):
                     w.engineer = minds.engineer
-                write_json(folder / "game.json", {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log})
+                game = {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
+                write_json(folder / "game.json", game)
+                cost_ledger.write_for_run(folder, game, cap_usd=cap, world_class=world.__name__)
                 n = Counter(r["kind"] for r in w.log if r["day"] == day)
                 print(f"{time.strftime('%T')} {name} day {day}: {len(w.awake())} awake of {len(w.living())} living, {sum(p.has[E] for p in w.living()) / 100:.0f} energy held; {n['gather']} gathers, {n['say']} said, {n['give']} gifts, {n['make']} made, {n['invent']} new things, "
                       f"{n['program']} programs, {sum(z.strength() > 0 for z in w.programs.values() if not z.gone)} machines, {n['thought']} thoughts, {n['carried off']} carried off, {n['open']} opened, {n['test']} tests, {n['born']} born, {n['force']} force, {n['refused']} refused; {time.time() - t:.0f} s, ${minds.ledger.total():.3f}", flush=True)  # fmt: skip

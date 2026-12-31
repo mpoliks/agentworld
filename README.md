@@ -11,48 +11,45 @@ participants are AI agents. It asks two linked questions:
    income stop, do agents keep producing, trading and investing, or does
    activity collapse?
 
-The repository has two kinds of instrument:
+The repository has two layers of work:
 
-- **Simulation engines** (`engine/`) run stylized economies at scale, with
-  empirically anchored noise, global sensitivity analysis and validation
-  against historical data.
-- **Agent-market experiments** (`scripts/swarm/`) put local language models into
-  a small market as first-party traders. Every rule change is tested against a
-  matched control and a placebo.
-
-It also has three interfaces for reading results: a static dashboard, a live
-run viewer and a terminal progress monitor.
+- **Open-physics LLM worlds (`scripts/swarm/native/` — active focus):** Multi-model societies of 50–200 hosted language-model agents living under physical constraints (shared groundwater rivalry, 24-hour intra-day turn clock, free public writings, bare-hands energy cap) with no prescribed economy. Audited and extended in parallel by Roberto Alonso Trillo on [`ws/H6-world-lab`](https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab).
+- **Parametric simulation engines (`engine/` — v1 baseline):** Stylized α-engine and exo-engine simulators at scale, with empirically anchored noise, global sensitivity analysis and historical validation.
 
 Every claim is conditional on stated assumptions. Read
-[`docs/concepts/epistemic_status.md`](docs/concepts/epistemic_status.md) for
-which parameters are calibrated to public data, which are stipulated and which
-are speculative.
+[`docs/concepts/epistemic_status.md`](docs/concepts/epistemic_status.md) for the
+parametric engines, and [`docs/plans/handover.md`](docs/plans/handover.md) +
+[`docs/plans/bare_hands.md`](docs/plans/bare_hands.md) for the current LLM-world
+study protocol and scope lock.
 
 ---
 
-**Where the agent economies stand, and what comes next:** [`docs/plans/handover.md`](docs/plans/handover.md).
+**Where the agent economies stand, and what comes next:** [`docs/plans/handover.md`](docs/plans/handover.md) · **Active study spec:** [`docs/plans/bare_hands.md`](docs/plans/bare_hands.md) · **Independent QA & World Lab:** [`ws/H6-world-lab`](https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab).
 
 ## Repository map
 
 | Path | What it is |
 | --- | --- |
-| `engine/core/`, `engine/scenarios/` | α-engine: vectorized agent economy, 79 registered scenarios (25 on the dashboard) |
-| `engine/exo/` | exo-engine: lift / drag / last-mile / differential operators, 11 scenarios |
+| `scripts/swarm/native/` | **Active focus:** open-physics LLM worlds (`anything`, `shared`, `live`, `free_words`, `bare_hands`), institutional scorecard (`institutions_v2.py`), sanitized cost ledger (`cost_ledger.py`), and record exporter (`whole_record.py`) |
+| `scripts/swarm/` | Earlier LLM market studies: Swarm V0, Factory V1/V2, hosted firms, `orders`, `valley`, `transition` |
+| `outputs/native/whole/` | Committed plain event histories for native worlds |
+| `outputs/native/costs/` | Committed sanitized per-run cost & provenance ledgers (`*.cost.json`) |
+| `engine/core/`, `engine/scenarios/` | v1 α-engine: vectorized agent economy, 79 registered scenarios (25 on the dashboard) |
+| `engine/exo/` | v1 exo-engine: lift / drag / last-mile / differential operators, 11 scenarios |
 | `engine/data/empirical_anchors.py` | Calibrated constants, each with source, vintage and scope |
 | `engine/validation/` | Historical anchor, prior-predictive sweep, adversarial search |
 | `engine/sensitivity.py` | Saltelli/Sobol global sensitivity and the phase-space sweep |
-| `scripts/swarm/` | LLM agent markets: Swarm V0, Factory V1, Factory V2, firms |
 | `scripts/progress.py` | Live terminal monitor for local runs |
-| `scripts/paired_pilot.py` | Paired-welfare CPU experiment on the α-engine |
 | `dashboard/` | Static dashboard (`index.html`) and live run viewer (`live.html`) |
-| `outputs/` | Committed engine baselines, ensembles, sweeps and validation results |
+| `docs/plans/` | Active study protocols (`bare_hands.md`, `free_words.md`, `handover.md`) and earlier findings notes |
 | `docs/concepts/` | Model documentation and the theory behind each mechanism |
-| `docs/plans/` | Experiment plans and findings notes |
 | `docs/bibliography.md` | Sources |
 
-Material that was retired (LLM judge panels, a stale scenario atlas, finished
-plans, an exploratory notebook) is preserved at the git tag
-`archive/pre-cleanup-2026-12-16`.
+Archived / superseded tracks are preserved as git tags:
+- `archive/pre-cleanup-2026-12-16` — retired judge panels, stale scenario atlas, finished plans
+- `archive/live-engine-2026-05-23` — Era 2 Three.js 3D spatial sandbox
+- `archive/lab-week1-2026-12-14` — double-auction Agentworld Lab prototype
+- `archive/astra-testing-2026-12-24` — December operator/benchmark coordination logs
 
 ---
 
@@ -135,9 +132,24 @@ credits. Scripted policies calibrate every metric.
 | Factory V2 stage 1 | Storage × interface × funding; 3 seeds | A clearer interface relieved saturation and raised peer trade on every seed. More storage led to stockpiling |
 | Factory V2 stage 2 | 7 rule arms incl. a placebo; 8 seeds, 51 turns, 2,472 rounds | Spoilage and free scrapping increase waste and idling. Eating is used, but rarely. Joint building is the main route to using new output, and a placebo moves it as much as the treatments do |
 
-**Newest: firms run by agents on hosted models, no GPU needed.** [Findings and how to run them](docs/plans/firm_findings.md).
+**Active line (Dec 29–31, 2026): open-physics hosted worlds (`scripts/swarm/native/`).**
+See [`docs/plans/handover.md`](docs/plans/handover.md) for the full progression
+from Factory V2 and Firms through `anything`, `shared_ground`, `real_time`,
+`free_words`, and the current **`bare_hands`** protocol
+([`docs/plans/bare_hands.md`](docs/plans/bare_hands.md)).
 
-Findings notes:
+```bash
+# Score any committed history on the v2 institutional scorecard:
+.venv/bin/python -m scripts.swarm.native.institutions_v2 outputs/native/whole/free-live-shared-1600.json
+
+# Export both plain history and sanitized cost ledger for a finished run:
+.venv/bin/python -m scripts.swarm.native.whole_record <run-name>
+
+# Run the native world unit tests (free, no API key):
+.venv/bin/python -m pytest -q engine/tests/test_native_*.py
+```
+
+Earlier local-GPU and hosted-firm findings notes:
 [V1 and the V2 plan](docs/plans/factory_v2.md),
 [stage 1](docs/plans/factory_v2_stage1.md),
 [stage 2](docs/plans/factory_v2_stage2.md).

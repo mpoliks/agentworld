@@ -60,3 +60,41 @@ Run once, on 31 December 2026, after the rules above were published in `9361772`
 **The earlier check of this ground did ask for numbers.** [Its rule 2](shared_ground.md#the-free-check-and-its-rules) let no model in unless crews of eight got more than eight on their own. No rule of the world counts heads for that. But the depth at which the energy lies was set so that "what one being can carry together is soon too little": a machine reaches one deep for each 24 of matter, and the energy soon lies three deep. On the practice maps a being that builds a well alone ends with next to nothing, because it runs out of energy before the well reaches anything.
 
 If 24 of matter reached three deep, a lone builder would about break even with hands; at two deep it would still be some 20 energy worse after 100 days, against 67 to 88 now. But those wells take from the springs that their neighbours live on: with six of them on a map, those awake on day 100 fell from 84% to about 70%, in the worst case to 58%. This is a choice and not a repair, so it is not made here.
+
+## Study protocol & pre-registered v2 scorecard (locked 31 December 2026)
+
+Compute pivots from `1601–1603` (`free_words`, closed as diagnostic pilots) to `bare_hands` for the confirmatory study targeted at a defensible empirical report / methods preprint.
+
+### 1. Pre-run gate (before any model spends a dollar)
+
+1. **Freeze the depth rule once.** Decide jointly with Roberto (`ws/H6-world-lab`) whether to keep the current `1 deep per 24 matter` (preserving the scale advantage of shared deep wells) or change it to `2` or `3 deep per 24 matter`. If changed, re-run `bare_check.py` on held-out maps and commit before launching models. **No rule or wording changes mid-study.**
+2. **Freeze the panel & seeds.** Run maps `1701`, `1702`, `1703` (`--ground shared --live --words free --hands bare --people 200`, 100 days) on the committed SHA:
+
+```bash
+scripts/in_docker.sh python -m scripts.swarm.native.anything_run \
+  --ground shared --live --words free --hands bare --people 200 \
+  --seed 1701 --days 100 --cap NUMBER --spend-approved
+```
+
+3. **3-day sanity check.** After day 3 of `1701`, verify unread rate `< 5%`, zero book-audit failures, and `cost_ledger.json` populating cleanly. Only technical failures stop a run.
+4. **Matched comparison arm.** Once `1701–1703` finish, decide whether to run the matched `--ground apart` (or `free_words`) control on the same seeds before making any causal claim about rivalry vs. bare hands.
+
+### 2. Primary outcomes — v2 institutional scorecard (`institutions_v2.py`)
+
+Every completed world is scored with `python -m scripts.swarm.native.institutions_v2 <record>` against four pre-registered institutional dimensions plus model-tier diagnostics:
+
+1. **Revised continuity:** preserves Roberto's strict `GROUND.md` count (≥2 surviving original builders directly withdrawing within 10 days of a builder loss) alongside machine persistence, single-builder withdrawals, non-builder withdrawals, indirect downstream energy transfers, and censored late losses.
+2. **Firms / enterprises:** multi-builder machines, lock-shared machines (opened by non-makers), matter-for-energy swaps and price dispersion (median & IQR by material), recurring supplier–buyer pairs (≥2 distinct days), and enterprise hubs (productive new machine owners buying from ≥2 distinct suppliers).
+3. **Credit & clearing:** spoken/written debt-claiming pairs, physical matter-then-energy repayment timing, and multi-party debt set-off / deposit candidates (flagged with exact day/agent excerpts for bounded manual audit).
+4. **Lift (claims on claims):** equity/share agreements, transferable obligations/IOUs/receipts, forward delivery contracts, and brokerage/spatial arbitrage margins (flagged with exact log pointers for manual verification).
+5. **Panel diagnostics:** per-model survival, wealth, public writing, building, and net trade flows — explicitly tracking whether weaker models (`gptoss120b`, `gemma4`) remain non-writers or net trade losers as seen on map `1600`.
+
+### 3. Mandatory provenance & cost ledger
+
+Every run automatically writes `<run_dir>/cost_ledger.json` at the end of each day via `scripts/swarm/native/cost_ledger.py`. Exporting a finished run with:
+
+```bash
+python -m scripts.swarm.native.whole_record bare-free-live-shared-1701-of-200
+```
+
+writes **both** the plain event history (`outputs/native/whole/<name>.json`) and the sanitized cost & provenance ledger (`outputs/native/costs/<name>.cost.json`, containing per-model and per-day calls, tokens, USD spend, non-look engineer/judge spend, git commit SHA, and stop reason — with zero keys, request IDs, or private thoughts). Both files are committed for every study run.

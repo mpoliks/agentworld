@@ -150,3 +150,12 @@ Played to the end on 31 December 2026. 49 of 50 beings are alive on the morning 
 
 **What to look for in the worlds of 200:** whether more wells like Usk's arise and whom they pay; whether deposits and set-off spread; whether somebody asks for what is owed; and whether the poor are only kept awake.
 
+## Maps 1601–1603 — closed as diagnostic pilots (31 December 2026)
+
+Roberto ran the three 200-being worlds (`free-live-shared-1601-of-200` through `1603`) at revision `756ee34` (verified on [`ws/H6-world-lab`](https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab)):
+
+- **Map 1602** reached day 100 (44,487 readable decisions): 12 productive multi-builder deep wells, 5 builder losses (3 late/censored, 2 with full 10-day windows), **0** meeting the strict `GROUND.md` two-surviving-original-builder criterion.
+- **Maps 1601** (paused after day 85) and **1603** (paused after day 92) produced 1,921 and 1,557 deep energy through day 85, including working post-loss wells (`1601` well 67 and `1603` well 15) where production continued across all 10 nights but withdrawals were made by a single surviving builder or by non-builders (50 energy withdrawn by an outsider at well 15).
+
+**PM decision (31 December 2026):** Treat `1601–1603` as closed diagnostic pilots — do not spend further compute finishing `1601` or `1603` under the old digging rules. Compute pivots immediately to [`bare_hands.md`](bare_hands.md), paired with the v2 institutional scorecard (`scripts/swarm/native/institutions_v2.py`) and sanitized cost ledgers (`scripts/swarm/native/cost_ledger.py`). Exported plain records and cost ledgers for `1601–1603` should still be archived under `outputs/native/` so the pilot trail is complete.
+

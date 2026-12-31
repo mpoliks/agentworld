@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from scripts.swarm.native import handover
+from scripts.swarm.native import cost_ledger, handover
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "outputs" / "native" / "whole"
@@ -32,11 +32,14 @@ def plain(game):
 
 
 def main(name):
-    game = json.loads((handover.hr.OUT / f"sandbox-{name}" / "game.json").read_text())
+    folder = handover.hr.OUT / f"sandbox-{name}"
+    game = json.loads((folder / "game.json").read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{name}.json"
     path.write_text(json.dumps(plain(game), ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"{path.relative_to(ROOT)}: {len(game['log'])} events, {path.stat().st_size / 1e6:.1f} MB")
+    cost_path = cost_ledger.export_run(name)
+    print(f"{cost_path.relative_to(ROOT)}: cost ledger exported")
 
 
 if __name__ == "__main__":
