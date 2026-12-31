@@ -35,6 +35,16 @@ def test_the_task_and_the_designs_are_in_order():
     assert G.middle([({"wind": 0.2}, "a"), ({"wind": 0.7}, "b"), ({"wind": 0.6, "wire": 0.9}, "c")]) == ({"wind": 0.6}, "a")
 
 
+def test_matter_named_twice_in_one_order_is_there_only_once():
+    w, p = world()
+    w.made["stone"] -= p.has["stone"] - 180
+    p.has["stone"] = 180
+    build(w, p, "a fire box", "3 stone, 2 ore, 1.80 stone, 1 coal")
+    z = list(w.programs.values())[-1]
+    assert p.has["stone"] == 0 and z.body["stone"] == 180 and z.body["ore"] == 200
+    w.audit()
+
+
 def test_the_engineer_decides_and_is_not_asked_twice_for_the_same():
     w, p = world()
     asked = []

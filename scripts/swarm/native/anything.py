@@ -202,7 +202,7 @@ class Anything(Industry):
             if what == E:
                 raise No("energy is no matter to build with")
             n = float(m[1] or m[3] or (x.get("units") or 0 if len(bits) == 1 else 0))
-            out[what] += min(p.has[what], round(n * 100) if n > 0 else p.has[what])
+            out[what] = min(p.has[what], out[what] + (round(n * 100) if n > 0 else p.has[what]))  # named twice, it is still only there once
         return +out
 
     def do_build(self, p, x):
