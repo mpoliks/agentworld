@@ -1,0 +1,33 @@
+{
+  "buildings": {
+    "deep": "/world_lab/assets/buildings/deep.png",
+    "wind": "/world_lab/assets/buildings/wind.png",
+    "fire": "/world_lab/assets/buildings/fire.png",
+    "mind": "/world_lab/assets/buildings/mind.png",
+    "sun": "/world_lab/assets/buildings/sun.png",
+    "dig": "/world_lab/assets/buildings/dig.png"
+  },
+  "units": {
+    "deepseek41": "/world_lab/assets/units/deepseek41.png",
+    "qwen4": "/world_lab/assets/units/qwen4.png",
+    "inkling2mini": "/world_lab/assets/units/inkling2mini.png",
+    "gptoss120b": "/world_lab/assets/units/gptoss120b.png",
+    "gemma4": "/world_lab/assets/units/gemma4.png",
+    "kimi31pro": "/world_lab/assets/units/kimi31pro.png",
+    "stasis": "/world_lab/assets/units/stasis.png"
+  },
+  "portraits": {
+    "deepseek41": "/world_lab/assets/portraits/deepseek41.png",
+    "qwen4": "/world_lab/assets/portraits/qwen4.png",
+    "inkling2mini": "/world_lab/assets/portraits/inkling2mini.png",
+    "gptoss120b": "/world_lab/assets/portraits/gptoss120b.png",
+    "gemma4": "/world_lab/assets/portraits/gemma4.png",
+    "kimi31pro": "/world_lab/assets/portraits/kimi31pro.png"
+  },
+  "resources": {
+    "mineral": "/world_lab/assets/resources/mineral.png",
+    "copper": "/world_lab/assets/resources/copper.png",
+    "salt": "/world_lab/assets/resources/salt.png",
+    "deep": "/world_lab/assets/resources/deep.png"
+  }
+}

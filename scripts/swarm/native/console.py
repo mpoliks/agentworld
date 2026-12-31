@@ -31,9 +31,9 @@ from collections import Counter, defaultdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
-from scripts.swarm.native import handover, institutions_v2
+from scripts.swarm.native import console_events, handover, institutions_v2
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST
 from scripts.swarm.native.bare_hands import BareHands
@@ -43,8 +43,25 @@ from scripts.swarm.native.shared import Shared
 
 ROOT = Path(__file__).resolve().parents[3]
 DASHBOARD_HTML = ROOT / "dashboard" / "console.html"
+WORLD_LAB_DIR = ROOT / "dashboard" / "world_lab"
 WHOLE_DIR = ROOT / "outputs" / "native" / "whole"
 LIVE_EXPORT_DIR = ROOT / "outputs" / "native" / "console_exports"
+
+STATIC_MIME_TYPES = {
+    ".js": "application/javascript; charset=utf-8",
+    ".mjs": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".html": "text/html; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
+    ".woff2": "font/woff2",
+}
 
 WORLD_CLASSES = {
     "bare_hands": BareHands,
@@ -53,6 +70,23 @@ WORLD_CLASSES = {
 }
 
 FIRST_ABOUTS = {row[1] for row in FIRST}
+
+
+def _machine_kind(about: str, does: dict | None = None, deep_energy: float = 0.0) -> str:
+    """Classify a machine into its 90s sprite archetype for WORLD LAB."""
+    d = does or {}
+    low = (about or "").lower()
+    if deep_energy > 0 or d.get("deep") or any(k in low for k in ("deep", "well", "pump", "drill")):
+        return "deep"
+    if d.get("wind") or any(k in low for k in ("wind", "mill", "sail", "turbine")):
+        return "wind"
+    if d.get("fire") or any(k in low for k in ("furnace", "smelt", "fire", "hearth", "kiln")):
+        return "fire"
+    if d.get("mind") or any(k in low for k in ("computer", "mind", "think", "valve", "wiring")):
+        return "mind"
+    if d.get("sun") or any(k in low for k in ("sun", "solar", "mirror")):
+        return "sun"
+    return "dig"
 
 
 def _offline_engineer(text: str, shares: dict) -> tuple[dict[str, float], str]:
@@ -106,7 +140,15 @@ def _terrain_from_world(w) -> dict:
     return {"size": w.size, "sites": sites, "stores": stores, "matter": list(w.matter)}
 
 
-def _live_world_snapshot(w, minds: dict[str, str], possessed: set[str], interventions: list[dict]) -> dict:
+def _live_world_snapshot(
+    w,
+    minds: dict[str, str],
+    possessed: set[str],
+    interventions: list[dict],
+    *,
+    pause_for_human: bool = False,
+    awaiting_human: bool = False,
+) -> dict:
     """Extract a compact real-time state frame directly from a live BareHands/FreeWords world."""
     people = []
     energies = []
@@ -149,6 +191,7 @@ def _live_world_snapshot(w, minds: dict[str, str], possessed: set[str], interven
             "y": z.at[1],
             "about": z.about,
             "does": {k: round(float(v), 2) for k, v in z.does.items() if v},
+            "kind": _machine_kind(z.about, z.does, deep_by_prog[z.n]),
             "strength": round(float(z.strength()), 2),
             "matter_total": round(sum(z.body.values()) / 100.0, 1),
             "energy": round(float(z.has[E]) / 100.0, 2),
@@ -263,10 +306,12 @@ def _live_world_snapshot(w, minds: dict[str, str], possessed: set[str], interven
     top10 = sorted(energies, reverse=True)[: max(1, min(10, len(energies)))]
     top10_share = round(100.0 * sum(top10) / sum(energies), 1) if sum(energies) > 0 else 0.0
 
-    return {
+    snap = {
         "mode": "live",
         "day": w.day,
         "by_hand": round(float(getattr(w, "by_hand", 1.0)), 2),
+        "pause_for_human": bool(pause_for_human),
+        "awaiting_human": bool(awaiting_human),
         "terrain": _terrain_from_world(w),
         "people": people,
         "machines": machines,
@@ -288,6 +333,8 @@ def _live_world_snapshot(w, minds: dict[str, str], possessed: set[str], interven
             "by_model": by_model,
         },
     }
+    snap["incidents"] = console_events.detect_incidents({**snap, "log": w.log})
+    return snap
 
 
 def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.Random) -> None:
@@ -442,6 +489,7 @@ def build_recorded_payload(path: Path) -> dict:
     cum_deep = 0.0
     cum_swaps = 0
     cum_writings = 0
+    incident_state: dict = {}
 
     sorted_days = sorted(day_snapshots) if day_snapshots else list(range(1, max_day + 1))
     for d in sorted_days:
@@ -517,6 +565,7 @@ def build_recorded_payload(path: Path) -> dict:
                 "x": x, "y": y,
                 "about": prog_about.get(pid, f"machine #{pid}"),
                 "does": {},
+                "kind": _machine_kind(prog_about.get(pid, ""), None, deep_by_prog.get(pid, 0.0)),
                 "strength": round(strength, 2),
                 "matter_total": round(strength * BODY / 100.0, 1),
                 "energy": round(float(has_dict.get(E, 0)) / 100.0, 2),
@@ -599,7 +648,7 @@ def build_recorded_payload(path: Path) -> dict:
             for wn, ls in sorted(writings_lines.items())
         ][-20:]
 
-        frames.append({
+        frame = {
             "day": d,
             "people": people,
             "machines": machines,
@@ -620,7 +669,16 @@ def build_recorded_payload(path: Path) -> dict:
                 "recent_transfers": day_gives,
                 "by_model": by_model,
             },
-        })
+        }
+        frame["incidents"] = console_events.detect_incidents(
+            {
+                **frame,
+                "terrain": terrain,
+                "day_events": day_evs,
+            },
+            prev_state=incident_state,
+        )
+        frames.append(frame)
 
     return {
         "mode": "recorded",
@@ -649,10 +707,45 @@ class ConsoleEngine:
         self.rng = random.Random(1701)
         self.playing = False
         self.speed = 1.0
+        self.pause_for_human: bool = False
+        self.awaiting_human: bool = False
+        self._tailer: console_events.LiveRunTailer | None = None
+        self._tail_path: str | None = None
         self._stop = threading.Event()
         self.start_live(world_kind="bare_hands", seed=1701, people=50)
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
+
+    def _snapshot_unlocked(self) -> dict:
+        return _live_world_snapshot(
+            self.world,
+            self.minds,
+            self.possessed,
+            self.interventions,
+            pause_for_human=self.pause_for_human,
+            awaiting_human=self.awaiting_human,
+        )
+
+    def _human_has_pending_turn(self) -> bool:
+        if not self.pause_for_human or self.world is None or not self.possessed:
+            return False
+        for name in self.possessed:
+            p = self.world.people.get(name)
+            if p is not None and not p.gone and p.awake and p.works > 0:
+                return True
+        return False
+
+    def _live_game_dict_unlocked(self) -> dict:
+        w = self.world
+        return {
+            "name": f"console-{self.world_kind}-{self.seed}-d{w.day}",
+            "seed": self.seed,
+            "days": w.day,
+            "minds": dict(self.minds),
+            "designs": {},
+            "log": list(w.log),
+            "interventions": list(self.interventions),
+        }
 
     def subscribe(self) -> queue.Queue[str]:
         q: queue.Queue[str] = queue.Queue(maxsize=32)
@@ -682,6 +775,7 @@ class ConsoleEngine:
         people = max(50, min(200, ((int(people) + 49) // 50) * 50))
         with self.lock:
             self.playing = False
+            self.awaiting_human = False
             self.world_kind = world_kind
             self.seed = int(seed)
             self.people_count = people
@@ -693,27 +787,64 @@ class ConsoleEngine:
             self.possessed = set()
             self.interventions = []
             self.rng = random.Random(f"console:{self.seed}")
-            snap = _live_world_snapshot(w, self.minds, self.possessed, self.interventions)
+            snap = self._snapshot_unlocked()
             self._broadcast("state", snap)
             return snap
 
     def snapshot(self) -> dict:
         with self.lock:
-            return _live_world_snapshot(self.world, self.minds, self.possessed, self.interventions)
+            return self._snapshot_unlocked()
 
     def step_day(self) -> dict:
         with self.lock:
+            self.awaiting_human = False
             _auto_actor_day(self.world, self.minds, self.possessed, self.rng)
-            snap = _live_world_snapshot(self.world, self.minds, self.possessed, self.interventions)
+            snap = self._snapshot_unlocked()
             self._broadcast("state", snap)
             return snap
+
+    def end_turn(self) -> dict:
+        with self.lock:
+            self.awaiting_human = False
+            _auto_actor_day(self.world, self.minds, self.possessed, self.rng)
+            snap = self._snapshot_unlocked()
+            self._broadcast("state", snap)
+            return snap
+
+    def set_config(self, *, pause_for_human: bool | None = None) -> dict:
+        with self.lock:
+            if pause_for_human is not None:
+                self.pause_for_human = bool(pause_for_human)
+            if not self.pause_for_human or not self._human_has_pending_turn():
+                self.awaiting_human = False
+            elif self.playing:
+                self.awaiting_human = True
+            snap = self._snapshot_unlocked()
+            self._broadcast("state", snap)
+            return {
+                "pause_for_human": self.pause_for_human,
+                "awaiting_human": self.awaiting_human,
+                "playing": self.playing,
+                "speed": self.speed,
+            }
 
     def set_play(self, playing: bool, speed: float | None = None) -> dict:
         with self.lock:
             self.playing = bool(playing)
             if speed is not None:
                 self.speed = max(0.25, min(20.0, float(speed)))
-            return {"playing": self.playing, "speed": self.speed}
+            if self.playing and self._human_has_pending_turn():
+                self.awaiting_human = True
+                snap = self._snapshot_unlocked()
+                self._broadcast("state", snap)
+            elif not self.playing and self.awaiting_human:
+                self.awaiting_human = False
+            return {
+                "playing": self.playing,
+                "speed": self.speed,
+                "pause_for_human": self.pause_for_human,
+                "awaiting_human": self.awaiting_human,
+            }
 
     def possess(self, agent: str, enabled: bool) -> dict:
         with self.lock:
@@ -723,6 +854,10 @@ class ConsoleEngine:
                 self.possessed.add(agent)
             else:
                 self.possessed.discard(agent)
+            if not self._human_has_pending_turn():
+                self.awaiting_human = False
+            elif self.playing:
+                self.awaiting_human = True
             view_text = self.world.view(agent) if not self.world.people[agent].gone else f"{agent} is gone."
             entry = {
                 "day": self.world.day,
@@ -732,7 +867,7 @@ class ConsoleEngine:
                 "result": f"{'Human took control of' if enabled else 'Released'} {agent}",
             }
             self.interventions.append(entry)
-            snap = _live_world_snapshot(self.world, self.minds, self.possessed, self.interventions)
+            snap = self._snapshot_unlocked()
             self._broadcast("state", snap)
             return {"snapshot": snap, "view": view_text, "entry": entry}
 
@@ -751,8 +886,10 @@ class ConsoleEngine:
             p = self.world.people[agent]
             if p.gone:
                 raise ValueError(f"{agent} is gone")
-            # Ensure human can act even if the being already exhausted works this day? No, respect real physics!
+            # Respect real physics: do not grant extra works.
             res = self.world.act(agent, action)
+            if self.awaiting_human and not self._human_has_pending_turn():
+                self.awaiting_human = False
             entry = {
                 "day": self.world.day,
                 "ts": time.strftime("%H:%M:%S"),
@@ -762,7 +899,7 @@ class ConsoleEngine:
                 "result": res,
             }
             self.interventions.append(entry)
-            snap = _live_world_snapshot(self.world, self.minds, self.possessed, self.interventions)
+            snap = self._snapshot_unlocked()
             self._broadcast("state", snap)
             return {"result": res, "view": self.world.view(agent), "snapshot": snap, "entry": entry}
 
@@ -815,42 +952,108 @@ class ConsoleEngine:
                 "result": result,
             }
             self.interventions.append(entry)
-            snap = _live_world_snapshot(w, self.minds, self.possessed, self.interventions)
+            snap = self._snapshot_unlocked()
             self._broadcast("state", snap)
             return {"result": result, "snapshot": snap, "entry": entry}
 
+    def live_scorecard(self, *, audit_limit: int = 30) -> dict:
+        with self.lock:
+            game = self._live_game_dict_unlocked()
+        return institutions_v2.score(game, audit_limit=audit_limit)
+
     def export_snapshot(self) -> dict:
         with self.lock:
-            w = self.world
-            game = {
-                "name": f"console-{self.world_kind}-{self.seed}-d{w.day}",
-                "seed": self.seed,
-                "days": w.day,
-                "minds": dict(self.minds),
-                "designs": {},
-                "log": list(w.log),
-                "interventions": list(self.interventions),
-            }
+            game = self._live_game_dict_unlocked()
             sc = institutions_v2.score(game, audit_limit=30)
             LIVE_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
             out_path = LIVE_EXPORT_DIR / f"{game['name']}.json"
             out_path.write_text(json.dumps({"game": game, "scorecard": sc}, indent=2, ensure_ascii=False) + "\n")
             return {"path": str(out_path.relative_to(ROOT)), "scorecard": sc}
 
+    def _resolve_tail_path(self, rec_id: str | None = None, path: str | None = None) -> Path:
+        if path:
+            rp = Path(path)
+            if rp.is_dir():
+                rp = rp / "game.json"
+            if not rp.exists():
+                raise ValueError(f"Game file not found: {rp}")
+            return rp
+        if rec_id:
+            match = next((r for r in list_recordings() if r["id"] == rec_id), None)
+            if match:
+                return Path(match["path"])
+            folder_name = rec_id.removeprefix("live:")
+            cand = hr.OUT / folder_name / "game.json"
+            if cand.exists():
+                return cand
+            raise KeyError(f"Unknown tail target {rec_id!r}")
+        raise ValueError("start_tail requires 'id' or 'path'")
+
+    def start_tail(
+        self,
+        *,
+        rec_id: str | None = None,
+        path: str | None = None,
+        poll_interval: float = 2.0,
+    ) -> dict:
+        target = self._resolve_tail_path(rec_id=rec_id, path=path)
+        self.stop_tail()
+        tailer = console_events.LiveRunTailer(
+            target,
+            on_update=lambda payload: self._broadcast("tail", payload),
+            poll_interval=poll_interval,
+        )
+        with self.lock:
+            self._tailer = tailer
+            self._tail_path = str(target)
+        initial = tailer.poll_once()
+        tailer.start()
+        return {
+            "tailing": True,
+            "path": str(target),
+            "day": initial["day"] if initial else 0,
+            "frames_count": initial["frames_count"] if initial else 0,
+            "cost_ledger": initial["cost_ledger"] if initial else None,
+        }
+
+    def stop_tail(self) -> dict:
+        with self.lock:
+            tailer = self._tailer
+            prev_path = self._tail_path
+            self._tailer = None
+            self._tail_path = None
+        if tailer is not None:
+            tailer.stop()
+        return {"tailing": False, "stopped_path": prev_path}
+
+    def close(self) -> None:
+        self._stop.set()
+        self.stop_tail()
+
     def _loop(self) -> None:
-        while not self._stop.is_set():
-            with self.lock:
-                run = self.playing
-                spd = self.speed
-            if run:
-                try:
-                    self.step_day()
-                except (RuntimeError, ValueError, KeyError, AssertionError):
-                    with self.lock:
-                        self.playing = False
-                time.sleep(max(0.08, 1.2 / spd))
-            else:
-                time.sleep(0.15)
+        try:
+            while not self._stop.is_set():
+                with self.lock:
+                    run = self.playing
+                    spd = self.speed
+                    if run and self._human_has_pending_turn():
+                        was_awaiting = self.awaiting_human
+                        self.awaiting_human = True
+                        if not was_awaiting:
+                            snap = self._snapshot_unlocked()
+                            self._broadcast("state", snap)
+                        run = False
+                if run:
+                    try:
+                        self.step_day()
+                    except (RuntimeError, ValueError, KeyError, AssertionError):
+                        with self.lock:
+                            self.playing = False
+                    time.sleep(max(0.08, 1.2 / spd))
+                else:
+                    time.sleep(0.15)
+        finally:
+            self.stop_tail()
 
 
 def list_recordings() -> list[dict]:
@@ -915,6 +1118,31 @@ def make_handler(engine: ConsoleEngine):
                 self.wfile.write(html)
                 return
 
+            if p == "/world_lab" or p.startswith("/world_lab/"):
+                rel = unquote(p[len("/world_lab/"):]) if p.startswith("/world_lab/") else ""
+                if not rel or rel.endswith("/"):
+                    rel = f"{rel}index.html"
+                if rel.startswith("/") or Path(rel).is_absolute():
+                    self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                    return
+                base = WORLD_LAB_DIR.resolve()
+                target = (base / rel).resolve()
+                if not target.is_relative_to(base):
+                    self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+                    return
+                if not target.is_file():
+                    self._send_json({"error": f"Not found: {p}"}, HTTPStatus.NOT_FOUND)
+                    return
+                raw = target.read_bytes()
+                mime = STATIC_MIME_TYPES.get(target.suffix.lower(), "application/octet-stream")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", mime)
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
+
             if p == "/api/health":
                 self._send_json({"ok": True})
                 return
@@ -942,6 +1170,10 @@ def make_handler(engine: ConsoleEngine):
 
             if p == "/api/live/state":
                 self._send_json(engine.snapshot())
+                return
+
+            if p == "/api/live/scorecard":
+                self._send_json(engine.live_scorecard())
                 return
 
             if p == "/api/live/view":
@@ -996,6 +1228,14 @@ def make_handler(engine: ConsoleEngine):
                     self._send_json(engine.set_play(True, body.get("speed")))
                 elif p == "/api/live/pause":
                     self._send_json(engine.set_play(False))
+                elif p == "/api/live/config":
+                    self._send_json(engine.set_config(pause_for_human=body.get("pause_for_human")))
+                elif p == "/api/live/end-turn":
+                    self._send_json(engine.end_turn())
+                elif p == "/api/tail/start":
+                    self._send_json(engine.start_tail(rec_id=body.get("id"), path=body.get("path")))
+                elif p == "/api/tail/stop":
+                    self._send_json(engine.stop_tail())
                 elif p == "/api/intervene/possess":
                     self._send_json(engine.possess(str(body["agent"]), bool(body.get("enabled", True))))
                 elif p == "/api/intervene/act":
@@ -1022,7 +1262,7 @@ def main() -> None:
     engine = ConsoleEngine()
     srv = ThreadingHTTPServer((a.host, a.port), make_handler(engine))
     url = f"http://{a.host}:{a.port}/"
-    print(f"Agentworld Tactical Console → {url}  (Ctrl-C to stop)", flush=True)
+    print(f"WORLD LAB · Geoscape Tactical Console → {url}  (Ctrl-C to stop)", flush=True)
     if not a.no_browser:
         webbrowser.open(url)
     try:
@@ -1030,7 +1270,7 @@ def main() -> None:
     except KeyboardInterrupt:
         pass
     finally:
-        engine._stop.set()
+        engine.close()
         srv.server_close()
 
 

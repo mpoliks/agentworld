@@ -2,1398 +2,459 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AGENTWORLD · Tactical Colony Console</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD LAB · X-COM Geoscape × StarCraft Tactical Colony Console</title>
 <style>
-:root {
-  color-scheme: dark;
-  --abyss: #071417;
-  --bg: #0c1f22;
-  --panel: #112a2e;
-  --panel-hi: #183a3e;
-  --line: #2c5b59;
-  --line-bright: #4b8f89;
-  --ink: #eef4e6;
-  --dim: #98b7af;
-  --pink: #ff7aa8;
-  --sand: #e9b77c;
-  --cyan: #57d6cc;
-  --green: #7ce08b;
-  --red: #ff6b6b;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-* { box-sizing: border-box; min-width: 0; }
-html, body { margin: 0; height: 100%; background: var(--abyss); color: var(--ink); font: 14px/1.45 Saira, system-ui, sans-serif; overflow: hidden; }
-h1, h2, h3, button, .cap { font-family: "Saira Condensed", Saira, sans-serif; letter-spacing: .03em; }
+  :root {
+    --bg: #03080d;
+    --steel-hi: #4b616e;
+    --steel-mid: #283741;
+    --steel-lo: #141e25;
+    --steel-dark: #0a1217;
+    --bevel-light: #6d8999;
+    --bevel-dark: #070d11;
+    --cyan: #5ceeff;
+    --cyan-dim: #2b8ba0;
+    --green: #4ef57b;
+    --amber: #ffca44;
+    --red: #ff5252;
+    --text: #dff4ff;
+    --muted: #84a5b5;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
 
-/* Shell layout */
-#shell { display: grid; grid-template-rows: 48px minmax(0, 1fr) 54px; height: 100vh; }
-header {
-  display: flex; align-items: center; gap: 10px; padding: 0 14px;
-  background: var(--bg); border-bottom: 2px solid var(--line);
-}
-.brand { display: flex; align-items: baseline; gap: 8px; margin-right: 8px; }
-.brand b { font: 700 22px/1 "Saira Condensed", sans-serif; color: var(--ink); letter-spacing: .08em; }
-.brand span { font: 600 12px/1 "Saira Condensed", sans-serif; color: var(--pink); text-transform: uppercase; letter-spacing: .12em; }
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100vw; height: 100vh;
+    overflow: hidden; background: var(--bg); color: var(--text);
+    font-family: var(--mono); font-size: 11px;
+  }
 
-.seg { display: inline-flex; border: 1px solid var(--line); background: var(--abyss); }
-.seg button { border: 0; background: transparent; color: var(--dim); padding: 5px 12px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; }
-.seg button.on { background: var(--pink); color: #240713; }
-.seg button:hover:not(.on) { background: var(--panel-hi); color: var(--ink); }
+  /* Full-bleed Planetary Viewport Canvas */
+  #wl-canvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    display: block; cursor: grab;
+  }
+  #wl-canvas:active { cursor: grabbing; }
 
-.ctrl-group { display: flex; align-items: center; gap: 6px; }
-select, input[type=number], input[type=text], textarea {
-  background: var(--abyss); color: var(--ink); border: 1px solid var(--line);
-  padding: 4px 8px; font: 13px/1.3 Saira, sans-serif;
-}
-select:focus, input:focus, textarea:focus { outline: 1px solid var(--sand); border-color: var(--sand); }
-button.btn {
-  background: var(--panel-hi); color: var(--ink); border: 1px solid var(--line);
-  padding: 5px 11px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase;
-}
-button.btn:hover { background: #214e52; border-color: var(--line-bright); }
-button.btn.primary { background: var(--pink); color: #240713; border-color: var(--pink); }
-button.btn.primary:hover { background: #ff94b9; }
-button.btn.gold { background: #4a3518; color: var(--sand); border-color: var(--sand); }
-button.btn.gold:hover { background: #66481f; }
-button.btn.on { background: var(--cyan); color: #051c1d; border-color: var(--cyan); }
-button.btn.sm { padding: 3px 8px; font-size: 12px; }
+  /* Beveled 90s Metallic X-COM / StarCraft Panel Chrome */
+  .plate {
+    background: linear-gradient(180deg, #273742 0%, #17232b 55%, #101920 100%);
+    border-top: 2px solid var(--bevel-light);
+    border-left: 2px solid #526a78;
+    border-right: 2px solid var(--bevel-dark);
+    border-bottom: 2px solid var(--bevel-dark);
+    box-shadow: inset 0 0 0 1px rgba(110, 224, 255, 0.12), 0 6px 22px rgba(0, 0, 0, 0.65);
+  }
 
-/* Main split */
-#main { display: grid; grid-template-columns: minmax(0, 1fr) 410px; min-height: 0; }
-#stage { position: relative; background: var(--abyss); overflow: hidden; }
-canvas#map { display: block; width: 100%; height: 100%; cursor: grab; }
-canvas#map:active { cursor: grabbing; }
+  /* TOP TACTICAL STRIP (32px) */
+  #wl-top {
+    position: fixed; top: 0; left: 0; right: 0; height: 32px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 8px; gap: 10px;
+    background: linear-gradient(180deg, #25343e 0%, #121c23 100%);
+    border-bottom: 2px solid #060b0f;
+    box-shadow: inset 0 -1px 0 rgba(92, 238, 255, 0.25), 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+  .top-left, .top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .brand-tag {
+    font-weight: 800; letter-spacing: 1.8px; color: var(--amber);
+    text-shadow: 0 0 8px rgba(255, 202, 68, 0.4);
+    padding: 2px 7px; background: #0b141a;
+    border: 1px solid #4d6775; border-bottom-color: #7ca0b2;
+    font-size: 11px; white-space: nowrap;
+  }
+  #wl-mission-name {
+    color: var(--text); font-weight: 700; letter-spacing: 0.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px;
+  }
+  .wl-badge {
+    font-size: 9px; font-weight: 800; letter-spacing: 0.9px;
+    padding: 2px 6px; border: 1px solid; white-space: nowrap;
+  }
+  .badge-live { color: var(--green); border-color: var(--green); background: rgba(78, 245, 123, 0.12); }
+  .badge-paused { color: var(--muted); border-color: #466170; background: rgba(15, 28, 36, 0.8); }
+  .badge-replay { color: var(--cyan); border-color: var(--cyan); background: rgba(92, 238, 255, 0.12); }
+  .badge-tail { color: #ff8ef0; border-color: #ff8ef0; background: rgba(255, 142, 240, 0.14); }
+  .badge-human { color: var(--amber); border-color: var(--amber); background: rgba(255, 202, 68, 0.18); animation: pulse-amber 1.1s infinite; }
 
-/* Floating HUD badges on map */
-#hud-top {
-  position: absolute; left: 12px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
-  pointer-events: none; max-width: calc(100% - 24px);
-}
-.pill {
-  background: rgba(7, 20, 23, 0.88); border: 1px solid var(--line);
-  padding: 3px 9px; font: 600 14px/1.25 "Saira Condensed", sans-serif;
-  font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px;
-}
-.pill.day { background: var(--pink); color: #260714; border-color: var(--pink); font-size: 16px; }
-.pill b { color: var(--sand); font-weight: 700; }
-.pill.day b { color: #260714; }
-.pill.cyan b { color: var(--cyan); }
+  #wl-top-stats {
+    display: flex; align-items: center; gap: 4px; overflow: hidden; flex-shrink: 1;
+  }
+  .lcd-pill {
+    display: flex; align-items: baseline; gap: 4px;
+    background: #061015; border: 1px solid #2b4452; border-top-color: #04090c;
+    padding: 2px 5px; white-space: nowrap;
+  }
+  .lcd-pill span { color: var(--muted); font-size: 9px; letter-spacing: 0.6px; }
+  .lcd-pill b { color: var(--green); font-size: 11px; }
+  .lcd-pill.accent-cyan b { color: var(--cyan); }
+  .lcd-pill.accent-amber b { color: var(--amber); }
 
-#hud-layers {
-  position: absolute; left: 12px; bottom: 12px; display: flex; gap: 5px; flex-wrap: wrap;
-}
-#hud-legend {
-  position: absolute; right: 12px; bottom: 12px;
-  background: rgba(7, 20, 23, 0.86); border: 1px solid var(--line);
-  padding: 6px 10px; font-size: 11px; color: var(--dim);
-  display: flex; gap: 10px; flex-wrap: wrap; pointer-events: none;
-}
-.sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
-#hint {
-  position: absolute; right: 12px; bottom: 44px;
-  background: rgba(7, 20, 23, 0.82); border: 1px solid var(--line);
-  padding: 3px 8px; font-size: 11px; color: var(--dim); pointer-events: none;
-}
+  /* X-COM BEVELED BUTTONS */
+  .xbtn {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.6px;
+    color: #d7effa; cursor: pointer; padding: 4px 7px;
+    background: linear-gradient(180deg, #354a57 0%, #1d2b34 100%);
+    border-top: 1px solid #6b8899; border-left: 1px solid #597280;
+    border-right: 1px solid #091015; border-bottom: 1px solid #070d11;
+    text-shadow: 0 1px 1px #000; white-space: nowrap;
+    transition: filter 0.1s;
+  }
+  .xbtn:hover:not(:disabled) { filter: brightness(1.18); border-top-color: var(--cyan); }
+  .xbtn:active:not(:disabled) {
+    border-top-color: #081014; border-left-color: #081014;
+    border-right-color: #5c7785; border-bottom-color: #5c7785;
+    transform: translateY(1px);
+  }
+  .xbtn.active {
+    background: linear-gradient(180deg, #1b5c4d 0%, #0d362d 100%);
+    border-top-color: var(--green); color: #baffcf;
+    box-shadow: inset 0 0 8px rgba(78, 245, 123, 0.28);
+  }
+  .xbtn.amber {
+    background: linear-gradient(180deg, #6b4e16 0%, #3d2a09 100%);
+    border-top-color: var(--amber); color: #ffe7a3;
+  }
+  .xbtn.danger {
+    background: linear-gradient(180deg, #692323 0%, #3b1010 100%);
+    border-top-color: var(--red); color: #ffc2c2;
+  }
+  .xbtn.full { width: 100%; text-align: center; }
+  .xbtn.sm { padding: 3px 5px; font-size: 9px; flex: 1; }
+  .xbtn.xs { padding: 2px 6px; font-size: 9px; }
+  .xbtn.pulse { animation: pulse-amber 1.1s infinite; }
 
-/* Right Command Deck */
-#deck {
-  display: grid; grid-template-rows: 38px minmax(0, 1fr);
-  background: var(--panel); border-left: 2px solid var(--line); min-height: 0;
-}
-#tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); background: var(--bg); }
-#tabs button {
-  border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--dim);
-  font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer;
-}
-#tabs button:last-child { border-right: 0; }
-#tabs button.on { background: var(--panel); color: var(--sand); box-shadow: inset 0 -2px 0 var(--pink); }
-.pane { display: none; overflow-y: auto; padding: 12px; min-height: 0; }
-.pane.on { display: block; }
+  @keyframes pulse-amber {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 202, 68, 0.45); }
+    50% { box-shadow: 0 0 12px 1px rgba(255, 202, 68, 0.72); }
+  }
 
-/* Portrait & Agent Card */
-.card { background: var(--bg); border: 1px solid var(--line); padding: 10px; margin-bottom: 10px; }
-.card h3 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; color: var(--sand); display: flex; justify-content: space-between; align-items: center; }
-.portrait-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; align-items: start; }
-.portrait-row svg { width: 82px; height: 96px; border: 1px solid var(--line); display: block; background: #1a3b3b; }
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 8px; font-size: 12px; }
-.stat-grid span { color: var(--dim); }
-.stat-grid b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
-.badge { display: inline-block; padding: 1px 6px; font: 600 11px/1.3 "Saira Condensed", sans-serif; text-transform: uppercase; border: 1px solid var(--line); }
-.badge.ok { background: #164028; color: var(--green); border-color: var(--green); }
-.badge.sleep { background: #473215; color: var(--sand); border-color: var(--sand); }
-.badge.dead { background: #4a181e; color: var(--red); border-color: var(--red); }
-.badge.human { background: var(--pink); color: #260714; border-color: var(--pink); }
+  /* RIGHT X-COM GEOSCAPE RAIL (170px) */
+  #wl-rail {
+    position: fixed; top: 38px; right: 6px; bottom: 6px; width: 170px; z-index: 25;
+    display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+  }
+  #wl-rail > .rail-box { pointer-events: auto; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .rail-title {
+    font-size: 9px; font-weight: 800; letter-spacing: 1.1px; color: var(--cyan);
+    border-bottom: 1px solid #2b4452; padding-bottom: 3px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .btn-row { display: flex; gap: 4px; }
+  .btn-row > .xbtn { flex: 1; }
+  .rail-lcd {
+    background: #061015; border: 1px solid #243b47; padding: 4px 6px;
+    color: var(--green); font-size: 10px; font-weight: 700;
+  }
+  .rail-sub { color: var(--muted); font-size: 9px; line-height: 1.3; }
+  .wl-slider { width: 100%; accent-color: var(--cyan); cursor: pointer; margin: 2px 0; }
+  .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 
-/* Forms & Intervention */
-.form-row { display: grid; gap: 6px; margin-bottom: 8px; }
-.form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.form-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-label.lbl { font-size: 11px; color: var(--dim); text-transform: uppercase; display: block; margin-bottom: 2px; }
-.toast {
-  background: #0a201b; border-left: 3px solid var(--cyan); padding: 6px 8px;
-  font: 12px/1.35 var(--mono); color: var(--ink); margin-top: 6px; white-space: pre-wrap;
-}
-.toast.err { border-left-color: var(--red); color: #ffb3b3; }
-pre.obs {
-  background: var(--abyss); border: 1px solid var(--line); padding: 8px;
-  font: 11px/1.4 var(--mono); color: var(--dim); max-height: 180px; overflow: auto;
-  white-space: pre-wrap; margin: 6px 0 0;
-}
+  /* Incident Radar Box (flex fills remaining right rail cleanly) */
+  .radar-box { flex: 1; min-height: 110px; overflow: hidden; }
+  #wl-incidents {
+    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+    padding-right: 2px;
+  }
+  .inc-row {
+    width: 100%; text-align: left; cursor: pointer; font-family: var(--mono);
+    background: #071218; border: 1px solid #243b47; border-left: 3px solid var(--cyan);
+    padding: 4px 5px; color: var(--text);
+  }
+  .inc-row:hover { background: #0d202b; }
+  .inc-row.sev-crit { border-left-color: var(--red); background: rgba(75, 14, 18, 0.55); }
+  .inc-row.sev-inst { border-left-color: var(--amber); background: rgba(58, 42, 10, 0.45); }
+  .inc-top { display: flex; justify-content: space-between; font-size: 8px; font-weight: 800; letter-spacing: 0.7px; }
+  .sev-crit .inc-tag { color: var(--red); }
+  .sev-inst .inc-tag { color: var(--amber); }
+  .sev-info .inc-tag { color: var(--cyan); }
+  .inc-day { color: var(--muted); }
+  .inc-title { font-size: 9.5px; font-weight: 700; margin-top: 1px; color: #effaff; }
+  .inc-sub { font-size: 8.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inc-empty { color: var(--muted); font-size: 9.5px; padding: 6px 4px; text-align: center; }
 
-/* Comms & Boards */
-.comm-item {
-  padding: 7px 8px; border-bottom: 1px solid rgba(44, 91, 89, 0.45); cursor: pointer;
-}
-.comm-item:hover { background: var(--panel-hi); }
-.comm-meta { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 6px; }
-.comm-meta b { color: var(--ink); }
-.comm-text { font: 400 14px/1.35 Spectral, Georgia, serif; color: var(--ink); margin-top: 2px; }
-.comm-item.wrote .comm-text { color: #d8f5ef; }
-.comm-item.died .comm-text, .comm-item.asleep .comm-text { color: var(--pink); font-family: Saira, sans-serif; font-size: 12px; }
-.comm-item.build .comm-text { color: var(--sand); font-family: Saira, sans-serif; font-size: 12px; }
+  /* BOTTOM STARCRAFT COMMAND BRIDGE (122px tall, stops clear of right rail) */
+  #wl-bridge {
+    position: fixed; left: 8px; right: 184px; bottom: 6px; height: 122px; z-index: 25;
+    display: flex; align-items: stretch; gap: 6px; max-width: 920px; margin: 0 auto;
+    padding: 6px;
+  }
 
-/* Telemetry bars */
-.mbar { display: grid; grid-template-columns: 92px 1fr 56px; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 12px; }
-.mbar-track { height: 10px; background: var(--abyss); border: 1px solid var(--line); position: relative; }
-.mbar-fill { height: 100%; }
-.kv-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
-.kv-table td { padding: 3px 4px; border-bottom: 1px solid rgba(44,91,89,0.4); }
-.kv-table td:last-child { text-align: right; font-family: var(--mono); color: var(--sand); }
+  /* Radar Minimap Module */
+  .mm-wrap {
+    width: 118px; flex-shrink: 0; display: flex; flex-direction: column;
+    background: #050d12; border: 2px solid #091217; border-right-color: #46606e; border-bottom-color: #46606e;
+    position: relative;
+  }
+  #wl-minimap { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .mm-lbl {
+    position: absolute; bottom: 2px; left: 4px; font-size: 8px; font-weight: 800;
+    color: rgba(127, 242, 255, 0.75); letter-spacing: 0.8px; pointer-events: none;
+    text-shadow: 0 1px 2px #000;
+  }
 
-/* Footer transport bar */
-footer {
-  display: flex; align-items: center; gap: 10px; padding: 0 14px;
-  background: var(--bg); border-top: 2px solid var(--line);
-}
-#scrub-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
-#scrub { flex: 1; accent-color: var(--pink); }
-.mono-sm { font: 12px/1 var(--mono); color: var(--dim); white-space: nowrap; }
+  /* CRT Portrait Window */
+  #wl-portrait-box {
+    width: 104px; flex-shrink: 0; position: relative; overflow: hidden;
+    background: #040c11; border: 2px solid #3a6878;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85);
+  }
+  .crt-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.06) saturate(1.08); }
+  .crt-bldg-wrap {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 55%, #122c38 0%, #050d12 78%);
+  }
+  .crt-bldg { width: 82%; height: 82%; object-fit: contain; image-rendering: auto; }
+  .crt-scan {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg, rgba(0, 0, 0, 0.24) 0px, rgba(0, 0, 0, 0.24) 1px,
+      transparent 1px, transparent 3px
+    );
+  }
+  .crt-tag {
+    position: absolute; bottom: 2px; left: 3px; right: 3px; text-align: center;
+    font-size: 8px; font-weight: 800; letter-spacing: 0.9px;
+    background: rgba(3, 9, 13, 0.82); padding: 1px 2px;
+  }
+  .crt-eq {
+    position: absolute; top: 4px; right: 4px; display: flex; gap: 2px; align-items: flex-end; height: 12px;
+  }
+  .crt-eq i {
+    display: block; width: 2.5px; background: var(--green); height: 5px;
+    animation: eqbar 0.55s ease-in-out infinite alternate;
+  }
+  .crt-eq i:nth-child(2) { animation-delay: 0.12s; }
+  .crt-eq i:nth-child(3) { animation-delay: 0.26s; }
+  .crt-eq i:nth-child(4) { animation-delay: 0.08s; }
+  @keyframes eqbar { from { height: 3px; } to { height: 12px; } }
+  .crt-idle {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px; color: var(--cyan-dim); font-size: 9px; font-weight: 800;
+  }
+  .crt-idle-ring {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px dashed rgba(92, 238, 255, 0.45);
+  }
 
-@media (max-width: 980px) {
-  #main { grid-template-columns: 1fr; grid-template-rows: 52vh minmax(0, 1fr); }
-  #deck { border-left: 0; border-top: 2px solid var(--line); }
-}
+  /* Center Unit / Machine Info */
+  #wl-unit-info {
+    flex: 1; min-width: 180px; background: #071218;
+    border: 1px solid #2b4452; border-top-color: #050c10; border-left-color: #050c10;
+    padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .unit-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .unit-name { font-size: 13px; font-weight: 800; color: #f4fbff; letter-spacing: 0.5px; }
+  .unit-model { font-size: 10px; font-weight: 700; }
+  .st-pill {
+    font-size: 8.5px; font-weight: 800; padding: 1px 5px; border: 1px solid; letter-spacing: 0.6px; margin-left: auto;
+  }
+  .st-pill.ok { color: var(--green); border-color: var(--green); background: rgba(78, 245, 123, 0.12); }
+  .st-pill.human { color: var(--amber); border-color: var(--amber); background: rgba(255, 202, 68, 0.18); }
+  .st-pill.warn { color: #ffad42; border-color: #ffad42; background: rgba(255, 173, 66, 0.16); }
+  .st-pill.dead { color: var(--red); border-color: var(--red); background: rgba(255, 82, 82, 0.16); }
+  .unit-bars { display: flex; align-items: center; gap: 8px; }
+  .ebar-wrap { flex: 1; max-width: 160px; height: 8px; background: #03080c; border: 1px solid #2d4957; padding: 1px; }
+  .ebar-fill { height: 100%; background: linear-gradient(90deg, #27c75b, #5bff96); transition: width 0.2s; }
+  .ebar-fill.mid { background: linear-gradient(90deg, #d4961a, #ffd659); }
+  .ebar-fill.low { background: linear-gradient(90deg, #c92626, #ff6464); }
+  .unit-meta, .unit-meta-line { font-size: 10px; color: #b7d7e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .unit-meta b, .unit-meta-line b { color: #fff; }
+  .unit-inv { display: flex; gap: 4px; flex-wrap: wrap; max-height: 20px; overflow: hidden; }
+  .inv-chip { background: #10242e; border: 1px solid #2d5163; padding: 1px 5px; font-size: 9px; color: #b9e8fa; }
+  .inv-empty { color: var(--muted); font-size: 9.5px; }
+  .unit-quote { color: var(--muted); font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 3x3 StarCraft Command Card */
+  #wl-cmd-card {
+    width: 214px; flex-shrink: 0; display: grid;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px;
+  }
+  .cmd-btn {
+    position: relative; font-family: var(--mono); cursor: pointer;
+    background: linear-gradient(180deg, #2d404c 0%, #16232b 100%);
+    border-top: 1px solid #688799; border-left: 1px solid #526e7d;
+    border-right: 1px solid #070d11; border-bottom: 1px solid #060b0f;
+    color: #d9f3ff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1px; line-height: 1;
+  }
+  .cmd-btn:hover:not(:disabled) { border-top-color: var(--cyan); filter: brightness(1.2); }
+  .cmd-btn.active {
+    background: linear-gradient(180deg, #1b5c4d 0%, #0d362d 100%);
+    border-top-color: var(--green); color: #c4ffd7;
+  }
+  .cmd-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+  .cmd-key { position: absolute; top: 2px; left: 3px; font-size: 8px; color: var(--amber); font-weight: 800; }
+  .cmd-ico { font-size: 12px; margin-bottom: 1px; }
+  .cmd-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.4px; }
+
+  /* INLINE ORDER INPUT BAR (floats cleanly right above bottom bridge when active) */
+  #wl-order-bar {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 134px; z-index: 28;
+    display: none; align-items: center; gap: 6px; padding: 6px 8px;
+    width: min(680px, calc(100vw - 210px));
+  }
+  #wl-order-bar.open { display: flex; }
+  .ob-title { font-size: 9.5px; font-weight: 800; color: var(--amber); white-space: nowrap; }
+
+  /* LEFT SLIDE-OUT TACTICAL DRAWER */
+  #wl-drawer {
+    position: fixed; top: 38px; left: 8px; bottom: 136px; width: 356px; z-index: 28;
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  #wl-drawer.open { display: flex; }
+  .drw-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 9px; background: #101b22; border-bottom: 1px solid #355464;
+    font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--cyan);
+  }
+  .drw-tabs { display: flex; gap: 4px; padding: 6px 9px 0; }
+  .drw-body { flex: 1; overflow-y: auto; padding: 8px 9px; display: flex; flex-direction: column; gap: 8px; }
+  .drw-sec {
+    font-size: 9px; font-weight: 800; letter-spacing: 1px; color: var(--amber);
+    border-bottom: 1px solid #263e4a; padding-bottom: 3px; margin-top: 2px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .form-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 9px; color: var(--muted); font-weight: 700; }
+  .wl-input {
+    font-family: var(--mono); font-size: 10.5px; color: #e8f7ff;
+    background: #061015; border: 1px solid #335566; padding: 4px 6px; outline: none; user-select: text;
+  }
+  .wl-input:focus { border-color: var(--cyan); }
+  .wl-input.grow { flex: 1; min-width: 80px; }
+  .wl-input.sm { width: 150px; }
+  .wl-input.xs { width: 76px; }
+
+  .rec-list, .comms-list, .boards-list, .faction-table { display: flex; flex-direction: column; gap: 4px; }
+  .rec-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    background: #07131a; border: 1px solid #26414f; padding: 5px 6px;
+  }
+  .rec-name { font-weight: 700; color: #effaff; font-size: 10.5px; }
+  .rec-meta { color: var(--muted); font-size: 9px; }
+  .rec-acts { display: flex; gap: 4px; }
+
+  .board-card { background: #07131a; border: 1px solid #2a4959; padding: 5px 6px; }
+  .board-head { font-size: 9px; font-weight: 800; color: var(--cyan); margin-bottom: 3px; }
+  .board-ln { font-size: 9.5px; color: #cbe6f2; line-height: 1.35; }
+  .comm-row {
+    background: #07131a; border: 1px solid #203744; padding: 5px 6px; cursor: pointer;
+  }
+  .comm-row:hover { border-color: var(--cyan); }
+  .comm-meta { display: flex; gap: 6px; font-size: 9px; color: var(--muted); }
+  .comm-day { margin-left: auto; }
+  .comm-txt { font-size: 10px; color: #e2f5ff; margin-top: 2px; line-height: 1.35; }
+
+  .fac-row {
+    display: flex; align-items: center; gap: 7px; background: #07131a;
+    border: 1px solid #223b48; padding: 4px 7px; font-size: 10px;
+  }
+  .fac-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .fac-name { font-weight: 700; flex: 1; }
+  .fac-val { color: var(--muted); font-size: 9.5px; }
+
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sc-card { background: #07131a; border: 1px solid #2b4a59; padding: 6px; }
+  .sc-k { font-size: 8.5px; color: var(--cyan); font-weight: 800; letter-spacing: 0.8px; }
+  .sc-v { font-size: 13px; color: var(--green); font-weight: 800; margin: 2px 0; }
+  .sc-s { font-size: 9px; color: var(--muted); }
+
+  /* TOAST NOTIFICATION (positioned clear of left drawer and right rail) */
+  .wl-toast {
+    position: fixed; top: 40px; right: 186px; left: auto; transform: translateY(-10px);
+    z-index: 40; opacity: 0; pointer-events: none; transition: all 0.18s;
+    background: #08151d; border: 1px solid var(--cyan); padding: 5px 12px;
+    font-size: 10.5px; font-weight: 700; color: #eaf9ff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  }
+  .wl-toast.show { opacity: 1; transform: translateY(0); }
+  .wl-toast.tone-ok { border-color: var(--green); color: #c4ffd7; }
+  .wl-toast.tone-warn { border-color: var(--amber); color: #ffe7a3; }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #071015; }
+  ::-webkit-scrollbar-thumb { background: #2d4957; }
 </style>
 </head>
 <body>
-<div id="shell">
-  <header>
-    <div class="brand">
-      <b>AGENTWORLD</b>
-      <span>Tactical Colony Console</span>
-    </div>
+  <canvas id="wl-canvas"></canvas>
 
-    <div class="seg" role="tablist">
-      <button id="mode-live" class="on">Live Playable</button>
-      <button id="mode-rec">Recorded Replay</button>
+  <!-- TOP X-COM TACTICAL HEADER -->
+  <header id="wl-top">
+    <div class="top-left">
+      <span class="brand-tag">WORLD LAB</span>
+      <span id="wl-mode-badge" class="wl-badge badge-paused">BOOTING</span>
+      <span id="wl-mission-name">BARE HANDS · LIVE</span>
     </div>
-
-    <div id="live-controls" class="ctrl-group">
-      <select id="world-kind" title="Physics ruleset">
-        <option value="bare_hands">Bare Hands (latest)</option>
-        <option value="free_words">Free Words</option>
-        <option value="shared">Shared Ground</option>
-      </select>
-      <input id="seed-in" type="number" value="1701" style="width:74px" title="Map seed">
-      <select id="people-in" title="Population">
-        <option value="50">50 beings</option>
-        <option value="100">100 beings</option>
-        <option value="200">200 beings</option>
-      </select>
-      <button id="btn-new" class="btn gold">New World</button>
+    <div id="wl-top-stats"></div>
+    <div class="top-right">
+      <button class="xbtn xs" id="btn-view-mode">2D SURFACE</button>
+      <button class="xbtn xs" id="btn-sfx">SFX: OFF</button>
     </div>
-
-    <div id="rec-controls" class="ctrl-group" style="display:none">
-      <select id="rec-select" style="min-width:250px"></select>
-      <button id="btn-reload-rec" class="btn sm">Refresh</button>
-    </div>
-
-    <span style="flex:1"></span>
-    <span id="conn-badge" class="badge ok">SSE READY</span>
-    <button id="btn-export" class="btn sm" title="Export live world + institutions_v2 scorecard">Export</button>
   </header>
 
-  <div id="main">
-    <div id="stage">
-      <canvas id="map"></canvas>
-      <div id="hud-top"></div>
-      <div id="hint">Drag: pan · Wheel: zoom · Click: inspect · Shift+Click (when possessing): move</div>
-      <div id="hud-layers">
-        <button id="lay-proj" class="btn sm on">Isometric</button>
-        <button id="lay-arcs" class="btn sm on">Arcs</button>
-        <button id="lay-aquifer" class="btn sm on">Aquifers</button>
-        <button id="lay-labels" class="btn sm on">Names</button>
-        <button id="lay-color" class="btn sm">Color: Model</button>
-        <button id="lay-fit" class="btn sm">Fit</button>
+  <!-- RIGHT X-COM GEOSCAPE RAIL -->
+  <aside id="wl-rail">
+    <section class="plate rail-box">
+      <div class="rail-title"><span>CHRONO / TURN</span></div>
+      <div id="wl-time-controls"></div>
+    </section>
+
+    <section class="plate rail-box">
+      <div class="rail-title"><span>GEOSCAPE OPTICS</span></div>
+      <div class="layer-grid">
+        <button class="xbtn sm active" data-layer="spin">SPIN</button>
+        <button class="xbtn sm active" data-layer="arcs">ARCS</button>
+        <button class="xbtn sm active" data-layer="resources">NODES</button>
+        <button class="xbtn sm active" data-layer="grid">GRID</button>
+        <button class="xbtn sm active" data-layer="labels">LABELS</button>
+        <button class="xbtn sm active" data-layer="aquifers">DEEP</button>
       </div>
-      <div id="hud-legend">
-        <span><i class="sw" style="background:#ff7666"></i>deepseek41</span>
-        <span><i class="sw" style="background:#56d8e6"></i>qwen4</span>
-        <span><i class="sw" style="background:#f3c864"></i>inkling2mini</span>
-        <span><i class="sw" style="background:#9d97d9"></i>gptoss120b</span>
-        <span><i class="sw" style="background:#7de08e"></i>gemma4</span>
-        <span><i class="sw" style="background:#ff7aa8"></i>kimi31pro</span>
+      <div class="btn-row">
+        <button class="xbtn sm" id="btn-zoom-out">−</button>
+        <button class="xbtn sm" id="btn-zoom-reset">1:1</button>
+        <button class="xbtn sm" id="btn-zoom-in">+</button>
       </div>
+    </section>
+
+    <section class="plate rail-box">
+      <div class="rail-title"><span>COMMAND MODULES</span></div>
+      <button class="xbtn full" data-drawer="missions">MISSIONS / TAIL</button>
+      <button class="xbtn full" data-drawer="comms">COMMS & BOARDS</button>
+      <button class="xbtn full" data-drawer="scorecard">V2 SCORECARD</button>
+      <button class="xbtn full amber" data-drawer="shocks">WORLD SHOCKS</button>
+    </section>
+
+    <section class="plate rail-box radar-box">
+      <div class="rail-title"><span>INCIDENT RADAR</span></div>
+      <div id="wl-incidents">
+        <div class="inc-empty">SCANNING SECTOR...</div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- LEFT SLIDE-OUT TACTICAL DRAWER -->
+  <section id="wl-drawer" class="plate"></section>
+
+  <!-- INLINE ORDER INPUT BAR -->
+  <div id="wl-order-bar" class="plate"></div>
+
+  <!-- BOTTOM STARCRAFT COMMAND BRIDGE -->
+  <footer id="wl-bridge" class="plate">
+    <div class="mm-wrap">
+      <canvas id="wl-minimap" width="128" height="106"></canvas>
+      <span class="mm-lbl">GEOSCAPE</span>
     </div>
-
-    <aside id="deck">
-      <nav id="tabs">
-        <button class="on" data-tab="inspect">Inspect</button>
-        <button data-tab="comms">Comms</button>
-        <button data-tab="telemetry">Metrics</button>
-        <button data-tab="audit">Log</button>
-      </nav>
-
-      <!-- TAB 1: INSPECT & INTERVENE -->
-      <div id="pane-inspect" class="pane on">
-        <div id="selected-card" class="card">
-          <h3><span>Selected Entity</span><span id="sel-badge" class="badge">None</span></h3>
-          <div id="sel-body" style="color:var(--dim);font-size:13px">Click any agent or machine on the map to inspect their status, inventory, messages, or take direct control.</div>
-        </div>
-
-        <div id="agent-intervene" class="card" style="display:none">
-          <h3>
-            <span>Agent Intervention</span>
-            <button id="btn-possess" class="btn sm primary">Possess Seat</button>
-          </h3>
-          <div class="form-row">
-            <div class="form-2">
-              <div>
-                <label class="lbl">Action</label>
-                <select id="act-do" style="width:100%">
-                  <option value="gather">gather (here)</option>
-                  <option value="move">move (x y)</option>
-                  <option value="say">say (message)</option>
-                  <option value="write">write (public board)</option>
-                  <option value="give">give (energy/matter)</option>
-                  <option value="build">build (new/machine)</option>
-                  <option value="take">take (from machine)</option>
-                  <option value="lock">lock (machine)</option>
-                  <option value="open">open (machine)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl">To / Target</label>
-                <input id="act-to" type="text" placeholder="all, name, x y, new" style="width:100%">
-              </div>
-            </div>
-            <div class="form-2">
-              <div>
-                <label class="lbl">What</label>
-                <input id="act-what" type="text" placeholder="energy, ore, salt..." style="width:100%">
-              </div>
-              <div>
-                <label class="lbl">Units</label>
-                <input id="act-units" type="number" step="0.5" value="1" style="width:100%">
-              </div>
-            </div>
-            <div>
-              <label class="lbl">Text / Description / Lock Word</label>
-              <input id="act-text" type="text" placeholder="Message, board line, machine description..." style="width:100%">
-            </div>
-            <div style="display:flex;gap:6px">
-              <button id="btn-exec-act" class="btn primary" style="flex:1">Execute Action</button>
-              <button id="btn-show-view" class="btn sm">Agent Page</button>
-            </div>
-          </div>
-          <div id="act-result"></div>
-          <pre id="agent-obs" class="obs" style="display:none"></pre>
-        </div>
-
-        <div id="world-intervene" class="card">
-          <h3><span>World Physics & Shocks</span><span class="badge">Live Only</span></h3>
-          <div class="form-row">
-            <div>
-              <label class="lbl">Bare-Hands Energy Cap (<span id="byhand-val">0.60</span> → max <span id="byhand-e">1.80</span> E/work)</label>
-              <div style="display:flex;gap:6px;align-items:center">
-                <input id="byhand-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.60" style="flex:1;accent-color:var(--sand)">
-                <button id="btn-byhand" class="btn sm gold">Apply</button>
-              </div>
-            </div>
-            <div class="form-3">
-              <div>
-                <label class="lbl">Energy Grant</label>
-                <input id="grant-amt" type="number" step="1" value="10" style="width:100%">
-              </div>
-              <div>
-                <label class="lbl">Target</label>
-                <select id="grant-target" style="width:100%">
-                  <option value="selected">Selected</option>
-                  <option value="all">All living</option>
-                </select>
-              </div>
-              <div style="align-self:end">
-                <button id="btn-grant" class="btn sm" style="width:100%">Inject</button>
-              </div>
-            </div>
-            <div class="form-3">
-              <div>
-                <label class="lbl">Aquifer Shock</label>
-                <select id="shock-store" style="width:100%"><option value="0">Store #0</option></select>
-              </div>
-              <div>
-                <label class="lbl">Delta %</label>
-                <input id="shock-pct" type="number" step="5" value="-30" style="width:100%">
-              </div>
-              <div style="align-self:end">
-                <button id="btn-shock" class="btn sm" style="width:100%">Shock</button>
-              </div>
-            </div>
-            <div>
-              <label class="lbl">Broadcast World Notice (Public Board)</label>
-              <div style="display:flex;gap:6px">
-                <input id="notice-text" type="text" placeholder="Announce rule, price, or shock..." style="flex:1">
-                <button id="btn-notice" class="btn sm">Post</button>
-              </div>
-            </div>
-          </div>
-          <div id="world-result"></div>
-        </div>
-      </div>
-
-      <!-- TAB 2: COMMS & PUBLIC BOARDS -->
-      <div id="pane-comms" class="pane">
-        <div class="card">
-          <h3>
-            <span>Comms & Events</span>
-            <select id="comm-filter" style="font-size:11px;padding:2px 6px">
-              <option value="all">All</option>
-              <option value="wrote">Public Boards</option>
-              <option value="say">Speech</option>
-              <option value="build">Builds</option>
-              <option value="alerts">Sleep/Death</option>
-            </select>
-          </h3>
-          <div id="comms-list"></div>
-        </div>
-        <div class="card">
-          <h3><span>Public Writing Boards</span><span id="boards-count" class="badge">0</span></h3>
-          <div id="boards-list" style="font-size:12px"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: TELEMETRY & INSTITUTIONS_V2 -->
-      <div id="pane-telemetry" class="pane">
-        <div class="card">
-          <h3><span>Model-Tier Stratification</span><span class="badge">Mean E / Seat</span></h3>
-          <div id="model-bars"></div>
-        </div>
-        <div class="card">
-          <h3><span>Regional Deep Aquifers</span></h3>
-          <div id="store-bars"></div>
-        </div>
-        <div class="card">
-          <h3><span>v2 Institutional Scorecard</span><span id="v2-badge" class="badge">Live</span></h3>
-          <div id="v2-body" style="color:var(--dim);font-size:12px"></div>
-        </div>
-      </div>
-
-      <!-- TAB 4: INTERVENTION AUDIT LOG -->
-      <div id="pane-audit" class="pane">
-        <div class="card">
-          <h3><span>Human Intervention Log</span><span id="audit-count" class="badge">0</span></h3>
-          <p style="margin:0 0 8px;color:var(--dim);font-size:12px">Every human seat possession, action, and world-physics adjustment is logged separately from autonomous runs to preserve experimental provenance.</p>
-          <div id="audit-list"></div>
-        </div>
-      </div>
-    </aside>
-  </div>
-
-  <footer>
-    <button id="btn-play" class="btn primary" style="min-width:86px">Play</button>
-    <button id="btn-step" class="btn">Step +1d</button>
-    <div class="seg">
-      <button class="sp on" data-s="1">1×</button>
-      <button class="sp" data-s="3">3×</button>
-      <button class="sp" data-s="8">8×</button>
-    </div>
-    <div id="scrub-wrap">
-      <span id="scrub-label" class="mono-sm">DAY 1</span>
-      <input id="scrub" type="range" min="0" max="0" value="0" disabled>
-    </div>
-    <span id="status-text" class="mono-sm">Ready</span>
+    <div id="wl-portrait-box"></div>
+    <div id="wl-unit-info"></div>
+    <div id="wl-cmd-card"></div>
   </footer>
-</div>
 
-<script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  <div id="wl-toast" class="wl-toast"></div>
 
-const MODEL_COL = {
-  deepseek41: '#ff7666',
-  qwen4: '#56d8e6',
-  inkling2mini: '#f3c864',
-  gptoss120b: '#9d97d9',
-  gemma4: '#7de08e',
-  kimi31pro: '#ff7aa8',
-  scripted: '#b8c4d9',
-};
-const SITE_COL = {
-  energy: '#f2c357',
-  ore: '#8fa4b8',
-  copper: '#e08955',
-  salt: '#f2f7f5',
-  coal: '#495559',
-  clay: '#c9785a',
-  sand: '#e8d094',
-  stone: '#8b9999',
-  fibre: '#6ec47e',
-};
-
-const state = {
-  mode: 'live',          // 'live' | 'recorded'
-  liveSnap: null,
-  recorded: null,
-  recFrameIdx: 0,
-  playing: false,
-  speed: 1,
-  recTimer: null,
-  selected: null,        // {type: 'agent'|'machine', id: name|num}
-  layers: { iso: true, arcs: true, aquifer: true, labels: true, colorBy: 'model' },
-  cam: { x: 0, y: 0, zoom: 1 },
-  drag: null,
-  animT: 0,
-  prevPos: new Map(),
-  interp: 1,
-};
-
-function currentFrame() {
-  if (state.mode === 'live') return state.liveSnap;
-  if (!state.recorded || !state.recorded.frames.length) return null;
-  const f = state.recorded.frames[state.recFrameIdx];
-  return {
-    ...f,
-    terrain: {
-      ...state.recorded.terrain,
-      stores: f.stores || state.recorded.terrain.stores,
-    },
-    interventions: [],
-    by_hand: null,
-  };
-}
-
-/* ---------- Procedural Alpha Centauri Helmet Portrait ---------- */
-const hashStr = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-function helmetSvg(name, model) {
-  const h = hashStr(name);
-  const c = MODEL_COL[model] || '#7ce08b';
-  const k = h % 4;
-  const vis = [
-    `<path d="M28 46H76V64Q52 78 28 64Z" fill="#071417"/><path d="M34 52h12v6h-12zM58 52h12v6h-12z" fill="#fff"/>`,
-    `<ellipse cx="52" cy="56" rx="23" ry="13" fill="#071417"/><circle cx="52" cy="56" r="7" fill="#fff"/><circle cx="52" cy="56" r="3" fill="${c}"/>`,
-    `<path d="M30 50H74V58H30Z" fill="#071417"/><path d="M36 54H${50 + h % 16}" stroke="#fff" stroke-width="3"/>`,
-    `<circle cx="42" cy="55" r="9" fill="#071417"/><circle cx="62" cy="55" r="9" fill="#071417"/><circle cx="43" cy="54" r="3.4" fill="#fff"/><circle cx="63" cy="54" r="3.4" fill="#fff"/>`
-  ][k];
-  const top = [
-    `<path d="M52 22V8" stroke="${c}" stroke-width="4"/><circle cx="52" cy="8" r="5" fill="#fff"/>`,
-    `<path d="M30 30L20 12M74 30L84 12" stroke="${c}" stroke-width="5"/>`,
-    `<path d="M40 24Q52 2 64 24Z" fill="#fff9"/>`,
-    `<rect x="18" y="46" width="10" height="22" rx="3" fill="#fff9"/><rect x="76" y="46" width="10" height="22" rx="3" fill="#fff9"/>`
-  ][(h >> 4) % 4];
-  return `<svg viewBox="0 0 104 124"><rect width="104" height="124" fill="#17383a"/><path d="M0 30H104M0 62H104M0 94H104" stroke="#265452" stroke-width="2"/>${top}<path d="M10 124Q12 96 38 92H66Q92 96 94 124Z" fill="${c}"/><path d="M66 92Q92 96 94 124H74Z" fill="#0004"/><path d="M42 80H62V96H42Z" fill="#071417"/><path d="M26 54Q26 22 52 22T78 54V68Q78 86 52 86T26 68Z" fill="${c}"/><path d="M58 22Q78 26 78 54V68Q78 84 58 86Q70 60 58 22Z" fill="#0003"/>${vis}<path d="M34 34Q40 27 48 27" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
-}
-
-/* ---------- Canvas Projection & Renderer ---------- */
-const cv = $('map');
-const ctx = cv.getContext('2d');
-let CW = 0, CH = 0;
-
-function resizeCanvas() {
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  CW = cv.clientWidth;
-  CH = cv.clientHeight;
-  cv.width = Math.max(1, Math.floor(CW * dpr));
-  cv.height = Math.max(1, Math.floor(CH * dpr));
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-function fitCamera() {
-  const fr = currentFrame();
-  if (!fr || !CW || !CH) return;
-  const Z = fr.terrain.size || 28;
-  state.cam.x = 0;
-  state.cam.y = 0;
-  state.cam.zoom = state.layers.iso ? Math.min(CW / (Z * 26), CH / (Z * 14.5)) : Math.min((CW - 60) / (Z * 20), (CH - 80) / (Z * 20));
-  state.cam.zoom = Math.max(0.35, Math.min(2.6, state.cam.zoom));
-}
-
-function worldToScreen(gx, gy, Z) {
-  const cx = CW / 2 + state.cam.x;
-  const cy = CH / 2 + state.cam.y;
-  const z = state.cam.zoom;
-  if (state.layers.iso) {
-    const tw = 24 * z, th = 12 * z;
-    const dx = gx - Z / 2, dy = gy - Z / 2;
-    return [cx + (dx - dy) * tw / 2, cy + (dx + dy) * th / 2];
-  } else {
-    const cell = 20 * z;
-    return [cx + (gx - Z / 2 + 0.5) * cell, cy + (gy - Z / 2 + 0.5) * cell];
-  }
-}
-
-function screenToTile(sx, sy, Z) {
-  const cx = CW / 2 + state.cam.x;
-  const cy = CH / 2 + state.cam.y;
-  const z = state.cam.zoom;
-  if (state.layers.iso) {
-    const tw = 24 * z, th = 12 * z;
-    const u = (sx - cx) / (tw / 2);
-    const v = (sy - cy) / (th / 2);
-    const gx = Math.round((u + v) / 2 + Z / 2);
-    const gy = Math.round((v - u) / 2 + Z / 2);
-    return [Math.max(0, Math.min(Z - 1, gx)), Math.max(0, Math.min(Z - 1, gy))];
-  } else {
-    const cell = 20 * z;
-    const gx = Math.floor((sx - cx) / cell + Z / 2);
-    const gy = Math.floor((sy - cy) / cell + Z / 2);
-    return [Math.max(0, Math.min(Z - 1, gx)), Math.max(0, Math.min(Z - 1, gy))];
-  }
-}
-
-function wealthColor(en) {
-  const t = Math.max(0, Math.min(1, en / 120));
-  const r = Math.round(90 + 165 * t);
-  const g = Math.round(70 + 160 * t);
-  const b = Math.round(130 - 60 * t);
-  return `rgb(${r},${g},${b})`;
-}
-
-const hitTargets = [];
-
-function draw() {
-  requestAnimationFrame(draw);
-  state.animT += 0.025;
-  state.interp = Math.min(1, state.interp + 0.12);
-  if (!CW || !CH) return;
-
-  // Deep ocean backdrop
-  const grad = ctx.createLinearGradient(0, 0, 0, CH);
-  grad.addColorStop(0, '#07171b');
-  grad.addColorStop(1, '#0d2930');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, CW, CH);
-
-  const fr = currentFrame();
-  if (!fr) return;
-  const Z = fr.terrain.size || 28;
-  const z = state.cam.zoom;
-  hitTargets.length = 0;
-
-  // 1. Planet surface polygon / grid
-  if (state.layers.iso) {
-    const c0 = worldToScreen(0, 0, Z);
-    const c1 = worldToScreen(Z, 0, Z);
-    const c2 = worldToScreen(Z, Z, Z);
-    const c3 = worldToScreen(0, Z, Z);
-    const depth = 14 * z;
-
-    // Cliff sides (Alpha Centauri ochre/rust crust)
-    ctx.fillStyle = '#532519';
-    ctx.beginPath();
-    ctx.moveTo(c3[0], c3[1]); ctx.lineTo(c2[0], c2[1]);
-    ctx.lineTo(c2[0], c2[1] + depth); ctx.lineTo(c3[0], c3[1] + depth);
-    ctx.closePath(); ctx.fill();
-
-    ctx.fillStyle = '#3a1811';
-    ctx.beginPath();
-    ctx.moveTo(c2[0], c2[1]); ctx.lineTo(c1[0], c1[1]);
-    ctx.lineTo(c1[0], c1[1] + depth); ctx.lineTo(c2[0], c2[1] + depth);
-    ctx.closePath(); ctx.fill();
-
-    // Top crust surface
-    const sg = ctx.createLinearGradient(c0[0], c0[1], c2[0], c2[1]);
-    sg.addColorStop(0, '#7c3d26');
-    sg.addColorStop(0.5, '#9d5634');
-    sg.addColorStop(1, '#6c3422');
-    ctx.fillStyle = sg;
-    ctx.beginPath();
-    ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]);
-    ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]);
-    ctx.closePath(); ctx.fill();
-
-    // Subtle grid lines
-    ctx.strokeStyle = 'rgba(255, 224, 188, 0.08)';
-    ctx.lineWidth = 1;
-    const step = Z > 40 ? 4 : 2;
-    ctx.beginPath();
-    for (let i = 0; i <= Z; i += step) {
-      const a = worldToScreen(i, 0, Z), b = worldToScreen(i, Z, Z);
-      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-      const c = worldToScreen(0, i, Z), d = worldToScreen(Z, i, Z);
-      ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
-    }
-    ctx.stroke();
-  } else {
-    const tl = worldToScreen(-0.5, -0.5, Z);
-    const br = worldToScreen(Z - 0.5, Z - 0.5, Z);
-    ctx.fillStyle = '#142b2d';
-    ctx.fillRect(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);
-    ctx.strokeStyle = 'rgba(87, 214, 204, 0.10)';
-    ctx.lineWidth = 1;
-    const step = Z > 40 ? 4 : 2;
-    ctx.beginPath();
-    for (let i = 0; i <= Z; i += step) {
-      const a = worldToScreen(i - 0.5, -0.5, Z), b = worldToScreen(i - 0.5, Z - 0.5, Z);
-      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-      const c = worldToScreen(-0.5, i - 0.5, Z), d = worldToScreen(Z - 0.5, i - 0.5, Z);
-      ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]);
-    }
-    ctx.stroke();
-    ctx.strokeStyle = '#38706c';
-    ctx.strokeRect(tl[0], tl[1], br[0] - tl[0], br[1] - tl[1]);
-  }
-
-  // 2. Regional Deep Aquifers glow
-  if (state.layers.aquifer && fr.terrain.stores) {
-    for (const st of fr.terrain.stores) {
-      const [sx, sy] = worldToScreen(st.x, st.y, Z);
-      const rad = (50 + (st.pct / 100) * 60) * z;
-      const ag = ctx.createRadialGradient(sx, sy, 2, sx, sy, rad);
-      ag.addColorStop(0, `rgba(63, 214, 204, ${0.26 * (st.pct / 100)})`);
-      ag.addColorStop(1, 'rgba(63, 214, 204, 0)');
-      ctx.fillStyle = ag;
-      ctx.beginPath();
-      ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // 3. Resource sites (springs, deep sites, minerals)
-  for (const s of (fr.terrain.sites || [])) {
-    const [sx, sy] = worldToScreen(s.x, s.y, Z);
-    const col = SITE_COL[s.what] || '#ccc';
-    if (s.what === 'energy') {
-      ctx.fillStyle = s.deep > 0 ? 'rgba(87, 214, 204, 0.42)' : 'rgba(242, 195, 87, 0.30)';
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, 6.2 * z, (state.layers.iso ? 3.2 : 6.2) * z, 0, 0, Math.PI * 2);
-      ctx.fill();
-      if (s.deep > 0) {
-        ctx.strokeStyle = 'rgba(87, 214, 204, 0.85)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    } else {
-      ctx.fillStyle = col;
-      ctx.globalAlpha = 0.55;
-      ctx.fillRect(sx - 2.2 * z, sy - 2.2 * z, 4.4 * z, 4.4 * z);
-      ctx.globalAlpha = 1;
-    }
-  }
-
-  // 4. Trade & Comms Arcs
-  if (state.layers.arcs && fr.arcs) {
-    for (const a of fr.arcs) {
-      const [x1, y1] = worldToScreen(a.x1, a.y1, Z);
-      const [x2, y2] = worldToScreen(a.x2, a.y2, Z);
-      const mx = (x1 + x2) / 2;
-      const d = Math.hypot(x2 - x1, y2 - y1);
-      const my = (y1 + y2) / 2 - Math.min(75, 16 + d * 0.25);
-
-      ctx.save();
-      if (a.kind === 'give') {
-        const isE = a.what === 'energy';
-        ctx.strokeStyle = isE ? 'rgba(244, 194, 103, 0.72)' : 'rgba(87, 214, 204, 0.62)';
-        ctx.lineWidth = Math.max(1.2, Math.min(3.2, (1 + Math.log1p(a.units || 1) * 0.6)));
-      } else {
-        ctx.strokeStyle = 'rgba(255, 122, 168, 0.28)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 4]);
-      }
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.quadraticCurveTo(mx, my, x2, y2);
-      ctx.stroke();
-
-      // Travelling light pulse for transfers
-      if (a.kind === 'give') {
-        const t = (state.animT * 0.65 + (a.x1 * 0.17 + a.y2 * 0.13)) % 1;
-        const px = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * mx + t * t * x2;
-        const py = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * my + t * t * y2;
-        ctx.fillStyle = a.what === 'energy' ? '#fff3c4' : '#c7fff9';
-        ctx.beginPath();
-        ctx.arc(px, py, 2.3 * Math.min(1.4, z), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-  }
-
-  // 5. Machines & Deep Wells (3D isometric towers)
-  const sortedMachines = [...(fr.machines || [])].sort((a, b) => (a.x + a.y) - (b.x + b.y));
-  for (const m of sortedMachines) {
-    const [sx, sy] = worldToScreen(m.x, m.y, Z);
-    const isSel = state.selected && state.selected.type === 'machine' && state.selected.id === m.id;
-    const isDeep = (m.deep_energy > 0) || (m.does && m.does.deep) || /deep|pump|well/i.test(m.about || '');
-    const h = Math.max(8, Math.min(40, (7 + m.strength * 5) * z));
-    const w = Math.max(6, 9 * z);
-
-    // Shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.beginPath();
-    ctx.ellipse(sx, sy + 2, w * 0.9, w * 0.45, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Tower body
-    const baseCol = isDeep ? '#2ea8a3' : '#c48642';
-    ctx.fillStyle = baseCol;
-    ctx.fillRect(sx - w / 2, sy - h, w, h);
-    ctx.fillStyle = isDeep ? '#73fff6' : '#ffe2a8';
-    ctx.fillRect(sx - w / 2, sy - h, w, 3 * Math.max(0.7, z));
-
-    // Lock halo
-    if (m.locked) {
-      ctx.strokeStyle = '#f3c864';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(sx, sy - h / 2, w * 0.95, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    if (isSel) {
-      ctx.strokeStyle = '#ff7aa8';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(sx, sy - h / 2, w * 1.4, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    if (state.layers.labels && z >= 0.65) {
-      ctx.font = `600 ${Math.max(10, 11 * Math.min(1.2, z))}px "Saira Condensed", sans-serif`;
-      ctx.fillStyle = '#d6fffb';
-      ctx.textAlign = 'center';
-      ctx.fillText(`#${m.id}${m.builders.length > 1 ? ` (${m.builders.length})` : ''}`, sx, sy - h - 4);
-    }
-    hitTargets.push({ type: 'machine', id: m.id, x: sx, y: sy - h / 2, r: Math.max(11, w * 1.2) });
-  }
-
-  // 6. Agents
-  const alivePeople = (fr.people || []).filter(p => p.alive && p.x >= 0);
-  alivePeople.sort((a, b) => (a.x + a.y) - (b.x + b.y));
-  for (const p of alivePeople) {
-    const prev = state.prevPos.get(p.name);
-    const gx = prev ? prev[0] + (p.x - prev[0]) * state.interp : p.x;
-    const gy = prev ? prev[1] + (p.y - prev[1]) * state.interp : p.y;
-    const [sx, sy] = worldToScreen(gx, gy, Z);
-    const col = state.layers.colorBy === 'model' ? (MODEL_COL[p.model] || '#eef4e6') : wealthColor(p.energy);
-    const r = Math.max(3.6, (4.2 + Math.min(4, Math.sqrt(Math.max(0, p.energy)) * 0.28)) * Math.min(1.3, z));
-    const isSel = state.selected && state.selected.type === 'agent' && state.selected.id === p.name;
-
-    if (p.possessed) {
-      ctx.strokeStyle = '#ff7aa8';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(sx, sy, r + 5 + Math.sin(state.animT * 3) * 1.5, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    if (isSel) {
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sx, sy, r + 4, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    ctx.arc(sx, sy, r, 0, Math.PI * 2);
-    if (p.awake) {
-      ctx.fillStyle = col;
-      ctx.fill();
-      ctx.strokeStyle = '#071417';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = 'rgba(7, 20, 23, 0.85)';
-      ctx.fill();
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-    }
-
-    if (state.layers.labels && (z >= 0.9 || isSel || p.possessed || alivePeople.length <= 55)) {
-      ctx.font = `600 ${Math.max(10, 11 * Math.min(1.15, z))}px "Saira Condensed", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = p.possessed ? '#ff7aa8' : (p.awake ? '#eef4e6' : '#98b7af');
-      ctx.fillText(p.name, sx, sy - r - 3);
-    }
-    hitTargets.push({ type: 'agent', id: p.name, x: sx, y: sy, r: Math.max(9, r + 3) });
-  }
-}
-
-/* ---------- UI Rendering ---------- */
-function renderAll() {
-  const fr = currentFrame();
-  if (!fr) return;
-  const m = fr.metrics;
-
-  // Floating top HUD
-  const deepRatio = (m.hand_energy + m.deep_energy) > 0
-    ? Math.round(100 * m.deep_energy / (m.hand_energy + m.deep_energy)) : 0;
-  const aqPct = fr.terrain.stores && fr.terrain.stores.length
-    ? Math.round(fr.terrain.stores.reduce((s, x) => s + x.pct, 0) / fr.terrain.stores.length) : 0;
-
-  $('hud-top').innerHTML = `
-    <div class="pill day">DAY <b>${fr.day}</b></div>
-    <div class="pill">${state.mode === 'live' ? `LIVE · ${esc($('world-kind').value.toUpperCase())}` : esc(state.recorded.name)}</div>
-    <div class="pill">AWAKE <b>${m.awake}/${m.living}</b></div>
-    <div class="pill">GINI <b>${m.gini.toFixed(3)}</b> · TOP10 <b>${m.top10_share}%</b></div>
-    <div class="pill cyan">DEEP/HAND <b>${m.deep_energy.toFixed(0)} / ${m.hand_energy.toFixed(0)}</b> (${deepRatio}%)</div>
-    <div class="pill cyan">AQUIFERS <b>${aqPct}%</b></div>
-    <div class="pill">MACHINES <b>${m.machines_count}</b> · BOARDS <b>${m.writings_lines}</b></div>
-  `;
-
-  // Scrubber & footer
-  if (state.mode === 'recorded' && state.recorded) {
-    $('scrub').disabled = false;
-    $('scrub').max = Math.max(0, state.recorded.frames.length - 1);
-    $('scrub').value = state.recFrameIdx;
-    $('scrub-label').textContent = `DAY ${fr.day} / ${state.recorded.frames[state.recorded.frames.length - 1].day}`;
-  } else {
-    $('scrub').disabled = true;
-    $('scrub').max = Math.max(1, fr.day);
-    $('scrub').value = fr.day;
-    $('scrub-label').textContent = `LIVE DAY ${fr.day}`;
-  }
-
-  // Update by_hand slider & aquifer selector in live mode
-  if (state.mode === 'live' && fr.by_hand != null) {
-    $('byhand-slider').value = fr.by_hand;
-    $('byhand-val').textContent = fr.by_hand.toFixed(2);
-    $('byhand-e').textContent = (3.0 * fr.by_hand).toFixed(2);
-  }
-  if (fr.terrain.stores) {
-    const selVal = $('shock-store').value;
-    $('shock-store').innerHTML = fr.terrain.stores.map(s => `<option value="${s.id}">Store #${s.id} (${s.pct}%)</option>`).join('');
-    if (selVal) $('shock-store').value = selVal;
-  }
-
-  renderSelected(fr);
-  renderComms(fr);
-  renderTelemetry(fr);
-  renderAudit(fr);
-}
-
-function renderSelected(fr) {
-  const isLive = state.mode === 'live';
-  $('world-intervene').style.display = isLive ? 'block' : 'none';
-
-  if (!state.selected) {
-    $('sel-badge').className = 'badge';
-    $('sel-badge').textContent = 'None';
-    $('sel-body').innerHTML = 'Click any agent or machine on the map to inspect their status, inventory, messages, or take direct control.';
-    $('agent-intervene').style.display = 'none';
-    return;
-  }
-
-  if (state.selected.type === 'agent') {
-    const p = (fr.people || []).find(x => x.name === state.selected.id);
-    if (!p) { state.selected = null; return renderSelected(fr); }
-    $('sel-badge').className = 'badge ' + (p.possessed ? 'human' : !p.alive ? 'dead' : p.awake ? 'ok' : 'sleep');
-    $('sel-badge').textContent = p.possessed ? 'HUMAN SEAT' : !p.alive ? 'DEAD' : p.awake ? 'AWAKE' : 'ASLEEP';
-    const invText = Object.entries(p.inv || {}).map(([k, v]) => `${v} ${k}`).join(', ') || 'none';
-    $('sel-body').innerHTML = `
-      <div class="portrait-row">
-        ${helmetSvg(p.name, p.model)}
-        <div>
-          <div style="font:700 20px/1.1 'Saira Condensed',sans-serif;color:var(--ink)">${esc(p.name)}
-            <span style="font-size:12px;color:${MODEL_COL[p.model] || 'var(--dim)'};margin-left:6px">${esc(p.model)}</span>
-          </div>
-          <div class="stat-grid" style="margin-top:6px">
-            <div><span>Pos:</span> <b>(${p.x}, ${p.y})</b></div>
-            <div><span>Energy:</span> <b>${p.energy.toFixed(2)}</b></div>
-            <div><span>Works:</span> <b>${p.works}</b></div>
-            <div><span>State:</span> <b>${p.alive ? (p.awake ? 'Awake' : 'Asleep') : 'Dead'}</b></div>
-          </div>
-          <div style="margin-top:6px;font-size:12px"><span style="color:var(--dim)">Inventory:</span> <b>${esc(invText)}</b></div>
-        </div>
-      </div>
-    `;
-    $('agent-intervene').style.display = isLive && p.alive ? 'block' : 'none';
-    $('btn-possess').textContent = p.possessed ? 'Release Seat' : 'Possess Seat';
-    $('btn-possess').className = 'btn sm ' + (p.possessed ? 'gold' : 'primary');
-  } else {
-    const m = (fr.machines || []).find(x => x.id === state.selected.id);
-    if (!m) { state.selected = null; return renderSelected(fr); }
-    $('sel-badge').className = 'badge ' + (m.locked ? 'sleep' : 'ok');
-    $('sel-badge').textContent = m.locked ? 'LOCKED' : 'OPEN';
-    $('agent-intervene').style.display = 'none';
-    $('sel-body').innerHTML = `
-      <div style="font:700 18px/1.2 'Saira Condensed',sans-serif;color:var(--cyan)">Machine #${m.id} <span style="font-size:12px;color:var(--dim)">by ${esc(m.maker)}</span></div>
-      <p style="margin:4px 0 8px;font:400 13px/1.35 Spectral,Georgia,serif;color:var(--ink)">${esc(m.about)}</p>
-      <div class="stat-grid">
-        <div><span>Pos:</span> <b>(${m.x}, ${m.y})</b></div>
-        <div><span>Strength:</span> <b>${m.strength} (${m.matter_total} mat)</b></div>
-        <div><span>Stored E:</span> <b>${m.energy.toFixed(2)}</b></div>
-        <div><span>Deep E Total:</span> <b>${m.deep_energy.toFixed(1)}</b></div>
-      </div>
-      <div style="margin-top:6px;font-size:12px"><span style="color:var(--dim)">Builders (${m.builders.length}):</span> <b>${esc(m.builders.join(', '))}</b></div>
-    `;
-  }
-}
-
-function renderComms(fr) {
-  const filt = $('comm-filter').value;
-  const items = (fr.comms || []).filter(c => {
-    if (filt === 'all') return true;
-    if (filt === 'alerts') return c.kind === 'died' || c.kind === 'asleep' || c.kind === 'woke';
-    return c.kind === filt;
-  });
-  $('comms-list').innerHTML = items.length ? items.slice(0, 45).map(c => `
-    <div class="comm-item ${esc(c.kind)}" data-who="${esc(c.by)}">
-      <div class="comm-meta">
-        <span><b style="color:${MODEL_COL[c.model] || 'var(--ink)'}">${esc(c.by)}</b> → ${esc(c.to || c.kind)}</span>
-        <span>d${c.day} · ${esc(c.model)}</span>
-      </div>
-      <div class="comm-text">${esc(c.text)}</div>
-    </div>
-  `).join('') : '<div style="color:var(--dim);font-size:12px">No messages on this day.</div>';
-
-  $('comms-list').querySelectorAll('.comm-item').forEach(el => {
-    el.onclick = () => focusAgent(el.dataset.who);
-  });
-
-  const boards = fr.writings || [];
-  $('boards-count').textContent = String(boards.length);
-  $('boards-list').innerHTML = boards.length ? boards.map(b => `
-    <div style="border-bottom:1px solid rgba(44,91,89,0.5);padding:6px 0">
-      <div style="color:var(--cyan);font-weight:600">Board #${b.id} <span style="color:var(--dim);font-weight:400">(${b.total_lines} lines)</span></div>
-      ${b.lines.slice(-4).map(l => `<div style="margin-top:3px"><b style="color:var(--sand)">d${l.day} ${esc(l.by)}:</b> ${esc(l.text)}</div>`).join('')}
-    </div>
-  `).join('') : '<div style="color:var(--dim)">No public writing boards yet.</div>';
-}
-
-function renderTelemetry(fr) {
-  const byM = fr.metrics.by_model || {};
-  const maxE = Math.max(10, ...Object.values(byM).map(x => x.mean_energy));
-  $('model-bars').innerHTML = Object.entries(byM).map(([name, v]) => `
-    <div class="mbar">
-      <span style="color:${MODEL_COL[name] || 'var(--ink)'};font-weight:600">${esc(name)}</span>
-      <div class="mbar-track"><div class="mbar-fill" style="width:${Math.min(100, 100 * v.mean_energy / maxE).toFixed(1)}%;background:${MODEL_COL[name] || 'var(--cyan)'}"></div></div>
-      <span style="text-align:right;font-family:var(--mono)">${v.mean_energy.toFixed(1)}</span>
-    </div>
-    <div style="font-size:10px;color:var(--dim);margin:-4px 0 6px 98px">${v.awake}/${v.alive} awake of ${v.seats} ${v.seats === 1 ? 'seat' : 'seats'}</div>
-  `).join('');
-
-  const stores = fr.terrain.stores || [];
-  $('store-bars').innerHTML = stores.length ? stores.map(s => `
-    <div class="mbar">
-      <span>Store #${s.id}</span>
-      <div class="mbar-track"><div class="mbar-fill" style="width:${s.pct}%;background:var(--cyan)"></div></div>
-      <span style="text-align:right;font-family:var(--mono)">${s.pct}%</span>
-    </div>
-  `).join('') : '<div style="color:var(--dim);font-size:12px">No regional groundwater stores.</div>';
-
-  if (state.mode === 'recorded' && state.recorded && state.recorded.scorecard) {
-    const sc = state.recorded.scorecard;
-    $('v2-badge').textContent = 'FULL RUN';
-    $('v2-body').innerHTML = `
-      <table class="kv-table">
-        <tr><td>New deep wells (multi-builder)</td><td>${sc.continuity.productive_new_deep_wells} (${sc.continuity.multi_builder_deep_wells})</td></tr>
-        <tr><td>Strict GROUND / 1-bldr / non-bldr</td><td>${sc.continuity.strict_ground_pass} / ${sc.continuity.single_builder_withdrawal_10d} / ${sc.continuity.non_builder_withdrawal_10d}</td></tr>
-        <tr><td>Enterprise hubs / lock-shared</td><td>${sc.firms.enterprise_hubs_count} / ${sc.firms.lock_shared_machines_count}</td></tr>
-        <tr><td>Matter↔Energy swaps / recurring</td><td>${sc.firms.matter_for_energy_swaps} / ${sc.firms.recurring_supplier_pairs_count}</td></tr>
-        <tr><td>Debt pairs / written debt lines</td><td>${sc.credit.debt_pairs_total} / ${sc.credit.written_debt_lines}</td></tr>
-        <tr><td>Set-off & deposit candidates</td><td>${sc.credit.setoff_and_deposit_candidates_count}</td></tr>
-        <tr><td>Lift mentions (equity/IOU/fwd/brok)</td><td>${sc.lift.total_candidate_mentions}</td></tr>
-      </table>
-    `;
-  } else {
-    $('v2-badge').textContent = 'LIVE';
-    $('v2-body').innerHTML = `
-      <table class="kv-table">
-        <tr><td>Hand energy / Deep energy</td><td>${fr.metrics.hand_energy} / ${fr.metrics.deep_energy}</td></tr>
-        <tr><td>Active machines</td><td>${fr.metrics.machines_count}</td></tr>
-        <tr><td>Public board lines</td><td>${fr.metrics.writings_lines}</td></tr>
-        <tr><td>Recent transfers</td><td>${fr.metrics.recent_transfers}</td></tr>
-      </table>
-      <div style="margin-top:8px;color:var(--dim)">Click <b>Export</b> in the top bar to compute & save the full <code>institutions_v2</code> scorecard for this live session.</div>
-    `;
-  }
-}
-
-function renderAudit(fr) {
-  const logs = fr.interventions || [];
-  $('audit-count').textContent = String(logs.length);
-  $('audit-list').innerHTML = logs.length ? logs.map(l => `
-    <div style="border-bottom:1px solid rgba(44,91,89,0.45);padding:6px 0;font-size:12px">
-      <div><b style="color:var(--pink)">d${l.day} ${esc(l.ts)}</b> · <span style="color:var(--sand)">${esc(l.kind)}</span> → <b>${esc(l.target)}</b></div>
-      <div style="color:var(--dim);font-family:var(--mono);font-size:11px;margin-top:2px">${esc(l.result)}</div>
-    </div>
-  `).join('') : '<div style="color:var(--dim);font-size:12px">No interventions yet.</div>';
-}
-
-function focusAgent(name) {
-  const fr = currentFrame();
-  if (!fr) return;
-  const p = (fr.people || []).find(x => x.name === name);
-  if (!p) return;
-  state.selected = { type: 'agent', id: name };
-  renderSelected(fr);
-  document.querySelector('[data-tab="inspect"]').click();
-}
-
-function recordPrevPositions(fr) {
-  if (!fr || !fr.people) return;
-  for (const p of fr.people) {
-    if (p.alive && p.x >= 0) state.prevPos.set(p.name, [p.x, p.y]);
-  }
-}
-
-/* ---------- API & SSE ---------- */
-async function api(url, opts) {
-  const r = await fetch(url, opts);
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
-  return data;
-}
-
-function connectSSE() {
-  const es = new EventSource('/api/events');
-  es.addEventListener('state', ev => {
-    const snap = JSON.parse(ev.data);
-    if (state.liveSnap) recordPrevPositions(state.liveSnap);
-    state.liveSnap = snap;
-    state.interp = 0;
-    if (state.mode === 'live') {
-      if (!state._fitted) { fitCamera(); state._fitted = true; }
-      renderAll();
-    }
-  });
-  es.onopen = () => { $('conn-badge').textContent = 'SSE LIVE'; $('conn-badge').className = 'badge ok'; };
-  es.onerror = () => { $('conn-badge').textContent = 'RECONNECTING'; $('conn-badge').className = 'badge sleep'; };
-}
-
-async function refreshRecordings() {
-  const { recordings } = await api('/api/recordings');
-  $('rec-select').innerHTML = recordings.map(r => `<option value="${esc(r.id)}">${esc(r.label)} (${r.size_mb} MB)</option>`).join('');
-  if (recordings.length && state.mode === 'recorded' && !state.recorded) {
-    await loadRecording(recordings[0].id);
-  }
-}
-
-async function loadRecording(id) {
-  $('status-text').textContent = `Loading ${id}...`;
-  stopRecPlayback();
-  const data = await api(`/api/recording?id=${encodeURIComponent(id)}`);
-  state.recorded = data;
-  state.recFrameIdx = Math.max(0, data.frames.length - 1);
-  state.prevPos.clear();
-  fitCamera();
-  renderAll();
-  $('status-text').textContent = `Loaded ${data.name} (${data.frames.length} days)`;
-}
-
-function stopRecPlayback() {
-  if (state.recTimer) { clearInterval(state.recTimer); state.recTimer = null; }
-  state.playing = false;
-  $('btn-play').textContent = 'Play';
-}
-
-/* ---------- Event Listeners ---------- */
-$('mode-live').onclick = () => {
-  stopRecPlayback();
-  state.mode = 'live';
-  $('mode-live').classList.add('on');
-  $('mode-rec').classList.remove('on');
-  $('live-controls').style.display = 'flex';
-  $('rec-controls').style.display = 'none';
-  fitCamera();
-  renderAll();
-};
-
-$('mode-rec').onclick = async () => {
-  await api('/api/live/pause', { method: 'POST' });
-  state.playing = false;
-  $('btn-play').textContent = 'Play';
-  state.mode = 'recorded';
-  $('mode-rec').classList.add('on');
-  $('mode-live').classList.remove('on');
-  $('live-controls').style.display = 'none';
-  $('rec-controls').style.display = 'flex';
-  await refreshRecordings();
-  if ($('rec-select').value && (!state.recorded || state.recorded.name !== $('rec-select').value)) {
-    await loadRecording($('rec-select').value);
-  } else {
-    fitCamera();
-    renderAll();
-  }
-};
-
-$('btn-new').onclick = async () => {
-  $('status-text').textContent = 'Building world...';
-  const snap = await api('/api/live/start', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      world_kind: $('world-kind').value,
-      seed: Number($('seed-in').value || 1701),
-      people: Number($('people-in').value || 50),
-    }),
-  });
-  state.liveSnap = snap;
-  state.selected = null;
-  state.prevPos.clear();
-  fitCamera();
-  renderAll();
-  $('status-text').textContent = `Started ${$('world-kind').value} seed ${$('seed-in').value}`;
-};
-
-$('rec-select').onchange = () => loadRecording($('rec-select').value);
-$('btn-reload-rec').onclick = refreshRecordings;
-
-$('btn-play').onclick = async () => {
-  if (state.mode === 'live') {
-    state.playing = !state.playing;
-    await api(state.playing ? '/api/live/play' : '/api/live/pause', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ speed: state.speed }),
-    });
-    $('btn-play').textContent = state.playing ? 'Pause' : 'Play';
-    $('status-text').textContent = state.playing ? `Running live at ${state.speed}×` : 'Paused';
-  } else if (state.recorded) {
-    if (state.recTimer) {
-      stopRecPlayback();
-    } else {
-      if (state.recFrameIdx >= state.recorded.frames.length - 1) state.recFrameIdx = 0;
-      state.playing = true;
-      $('btn-play').textContent = 'Pause';
-      state.recTimer = setInterval(() => {
-        if (state.recFrameIdx >= state.recorded.frames.length - 1) { stopRecPlayback(); return; }
-        recordPrevPositions(currentFrame());
-        state.recFrameIdx += 1;
-        state.interp = 0;
-        renderAll();
-      }, Math.max(90, 900 / state.speed));
-    }
-  }
-};
-
-$('btn-step').onclick = async () => {
-  if (state.mode === 'live') {
-    $('status-text').textContent = 'Stepping day...';
-    await api('/api/live/step', { method: 'POST' });
-    $('status-text').textContent = `Day ${state.liveSnap?.day ?? ''}`;
-  } else if (state.recorded && state.recFrameIdx < state.recorded.frames.length - 1) {
-    recordPrevPositions(currentFrame());
-    state.recFrameIdx += 1;
-    state.interp = 0;
-    renderAll();
-  }
-};
-
-document.querySelectorAll('.sp').forEach(btn => {
-  btn.onclick = async () => {
-    document.querySelectorAll('.sp').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    state.speed = Number(btn.dataset.s);
-    if (state.mode === 'live' && state.playing) {
-      await api('/api/live/play', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ speed: state.speed }) });
-    } else if (state.mode === 'recorded' && state.recTimer) {
-      stopRecPlayback();
-      $('btn-play').click();
-    }
-  };
-});
-
-$('scrub').oninput = e => {
-  if (state.mode !== 'recorded' || !state.recorded) return;
-  recordPrevPositions(currentFrame());
-  state.recFrameIdx = Number(e.target.value);
-  state.interp = 0;
-  renderAll();
-};
-
-/* Tabs */
-document.querySelectorAll('#tabs button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('#tabs button').forEach(b => b.classList.remove('on'));
-    document.querySelectorAll('.pane').forEach(p => p.classList.remove('on'));
-    btn.classList.add('on');
-    $(`pane-${btn.dataset.tab}`).classList.add('on');
-  };
-});
-$('comm-filter').onchange = () => renderComms(currentFrame());
-
-/* Layer toggles */
-$('lay-proj').onclick = () => { state.layers.iso = !state.layers.iso; $('lay-proj').textContent = state.layers.iso ? 'Isometric' : 'Tactical 2D'; $('lay-proj').classList.toggle('on', state.layers.iso); fitCamera(); };
-$('lay-arcs').onclick = () => { state.layers.arcs = !state.layers.arcs; $('lay-arcs').classList.toggle('on', state.layers.arcs); };
-$('lay-aquifer').onclick = () => { state.layers.aquifer = !state.layers.aquifer; $('lay-aquifer').classList.toggle('on', state.layers.aquifer); };
-$('lay-labels').onclick = () => { state.layers.labels = !state.layers.labels; $('lay-labels').classList.toggle('on', state.layers.labels); };
-$('lay-color').onclick = () => { state.layers.colorBy = state.layers.colorBy === 'model' ? 'wealth' : 'model'; $('lay-color').textContent = state.layers.colorBy === 'model' ? 'Color: Model' : 'Color: Wealth'; };
-$('lay-fit').onclick = fitCamera;
-
-/* Canvas mouse interactions (pan, zoom, hit-test, shift+click move) */
-cv.addEventListener('mousedown', e => {
-  state.drag = { x: e.clientX, y: e.clientY, cx: state.cam.x, cy: state.cam.y, moved: false };
-});
-window.addEventListener('mousemove', e => {
-  if (!state.drag) return;
-  const dx = e.clientX - state.drag.x, dy = e.clientY - state.drag.y;
-  if (Math.hypot(dx, dy) > 4) state.drag.moved = true;
-  state.cam.x = state.drag.cx + dx;
-  state.cam.y = state.drag.cy + dy;
-});
-window.addEventListener('mouseup', async e => {
-  if (!state.drag) return;
-  const wasMoved = state.drag.moved;
-  state.drag = null;
-  if (wasMoved) return;
-  const rect = cv.getBoundingClientRect();
-  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
-  if (sx < 0 || sy < 0 || sx > rect.width || sy > rect.height) return;
-
-  const fr = currentFrame();
-  if (!fr) return;
-
-  // Shift+Click when possessing an agent in Live mode -> move immediately!
-  if (e.shiftKey && state.mode === 'live' && state.selected && state.selected.type === 'agent') {
-    const p = fr.people.find(x => x.name === state.selected.id);
-    if (p && p.possessed) {
-      const [gx, gy] = screenToTile(sx, sy, fr.terrain.size);
-      try {
-        const res = await api('/api/intervene/act', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ agent: p.name, action: { do: 'move', to: `${gx} ${gy}`, what: '', units: 0, text: '' } }),
-        });
-        $('act-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-      } catch (err) {
-        $('act-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`;
-      }
-      return;
-    }
-  }
-
-  // Hit-test agents & machines
-  let best = null, bestD = Infinity;
-  for (const t of hitTargets) {
-    const d = Math.hypot(t.x - sx, t.y - sy);
-    if (d <= t.r && d < bestD) { best = t; bestD = d; }
-  }
-  state.selected = best ? { type: best.type, id: best.id } : null;
-  $('agent-obs').style.display = 'none';
-  $('act-result').innerHTML = '';
-  renderSelected(fr);
-});
-
-cv.addEventListener('wheel', e => {
-  e.preventDefault();
-  const factor = e.deltaY < 0 ? 1.12 : 0.89;
-  state.cam.zoom = Math.max(0.3, Math.min(4.0, state.cam.zoom * factor));
-}, { passive: false });
-
-/* Interventions */
-$('btn-possess').onclick = async () => {
-  if (!state.selected || state.selected.type !== 'agent') return;
-  const fr = currentFrame();
-  const p = fr.people.find(x => x.name === state.selected.id);
-  const enable = !(p && p.possessed);
-  try {
-    const res = await api('/api/intervene/possess', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ agent: state.selected.id, enabled: enable }),
-    });
-    $('act-result').innerHTML = `<div class="toast">${esc(res.entry.result)}</div>`;
-    if (enable) {
-      $('agent-obs').textContent = res.view;
-      $('agent-obs').style.display = 'block';
-    }
-  } catch (err) {
-    $('act-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`;
-  }
-};
-
-$('btn-exec-act').onclick = async () => {
-  if (!state.selected || state.selected.type !== 'agent') return;
-  const action = {
-    do: $('act-do').value,
-    to: $('act-to').value,
-    what: $('act-what').value,
-    units: Number($('act-units').value || 0),
-    text: $('act-text').value,
-  };
-  try {
-    const res = await api('/api/intervene/act', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ agent: state.selected.id, action }),
-    });
-    $('act-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-    if ($('agent-obs').style.display !== 'none') $('agent-obs').textContent = res.view;
-  } catch (err) {
-    $('act-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`;
-  }
-};
-
-$('btn-show-view').onclick = async () => {
-  if (!state.selected || state.selected.type !== 'agent') return;
-  const pre = $('agent-obs');
-  if (pre.style.display !== 'none') { pre.style.display = 'none'; return; }
-  const res = await api(`/api/live/view?agent=${encodeURIComponent(state.selected.id)}`);
-  pre.textContent = res.view;
-  pre.style.display = 'block';
-};
-
-$('byhand-slider').oninput = e => {
-  const v = Number(e.target.value);
-  $('byhand-val').textContent = v.toFixed(2);
-  $('byhand-e').textContent = (3.0 * v).toFixed(2);
-};
-
-$('btn-byhand').onclick = async () => {
-  try {
-    const res = await api('/api/intervene/world', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ kind: 'set_by_hand', params: { by_hand: Number($('byhand-slider').value) } }),
-    });
-    $('world-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-  } catch (err) { $('world-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`; }
-};
-
-$('btn-grant').onclick = async () => {
-  const tgt = $('grant-target').value === 'selected' && state.selected?.type === 'agent' ? state.selected.id : 'all';
-  try {
-    const res = await api('/api/intervene/world', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ kind: 'energy_grant', params: { target: tgt, amount: Number($('grant-amt').value || 0) } }),
-    });
-    $('world-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-  } catch (err) { $('world-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`; }
-};
-
-$('btn-shock').onclick = async () => {
-  try {
-    const res = await api('/api/intervene/world', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ kind: 'store_shock', params: { store_id: Number($('shock-store').value || 0), delta_pct: Number($('shock-pct').value || -25) } }),
-    });
-    $('world-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-  } catch (err) { $('world-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`; }
-};
-
-$('btn-notice').onclick = async () => {
-  try {
-    const res = await api('/api/intervene/world', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ kind: 'world_post', params: { text: $('notice-text').value } }),
-    });
-    $('notice-text').value = '';
-    $('world-result').innerHTML = `<div class="toast">${esc(res.result)}</div>`;
-  } catch (err) { $('world-result').innerHTML = `<div class="toast err">${esc(err.message)}</div>`; }
-};
-
-$('btn-export').onclick = async () => {
-  if (state.mode !== 'live') { $('status-text').textContent = 'Export is for live sessions'; return; }
-  const res = await api('/api/intervene/export', { method: 'POST' });
-  $('status-text').textContent = `Exported → ${res.path}`;
-};
-
-window.addEventListener('resize', () => { resizeCanvas(); });
-resizeCanvas();
-connectSSE();
-refreshRecordings();
-requestAnimationFrame(draw);
-</script>
+  <script type="module" src="/world_lab/app.js"></script>
 </body>
 </html>
