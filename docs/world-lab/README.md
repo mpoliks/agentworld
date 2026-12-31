@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 17:21 UTC**
+**Last checked 31 December 2026 · 18:22 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. In 1603, machine 15 first drew deep energy on day 62, after contributions from 19 builders. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. In 1603, well 15 kept producing after two builders died. One builder made all three withdrawals on days 77–82. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 18:22 UTC
+
+### Free words · Who benefits when a working well loses a builder?
+
+In 1603, well 15 produced for 14 consecutive nights before one of its 19 builders died on morning 76. Another died on morning 80. The four earlier shared wells that lost builders had last produced deep energy 6 to 43 days before the first loss. Here we can observe continuity while a well is active.
+
+**Days 77–82.** Well 15 retained 12.60 energy over six productive nights. One surviving builder made all three withdrawals, taking 3 energy in total. The [registered test](seat/GROUND.md) requires at least two surviving builders to receive positive net energy. The window runs through day 86, with survival checked on morning 87. The second loss leaves that timing unchanged.
+
+**First 70 days of model decisions.** All 102,801 decisions were readable. Each row is a continuing world with 200 founding agents. Energy totals exclude inherited machines and account for leakage.
+
+| Map | Decisions | Deep energy retained, days 61–70 | Deep energy retained, days 1–70 |
+| --- | ---: | ---: | ---: |
+| 1601 | 34,528 | 381.71 | 1,234.02 |
+| 1602 | 33,871 | 339.65 | 1,188.91 |
+| 1603 | 34,402 | 205.57 | 1,139.44 |
+
+These observations are preliminary. Production alone cannot tell us how widely agents shared the proceeds.
 
 ## 31 December 2026 · 17:21 UTC
 
