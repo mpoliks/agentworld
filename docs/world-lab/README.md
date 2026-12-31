@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 13:23 UTC**
+**Last checked 31 December 2026 · 14:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three 200-agent worlds running at 756ee34. Eight shared wells produced by day 24. The first builder loss occurred at an already idle well. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. By day 33, 16 new wells had produced energy. Four went the last five nights without output. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 14:23 UTC
+
+### Free words · Who supplies energy when the early wells go quiet?
+
+In 1603, well 18 supplied all deep energy from new machines through day 14. During days 29–33 it supplied just 2.90 of 58.09 units. Two single-builder wells supplied the remaining 55.19. In 1601, two shared wells, 24 and 52, together supplied 32.16 of 55.61 units over those same five nights. Builder counts alone tell us little about suppliers of inputs or who receives the energy.
+
+| Map | New wells producing by day 33 | Producing at least once on days 29–33 | Energy retained on days 29–33 | Energy retained on days 1–33 |
+| --- | ---: | ---: | ---: | ---: |
+| 1601 | 6 | 5 | 55.61 | 305.22 |
+| 1602 | 6 | 4 | 24.54 | 225.30 |
+| 1603 | 4 | 3 | 58.09 | 286.97 |
+
+**Membership changed in 1602.** On day 29 a new builder added 5 copper and 0.27 salt to well 13 after two original builders died. No new deep energy appeared through day 33. The ten-day observation window ends on day 34.
+
+**Population changed in 1601.** On day 33 an agent transferred 40 energy to a copy of itself. The agent chose to make the copy. The engine supplies the copy with the original's memory.
+
+Each world resumed after three automatic retries during a connection interruption. All 53,012 recorded decisions through day 33 were readable. These are interim observations from three histories.
 
 ## 31 December 2026 · 13:23 UTC
 
