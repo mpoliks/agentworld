@@ -144,6 +144,32 @@ def test_a_world_goes_on_from_its_file(far):
     assert "Before the night" in w.act(b.name, act("read", "writing 1"))
 
 
+def test_one_that_was_cut_off_is_asked_again_to_answer_at_once(monkeypatch):
+    from scripts.swarm.native import sandbox_run
+
+    monkeypatch.setattr(sandbox_run.Brief, "body", lambda self, payload: {"reasoning": {"effort": "low"}, "max_tokens": 1})
+    asked = []
+
+    class Minds:
+        usual, ask = {"m": 1000}, {"m": lambda x: asked.append(x) or {"content": "" if len(asked) == 1 else json.dumps({"think": "", "acts": [], "then": "done"}), "tokens": 50, "cost": 0}}
+
+        def of(self, w, n):
+            return "m"
+
+    for kind, plain in ((FreeWords, True), (Live, False)):
+        asked.clear()
+        w = kind(7, people=30)
+        for p in w.awake()[1:]:
+            p.awake = False
+        with ThreadPoolExecutor(1) as pool:
+            w.one_day(w, Minds(), pool, whole=True)
+        assert [bool(x.get("plain")) for x in asked] == [False, plain]
+        for name, thinks in (("deepseek41", not plain), ("gptoss120b", True)):
+            room = object.__new__(sandbox_run.Room)
+            room.name, room.most = name, 5000
+            assert room.body(asked[1]) == {"reasoning": {"effort": "low"} if thinks else {"enabled": False}, "max_tokens": 5000}
+
+
 def test_two_at_opposite_ends_agree_within_a_day(far):
     w, a, b, _ = far
 

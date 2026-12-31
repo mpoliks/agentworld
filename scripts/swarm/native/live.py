@@ -34,6 +34,7 @@ class Timely:
     """What a world needs besides to be lived in hour by hour."""
 
     head, most_looks, hour = 6, 10, 0.0
+    plain_again = False  # is an answer that was cut off asked for again without thinking, where the model allows it
 
     def view(self, name):
         text, day = super().view(name), f"DAY {self.day}."
@@ -136,7 +137,7 @@ def one_day(w, minds, pool, whole=False):
         """In a thread of its own; it reads nothing of the world but what was put into talk."""
         try:
             for again in range(w.patience + 1):
-                got = minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{turn[n] + 1}:{n}" + (f":{again}" if again else ""), "messages": talk[n]})
+                got = minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{turn[n] + 1}:{n}" + (f":{again}" if again else ""), "messages": talk[n], **({"plain": True} if again and w.plain_again else {})})
                 if run.readable(got):
                     break
             return got

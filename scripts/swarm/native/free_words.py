@@ -43,7 +43,7 @@ class Open(Writing):
 
 class FreeWords(Live):
     hears = (24, 60)
-    thinks = 14000  # with so much to read, one answer in six of the slowest model was cut off at 8,000 tokens just before its end, and asked for again
+    thinks, plain_again = 5000, True  # with so much to read, the slowest model thinks until it is cut off, at 8,000 tokens as at 14,000; then it is asked again to answer at once
     rooms: ClassVar = {"private": 6000, "public": 1200, "found": READ}
 
     def __init__(self, *a, **k):

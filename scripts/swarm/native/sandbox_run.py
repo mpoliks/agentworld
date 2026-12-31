@@ -62,13 +62,17 @@ ANSWERING = "A program in a simulated world asks you a question. Answer it plain
 ANSWER = thing(answer=T)
 
 
+PLAIN = ("deepseek41",)  # those that think until they are cut off, whatever they are told, and that can be asked to answer without
+
+
 class Room(Brief):
     """With room to think before it writes."""
 
     most = 8000
 
     def body(self, payload):
-        return {**super().body(payload), "max_tokens": self.most}
+        got = {**super().body(payload), "max_tokens": self.most}
+        return {**got, "reasoning": {"enabled": False}} if payload.get("plain") and self.name in PLAIN else got
 
 
 class Minds:
@@ -189,7 +193,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
     with hosted.alone(folder):
         (folder / "days").mkdir(exist_ok=True)
         most = getattr(world, "thinks", 8000)  # tokens for an answer
-        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = most, 90 * most // 8000, 3  # one host that hangs must not hold up a world
+        hosted.LIMIT, hosted.TIMEOUT, hosted.TRIES = most, 90, 3  # one host that hangs must not hold up a world
         minds = Minds(panel, judge, folder, cap, seed)
         for r in minds.ask.values():
             r.most = most
