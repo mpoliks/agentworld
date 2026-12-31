@@ -1,14 +1,35 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 19:22 UTC**
+**Last checked 31 December 2026 · 20:22 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Two worlds running at 756ee34. Map 1603 paused after day 92. All three histories remain incomplete. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 reached day 97 and is running. Maps 1601 and 1603 paused after days 85 and 92. All three histories remain incomplete. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 20:22 UTC
+
+### Free words · Two wells continued producing. Who withdrew energy?
+
+Both wells produced on all ten nights after a builder died. At each well, only one surviving builder withdrew energy during the [observation window](seat/GROUND.md).
+
+| Map and well | Days | Energy retained | Builders alive at close | Withdrawals by those builders | Withdrawals by others |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1601 · 67 | 76–85 | 55.00 | 5 | 27 from six withdrawals | 0 |
+| 1603 · 15 | 77–86 | 20.20 | 17 | 3 from three withdrawals | 50 |
+
+These two cases show why the distinction matters. The machines continued working, but direct withdrawals tell us little about who ultimately used the energy. The 100-day study remains inconclusive.
+
+**First 85 days of model decisions.** All 119,649 decisions were readable. Each row represents one continuing history at revision 756ee34. Totals exclude inherited machines and account for leakage. The later [Bare Hands scripted checks](https://github.com/mpoliks/agentworld/blob/7e6cedf/docs/plans/bare_hands.md) use different rules.
+
+| Map | Decisions | Deep energy retained, days 81–85 | Deep energy retained, days 1–85 |
+| --- | ---: | ---: | ---: |
+| 1601 | 40,408 | 227.15 | 1,921.36 |
+| 1602 | 39,460 | 214.57 | 1,756.28 |
+| 1603 | 39,781 | 137.30 | 1,557.12 |
 
 ## 31 December 2026 · 19:22 UTC
 
