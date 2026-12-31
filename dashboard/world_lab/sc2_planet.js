@@ -493,17 +493,36 @@ export class UnifiedPlanetEngine {
   }
 
   _scatterGroundRocks() {
-    // Scatter 420 real 3D faceted desert boulders & basalt crags across land continents (1 GPU draw call!)
+    // Scatter 320 organically noise-sculpted, basalt-textured 3D desert boulders (NOT low-poly brown blocks!)
     if (this.rockInstanced) {
       this.planetGroup.remove(this.rockInstanced);
       this.rockInstanced.geometry.dispose();
     }
-    const rockGeo = new THREE.DodecahedronGeometry(0.45, 0);
+    const rockGeo = new THREE.IcosahedronGeometry(0.42, 2);
+    // Deform vertices organically so every boulder looks like natural weathered desert sandstone/basalt
+    const rp = rockGeo.attributes.position;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < rp.count; i++) {
+      v.fromBufferAttribute(rp, i);
+      const n = 0.76 + 0.24 * Math.sin(v.x * 7.3 + v.y * 5.1) * Math.cos(v.z * 6.7)
+        + 0.14 * Math.sin(v.y * 13.1 - v.z * 9.4);
+      v.multiplyScalar(n);
+      if (v.y < 0) v.y *= 0.45; // Flatten underside so boulders sit naturally embedded in sand!
+      rp.setXYZ(i, v.x, v.y, v.z);
+    }
+    rockGeo.computeVertexNormals();
+
+    const loader = new THREE.TextureLoader();
+    const rockAlbedo = loader.load('/world_lab/assets/planet/ground_basalt.jpg');
+    rockAlbedo.colorSpace = THREE.SRGBColorSpace;
+    const rockNorm = loader.load('/world_lab/assets/planet/ground_basalt_n.jpg');
     const rockMat = new THREE.MeshStandardMaterial({
-      color: 0x7c6554,
-      roughness: 0.90,
-      metalness: 0.08,
-      flatShading: true,
+      map: rockAlbedo,
+      normalMap: rockNorm,
+      normalScale: new THREE.Vector2(1.1, 1.1),
+      color: 0xa89482,
+      roughness: 0.92,
+      metalness: 0.05,
     });
     const matrices = [];
     const colors = [];
@@ -514,28 +533,27 @@ export class UnifiedPlanetEngine {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       return seed / 4294967296;
     };
-    for (let i = 0; i < 900 && matrices.length < 420; i++) {
+    for (let i = 0; i < 850 && matrices.length < 320; i++) {
       const u = rand();
-      const v = 0.12 + rand() * 0.76;
-      const h = this._sampleHeightUV(u, v);
-      if (h < 0.24) continue; // Only place boulders on dry continents & ridges!
-      const n = this._uvToNormal(u, v);
-      dummy.position.copy(n).multiplyScalar(PLANET_R + h + 0.06);
+      const vCoord = 0.12 + rand() * 0.76;
+      const h = this._sampleHeightUV(u, vCoord);
+      if (h < 0.24) continue;
+      const n = this._uvToNormal(u, vCoord);
+      dummy.position.copy(n).multiplyScalar(PLANET_R + h + 0.02);
       const q = new THREE.Quaternion().setFromUnitVectors(WORLD_UP, n);
       q.multiply(new THREE.Quaternion().setFromAxisAngle(WORLD_UP, rand() * Math.PI * 2));
       dummy.quaternion.copy(q);
-      const sx = 0.55 + rand() * 1.4;
-      const sy = 0.35 + rand() * 0.75;
-      const sz = 0.55 + rand() * 1.3;
+      const sx = 0.45 + rand() * 1.15;
+      const sy = 0.28 + rand() * 0.55;
+      const sz = 0.45 + rand() * 1.1;
       dummy.scale.set(sx, sy, sz);
       dummy.updateMatrix();
       matrices.push(dummy.matrix.clone());
-      // Vary between ochre sandstone boulders & dark basalt crags
-      const dark = rand() < 0.4;
+      const dark = rand() < 0.45;
       tmpCol.setRGB(
-        dark ? 0.38 + rand() * 0.12 : 0.56 + rand() * 0.14,
-        dark ? 0.35 + rand() * 0.10 : 0.43 + rand() * 0.10,
-        dark ? 0.33 + rand() * 0.10 : 0.33 + rand() * 0.08,
+        dark ? 0.62 + rand() * 0.18 : 0.88 + rand() * 0.18,
+        dark ? 0.58 + rand() * 0.14 : 0.72 + rand() * 0.14,
+        dark ? 0.56 + rand() * 0.14 : 0.60 + rand() * 0.12,
       );
       colors.push(tmpCol.clone());
     }
@@ -891,12 +909,10 @@ export class UnifiedPlanetEngine {
         const col = isE ? 0xffd24a : isM ? 0x48e8ff : 0x72f5a8;
         const line = new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(pts),
-          new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.65 }),
+          new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.46 }),
         );
-        const orb = new THREE.Mesh(
-          new THREE.SphereGeometry(isE ? 0.28 : 0.22, 8, 6),
-          new THREE.MeshBasicMaterial({ color: isE ? 0xfff0a0 : isM ? 0x9cf8ff : 0xa8ffc8 }),
-        );
+        // Sleek glowing additive energy comet (replaces chunky flat unlit polygon balls!)
+        const orb = this.factory.createTradeComet(isE ? 'energy' : isM ? 'matter' : 'comms');
         this.fxGroup.add(line, orb);
         this.arcLines.push({ line, orb, curve, phase: i * 0.19 });
       }
@@ -1029,14 +1045,14 @@ export class UnifiedPlanetEngine {
     this.sun.target.position.copy(focusPos);
     this.sun.target.updateMatrixWorld();
 
-    // Distance-adaptive ground detail splatting & micro-normal strength:
-    // High orbit = crisp satellite continents; Ground level = razor-sharp pebbles, ripples & rocky strata!
+    // Distance-adaptive ground detail splatting & natural micro-normal strength:
+    // High orbit = crisp satellite continents; Ground level = natural pebbles, soft sand ripples & rocky strata!
     const detailT = Math.max(0, Math.min(1, (88 - this.camAlt) / (88 - 16)));
     if (this._groundUniforms) {
-      this._groundUniforms.uDetailStrength.value = 0.14 + detailT * 0.80;
+      this._groundUniforms.uDetailStrength.value = 0.14 + detailT * 0.78;
     }
     if (this.landMat) {
-      const ns = 0.38 + detailT * 1.25;
+      const ns = 0.28 + detailT * 0.62;
       this.landMat.normalScale.set(ns, ns);
     }
 
@@ -1073,19 +1089,20 @@ export class UnifiedPlanetEngine {
       if (a.light && a.kind === 'fire') {
         a.light.intensity = 5.4 + Math.sin(nowSec * 14 + entry.data.id) * 1.1;
       }
-      // 3D Vespene steam & molten sparks rising radially along surface normal!
-      if (this.particles.length < 110 && Math.random() < dt * 3.5 && entry.normal) {
+      // Glowing soft additive 3D Vespene steam & molten sparks rising radially along surface normal!
+      if (this.particles.length < 90 && Math.random() < dt * 3.0 && entry.normal) {
         if (a.kind === 'deep' || a.kind === 'fire') {
           const n = entry.normal;
-          const pm = new THREE.Mesh(this._partGeo, a.kind === 'deep' ? this._steamMat : this._sparkMat);
-          pm.position.copy(entry.mesh.position).addScaledVector(n, a.kind === 'deep' ? 2.6 : 2.1);
+          const isSteam = a.kind === 'deep';
+          const pm = this.factory.createParticle(isSteam);
+          pm.position.copy(entry.mesh.position).addScaledVector(n, isSteam ? 2.8 : 2.1);
           this.fxGroup.add(pm);
           this.particles.push({
             mesh: pm,
-            vel: n.clone().multiplyScalar(a.kind === 'deep' ? 1.8 : 2.4),
+            vel: n.clone().multiplyScalar(isSteam ? 1.5 : 2.1),
             age: 0,
-            life: a.kind === 'deep' ? 1.6 : 0.9,
-            isSteam: a.kind === 'deep',
+            life: isSteam ? 1.6 : 0.85,
+            isSteam,
           });
         }
       }
@@ -1094,8 +1111,9 @@ export class UnifiedPlanetEngine {
     for (const [, entry] of this.unitMeshes) {
       const ua = entry.mesh.userData.unitAnim;
       if (!ua) continue;
-      if (ua.body) ua.body.position.y = Math.sin(nowSec * 2.8 + ua.phase) * 0.04;
-      else if (ua.strobe) ua.strobe.visible = Math.sin(nowSec * 5.0) > 0;
+      if (!ua.asleep && ua.sprite) {
+        ua.sprite.position.y = Math.sin(nowSec * 2.6 + ua.phase) * 0.035;
+      }
     }
 
     for (const item of this.arcLines) {
@@ -1108,11 +1126,15 @@ export class UnifiedPlanetEngine {
       p.age += dt;
       if (p.age >= p.life) {
         this.fxGroup.remove(p.mesh);
+        p.mesh.material.dispose();
         this.particles.splice(i, 1);
         continue;
       }
       p.mesh.position.addScaledVector(p.vel, dt);
-      p.mesh.scale.setScalar(p.isSteam ? (1 + p.age * 1.4) : Math.max(0.1, 1 - p.age / p.life));
+      const t = p.age / p.life;
+      const baseSc = p.isSteam ? (0.55 + t * 1.15) : Math.max(0.08, 0.36 * (1 - t));
+      p.mesh.scale.setScalar(baseSc);
+      p.mesh.material.opacity = (1 - t) * (p.isSteam ? 0.5 : 0.92);
     }
 
     for (let i = this.moveBeacons.length - 1; i >= 0; i--) {
