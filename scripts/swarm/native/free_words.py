@@ -3,15 +3,33 @@
 In the first 41 days of live-shared-1502 fifty beings wrote 4,606 entries in their books, looked something up 90 times and wrote 39 times on something that others could
 read. That was our doing: a long note on a tablet cost more than a day awake, it could be read from 2 tiles away, a public book from 4, and a tablet was full after 2,000
 characters. One being died for want of 0.10 energy, the price of keeping its own note. Here whatever is written can be read, searched and added to from anywhere by anybody.
+The rules also say here what every act takes and how way is counted. Before, nobody was told, and most reckoned a slanting way as far too long.
 The plan: docs/plans/free_words.md
 """
 
 import re
 from typing import ClassVar
 
+from scripts.swarm.native.anything import GATHER, WEARY
 from scripts.swarm.native.live import Live
 from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
-from scripts.swarm.native.sandbox import HEAR, PAGE, PAGE_COST, SEE, TALK, No, coin, dist
+from scripts.swarm.native.sandbox import (
+    FAR,
+    HEAR,
+    MAKE,
+    PAGE,
+    PAGE_COST,
+    PLACE,
+    REACH,
+    SEE,
+    STEP,
+    TALK,
+    TEST,
+    No,
+    coin,
+    dist,
+)
+from scripts.swarm.native.sandbox_run import STEPS, THINK
 from scripts.swarm.native.written import ROOM, Writing
 
 FREE = ("speaking", "writing", "looking up")
@@ -44,6 +62,7 @@ class Open(Writing):
 class FreeWords(Live):
     hears = (24, 60)
     thinks, plain_again = 5000, True  # with so much to read, the slowest model thinks until it is cut off, at 8,000 tokens as at 14,000; then it is asked again to answer at once
+    tells_thought = True
     rooms: ClassVar = {"private": 6000, "public": 1200, "found": READ}
 
     def __init__(self, *a, **k):
@@ -210,8 +229,18 @@ class FreeWords(Live):
             out += some[::-1]
         return out
 
+    def away(self, name, text):
+        """How far it is to each place and being in sight."""
+        at = self.people[name].at
+
+        def far(m):
+            n = dist(at, (int(m[1]), int(m[2])))
+            return m[0] if not n else f"{m[0]}, {n} tile{'s' * (n > 1)} away"
+
+        return "\n".join(re.sub(r" at (\d+),(\d+)", far, x) if x.startswith(("Places:", "Beings:")) else x for x in text.split("\n"))
+
     def view(self, name):
-        text, mine = super().view(name), self.follows.get(name, {})
+        text, mine = self.away(name, super().view(name)), self.follows.get(name, {})
         new = self.fresh(name, FRESH)
         told = {int(m) for m in re.findall(r"^- writing (\d+),", "\n".join(new), re.MULTILINE)}
         still = sorted((n for n in mine if n not in told), key=lambda n: (-self.writings[n].days[-1], n))
@@ -236,7 +265,15 @@ class FreeWords(Live):
         text = super().rules()
         for old, new in (
             (f" to be awake, and {coin(PAGE_COST)} for each {PAGE} characters of memory.", " to be awake."),
-            ("When it is not enough, you sleep.", "When it is not enough, you sleep. Words take nothing: neither keeping them, nor saying, writing, reading or looking for them."),
+            ("Thinking takes more the longer you think. When it is not enough, you sleep.", (f"Thinking takes more the longer you think: about {coin(THINK // STEPS)} for an answer that you think over as long as is usual for you, twice as much for twice as long; each time you are told what it took. When it is not enough, you sleep.\n"
+             f"- Work takes energy too: {coin(GATHER)} for each piece of gathering, {coin(WEARY)} for each of building, {coin(MAKE)} for making a thing. Every tile of way takes {coin(STEP)}, and 0.01 more for each full 10.00 of matter that you carry. To place a program takes {coin(PLACE)}, to test code {coin(TEST)}. "
+             "Words take nothing: neither keeping them, nor saying, writing, reading or looking for them.")),
+            ("and so does every 2 tiles of way; 6 tiles a day are the most.", f"and so does way: one piece for every 2 tiles that you go in a day, and one for a single tile left over; {FAR} tiles a day are the most. You can go on in several acts; it is the day's way that counts."),
+            ("; one that is nearly empty gives a quarter of that.", "; one that is nearly empty gives a quarter of that, and in between it falls evenly."),
+            ("- Every machine rusts by 0.5% a day, and loses 0.30 with every piece of work, so it has to be kept up.", "- Every machine loses 0.5% of its own matter a day to rust, and 0.30 of it with every piece of work, so it has to be kept up."),
+            ("What a locked machine holds cannot be seen.", "What a locked machine holds cannot be seen; it works on all the same."),
+            (f"- You see {SEE} tiles far", f"- How far it is from one tile to another: a step to any of the eight tiles around you is one tile, a slanting one too. So the way is the larger of the two differences: from 3,5 to 7,8 it is 4 tiles, not 7.\n- You see {SEE} tiles far"),
+            (f"Things are handed over within {REACH} tiles.", f"Things are handed over within {REACH} tiles. If there is less than the number you name, nothing changes hands."),
             (f"Your public book can be read by anybody within {SEE} tiles, and whoever sees you sees its last entry.", "Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry."),
             (f" can be looked up by words or by day, for {coin(TALK)} energy for each 400 characters that you get to read.", " can be looked up by words or by day."),
             ("their public book lies where they were, and can still be read there.", "their public book can still be read."),
@@ -263,6 +300,12 @@ class FreeWords(Live):
             f'\n- write: "to" is "new" to begin a writing, "writing 3" to add to one, "public" or "private" to add to your own books, or "program 3" for the outside of a machine; "text" is what you write, up to {POST} characters. read: "to" is "writing 3", a name for the public book of that being, '
             '"private" or "public" for your own books, "all" to search all writings and all public books, or a program; "text" is words or a day to look for, like "salt Usk" or "day 12", or "" for the last lines.'
         ) + text[b:]
+        for old, new in (
+            ('"units" is how many pieces of work you put into it, 1 to 3.', '"units" is how many pieces of work you put into it, 1 to 3; "what" stays "".'),
+            ('Leave "text" empty to add to one that stays what it is.', 'Leave "text" empty to add to one that stays what it is. One act takes as many pieces of work as the matter needs, as far as you have them; what does not go in stays with you.'),
+        ):
+            assert text.count(old) == 1, old
+            text = text.replace(old, new)
         said = '- say: "to" a name or "all"; "text".'
         assert text.count(said) == 1
         return text.replace(said, f'- say: "to" a name, wherever they are, or "all" for those who can hear you; "text", up to {SAID} characters.')

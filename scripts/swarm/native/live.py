@@ -34,6 +34,7 @@ class Timely:
     """What a world needs besides to be lived in hour by hour."""
 
     head, most_looks, hour = 6, 10, 0.0
+    tells_thought = False  # is each being told what thinking its answer over took
     plain_again = False  # is an answer that was cut off asked for again without thinking, where the model allows it
 
     def view(self, name):
@@ -136,11 +137,13 @@ def one_day(w, minds, pool, whole=False):
     def ask(n):
         """In a thread of its own; it reads nothing of the world but what was put into talk."""
         try:
+            cut = 0
             for again in range(w.patience + 1):
                 got = minds.ask[minds.of(w, n)]({"json_schema": form, "seed": f"{w.seed}:{w.day}:{turn[n] + 1}:{n}" + (f":{again}" if again else ""), "messages": talk[n], **({"plain": True} if again and w.plain_again else {})})
                 if run.readable(got):
                     break
-            return got
+                cut += got.get("tokens") or 0
+            return {**got, "tokens": (got.get("tokens") or 0) + cut} if w.tells_thought and cut and run.readable(got) else got  # what was thought before it was cut off was thought too
         except hosted.Refused:
             raise
         except RuntimeError as e:
@@ -168,10 +171,11 @@ def one_day(w, minds, pool, whole=False):
         tokens = reply.get("tokens") or 0
         w.note("look", by=n, look=turn[n], hour=round(w.hour, 2), then=then if x else None, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
         tokens = max(0, tokens - w.unthought(x) // 4)
-        w.spend(p, min(p.has[E], round(run.THINK / run.STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
+        took = min(p.has[E], round(run.THINK / run.STEPS * tokens / minds.usual[minds.of(w, n)]))
+        w.spend(p, took, "thinking")
         works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in [*due, *busy]}
         wrote = w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over
-        came_of[n] = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)] + wrote
+        came_of[n] = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)] + wrote + ([f"Thinking this answer over took {coin(took)} energy."] if w.tells_thought else [])
         pairs.update(contacts(w, w.log[read:]))
         read = len(w.log)
         for q, k in had.items():  # nobody goes on at an hour before that of the last words or things that reached it, also if it was thinking then

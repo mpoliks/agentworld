@@ -164,6 +164,9 @@ def test_one_that_was_cut_off_is_asked_again_to_answer_at_once(monkeypatch):
         with ThreadPoolExecutor(1) as pool:
             w.one_day(w, Minds(), pool, whole=True)
         assert [bool(x.get("plain")) for x in asked] == [False, plain]
+        p, look = w.people[next(e["by"] for e in w.log if e["kind"] == "look")], next(e for e in w.log if e["kind"] == "look")
+        assert look["tokens"] == (100 if plain else 50)  # what was thought before it was cut off is paid for too
+        assert any("Thinking this answer over took 0.02 energy" in t for t in p.news) == plain
         for name, thinks in (("deepseek41", not plain), ("gptoss120b", True)):
             room = object.__new__(sandbox_run.Room)
             room.name, room.most = name, 5000
@@ -222,3 +225,66 @@ def test_a_world_is_played_counted_and_published(tmp_path, monkeypatch):
     n = anything_counts.count(game, w)
     assert n["5 pieces of writing"] > 100 and n["5 pieces in several hands"] == 1 and n["5 read by another than who wrote"] > 0 and n["6 looked up and found"] > 0
     assert "I sell ore for 1.2 energy." in json.dumps(whole_record.plain(game))
+
+
+def test_every_price_in_the_rules_is_what_the_world_takes(far):
+    w, a, *_ = far
+    text = w.rules()
+
+    def took(x, works=0):
+        had, left = a.has[E], a.works
+        said = w.act(a.name, x)
+        assert not said.startswith("Not done"), said
+        assert left - a.works == works, said
+        return had - a.has[E]
+
+    for t in list(a.has):  # it carries nothing
+        if t != E:
+            w.used[t] += a.has[t]
+            a.has[t] = 0
+    a.at, a.works, a.gone_today = (3, 5), 3, 0
+    assert "from 3,5 to 7,8 it is 4 tiles, not 7" in text and "Every tile of way takes 0.08" in text
+    assert took(act("move", "7 8"), works=2) == 4 * 8
+    assert "one for a single tile left over" in text
+    assert took(act("move", "8 8"), works=1) == 8 and took(act("move", "9 9")) == 8  # the sixth tile is in the same piece as the fifth
+    a.at = next(at for at, s in w.sites.items() if s["what"] == "stone" and s["left"] > 3000)
+    a.works = 3
+    assert "0.20 for each piece of gathering, 0.20 for each of building, 0.40 for making a thing" in text
+    assert took(act("gather", units=2), works=2) == 40
+    a.works = 1
+    assert took(act("build", "new", "2 stone", text="a heap of stone"), works=1) == 20
+    a.works = 1
+    assert took(act("make", "0.5 stone", "pebble", 1, "a small stone"), works=1) == 40
+    assert "To place a program takes 1.00" in text
+    assert took(act("place", "", "a log", text="print('{}')")) == 100
+    w.audit()
+
+
+def test_what_is_carried_makes_the_way_dearer_as_the_rules_say(far):
+    w, a, *_ = far
+    a.at, a.works, a.gone_today = (3, 5), 3, 0
+    load = sum(n for t, n in a.has.items() if t != E)
+    w.used["stone"] -= 2500 - load
+    a.has["stone"] += 2500 - load
+    had = a.has[E]
+    w.act(a.name, act("move", "9 5"))
+    assert had - a.has[E] == 6 * (8 + 2) and "0.01 more for each full 10.00 of matter that you carry" in w.rules()
+
+
+def test_how_far_away_things_are_stands_beside_them(far):
+    w, a, b, _ = far
+    at, s = next((at, s) for at, s in w.sites.items() if 3 < at[0] < w.size - 3 and 3 < at[1] < w.size - 3)
+    a.at, b.at = (at[0] - 2, at[1] - 3), (at[0] - 1, at[1] - 3)
+    line = next(x for x in w.view(a.name).split("\n") if x.startswith("Places:"))
+    assert f"{s['what']} at {at[0]},{at[1]}, 3 tiles away (" in line
+    assert f"{b.name} at {b.at[0]},{b.at[1]}, 1 tile away" in w.glance(a.name)
+    a.at = at
+    assert f"{at[0]},{at[1]} (" in w.view(a.name) and ") HERE" in w.view(a.name)
+
+
+def test_nothing_changes_hands_if_there_is_less_than_was_named(far):
+    w, a, b, _ = far
+    b.at = a.at
+    had = a.has[E]
+    assert w.act(a.name, act("give", b.name, E, 1000)).startswith("Not done") and a.has[E] == had
+    assert "If there is less than the number you name, nothing changes hands." in w.rules()

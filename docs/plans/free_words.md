@@ -98,3 +98,17 @@ Map 1600, 50 beings, `--ground shared --live --words free`, played on 31 Decembe
 
 - 14 attempts to write to "public" or "private" were refused. Now they go into one's book.
 - **DeepSeek, with so much more to read, thought until it was cut off** in 16 of 92 answers, against 4 of 84 in map 1502, and each time a minute was lost. The third day took 12 minutes, where it had been 4. More room did not help: it was cut off at 14,000 tokens too. It ignores a limit on its thinking. Now an answer may take 5,000 tokens, and one that is cut off is asked for again without thinking. On 8 real mornings all 8 such answers could be read, after 7 seconds. Day 4 took 5 minutes, where day 3 had taken 12, and all of its 161 answers could be read.
+
+## Plainer rules, before the worlds of 200
+
+DeepSeek's long thoughts were read to see what it is at. It plans, and turns back; it does not go round in circles. But it also guesses at our rules, and one guess was wrong nearly every time:
+
+- **Way.** A slanting step is one tile here, and nobody was told. Of 38 slanting ways that beings of map 1600 put a number to in what they wrote and said, 31 were counted without slanting steps, so as too long, and 3 were right. In DeepSeek's thoughts it was 167 of 213. In map 1502 it was 22 of 35. One who takes 5 tiles for 8 takes a delivery of one day for one of two. All worlds before this one have the fault, and part of what looked like dear carriage there may be a miscount.
+- **Prices of acts.** Gathering, building, making and going take energy, and no rule said how much.
+- **The price of thinking** was called "more the longer you think", without a number, and nobody was told what an answer had taken. And one who was cut off paid only for the short answer after it.
+
+Now the rules say how way is counted, what each act takes, how a place yields between full and empty, and that nothing changes hands if there is less than was named. The page shows how many tiles away each place and being is, and what thinking the last answer over took. What was thought before it was cut off is paid for too. Nothing else about the world has changed, and nothing is said on what to do. Every number in the rules is held against what the world takes, by a test.
+
+**Tried on real mornings** of map 1600 with the old and the new wording, 27 answers each: of the slanting ways that got a number, 1 of 15 was right with the old and 11 of 14 with the new. DeepSeek thinks as long as before (4,259 and 4,462 tokens), so that is its nature and not our rules.
+
+**Map 1600 goes on to day 30 with the old wording** (code of `e51f99c`). Maps 1601 to 1603 have the new one, so 1600 cannot be set beside them as if only the number of beings differed.
