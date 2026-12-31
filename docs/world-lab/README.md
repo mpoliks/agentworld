@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 14:23 UTC**
+**Last checked 31 December 2026 · 15:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. By day 33, 16 new wells had produced energy. Four went the last five nights without output. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. Well 13 restarted outside the ten-day window. Two people who had never built it withdrew energy. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 15:23 UTC
+
+### Free words · Can a well outlast its original group?
+
+**In 1602, well 13 worked again for one night.** It produced nothing on days 25–34, the [prespecified window](seat/GROUND.md) after the first builder died. On day 37, after 18 idle nights, a non-builder supplied 0.60 energy. That night the well retained 2.96 from deep extraction. The next day the supplier and another non-builder withdrew 3.10 in total. The well produced nothing further through day 43.
+
+This shows reuse of the same machine by new participants. It leaves open who controlled access or whether any earlier agreement survived. Stored energy could also fund withdrawals. The later activity falls outside the original test.
+
+**Matched model histories through day 43.** The table excludes inherited machines. Each leading well is the largest contributor over days 39–43. Builder counts include everyone who physically built it through day 43.
+
+| Map | Deep energy retained, days 39–43 | Leading well | Its contribution | Its builders |
+| --- | ---: | ---: | ---: | ---: |
+| 1601 | 33.38 | 67 | 14.69 | 4 |
+| 1602 | 61.38 | 87 | 37.73 | 10 |
+| 1603 | 106.35 | 37 | 58.78 | 3 |
+
+Well 37 in 1603 had only one builder at day 33. Two others joined after it was already producing. Attributing all earlier production to its eventual team would reverse the order of events.
 
 ## 31 December 2026 · 14:23 UTC
 
