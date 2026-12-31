@@ -391,8 +391,8 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
                         w.act(buyer.name, {"do": "say", "to": p.name, "what": "", "units": 0, "text": f"Paid {price} energy for {qty} {mat}. Bring more tomorrow at the same rate."})
 
         # 4. Build or expand a deep well when holding enough matter + energy
-        step_cap = max(3, min(8, w.size // 12))
-        build_reach = max(6, min(14, w.size // 6))
+        step_cap = max(3, min(14, w.size // 14))
+        build_reach = max(6, min(28, w.size // 8))
         total_solid = sum(p.has[t] for t in solid)
         if can_coordinate and p.has[E] > 1400 and total_solid >= 800 and p.works > 0:
             # Find nearby deep well or deep site
@@ -707,7 +707,7 @@ class ConsoleEngine:
         self.world_kind = "bare_hands"
         self.seed = 1701
         self.people_count = 50
-        self.map_size = 64
+        self.map_size = 200
         self.minds: dict[str, str] = {}
         self.possessed: set[str] = set()
         self.interventions: list[dict] = []
@@ -719,7 +719,7 @@ class ConsoleEngine:
         self._tailer: console_events.LiveRunTailer | None = None
         self._tail_path: str | None = None
         self._stop = threading.Event()
-        self.start_live(world_kind="bare_hands", seed=1701, people=50, size=64)
+        self.start_live(world_kind="bare_hands", seed=1701, people=50, size=200)
         self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
 
@@ -783,11 +783,11 @@ class ConsoleEngine:
         world_kind: str = "bare_hands",
         seed: int = 1701,
         people: int = 50,
-        size: int | None = 64,
+        size: int | None = 200,
     ) -> dict:
         cls = WORLD_CLASSES.get(world_kind, BareHands)
         people = max(50, min(200, ((int(people) + 49) // 50) * 50))
-        map_size = None if size is None else max(16, min(160, int(size)))
+        map_size = None if size is None else max(16, min(400, int(size)))
         with self.lock:
             self.playing = False
             self.awaiting_human = False
@@ -1232,7 +1232,7 @@ def make_handler(engine: ConsoleEngine):
             try:
                 body = self._read_json()
                 if p == "/api/live/start":
-                    raw_size = body.get("size", 64)
+                    raw_size = body.get("size", 200)
                     size_val = None if raw_size in (None, "", "auto") else int(raw_size)
                     snap = engine.start_live(
                         world_kind=body.get("world_kind", "bare_hands"),

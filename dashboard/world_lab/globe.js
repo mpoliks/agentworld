@@ -220,6 +220,20 @@ export class WorldGlobeRenderer {
     };
   }
 
+  diveTo(gx, gy, groundZoom = 6.5) {
+    this.viewMode = 'flat';
+    this.autoSpin = false;
+    this.zoom = Math.max(3.2, Math.min(18.0, groundZoom));
+    this.slewTo(gx, gy);
+  }
+
+  returnToOrbit() {
+    this.viewMode = 'globe';
+    this.zoom = 1.05;
+    this.flatPanX = 0;
+    this.flatPanY = 0;
+  }
+
   slewTo(gx, gy) {
     if (this.viewMode === 'globe') {
       const { lon, lat } = this.gridToLonLat(gx, gy);
@@ -233,9 +247,27 @@ export class WorldGlobeRenderer {
       const h = Math.max(1, this._worldSize.h);
       const nx = (gx + 0.5) / w - 0.5;
       const ny = (gy + 0.5) / h - 0.5;
-      this.flatPanX = -nx * this._flatBounds.w * 0.65;
-      this.flatPanY = -ny * this._flatBounds.h * 0.65;
+      // Recompute base flat bounds at current zoom so slew centers pixel-exact even at 16x ground zoom!
+      const rect = this.canvas.getBoundingClientRect();
+      const cw = Math.max(320, rect.width);
+      const ch = Math.max(240, rect.height);
+      const availW = Math.max(260, cw - (cw > 900 ? 174 : 0));
+      const availH = Math.max(220, ch - 132 - 50);
+      const base = Math.min(availW, availH) * 0.88 * this.zoom;
+      this.flatPanX = -nx * base;
+      this.flatPanY = -ny * base;
     }
+  }
+
+  getAltitudeLabel() {
+    if (this.viewMode === 'globe') {
+      const km = Math.round(2800 / Math.max(0.7, this.zoom));
+      return `${km.toLocaleString()} KM`;
+    }
+    const km = 520 / Math.max(1.0, Math.pow(this.zoom, 1.35));
+    if (km >= 10) return `${Math.round(km)} KM`;
+    if (km >= 1) return `${km.toFixed(1)} KM`;
+    return `${Math.round(km * 1000)} M`;
   }
 
   bakePlanetTexture(snapshot) {
@@ -533,8 +565,12 @@ export class WorldGlobeRenderer {
       const h = Math.max(1, this._worldSize.h);
       const sx = b.x + ((gx + 0.5) / w) * b.w;
       const sy = b.y + ((gy + 0.5) / h) * b.h;
-      const scale = Math.max(0.75, Math.min(2.2, (b.w / w) / 48));
-      return { sx, sy, visible: true, z: 1, scale };
+      // Scale sprites dramatically as user zooms down to true StarCraft ground level (up to 2.8x = 135px HD buildings!)
+      const tilePx = b.w / w;
+      const scale = Math.max(0.65, Math.min(2.85, Math.pow(tilePx / 18, 0.55) * 1.15));
+      const pad = 160;
+      const visible = sx >= -pad && sx <= (this._viewW + pad) && sy >= -pad && sy <= (this._viewH + pad);
+      return { sx, sy, visible, z: 1, scale };
     }
 
     const { lon, lat } = this.gridToLonLat(gx, gy);
@@ -553,9 +589,10 @@ export class WorldGlobeRenderer {
     const R = this._globeRadius;
     const sx = this._globeCenter.x + x * R;
     const sy = this._globeCenter.y + y * R;
-    // Slight margin past horizon (-0.04) so buildings on the rim don't pop abruptly
     const visible = z > -0.02;
-    const depthScale = (0.58 + Math.max(0, z) * 0.55) * Math.min(1.55, Math.max(0.72, this.zoom));
+    // Scale planetary orbital LOD cleanly: vast 200x200 planets keep sprites sleek & continental at 1x orbit!
+    const worldScaleFactor = this._worldSize.w >= 160 ? 0.72 : this._worldSize.w >= 64 ? 0.86 : 1.0;
+    const depthScale = (0.56 + Math.max(0, z) * 0.52) * Math.min(1.85, Math.max(0.68, this.zoom)) * worldScaleFactor;
     return { sx, sy, visible, z, scale: depthScale };
   }
 
@@ -638,6 +675,8 @@ export class WorldGlobeRenderer {
 
   render(snapshot, selection, nowSec) {
     const { w, h } = this.resize();
+    this._viewW = w;
+    this._viewH = h;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const ctx = this.ctx;
     this.hitTargets.length = 0;
@@ -692,6 +731,7 @@ export class WorldGlobeRenderer {
         flatBounds: this._flatBounds,
         layers: this.layers,
         worldSize: this._worldSize.w,
+        zoom: this.zoom,
       });
       if (this.viewMode === 'globe') {
         this._drawOrbitalBezel(ctx);
@@ -811,7 +851,8 @@ export class WorldGlobeRenderer {
       });
     }
 
-    // Units / People (fan neatly around tile center when multiple share a tile)
+    // Units / People (fan neatly around tile center, and step slightly forward if standing on a building pad!)
+    const machineCoords = new Set(machines.map((m) => `${m.x},${m.y}`));
     const tileCounts = new Map();
     for (let i = 0; i < people.length; i++) {
       const b = people[i];
@@ -819,8 +860,11 @@ export class WorldGlobeRenderer {
       const key = `${b.x},${b.y}`;
       const idxOnTile = tileCounts.get(key) || 0;
       tileCounts.set(key, idxOnTile + 1);
-      const ang = idxOnTile * 2.39996;
-      const rad = idxOnTile === 0 ? 0 : Math.min(0.36, 0.14 + idxOnTile * 0.055);
+      const onBuilding = machineCoords.has(key);
+      const ang = onBuilding ? (0.85 + idxOnTile * 1.15) : (idxOnTile * 2.39996);
+      const rad = onBuilding
+        ? Math.min(0.62, 0.36 + idxOnTile * 0.10)
+        : (idxOnTile === 0 ? 0 : Math.min(0.36, 0.14 + idxOnTile * 0.055));
       const gx = b.x + Math.cos(ang) * rad;
       const gy = b.y + Math.sin(ang) * rad;
       const pt = proj(gx, gy);
@@ -1025,49 +1069,64 @@ export class WorldGlobeRenderer {
 
   _drawResource(ctx, item, denseMode) {
     const { pt, resKind } = item;
-    const sz = (denseMode ? 18 : 24) * pt.scale;
+    const sz = (denseMode ? 22 : 28) * pt.scale;
     const img = this.sprites.getResource(resKind);
+    ctx.save();
+    // Grounded directional shadow beneath mineral cluster
+    ctx.fillStyle = 'rgba(2, 6, 10, 0.50)';
+    ctx.beginPath();
+    ctx.ellipse(pt.sx + 3 * pt.scale, pt.sy + 2.5 * pt.scale, sz * 0.42, sz * 0.17, 0.15, 0, Math.PI * 2);
+    ctx.fill();
     if (img) {
-      ctx.save();
-      ctx.globalAlpha = 0.92;
+      ctx.globalAlpha = 0.96;
       ctx.drawImage(img, pt.sx - sz * 0.5, pt.sy - sz * 0.78, sz, sz);
-      ctx.restore();
     } else {
       ctx.fillStyle = resKind === 'deep' ? '#38f2c8' : resKind === 'copper' ? '#f09446' : '#52c8ff';
       ctx.beginPath();
       ctx.arc(pt.sx, pt.sy, 3.5 * pt.scale, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.restore();
   }
 
   _drawMachine(ctx, item, selection, nowSec) {
     const { machine: m, pt } = item;
     const isSel = selection && selection.type === 'machine' && Number(selection.id) === Number(m.id);
-    const scaleBoost = this._worldSize.w >= 64 ? 0.92 : 1.0;
-    const sz = 46 * pt.scale * scaleBoost;
+    const sz = 54 * pt.scale;
     const running = (m.strength || 0) >= 0.4 || (m.deep_energy || 0) > 0 || (m.energy || 0) > 0;
 
-    // Volumetric ground light pool beneath active buildings (cyan for deep wells, molten amber for foundries)
+    // Volumetric ground light pool + grounded StarCraft construction apron & directional raking cast shadow!
     ctx.save();
+    if (this.viewMode === 'flat' && sz >= 52) {
+      // Subtle grounded dirt disturbance & concrete foundation skirt at StarCraft ground scale
+      const padGrad = ctx.createRadialGradient(pt.sx, pt.sy + 2, sz * 0.25, pt.sx, pt.sy + 2, sz * 0.62);
+      padGrad.addColorStop(0, 'rgba(18, 22, 26, 0.52)');
+      padGrad.addColorStop(0.68, 'rgba(32, 26, 20, 0.28)');
+      padGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = padGrad;
+      ctx.beginPath();
+      ctx.ellipse(pt.sx, pt.sy + 2, sz * 0.62, sz * 0.30, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     if (running) {
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const pulse = 0.8 + 0.2 * Math.sin(nowSec * 3.6 + m.id);
-      const glowR = sz * (m.kind === 'deep' ? 0.82 : 0.65);
+      const glowR = sz * (m.kind === 'deep' ? 0.84 : 0.68);
       const lg = ctx.createRadialGradient(pt.sx, pt.sy, 0, pt.sx, pt.sy, glowR);
       if (m.kind === 'deep') {
         lg.addColorStop(0, `rgba(48, 240, 255, ${(0.34 * pulse).toFixed(3)})`);
         lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
       } else if (m.kind === 'fire') {
-        lg.addColorStop(0, `rgba(255, 138, 42, ${(0.36 * pulse).toFixed(3)})`);
+        lg.addColorStop(0, `rgba(255, 138, 42, ${(0.38 * pulse).toFixed(3)})`);
         lg.addColorStop(1, 'rgba(0, 0, 0, 0)');
       } else if (m.kind === 'mind') {
-        // Rotating holographic sensor sweep cone!
         const swAng = nowSec * 1.6 + m.id;
         ctx.fillStyle = 'rgba(72, 236, 255, 0.14)';
         ctx.beginPath();
         ctx.moveTo(pt.sx, pt.sy - sz * 0.35);
-        ctx.arc(pt.sx, pt.sy - sz * 0.35, sz * 0.95, swAng, swAng + 0.72);
+        ctx.arc(pt.sx, pt.sy - sz * 0.35, sz * 0.98, swAng, swAng + 0.72);
         ctx.closePath();
         ctx.fill();
         lg.addColorStop(0, 'rgba(72, 236, 255, 0.22)');
@@ -1083,10 +1142,14 @@ export class WorldGlobeRenderer {
       ctx.restore();
     }
 
-    // Ground cast shadow
-    ctx.fillStyle = 'rgba(2, 6, 10, 0.58)';
+    // Directional 45-deg raking cast shadow (lower-right, matching upper-left key sun) + tight AO contact shadow
+    ctx.fillStyle = 'rgba(2, 5, 9, 0.44)';
     ctx.beginPath();
-    ctx.ellipse(pt.sx + 2.5 * pt.scale, pt.sy + 3 * pt.scale, sz * 0.40, sz * 0.18, 0, 0, Math.PI * 2);
+    ctx.ellipse(pt.sx + sz * 0.16, pt.sy + sz * 0.08, sz * 0.46, sz * 0.21, 0.18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+    ctx.beginPath();
+    ctx.ellipse(pt.sx + 2 * pt.scale, pt.sy + 2.5 * pt.scale, sz * 0.38, sz * 0.17, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // StarCraft green/amber operational ring beneath structure
@@ -1151,14 +1214,18 @@ export class WorldGlobeRenderer {
     const isSel = selection && selection.type === 'agent' && selection.id === b.name;
     const isHuman = Boolean(b.possessed);
     const skin = getFactionSkin(b.model);
-    const baseSize = denseMode ? 24 : 33;
-    const sz = (isSel || isHuman ? baseSize * 1.15 : baseSize) * pt.scale;
+    const baseSize = this.viewMode === 'flat' ? 24 : (denseMode ? 22 : 30);
+    const sz = (isSel || isHuman ? baseSize * 1.14 : baseSize) * pt.scale;
 
     ctx.save();
-    // Ground shadow
-    ctx.fillStyle = 'rgba(2, 6, 10, 0.56)';
+    // Grounded directional cast shadow + tight AO contact shadow under Exo-Suit boots
+    ctx.fillStyle = 'rgba(2, 5, 9, 0.42)';
     ctx.beginPath();
-    ctx.ellipse(pt.sx + 1.5 * pt.scale, pt.sy + 2.5 * pt.scale, sz * 0.32, sz * 0.14, 0, 0, Math.PI * 2);
+    ctx.ellipse(pt.sx + sz * 0.14, pt.sy + sz * 0.06, sz * 0.36, sz * 0.15, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+    ctx.beginPath();
+    ctx.ellipse(pt.sx + 1.5 * pt.scale, pt.sy + 2.5 * pt.scale, sz * 0.28, sz * 0.12, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // StarCraft faction / selection ellipse under feet

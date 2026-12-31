@@ -103,6 +103,7 @@ class WorldLabApp {
       ...this.state,
       currentFrame: this.currentFrame,
       viewMode: this.globe.viewMode,
+      altitudeLabel: this.globe.getAltitudeLabel(),
       autoSpin: this.globe.autoSpin,
       layers: this.globe.layers,
       sfxOn: sfx.enabled,
@@ -210,7 +211,13 @@ class WorldLabApp {
   _bindStaticUI() {
     document.getElementById('btn-view-mode')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.setViewMode(this.globe.viewMode === 'globe' ? 'flat' : 'globe');
+      if (this.globe.viewMode === 'globe') {
+        // Dive straight to selected entity or planet center at true StarCraft tactical ground zoom!
+        const tgt = this._getSelectionCoords();
+        this.globe.diveTo(tgt.x, tgt.y, 6.2);
+      } else {
+        this.globe.returnToOrbit();
+      }
       this.refreshHUD();
     });
 
@@ -239,20 +246,19 @@ class WorldLabApp {
 
     document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.zoom = Math.min(4.2, this.globe.zoom * 1.22);
+      this._applyZoom(1.32);
     });
     document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.zoom = Math.max(0.72, this.globe.zoom / 1.22);
+      this._applyZoom(1 / 1.32);
     });
     document.getElementById('btn-zoom-reset')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.zoom = 1.05;
-      this.globe.flatPanX = 0;
-      this.globe.flatPanY = 0;
+      this.globe.returnToOrbit();
       this.globe.rotLat = 0.24;
       this.globe.targetLon = null;
       this.globe.targetLat = null;
+      this.refreshHUD();
     });
   }
 
@@ -311,11 +317,79 @@ class WorldLabApp {
       }
     });
 
+    c.addEventListener('dblclick', (e) => {
+      const rect = c.getBoundingClientRect();
+      const hit = this.globe.hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      if (hit) {
+        this.selectEntity(hit, false);
+        const tgt = this._getSelectionCoords();
+        sfx.order();
+        this.globe.diveTo(tgt.x, tgt.y, this.globe.viewMode === 'flat' ? Math.min(18, this.globe.zoom * 1.6) : 6.8);
+        this.toast(`Orbital dive → Sector (${tgt.x},${tgt.y}) · Ground Tactical View`, 'info');
+        this.refreshHUD();
+      }
+    });
+
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.12 : 0.89;
-      this.globe.zoom = Math.max(0.72, Math.min(4.2, this.globe.zoom * factor));
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      const rect = c.getBoundingClientRect();
+      const tile = this.globe.screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
+      this._applyZoom(factor, tile);
     }, { passive: false });
+  }
+
+  _getSelectionCoords() {
+    const snap = this.currentFrame;
+    const sel = this.state.selection;
+    const mid = Math.floor((snap?.terrain?.size || 64) / 2);
+    if (!snap || !sel) {
+      const firstM = (snap?.machines || [])[0];
+      if (firstM) return { x: firstM.x, y: firstM.y };
+      const firstP = (snap?.people || []).find((p) => p.alive);
+      if (firstP) return { x: firstP.x, y: firstP.y };
+      return { x: mid, y: mid };
+    }
+    if (sel.type === 'agent') {
+      const p = (snap.people || []).find((x) => x.name === sel.id);
+      if (p) return { x: p.x, y: p.y };
+    } else if (sel.type === 'machine') {
+      const m = (snap.machines || []).find((x) => Number(x.id) === Number(sel.id));
+      if (m) return { x: m.x, y: m.y };
+    } else if (sel.type === 'site') {
+      return { x: sel.x, y: sel.y };
+    }
+    return { x: mid, y: mid };
+  }
+
+  _applyZoom(factor, focusTile = null) {
+    if (this.globe.viewMode === 'globe') {
+      const next = this.globe.zoom * factor;
+      if (next > 2.65) {
+        // Seamless orbital-to-ground dive into StarCraft tactical surface!
+        const tgt = focusTile || this._getSelectionCoords();
+        this.globe.diveTo(tgt.x, tgt.y, 4.4);
+        this.refreshHUD();
+        return;
+      }
+      this.globe.zoom = Math.max(0.72, next);
+    } else {
+      const next = this.globe.zoom * factor;
+      if (next < 1.25) {
+        // Seamless pull-back to orbital 3D WebGL planet!
+        this.globe.returnToOrbit();
+        this.globe.zoom = 1.65;
+        this.refreshHUD();
+        return;
+      }
+      const prevZoom = this.globe.zoom;
+      this.globe.zoom = Math.min(20.0, next);
+      // Preserve pan center proportionally when zooming deep into the 200x200-400x400 world
+      const ratio = this.globe.zoom / Math.max(0.1, prevZoom);
+      this.globe.flatPanX *= ratio;
+      this.globe.flatPanY *= ratio;
+    }
+    this.hud.renderTopBar(this.hudState);
   }
 
   _bindMinimap() {

@@ -35,6 +35,7 @@ uniform float uGridOn;
 uniform float uCloudsOn;
 uniform float uNightLights;
 uniform float uWorldSize;
+uniform float uZoom;
 
 uniform sampler2D uAlbedo;
 uniform sampler2D uNormalSpec;
@@ -124,42 +125,61 @@ void main() {
 
     vec3 albedo = texture2D(uAlbedo, texUv).rgb;
     vec4 ns = texture2D(uNormalSpec, texUv);
-    vec3 tNorm = normalize(ns.xyz * 2.0 - 1.0);
     float water = ns.a;
+    vec3 tNorm = normalize(mix(ns.xyz * 2.0 - 1.0, vec3(0.0, 0.0, 1.0), smoothstep(0.15, 0.65, water)));
 
-    // Crisp top-left tactical key light + relief shading
-    vec3 sunDir = normalize(vec3(-0.48, -0.42, 0.77));
+    // High-frequency procedural StarCraft Mar Sara rocky ground micro-detail at tactical ground zoom!
+    float detailBlend = smoothstep(1.4, 5.5, uZoom) * (1.0 - water * 0.85);
+    vec2 microP = rel * uWorldSize * 2.6;
+    if (detailBlend > 0.01) {
+      float g1 = fbm(microP);
+      float g2 = fbm(microP * 3.7 + vec2(4.2, -1.9));
+      float cracks = 1.0 - abs(vnoise(microP * 1.9 + vec2(g1 * 1.4)) * 2.0 - 1.0);
+      float strata = smoothstep(0.42, 0.78, g1) * 0.16 - 0.08;
+      float grit = (g2 - 0.5) * 0.18;
+      float crackDark = smoothstep(0.84, 0.98, cracks) * 0.16;
+      // Micro normal bump from procedural terrain height gradient
+      float dx = fbm(microP + vec2(0.08, 0.0)) - g1;
+      float dy = fbm(microP + vec2(0.0, 0.08)) - g1;
+      tNorm = normalize(tNorm + vec3(-dx, -dy, 0.0) * (2.6 * detailBlend));
+      albedo = albedo * (1.0 + (strata + grit - crackDark) * detailBlend);
+    }
+
+    // Rich sunlit Mar Sara / Badlands ground key light + micro-normal relief
+    vec3 sunDir = normalize(vec3(-0.56, -0.44, 0.70));
     float ndl = max(0.0, dot(tNorm, sunDir));
-    vec3 lit = albedo * (0.48 + 0.76 * ndl);
+    vec3 baseCol = mix(albedo * vec3(1.14, 1.06, 0.98), albedo * vec3(0.74, 0.90, 1.08), water);
+    vec3 lit = baseCol * (0.44 + 0.88 * ndl);
 
-    // Subtle ocean sheen
+    // Subtle ocean ripple sheen
     vec3 halfVec = normalize(sunDir + vec3(0.0, 0.0, 1.0));
-    float spec = pow(max(0.0, dot(tNorm, halfVec)), 36.0) * water * 0.42;
-    lit += vec3(0.45, 0.82, 1.0) * spec;
+    float spec = pow(max(0.0, dot(tNorm, halfVec)), 48.0) * water * 0.44;
+    lit += vec3(0.55, 0.88, 1.0) * spec;
 
     // Dynamic Vespene aquifer glow & colony light pools
     vec3 ov = texture2D(uOverlay, ovUv).rgb;
-    lit += vec3(0.08, 0.92, 0.98) * ov.g * (0.55 + 0.15 * sin(uTime * 2.4));
-    lit += vec3(1.0, 0.74, 0.26) * ov.r * 0.45;
-    lit += vec3(0.16, 0.82, 1.0) * ov.b * 0.22;
+    lit += vec3(0.08, 0.92, 0.98) * ov.g * (0.52 + 0.15 * sin(uTime * 2.4));
+    lit += vec3(1.0, 0.74, 0.26) * ov.r * 0.42;
+    lit += vec3(0.16, 0.82, 1.0) * ov.b * 0.20;
 
-    // Drifting translucent clouds + offset ground shadows
-    if (uCloudsOn > 0.5) {
+    // Drifting clouds fade out softly as you dive down below the cloud deck!
+    float cloudDeckFade = 1.0 - smoothstep(3.0, 7.5, uZoom);
+    if (uCloudsOn > 0.5 && cloudDeckFade > 0.01) {
       vec2 cUv = vec2(fract(texUv.x - uTime * 0.0022), texUv.y);
       vec2 shUv = vec2(fract(cUv.x + 0.0045), clamp(cUv.y + 0.0055, 0.0, 1.0));
       float sh = texture2D(uClouds, shUv).r;
       float cl = texture2D(uClouds, cUv).r;
-      lit *= (1.0 - sh * 0.28);
-      lit = mix(lit, vec3(0.92, 0.96, 1.0), cl * 0.34);
+      lit *= (1.0 - sh * 0.26 * cloudDeckFade);
+      lit = mix(lit, vec3(0.92, 0.96, 1.0), cl * 0.30 * cloudDeckFade);
     }
 
-    // Crisp adaptive tactical grid lines (pure analytic anti-aliasing, zero extension risk)
+    // Crisp adaptive tactical sector grid lines
     if (uGridOn > 0.5) {
-      float stepCount = min(uWorldSize, 32.0);
+      float stepCount = uZoom > 4.0 ? min(uWorldSize, 128.0) : min(uWorldSize, 40.0);
       vec2 pxStep = stepCount / max(uFlatRect.zw, vec2(1.0));
       vec2 g = abs(fract(rel * stepCount - 0.5) - 0.5) / max(pxStep, vec2(0.0001));
       float line = 1.0 - min(min(g.x, g.y), 1.0);
-      lit = mix(lit, vec3(0.32, 0.90, 1.0), line * 0.16);
+      lit = mix(lit, vec3(0.32, 0.90, 1.0), line * (uZoom > 4.0 ? 0.10 : 0.15));
     }
 
     gl_FragColor = vec4(lit, 1.0);
@@ -379,7 +399,7 @@ export class PlanetWebGLRenderer {
     this.u = {};
     for (const name of [
       'uRes', 'uCenter', 'uRadius', 'uRotLon', 'uRotLat', 'uTime', 'uSeedOffset',
-      'uMode', 'uFlatRect', 'uGridOn', 'uCloudsOn', 'uNightLights', 'uWorldSize',
+      'uMode', 'uFlatRect', 'uGridOn', 'uCloudsOn', 'uNightLights', 'uWorldSize', 'uZoom',
       'uAlbedo', 'uNormalSpec', 'uClouds', 'uOverlay',
     ]) {
       this.u[name] = gl.getUniformLocation(prog, name);
@@ -553,6 +573,7 @@ export class PlanetWebGLRenderer {
     gl.uniform1f(this.u.uCloudsOn, layers.clouds !== false ? 1.0 : 0.0);
     gl.uniform1f(this.u.uNightLights, 1.0);
     gl.uniform1f(this.u.uWorldSize, Math.max(4, Number(worldSize || 64)));
+    gl.uniform1f(this.u.uZoom, Math.max(0.5, Number(opts.zoom || 1.0)));
 
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     return true;
