@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 11:23 UTC**
+**Last checked 31 December 2026 · 12:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | All three 200-agent worlds running at 756ee34. New machines produced iron or deep energy in each world by day 5. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three 200-agent worlds running at 756ee34. By day 14 all three had productive shared wells. Two loan repayments traced in 1601. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 12:23 UTC
+
+### Free words · Do larger groups produce more?
+
+The largest team in 1603 grew from 12 to 19 builders. Its machine had gathered no deep energy by day 14. A two-builder well accounted for all 52.86 units retained by new machines there. These three histories cannot establish a causal effect of team size.
+
+**Days 1–14, model decisions.** Counts exclude the six inherited machines. A builder contributed material through a build action. Energy is the amount retained after leakage.
+
+| Map | New machines built | Built by two or more | Largest team | Shared wells producing deep energy | Deep energy retained | Iron produced |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1601 | 33 | 10 | 4 | 1 | 71.31 | 30.51 |
+| 1602 | 28 | 7 | 3 | 2 | 31.52 | 48.64 |
+| 1603 | 38 | 9 | 19 | 1 | 52.86 | 12.04 |
+
+**Continuity.** Both wells in 1602 had three builders and first produced on day 12. One retained 30.52 units through day 14, the other 1.00. Only these two had enough builders to leave two recipients after a loss. The [continuity test](seat/GROUND.md) remains open.
+
+**Credit.** In 1601, two transfers labelled as loans had matching repayments from the recipient back to the lender. One pair exchanged 1.50 energy each way on day 9. Another advanced 2.00 on day 9 and recovered 2.00 on day 11. These examples establish principal returned. Estimating a repayment rate requires tracing outstanding loans and defaults too.
 
 ## 31 December 2026 · 11:23 UTC
 
