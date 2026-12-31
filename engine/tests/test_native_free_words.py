@@ -288,3 +288,38 @@ def test_nothing_changes_hands_if_there_is_less_than_was_named(far):
     had = a.has[E]
     assert w.act(a.name, act("give", b.name, E, 1000)).startswith("Not done") and a.has[E] == had
     assert "If there is less than the number you name, nothing changes hands." in w.rules()
+
+
+def test_a_sleeper_does_not_seem_to_wake_by_itself(far):
+    w, a, b, _ = far
+    b.at = a.at
+    leave(w, b, 29)
+    w.end_day()
+    first = w.day
+    assert not b.awake
+    line = next(x for x in w.view(a.name).split("\n") if x.startswith("Beings:"))
+    assert f"{b.name} at {b.at[0]},{b.at[1]}, asleep since day {first} for want of energy: does not wake unless it is given 0.21 or more, and is gone for good on the morning of day {first + 4}" in line
+    assert "only if somebody gives it the energy to wake" in w.act(a.name, act("say", b.name, text="hello"))
+    assert "nobody wakes by themselves" in w.rules() and "gone for good 4 days after the morning" in w.rules()
+    twin = pickle.loads(pickle.dumps(w))
+    w.act(a.name, act("give", b.name, E, 0.21))
+    assert f"asleep since day {first}, has been given enough energy to wake tomorrow" in w.view(a.name)
+    w.end_day()
+    assert b.awake  # 0.21 was enough
+    q = twin.people[b.name]
+    while not q.gone:
+        assert twin.day < first + 4
+        twin.end_day()
+    assert twin.day == first + 4  # and without it the end comes on the day that was named
+
+
+def test_what_a_machine_is_built_of_is_told_apart_from_its_store(far):
+    w, a, *_ = far
+    w.used["stone"] -= 1500
+    a.has["stone"] += 1500
+    a.works = 3
+    w.act(a.name, act("build", "new", "10 stone", text="a heap of stone"))
+    n = len(w.programs)
+    whole = sum(w.programs[n].body.values())
+    w.act(a.name, act("give", f"program {n}", "stone", 2))
+    assert f"open to anybody, built of {whole / 100:.2f} matter, and loose in its store: 2.00 stone" in w.view(a.name)

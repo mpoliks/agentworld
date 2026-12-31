@@ -14,6 +14,7 @@ from scripts.swarm.native.anything import GATHER, WEARY
 from scripts.swarm.native.live import Live
 from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
 from scripts.swarm.native.sandbox import (
+    FADE,
     FAR,
     HEAR,
     MAKE,
@@ -25,6 +26,7 @@ from scripts.swarm.native.sandbox import (
     STEP,
     TALK,
     TEST,
+    E,
     No,
     coin,
     dist,
@@ -36,6 +38,7 @@ FREE = ("speaking", "writing", "looking up")
 WORDY = ("say", "write", "remember")  # acts whose text is no thinking
 SAID, POST, READ = 1200, 2400, 4000  # characters: of what is said at once; of what is written at once; of what is shown when one reads
 FRESH, SINCE, BEGUN = 2400, 1200, 8  # characters of new lines shown each morning, and with each later answer; how many newly begun writings are told of
+LAST = round(1 / FADE) - 1  # days from the morning on which one does not wake to the one on which it is gone
 FOLLOWED = 12  # how many writings without anything new are named each morning
 
 
@@ -94,7 +97,7 @@ class FreeWords(Live):
         for q in ears:
             q.mail.append({"from": p.name, "text": text} if q.kind == "program" else f"{p.name} said{' to all near' if everybody else ''} (day {self.day}): {text}")
         self.note("say", by=p.name, to=[q.name for q in ears] if len(ears) < 4 else f"{len(ears)} near", text=text, far=not everybody and dist(p.at, ears[0].at) > HEAR)
-        asleep = " It is asleep, and hears it when it wakes." if not everybody and ears[0].kind == "being" and not ears[0].awake else ""
+        asleep = " It is asleep, and hears it only if somebody gives it the energy to wake." if not everybody and ears[0].kind == "being" and not ears[0].awake else ""
         return f"{len(ears)} heard you.{asleep}" + (f" Only the first {SAID} characters were said." if cut else "")
 
     # ------------------------------------------------------------------ writing and reading
@@ -237,7 +240,23 @@ class FreeWords(Live):
             n = dist(at, (int(m[1]), int(m[2])))
             return m[0] if not n else f"{m[0]}, {n} tile{'s' * (n > 1)} away"
 
-        return "\n".join(re.sub(r" at (\d+),(\d+)", far, x) if x.startswith(("Places:", "Beings:")) else x for x in text.split("\n"))
+        out = [re.sub(r" at (\d+),(\d+)", far, x) if x.startswith(("Places:", "Beings:")) else x for x in text.split("\n")]
+        return "\n".join(re.sub(r"(\S+)( at \d+,\d+(?:, \d+ tiles? away)?), asleep for \d+ days", self.sleeper, x) if x.startswith("Beings:") else x for x in out)
+
+    def sleeper(self, m):
+        """Since when it sleeps, what it lacks, and when it is too late. "Asleep for 3 days" was read as waking in 3 days."""
+        q = self.people[m[1]]
+        since, need = self.day - q.asleep + 1, max(1, round(self.live * 100 / (100 + self.help(q, "live")[0])))
+        if q.has[E] >= need:
+            return f"{m[1]}{m[2]}, asleep since day {since}, has been given enough energy to wake tomorrow"
+        return f"{m[1]}{m[2]}, asleep since day {since} for want of energy: does not wake unless it is given {coin(need - q.has[E])} or more, and is gone for good on the morning of day {since + LAST}"
+
+    def show(self, p, z):
+        """What a machine is built of and what lies in its store are two things: each was taken for the other."""
+        text = super().show(p, z)
+        for a in ("open to you today", "open to anybody"):
+            text = text.replace(f", {a}, holds ", f", {a}, built of {coin(sum(z.body.values()))} matter, and loose in its store: ", 1)
+        return text
 
     def view(self, name):
         text, mine = self.away(name, super().view(name)), self.follows.get(name, {})
@@ -268,6 +287,10 @@ class FreeWords(Live):
             ("Thinking takes more the longer you think. When it is not enough, you sleep.", (f"Thinking takes more the longer you think: about {coin(THINK // STEPS)} for an answer that you think over as long as is usual for you, twice as much for twice as long; each time you are told what it took. When it is not enough, you sleep.\n"
              f"- Work takes energy too: {coin(GATHER)} for each piece of gathering, {coin(WEARY)} for each of building, {coin(MAKE)} for making a thing. Every tile of way takes {coin(STEP)}, and 0.01 more for each full 10.00 of matter that you carry. To place a program takes {coin(PLACE)}, to test code {coin(TEST)}. "
              "Words take nothing: neither keeping them, nor saying, writing, reading or looking for them.")),
+            (
+                f"and after {round(1 / FADE)} days you are gone, and what you held lies on the ground. Anybody can give you energy while you sleep; if it is enough, you wake the next morning.",
+                f"and nobody wakes by themselves. Anybody can give you energy while you sleep; if you then hold {coin(self.live)}, you wake the next morning. If not, you are gone for good {LAST} days after the morning on which you did not wake, and what you held lies on the ground.",
+            ),
             ("and so does every 2 tiles of way; 6 tiles a day are the most.", f"and so does way: one piece for every 2 tiles that you go in a day, and one for a single tile left over; {FAR} tiles a day are the most. You can go on in several acts; it is the day's way that counts."),
             ("; one that is nearly empty gives a quarter of that.", "; one that is nearly empty gives a quarter of that, and in between it falls evenly."),
             ("- Every machine rusts by 0.5% a day, and loses 0.30 with every piece of work, so it has to be kept up.", "- Every machine loses 0.5% of its own matter a day to rust, and 0.30 of it with every piece of work, so it has to be kept up."),

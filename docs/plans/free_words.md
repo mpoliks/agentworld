@@ -111,6 +111,13 @@ Now the rules say how way is counted, what each act takes, how a place yields be
 
 **Tried on real mornings** of map 1600 with the old and the new wording, 27 answers each: of the slanting ways that got a number, 1 of 15 was right with the old and 11 of 14 with the new. DeepSeek thinks as long as before (4,259 and 4,462 tokens), so that is its nature and not our rules.
 
-**Map 1600 changes over on the morning of day 6.** Days 1 to 5 were played with the old wording (code of `e51f99c`), days 6 to 30 are played with the new one (`71d0cfc`). Land, beings, machines, books and debts are the same; only what the beings are told is plainer. So its first days cannot be set beside maps 1601 to 1603, and a change in it after day 6 can have other causes than the wording.
+**A sleeper was taken for one who will wake.** On map 1600 Wren, the busiest trader, did not wake on day 6. Wren held stone, salt, coal and clay, was owed 8 energy by Zeld, had paid the last energy but 0.72 to Thal for clay, and lacked 0.21 for waking. Up to 11 awake beings stood within reach, one of them with 47 energy, and Zeld among them. The page said "asleep for 2 days", which means that Wren had not woken on two mornings. They read: two days more. "Wren sleeps till day 13", wrote Zeld on day 9. On day 10 Wren was gone, with a debt of 10 to Tove.
+
+- In three worlds (maps 1401, 1502 and 1600) 49 beings had died asleep. Beside 46 of them somebody awake with 5 energy or more had stood within reach on some morning. The wording was the same there. Whether it was the reason there too is not shown.
+- Now the page says: "asleep since day 6 for want of energy: does not wake unless it is given 0.21 or more, and is gone for good on the morning of day 10". The rules say that nobody wakes by themselves.
+- **The morning of day 8 put again to the 13 beings in sight of Wren:** with the old words none gave Wren energy, with the new ones 6 did.
+- Two beings also raised a false alarm, that a machine had been stripped, because what it "holds" was taken for what it is made of. The page now names both.
+
+**Map 1600 changes over on the morning of day 6.** Days 1 to 5 were played with the old wording (code of `e51f99c`), days 6 to 30 are played with the new one (`71d0cfc`). The words on sleepers and stores came later, on the morning of day 11. Land, beings, machines, books and debts are the same; only what the beings are told is plainer. So its first days cannot be set beside maps 1601 to 1603, and a change in it after day 6 can have other causes than the wording.
 
 The older worlds (`--ground shared` without `--words free`) keep their old wording, so that their records can still be replayed word for word. A new world should be begun with `--words free`.
