@@ -5,6 +5,7 @@
 import { sprites } from './sprites.js';
 import { TacticalFX } from './fx.js';
 import { WorldGlobeRenderer } from './globe.js';
+import { SC2SceneEngine } from './sc2_scene.js';
 import { WorldLabHUD } from './hud.js';
 import { sfx } from './sfx.js';
 
@@ -21,9 +22,14 @@ async function apiJson(url, opts = {}) {
 class WorldLabApp {
   constructor() {
     this.glCanvas = document.getElementById('wl-gl');
+    this.sc2Canvas = document.getElementById('wl-sc2');
     this.canvas = document.getElementById('wl-canvas');
     this.fx = new TacticalFX();
     this.globe = new WorldGlobeRenderer(this.canvas, sprites, this.fx, this.glCanvas);
+    this.sc2 = new SC2SceneEngine(this.sc2Canvas, this.canvas);
+    this.inSC2 = false;
+    this._rightDragging = false;
+    this._rightMoved = false;
 
     this.state = {
       mode: 'live', // 'live' | 'recorded' | 'tail'
@@ -102,8 +108,8 @@ class WorldLabApp {
     return {
       ...this.state,
       currentFrame: this.currentFrame,
-      viewMode: this.globe.viewMode,
-      altitudeLabel: this.globe.getAltitudeLabel(),
+      viewMode: this.inSC2 ? 'sc2' : this.globe.viewMode,
+      altitudeLabel: this.inSC2 ? this.sc2.getAltitudeLabel() : this.globe.getAltitudeLabel(),
       autoSpin: this.globe.autoSpin,
       layers: this.globe.layers,
       sfxOn: sfx.enabled,
@@ -208,17 +214,43 @@ class WorldLabApp {
     this.hud.renderDrawer(hs);
   }
 
+  enterSC2Ground(gx, gy, dist = 32) {
+    if (!this.sc2.ready) {
+      this.globe.diveTo(gx, gy, 6.2);
+      this.refreshHUD();
+      return;
+    }
+    this.inSC2 = true;
+    this.sc2.active = true;
+    this.sc2Canvas.classList.add('active');
+    if (this.glCanvas) this.glCanvas.style.display = 'none';
+    const snap = this.currentFrame;
+    if (snap?.terrain?.size) this.sc2.worldSize = snap.terrain.size;
+    this.sc2.syncSnapshot(snap, this.globe.layers);
+    this.sc2.focusOnGrid(gx, gy, dist);
+    this.refreshHUD();
+  }
+
+  exitSC2ToOrbit(orbitZoom = 1.05) {
+    this.inSC2 = false;
+    this.sc2.active = false;
+    this.sc2Canvas.classList.remove('active');
+    if (this.glCanvas) this.glCanvas.style.display = 'block';
+    this.globe.returnToOrbit();
+    this.globe.zoom = orbitZoom;
+    this.refreshHUD();
+  }
+
   _bindStaticUI() {
     document.getElementById('btn-view-mode')?.addEventListener('click', () => {
       sfx.click();
-      if (this.globe.viewMode === 'globe') {
-        // Dive straight to selected entity or planet center at true StarCraft tactical ground zoom!
+      if (!this.inSC2) {
         const tgt = this._getSelectionCoords();
-        this.globe.diveTo(tgt.x, tgt.y, 6.2);
+        this.enterSC2Ground(tgt.x, tgt.y, 30);
+        this.toast('SC2 3D Ground View · Drag pan · Right-drag / Q-E orbit · WASD move', 'info');
       } else {
-        this.globe.returnToOrbit();
+        this.exitSC2ToOrbit(1.05);
       }
-      this.refreshHUD();
     });
 
     document.getElementById('btn-sfx')?.addEventListener('click', () => {
@@ -254,7 +286,11 @@ class WorldLabApp {
     });
     document.getElementById('btn-zoom-reset')?.addEventListener('click', () => {
       sfx.click();
-      this.globe.returnToOrbit();
+      if (this.inSC2) {
+        this.exitSC2ToOrbit(1.05);
+      } else {
+        this.globe.returnToOrbit();
+      }
       this.globe.rotLat = 0.24;
       this.globe.targetLon = null;
       this.globe.targetLat = null;
@@ -266,11 +302,21 @@ class WorldLabApp {
     const c = this.canvas;
     c.addEventListener('contextmenu', (e) => {
       e.preventDefault();
-      this._handleMoveOrderAtPointer(e);
+      if (!this.inSC2) {
+        this._handleMoveOrderAtPointer(e);
+      }
     });
 
     c.addEventListener('pointerdown', (e) => {
-      if (e.button === 2) return;
+      if (e.button === 2) {
+        if (this.inSC2) {
+          this._rightDragging = true;
+          this._rightMoved = false;
+          this._dragLast = { x: e.clientX, y: e.clientY };
+          c.setPointerCapture(e.pointerId);
+        }
+        return;
+      }
       this._isDragging = true;
       this._dragMoved = false;
       this._dragLast = { x: e.clientX, y: e.clientY };
@@ -282,12 +328,22 @@ class WorldLabApp {
     });
 
     c.addEventListener('pointermove', (e) => {
+      if (this._rightDragging && this.inSC2) {
+        const dx = e.clientX - this._dragLast.x;
+        const dy = e.clientY - this._dragLast.y;
+        if (Math.hypot(dx, dy) > 3) this._rightMoved = true;
+        this._dragLast = { x: e.clientX, y: e.clientY };
+        this.sc2.orbitDelta(dx, dy);
+        return;
+      }
       if (!this._isDragging) return;
       const dx = e.clientX - this._dragLast.x;
       const dy = e.clientY - this._dragLast.y;
       if (Math.hypot(dx, dy) > 3) this._dragMoved = true;
       this._dragLast = { x: e.clientX, y: e.clientY };
-      if (this.globe.viewMode === 'globe') {
+      if (this.inSC2) {
+        this.sc2.panScreenDelta(dx, dy);
+      } else if (this.globe.viewMode === 'globe') {
         const sens = 0.0056 / Math.max(0.7, this.globe.zoom * 0.75);
         this.globe.rotLon += dx * sens;
         this.globe.rotLat = Math.max(-1.12, Math.min(1.12, this.globe.rotLat - dy * sens));
@@ -301,32 +357,48 @@ class WorldLabApp {
     });
 
     c.addEventListener('pointerup', (e) => {
+      if (this._rightDragging) {
+        this._rightDragging = false;
+        try { c.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (!this._rightMoved) {
+          this._handleMoveOrderAtPointer(e);
+        }
+        return;
+      }
       if (!this._isDragging) return;
       this._isDragging = false;
       try { c.releasePointerCapture(e.pointerId); } catch (_) {}
       if (!this._dragMoved) {
         if (e.shiftKey || this.hud.moveArmed) {
           this._handleMoveOrderAtPointer(e);
+        } else if (this.inSC2) {
+          const hit = this.sc2.raycastScreen(e.clientX, e.clientY);
+          if (hit) this.selectEntity(hit, false);
         } else {
           const rect = c.getBoundingClientRect();
           const hit = this.globe.hitTest(e.clientX - rect.left, e.clientY - rect.top);
-          if (hit) {
-            this.selectEntity(hit, false);
-          }
+          if (hit) this.selectEntity(hit, false);
         }
       }
     });
 
     c.addEventListener('dblclick', (e) => {
+      if (this.inSC2) {
+        const hit = this.sc2.raycastScreen(e.clientX, e.clientY);
+        if (hit) {
+          this.selectEntity(hit, true);
+          this.sc2.camDist = Math.max(12, this.sc2.camDist * 0.7);
+        }
+        return;
+      }
       const rect = c.getBoundingClientRect();
       const hit = this.globe.hitTest(e.clientX - rect.left, e.clientY - rect.top);
       if (hit) {
         this.selectEntity(hit, false);
         const tgt = this._getSelectionCoords();
         sfx.order();
-        this.globe.diveTo(tgt.x, tgt.y, this.globe.viewMode === 'flat' ? Math.min(18, this.globe.zoom * 1.6) : 6.8);
-        this.toast(`Orbital dive → Sector (${tgt.x},${tgt.y}) · Ground Tactical View`, 'info');
-        this.refreshHUD();
+        this.enterSC2Ground(tgt.x, tgt.y, 26);
+        this.toast(`SC2 3D Orbital Dive → Sector (${tgt.x},${tgt.y})`, 'info');
       }
     });
 
@@ -334,7 +406,9 @@ class WorldLabApp {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.15 : 0.87;
       const rect = c.getBoundingClientRect();
-      const tile = this.globe.screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
+      const tile = this.inSC2
+        ? this.sc2.screenToGrid(e.clientX, e.clientY)
+        : this.globe.screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
       this._applyZoom(factor, tile);
     }, { passive: false });
   }
@@ -363,20 +437,27 @@ class WorldLabApp {
   }
 
   _applyZoom(factor, focusTile = null) {
+    if (this.inSC2) {
+      const nextDist = this.sc2.camDist / factor;
+      if (nextDist > 122) {
+        this.exitSC2ToOrbit(1.65);
+        return;
+      }
+      this.sc2.camDist = Math.max(10, Math.min(122, nextDist));
+      this.hud.renderTopBar(this.hudState);
+      return;
+    }
     if (this.globe.viewMode === 'globe') {
       const next = this.globe.zoom * factor;
-      if (next > 2.65) {
-        // Seamless orbital-to-ground dive into StarCraft tactical surface!
+      if (next > 2.55) {
         const tgt = focusTile || this._getSelectionCoords();
-        this.globe.diveTo(tgt.x, tgt.y, 4.4);
-        this.refreshHUD();
+        this.enterSC2Ground(tgt.x, tgt.y, 44);
         return;
       }
       this.globe.zoom = Math.max(0.72, next);
     } else {
       const next = this.globe.zoom * factor;
       if (next < 1.25) {
-        // Seamless pull-back to orbital 3D WebGL planet!
         this.globe.returnToOrbit();
         this.globe.zoom = 1.65;
         this.refreshHUD();
@@ -384,7 +465,6 @@ class WorldLabApp {
       }
       const prevZoom = this.globe.zoom;
       this.globe.zoom = Math.min(20.0, next);
-      // Preserve pan center proportionally when zooming deep into the 200x200-400x400 world
       const ratio = this.globe.zoom / Math.max(0.1, prevZoom);
       this.globe.flatPanX *= ratio;
       this.globe.flatPanY *= ratio;
@@ -400,9 +480,16 @@ class WorldLabApp {
       const rect = mm.getBoundingClientRect();
       const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const v = Math.max(0.06, Math.min(0.94, (e.clientY - rect.top) / rect.height));
-      this.globe.targetLon = -((u - 0.5) * Math.PI * 2);
-      this.globe.targetLat = (0.5 - v) * Math.PI;
-      this.globe.autoSpin = false;
+      if (this.inSC2) {
+        const sz = this.sc2.worldSize || 200;
+        const gx = Math.floor(u * sz);
+        const gy = Math.floor(Math.max(0, Math.min(1, (v - 0.11) / 0.78)) * sz);
+        this.sc2.focusOnGrid(gx, gy);
+      } else {
+        this.globe.targetLon = -((u - 0.5) * Math.PI * 2);
+        this.globe.targetLat = (0.5 - v) * Math.PI;
+        this.globe.autoSpin = false;
+      }
     };
     mm.addEventListener('pointerdown', (e) => { dragging = true; slewFromEv(e); sfx.click(); });
     mm.addEventListener('pointermove', (e) => { if (dragging) slewFromEv(e); });
@@ -410,6 +497,9 @@ class WorldLabApp {
   }
 
   _bindHotkeys() {
+    window.addEventListener('keyup', (e) => {
+      this.sc2.keys.delete(e.key.toLowerCase());
+    });
     window.addEventListener('keydown', (e) => {
       const tag = (e.target?.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') {
@@ -420,6 +510,10 @@ class WorldLabApp {
         return;
       }
       const k = e.key.toLowerCase();
+      if (this.inSC2 && ['w', 'a', 's', 'd', 'q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        this.sc2.keys.add(k);
+        return;
+      }
       if (k === ' ') { e.preventDefault(); this.togglePlay(); }
       else if (k === 'escape') {
         this.hud.moveArmed = false;
@@ -450,11 +544,14 @@ class WorldLabApp {
       return;
     }
     const rect = this.canvas.getBoundingClientRect();
-    const tile = this.globe.screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
+    const tile = this.inSC2
+      ? this.sc2.screenToGrid(e.clientX, e.clientY)
+      : this.globe.screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
     if (!tile) return;
     const agentName = this.state.selection.id;
     this.hud.moveArmed = false;
-    this.fx.addMovePing(tile.x, tile.y, '#4ef57b');
+    if (this.inSC2) this.sc2.addMoveBeacon(tile.x, tile.y);
+    else this.fx.addMovePing(tile.x, tile.y, '#4ef57b');
     sfx.order();
     await this.submitAgentAction(agentName, { do: 'move', to: `${tile.x} ${tile.y}`, what: '', units: 0, text: '' });
   }
@@ -472,15 +569,20 @@ class WorldLabApp {
   _slewToSelection(sel) {
     const snap = this.currentFrame;
     if (!snap || !sel) return;
+    let gx = null;
+    let gy = null;
     if (sel.type === 'agent') {
       const p = (snap.people || []).find((x) => x.name === sel.id);
-      if (p) this.globe.slewTo(p.x, p.y);
+      if (p) { gx = p.x; gy = p.y; }
     } else if (sel.type === 'machine') {
       const m = (snap.machines || []).find((x) => Number(x.id) === Number(sel.id));
-      if (m) this.globe.slewTo(m.x, m.y);
+      if (m) { gx = m.x; gy = m.y; }
     } else if (sel.type === 'site') {
-      this.globe.slewTo(sel.x, sel.y);
+      gx = sel.x; gy = sel.y;
     }
+    if (gx === null || gy === null) return;
+    if (this.inSC2) this.sc2.focusOnGrid(gx, gy);
+    else this.globe.slewTo(gx, gy);
   }
 
   focusIncident(inc) {
@@ -831,10 +933,14 @@ class WorldLabApp {
       }
 
       const snap = this.currentFrame;
-      this.globe.stepCamera(dt, this._isDragging);
-      this.fx.update(dt, snap);
-      this.globe.render(snap, this.state.selection, nowSec);
-      this.hud.renderMinimap(this.globe, snap, nowSec);
+      if (this.inSC2 && this.sc2.ready) {
+        this.sc2.render(dt, nowSec, snap, this.state.selection, this.globe.layers);
+      } else {
+        this.globe.stepCamera(dt, this._isDragging);
+        this.fx.update(dt, snap);
+        this.globe.render(snap, this.state.selection, nowSec);
+      }
+      this.hud.renderMinimap(this.globe, snap, nowSec, this.inSC2 ? this.sc2 : null);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

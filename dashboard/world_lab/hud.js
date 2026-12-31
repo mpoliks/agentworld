@@ -111,7 +111,8 @@ export class WorldLabHUD {
     }
 
     if (viewBtn) {
-      viewBtn.textContent = state.viewMode === 'globe' ? 'DIVE GROUND' : '3D ORBIT';
+      viewBtn.textContent = state.viewMode === 'sc2' ? '3D ORBIT' : 'SC2 3D GROUND';
+      viewBtn.classList.toggle('active', state.viewMode === 'sc2');
     }
     if (sfxBtn) {
       sfxBtn.textContent = state.sfxOn ? 'SFX: ON' : 'SFX: OFF';
@@ -787,7 +788,7 @@ export class WorldLabHUD {
     `;
   }
 
-  renderMinimap(globe, snap, nowSec) {
+  renderMinimap(globe, snap, nowSec, sc2 = null) {
     const ctx = this._minimapCtx;
     const canvas = this._minimapCanvas;
     if (!ctx || !canvas) return;
@@ -809,16 +810,14 @@ export class WorldLabHUD {
     ctx.fillStyle = 'rgba(4, 24, 28, 0.38)';
     ctx.fillRect(0, 0, w, h);
 
-    const gSize = Math.max(1, globe._worldSize.w || 20);
+    const gSize = Math.max(1, (sc2 ? sc2.worldSize : globe._worldSize.w) || 200);
     if (snap) {
-      // Machines as bright cyan squares
       ctx.fillStyle = '#7ff2ff';
       for (const m of (snap.machines || [])) {
         const mx = ((m.x + 0.5) / gSize) * w;
         const my = (0.11 + ((m.y + 0.5) / gSize) * 0.78) * h;
         ctx.fillRect(mx - 1.5, my - 1.5, 3, 3);
       }
-      // Living agents as faction-colored pips
       for (const p of (snap.people || [])) {
         if (!p.alive) continue;
         const mx = ((p.x + 0.5) / gSize) * w;
@@ -836,14 +835,26 @@ export class WorldLabHUD {
     ctx.fillStyle = sg;
     ctx.fillRect(sweepX - 18, 0, 18, h);
 
-    // Current globe camera crosshair
-    let uCam = (-globe.rotLon / (Math.PI * 2) + 0.5) % 1;
-    if (uCam < 0) uCam += 1;
-    const vCam = Math.max(0.08, Math.min(0.92, 0.5 - globe.rotLat / Math.PI));
-    const cx = uCam * w;
-    const cy = vCam * h;
+    // Current camera viewport trapezoid/box
+    let cx;
+    let cy;
+    let boxW = 24;
+    let boxH = 16;
+    if (sc2) {
+      const g = sc2.worldToGrid(sc2.focus.x, sc2.focus.z);
+      cx = ((g.x + 0.5) / gSize) * w;
+      cy = (0.11 + ((g.y + 0.5) / gSize) * 0.78) * h;
+      boxW = Math.max(8, Math.min(48, (sc2.camDist / 120) * 44));
+      boxH = boxW * 0.68;
+    } else {
+      let uCam = (-globe.rotLon / (Math.PI * 2) + 0.5) % 1;
+      if (uCam < 0) uCam += 1;
+      const vCam = Math.max(0.08, Math.min(0.92, 0.5 - globe.rotLat / Math.PI));
+      cx = uCam * w;
+      cy = vCam * h;
+    }
     ctx.strokeStyle = '#6eff9a';
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(cx - 12, cy - 8, 24, 16);
+    ctx.lineWidth = 1.3;
+    ctx.strokeRect(cx - boxW * 0.5, cy - boxH * 0.5, boxW, boxH);
   }
 }
