@@ -39,6 +39,22 @@ And the tests must show that a piece of work, a machine's help and a machine's n
 
 Rule 3 does not ask that a machine beats hands. On the practice maps it does not: a small pump of one's own was 43 energy worse than hands after 100 days, and is now 6 worse. Why is below.
 
+### What came out
+
+Run once, on 31 December 2026, after the rules above were published in `9361772`. All three rules hold (`outputs/native/bare_check.json`).
+
+| Scripted beings, 16 maps | Old rule | New rule |
+|---|---|---|
+| Laid by after 30 days, the best tenth | 85 | 70 |
+| after 100 days, the best tenth | 180 | 163 |
+| after 100 days, the one in the middle | 66 | 42 |
+| Awake on day 100 | 85% | 90% |
+| A pump of one's own against one's own hands, after 100 days | 47 worse | 4 better |
+| Maps on which the pump is better | 0 of 16 | 9 of 16 |
+
+- **For one being alone, a small machine is now about as good as hands.** It was clearly worse.
+- **The fortunes shrink less than hoped.** In the long run the best tenth lose 9% and the one in the middle 37%. Who has a good spring to itself leaves more in it with each piece of digging and digs it the next time. Over a hundred days what counts is how much flows, and who gets to it. The replay of map 1600 shows a stronger effect, because it covers the first thirty days, when there is still much to be had, and beings who dug nearly all day.
+
 ## What is left open: the depth
 
 **The earlier check of this ground did ask for numbers.** [Its rule 2](shared_ground.md#the-free-check-and-its-rules) let no model in unless crews of eight got more than eight on their own. No rule of the world counts heads for that. But the depth at which the energy lies was set so that "what one being can carry together is soon too little": a machine reaches one deep for each 24 of matter, and the energy soon lies three deep. On the practice maps a being that builds a well alone ends with next to nothing, because it runs out of energy before the well reaches anything.

@@ -1,0 +1,74 @@
+{
+ "laid by in 30 and in 100 days, the best tenth": {
+  "hand, as it was": [
+   85.4,
+   179.9
+  ],
+  "hand": [
+   69.6,
+   163.1
+  ],
+  "makers, as it was": [
+   90.9,
+   184.6
+  ],
+  "makers": [
+   70.2,
+   175.4
+  ]
+ },
+ "the one in the middle": {
+  "hand, as it was": [
+   36.3,
+   66.3
+  ],
+  "hand": [
+   26.9,
+   41.7
+  ],
+  "makers, as it was": [
+   34.8,
+   63.1
+  ],
+  "makers": [
+   27.5,
+   39.6
+  ]
+ },
+ "awake on day 100": {
+  "hand, as it was": [
+   0.849,
+   0.74
+  ],
+  "hand": [
+   0.9,
+   0.72
+  ],
+  "makers, as it was": [
+   0.849,
+   0.74
+  ],
+  "makers": [
+   0.891,
+   0.78
+  ]
+ },
+ "maps": 16,
+ "one's own machine": {
+  "makers, as it was": {
+   "more laid by in 100 days than the same being by hand": -46.6,
+   "maps on which it is more": 0,
+   "beings": "22 of 96"
+  },
+  "makers": {
+   "more laid by in 100 days than the same being by hand": 4.4,
+   "maps on which it is more": 9,
+   "beings": "53 of 96"
+  }
+ },
+ "rules": {
+  "1 by hand less is laid by": true,
+  "2 but it is still a living": true,
+  "3 a machine of one's own stands up better against hands": true
+ }
+}
