@@ -1,14 +1,30 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 12:23 UTC**
+**Last checked 31 December 2026 · 13:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three 200-agent worlds running at 756ee34. By day 14 all three had productive shared wells. Two loan repayments traced in 1601. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three 200-agent worlds running at 756ee34. Eight shared wells produced by day 24. The first builder loss occurred at an already idle well. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 13:23 UTC
+
+### Free words · Which came first, lost production or lost builders?
+
+**Well 13 in 1602 stopped producing first.** It retained 47.27 energy over six productive nights, the last on day 18. Five nights then passed without output before one of its three builders died on morning 24. A second died on morning 25. The initial stoppage therefore predates both deaths.
+
+The [continuity rule](seat/GROUND.md) fixes membership at the first loss. With one original builder left, this well can no longer pay two surviving builders even if new participants restart production. We will track any restart during days 25–34 separately. All histories remain incomplete.
+
+**Model decisions, days 1–24.** New wells count once after any positive deep output. The energy column includes single-builder wells and excludes inherited machines.
+
+| Map | New machines built | Productive wells | Of those, shared | Of those, 3+ builders | Deep energy retained | Iron produced |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1601 | 45 | 2 | 2 | 0 | 180.17 | 76.49 |
+| 1602 | 54 | 4 | 4 | 2 | 146.28 | 99.65 |
+| 1603 | 72 | 3 | 2 | 1 | 171.68 | 36.69 |
 
 ## 31 December 2026 · 12:23 UTC
 
