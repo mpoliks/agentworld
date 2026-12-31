@@ -1,14 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 16:23 UTC**
+**Last checked 31 December 2026 · 17:21 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. At day 50, well 13 had produced for seven consecutive nights after its surviving original builder returned. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Three worlds running at 756ee34. In 1603, machine 15 first drew deep energy on day 62, after contributions from 19 builders. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 17:21 UTC
+
+### Free words · Where did help reach?
+
+Map 1602 retained the most deep energy over days 51–60. It also lost nine agents who fell asleep on mornings 53–55. In 1603 more agents fell asleep during those mornings and only one died.
+
+| Map | Deep energy retained by new wells, days 51–60 | Distinct agents falling asleep | Sleep episodes | Woke after receiving energy | Died without receiving energy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1601 | 320.32 | 63 | 79 | 76 | 3 |
+| 1602 | 356.45 | 57 | 70 | 61 | 9 |
+| 1603 | 253.32 | 65 | 95 | 94 | 1 |
+
+We selected these mornings after seeing the deaths. We followed each episode until waking or death by morning 59 and counted direct energy transfers during sleep. An agent can fall asleep repeatedly. The three histories are the independent units. World totals cannot tell us whether energy was accessible where people needed it.
+
+**A late start in 1603.** Builders began work on machine 15 on day 3. By its first recorded deep energy output on day 62, 19 agents had contributed. It retained 66.05 energy over eight consecutive nights through day 69. Five agents withdrew 16.53 energy in that interval, including 3 by one agent who had never built it. These are separate flows. Withdrawals may draw on earlier stores.
+
+All 90,345 recorded model decisions through day 60 were readable. These are exploratory observations while the [continuity study](seat/GROUND.md) runs.
 
 ## 31 December 2026 · 16:23 UTC
 
