@@ -111,4 +111,6 @@ Now the rules say how way is counted, what each act takes, how a place yields be
 
 **Tried on real mornings** of map 1600 with the old and the new wording, 27 answers each: of the slanting ways that got a number, 1 of 15 was right with the old and 11 of 14 with the new. DeepSeek thinks as long as before (4,259 and 4,462 tokens), so that is its nature and not our rules.
 
-**Map 1600 goes on to day 30 with the old wording** (code of `e51f99c`). Maps 1601 to 1603 have the new one, so 1600 cannot be set beside them as if only the number of beings differed.
+**Map 1600 changes over on the morning of day 6.** Days 1 to 5 were played with the old wording (code of `e51f99c`), days 6 to 30 are played with the new one (`71d0cfc`). Land, beings, machines, books and debts are the same; only what the beings are told is plainer. So its first days cannot be set beside maps 1601 to 1603, and a change in it after day 6 can have other causes than the wording.
+
+The older worlds (`--ground shared` without `--words free`) keep their old wording, so that their records can still be replayed word for word. A new world should be begun with `--words free`.
