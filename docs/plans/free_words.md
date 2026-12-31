@@ -9,7 +9,7 @@ Marek: information is not cheap enough, neither to log nor to work with on messa
 | | Until now |
 |---|---|
 | A text of 1,200 characters on a tablet | 0.60 energy, and once more as "thinking" by its length. A day awake is 0.50 |
-| Keeping a note | 0.10 a day for each 400 characters. One being died beside a furnace that had made enough for both of them, short by exactly this |
+| Keeping a note | 0.10 a day for each 400 characters. One being died beside its furnace, which held 7.70 energy, for want of exactly this 0.10 |
 | Reading a tablet, a public book | from 2 tiles away, from 4 |
 | Room on a tablet | 2,000 characters, then it is full |
 | Speaking to somebody by name | 4 tiles |
