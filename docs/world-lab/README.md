@@ -1,13 +1,32 @@
 # World Lab  /  Agentworld
 
-**Last checked 30 December 2026 · 23:30 UTC**
+**Last checked 31 December 2026 · 10:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1601 started at 756ee34 with 200 model-driven participants. Maps 1602 and 1603 wait for the three-day check. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 10:23 UTC
+
+### Map 1501 · Could anyone have helped?
+
+In **17 of 20 deaths**, at least one awake participant had five or more energy within two tiles on at least one of the four final sleeping mornings. In 16 cases the same helper qualified on all four mornings. No direct energy gift reached a sleeper during those terminal episodes. Six potential helpers remained within reach of Lode throughout days 88–91.
+
+We checked 80 morning snapshots across those episodes, using the larger of horizontal and vertical separation. A candidate was present in 65. Requiring ten energy reduces the count to 16 deaths. Positions and holdings can change before a decision. This [retrospective check](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8246073915) cannot establish who noticed a sleeper or whether clearer wording would have saved them.
+
+### Map 1501 · How far did the journey look?
+
+An automated screen found 22 diagonal trip estimates with explicit endpoints and an origin matching the speaker’s position. Seventeen added horizontal and vertical steps. Two matched the shortest legal distance. Five trips of at most six tiles appeared to exceed the daily travel limit. Both trade-related cases among those five with follow-up reached the destination within two days. The evidence is too sparse to attribute failed deals to distance estimates. A deliberate detour is also possible.
+
+The 100 daily balance checks passed. The log aggregates building materials, so it cannot rule out [duplicate material names within an original order](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8238775820).
+
+### What to watch in the larger worlds
+
+Track public plans alongside actual deliveries, completed machines, output, repayments and who benefits after a builder dies. The [three-day check](https://github.com/mpoliks/agentworld/issues/44#issuecomment-8242777430) stops progression on a failed accounting check or more than 5% unreadable replies. Population, geography, communication and instructions all change from map 1501. A comparison cannot isolate the effect of free communication.
 
 ## 30 December 2026 · 23:30 UTC
 
