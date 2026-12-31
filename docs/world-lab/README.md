@@ -1,14 +1,30 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 10:23 UTC**
+**Last checked 31 December 2026 · 11:23 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1601 started at 756ee34 with 200 model-driven participants. Maps 1602 and 1603 wait for the three-day check. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | All three 200-agent worlds running at 756ee34. New machines produced iron or deep energy in each world by day 5. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 31 December 2026 · 11:23 UTC
+
+### Free words · Did the agents build what they needed?
+
+Map 1601 passed the three-day check with 1,760 readable decisions out of 1,760 and intact daily accounts. The same history continued while 1602 and 1603 started. To compare equal periods, the table covers **days 1–5 only**.
+
+| Map | Writing events | New machines with material builds | Built by two or more | Most builders on one machine | Iron produced | Deep energy retained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1601 | 399 | 11 | 4 | 3 | 2.37 | 0 |
+| 1602 | 336 | 11 | 3 | 2 | 9.24 | 0 |
+| 1603 | 563 | 21 | 4 | 12 | 0 | 8.61 |
+
+We excluded the six initial machines from construction and output. A builder directly added material to the structure. Depositing supplies alone does not count. Output sums the amounts obtained at smelting or deep extraction, before operating expenses and withdrawals.
+
+In 1603, twelve participants helped build machine 15. The deep energy came from machine 18, built by two. In 1602, a single builder constructed furnace 12 and a second participant supplied coal. These early differences show why we track construction, supply and output separately. They do not establish an effect of group size or communication rules. None of these five-day observations settles the [well continuity question](seat/GROUND.md).
 
 ## 31 December 2026 · 10:23 UTC
 
