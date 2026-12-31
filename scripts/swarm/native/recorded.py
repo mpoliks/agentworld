@@ -7,6 +7,7 @@ own words. We add nothing to it and correct nothing in it. The plan: docs/plans/
 
 import math
 import re
+from typing import ClassVar
 
 from scripts.swarm.native.sandbox import SEE, TALK, No, coin, dist
 from scripts.swarm.native.written import Written
@@ -37,6 +38,7 @@ def newest(entries, room):
 
 class Recorded(Written):
     writes = ("private", "public")
+    rooms: ClassVar = {"private": MORNING, "public": OWN, "found": FOUND}
 
     def __init__(self, *a, **k):
         self.books = {}
@@ -99,7 +101,7 @@ class Recorded(Written):
         name = f"your {which} book" if whose == p.name else f"the public book of {whose}"
         has = lambda entry, ask: [bool(re.search(rf"\b{re.escape(a)}\b", f"day {entry[0]} {entry[1]}".lower())) for a in ask]
         found = [e for e in every if all(has(e, words))] or [e for e in every if any(has(e, [a for a in words if len(a) > 3]))]
-        some = newest(found, FOUND)
+        some = newest(found, self.rooms["found"])
         if some:
             self.spend(p, math.ceil(TALK * sum(len(t) for _, t in some) / 400), "looking up")
         self.note("looked up", by=p.name, whose=whose, which=which, words=" ".join(words), found=len(found), shown=len(some))
@@ -126,7 +128,7 @@ class Recorded(Written):
     def view(self, name):
         p, text = self.people[name], super().view(name)
         own, out = self.book(name), ""
-        for k, room in (("private", MORNING), ("public", OWN)):
+        for k, room in (("private", self.rooms["private"]), ("public", self.rooms["public"])):
             fresh = [e for e in own[k] if e[1] != f"My note: {p.memory}"]
             some = newest(fresh, room)
             first = f"{len(own[k])} entries, the first of day {own[k][0][0]}; here are the last {len(some)}" if some else "empty" if not own[k] else "only your note"

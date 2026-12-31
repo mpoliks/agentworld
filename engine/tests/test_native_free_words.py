@@ -1,0 +1,189 @@
+"""Words cost nothing and reach everywhere; matter does not. No model is asked."""
+
+import json
+import pickle
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from scripts.swarm.native.free_words import POST, SAID, FreeWords
+from scripts.swarm.native.live import Live
+from scripts.swarm.native.sandbox import E
+from scripts.swarm.native.sandbox_run import HOW, say
+
+
+def act(do, to="", what="", units=0, text=""):
+    return {"do": do, "to": to, "what": what, "units": units, "text": text}
+
+
+@pytest.fixture
+def far():
+    """Two at opposite ends of the world, and a third."""
+    w = FreeWords(7, people=30)
+    a, b, c, *_ = w.awake()
+    a.at, b.at, c.at = (0, 0), (w.size - 1, w.size - 1), (w.size - 1, 0)
+    return w, a, b, c
+
+
+def leave(w, p, n):
+    """Only so much energy is left to it; the rest is used up."""
+    w.used[E] += p.has[E] - n
+    p.has[E] = n
+
+
+def test_words_take_no_energy_and_no_matter(far):
+    w, a, b, _ = far
+    leave(w, a, 5)
+    held = {p.name: dict(p.has) for p in w.living()}
+    long = "ore " * 290
+    for x in (act("say", b.name, text=long), act("write", "new", text=long), act("write", "writing 1", text=long), act("read", "writing 1"), act("read", "all", text="ore"), act("read", b.name), act("remember", text=long)):
+        assert not w.act(a.name, x).startswith("Not done"), x
+    assert {p.name: dict(p.has) for p in w.living()} == held
+    w.audit()
+
+
+def test_a_long_note_does_not_keep_anybody_from_waking(far):
+    w, a, b, _ = far
+    leave(w, a, w.live)
+    leave(w, b, w.live)
+    a.memory = "I must look after the furnace. " * 60
+    w.end_day()
+    assert a.awake and b.awake
+
+
+def test_whoever_is_far_away_can_find_read_and_add_and_each_line_is_told_once(far):
+    w, a, b, c = far
+    w.act(a.name, act("write", "new", text="PRICES of ore. Write below what you ask."))
+    assert "Begun since yesterday by others: writing 1 by " + a.name in w.view(b.name)
+    assert "PRICES of ore" in w.act(b.name, act("read", "all", text="ore prices"))
+    assert "1 of 1 lines" in w.act(b.name, act("read", "writing 1"))
+    w.act(b.name, act("write", "writing 1", text="I ask 1.20 energy for one of ore."))
+    assert "writing 1" not in w.glance(b.name)  # its own line is not news to it
+    first = w.glance(a.name)
+    assert "1 new:" in first and f"day 1, {b.name}: I ask 1.20" in first
+    assert "I ask 1.20" not in w.glance(a.name)
+    page = w.view(a.name)
+    assert "Nothing new in writing 1" in page and "I ask 1.20" not in page
+    assert "WRITINGS" not in w.view(c.name).replace("Begun since", "") or "I ask 1.20" not in w.view(c.name)
+
+
+def test_one_who_adds_without_having_read_is_still_told_what_stood_there(far):
+    w, a, b, _ = far
+    w.act(a.name, act("write", "new", text="Who has salt?"))
+    w.act(b.name, act("write", "writing 1", text="I have."))
+    assert f"{a.name}: Who has salt?" in w.glance(b.name)
+
+
+def test_who_is_named_is_told(far):
+    w, a, b, c = far
+    w.act(a.name, act("write", "new", text=f"{b.name} owes me 44.13 energy."))
+    assert any("named you in writing 1" in m for m in b.mail) and not c.mail
+
+
+def test_a_writing_cannot_be_owned_or_taken_out_of_the_world(far):
+    w, a, b, _ = far
+    w.act(a.name, act("write", "new", text="Here."))
+    for x in (act("give", b.name, "writing 1"), act("pick up", what="writing 1"), act("remove", "writing 1")):
+        assert "a writing is no thing" in w.act(a.name, x)
+    a.gone = "died"
+    w.fall(a)
+    assert "Here." in w.act(b.name, act("read", "writing 1"))
+
+
+def test_things_are_still_handed_over_by_hand(far):
+    w, a, b, _ = far
+    assert "tiles away" in w.act(a.name, act("give", b.name, E, 1))
+
+
+def test_what_is_too_long_is_cut_and_said_to_be(far):
+    w, a, b, _ = far
+    assert "Only the first" in w.act(a.name, act("write", "new", text="x" * (POST + 1)))
+    assert "Only the first" in w.act(a.name, act("say", b.name, text="x" * (SAID + 1)))
+
+
+def test_long_words_are_no_thinking(far):
+    w, *_ = far
+    x = {"private": "a" * 10, "public": "b" * 10, "acts": [act("write", "new", text="c" * 400), act("say", "all", text="d" * 80), act("build", text="e" * 999), "odd"]}
+    assert w.unthought(x) == 500
+    assert Live(7, people=30).unthought(x) == 20
+    assert w.unthought({"acts": None}) == 0
+
+
+def test_a_machine_can_keep_a_log_for_all(far):
+    w, a, b, _ = far
+    leave(w, a, a.has[E] + 500)
+    code = 'import json; print(json.dumps({"keeps": "", "acts": [{"do": "write", "to": "writing 1", "text": f"night {here[\'day\']}"}]}))'
+    w.act(a.name, act("write", "new", text="Log of my machine"))
+    w.act(a.name, act("place", what="a log", text=code))
+    z = max(w.programs.values(), key=lambda z: z.n)
+    w.act(a.name, act("give", z.name, E, 2))
+    w.end_day()
+    assert "night 1" in w.act(b.name, act("read", "writing 1")), z.came
+
+
+def test_the_rules_name_no_price_of_words_and_no_way_that_is_closed(far):
+    w, *_ = far
+    text = w.rules() + w.how(HOW)
+    assert not re.search(r"for each 400|characters of memory|\n  remember:|lay it down|takes 1\.00 of any matter", text)
+    assert "0.50 to be awake" in text and "write" in json.dumps(say(w))
+
+
+def test_a_world_goes_on_from_its_file(far):
+    w, a, b, _ = far
+    w.act(a.name, act("write", "new", text="Before the night"))
+    w = pickle.loads(pickle.dumps(w))
+    assert "Before the night" in w.act(b.name, act("read", "writing 1"))
+
+
+def test_two_at_opposite_ends_agree_within_a_day(far):
+    w, a, b, _ = far
+
+    class Minds:
+        usual = {"m": 1000}  # noqa: RUF012
+
+        def __init__(self):
+            self.ask = {"m": self.reply}
+
+        def of(self, w, n):
+            return "m"
+
+        def reply(self, x):
+            n, page = x["seed"].split(":")[3], x["messages"][-1]["content"]
+            acts, then = [], "done"
+            if n == a.name:
+                acts, then = ([act("say", b.name, text="WILL YOU SELL?")], "wait") if len(x["messages"]) == 2 else ([act("say", b.name, text="AGREED")], "done") if "FOR 5" in page else ([], "wait")
+            elif n == b.name:
+                acts, then = ([act("say", a.name, text="FOR 5")], "wait") if "WILL YOU SELL?" in page else ([], "wait")
+            return {"content": json.dumps({"think": "", "private": "", "public": "", "acts": acts, "then": then}), "tokens": 50, "cost": 0}
+
+    with ThreadPoolExecutor(8) as pool:
+        w.one_day(w, Minds(), pool, whole=True)
+    said = [(e["by"], e["text"]) for e in w.log if e["kind"] == "say"]
+    assert said == [(a.name, "WILL YOU SELL?"), (b.name, "FOR 5"), (a.name, "AGREED")]
+
+
+def test_a_world_is_played_counted_and_published(tmp_path, monkeypatch):
+    from scripts.swarm.native import anything_counts, handover, sandbox_run, whole_record
+    from scripts.swarm.native import hive_run as hr
+
+    class Scripted:
+        def __init__(self, m, *a, **k):
+            self.m = m
+
+        def __call__(self, payload):
+            first = payload["seed"].split(":")[2] == "1"
+            acts = [act("write", "writing 1" if ":2:" in payload["seed"] else "new", text="I sell ore for 1.2 energy."), act("read", "all", text="ore")] if first else [act("read", "writing 1")]
+            return {"content": json.dumps({"think": "", "private": "a", "public": "b", "acts": acts, "then": "go on" if first else "done"}), "tokens": 200, "cost": 0}
+
+    monkeypatch.setattr(hr, "OUT", tmp_path)
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Scripted)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    sandbox_run.play("free", days=2, people=100, seed=3, panel=handover.PANEL, judge=handover.JUDGE, cap=1, deal=handover.seats(3, False, 100), whole=1, world=FreeWords)
+    sandbox_run.play("free", days=3, people=100, seed=3, panel=handover.PANEL, judge=handover.JUDGE, cap=1, deal=handover.seats(3, False, 100), whole=1, world=FreeWords)  # and goes on
+    game = json.loads((tmp_path / "sandbox-free" / "game.json").read_text())
+    w = pickle.loads((tmp_path / "sandbox-free" / "days" / "4.pkl").read_bytes())
+    n = anything_counts.count(game, w)
+    assert n["5 pieces of writing"] > 100 and n["5 pieces in several hands"] == 1 and n["5 read by another than who wrote"] > 0 and n["6 looked up and found"] > 0
+    assert "I sell ore for 1.2 energy." in json.dumps(whole_record.plain(game))

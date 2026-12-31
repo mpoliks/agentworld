@@ -31,16 +31,18 @@ PEOPLE, JUDGE = 50, "gptoss120b"
 PANEL = {"kimi31pro": ("low", 1, 410), "deepseek41": ("low", 8, 1290), "inkling2mini": ("low", 15, 175), "qwen4": ("none", 11, 275), "gptoss120b": ("low", 11, 430), "gemma4": ("none", 4, 190)}
 
 
-def seats(seed, new):
-    """Which model each seat thinks with. Anew: the same mix, and no seat keeps its model."""
-    panel = [m for m, v in PANEL.items() for _ in range(v[1])]
+def seats(seed, new, people=PEOPLE):
+    """Which model each seat thinks with; more people are a multiple of the usual number, in the same mix. Anew: the same mix, and no seat keeps its model."""
+    if people < 1 or people % PEOPLE:
+        raise SystemExit(f"The number of people has to be a multiple of {PEOPLE}")
+    panel = [m for m, v in PANEL.items() for _ in range(v[1] * people // PEOPLE)]
     random.Random(seed).shuffle(panel)  # as sandbox_run.Minds does it
     if not new:
         return panel
     rng = random.Random(f"{seed}:new")
     order = rng.sample(list(PANEL), len(PANEL))
     line = sorted(range(len(panel)), key=lambda i: (order.index(panel[i]), rng.random()))  # seats, model by model
-    most = max(v[1] for v in PANEL.values())
+    most = max(v[1] for v in PANEL.values()) * people // PEOPLE
     dealt = {i: panel[line[(k + most) % len(line)]] for k, i in enumerate(line)}
     return [dealt[i] for i in range(len(panel))]
 

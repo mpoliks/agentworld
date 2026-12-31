@@ -89,3 +89,30 @@ def test_the_dealing_for_every_world_of_the_plan():
     for seed in range(1201, 1209):
         a, b = handover.seats(seed, False), handover.seats(seed, True)
         assert sorted(a) == sorted(b) and all(x != y for x, y in zip(a, b, strict=True)) and b == handover.seats(seed, True)
+
+
+def test_more_people_come_in_the_same_mix_and_the_usual_number_is_dealt_as_before():
+    usual = [m for m, v in handover.PANEL.items() for _ in range(v[1])]
+    assert len(usual) == handover.PEOPLE and sorted(handover.seats(1501, False)) == sorted(usual)
+    assert handover.seats(1501, False, 50) == handover.seats(1501, False)
+    for new in (False, True):
+        many = handover.seats(1601, new, 200)
+        assert sorted(many) == sorted(usual * 4)
+    assert all(a != b for a, b in zip(handover.seats(1601, False, 200), handover.seats(1601, True, 200), strict=True))
+    for n in (0, 60, -50):
+        with pytest.raises(SystemExit):
+            handover.seats(1601, False, n)
+
+
+def test_a_large_world_has_a_name_of_its_own_and_goes_on_where_it_stopped(tmp_path, monkeypatch):
+    from scripts.swarm.native import anything_run, problems
+
+    played = []
+    monkeypatch.setattr(sandbox_run, "play", lambda name, **k: played.append((name, k["people"], len(k["deal"]))))
+    monkeypatch.setattr(handover, "ended", lambda *a: None)
+    monkeypatch.setattr(problems, "run", lambda code: ("2\n", ""))
+    monkeypatch.setattr(anything_run.subprocess, "check_output", lambda *a, **k: "")
+    for more in ([], ["--people", "50"], ["--people", "200"], ["--people", "200", "--words", "free"]):
+        monkeypatch.setattr("sys.argv", ["x", "--ground", "shared", "--live", "--seed", "1601", "--days", "3", "--cap", "1", "--spend-approved", *more])
+        anything_run.main()
+    assert played == [("live-shared-1601", 50, 50), ("live-shared-1601", 50, 50), ("live-shared-1601-of-200", 200, 200), ("free-live-shared-1601-of-200", 200, 200)]
