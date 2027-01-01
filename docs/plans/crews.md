@@ -184,7 +184,7 @@ Read against the five points of "On to day 30". The stories and the numbers are 
 
 It is one map, and the answers of the world changed after day 3 and day 20.
 
-**The scripted check is easier than the world.** In `crews_check.py` the engineer gives every machine 0.6 for whatever its text names, whatever it is made of. On map 1650 deep pumps without iron were judged to be worth little or nothing, and six of them never brought in anything. So the free check shows that owners *can* live on machines that work. It does not show that working machines can be built from what lies around. Before the scripted numbers are used again as a yardstick for models, its engineer has to judge matter as the live one does; the judgements recorded on map 1650 can serve for that. The comparison of thinking costs on maps 5101 to 5116 uses the same engineer.
+**The scripted check is easier than the world.** In `crews_check.py` the engineer gives every machine 0.6 for whatever its text names, whatever it is made of. On map 1650 the live engineer's judgements lie between nothing and 0.8. And scripted owners never build in the wrong place or give orders that stop a machine, which is what ended eight of the nineteen energy machines there (see `docs/findings/map-1650.md`). So the free check shows that owners *can* live on machines that work. It does not show how hard it is to get one to work. Before the scripted numbers are used again as a yardstick for models, its engineer has to judge matter as the live one does; the judgements recorded on map 1650 can serve for that. The comparison of thinking costs on maps 5101 to 5116 uses the same engineer.
 
 ## Two faults mended, in worlds after 1650
 
