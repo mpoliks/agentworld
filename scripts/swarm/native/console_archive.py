@@ -11,18 +11,22 @@ The shapes are described in ``dashboard/world_lab/README.md``.
 from __future__ import annotations
 
 import math
-from collections import Counter
+from bisect import bisect_right
+from collections import Counter, defaultdict
 from functools import cached_property
+from itertools import pairwise
 
 from scripts.swarm.native.anything import Anything
 from scripts.swarm.native.industry import Industry
+from scripts.swarm.native.institutions_v2 import Followers
 from scripts.swarm.native.regions import STRIDE, Regions
-from scripts.swarm.native.sandbox import Sandbox, dist
+from scripts.swarm.native.sandbox import REACH, Sandbox, dist
 from scripts.swarm.native.shared import Apart, Shared
 
 BOOK = ("book", "added to book")
 TALK = ("say", "wrote", "give")
-SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born")  # the acts that a played day has
+SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "orders", "broken", "fell apart")  # the acts that a played day has
+FELL = ("broken", "fell apart")  # two words for the same: so little matter is left that the machine is none any more
 NIGHT, PIECE = 24, 3  # the hour at which machines work and sleep begins; hours for a piece of work, as in live.py
 LIGHT = (6, 22)  # where no hour was recorded, the acts of a day are spread between these
 ROOM = 240_000  # characters of text that one day is sent with; a day with more is sent with shortened pieces
@@ -53,6 +57,51 @@ def room(lengths: list[int], most: int, least: int = 80) -> int:
 def machine(who: str) -> int | None:
     """The number of "program 3", or None for a being."""
     return int(who.split()[1]) if who.startswith("program ") else None
+
+
+def carried(e: dict) -> bool:
+    """What a machine hands over by order, summed up for a day. It is the work of whoever gave the order, and no gift."""
+    return bool(e.get("by_orders")) and machine(str(e.get("by") or "")) is not None
+
+
+def tracks(rows: list[tuple[int, dict]], borne: dict[str, str] | None = None) -> dict[str, list[list]]:
+    """Of each body that moved in a day by the hour: [[hour, x, y], ...]. Between two points it goes evenly, or stands if they are the same place.
+
+    ``borne``: of each machine that is carried in the morning, who carries it. It goes where they go.
+    """
+    steps, held = defaultdict(list), {z: [(who, 0, NIGHT + 1)] for z, who in (borne or {}).items()}
+    for _, e in rows:
+        if e["kind"] == "move" and "from" in e and "till" in e:
+            steps[e["by"]].append((e["hour"], tuple(e["from"]), e["till"], tuple(e["to"])))
+        elif e["kind"] == "ways":
+            for who, way in e["ways"].items():
+                steps[who] += [(round(b[0] - 1, 2), tuple(a[1:]), b[0], tuple(b[1:])) for a, b in pairwise(way)]
+        elif e["kind"] in ("carried off", "handed") and "hour" in e:
+            hands = held.setdefault(f"program {e['number']}", [])
+            if hands:
+                hands[-1] = (*hands[-1][:2], e["hour"])
+            taker = e["by"] if e["kind"] == "carried off" else e["to"]
+            if taker != "ground":
+                hands.append((taker, e["hour"], NIGHT + 1))
+    for z, hands in held.items():
+        steps[z] += [step for who, since, until in hands for step in steps.get(who, []) if since <= step[0] < until]
+    out = {}
+    for who, row in steps.items():
+        line: list[list] = []
+        for begun, a, till, b in sorted(row):
+            if not line or line[-1] != [begun, *a]:
+                line.append([begun, *a])
+            line.append([till, *b])
+        if line:
+            out[who] = line
+    return out
+
+
+def whereabouts(track: list[list] | None, hour: float) -> list[int] | None:
+    """The last point of its way that a body has reached at an hour; before its first point it stands there."""
+    if not track:
+        return None
+    return list(track[max(0, bisect_right(track, hour, key=lambda p: p[0]) - 1)][1:])
 
 
 def words_of(e: dict) -> dict[str, str]:
@@ -108,9 +157,9 @@ class Archive:
             if kind in BOOK:
                 n[who]["public"] += bool(e.get("public"))
                 n[who]["private"] += bool(e.get("private"))
-            elif kind in TALK:
+            elif kind in TALK or kind == "orders":
                 n[who][kind] += 1
-        keys = ("public", "private", "say", "wrote", "give")
+        keys = ("public", "private", "say", "wrote", "give", "orders")
         return {"name": self.name, "agents": [{"name": who, "model": self.model(who), "died": died.get(who), **{k: n[who][k] for k in keys}} for who in self.minds]}
 
     def book(self, agent: str) -> dict:
@@ -127,16 +176,25 @@ class Archive:
             item |= {"label": ", ".join(to) if isinstance(to, list) else str(to or ""), "far": bool(e.get("far"))}
         elif e["kind"] == "wrote":
             item |= {"label": f"page {e.get('number')}", "page": e.get("number")}
+        elif e["kind"] == "orders":
+            item |= {"to": [e["by"] if name == "self" else name for name in to], "label": "their own body" if to == ["self"] else ", ".join(to)}
         else:
             item |= {"label": str(to or ""), "what": e.get("what"), "units": round(float(e.get("units") or 0) / 100, 2)}
+        if e.get("by_orders"):
+            item |= {k: e[k] for k in ("by_orders", "times", "hour", "till") if k in e}
         return item
 
     def talk(self, agent: str = "", other: str = "", day: int | None = None, kinds: tuple[str, ...] = TALK, words: str = "", offset: int = 0, limit: int = 200) -> dict:
-        """Messages, page lines and gifts, oldest first. With two names: only what passed between them."""
+        """Messages, page lines and gifts, oldest first. With two names: only what passed between them.
+
+        ``kinds`` can also have "orders", and "carried" for what machines handed over by order. Without "carried" these are left out,
+        and the answer says how many there were.
+        """
         words = words.casefold().strip()
-        found = []
+        found, left_out = [], 0
         for i, e in enumerate(self.log):
-            if e["kind"] not in kinds or (day is not None and e["day"] != day):
+            kind = "carried" if e["kind"] == "give" and carried(e) else e["kind"]
+            if kind not in kinds and not (kind == "carried" and "give" in kinds) or (day is not None and e["day"] != day):
                 continue
             to, by = e.get("to"), e.get("by")
             ends = {by, *(to if isinstance(to, list) else [to])}
@@ -144,8 +202,11 @@ class Archive:
                 continue
             if words and words not in str(e.get("text") or "").casefold():
                 continue
-            found.append((i, e))
-        return {"total": len(found), "offset": offset, "items": [self._item(i, e) for i, e in found[offset : offset + limit]]}
+            if kind in kinds:
+                found.append((i, e))
+            else:
+                left_out += 1
+        return {"total": len(found), "offset": offset, "items": [self._item(i, e) for i, e in found[offset : offset + limit]]} | ({"carried": left_out} if left_out else {})
 
     def pages(self) -> dict:
         """The shared pages: who began each one, how many lines it holds, and when it was last written on."""
@@ -165,7 +226,40 @@ class Archive:
             raise KeyError(f"no page {number}")
         return {"page": number, "lines": rows}
 
+    def machine(self, number: int) -> dict:
+        """All that is known of one machine: who made it, whose orders it follows, what it can do, every order it got, and what it could not do."""
+        name, follow = f"program {number}", Followers()
+        got = {"machine": number, "by": None, "day": None, "about": "", "does": {}, "why": "", "boss": None, "orders": [], "trouble": [], "gone": None}
+        known = None
+        for i, e in enumerate(self.log):
+            kind, mine = e["kind"], e.get("number") == number
+            follow.read(i, e)
+            if kind == "program" and mine:
+                got |= {"by": e["by"], "day": e["day"], "about": e.get("about", "")}
+                if name in follow.orders:  # made like another, and with its orders
+                    at, text = follow.orders[name]
+                    got["orders"].append({"i": at, "day": e["day"], "by": follow.boss.get(name), "text": text})
+            elif kind == "rated" and mine:
+                got |= {"does": e.get("does") or {}, "why": e.get("why") or ""}
+            elif kind == "orders" and name in e["to"]:
+                got["orders"].append({"i": i, "day": e["day"], "by": e["by"], "text": e.get("text", "")})
+            elif kind == "ways":
+                wrong = next((said for n, said in e["stuck"] if n == number), None)
+                if wrong:
+                    got["trouble"].append({"day": e["day"], "text": wrong})
+            elif (kind in FELL or kind == "removed") and mine:
+                got["gone"] = e["day"]
+            known = known or mine or kind == "day" and str(number) in e["programs"]
+        if not known:
+            raise KeyError(f"no machine {number}")
+        return got | {"boss": follow.boss.get(name)}
+
     # ------------------------------------------------------------------ a day, hour by hour
+    @cached_property
+    def by_the_hour(self) -> bool:
+        """Bodies work by the hour here (``crews.py``): each thing in the log has its hour, and not only the answers."""
+        return any("hour" in e and e["kind"] not in ("look", "hours") for e in self.log)
+
     @cached_property
     def mornings(self) -> dict[int, int]:
         """Where in the log each morning is written down. What a day brought stands between its morning and the next."""
@@ -224,14 +318,52 @@ class Archive:
             raise KeyError(f"no day {day}: this history has the days {first} to {last}")
         rows = self.rows(day)
         before, after = (self.log[cuts[d]] if d in cuts else {} for d in (day, day + 1))
-        start = {k: list(v[0]) for k, v in before["people"].items()} if before else self._first_morning([e for _, e in rows], {k: v[0] for k, v in (after.get("people") or {}).items()})
+        people, ways = {k: v[0] for k, v in (after.get("people") or {}).items()}, {}
+        if self.by_the_hour:
+            ways = tracks(rows, {f"program {n}": v[4] for n, v in (before.get("programs") or {}).items() if v[4:] and v[4]})
+        start = {k: list(v[0]) for k, v in before["people"].items()} if before else self._first_morning([e for _, e in rows], people) | {k: v[0][1:] for k, v in ways.items() if k in self.minds}
         at = {**start, **{f"program {n}": list(v[0]) for n, v in (before.get("programs") or {}).items()}}
         shown = [(i, e) for i, e in rows if e["kind"] in SHOWN]
-        hours = self._hours(rows, at)
         most = room([len(t) for _, e in shown for t in words_of(e).values()], ROOM)
-        acts = [self._act(i, e, hours[i], at, most) for i, e in shown]  # one after the other, for each act leaves ``at`` as it finds it next
-        other = Counter(e["kind"] for _, e in rows if e["kind"] not in (*SHOWN, "look", "hours"))
-        return {"day": day, "hours": "recorded" if any("hour" in e for _, e in rows) else "guessed", "start": start, "acts": acts, "other": dict(other)}
+        if self.by_the_hour:
+            hours, places = self._clock(rows, at, ways)
+        else:
+            hours, places = self._hours(rows, at), {}
+        acts = [self._act(i, e, hours[i], at, most, places.get(i)) for i, e in shown]  # one after the other, for each act leaves ``at`` as it finds it next
+        other = Counter(e["kind"] for _, e in rows if e["kind"] not in (*SHOWN, "look", "hours", "ways"))
+        played = {"day": day, "hours": "recorded" if any("hour" in e for _, e in rows) else "guessed", "start": start, "acts": acts, "other": dict(other)}
+        if self.by_the_hour:
+            played |= {"ways": ways, "trouble": {f"program {n}": said for _, e in rows if e["kind"] == "ways" for n, said in e["stuck"]}}
+        return played
+
+    def _clock(self, rows: list[tuple[int, dict]], at: dict, ways: dict[str, list[list]]) -> tuple[dict[int, tuple[float, float | None]], dict[int, list[int]]]:
+        """Of each event of a day by the hour: when it began and was over, and where it was done.
+
+        The log has the hours. But a being is at the end of its way at once, as far as the world is concerned, and the log gives what it says
+        and hands over there the hour of its answer. Here that happens when the way is done.
+        """
+        hours, places, arrived = {}, {}, {}
+        new = {f"program {e['number']}": list(e["at"]) for _, e in rows if e["kind"] == "program"}
+        place = lambda who, hour: whereabouts(ways.get(who), hour) or new.get(who) or at.get(who)
+        for i, e in rows:
+            hour, who = float(e.get("hour", 0)), e.get("by") or e.get("name") or ""
+            if e["kind"] in ("ran", *FELL):
+                who = f"program {e['number']}"
+            if e["kind"] == "move":
+                arrived[who] = e.get("till", hour)
+            there = max(math.floor(hour) + 1, arrived.get(who, 0))  # when the clock shows this hour, the bodies have mostly done what they do in it
+            if e["kind"] in ("say", "wrote", "give", "take", "picked up", *BOOK) and not e.get("by_orders"):
+                hour = max(hour, arrived.get(who, 0))
+            hours[i] = round(hour, 2), e.get("till")
+            other = e.get("to") if e["kind"] == "give" else e.get("of") if e["kind"] == "take" else f"program {e['number']}" if e["kind"] == "build" else None
+            if "at" in e:
+                places[i] = list(e["at"])
+            elif other:  # after the step of this hour or before it: wherever the two were in reach of each other
+                spots = [(place(who, h), place(other, h)) for h in (there, math.floor(hour))]
+                places[i] = next((a for a, b in spots if a and b and dist(a, b) <= REACH), spots[0][0])
+            else:
+                places[i] = place(who, there)
+        return hours, places
 
     def _hours(self, rows: list[tuple[int, dict]], at: dict) -> dict[int, tuple[float, float | None]]:
         """Of each event: the hour at which it begins and, if it takes time, the hour at which it is done.
@@ -239,7 +371,7 @@ class Archive:
         An answer and the words and gifts in it have the hour at which it was given. Its pieces of work follow one after the other, and are
         over before the same being answers again. What comes after a way in the same answer happens when the way is done.
         """
-        night = lambda e: e["kind"] in ("ran", "asleep", "woke", "died") or str(e.get("by") or "").startswith("program ")
+        night = lambda e: e["kind"] in ("ran", "asleep", "woke", "died", *FELL) or str(e.get("by") or "").startswith("program ")
         out: dict[int, tuple[float, float | None]] = {i: (NIGHT, None) for i, e in rows if night(e)}
         if not any("hour" in e for _, e in rows):
             lit = [i for i, e in rows if i not in out and e["kind"] in SHOWN]
@@ -281,12 +413,14 @@ class Archive:
                         out[i] = (round(arrived, 2), None)
         return out
 
-    def _act(self, i: int, e: dict, hour: tuple[float, float | None], at: dict, most: int) -> dict:
-        """One act of a played day. ``at`` knows where everybody and every machine is, and is kept up."""
+    def _act(self, i: int, e: dict, hour: tuple[float, float | None], at: dict, most: int, place: list[int] | None = None) -> dict:
+        """One act of a played day. ``at`` knows where everybody and every machine is, and is kept up. ``place``: where it was done, if that is known better."""
         kind, by = e["kind"], e.get("by") or e.get("name") or ""
         number, to, label = e.get("number"), e.get("to"), ""
-        if kind == "ran":
+        if kind in ("ran", *FELL):
             by = f"program {number}"
+        elif kind == "orders":
+            to, label = [by if name == "self" else name for name in to], "their own body" if to == ["self"] else ""
         elif kind == "move":
             at[by], to = list(to), []
         elif kind == "born":
@@ -304,9 +438,12 @@ class Archive:
         to = to if isinstance(to, list) else [to] if to else []
         for name in (by, *to):
             number = machine(name) if number is None else number
-        act = {"i": i, "hour": hour[0], "kind": "book" if kind in BOOK else kind, "by": by, "at": list(e["at"]) if kind in ("gather", "program") and "at" in e else at.get(by), "to": to, "label": label or ", ".join(to)}
+        spot = list(e["at"]) if kind in ("gather", "program") and "at" in e else list(at[by]) if kind == "move" else place or at.get(by)
+        act = {"i": i, "hour": hour[0], "kind": "book" if kind in BOOK else "broken" if kind in FELL else kind, "by": by, "at": spot, "to": to, "label": label or ", ".join(to)}
         if hour[1] is not None:
             act["till"] = hour[1]
+        if e.get("by_orders"):
+            act |= {"by_orders": True, "times": e.get("times", 1)}
         if number is not None:
             act["number"] = number
         if "what" in e or kind == "burn":
@@ -334,10 +471,12 @@ def answer(archive: Archive, what: str, asked: dict[str, str]) -> dict:
         return archive.pages()
     if what == "page":
         return archive.page(int(asked.get("page", "0")))
+    if what == "machine":
+        return archive.machine(int(asked.get("number") or 0))
     if what == "day":
         return archive.day(int(asked.get("day") or 0))
     if what == "talk":
-        kinds = tuple(k for k in asked.get("kind", "").split(",") if k in TALK) or TALK
+        kinds = tuple(k for k in asked.get("kind", "").split(",") if k in (*TALK, "orders", "carried")) or TALK
         day = int(asked["day"]) if asked.get("day") else None
         return archive.talk(asked.get("agent", ""), asked.get("with", ""), day, kinds, asked.get("q", ""), max(0, int(asked.get("offset") or 0)), max(1, min(1000, int(asked.get("limit") or 200))))
     raise KeyError(f"nothing called {what!r}")

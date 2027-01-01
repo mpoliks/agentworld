@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 
+from engine.tests.test_native_console_archive import crews_game
 from scripts.swarm.native import console, console_events, institutions_v2
 from scripts.swarm.native.anything import FIRST
 from scripts.swarm.native.bare_hands import BareHands
@@ -203,9 +204,31 @@ def test_a_lasting_state_keeps_its_id_and_says_since_when():
     assert [x["day"] for x in radar.day(7, [], {}, low)] == [7]
 
 
-@pytest.mark.parametrize("path", HISTORIES, ids=lambda p: p.stem)
-def test_radar_and_scorecard_count_the_same(path: Path):
-    game = json.loads(path.read_text())
+def test_what_machines_do_by_order_is_the_work_of_whoever_gave_the_order():
+    """Machine 11 of alice builds machine 12 and works on machine 10; machine 20 of bob brings energy for copper. Nobody has swapped or built together."""
+    by_order = {"by_orders": True, "hour": 2, "till": 20, "times": 4}
+    log = [
+        *({"day": 1, "kind": "program", "number": n, "by": who, "about": about} for n, who, about in ((10, "alice", "dig"), (11, "alice", "build"), (20, "bob", "go"))),
+        {"day": 1, "kind": "build", "number": 10, "by": "alice", "what": "iron", "units": 600},
+        {"day": 1, "kind": "orders", "by": "alice", "to": ["program 11"], "text": "build 6 iron into program 10; build 6 iron into new like program 10"},
+        {"day": 1, "kind": "orders", "by": "bob", "to": ["program 20"], "text": "give 5 energy to alice; take 2 copper from program 10; give 2 copper to bob"},
+        {"day": 2, "kind": "program", "number": 12, "by": "program 11", "about": "dig"},
+        {"day": 2, "kind": "gather", "by": "program 10", "what": "copper", "got": 300, "at": [1, 1]} | by_order,
+        {"day": 2, "kind": "build", "number": 10, "by": "program 11", "what": "iron", "units": 600} | by_order,
+        {"day": 2, "kind": "build", "number": 12, "by": "program 11", "what": "iron", "units": 600} | by_order,
+        {"day": 2, "kind": "give", "by": "program 20", "to": "alice", "what": "energy", "units": 500, "text": ""} | by_order,
+        {"day": 2, "kind": "give", "by": "program 10", "to": "bob", "what": "copper", "units": 200, "text": ""} | by_order,
+    ]
+    alerts = _radar(log)
+    assert Counter(a["kind"] for a in alerts) == {"machine_placed": 4}
+    assert next(a for a in alerts if a["target_id"] == 12)["sub"] == "by program 11, which follows the orders of alice: dig"
+    helped = _radar([*log, {"day": 2, "kind": "build", "number": 12, "by": "bob", "what": "iron", "units": 100}])
+    assert [(a["target_id"], a["sub"]) for a in helped if a["kind"] == "multi_builder_machine"] == [(12, "Built by alice and bob")]
+
+
+@pytest.mark.parametrize("path", [*HISTORIES, None], ids=lambda p: p.stem if p else "crews")
+def test_radar_and_scorecard_count_the_same(path: Path | None):
+    game = json.loads(path.read_text() if path else crews_game())
     card = institutions_v2.score(game, audit_limit=10**6)
     archive, radar = Archive(game), console_events.Radar(game["minds"])
     alerts = [a for day in range(archive.days[0], archive.days[1] + 1) for a in radar.day(day, archive.rows(day))]
