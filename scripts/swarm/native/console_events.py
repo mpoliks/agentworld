@@ -60,7 +60,7 @@ class Radar:
         self.locker: dict[int, str] = {}
         self.first: set[int] = set()  # the machines that were there at the beginning
         self.builders: dict[int, set[str]] = defaultdict(set)
-        self.giving: set[int] = set()  # new machines that have given energy
+        self.working: set[int] = set()  # new machines that have brought in energy or matter
         self.lifted: set[int] = set()
         self.opened: set[tuple[int, str]] = set()
         self.open_gifts: list[tuple[int, str, str, str]] = []  # day, giver, taker, thing: not yet answered
@@ -103,24 +103,19 @@ class Radar:
         elif kind == "build":
             self.maker.setdefault(number, by)
             before = len(self.builders[number])
-            self.builders[number].add(by)
+            if by in self.beings and e.get("units", 0) > 0:
+                self.builders[number].add(by)
             if number not in self.first and before == 1 and len(self.builders[number]) == 2:
                 tell("inst", "multi_builder_machine", "machine", number, f"Machine {number} has a second builder", f"Built by {' and '.join(sorted(self.builders[number]))}", i=i)
-            self._hub(self.maker[number], tell, i)
-        elif kind == "gather" and e.get("what") == E and by.startswith("program ") and e.get("got", 0) > 0:
+        elif kind in ("gather", "burn", "smelt") and by.startswith("program ") and e.get("got", 0) > 0:
             n = int(by.split()[1])
             if n in self.first:
                 return
-            self.giving.add(n)
-            if (e.get("source") == "deep" or e.get("deep")) and n not in self.lifted:
+            self.working.add(n)
+            if kind == "gather" and e.get("what") == E and (e.get("source") == "deep" or e.get("deep")) and n not in self.lifted:
                 self.lifted.add(n)
                 tell("inst", "deep_well_strike", "machine", n, f"Machine {n} brought up energy from the deep", f"{e['got'] / 100:.2f} energy, for the first time. Begun by {self.maker.get(n) or 'somebody'}", i=i)
             self._hub(self.maker.get(n, ""), tell, i)
-        elif kind == "burn" and by.startswith("program ") and e.get("got", 0) > 0:
-            n = int(by.split()[1])
-            if n not in self.first:
-                self.giving.add(n)
-                self._hub(self.maker.get(n, ""), tell, i)
         elif kind == "lock":
             self.locker[number] = by
         elif kind == "open" and e.get("good"):
@@ -161,11 +156,12 @@ class Radar:
             self._hub(buyer, tell, i)
 
     def _hub(self, who: str, tell: Callable[..., None], i: int) -> None:
+        """A being whose own new machine works and who has bought matter for energy, from however many: the scorecard's rule."""
         sold = sorted(self.suppliers.get(who, ()))
-        if who in self.hubs or len(sold) < 2 or not any(self.maker.get(n) == who and self.builders[n] for n in self.giving):
+        if who in self.hubs or not sold or not any(self.maker.get(n) == who and self.builders[n] for n in self.working):
             return
         self.hubs.add(who)
-        tell("inst", "enterprise_hub", "agent", who, f"Enterprise hub: {who}", f"Their own machine gives energy, and they have bought matter for energy from {len(sold)} others ({', '.join(sold[:4])}{', ...' if len(sold) > 4 else ''})", i=i)
+        tell("inst", "enterprise_hub", "agent", who, f"Enterprise hub: {who}", f"Their own machine works, and they have bought matter for energy from {len(sold)} {'other' if len(sold) == 1 else 'others'} ({', '.join(sold[:4])}{', ...' if len(sold) > 4 else ''})", i=i)
 
 
 class LiveRunTailer:

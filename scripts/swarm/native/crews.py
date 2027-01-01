@@ -44,7 +44,7 @@ SCRAP = 50  # a machine with less matter falls to pieces
 LEAKS = "most of what it brings up leaks away"
 ALIKE = 10  # machines that one act can build alike
 BY_HAND = 0.3  # what part of the most hands get of energy. Springs are richer here, and hands work all day; with this they lay by about what they did in the last world
-SPRINGS, FILLS = 8, 60000  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
+SPRINGS, FILLS = 8, 90000  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
 
 
 class Idle(Exception):

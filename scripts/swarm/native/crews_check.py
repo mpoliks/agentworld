@@ -21,7 +21,7 @@ from statistics import mean, median
 from scripts.swarm.native.crews import CrewsGround
 from scripts.swarm.native.sandbox import BODY, FULL, E, dist
 
-DAYS, MARK, MAPS = 100, 30, range(5001, 5017)
+DAYS, MARK, MAPS = 100, 30, range(5101, 5117)
 THINK, SAFE, KNOWS, GOOD, SOME = 75, 600, 8, 0.6, 6  # energy for a day's thinking, as the models used; energy to feel safe; tiles; how good a machine is; owners on a map where not all are
 MASS, MOST, WELL, ENOUGH = 800, 8, 9600, 3000  # matter of each machine; how many of them one being looks after; matter of a machine for a well; matter in hand that is enough
 

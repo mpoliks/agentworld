@@ -53,18 +53,23 @@ energy out of the ground. All older worlds stay as they are and replay as before
 | a machine | in proportion to its matter: for each 24.00 of it, 9.00 of matter a day at a full place if it could not be better; the engineer usually says 0.5 to 0.7 of that |
 | way | a being goes 1 tile an hour, a machine up to 3; the heavier the load, the slower |
 | springs | dry when the store lies 8 deep (it was 4) |
-| inflow into the stores | 60,000 hundredths a day for 50 beings if they were empty (it was 45,000) |
+| inflow into the stores | 90,000 hundredths a day for 50 beings if they were empty (it was 45,000) |
 
 Three things were changed on the way, and why:
 
 - **Springs and inflow.** With the old numbers, scripted fleets drew the stores down to 4 deep within 60 days. There every spring ran dry, and who had no machine over the deep died.
 - **Hands get half of the energy they got.** With richer springs and hands that work all day, somebody living by hand laid by 154 energy in 100 days, and 42 in the last world. The last change to the
-  rules had been made so that this should not pay so well. Now it is 46.
+  rules had been made so that this should not pay so well. Now it is 55.
 - **The scripted owners got some sense.** The first ones dug matter that nobody used and did not serve their wells, and came out poorer than hands. That was the script. Models get no such advice.
 
 ## The free check
 
-Scripted beings, no model, no cost. Practice was on maps 801 to 804. The check is played once, on maps 5001 to 5016, 100 days each, with `python -m scripts.swarm.native.crews_check`.
+Scripted beings, no model, no cost. 100 days on each map, with `python -m scripts.swarm.native.crews_check`.
+
+**It was played twice.** The first time, on maps 5001 to 5016, rule 1 failed: living by hand, 87.7% were awake on day 100, and the rule asks for 90%. The other five held. That result is kept in
+`outputs/native/crews_check_first.json`. Practice had been on four maps (801 to 804) with 92% awake, which was too few to know; on sixteen practice maps it was 90%. Nearly all who fell asleep shared a few
+half-empty springs with others. So the inflow was raised from 60,000 to 90,000, which gives 94% on the sixteen practice maps (801 to 816), and nothing else was changed, no rule either. The second time it is
+played on sixteen maps that nobody has seen, 5101 to 5116.
 
 - **hand**: gathers energy at the best spring it knows, all day. Everybody does.
 - **still**: six owners on each map build up to eight machines that dig where they stand, and go round to collect. All others live by hand.
