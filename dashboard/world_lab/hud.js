@@ -544,8 +544,9 @@ export class WorldLabHUD {
       return `<tr><td>${label}</td><td>${Number.isFinite(v) ? `${num(100 * v, 1)}%` : DASH}</td></tr>`;
     };
     const table = (...rows) => `<table class="nums">${rows.join('')}</table>`;
-    const bars = (data, digits, unit = () => '') => {
-      const list = Object.entries(data || {}).filter(([, v]) => Number.isFinite(Number(v))).sort((a, b) => b[1] - a[1]);
+    const bars = (data, digits, unit = () => '', keepOrder = false) => {
+      const list = Object.entries(data || {}).filter(([, v]) => Number.isFinite(Number(v)));
+      if (!keepOrder) list.sort((a, b) => b[1] - a[1]);
       if (!list.length) return `<p class="dim">${DASH} not counted in this scorecard</p>`;
       const sum = list.reduce((a, [, v]) => a + Number(v), 0);
       const most = Math.max(...list.map(([, v]) => Number(v)), 1e-9);
@@ -557,25 +558,49 @@ export class WorldLabHUD {
     const reading = get('continuity.strict_rule.reading');
     const prices = Object.entries(get('firms.price_dispersion_by_matter') || {}).filter(([, v]) => v?.n_swaps).sort((x, y) => y[1].n_swaps - x[1].n_swaps);
     const days = get('overview.days_completed') ?? get('overview.days_in_log');
+    const machineEnergy = get('overview.energy_in_machines_end');
+    const windows = get('overview.matter_built_by_10d_window');
+    const lastWinDays = get('overview.days_in_last_window');
+    const partners = get('firms.partner_split_machines');
+    const funded = get('firms.co_funded_machines');
+    const utilities = get('firms.active_utility_machines');
+    const screenNote = get('firms.screen_note');
+    const modelAct = get('crews.by_model_activity');
     const kinds = get('lift.counts_by_category');
     const different = get('lift.distinct_by_category') || {};
     const leads = [...(get('credit.setoff_and_deposit_candidates') || []), ...(get('lift.candidates') || [])];
+    const mLinks = (list) => (list?.length ? ` (${list.map((x) => `<button type="button" class="link" style="margin:0" data-do="machine" data-id="${esc(x.machine)}">#${esc(x.machine)}</button>`).join(', ')})` : '');
+    const winMap = Array.isArray(windows) && windows.length
+      ? Object.fromEntries(windows.map((v, idx) => {
+        const start = idx * 10 + 1;
+        const end = idx === windows.length - 1 && lastWinDays ? start + lastWinDays - 1 : start + 9;
+        return [`days ${start}–${end}`, v];
+      }))
+      : null;
+    const actRows = modelAct && typeof modelAct === 'object'
+      ? Object.entries(modelAct).sort((a, b) => (b[1].builds || 0) - (a[1].builds || 0) || (b[1].orders || 0) - (a[1].orders || 0))
+      : [];
     const body = `
       <p class="explain">Counted over the whole history${Number.isFinite(days) ? ` (${plural(days, 'day')})` : ''}, not for the day shown.</p>
       <h3>Where the energy came from</h3>${bars(sources, 1)}
       <h3>The end</h3>${table(
     `<tr><td>Beings alive</td><td>${num(get('overview.living_end'), 0)} of ${num(get(first('overview.beings_ever', 'overview.beings_start')), 0)}</td></tr>`,
     row('Awake', 'overview.awake_end'), row('Deaths', 'overview.deaths'),
-    row('Energy held by all', 'overview.energy_held_end', 1), share('Held by the richest tenth', 'overview.richest_tenth_energy_share_end'),
+    row('Energy held by all', 'overview.energy_held_end', 1),
+    machineEnergy === undefined ? '' : `<tr><td>Energy held in machines</td><td>${num(machineEnergy, 1)}</td></tr>`,
+    share('Held by the richest tenth', 'overview.richest_tenth_energy_share_end'),
     share('Held by the ten richest', 'overview.top10_energy_share_end'), row('Inequality of energy (Gini, 0 to 1)', 'overview.energy_gini_end', 2),
   )}
       <h3>Machines</h3>${table(
     row('New machines begun', 'firms.new_machines_begun'), row('New machines that gave something', 'firms.new_machines_productive'),
     row('Machines built by several', 'firms.multi_builder_machines_count'), row('New machines whose lock was shared', first('firms.lock_shared_new_machines_count', 'firms.lock_shared_machines_count')),
+    partners === undefined ? '' : `<tr><td>Partner split candidates</td><td>${count(partners.length)}${mLinks(partners)}</td></tr>`,
+    funded === undefined ? '' : `<tr><td>Co-funded candidates</td><td>${count(funded.length)}${mLinks(funded)}</td></tr>`,
+    utilities === undefined ? '' : `<tr><td>Active utility machines (grow/live/guard)</td><td>${count(utilities.length)}${mLinks(utilities)}</td></tr>`,
     row('New deep wells that gave energy', 'continuity.productive_new_deep_wells'), row('Of these, built by several', 'continuity.multi_builder_deep_wells'),
     row('Wells that lost a builder and could be watched for 10 more days', 'continuity.eligible_10d_window'),
     `<tr><td>Of these, wells that went on giving energy</td><td>${tested ? num(get('continuity.persisted_production_10d'), 0) : DASH}</td></tr>`,
-  )}${reading ? `<p class="explain">${esc(String(reading).replace(/^(.)/, (c) => c.toUpperCase()))}.</p>` : ''}
+  )}${screenNote ? `<p class="explain">${esc(screenNote)}</p>` : ''}${reading ? `<p class="explain">${esc(String(reading).replace(/^(.)/, (c) => c.toUpperCase()))}.</p>` : ''}${winMap ? `<p class="explain">Matter built into machines by 10-day window:</p>${bars(winMap, 1, () => '', true)}` : ''}
       <h3>Trade</h3>${table(
     row('Swaps', 'firms.total_swaps'), row('Of these, material for energy', 'firms.matter_for_energy_swaps'), row('Beings who swapped', 'firms.beings_who_swapped'),
     row('Pairs that traded again and again', 'firms.recurring_supplier_pairs_count'), row('Owners whose new machine gave something and who bought material', 'firms.enterprise_hubs_count'),
@@ -585,7 +610,7 @@ export class WorldLabHUD {
     row('Orders given', 'crews.orders_given'), row('Of these, for their own body', 'crews.orders_for_their_own_body'), row('Beings who gave orders', 'crews.beings_who_gave_orders'),
     row('Machines that got orders', 'crews.machines_that_got_orders'), row('Machines built by machines', 'crews.machines_built_by_machines'),
     row('Things done by machines under orders', 'crews.things_done_under_orders.by machines'), row('Things done by bodies of beings under orders', 'crews.things_done_under_orders.by the bodies of beings'),
-  )}<p class="explain">What machines brought to those they listen to:</p>${bars(get('crews.handed_over_by_machines_to.whose_orders_they_follow'), 1)}`}
+  )}<p class="explain">What machines brought to those they listen to:</p>${bars(get('crews.handed_over_by_machines_to.whose_orders_they_follow'), 1)}${actRows.length ? `<p class="explain">Activity by model across completed days:</p><table class="nums models"><tr><th>Model</th><th>looks</th><th>orders</th><th>builds</th><th>refused</th></tr>${actRows.map(([model, st]) => `<tr><td><i style="--c:${getFactionSkin(model).color}"></i>${esc(model)}</td><td>${count(st.looks)}</td><td>${count(st.orders)}</td><td>${count(st.builds)}</td><td>${count(st.refused)}</td></tr>`).join('')}</table>` : ''}`}
       <h3>Mentions <small>leads to read, no proof</small></h3>
       <p class="explain">These count words that beings said or wrote. A person has to read them: they do not show that such a thing existed.</p>
       ${table(
