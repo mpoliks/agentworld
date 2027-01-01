@@ -98,7 +98,17 @@ least 6,978 on every map, against 267 on map 1600. The stores are 72% full. A da
 
 What it does not show: whether models will give orders at all; and whether the number of machines levels off by itself, since a scripted owner stops at nine.
 
-## After that
+## The first days with models
 
-If it passes, the next step is a short trial with models: three days, to see whether they can write orders that work. That needs a yes from Marek first. Maps 1701 to 1703, which were planned
-with the older rules, wait until then.
+Marek said yes on 1 January 2027. Three days on map 1650 with 50 beings, the usual mix of models, and a hard stop on what it may cost:
+`python -m scripts.swarm.native.anything_run --ground shared --live --words free --hands bare --crews --seed 1650 --days 3`.
+
+It is a rehearsal and no result: three days on one map say nothing about economies. What it is to show, written down before it starts:
+
+1. Are orders understood? Counted: orders that were taken and orders that were refused, and for what. If more than a third are refused, the form is at fault and is mended before anything longer is played.
+2. Do machines with orders do something? Counted on day 3: how many machines have orders, how many of these dug, carried or built anything, how many report trouble, and what trouble.
+3. How much moves? Things that bodies did in a day, next to 267 on map 1600 and about 7,900 with scripted owners.
+4. Can the models read the page and answer in time? Answers that could not be read, or were cut off.
+5. Do beings use their own body by the hour, or do they run out of day?
+
+Maps 1701 to 1703, which were planned with the older rules, go on waiting.
