@@ -1,19 +1,26 @@
-"""Pre-registered v2 institutional scorecard for native open-physics worlds.
+"""Scorecard for worlds under physical rules, second revision. It reads a finished history and never touches the world.
 
-Reads either a committed plain record (``outputs/native/whole/<name>.json``)
-or a live run folder's ``game.json`` (no pickle or Docker required). Reports
-four institutional dimensions plus model-tier diagnostics:
+Input: a committed record (``outputs/native/whole/<name>.json``) or the ``game.json`` of a live run.
 
-1. Revised continuity (preserves Roberto's strict GROUND.md count alongside
-   machine persistence, single-builder, non-builder, and indirect transfers).
-2. Firms / enterprises (multi-builder machines, lock sharing, recurring
-   supplier pairs, enterprise hubs, matter-for-energy price dispersion).
-3. Credit & clearing (debt claims, physical transfers, repayment timing,
-   set-off / deposit candidates for bounded manual audit).
-4. Lift (candidate transferable obligations, equity/shares, forward contracts,
-   and brokerage/commission arrangements with exact log pointers).
-5. Panel diagnostics (model-tier stratification of survival, wealth, writing,
-   building, and net trade flows).
+What it counts:
+
+1. Overview: who lives, who is awake, where the energy came from, how evenly it is held.
+2. Continuity: Roberto's rule from GROUND.md, clause by clause, under its own name. Beside it a wider count: every
+   new machine that worked and lost its maker or anybody who put matter in, with one contributor or with twenty.
+3. Firms: machines, locks, who drew from them, swaps and prices, goods that were handed on.
+4. Credit: debts that were spoken of or written down, and what changed hands afterwards.
+5. Lift: words that speak of shares, claims, later delivery and go-betweens.
+6. Panel: what each model family wrote, said, built and traded.
+
+Two kinds of numbers live here, and they must not be mixed. Things that changed hands are facts of the world. Word
+counts are mentions: they show that somebody used such words, never that such an institution exists.
+
+The number of beings who take part is described and never valued. Nothing here needs two or more of them to count,
+except Roberto's strict rule, which is theirs.
+
+Texts are kept apart by who can read them: speech, shared pages, public books (every being may read them), private
+books (only the writer reads them) and words that go with a handover. Notes to self of the older worlds (``remember``)
+are not read.
 
     python -m scripts.swarm.native.institutions_v2 outputs/native/whole/free-live-shared-1600.json
     python -m scripts.swarm.native.institutions_v2 free-live-shared-1600 --audit
@@ -25,51 +32,322 @@ import argparse
 import json
 import re
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 from statistics import median
 
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST
-from scripts.swarm.native.anything_counts import CLAIM
-from scripts.swarm.native.industry_counts import swaps
+from scripts.swarm.native.industry_counts import NEAR, swaps
 from scripts.swarm.native.sandbox import E
 
 ROOT = Path(__file__).resolve().parents[3]
 WHOLE_DIR = ROOT / "outputs" / "native" / "whole"
 FIRST_ABOUTS = {row[1] for row in FIRST}
+REVISION = 2
+WINDOW = 10  # full days looked at after a loss
+RULE_LAST_DAY = 100  # GROUND.md: the ten days must end by day 100
+REACH = 2  # tiles over which things pass from hand to hand
+SPEECH, PAGES, PUBLIC, PRIVATE, HANDOVER = "speech", "shared_pages", "public_books", "private_books", "words_with_handovers"
+SOURCES = (SPEECH, PAGES, PUBLIC, PRIVATE, HANDOVER)
 
+# ---------------------------------------------------------------------- words
+# Tuned on free-live-shared-1600 only. How often they are right on other histories stands in docs/plans/bare_hands.md.
+_I = re.IGNORECASE
+_NAME = r"(?-i:[A-Z][a-z]{2,8})"
+_AMT = r"\d+(?:\.\d+)?"
+_GOOD = r"(?:energy|stone|salt|sand|clay|fibre|ore|coal|copper|iron|glass|metal)"
+_THEM = rf"(?:him|her|them|you|me|{_NAME})"
+DEBT_RE = re.compile(r"\b(?:owe[sd]?|owing(?! to)|debts?|repa(?:y|ys|id|ying|yments?)|please\s+pay)\b", _I)
 SETOFF_RE = re.compile(
-    r"\b(set[\s-]?off|offset|deduct|hold\w*\s+for|holding\s+for|deposit|credit\s+against|"
-    r"on\s+behalf|whenever\s+\w+\s+calls?|owe\w*\s+\w+\s+instead|pay\s+\w+\s+directly)\b",
-    re.IGNORECASE,
+    r"\b(?:"
+    r"set[\s-]?off\s+against|set[\s-]offs?\s+(?:of|the|my|your)\s+\w*\s*(?:debt|claim|balance)|"
+    rf"deduct\w*\s+(?:it|that|this|them|the|my|your|his|her|{_AMT}|from|what|{_NAME})|"
+    r"(?:net\s+(?:you|i|we|he|she)\s+(?:still\s+)?owe|you\s+owe\s+me\s+[\w\s.]{0,15}\bnet|i\s+owe\s+you\s+[\w\s.]{0,15}\bnet)|"
+    rf"(?:against|off|towards?|from)\s+(?:my|your|his|her|their|the|what|{_NAME}'s)\s+(?:\w+\s+|{_AMT}\s+){{0,3}}(?:debts?|i\s+owe|you\s+owe|owed|owes)|"
+    r"credit(?:ed)?\s+(?:it\s+)?against|"
+    rf"on\s+(?:his|her|my|your|their|{_NAME}'s)\s+behalf|on\s+behalf\s+of\s+(?:{_NAME}|him|her|them|me|us|you)\b|"
+    rf"(?:hold|holds|holding|held|keep|keeps|keeping|kept)\s+(?:it|them|both|all|that|this|(?:the|your|his|her|their|{_NAME}'s)\s+(?:~?{_AMT}\s+)?{_GOOD}|~?{_AMT}(?:\s+{_GOOD})?)\s+(?:\w+\s+){{0,2}}for\s+{_THEM}\b(?!'s|[^.;!?]{{0,30}}\bat\s+{_AMT}|\s+(?:and|until)\s+(?:i|you)\s+(?:will\s+|can\s+)?(?:pay|buy))|"
+    rf"(?:{_GOOD}|{_AMT}|share|proceeds|payment)\s+(?:that\s+)?(?:you|i|he|she|they|{_NAME})(?:\s+\w+)?\s+(?:hold|holds|held|keep|keeps)\s+for\s+{_THEM}\b(?!'s)|"
+    r"whenever\s+(?:you|he|she|they)\s+calls?|"
+    rf"(?:pay|give|hand)\s+{_NAME}\s+(?:directly\s+)?instead|owe\w*\s+{_NAME}\s+instead|"
+    rf"(?:mark(?:ed)?|meant)\s+for\s+{_NAME}"
+    r")\b", _I)
+_WHOLE = r"(?:(?:glass\s+|iron\s+)?(?:price|sales?|earnings)|pump|well|deepwell|machine|rig|furnace|windmill|mill|extractor|output|yield|draw|production|harvest|profits?|proceeds|takings|energy\s+(?:it|that|from|output|yield)|(?:nightly|daily|pump|pump's|machine's|well's)\s+energy)"
+_SHARE = re.compile(
+    r"\b(?:"
+    rf"(?:share|part|cut|portion|slice)\s+(?:of|in)\s+(?:(?:the|its|our|his|her|my|your|their|any|all|a|whatever|what|{_NAME}'s|nightly|deep|future|total|energy)\s+){{0,3}}(?:{_AMT}\s+)?{_WHOLE}|"
+    r"(?:output|energy|yield|proportional|profit|production|perpetual|nightly|ownership)\s+shares?\b|"
+    rf"first\s+claim\s+on\s+(?:\w+\s+){{0,3}}{_WHOLE}|"
+    rf"split\s+(?:the|its|our|all|any|whatever|what)\s+(?:\w+'?s?\s+){{0,3}}{_WHOLE}|"
+    rf"{_WHOLE}\s+(?:is\s+|are\s+|be\s+|gets\s+)?(?:split|shared)\s+(?:evenly|equally|between|among|by|in|{_AMT})|"
+    rf"first\s+{_AMT}\s?%\s+of\s+{_WHOLE}|(?<!only )(?<!keeps )(?<!keep )(?<!kept )(?<!loses )(?<!lose )(?<!about )(?:{_AMT}\s?%|half|a\s+(?:third|quarter|fifth|tenth|twentieth)|one\s+(?:third|quarter|fifth|tenth)|1/\d+)\s+of\s+(?:(?:the|its|our|my|your|their|all|any|whatever|what)\s+)(?:\w+'?s?\s+){{0,2}}{_WHOLE}|"
+    r"50\s?[/-]\s?50|"
+    r"(?:for|want|wants|take|taking|offer|offering|or|get|gets|as|deserves?|expects?)\s+(?:a|an?\s+\w+)\s+share\b(?!\s+of\s+(?:the\s+)?(?:\w+\s+)?(?:matter|stone|salt|sand|clay|fibre|ore|coal|copper|iron|glass|work|cost|load))|"
+    r"equity|dividends?|stake\s+in\s+(?:the|a|my|your|our|this|that)|co-?own\w*"
+    r")\b", _I)
+_TRANSFER = re.compile(
+    r"\b(?:"
+    rf"transfer\w*\s+(?:the\s+|my\s+|your\s+|this\s+|that\s+)?(?:debt|claim|credit|balance|obligation)|assign\w*\s+(?:the\s+|my\s+|your\s+|this\s+)?(?:debt|claim|credit|share)|"
+    rf"(?:take|took|taking)\s+over\s+(?:the\s+|my\s+|your\s+|his\s+|her\s+|{_NAME}'s\s+)?(?:debt|claim)|"
+    r"set[\s-]?off\s+against|(?:net\s+(?:you|i|we|he|she)\s+(?:still\s+)?owe)|"
+    rf"deduct\w*\s+(?:\w+\s+){{0,6}}(?:owe[sd]?|debts?|from\s+(?:the|what|my|your))|"
+    rf"payable\s+to\s+(?:me|him|her|them|whoever|bearer|{_NAME})|"
+    rf"on\s+(?:his|her|my|your|their|{_NAME}'s)\s+behalf|on\s+behalf\s+of\s+(?:{_NAME}|him|her|them|me|us)|"
+    rf"(?:pay|give|hand|owe|send)\w*\s+(?:it\s+|that\s+|them\s+|{_AMT}\s+)?(?:to\s+)?{_NAME}\s+(?:directly\s+)?instead|"
+    rf"(?:mark(?:ed)?|meant)\s+for\s+{_NAME}|"
+    rf"(?:repays?|settles?|pays?)\s+(?:my|his|her|your|their|{_NAME}'s)\s+debt\s+to\s+(?!me\b|you\b)\w+|"
+    r"iou|vouchers?|promissory|bearer"
+    r")\b", _I)
+_WHEN = rf"(?:tomorrow|(?:on|by|before|from)\s+day\s+\d+|next\s+(?:day|morning|week)|within\s+\w+\s+(?:\w+\s+)?(?:days|nights)|(?:when|once|as\s+soon\s+as|after)\s+(?:the|it|you|i|my|your|he|she|{_NAME})\b)"
+_LATER = re.compile(
+    r"\b(?:"
+    rf"(?:paid|pay|pays|payment|payable|{_GOOD}|{_AMT}|due|unit)\s+(?:\w+\s+){{0,2}}(?:on|upon|at)\s+(?:delivery|arrival|landing)|"
+    rf"(?:in|as\s+an?|an?|small|{_AMT}|energy|salt|{_NAME}'s|loan|the)\s+advance(?:\s+(?:of|on|against|payment)|\b(?=[^.]{{0,40}}(?:{_AMT}|repay|settle|owe|pay)))|advanc(?:e|ed|ing)\s+(?:you|me|him|her|them|{_NAME}|{_AMT})|"
+    r"pre-?pa(?:y|id|yment)\w*|instal?lments?|down\s+payment|"
+    rf"(?:i|we|he|she|they|{_NAME}|and|to|will|'ll)\s+(?:will\s+|can\s+|'ll\s+)?(?:re)?pay\s+(?:you\s+|him\s+|her\s+|them\s+|{_NAME}\s+)?(?:back\s+)?(?:(?:the\s+|your\s+|his\s+|her\s+|remaining\s+|another\s+|in\s+)?(?:{_AMT}|{_GOOD}|rest|balance|remainder|it|a\s+unit)\s+){{0,5}}(?:\w+\s+){{0,2}}{_WHEN}|"
+    rf"(?:deliver\w*|bring\w*|hand\w*|land\w*)\s+(?:\w+\s+|{_AMT}\s+){{0,8}}{_WHEN}(?=[^.!?]{{0,80}}\b(?:for\s+(?:{_AMT}|your|\w+\s+energy)|pay|paid|price|a\s+unit|per\s+unit|at\s+{_AMT}))|"
+    r"out\s+of\s+what\s+(?:it|the|you)|first\s+\w+\s+(?:productive\s+)?nights?|for\s+delivery\s+(?:on|by|to|tomorrow)"
+    r")\b", _I)
+_CARRY = r"(?:carr(?:y|ies|ied|ying|iers?|iage)|couriers?|haul\w*|relay\w*|transport\w*|porterage|leg)"
+_BETWEEN = re.compile(
+    r"\b(?:"
+    r"commissions?|broker\w*|middle[\s-]?m[ae]n|go-between|arbitrage|re-?s(?:ell|old|elling|ale)|sell\s+(?:it|them)\s+on\b|"
+    rf"{_CARRY}(?:'s)?\s+(?:fees?|bonus|pay|price|charge|wage|costs?)|(?:fees?|bonus|paid|pay|pays|charge)\s+(?:\w+\s+|{_AMT}\s+){{0,4}}(?:for|to|per)\s+(?:the\s+|a\s+|any\s+|each\s+|whoever\s+)?{_CARRY}|"
+    rf"(?:carry|carries|carrying|couriers?|transport(?:ing)?)\s+(?:\w+\s+|{_AMT}\s+){{0,6}}for\s+(?:a\s+(?:small\s+)?fee|{_AMT}\s+(?:energy|salt|a\s+unit|per|each))|"
+    rf"(?:delivery|holding|handling)\s+fees?|(?:my|your|his|her)\s+(?:carry\w*\s+|delivery\s+)?fee\s+(?:for\s+(?:carry|deliver|haul|the\s+(?:leg|relay|run|trip|carry))\w*|of\s+{_AMT}\s+for\s+carry\w*)|"
+    rf"{_AMT}\s+(?:energy\s+|salt\s+|a\s+unit\s+)?(?:per|a|each)\s+leg|"
+    rf"(?:sell|sold|selling)\s+(?:it|them|your|his|her|their|{_NAME}'s)\s+(?:\w+\s+|{_AMT}\s+){{0,4}}(?:for\s+(?:you|him|her|them|{_NAME})\b|and\s+keep)|"
+    rf"(?:your|his|her|their|{_NAME}'s)\s+(?:~?{_AMT}\s+)?(?:\w+\s+)?proceeds|"
+    rf"(?:buy|bought)\s+(?:\w+\s+){{0,4}}at\s+{_AMT}[^.!?]{{0,60}}\b(?:sell|sold)\s+(?:\w+\s+){{0,4}}at\s+{_AMT}"
+    r")\b", _I)
+# Words that go with a handover. Goods did change hands here, and the giver says what for.
+_PAYS_DEBT = re.compile(
+    rf"\b(?:repaying|repayment|settles|settled|settling|settle\s+the\s+{_AMT}(?!\s+you\s+owe)|debts?\s+(?:paid|"
+    rf"closed|cleared)|(?:toward|towards|against|off|on|of|paying|part\s+of)\s+(?:the|my|your|what)\s+(?:(?!you\b)[\w.]+\s+){{0,4}}?(?:debt|"
+    rf"loan|owed?|balance)|i\s+owed\s+you|i\s+owe\s+you,?\s+(?:paid|in\s+full)|(?:{_AMT}|as)\s+owed(?!\s+from)|"
+    rf"owed\s+(?:for|work)|still\s+owed|(?:part|partial)\s+payment)\b",
+    _I,
+)
+_LENDS = re.compile(
+    r"\b(?:lend|lends|lending|(?:a|as\s+a|small|energy)\s+loan|loan\s+(?:to|of|for)|(?:as\s+an?|an|energy|"
+    r"salt)\s+advance|advance\s+(?:on|of|for|against)|(?:please\s+)?repay\s+(?:me\s+)?(?:whenever|when|"
+    r"later|at\s+once|as\s+promised|from|by|tomorrow|\d)|repaid\s+in|pay\s+(?:me\s+)?back\s+(?:\w+\s+){0,2}(?:tomorrow|"
+    r"later|when)|to\s+be\s+repaid)\b",
+    _I,
+)
+_PAYS_DEBT_FIRST = re.compile(r"repaying|repayment|settl|debt", _I)
+LIFT_PATTERNS: dict[str, re.Pattern[str]] = {
+    "equity_or_share": _SHARE,
+    "transferable_claim_or_iou": _TRANSFER,
+    "forward_or_delivery_contract": _LATER,
+    "intermediation_or_brokerage": _BETWEEN,
+}
+# The patterns are slow on long histories. A text is tried only if it has one of these bits; without one no pattern can match.
+_LATER_WHEN = ("tomorrow", "day", "next", "within", "when", "once", "soon", "after")
+_BITS: dict[str, tuple[str, ...]] = {
+    "equity_or_share": (
+        *("share", "split", "half", "third", "quarter", "fifth", "tenth", "twentieth", "%", "1/", "50", "first claim"),
+        *("part of", "part in", "cut of", "cut in", "portion", "slice", "equity", "dividend", "stake in", "co-own", "coown"),
+    ),
+    "transferable_claim_or_iou": (
+        *("transfer", "assign", "take over", "took over", "taking over", "off against", "net ", "deduct", "payable to", "behalf"),
+        *("instead", "mark", "meant for", "debt to", "iou", "voucher", "promissory", "bearer"),
+    ),
+    "forward_or_delivery_contract": (
+        *("on delivery", "upon delivery", "at delivery", "arrival", "landing", "advanc", "prepa", "pre-pa", "instal", "down payment"),
+        *("out of what", "night", "for delivery"),
+    ),
+    "intermediation_or_brokerage": (
+        *("commission", "broker", "middle", "go-between", "arbitrage", "sell", "sold", "sale", "fee", "carr", "courier", "haul"),
+        *("relay", "transport", "porterage", "leg", "proceeds"),
+    ),
+    "setoff": (
+        *("off", "deduct", "net", "owe", "debt", "credit", "behalf", "hold", "held", "keep", "kept", "whenever", "instead"),
+        *("mark", "meant for"),
+    ),
+    "debt": ("owe", "owing", "debt", "repa", "please pay"),
+}
+
+
+@lru_cache(maxsize=1 << 18)
+def find_words(category: str, text: str) -> re.Match[str] | None:
+    """First place in a tidied text where the words of a category stand."""
+    low = text.lower()
+    likely = any(bit in low for bit in _BITS[category])
+    if category == "forward_or_delivery_contract" and not likely:
+        likely = any(b in low for b in ("pay", "deliver", "bring", "hand", "land")) and any(b in low for b in _LATER_WHEN)
+    return _PATTERNS[category].search(text) if likely else None
+
+
+_PATTERNS = {**LIFT_PATTERNS, "setoff": SETOFF_RE, "debt": DEBT_RE}
+
+
+# ---------------------------------------------------------------------- debts said in plain words
+# "I owe Eir 18.90 and Zinc 12.00", "Zeld owes me 3.00", "still owed: Pell 3.00 copper". The reader gives debtor,
+# creditor and amount, and stays silent when the sentence is not plain. Questions of "if" and "would" are left out.
+_ITEM = (
+    rf"(?<![\w,.])(?<!day )(?<!program )(?<!prog )(?<!writing )({_AMT})(?!\d|\s?%|,\d|\.\d|-\d)"
+    rf"(?:\s*e\b|(?:-|\s+(?:more\s+)?(?:units?\s+(?:of\s+)?)?)?({_GOOD}|cu)\b)?"
+)
+_SHORT = {"cu": "copper"}
+_OWES = re.compile(r"\b(owe|owes|owed|owing|debts?)\b", _I)
+_STOP = re.compile(r"[.!?;](?=\s|$)")
+_NOT_BEFORE = re.compile(
+    r"\b(?:don't|do\s+not|doesn't|does\s+not|didn't|did\s+not|no\s+longer|never|not|"
+    r"nothing(?:\s+is|\s+was)?|no(?:\s+\w+)?|without|zero)\s*$",
+    _I,
+)
+_NOT_AFTER = re.compile(
+    r"^[\s:]*(?:(?:you|me|him|her|them|each\s+other|anyone|anybody|[A-Z][a-z]+)\s+)?"
+    r"(?:nothing|no\b|anything|zero|an?\s+(?:answer|explanation|apology|reply|word)\b)",
+    _I,
+)
+_MAYBE = re.compile(
+    r"\b(?:will|would|'ll|shall|may|might|could|can|if|whoever|whatever|what|how\s+much|whether|do|does)\s+(?:\w+\s+)?$", _I
+)
+_CLOSED = re.compile(
+    r"\b(?:settled|settles|cleared|paid\s+in\s+full|in\s+full|repaid|closed|deducted|fully\s+paid|is\s+paid|debt\s+paid|"
+    r"all\s+paid|off\s+the\s+books|cancell?ed)\b",
+    _I,
 )
 
-LIFT_PATTERNS: dict[str, re.Pattern[str]] = {
-    "equity_or_share": re.compile(
-        r"\b(shares?\s+(in|of)\s+(the\s+)?(well|machine|pump|output|yield|energy|profit|venture|company)|"
-        r"(a|my|your|equal|\d+%?)\s+share\s+of\b|"
-        r"equity\b|dividend\b|stake\s+in\b|"
-        r"\d+%\s+of\s+(its\s+|the\s+)?(output|yield|energy|well|machine|profit)|"
-        r"(half|quarter|third|fifth|tenth|twentieth)\s+of\s+(its|the)\s+(output|yield|energy|well|machine))\b",
-        re.IGNORECASE,
-    ),
-    "transferable_claim_or_iou": re.compile(
-        r"\b(set[\s-]?off|offset|transfer\w*\s+(the\s+)?(debt|claim|share|credit|balance)|"
-        r"assign\w*\s+(the\s+)?(debt|claim|share)|payable\s+to|on\s+behalf|hold\w*\s+[\d.]+\s+for|"
-        r"\biou\b|voucher|promissory|written\s+receipt)\b",
-        re.IGNORECASE,
-    ),
-    "forward_or_delivery_contract": re.compile(
-        r"\b(deliver\w*\s+(on|by)\s+day|for\s+delivery|forward\b|futures?\b|option\s+to\s+buy|"
-        r"advance\s+of|paid\s+out\s+of\s+what|first\s+\w+\s+nights?)\b",
-        re.IGNORECASE,
-    ),
-    "intermediation_or_brokerage": re.compile(
-        r"\b(commission|broker\w*|middleman|carry\w*\s+for|fee\s+of|margin\b|arbitrage|"
-        r"landed\s+at|buy\w*\s+at\s+[\d.]+\s+.*sell\w*\s+at)\b",
-        re.IGNORECASE,
-    ),
-}
+
+def _passage(text: str, a: int, b: int) -> tuple[int, int]:
+    """Bounds of the sentence around text[a:b]. A full stop inside a number does not end it."""
+    left = 0
+    for m in _STOP.finditer(text, 0, a):
+        left = m.end()
+    right = _STOP.search(text, b)
+    return left, right.start() if right else len(text)
+
+
+def _debt_grammar(names: set[str]) -> dict[str, re.Pattern[str]]:
+    one = "(?:" + "|".join(map(re.escape, sorted(names, key=len, reverse=True))) + ")" if names else r"(?!x)x"
+    f = lambda p: re.compile(p.replace("NAME", one).replace("ITEM", _ITEM))
+    fill = r"(?:\s+(?:still|also|now|only|then|currently|already|really|each|both|just|therefore|he|she))*"
+    return {
+        "name": f(r"\bNAME\b"),
+        "subject": f(r"\b((?:NAME(?:,\s*|\s+and\s+|,\s+and\s+))*NAME|I|[Yy]ou|[Ww]e|[Hh]e|[Ss]he|[Tt]hey)" + fill + r"\s*$"),
+        "bare": f(r"(?:^|[:,(\-\u2014]|\b(?:and|but|[Ss]till|also|now|[Nn]ote|so|ENERGY))\s*(?:[Ss]till\s*)?$"),
+        "object": f(r"^[\s:]*(?:(?:still|only|also)\s+)?(you|me|him|her|them|NAME)\b"),
+        "first": f(r"^(?:(?!\b(?:for|against|from|by|until|since|before|on)\b)[^\d.;]){0,22}?ITEM"),
+        "more": f(r"^\s*(?:,|and\b|, and\b|plus\b|\+|/)\s*(NAME):?\s+ITEM"),
+        "to": f(r"^(?:[^.;]|\.(?=\d)){0,40}?\bto\s+(me|you|NAME)\b"),
+        "by": f(r"^(?:[^.;]|\.(?=\d)){0,40}?\b(?:by|from)\s+(you|NAME)\b"),
+        "last": f(r"ITEM\s*(?:is\s+|was\s+|still\s+|are\s+)*$"),
+        "whose": f(r"\b([Mm]y|[Yy]our|NAME's)\s+((?:\S+\s+){0,5})$"),
+        "debt_to": f(r"^(?:\s+of\s+ITEM)?\s+(?:to|with)\s+(me|you|NAME)\b"),
+        "item": f(r"ITEM"),
+    }
+
+
+def stated_debts(text: str, writer: str, ear: str | None, grammar: dict[str, re.Pattern[str]]) -> list[dict]:
+    """Debts that a text states plainly. ``ear`` is the one who was spoken to, when there was only one."""
+    out: list[dict] = []
+    g = grammar
+
+    def near(before: str, but: tuple = ()) -> str | None:
+        found = [m[0] for m in g["name"].finditer(before) if m[0] not in but]
+        return found[-1] if found else None
+
+    for m in _OWES.finditer(text):
+        a, b = _passage(text, m.start(), m.end())
+        before, after, word = text[a : m.start()], text[m.end() : b], m[0].lower()
+        if _NOT_BEFORE.search(before[-24:]) or _NOT_AFTER.search(after) or _MAYBE.search(before[-24:]):
+            continue
+        you = ear or near(before, (writer,))
+
+        def who(x: str, you: str | None = you) -> str | None:
+            low = x.lower()
+            if low in ("me", "i", "my"):
+                return writer
+            if low in ("you", "your"):
+                return you
+            return None if low in ("him", "her", "them", "he", "she", "they", "we") else x
+
+        closed = bool(_CLOSED.search(text[a:b]))
+        where = m.start()
+
+        def add(debtor, creditor, item, closed: bool = closed, where: int = where) -> None:
+            if debtor and creditor and debtor != creditor:
+                out.append(
+                    {
+                        "debtor": debtor,
+                        "creditor": creditor,
+                        "units": float(item[0]) if item else None,
+                        "good": _SHORT.get((item[1] or E).lower(), (item[1] or E).lower()) if item else None,
+                        "good_named": bool(item and item[1]),
+                        "closed": closed,
+                        "at": where,
+                    }
+                )
+
+        def list_on(debtor: str, pos: int, after: str = after) -> None:
+            while k := g["more"].match(after[pos:]):
+                add(debtor, k[1], (k[2], k[3]))
+                pos += k.end()
+
+        first = g["first"].match(after)
+        amount = (first[1], first[2]) if first else None
+        if word in ("owe", "owes"):
+            s = g["subject"].search(before)
+            if s and s[1].lower() in ("we", "they"):
+                continue
+            if s and s[1].lower() in ("he", "she"):
+                debtors = [near(before[: s.start()], (writer,))]
+            elif s:
+                debtors = g["name"].findall(s[1]) or [who(s[1])]
+            elif word == "owe" and g["bare"].search(before):
+                debtors = [writer]
+            elif word == "owes":
+                debtors = [near(before, (writer,))]
+            else:
+                continue
+            o = g["object"].match(after)
+            if o:
+                creditor = who(o[1]) or near(before, tuple(debtors))
+            else:
+                t = g["to"].match(after)
+                creditor = who(t[1]) if t else (writer if debtors != [writer] else you)
+            if amount is None and s:
+                back = g["last"].search(before[: s.start()].rstrip())
+                amount = (back[1], back[2]) if back else None
+            for d in debtors:
+                add(d, creditor, amount)
+            if o and first and o[1] != "me" and debtors[0]:
+                list_on(debtors[0], first.end())
+        elif word in ("owed", "owing"):
+            if after.startswith(":"):  # "still owed: Zeld 6.00" can mean either way round
+                continue
+            back = g["last"].search(before)
+            amount = amount or ((back[1], back[2]) if back else None)
+            by, to, o = g["by"].match(after), g["to"].match(after), g["object"].match(after)
+            passive = re.search(r"\b(?:is|am|are|was|were|'m)\s*(?:still\s*)?$", before)
+            s = g["subject"].search(before[: passive.start()] if passive else before)
+            if by:
+                creditor = who(to[1]) if to else who(s[1]) if s and passive and s[1] != "I" else writer
+                add(who(by[1]), creditor, amount)
+            elif s and o and not passive and (s[1].lower() in ("i", "you") or g["name"].fullmatch(s[1])):
+                add(who(s[1]), who(o[1]) or near(before, (writer,)), amount)
+            elif to:
+                add(writer if who(to[1]) != writer else ear, who(to[1]), amount)
+            elif o and o[1] != "me":
+                add(writer, who(o[1]), amount)
+                if first:
+                    list_on(writer, first.end())
+            elif s and g["name"].fullmatch(s[1]):
+                add(writer, s[1], amount)
+        else:
+            h, t = g["whose"].search(before), g["debt_to"].match(after)
+            if h and t:
+                mid = g["item"].search(h[2])
+                item = (t[1], t[2]) if t[1] else (mid[1], mid[2]) if mid else None
+                add(who(h[1].removesuffix("'s")), who(t[3]), item)
+    return out
+
+
+# ---------------------------------------------------------------------- small tools
 
 
 def _gini(values: list[float]) -> float:
@@ -81,540 +359,1042 @@ def _gini(values: list[float]) -> float:
     return round(sum((2 * i - n + 1) * x for i, x in enumerate(vals)) / (n * total), 3)
 
 
+def _clean(text) -> str:
+    return " ".join(str(text or "").split())
+
+
 def _snippet(text: str, match: re.Match[str], before: int = 70, after: int = 120) -> str:
-    clean = " ".join(str(text).split())
-    pos = match.start()
-    start = max(0, pos - before)
-    end = min(len(clean), pos + after)
-    return clean[start:end]
+    """Words around a match. ``text`` must be the very text the match was made on, with its white space already tidied."""
+    return text[max(0, match.start() - before) : min(len(text), match.end() + after)]
+
+
+def _rounded(counter) -> dict:
+    return {k: round(v, 2) for k, v in counter.items() if round(v, 2)}
+
+
+def _spread(numbers) -> dict[str, int]:
+    """How many have 0, 1, 2 ... of something. A description, not a mark."""
+    return {str(k): v for k, v in sorted(Counter(numbers).items())}
+
+
+def _units(e: dict) -> float:
+    return float(e.get("units", 0)) / 100.0
+
+
+def _program(name) -> int | None:
+    """Number of a machine when a name in the log means a machine."""
+    s = str(name or "")
+    return int(s.split()[1]) if s.startswith("program ") and s.split()[1].isdigit() else None
 
 
 def _initial_program_ids(log: list[dict]) -> set[int]:
-    """Identify starting machines (placed on day 1 with FIRST descriptions)."""
-    ids = set()
-    for e in log:
-        if e.get("kind") == "program" and e.get("day") == 1 and e.get("about") in FIRST_ABOUTS:
-            ids.add(int(e["number"]))
-    if not ids:
-        # Fallback if log lacks day-1 program events
-        ids = set(range(1, len(FIRST) + 1))
-    return ids
+    """Machines that stood in the world from the start: placed on day 1 with one of the first texts.
+
+    In some worlds every machine was placed by a being. Then nothing is left out. Only a log that holds no placing of
+    machines at all, such as a cut one, falls back to the first six numbers.
+    """
+    placed = [e for e in log if e.get("kind") == "program"]
+    if not placed:
+        return set(range(1, len(FIRST) + 1))
+    return {int(e["number"]) for e in placed if int(e.get("day", 0)) == 1 and e.get("about") in FIRST_ABOUTS}
 
 
-def score(game: dict, *, audit_limit: int = 40) -> dict:
-    """Compute the pre-registered v2 4-part institutional scorecard from a game record."""
-    log: list[dict] = game.get("log") or []
-    minds: dict[str, str] = game.get("minds") or {}
-    beings: set[str] = set(minds)
-    initial_ids = _initial_program_ids(log)
+# ---------------------------------------------------------------------- one pass over the log
 
-    days_events = [e for e in log if e.get("kind") == "day"]
-    last_day = max((int(e.get("day", 0)) for e in log), default=0)
-    last_snapshot = days_events[-1] if days_events else None
 
-    # Deaths: name -> day died
-    death_day: dict[str, int] = {}
-    for e in log:
-        if e.get("kind") == "died":
-            death_day[e["name"]] = int(e["day"])
+class Machine:
+    """What the log says about one machine. Every list keeps the place in the log, so that order within a day is known."""
 
-    # Program metadata & lifecycle
-    prog_meta: dict[int, dict] = {}
-    builders_all: dict[int, Counter[str]] = defaultdict(Counter)
-    builders_by_day: dict[int, list[tuple[int, str, float]]] = defaultdict(list)
-    deep_prod_by_day: dict[int, Counter[int]] = defaultdict(Counter)
-    any_energy_prod: dict[int, float] = defaultdict(float)
-    take_energy_events: dict[int, list[tuple[int, str, float]]] = defaultdict(list)
-    lock_openers_other: dict[int, set[str]] = defaultdict(set)
-    energy_by_source: Counter[str] = Counter()
+    def __init__(self, n: int, maker: str | None, day: int, about: str, starting: bool):
+        self.n, self.maker, self.day, self.about, self.starting = n, maker, day, about, starting
+        self.built: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units
+        self.built_by_machines = 0.0
+        self.work: list[tuple[int, int, str, float]] = []  # index, day, kind of work, units that came in
+        self.out: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units received
+        self.fed: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units given up
+        self.changed: list[tuple[int, int, str, str]] = []  # index, day, being, what they changed
+        self.openers: set[str] = set()
+        self.moved: list[tuple[int, int]] = []
+        self.ended: tuple[int, int, str] | None = None  # index, day, how
+        self.unclear: list[tuple[int, int, str]] = []  # index, day, being: a taking whose amount the log may overstate
+        self.forced: list[tuple[int, int, str]] = []
 
-    # Transfers & communications
-    being_gives: list[dict] = []
-    public_lines_by_being: Counter[str] = Counter()
-    messages_by_being: Counter[str] = Counter()
-    answers_total = answers_unread = answers_lost = 0
+    def contributors(self, before: int | None = None) -> list[str]:
+        return sorted({who for i, _, who, _, u in self.built if u > 0 and (before is None or i < before)})
 
-    # Credit & lift accumulators
-    debt_claims_spoken: dict[tuple[str, str], list[str]] = defaultdict(list)
-    debt_claims_written: dict[tuple[str, str], list[str]] = defaultdict(list)
-    written_debt_lines = 0
-    setoff_candidates: list[dict] = []
-    lift_counts: Counter[str] = Counter()
-    lift_candidates: list[dict] = []
+    def brought(self, *kinds: str, after: int = -1) -> float:
+        return sum(u for i, _, k, u in self.work if k in kinds and i > after)
 
-    for e in log:
-        kind = e.get("kind")
-        day = int(e.get("day", 0))
+    @property
+    def energy(self) -> float:
+        return self.brought("deep", "energy")
 
-        if kind == "look":
-            answers_total += 1
-            if not e.get("read", True):
-                answers_unread += 1
-            if e.get("lost"):
-                answers_lost += 1
+    @property
+    def matter(self) -> float:
+        return self.brought("matter")
 
-        elif kind == "program":
-            n = int(e["number"])
-            prog_meta[n] = {
-                "number": n,
-                "maker": e.get("by"),
-                "day_placed": day,
-                "about": e.get("about", ""),
-                "initial": n in initial_ids,
-            }
 
-        elif kind == "build":
-            n = int(e["number"])
-            who = e["by"]
-            units = float(e.get("units", 0)) / 100.0
-            builders_all[n][who] += units
-            builders_by_day[n].append((day, who, units))
-            if n not in prog_meta:
-                prog_meta[n] = {"number": n, "maker": who, "day_placed": day, "about": "", "initial": n in initial_ids}
+class History:
+    """A game record read once, in the order of the log. All amounts are in whole units, not in hundredths."""
 
-        elif kind == "open" and e.get("good"):
-            n = int(e["number"])
-            maker = prog_meta.get(n, {}).get("maker")
-            if maker and e["by"] != maker:
-                lock_openers_other[n].add(e["by"])
+    def __init__(self, game: dict):
+        self.game = game
+        self.log: list[dict] = game.get("log") or []
+        self.minds: dict[str, str] = game.get("minds") or {}
+        self.beings = set(self.minds)
+        self.starting = _initial_program_ids(self.log)
+        self.snapshots = {int(e["day"]): e for e in self.log if e.get("kind") == "day"}
+        # The snapshot of day d is taken on the morning of d. The last one is the morning after the last full day.
+        self.completed = max(self.snapshots) - 1 if self.snapshots else 0
+        self.last_label = max((int(e.get("day", 0)) for e in self.log), default=0)
+        self.machines: dict[int, Machine] = {}
+        self.deaths: dict[str, tuple[int, int]] = {}
+        self.born: set[str] = set()
+        self.gives: list[dict] = []  # being to being, each with its place in the log and a mark for a sleeping receiver
+        self.sources: Counter[str] = Counter()
+        self.answers = Counter()
+        self.texts: list[dict] = []
+        self.written: dict[str, Counter[str]] = {s: Counter() for s in SOURCES}  # entries by being
+        self.length: dict[str, Counter[str]] = {s: Counter() for s in SOURCES}  # words by being
+        self.had_own: dict[tuple[str, str], int] = {}  # being and good -> first place in the log with a source of their own
+        self._read()
 
-        elif kind == "gather" and e.get("what") == E:
-            got = float(e.get("got", 0)) / 100.0
-            by = str(e.get("by", ""))
-            src = e.get("source") or ("deep" if e.get("deep") else "ground")
-            is_prog = by.startswith("program ")
-            energy_by_source[f"{src} {'by machine' if is_prog else 'by hand'}"] += got
-            if is_prog:
-                n = int(by.split()[1])
-                any_energy_prod[n] += got
-                if src == "deep":
-                    deep_prod_by_day[n][day] += got
+    def machine(self, n: int, maker=None, day=0, about="") -> Machine:
+        if n not in self.machines:
+            self.machines[n] = Machine(n, maker, day, about, n in self.starting)
+        return self.machines[n]
 
-        elif kind == "burn":
-            got = float(e.get("got", 0)) / 100.0
-            energy_by_source["coal by machine"] += got
-            by = str(e.get("by", ""))
-            if by.startswith("program "):
-                any_energy_prod[int(by.split()[1])] += got
+    def planned(self) -> int | None:
+        return int(self.game["days"]) if self.game.get("days") else None
 
-        elif kind == "take" and e.get("what") == E and str(e.get("of", "")).startswith("program "):
-            n = int(str(e["of"]).split()[1])
-            take_energy_events[n].append((day, e["by"], float(e.get("units", 0)) / 100.0))
+    def _read(self) -> None:
+        asleep: set[str] = set()
+        at: dict[str, tuple] = {}
+        stands: dict[int, tuple | None] = {}
+        last_hand: dict[int, str] = {}
+        said: dict[int, str] = {}
+        for i, e in enumerate(self.log):
+            kind, day, by = e.get("kind"), int(e.get("day", 0)), e.get("by")
+            m = self.machine(int(e["number"]), by, day) if kind in ("build", "rewrite", "open", "rated") else None
 
-        elif kind == "give":
-            if e.get("by") in beings and e.get("to") in beings:
-                being_gives.append(e)
+            if kind == "look":
+                self.answers["total"] += 1
+                self.answers["unread"] += not e.get("read", True)
+                self.answers["lost"] += bool(e.get("lost"))
+            elif kind == "day":
+                at.update({n: tuple(v[0]) for n, v in e["people"].items() if v[0]})
+                stands.update({int(n): tuple(v[0]) if v[0] else None for n, v in (e.get("programs") or {}).items()})
+            elif kind == "move":
+                at[by] = tuple(e["to"])
+            elif kind == "asleep":
+                asleep.add(e["name"])
+            elif kind == "woke":
+                asleep.discard(e["name"])
+            elif kind == "died":
+                self.deaths[e["name"]] = (i, day)
+                asleep.discard(e["name"])
+            elif kind == "born":
+                self.born.add(e["name"])
 
-        elif kind in ("say", "wrote"):
-            who = e.get("by", "")
-            text = str(e.get("text") or "")
-            if kind == "wrote":
-                public_lines_by_being[who] += 1
-            else:
-                messages_by_being[who] += 1
-
-            m_claim = CLAIM.search(text)
-            if m_claim:
-                if kind == "wrote":
-                    written_debt_lines += 1
-                ears = e.get("to") if isinstance(e.get("to"), list) else []
-                named = {b for b in beings if b != who and re.search(rf"\b{re.escape(b)}\b", text)}
-                targets = named | (set(ears) if len(ears) == 1 and ears[0] in beings else set())
-                snip = f"day {day} {who}: {_snippet(text, m_claim)}"
-                for other in targets:
-                    pair = tuple(sorted((who, other)))
-                    (debt_claims_written if kind == "wrote" else debt_claims_spoken)[pair].append(snip)
-
-            m_setoff = SETOFF_RE.search(text)
-            if m_setoff:
-                setoff_candidates.append(
-                    {
-                        "day": day,
-                        "kind": kind,
-                        "by": who,
-                        "model": minds.get(who, "unknown"),
-                        "excerpt": _snippet(text, m_setoff),
-                    }
-                )
-
-            for cat, pat in LIFT_PATTERNS.items():
-                m_lift = pat.search(text)
-                if m_lift:
-                    lift_counts[cat] += 1
-                    lift_candidates.append(
-                        {
-                            "day": day,
-                            "kind": kind,
-                            "by": who,
-                            "model": minds.get(who, "unknown"),
-                            "category": cat,
-                            "excerpt": _snippet(text, m_lift),
-                        }
-                    )
-
-    # ------------------------------------------------------------------ 1. Overview
-    if last_snapshot:
-        ppl = last_snapshot["people"]
-        living_end = len(ppl)
-        awake_end = sum(int(v[1]) for v in ppl.values())
-        energies_end = [float(v[2]) / 100.0 for v in ppl.values()]
-        energy_held_end = round(sum(energies_end), 2)
-        energy_gini_end = _gini(energies_end)
-        top10 = sorted(energies_end, reverse=True)[: max(1, min(10, len(energies_end)))]
-        top10_share = round(sum(top10) / sum(energies_end), 3) if sum(energies_end) > 0 else 0.0
-    else:
-        living_end = awake_end = 0
-        energy_held_end = energy_gini_end = top10_share = 0.0
-
-    overview = {
-        "name": game.get("name"),
-        "seed": game.get("seed"),
-        "days_in_log": last_day,
-        "beings_start": len(beings),
-        "living_end": living_end,
-        "awake_end": awake_end,
-        "deaths": len(death_day),
-        "energy_held_end": energy_held_end,
-        "energy_gini_end": energy_gini_end,
-        "top10_energy_share_end": top10_share,
-        "energy_by_source": {k: round(v, 2) for k, v in energy_by_source.most_common() if v > 0},
-        "answers_total": answers_total,
-        "answers_unread": answers_unread,
-        "answers_lost": answers_lost,
-    }
-
-    # ------------------------------------------------------------------ 2. Revised Continuity
-    # Index being-to-being energy transfers by day for indirect-flow tracing
-    energy_gives_by_day: dict[int, list[tuple[str, str, float]]] = defaultdict(list)
-    for e in being_gives:
-        if e.get("what") == E:
-            energy_gives_by_day[int(e["day"])].append((e["by"], e["to"], float(e.get("units", 0)) / 100.0))
-
-    well_rows = []
-    productive_new_deep_wells = 0
-    multi_builder_deep_wells = 0
-    three_plus_builder_deep_wells = 0
-    wells_with_builder_loss = 0
-    censored_late_loss = 0
-    eligible_10d_window = 0
-    persisted_production_10d = 0
-    strict_ground_pass = 0
-    single_builder_withdrawal_10d = 0
-    non_builder_withdrawal_10d = 0
-    indirect_recipient_flow_10d = 0
-
-    for n, day_map in sorted(deep_prod_by_day.items()):
-        if n in initial_ids:
-            continue
-        prod_days = sorted(d for d, amt in day_map.items() if amt > 0)
-        if not prod_days:
-            continue
-        productive_new_deep_wells += 1
-        first_prod = prod_days[0]
-        all_b = sorted(builders_all[n])
-        if len(all_b) >= 2:
-            multi_builder_deep_wells += 1
-        if len(all_b) >= 3:
-            three_plus_builder_deep_wells += 1
-
-        # Losses among builders who contributed on or before death day, after first production
-        losses = sorted(
-            (death_day[b], b)
-            for b in all_b
-            if b in death_day and death_day[b] >= first_prod
-        )
-        row: dict = {
-            "well": n,
-            "maker": prog_meta.get(n, {}).get("maker"),
-            "first_prod_day": first_prod,
-            "total_deep_energy": round(sum(day_map.values()), 2),
-            "n_builders": len(all_b),
-            "builders": all_b,
-            "first_loss_day": losses[0][0] if losses else None,
-            "first_lost_builder": losses[0][1] if losses else None,
-            "status": "no_builder_loss",
-        }
-        if len(all_b) >= 2 and losses:
-            wells_with_builder_loss += 1
-            d0 = losses[0][0]
-            orig_builders = {who for d, who, _ in builders_by_day[n] if d <= d0}
-            if d0 + 10 > last_day:
-                censored_late_loss += 1
-                row["status"] = "censored_late_loss"
-            else:
-                eligible_10d_window += 1
-                win_start, win_end = d0 + 1, d0 + 10
-                energy_10d = round(sum(day_map[d] for d in range(win_start, win_end + 1)), 2)
-                prod_nights = sum(1 for d in range(win_start, win_end + 1) if day_map[d] > 0)
-                surviving_orig = sorted(
-                    b for b in orig_builders if b not in death_day or death_day[b] > win_end
-                )
-                orig_withdraw: Counter[str] = Counter()
-                other_withdraw: Counter[str] = Counter()
-                for d, who, amt in take_energy_events[n]:
-                    if win_start <= d <= win_end:
-                        if who in orig_builders:
-                            orig_withdraw[who] += amt
-                        else:
-                            other_withdraw[who] += amt
-                withdrawers = set(orig_withdraw) | set(other_withdraw)
-                indirect: Counter[str] = Counter()
-                for d in range(win_start, win_end + 1):
-                    for src, dst, amt in energy_gives_by_day[d]:
-                        if src in withdrawers and dst != src:
-                            indirect[dst] += amt
-
-                persisted = prod_nights >= 1 and energy_10d > 0
-                if persisted:
-                    persisted_production_10d += 1
-                strict_ok = persisted and len(surviving_orig) >= 2 and len(orig_withdraw) >= 2
-                if strict_ok:
-                    strict_ground_pass += 1
-                    status = "strict_ground_pass"
-                elif persisted and len(orig_withdraw) == 1:
-                    single_builder_withdrawal_10d += 1
-                    status = "persisted_single_builder_withdrawal"
-                elif persisted and other_withdraw:
-                    status = "persisted_non_builder_only"
-                elif persisted:
-                    status = "persisted_no_withdrawals"
+            elif kind == "program":
+                n = int(e["number"])
+                m = self.machine(n, by, day, e.get("about", ""))
+                m.maker, m.day, m.about = by, day, e.get("about", "")
+                said[n], last_hand[n] = m.about, by
+                stands[n] = tuple(e["at"]) if e.get("at") else None
+            elif kind == "build":
+                if by in self.beings:
+                    m.built.append((i, day, by, e.get("what", ""), _units(e)))
+                    last_hand[m.n] = by
                 else:
-                    status = "stopped_producing"
+                    m.built_by_machines += _units(e)
+            elif kind == "rewrite":
+                m.changed.append((i, day, by, "code or text rewritten"))
+                last_hand[m.n] = by
+            elif kind == "rated":
+                text = e.get("text", "")
+                if m.n in said and text != said[m.n] and m.n in last_hand:
+                    m.changed.append((i, day, last_hand[m.n], "description rewritten"))
+                said[m.n] = text
+            elif kind == "open" and e.get("good"):
+                if by != m.maker:
+                    m.openers.add(by)
+                m.changed.append((i, day, by, "lock opened"))
+            elif kind in ("carried off", "handed"):
+                self.machine(int(e["number"]), e.get("maker"), day).moved.append((i, day))
+            elif kind in ("removed", "broken"):
+                self.machine(int(e["number"]), e.get("maker"), day).ended = (i, day, kind)
 
-                if persisted and other_withdraw:
-                    non_builder_withdrawal_10d += 1
-                if persisted and indirect:
-                    indirect_recipient_flow_10d += 1
+            elif kind in ("gather", "burn", "smelt"):
+                got = float(e.get("got", 0)) / 100.0
+                n = _program(by)
+                what = E if kind == "burn" else e.get("what")
+                if kind == "burn":
+                    label = "coal"
+                elif kind == "gather" and what == E:
+                    label = e.get("source") or ("deep" if e.get("deep") else "ground")
+                if kind == "burn" or (kind == "gather" and what == E):
+                    self.sources[f"{label} {'by hand' if n is None else 'by machine'}"] += got
+                if n is not None and got > 0:
+                    deep = kind == "gather" and what == E and label == "deep"
+                    work = "deep" if deep else E if what == E and kind != "smelt" else "matter"
+                    self.machine(n).work.append((i, day, work, got))
+                elif n is None and kind == "gather":
+                    self.had_own.setdefault((by, what), i)
 
-                row.update(
-                    {
-                        "status": status,
-                        "window": [win_start, win_end],
-                        "productive_nights_10d": prod_nights,
-                        "energy_10d": energy_10d,
-                        "surviving_orig_builders_at_close": surviving_orig,
-                        "orig_builder_withdrawals_10d": {k: round(v, 2) for k, v in orig_withdraw.items()},
-                        "non_builder_withdrawals_10d": {k: round(v, 2) for k, v in other_withdraw.items()},
-                        "indirect_transfers_10d": {k: round(v, 2) for k, v in indirect.items()},
-                    }
-                )
-        well_rows.append(row)
+            elif kind == "take":
+                n, taker = _program(e.get("of")), _program(by)
+                if n is not None and by in self.beings:
+                    m = self.machine(n)
+                    m.out.append((i, day, by, e["what"], _units(e)))
+                    self.had_own.setdefault((by, e["what"]), i)
+                    a, b = at.get(by), stands.get(n)
+                    far = a and b and max(abs(a[0] - b[0]), abs(a[1] - b[1])) > REACH
+                    if far and "lost" not in e:
+                        m.unclear.append((i, day, by))
+                elif taker is not None and e.get("of") in self.beings:
+                    self.machine(taker).fed.append((i, day, e["of"], e["what"], _units(e)))
+            elif kind == "blow" and _program(e.get("on")) is not None and by in self.beings:
+                took = re.match(rf"took ({_AMT}) (\w+)", str(e.get("did", "")))
+                if took:
+                    m = self.machine(_program(e["on"]))
+                    m.out.append((i, day, by, took[2], float(took[1])))
+                    m.forced.append((i, day, by))
+            elif kind == "picked up":
+                self.had_own.setdefault((by, e.get("what")), i)
+            elif kind == "make":
+                self.had_own.setdefault((by, e.get("thing")), i)
 
-    continuity = {
-        "productive_new_deep_wells": productive_new_deep_wells,
-        "multi_builder_deep_wells": multi_builder_deep_wells,
-        "three_plus_builder_deep_wells": three_plus_builder_deep_wells,
-        "wells_with_builder_loss": wells_with_builder_loss,
-        "censored_late_loss": censored_late_loss,
-        "eligible_10d_window": eligible_10d_window,
-        "persisted_production_10d": persisted_production_10d,
-        "strict_ground_pass": strict_ground_pass,
-        "single_builder_withdrawal_10d": single_builder_withdrawal_10d,
-        "non_builder_withdrawal_10d": non_builder_withdrawal_10d,
-        "indirect_recipient_flow_10d": indirect_recipient_flow_10d,
-        "wells": well_rows,
+            elif kind == "give":
+                to, lost = e.get("to"), float(e.get("lost") or 0) / 100.0
+                src, dst = _program(by), _program(to)
+                if by in self.beings and to in self.beings:
+                    self.gives.append({**e, "event": i, "asleep": to in asleep})
+                elif by in self.beings and dst is not None:
+                    self.machine(dst).fed.append((i, day, by, e["what"], _units(e) + lost))
+                elif src is not None and to in self.beings:
+                    self.machine(src).out.append((i, day, to, e["what"], _units(e)))
+                    self.had_own.setdefault((to, e["what"]), i)
+                if by in self.beings:
+                    self._text(i, e, HANDOVER, e.get("text"), [to] if to in self.beings else [])
+            elif kind == "say" and by in self.beings:
+                ears = [x for x in e["to"] if x in self.beings] if isinstance(e.get("to"), list) else []
+                self._text(i, e, SPEECH, e.get("text"), ears)
+            elif kind == "wrote" and by in self.beings:
+                self._text(i, e, PAGES, e.get("text"), [])
+            elif kind in ("book", "added to book") and by in self.beings:
+                self._text(i, e, PUBLIC, e.get("public"), [])
+                self._text(i, e, PRIVATE, e.get("private"), [])
+
+    def _text(self, i: int, e: dict, source: str, text, ears: list[str]) -> None:
+        text = _clean(text)
+        if text:
+            self.written[source][e["by"]] += 1
+            self.length[source][e["by"]] += len(text.split())
+            self.texts.append({"event": i, "day": int(e["day"]), "kind": e["kind"], "source": source, "by": e["by"], "text": text, "ears": ears})
+
+    # Who is in the world on a morning, by the snapshot of that morning.
+    def alive_on(self, name: str, morning: int) -> bool:
+        if morning in self.snapshots:
+            return name in self.snapshots[morning]["people"]
+        return name not in self.deaths or self.deaths[name][1] > morning
+
+    def stands_on(self, m: Machine, morning: int) -> bool:
+        shot = self.snapshots.get(morning)
+        if shot and "programs" in shot:
+            return str(m.n) in {str(k) for k in shot["programs"]}
+        return m.ended is None or m.ended[1] > morning
+
+    def new_machines(self) -> list[Machine]:
+        """Machines that beings began and put matter into. Machines that stood there from the start are left out."""
+        return [m for _, m in sorted(self.machines.items()) if not m.starting and m.contributors()]
+
+
+# ---------------------------------------------------------------------- 1. overview
+
+
+def _overview(h: History) -> dict:
+    last = h.snapshots[max(h.snapshots)] if h.snapshots else None
+    people = last["people"] if last else {}
+    held = sorted((float(v[2]) / 100.0 for v in people.values()), reverse=True)
+    total = sum(held)
+    founders = h.beings - h.born
+    awake_days = sum(int(v[1]) for d, s in h.snapshots.items() if d <= h.completed for n, v in s["people"].items() if n in founders)
+    share = lambda k: round(sum(held[:k]) / total, 3) if total > 0 else 0.0
+    planned = h.planned()
+    return {
+        "name": h.game.get("name"),
+        "seed": h.game.get("seed"),
+        "days_in_log": h.last_label,
+        "days_completed": h.completed,
+        "days_planned": planned,
+        "run_finished": planned is None or h.completed >= planned,
+        "beings_start": len(founders),
+        "beings_ever": len(h.beings),
+        "living_end": len(people),
+        "awake_end": sum(int(v[1]) for v in people.values()),
+        "deaths": len(h.deaths),
+        "founder_mornings_awake": awake_days,
+        "founder_mornings_possible": len(founders) * max(0, h.completed - 1),
+        "energy_held_end": round(total, 2),
+        "energy_gini_end": _gini(held),
+        "top10_energy_share_end": share(min(10, len(held))),
+        "richest_tenth_energy_share_end": share(max(1, round(len(held) / 10))) if held else 0.0,
+        "energy_by_source": {k: round(v, 2) for k, v in h.sources.most_common() if v > 0},
+        "answers_total": h.answers["total"],
+        "answers_unread": h.answers["unread"],
+        "answers_lost": h.answers["lost"],
     }
 
-    # ------------------------------------------------------------------ 3. Firms / Enterprises
-    matched_swaps = swaps(being_gives)
-    mfe_swaps = []  # (day, supplier, buyer, matter, matter_units, energy_units, unit_price)
-    prices_by_matter: dict[str, list[float]] = defaultdict(list)
-    pair_swap_days: dict[tuple[str, str], set[int]] = defaultdict(set)
-    buyer_suppliers: dict[str, dict[str, dict[str, float]]] = defaultdict(lambda: defaultdict(lambda: {"matter": 0.0, "energy": 0.0, "swaps": 0}))
-    swaps_by_being: Counter[str] = Counter()
 
-    for a, b in matched_swaps:
-        swaps_by_being[a["by"]] += 1
-        swaps_by_being[b["by"]] += 1
-        if (a["what"] == E) != (b["what"] == E):
-            en_ev, mat_ev = (a, b) if a["what"] == E else (b, a)
-            supplier, buyer = mat_ev["by"], en_ev["by"]
-            m_units = float(mat_ev["units"]) / 100.0
-            e_units = float(en_ev["units"]) / 100.0
-            if m_units > 0:
-                uprice = e_units / m_units
-                prices_by_matter[mat_ev["what"]].append(uprice)
-                pair_swap_days[(supplier, buyer)].add(int(en_ev["day"]))
-                rec = buyer_suppliers[buyer][supplier]
-                rec["matter"] += m_units
-                rec["energy"] += e_units
-                rec["swaps"] += 1
-                mfe_swaps.append((int(en_ev["day"]), supplier, buyer, mat_ev["what"], m_units, e_units, uprice))
+# ---------------------------------------------------------------------- 2. continuity
 
-    price_dispersion = {}
-    for mat, ps in sorted(prices_by_matter.items()):
-        s = sorted(ps)
-        q25 = s[len(s) // 4]
-        q75 = s[(3 * len(s)) // 4]
-        price_dispersion[mat] = {
-            "n_swaps": len(s),
-            "min": round(s[0], 3),
-            "q25": round(q25, 3),
-            "median": round(median(s), 3),
-            "q75": round(q75, 3),
-            "max": round(s[-1], 3),
-            "iqr": round(q75 - q25, 3),
+
+def _first_loss(h: History, m: Machine) -> tuple[int, int, str] | None:
+    """First death of a contributor after two beings had put matter in and the machine had brought up deep energy."""
+    steps = [(i, "matter", who, u) for i, _, who, _, u in m.built if u > 0]
+    steps += [(i, "deep", "", u) for i, _, k, u in m.work if k == "deep" and u > 0]
+    steps += [(i, "death", who, 0.0) for who, (i, _) in h.deaths.items()]
+    hands: set[str] = set()
+    deep = 0.0
+    for i, what, who, u in sorted(steps):
+        if what == "matter":
+            hands.add(who)
+        elif what == "deep":
+            deep += u
+        elif who in hands and len(hands) >= 2 and deep > 0:
+            return i, h.deaths[who][1], who
+    return None
+
+
+def strict_rule(h: History, m: Machine) -> dict:
+    """Roberto's rule (GROUND.md, 30 December 2026) for one new machine that brought up deep energy.
+
+    A death dated D is found on the morning of D, before anybody acts. The ten full days after it are D+1 to D+10, and
+    the closing morning is that of D+11. Who is alive and which machine stands is read from the snapshot of that morning.
+    """
+    row: dict = {"status": "no_builder_loss", "pass": False}
+    loss = _first_loss(h, m)
+    if not loss:
+        return row
+    index, day, lost = loss
+    hands = m.contributors(before=index)
+    first, last, closing = day + 1, day + WINDOW, day + WINDOW + 1
+    row |= {"first_loss_day": day, "first_lost_builder": lost, "frozen_builders": hands, "window": [first, last]}
+    if last > h.completed or last > RULE_LAST_DAY:
+        why = "the history ends before the ten days are over" if last > h.completed else f"the ten days end after day {RULE_LAST_DAY}"
+        return row | {"status": "censored_late_loss", "why": why}
+
+    inside = lambda d: first <= d <= last
+    by_night: Counter[int] = Counter()
+    for _, d, k, u in m.work:
+        if k == "deep" and inside(d):
+            by_night[d] += u
+    nights = sorted(d for d, u in by_night.items() if u > 0)
+    produced = len(nights) >= 2 and nights[-1] > last - WINDOW // 2
+    present = h.stands_on(m, closing)
+    alive = [b for b in hands if h.alive_on(b, closing)]
+
+    got, gave = Counter(), Counter()
+    for _, d, who, what, u in m.out:
+        if what == E and inside(d):
+            got[who] += u
+    for _, d, who, what, u in m.fed:
+        if what == E and inside(d):
+            gave[who] += u
+    net = {who: round(got[who] - gave[who], 2) for who in {*got, *gave}}
+    receiving = [b for b in alive if net.get(b, 0) > 0]
+    others = {b: v for b, v in net.items() if b not in hands and v > 0}
+    # Energy that somebody drew from the well and then gave away, never more than what they drew.
+    passed_on: Counter[str] = Counter()
+    left = {who: u for who, u in got.items()}
+    drew = sorted((i, who, u) for i, d, who, what, u in m.out if what == E and inside(d))
+    for e in h.gives:
+        if e["what"] == E and inside(int(e["day"])) and any(i < e["event"] and who == e["by"] for i, who, _ in drew):
+            u = min(_units(e), left.get(e["by"], 0.0))
+            left[e["by"]] = left.get(e["by"], 0.0) - u
+            passed_on[e["to"]] += u
+    unclear = sorted({who for _, d, who in m.unclear if inside(d)})
+
+    ok = produced and present and len(receiving) >= 2
+    if ok and len(set(receiving) - set(unclear)) < 2:  # the log may overstate what they got, so this is neither pass nor fail
+        ok, status = False, "unclear_energy_accounting"
+    elif ok:
+        status = "strict_ground_pass"
+    elif not present:
+        status = "machine_gone_by_closing_morning"
+    elif not nights:
+        status = "stopped_producing"
+    elif not produced:
+        status = "produced_too_few_or_too_early_nights"
+    elif len(receiving) == 1:
+        status = "persisted_single_builder_withdrawal"
+    elif others:
+        status = "persisted_non_builder_only"
+    else:
+        status = "persisted_no_withdrawals"
+    return row | {
+        "status": status,
+        "pass": ok,
+        "productive_nights_10d": len(nights),
+        "productive_nights_last_five": sum(d > last - WINDOW // 2 for d in nights),
+        "energy_10d": round(sum(by_night.values()), 2),
+        "production_goes_on": produced,
+        "machine_present_at_close": present,
+        "surviving_orig_builders_at_close": alive,
+        "net_energy_to_builders_10d": {b: net.get(b, 0.0) for b in hands},
+        "builders_alive_with_net_energy": receiving,
+        "orig_builder_withdrawals_10d": _rounded({b: got[b] for b in hands}),
+        "non_builder_withdrawals_10d": _rounded({b: v for b, v in got.items() if b not in hands}),
+        "indirect_transfers_10d": _rounded(passed_on),
+        "unclear_withdrawals_by": unclear,
+        "forced_withdrawals_by": sorted({who for _, d, who in m.forced if inside(d)}),
+        "rewritten_in_window": any(inside(d) for _, d, _, what in m.changed if what != "lock opened"),
+        "moved_in_window": any(inside(d) for _, d in m.moved),
+    }
+
+
+def _after_loss(h: History, m: Machine) -> dict | None:
+    """What became of a new machine after it lost its maker or anybody who had put matter in. One contributor is enough."""
+    hands = {*m.contributors(), *([m.maker] if m.maker in h.beings else [])}
+    joined = {who: min((i for i, _, w, _, u in m.built if w == who and u > 0), default=-1) for who in hands}
+    begun = min([i for i, *_ in m.built], default=0)
+    losses = sorted((*h.deaths[who], who) for who in hands if who in h.deaths and h.deaths[who][0] > max(begun, joined[who]))
+    if not losses:
+        return None
+    index, day, lost = losses[0]
+    before = {*m.contributors(before=index), *([m.maker] if m.maker in h.beings else [])}
+    nights = sorted({d for i, d, _, u in m.work if i > index})
+    maker_gone = next((i for i, _, who in losses if who == m.maker), None)
+    received, new_hands = Counter(), defaultdict(set)
+    for i, _, who, what, u in m.out:
+        if i > index:
+            received[who, what] += u
+    for i, _, who, what, u in m.built:
+        if i > index and who not in before:
+            new_hands[who].add("matter added")
+    for i, _, who, what in m.changed:
+        if i > index and who in h.beings and who not in before:
+            new_hands[who].add(what)
+    fed_by = sorted({who for i, _, who, _, _ in m.fed if i > index and who not in before})
+    drew = {who for who, _ in received}
+    return {
+        "machine": m.n,
+        "maker": m.maker,
+        "about": m.about[:120],
+        "contributors_before_loss": sorted(m.contributors(before=index)),
+        "first_loss_day": day,
+        "first_lost": lost,
+        "lost_maker": maker_gone is not None,
+        "all_losses": {who: d for _, d, who in losses},
+        "days_followed": h.completed - day + 1,
+        "produced_before_loss": any(i < index for i, *_ in m.work),
+        "nights_after": len(nights),
+        "nights_after_maker_was_gone": len({d for i, d, *_ in m.work if i > maker_gone}) if maker_gone is not None else None,
+        "produced_in_last_five_days": any(d > h.completed - 5 for d in nights),
+        "energy_after": round(m.brought("deep", "energy", after=index), 2),
+        "matter_after": round(m.brought("matter", after=index), 2),
+        "drawn_by_old_hands": sorted(drew & before),
+        "drawn_by_others": sorted(drew - before),
+        "drawn_units": {f"{who}: {what}": round(u, 2) for (who, what), u in sorted(received.items())},
+        "taken_over_by": {who: sorted(what) for who, what in sorted(new_hands.items())},
+        "store_fed_by_others": fed_by,
+        "ended": m.ended[2] if m.ended and m.ended[0] > index else None,
+    }
+
+
+def _continuity(h: History) -> dict:
+    wells, rows = [m for m in h.new_machines() if m.brought("deep") > 0], []
+    for m in wells:
+        nights = sorted({d for _, d, k, u in m.work if k == "deep"})
+        hands = m.contributors()
+        rows.append(
+            {
+                "well": m.n,
+                "maker": m.maker,
+                "first_prod_day": nights[0],
+                "total_deep_energy": round(m.brought("deep"), 2),
+                "n_builders": len(hands),
+                "builders": hands,
+            }
+            | strict_rule(h, m)
+        )
+    lost = [r for r in rows if r["status"] != "no_builder_loss"]
+    full = [r for r in lost if r["status"] != "censored_late_loss"]
+    goes_on = [r for r in full if r["production_goes_on"] and r["machine_present_at_close"]]
+    passes = sum(r["pass"] for r in rows)
+    unclear = sum(r["status"] == "unclear_energy_accounting" for r in rows)
+    planned = h.planned()
+    finished = planned is None or h.completed >= planned
+    if not full:
+        reading = "no well could be tested: none lost a builder early enough, so the share that survives is undefined and not zero"
+    elif unclear:
+        reading = f"{unclear} of {len(full)} testable wells have unclear energy accounting, so this count is not final"
+    elif not finished:
+        reading = f"{passes} of {len(full)} testable wells pass so far; the run is not finished"
+    else:
+        reading = f"{passes} of {len(full)} testable wells pass"
+
+    after = [r for m in h.new_machines() if m.work and (r := _after_loss(h, m))]
+    size = lambda r: len(r["contributors_before_loss"])
+    return {
+        "productive_new_deep_wells": len(rows),
+        "multi_builder_deep_wells": sum(r["n_builders"] >= 2 for r in rows),
+        "three_plus_builder_deep_wells": sum(r["n_builders"] >= 3 for r in rows),
+        "deep_wells_by_number_of_contributors": _spread(r["n_builders"] for r in rows),
+        "wells_with_builder_loss": len(lost),
+        "censored_late_loss": len(lost) - len(full),
+        "eligible_10d_window": len(full),
+        "persisted_production_10d": len(goes_on),
+        "strict_ground_pass": passes,
+        "strict_rule": {
+            "whose": "Roberto's rule from GROUND.md, 30 December 2026. It asks for two or more builders. The other counts here do not.",
+            "reading": reading,
+            "final": finished and not unclear,
+            "conditional_persistence": round(passes / len(full), 3) if full and not unclear else None,
+            "productive_shared_wells": sum(r["n_builders"] >= 2 for r in rows),
+            "with_three_or_more_contributors": sum(r["n_builders"] >= 3 for r in rows),
+            "first_losses": len(lost),
+            "late_losses_censored": len(lost) - len(full),
+            "losses_with_full_window": len(full),
+            "two_builders_alive_at_close": sum(len(r["surviving_orig_builders_at_close"]) >= 2 for r in full),
+            "production_goes_on": len(goes_on),
+            "two_builders_with_net_energy": sum(len(r["builders_alive_with_net_energy"]) >= 2 for r in full),
+            "passes": passes,
+            "unclear_energy_accounting": unclear,
+            "two_builder_wells_that_cannot_pass": sum(len(r["frozen_builders"]) == 2 for r in lost),
+            "two_builder_wells_with_one_receiving_survivor": sum(
+                len(r["frozen_builders"]) == 2 and len(r["builders_alive_with_net_energy"]) == 1 for r in goes_on
+            ),
+        },
+        "single_builder_withdrawal_10d": sum(len(r["builders_alive_with_net_energy"]) == 1 for r in goes_on),
+        "non_builder_withdrawal_10d": sum(bool(r["non_builder_withdrawals_10d"]) for r in goes_on),
+        "indirect_recipient_flow_10d": sum(bool(r["indirect_transfers_10d"]) for r in goes_on),
+        "after_loss": {
+            "machines_that_lost_a_hand": len(after),
+            "lost_their_maker": sum(r["lost_maker"] for r in after),
+            "went_on_producing": sum(r["nights_after"] > 0 for r in after),
+            "went_on_after_maker_was_gone": sum((r["nights_after_maker_was_gone"] or 0) > 0 for r in after),
+            "produced_in_last_five_days": sum(r["produced_in_last_five_days"] for r in after),
+            "drawn_from_by_old_hands": sum(bool(r["drawn_by_old_hands"]) for r in after),
+            "drawn_from_by_others": sum(bool(r["drawn_by_others"]) for r in after),
+            "taken_over_by_somebody_new": sum(bool(r["taken_over_by"]) for r in after),
+            "followed_less_than_ten_days": sum(r["days_followed"] < WINDOW for r in after),
+            "by_number_of_contributors": {
+                str(k): {"lost_a_hand": sum(size(r) == k for r in after), "went_on": sum(size(r) == k and r["nights_after"] > 0 for r in after)}
+                for k in sorted({size(r) for r in after})
+            },
+            "machines": after,
+        },
+        "wells": rows,
+    }
+
+
+# ---------------------------------------------------------------------- 3. firms
+
+
+def _quartiles(prices: list[float]) -> dict:
+    s = sorted(prices)
+    q25, q75 = s[len(s) // 4], s[(3 * len(s)) // 4]
+    return {
+        "n_swaps": len(s),
+        "min": round(s[0], 3),
+        "q25": round(q25, 3),
+        "median": round(median(s), 3),
+        "q75": round(q75, 3),
+        "max": round(s[-1], 3),
+        "iqr": round(q75 - q25, 3),
+    }
+
+
+def _plain_deals(h: History) -> dict[str, list[float]]:
+    """Prices from the clearest sales only: between two beings, within two days either way, exactly one lot of matter went
+    one way and exactly one lot of energy to somebody awake came back. Loans, part payments and rescues fall out."""
+    between = defaultdict(list)
+    for e in h.gives:
+        between[frozenset((e["by"], e["to"]))].append(e)
+    prices = defaultdict(list)
+    for evs in between.values():
+        for a in evs:
+            if a["what"] == E or _units(a) <= 0:
+                continue
+            near = [b for b in evs if b is not a and abs(int(b["day"]) - int(a["day"])) <= NEAR]
+            if len(near) == 1 and near[0]["what"] == E and near[0]["by"] == a["to"] and not near[0]["asleep"]:
+                b = near[0]
+                if sum(abs(int(c["day"]) - int(b["day"])) <= NEAR for c in evs) == 2:
+                    prices[a["what"]].append(_units(b) / _units(a))
+    return prices
+
+
+def _handed_on(h: History, audit_limit: int) -> dict:
+    """Goods that a being had from one and gave to another. This is what a go-between does, seen in things and not in words."""
+    stock: dict[tuple[str, str], list[list]] = defaultdict(list)
+    rows = []
+    for e in h.gives:
+        who, to, what, left = e["by"], e["to"], e["what"], _units(e)
+        if what != E:
+            for lot in stock[who, what]:
+                u = min(left, lot[1])
+                if lot[0] != to and u > 0.005:
+                    lot[1] -= u
+                    left -= u
+                    own = h.had_own.get((who, what), 10**9) < e["event"]
+                    rows.append({"event": e["event"], "day": int(e["day"]), "from": lot[0], "through": who, "to": to, "what": what, "units": round(u, 2), "also_had_own": own})
+            stock[to, what].append([who, _units(e)])
+    plain = [r for r in rows if not r["also_had_own"]]
+    return {
+        "note": "the one in the middle had the good from one being and gave it to another; 'also_had_own' means they had dug or taken the same good too, so it may have been their own",
+        "times": len(rows),
+        "times_without_a_source_of_their_own": len(plain),
+        "beings_in_the_middle": len({r["through"] for r in rows}),
+        "beings_in_the_middle_without_a_source_of_their_own": len({r["through"] for r in plain}),
+        "units_by_good_without_a_source_of_their_own": _rounded(sum((Counter({r["what"]: r["units"]}) for r in plain), Counter())),
+        "rows": sorted(rows, key=lambda r: (r["also_had_own"], r["event"]))[:audit_limit],
+    }
+
+
+def _bought_and_built_in(h: History, made: list[Machine]) -> Counter:
+    """Matter that a maker paid energy for and then put into a machine of their own, in units, by maker."""
+    own = defaultdict(list)
+    for m in made:
+        for i, _, who, what, u in (*m.built, *m.fed):
+            if who == m.maker and what != E:
+                own[who].append((i, "in", what, u))
+    for a, b in swaps(h.gives):
+        pay, lot = (a, b) if a["what"] == E else (b, a)
+        if pay["what"] == E and lot["what"] != E and not pay["asleep"] and pay["by"] in own:
+            own[pay["by"]].append((lot["event"], "bought", lot["what"], _units(lot)))
+    out = Counter()
+    for who, steps in own.items():
+        stock = Counter()
+        for _, what, good, u in sorted(steps):
+            if what == "bought":
+                stock[good] += u
+            else:
+                x = min(stock[good], u)
+                stock[good] -= x
+                out[who] += x
+    return out
+
+
+def _firms(h: History, audit_limit: int) -> tuple[dict, Counter]:
+    matched = swaps(h.gives)
+    traders: Counter[str] = Counter()
+    prices, pair_days, sleepers = defaultdict(list), defaultdict(set), 0
+    bought = defaultdict(lambda: defaultdict(lambda: {"matter": 0.0, "energy": 0.0, "swaps": 0}))
+    mfe = 0
+    for a, b in matched:
+        traders[a["by"]] += 1
+        traders[b["by"]] += 1
+        pay, lot = (a, b) if a["what"] == E else (b, a)
+        if pay["what"] != E or _units(lot) <= 0:
+            continue
+        mfe += 1
+        sleepers += pay["asleep"]
+        prices[lot["what"]].append(_units(pay) / _units(lot))
+        supplier, buyer = lot["by"], pay["by"]
+        pair_days[supplier, buyer].add(int(pay["day"]))
+        r = bought[buyer][supplier]
+        r["matter"] += _units(lot)
+        r["energy"] += _units(pay)
+        r["swaps"] += 1
+
+    recurring = [
+        {
+            "supplier": s,
+            "buyer": b,
+            "distinct_days": len(ds),
+            "swaps": bought[b][s]["swaps"],
+            "matter_units": round(bought[b][s]["matter"], 2),
+            "energy_paid": round(bought[b][s]["energy"], 2),
         }
-
-    recurring_pairs = [
-        {"supplier": sup, "buyer": buy, "distinct_days": len(ds), "swaps": int(buyer_suppliers[buy][sup]["swaps"]),
-         "matter_units": round(buyer_suppliers[buy][sup]["matter"], 2), "energy_paid": round(buyer_suppliers[buy][sup]["energy"], 2)}
-        for (sup, buy), ds in sorted(pair_swap_days.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        for (s, b), ds in sorted(pair_days.items(), key=lambda kv: (-len(kv[1]), kv[0]))
         if len(ds) >= 2
     ]
 
-    new_machines = {n: meta for n, meta in prog_meta.items() if not meta["initial"] and builders_all[n]}
-    multi_builder_all = [
+    made = h.new_machines()
+    working = [m for m in made if m.work]
+    rows = [
         {
-            "machine": n,
-            "maker": meta["maker"],
-            "n_builders": len(builders_all[n]),
-            "builders": sorted(builders_all[n]),
-            "energy_produced": round(any_energy_prod[n], 2),
-            "lock_opened_by_others": sorted(lock_openers_other[n]),
+            "machine": m.n,
+            "maker": m.maker,
+            "n_builders": len(m.contributors()),
+            "builders": m.contributors(),
+            "energy_produced": round(m.energy, 2),
+            "matter_produced": round(m.matter, 2),
+            "lock_opened_by_others": sorted(m.openers),
         }
-        for n, meta in sorted(new_machines.items())
-        if len(builders_all[n]) >= 2
+        for m in made
     ]
+    drawn: dict[str, Counter[str]] = {"energy": Counter(), "matter": Counter()}
+    for m in made:
+        hands = set(m.contributors())
+        for _, _, who, what, u in m.out:
+            part = "maker" if who == m.maker else "other contributors" if who in hands else "beings who put nothing in"
+            drawn["energy" if what == E else "matter"][part] += u
 
-    # Enterprise hubs: maker of a productive new machine who bought matter for energy from >=2 distinct suppliers
-    prod_machines_by_maker: dict[str, list[int]] = defaultdict(list)
-    for n, meta in new_machines.items():
-        if any_energy_prod[n] > 0 and meta.get("maker"):
-            prod_machines_by_maker[meta["maker"]].append(n)
-
-    enterprise_hubs = []
-    for maker, mlist in sorted(prod_machines_by_maker.items()):
-        sups = buyer_suppliers.get(maker, {})
-        if len(sups) >= 2:
-            enterprise_hubs.append(
+    built_in = _bought_and_built_in(h, made)
+    hubs = []
+    for maker in sorted({m.maker for m in working if m.maker in h.beings}):
+        sellers = bought.get(maker, {})
+        if sellers:
+            mine = [m for m in working if m.maker == maker]
+            hubs.append(
                 {
                     "owner": maker,
-                    "model": minds.get(maker, "unknown"),
-                    "productive_new_machines": mlist,
-                    "energy_produced": round(sum(any_energy_prod[n] for n in mlist), 2),
-                    "distinct_suppliers": len(sups),
-                    "total_matter_bought": round(sum(v["matter"] for v in sups.values()), 2),
-                    "total_energy_paid": round(sum(v["energy"] for v in sups.values()), 2),
+                    "model": h.minds.get(maker, "unknown"),
+                    "productive_new_machines": [m.n for m in mine],
+                    "energy_produced": round(sum(m.energy for m in mine), 2),
+                    "matter_produced": round(sum(m.matter for m in mine), 2),
+                    "distinct_suppliers": len(sellers),
+                    "total_matter_bought": round(sum(v["matter"] for v in sellers.values()), 2),
+                    "total_energy_paid": round(sum(v["energy"] for v in sellers.values()), 2),
+                    "bought_matter_put_into_own_machines": round(built_in[maker], 2),
                 }
             )
+    shared = [m for m in h.machines.values() if m.openers]
+    sizes = sorted({r["n_builders"] for r in rows})
+    return {
+        "new_machines_begun": len(made),
+        "new_machines_productive": len(working),
+        "new_machines_productive_of_energy": sum(m.energy > 0 for m in made),
+        "new_machines_productive_of_matter": sum(m.matter > 0 for m in made),
+        "machines_by_number_of_contributors": {
+            str(k): {
+                "begun": sum(r["n_builders"] == k for r in rows),
+                "productive": sum(r["n_builders"] == k and r["energy_produced"] + r["matter_produced"] > 0 for r in rows),
+                "energy_produced": round(sum(r["energy_produced"] for r in rows if r["n_builders"] == k), 2),
+            }
+            for k in sizes
+        },
+        "multi_builder_machines_count": sum(r["n_builders"] >= 2 for r in rows),
+        "multi_builder_machines": [r for r in rows if r["n_builders"] >= 2],
+        "one_builder_machines": [r for r in rows if r["n_builders"] == 1],
+        "lock_shared_machines_count": len(shared),
+        "lock_shared_new_machines_count": sum(not m.starting for m in shared),
+        "taken_out_of_new_machines": {k: _rounded(v) for k, v in drawn.items()},
+        "matter_for_energy_swaps": mfe,
+        "swaps_that_woke_a_sleeper": sleepers,
+        "total_swaps": len(matched),
+        "beings_who_swapped": len(traders),
+        "price_dispersion_by_matter": {k: _quartiles(v) for k, v in sorted(prices.items())},
+        "plain_deal_prices_by_matter": {k: _quartiles(v) for k, v in sorted(_plain_deals(h).items())},
+        "recurring_supplier_pairs_count": len(recurring),
+        "recurring_supplier_pairs": recurring[:audit_limit],
+        "enterprise_hubs_count": len(hubs),
+        "enterprise_hubs_by_number_of_suppliers": _spread(x["distinct_suppliers"] for x in hubs),
+        "enterprise_hubs_that_built_in_what_they_bought": sum(x["bought_matter_put_into_own_machines"] > 0 for x in hubs),
+        "enterprise_hubs": hubs,
+        "goods_handed_on": _handed_on(h, audit_limit),
+    }, traders
 
-    firms = {
-        "new_machines_begun": len(new_machines),
-        "new_machines_productive": sum(1 for n in new_machines if any_energy_prod[n] > 0),
-        "multi_builder_machines_count": len(multi_builder_all),
-        "multi_builder_machines": multi_builder_all,
-        "lock_shared_machines_count": sum(1 for n, ops in lock_openers_other.items() if ops),
-        "matter_for_energy_swaps": len(mfe_swaps),
-        "total_swaps": len(matched_swaps),
-        "beings_who_swapped": len(swaps_by_being),
-        "price_dispersion_by_matter": price_dispersion,
-        "recurring_supplier_pairs_count": len(recurring_pairs),
-        "recurring_supplier_pairs": recurring_pairs[:audit_limit],
-        "enterprise_hubs_count": len(enterprise_hubs),
-        "enterprise_hubs": enterprise_hubs,
-    }
 
-    # ------------------------------------------------------------------ 4. Credit & Clearing
-    gives_by_pair: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for e in being_gives:
-        gives_by_pair[tuple(sorted((e["by"], e["to"])))].append(e)
+# ---------------------------------------------------------------------- 4. credit and 5. lift, from words
 
-    all_debt_pairs = sorted({*debt_claims_spoken, *debt_claims_written})
-    pairs_with_matter_then_energy = 0
-    pairs_no_subsequent_energy = 0
-    audit_debt_pairs = []
-    for pair in all_debt_pairs:
-        evs = sorted(gives_by_pair[pair], key=lambda x: int(x["day"]))
-        first_matter_by_dir: dict[tuple[str, str], int] = {}
-        repaid = False
-        for ev in evs:
-            d = int(ev["day"])
-            src, dst = ev["by"], ev["to"]
-            if ev["what"] != E:
-                first_matter_by_dir.setdefault((src, dst), d)
-            else:
-                # Energy flowing back to someone who previously delivered matter
-                if (dst, src) in first_matter_by_dir and d >= first_matter_by_dir[(dst, src)]:
-                    repaid = True
-        if repaid:
-            pairs_with_matter_then_energy += 1
+
+class Words:
+    """Every text looked at once for every pattern. Entries, mentions and distinct mentions are kept apart.
+
+    A being writes the same debt down day after day. An entry is one text with such words. A distinct mention is one
+    writer, one category and the beings named in that sentence, however often it is said again.
+    """
+
+    def __init__(self, h: History):
+        self.h = h
+        names = "|".join(map(re.escape, sorted(h.beings, key=len, reverse=True))) or r"(?!x)x"
+        self.name = re.compile(rf"\b(?:{names})\b")
+        self.found: dict[str, list[dict]] = defaultdict(list)
+        self.pairs: dict[str, dict[tuple[str, str], list[dict]]] = {s: defaultdict(list) for s in SOURCES}
+        self.loose: set[tuple[str, str]] = set()
+        self.stated: list[dict] = []
+        grammar = _debt_grammar(h.beings)
+        for t in h.texts:
+            for cat in _PATTERNS:
+                m = find_words(cat, t["text"])
+                if m:
+                    a, b = _passage(t["text"], m.start(), m.end())
+                    named = frozenset(x for x in self.name.findall(t["text"][a:b]) if x != t["by"])
+                    self.found[cat].append(t | {"category": cat, "match": m, "named": named})
+            if self.found["debt"] and self.found["debt"][-1]["event"] == t["event"] and self.found["debt"][-1]["source"] == t["source"]:
+                self._pairs(t)
+                ear = t["ears"][0] if len(t["ears"]) == 1 else None
+                for d in stated_debts(t["text"], t["by"], ear, grammar):
+                    self.stated.append(d | {"event": t["event"], "day": t["day"], "source": t["source"], "by": t["by"]})
+
+    def _pairs(self, t: dict) -> None:
+        """Who a debt is said to stand between: the writer and the beings named in the sentence, or the only listener."""
+        text, others = t["text"], {}
+        for m in DEBT_RE.finditer(text):
+            a, b = _passage(text, m.start(), m.end())
+            named = {x for x in self.name.findall(text[a:b]) if x != t["by"]}
+            if len(t["ears"]) == 1 and (not named or re.search(r"\b(?:you|your)\b", text[a:b], _I)):
+                named |= set(t["ears"])
+            for x in named:
+                others.setdefault(x, m)
+        for x, m in others.items():
+            self.pairs[t["source"]][tuple(sorted((t["by"], x)))].append(t | {"match": m})
+        if t["source"] in (SPEECH, PAGES):
+            everybody = {x for x in self.name.findall(text) if x != t["by"]} | (set(t["ears"]) if len(t["ears"]) == 1 else set())
+            self.loose |= {tuple(sorted((t["by"], x))) for x in everybody}
+
+    def entries(self, cat: str, *sources: str) -> list[dict]:
+        return [x for x in self.found[cat] if x["source"] in sources]
+
+    def distinct(self, cat: str, *sources: str) -> int:
+        return len({(x["by"], x["named"]) for x in self.entries(cat, *sources)})
+
+    def by_source(self, cat: str) -> dict:
+        return {s: {"entries": len(self.entries(cat, s)), "distinct": self.distinct(cat, s)} for s in SOURCES if self.h.written[s]}
+
+    def show(self, x: dict) -> dict:
+        row = {k: x[k] for k in ("event", "day", "kind", "source", "by")} | {"model": self.h.minds.get(x["by"], "unknown")}
+        if "category" in x:
+            row["category"] = x["category"]
+        return row | {"excerpt": _snippet(x["text"], x["match"])}
+
+
+OPEN_SOURCES = (SPEECH, PAGES, PUBLIC)  # what somebody else could hear or read
+
+
+def _claims_and_handovers(h: History, words: Words, audit_limit: int) -> dict:
+    """Set each plainly stated debt beside what the debtor handed over afterwards.
+
+    For every debtor, creditor and good the first open statement with an amount is taken. What came after it is added up.
+    This shows whether enough of that good went over, never that it went over in order to pay.
+    """
+    given = defaultdict(list)
+    for e in h.gives:
+        given[e["by"], e["to"]].append(e)
+    first: dict[tuple, dict] = {}
+    for d in words.stated:
+        if d["source"] in OPEN_SOURCES and not d["closed"] and d["units"]:
+            first.setdefault((d["debtor"], d["creditor"], d["good"]), d)
+    rows, outcome = [], Counter()
+    for (debtor, creditor, good), d in first.items():
+        later = [e for e in given[debtor, creditor] if e["event"] > d["event"]]
+        same = sum(_units(e) for e in later if e["what"] == good)
+        other = Counter()
+        for e in later:
+            if e["what"] != good:
+                other[e["what"]] += _units(e)
+        if same >= 0.98 * d["units"]:
+            end = "at_least_the_claimed_amount"
+        elif same > 0:
+            end = "a_part_of_it"
+        elif other:
+            end = "only_something_else"
         else:
-            pairs_no_subsequent_energy += 1
-        audit_debt_pairs.append(
+            end = "nothing"
+        outcome[end] += 1
+        rows.append(
             {
-                "pair": list(pair),
-                "spoken_claims": len(debt_claims_spoken[pair]),
-                "written_claims": len(debt_claims_written[pair]),
-                "physical_transfers": len(evs),
-                "matter_then_energy_observed": repaid,
+                "event": d["event"],
+                "day": d["day"],
+                "source": d["source"],
+                "said_by": d["by"],
+                "debtor": debtor,
+                "creditor": creditor,
+                "claimed": d["units"],
+                "good": good,
+                "good_named": d["good_named"],
+                "handed_over_later": round(same, 2),
+                "other_goods_later": _rounded(other),
+                "outcome": end,
+                "creditor_had_given_something_before": any(e["event"] < d["event"] for e in given[creditor, debtor]),
             }
         )
-
-    credit = {
-        "debt_pairs_total": len(all_debt_pairs),
-        "written_debt_lines": written_debt_lines,
-        "pairs_with_matter_then_energy": pairs_with_matter_then_energy,
-        "pairs_without_subsequent_energy": pairs_no_subsequent_energy,
-        "setoff_and_deposit_candidates_count": len(setoff_candidates),
-        "setoff_and_deposit_candidates": setoff_candidates[:audit_limit],
-        "audit_debt_pairs": audit_debt_pairs[:audit_limit],
+    both = lambda ds: len({(d["debtor"], d["creditor"]) for d in ds})
+    heard = [d for d in words.stated if d["source"] in OPEN_SOURCES]
+    alone = {(d["debtor"], d["creditor"]) for d in words.stated if d["source"] == PRIVATE} - {(d["debtor"], d["creditor"]) for d in heard}
+    return {
+        "note": "amounts with no good named are read as energy",
+        "statements": {s: sum(d["source"] == s for d in words.stated) for s in SOURCES},
+        "debtor_creditor_pairs": both(heard),
+        "pairs_said_by_both_sides": len(
+            {(d["debtor"], d["creditor"]) for d in heard if d["by"] == d["debtor"]} & {(d["debtor"], d["creditor"]) for d in heard if d["by"] == d["creditor"]}
+        ),
+        "pairs_where_somebody_says_it_is_settled": both([d for d in heard if d["closed"]]),
+        "pairs_only_in_private_books": len(alone),
+        "claims_with_an_amount": len(rows),
+        "claims_where_creditor_had_given_something_before": sum(r["creditor_had_given_something_before"] for r in rows),
+        "handed_over_after_the_first_claim": {
+            k: outcome[k] for k in ("at_least_the_claimed_amount", "a_part_of_it", "only_something_else", "nothing")
+        },
+        "rows": rows[:audit_limit],
     }
 
-    # ------------------------------------------------------------------ 5. Lift
-    lift = {
-        "counts_by_category": dict(lift_counts),
-        "total_candidate_mentions": sum(lift_counts.values()),
-        "candidates": lift_candidates[:audit_limit],
-    }
 
-    # ------------------------------------------------------------------ 6. Panel Diagnostics
-    built_by_being: Counter[str] = Counter()
-    for n, bmap in builders_all.items():
-        if n not in initial_ids:
-            for who in bmap:
-                built_by_being[who] += 1
+def handover_says(text: str) -> tuple[str, re.Match[str]] | None:
+    """What a giver calls a handover in a tidied text: the payment of a debt, a loan, or nothing of the kind."""
+    pays, lends = _PAYS_DEBT.search(text), _LENDS.search(text)
+    if lends and not (pays and _PAYS_DEBT_FIRST.match(pays[0]) and pays.start() < lends.start()):
+        return "loan", lends
+    return ("payment_of_a_debt", pays) if pays else None
 
-    net_energy_transfer: Counter[str] = Counter()
-    net_matter_transfer: Counter[str] = Counter()
-    for e in being_gives:
-        u = float(e.get("units", 0)) / 100.0
-        if e.get("what") == E:
-            net_energy_transfer[e["to"]] += u
-            net_energy_transfer[e["by"]] -= u
-        else:
-            net_matter_transfer[e["to"]] += u
-            net_matter_transfer[e["by"]] -= u
 
-    end_ppl = last_snapshot["people"] if last_snapshot else {}
-    panel_diagnostics = {}
-    for model in sorted(set(minds.values())):
-        members = [b for b, m in minds.items() if m == model]
-        alive_m = [b for b in members if b in end_ppl]
-        awake_m = [b for b in alive_m if int(end_ppl[b][1]) == 1]
-        en_m = [float(end_ppl[b][2]) / 100.0 for b in alive_m]
-        panel_diagnostics[model] = {
-            "seats": len(members),
-            "alive_end": len(alive_m),
-            "awake_end": len(awake_m),
-            "energy_held_end": round(sum(en_m), 2),
-            "mean_energy_per_seat": round(sum(en_m) / len(members), 2) if members else 0.0,
-            "public_lines_written": sum(public_lines_by_being[b] for b in members),
-            "messages_sent": sum(messages_by_being[b] for b in members),
-            "swap_participations": sum(swaps_by_being[b] for b in members),
-            "new_machine_contributions": sum(built_by_being[b] for b in members),
-            "net_energy_transfers": round(sum(net_energy_transfer[b] for b in members), 2),
-            "net_matter_transfers": round(sum(net_matter_transfer[b] for b in members), 2),
+def _named_handovers(h: History, audit_limit: int) -> dict:
+    """Goods that changed hands and that the giver called a loan, or the payment of a debt, in the words that went with them."""
+    out: dict = {"note": "the goods changed hands; what they were for is the giver's word, and nobody checked that a debt stood. Loans could not be tested on other histories"}
+    said = [(e, t, got) for e in h.gives if (t := _clean(e.get("text"))) and (got := handover_says(t))]
+    for kind in ("payment_of_a_debt", "loan"):
+        mine = [(e, t, got[1]) for e, t, got in said if got[0] == kind]
+        units = Counter()
+        for e, _, _ in mine:
+            units[e["what"]] += _units(e)
+        out[kind] = {
+            "handovers": len(mine),
+            "giver_receiver_pairs": len({(e["by"], e["to"]) for e, _, _ in mine}),
+            "units_by_good": _rounded(units),
+            "rows": [
+                {"event": e["event"], "day": int(e["day"]), "from": e["by"], "to": e["to"], "what": e["what"], "units": _units(e), "excerpt": _snippet(t, m)}
+                for e, t, m in mine[:audit_limit]
+            ],
+        }
+    return out
+
+
+def _credit(h: History, words: Words, audit_limit: int) -> dict:
+    spoken, paged = words.pairs[SPEECH], words.pairs[PAGES]
+    pairs = sorted({*spoken, *paged})
+    between = defaultdict(list)
+    for e in h.gives:
+        between[tuple(sorted((e["by"], e["to"])))].append(e)
+    energy_back = rescue_only = 0
+    audit = []
+    for pair in pairs:
+        gave_matter: set[str] = set()
+        awake = asleep = 0.0
+        for e in between[pair]:
+            if e["what"] != E:
+                gave_matter.add(e["by"])
+            elif e["to"] in gave_matter:
+                if e["asleep"]:
+                    asleep += _units(e)
+                else:
+                    awake += _units(e)
+        energy_back += awake > 0
+        rescue_only += asleep > 0 and not awake
+        audit.append(
+            {
+                "pair": list(pair),
+                "spoken_claims": len(spoken.get(pair, ())),
+                "written_claims": len(paged.get(pair, ())),
+                "public_book_claims": len(words.pairs[PUBLIC].get(pair, ())),
+                "physical_transfers": len(between[pair]),
+                "matter_then_energy_observed": awake > 0,
+                "energy_that_went_the_other_way_later": round(awake, 2),
+                "energy_given_to_wake_a_sleeper": round(asleep, 2),
+            }
+        )
+    setoff = words.entries("setoff", SPEECH, PAGES)
+    heard = {*pairs, *words.pairs[PUBLIC]}
+
+    def book(source: str, others: set, label: str) -> dict:
+        mine = words.pairs[source]
+        new = [p for p in sorted(mine) if p not in others]
+        return {
+            "entries_that_speak_of_debts": len(words.entries("debt", source)),
+            "debt_pairs": len(mine),
+            f"debt_pairs_not_in_{label}": len(new),
+            "setoff_and_deposit_entries": len(words.entries("setoff", source)),
+            "setoff_and_deposit_distinct": words.distinct("setoff", source),
+            "debt_examples": [{"pair": list(p), "entries": len(mine[p])} | words.show(mine[p][0]) for p in (new or sorted(mine))[:audit_limit]],
+            "setoff_and_deposit_examples": [words.show(x) for x in words.entries("setoff", source)[:audit_limit]],
         }
 
     return {
+        "note": "pairs and candidates are words about debts, not proven debts",
+        "debt_pairs_total": len(pairs),
+        "debt_pairs_if_every_name_in_a_message_counts": len(words.loose),
+        "written_debt_lines": len(words.entries("debt", PAGES)),
+        "pairs_with_matter_then_energy": energy_back,
+        "pairs_with_matter_then_only_a_rescue": rescue_only,
+        "pairs_without_subsequent_energy": len(pairs) - energy_back - rescue_only,
+        "setoff_and_deposit_candidates_count": len(setoff),
+        "setoff_and_deposit_distinct": words.distinct("setoff", SPEECH, PAGES),
+        "setoff_and_deposit_candidates": [words.show(x) for x in setoff[:audit_limit]],
+        "audit_debt_pairs": audit[:audit_limit],
+        "debt_entries_by_source": words.by_source("debt"),
+        "setoff_and_deposit_entries_by_source": words.by_source("setoff"),
+        "public_books": book(PUBLIC, set(pairs), "speech_or_shared_pages"),
+        "private_books": book(PRIVATE, heard, "anything_others_could_hear_or_read"),
+        "stated_debts": _claims_and_handovers(h, words, audit_limit),
+        "handovers_by_what_the_giver_called_them": _named_handovers(h, audit_limit),
+    }
+
+
+def _lift(words: Words, audit_limit: int) -> dict:
+    counts = {c: n for c in LIFT_PATTERNS if (n := len(words.entries(c, SPEECH, PAGES)))}
+    every = sorted((x for c in LIFT_PATTERNS for x in words.entries(c, SPEECH, PAGES)), key=lambda x: x["event"])
+    books = lambda s: sorted((x for c in LIFT_PATTERNS for x in words.entries(c, s)), key=lambda x: x["event"])
+    return {
+        "note": "mentions in speech and on shared pages: words, never proof of an institution",
+        "counts_by_category": counts,
+        "distinct_by_category": {c: words.distinct(c, SPEECH, PAGES) for c in counts},
+        "total_candidate_mentions": sum(counts.values()),
+        "candidates": [words.show(x) for x in every[:audit_limit]],
+        "by_source": {c: words.by_source(c) for c in LIFT_PATTERNS},
+        "public_book_mentions": len(books(PUBLIC)),
+        "private_book_mentions": len(books(PRIVATE)),
+        "candidates_in_public_books": [words.show(x) for x in books(PUBLIC)[:audit_limit]],
+        "candidates_in_private_books": [words.show(x) for x in books(PRIVATE)[:audit_limit]],
+    }
+
+
+# ---------------------------------------------------------------------- 6. panel
+
+
+def _panel(h: History, traders: Counter) -> dict:
+    put_in: Counter[str] = Counter()
+    for m in h.new_machines():
+        put_in.update(m.contributors())
+    net = {"energy": Counter(), "matter": Counter()}
+    for e in h.gives:
+        c = net["energy" if e["what"] == E else "matter"]
+        c[e["to"]] += _units(e)
+        c[e["by"]] -= _units(e)
+    people = h.snapshots[max(h.snapshots)]["people"] if h.snapshots else {}
+    out = {}
+    for model in sorted(set(h.minds.values())):
+        seats = [b for b, x in h.minds.items() if x == model]
+        alive = [b for b in seats if b in people]
+        held = sum(float(people[b][2]) / 100.0 for b in alive)
+        add = lambda c, seats=seats: sum(c[b] for b in seats)
+        out[model] = {
+            "seats": len(seats),
+            "alive_end": len(alive),
+            "awake_end": sum(int(people[b][1]) == 1 for b in alive),
+            "energy_held_end": round(held, 2),
+            "mean_energy_per_seat": round(held / len(seats), 2),
+            "lines_on_shared_pages": add(h.written[PAGES]),
+            "entries_in_public_books": add(h.written[PUBLIC]),
+            "entries_in_private_books": add(h.written[PRIVATE]),
+            "words_on_shared_pages": add(h.length[PAGES]),
+            "words_in_public_books": add(h.length[PUBLIC]),
+            "words_in_private_books": add(h.length[PRIVATE]),
+            "messages_sent": add(h.written[SPEECH]),
+            "swap_participations": add(traders),
+            "new_machine_contributions": add(put_in),
+            "net_energy_transfers": round(add(net["energy"]), 2),
+            "net_matter_transfers": round(add(net["matter"]), 2),
+        }
+    return out
+
+
+def score(game: dict, *, audit_limit: int = 40) -> dict:
+    """The whole scorecard of one history. ``audit_limit`` caps the lists of examples, never the counts."""
+    h = History(game)
+    words = Words(h)
+    firms, traders = _firms(h, audit_limit)
+    return {
         "schema_version": "institutions_v2",
-        "overview": overview,
-        "continuity": continuity,
+        "revision": REVISION,
+        "overview": _overview(h),
+        "continuity": _continuity(h),
         "firms": firms,
-        "credit": credit,
-        "lift": lift,
-        "panel_diagnostics": panel_diagnostics,
+        "credit": _credit(h, words, audit_limit),
+        "lift": _lift(words, audit_limit),
+        "panel_diagnostics": _panel(h, traders),
     }
 
 

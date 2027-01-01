@@ -1,7 +1,10 @@
 """Tests for the multi-world Phase 1 study report aggregator."""
 
+import csv
 import json
 from pathlib import Path
+
+import pytest
 
 from scripts.swarm.native import cost_ledger, study_report
 
@@ -42,3 +45,30 @@ def test_aggregate_and_render_with_cost_ledger(tmp_path):
     assert s_csv.exists() and p_csv.exists()
     assert "enterprise_hubs" in s_csv.read_text()
     assert "gptoss120b" in p_csv.read_text()
+
+
+def test_report_keeps_kinds_of_writing_apart_and_names_word_counts_as_mentions(tmp_path):
+    name = "free-live-shared-1600"
+    if not Path(f"outputs/native/whole/{name}.json").exists():
+        pytest.skip("history not here")
+    rep = study_report.aggregate([name], costs_dir=tmp_path)
+    gptoss = rep["panel_summary"]["gptoss120b"]
+    assert gptoss["lines_on_shared_pages"] == 0 and gptoss["entries_in_public_books"] == 870
+    md = study_report.render_markdown(rep)
+    for column in ("Shared-page lines/Seat", "Public-book entries/Seat", "Private-book entries/Seat"):
+        assert column in md
+    assert "pub lines" not in md.lower() and "public lines" not in md.lower()
+    assert "30/30" in md  # days played, not the number of the last morning
+    assert "undefined (0 testable)" in md  # no builder was lost, so there is no rate of nought
+    assert "Words are not proof of an institution." in md
+    s_csv, p_csv = study_report.write_csvs(rep, tmp_path / "csv")
+    with s_csv.open() as f:
+        row = next(csv.DictReader(f))
+    assert row["scorecard_revision"] == "2" and row["days"] == "30" and row["strict_conditional_persistence"] == "undefined"
+    assert "public_lines" not in p_csv.read_text()
+
+
+def test_strict_cell_says_when_a_run_is_not_final():
+    rule = {"passes": 1, "losses_with_full_window": 3, "final": False}
+    assert study_report._strict({"strict_rule": rule}) == "1 of 3 (not final)"
+    assert study_report._strict({"strict_rule": rule | {"final": True}}) == "1 of 3"
