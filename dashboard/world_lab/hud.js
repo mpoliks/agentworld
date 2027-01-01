@@ -192,7 +192,17 @@ export class WorldLabHUD {
           <span class="hs-tag">${n ? `${count(n)} acts` : `${num(p.energy || 0, 0)}E`}</span></button>`).join('')
       : '<p class="dim">No living beings.</p>';
 
-    put(el, `<h3>Busy hubs (day ${esc(snap.day)})</h3>${hubHtml}<h3>Top machines</h3>${machHtml}<h3>Active beings</h3>${beingHtml}`);
+    const relays = snap.relays || snap.terrain?.relays || [];
+    const relayHtml = relays.length
+      ? `<h3>Demand relays</h3>${relays.map((r) => {
+        const mix = Object.entries(r.need || {}).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ');
+        return `<button type="button" class="hs-row" style="--c:#5ceeff" data-do="jump-tile" data-x="${esc(r.x)}" data-y="${esc(r.y)}">
+          <div class="hs-main"><div class="hs-title">Relay #${esc(r.id)} at ${esc(r.x)},${esc(r.y)}</div><div class="hs-sub">${mix || 'standing relay'}</div></div>
+          <span class="hs-tag">${num(r.reward || 0, 0)}E</span></button>`;
+      }).join('')}`
+      : '';
+
+    put(el, `${relayHtml}<h3>Busy hubs (day ${esc(snap.day)})</h3>${hubHtml}<h3>Top machines</h3>${machHtml}<h3>Active beings</h3>${beingHtml}`);
   }
 
   /** The parts that move with the clock. */
@@ -380,11 +390,15 @@ export class WorldLabHUD {
         <button type="button" class="unit-say" data-do="machine" data-id="${esc(machine.id)}">${esc(machine.orders ? `Orders: ${machine.orders}` : machine.about)}</button>`);
     } else if (site) {
       const store = (snap?.stores || snap?.terrain?.stores || []).find((st) => st.x === site.x && st.y === site.y);
-      const pic = (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
-      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/resources/${pic}.png" alt=""></div>${tag(`${site.x},${site.y}`, '#7ff2ff')}`);
+      const relay = (snap?.relays || snap?.terrain?.relays || []).find((r) => r.x === site.x && r.y === site.y);
+      const pic = relay ? 'deep' : (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
+      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/${relay ? 'buildings/mind' : `resources/${pic}`}.png" alt=""></div>${tag(relay ? `relay ${relay.id}` : `${site.x},${site.y}`, '#7ff2ff')}`);
       const here = (snap?.people || []).filter((p) => p.alive && p.x === site.x && p.y === site.y);
+      const relayNeed = relay ? Object.entries(relay.need || {}).map(([k, v]) => `<b>${num(v, 1)}</b> ${esc(k)}`).join(', ') : '';
+      const relayStore = relay ? Object.entries(relay.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';
       put(info, `
-        <div class="unit-head"><span class="unit-name">Place ${esc(site.x)},${esc(site.y)}</span><span class="unit-model">${site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        <div class="unit-head"><span class="unit-name">${relay ? `Relay #${esc(relay.id)} (${esc(site.x)},${esc(site.y)})` : `Place ${esc(site.x)},${esc(site.y)}`}</span><span class="unit-model">${relay ? `pays ${num(relay.reward || 0, 1)} energy` : site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        ${relay ? `<div class="unit-line"><span>Takes: ${relayNeed || 'none'}</span>${relayStore ? `<span class="unit-model">in store: ${relayStore}</span>` : ''}</div>` : ''}
         ${site.bare ? '' : `<div class="unit-line"><span>At the start <b>${num(site.left, 1)}</b> ${esc(site.what)} to dig, of at most ${num(site.most, 1)}</span>${site.deep ? `<span><b>${num(site.deep, 1)}</b> deep down</span>` : ''}</div>`}
         ${store ? `<div class="unit-line"><span>Deep store: <b>${num(store.left, 1)}</b> of ${num(store.most, 1)} left</span></div>` : ''}
         <div class="unit-line">${here.length ? `Here: ${here.slice(0, 12).map((p) => nameTag(p.name, p.model)).join(' ')}` : '<span class="unit-model">Nobody is here.</span>'}</div>`);

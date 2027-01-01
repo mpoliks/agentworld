@@ -29,6 +29,7 @@ const BLACK = new THREE.Color(0x05060a);
 const AMBER = new THREE.Color(0xffa63a);
 const FORCE = new THREE.Color(0xff3324);
 const PICKED = new THREE.Color(0x6eff9a);
+const RELAY_CYAN = new THREE.Color(0x5ceeff);
 const KINDS = ['deep', 'fire', 'mind', 'wind', 'sun', 'dig'];
 const HEARD = 5; // tiles within which a word to all near is heard
 
@@ -446,6 +447,8 @@ export function planDay(snapshot, day, before = null) {
       }
     } else if (kind === 'picked up') {
       fx.push({ sort: 'pickup', t0: t, t1: t + 1.2, who: a.by, color: materialColor(a.what), units: a.units || 0 });
+    } else if (kind === 'relay') {
+      fx.push({ sort: 'relay', t0: t, t1: Math.min(24, t + 2.2), id: a.id ?? a.number, at: a.at, who: a.by, reward: a.reward || a.units || 0 });
     } else if (kind === 'book') sign(a.by, t, SIGNS.book);
     else if (kind === 'wrote') sign(a.by, t, SIGNS.page);
     else if (kind === 'open' || kind === 'lock') sign(a.by, t, SIGNS.lock);
@@ -572,6 +575,7 @@ export class UnifiedPlanetEngine {
     this._tileCrowd = new Map();
     this._trailStamps = [];
     this._trailsOf = null;
+    this._relays = [];
     this._labelSpots = new Map();
     this._textWidth = new Map();
     this._tmp = Array.from({ length: 8 }, () => new THREE.Vector3());
@@ -1160,6 +1164,7 @@ export class UnifiedPlanetEngine {
       this._drawTrails();
       this._drawFigures(hour, nowSec, still);
       if (this.layers.resources) this._drawCrystals(snapshot);
+      this._drawRelays(snapshot, nowSec);
       this._drawHappenings(hour, nowSec);
       if (still && this.layers.arcs) this._drawArcsOfDay(snapshot.arcs || [], nowSec);
     }
@@ -1388,6 +1393,30 @@ export class UnifiedPlanetEngine {
     }
   }
 
+  // Fixed multi-region demand Relays (Agentic Economy v2; no-op on v1 worlds without relays).
+  _drawRelays(snapshot, now) {
+    const raw = snapshot?.relays || snapshot?.terrain?.relays || [];
+    this._relays = [];
+    if (!raw.length) return;
+    const unit = this._unit;
+    for (const r of raw) {
+      if (!Number.isFinite(r.x) || !Number.isFinite(r.y)) continue;
+      const { u, v } = this.gridToUV(r.x, r.y);
+      const n = this._uvToNormal(u, v);
+      const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+      const size = unit * 0.88;
+      const pulse = 0.92 + 0.08 * Math.sin(now * 2.2 + (r.id || 0));
+      this.buildings.mind.add(pos, size, size, { bright: 0.22 });
+      this.onGround.add(pos, n, size * 0.58, BLACK, 0.72, 1);
+      this.onGround.add(pos, n, size * 0.92 * pulse, RELAY_CYAN, 0.78, 0, 1, 0.90, 0.045);
+      this.onGround.add(pos, n, size * 0.68, GOLD, 0.52 * pulse, 0, 2, 0.86, 0.05);
+      const top = this._tmp[6].copy(pos).addScaledVector(n, size * 1.45);
+      this.ribbons.add(pos, top, RELAY_CYAN, 0.45 * pulse, 0, Math.max(2, size * 0.12 * this._pixelsAt(pos)));
+      const needPairs = Object.entries(r.need || {}).map(([k, val]) => `${Number(val) % 1 ? Number(val).toFixed(1) : Math.round(val)} ${k}`);
+      this._relays.push({ id: r.id, x: r.x, y: r.y, pos, n, size, height: size * 0.95, reward: r.reward || 0, mix: needPairs.join(', ') });
+    }
+  }
+
   // ------------------------------------------------------------------ happenings
   _drawHappenings(h, now) {
     const unit = this._unit; const t = this._tmp;
@@ -1415,6 +1444,17 @@ export class UnifiedPlanetEngine {
       } else if (e.sort === 'pickup') {
         const at = t[1].copy(m.pos).addScaledVector(m.nrm, size * (0.1 + 0.5 * ease(p)));
         this.inAir.add(at, null, size * 0.22, e.color, 1 - p * p, 0, 3);
+      } else if (e.sort === 'relay') {
+        const atXY = Array.isArray(e.at) ? e.at : m?.seen ? [m.gx, m.gy] : null;
+        if (atXY) {
+          const { u, v } = this.gridToUV(atXY[0], atXY[1]);
+          const n = this._uvToNormal(u, v, t[1]);
+          const pos = t[2].copy(n).multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+          this.onGround.add(pos, n, unit * (0.5 + 1.6 * ease(p)), GOLD, 0.92 * (1 - p), 0, 1, 0.90, 0.055);
+          this.onGround.add(pos, n, unit * (0.3 + 1.1 * ease(p)), RELAY_CYAN, 0.78 * (1 - p), 0, 1, 0.86, 0.04);
+          const top = t[3].copy(pos).addScaledVector(n, unit * (1.2 + 2.4 * ease(p)));
+          this.ribbons.add(pos, top, GOLD, 0.85 * (1 - p), 0, Math.max(3, unit * 0.24 * this._pixelsAt(pos)));
+        }
       } else if (e.sort === 'asleep') {
         this._sign(m, SIGNS.sleep, h - e.t0, e.t1 - e.t0);
         this.onGround.add(m.pos, m.nrm, size * (1.0 - 0.45 * ease(p)), AMBER, 0.8 * (1 - p), 0, 1, 0.88, 0.06);
@@ -1669,6 +1709,7 @@ export class UnifiedPlanetEngine {
       else test(m.pos, m.nrm, m.size * 0.7, m.size * 0.9, 0.8, { type: 'machine', id: m.id });
     }
     if (this.layers.resources) for (const c of this._crystals || []) if (c.shown) test(c.pos, c.n, c.size * 0.7, c.size * 0.7, 1, { type: 'site', x: c.x, y: c.y });
+    for (const r of this._relays || []) test(r.pos, r.n, r.size * 0.75, r.size * 0.95, 0.75, { type: 'site', x: r.x, y: r.y });
     if (best) return best;
     const g = this.screenToGrid(clientX, clientY);
     return g ? { type: 'site', x: g.x, y: g.y } : null;
@@ -1787,6 +1828,23 @@ export class UnifiedPlanetEngine {
     }
 
     // optional on-globe deal & speech micro-callouts during hour-by-hour playback
+    if (this.layers.labels && this._relays?.length) {
+      ctx.font = '600 10px "JetBrains Mono", Menlo, monospace';
+      for (const r of this._relays) {
+        if (this._hidden(r.n)) continue;
+        this._project(r.pos, s);
+        if (s.z > 1 || s.x < -40 || s.x > w + 40 || s.y < -20 || s.y > h + 60) continue;
+        const tall = r.height * this._pixelsAt(r.pos);
+        const text = this.camAlt < 58 && r.mix ? `RELAY #${r.id} · ${r.mix} → ${r.reward}E` : `RELAY #${r.id} (${r.reward}E)`;
+        const tw = ctx.measureText(text).width;
+        const y1 = s.y - tall - 8;
+        const b = { x0: s.x - tw / 2 - 4, x1: s.x + tw / 2 + 4, y0: y1 - 14, y1: y1 + 1 };
+        if (!free(b)) continue;
+        boxes.push(b);
+        this._write(ctx, text, s.x, y1 - 2, '#7ef7ff');
+      }
+    }
+
     if (this.layers.callouts && this.plan && !this.plan.still && this.camAlt < 112) {
       this._drawCallouts(ctx, w, h, hour, chosen, boxes, free);
     }

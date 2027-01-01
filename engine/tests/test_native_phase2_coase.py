@@ -64,3 +64,23 @@ def test_split_gate_and_strict_pair_validation_on_map_1650():
     md = coase_compare.format_markdown(rep)
     assert "| 1650 |" in md
     assert "Primary (≥2 Contrib Paid)" in md
+    # v1 recordings have zero v2 relay/leak telemetry
+    assert comp["baseline"]["relay_completions"] == 0
+    assert comp["baseline"]["energy_leaked_total"] == 0.0
+
+    # Synthetic v2 relay + leak + machine freight events are aggregated cleanly.
+    v2 = copy.deepcopy(game)
+    v2["log"].extend([
+        {"kind": "relay", "day": 5, "hour": 12.0, "id": 1, "at": [10, 10], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400},
+        {"kind": "relay", "day": 8, "hour": 9.5, "id": 2, "at": [20, 4], "by": "program 13", "need": {"iron": 400, "glass": 300}, "reward": 4800},
+        {"kind": "give", "day": 8, "hour": 9.0, "by": "program 13", "to": "relay 2", "what": "iron", "units": 400},
+        {"kind": "leak", "day": 5, "beings": 320, "machines": 1450},
+    ])
+    s_v2 = coase_compare.summarize_run(v2)
+    assert s_v2["relay_completions"] == 2
+    assert s_v2["relay_energy_paid"] == 72.0
+    assert s_v2["relay_deliverers_distinct"] == 2
+    assert s_v2["machine_freight_deliveries"] >= 1
+    assert s_v2["energy_leaked_beings"] == 3.2
+    assert s_v2["energy_leaked_machines"] == 14.5
+    assert s_v2["energy_leaked_total"] == 17.7
