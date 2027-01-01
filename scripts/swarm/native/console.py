@@ -336,6 +336,11 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
             comms.append({**piece, "to": whom, "text": f"used force against {whom}" + (f": {came[i]['did']}" if i in came else "")})
         elif k == "broken":
             comms.append({**piece, "to": "", "night": True, "number": e["number"], "text": f"machine {e['number']} fell to pieces"})
+        elif k == "relay":
+            rid = e.get("id")
+            reward = round(float(e.get("reward") or 0) / 100.0, 2)
+            extra = {"at": list(e["at"])} if isinstance(e.get("at"), list) else {}
+            comms.append({**piece, **extra, "to": f"relay {rid}" if rid is not None else "relay", "id": rid, "reward": reward, "text": f"completed relay #{rid} for {reward:.1f} energy" if rid is not None else f"completed a relay for {reward:.1f} energy"})
         elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day
             comms.append({**piece, "to": "", "night": True, "text": {"died": f"{by} is gone for good", "asleep": f"{by} did not wake for want of energy", "woke": f"{by} woke up again"}[k]})
         elif k in console_archive.BOOK:
@@ -645,6 +650,28 @@ def _crews_players(w) -> dict[str, Player]:
     return out
 
 
+def _normalize_relays(raw: list[dict] | None) -> list[dict]:
+    """Convert raw hundredths-scaled relay snapshots into display float units."""
+    if not raw:
+        return []
+    out = []
+    for r in raw:
+        if not isinstance(r, dict) or "x" not in r or "y" not in r:
+            continue
+        item = {
+            "id": r.get("id"),
+            "x": int(r["x"]),
+            "y": int(r["y"]),
+            "need": {str(k): round(float(v) / 100.0, 2) for k, v in (r.get("need") or {}).items()},
+            "store": {str(k): round(float(v) / 100.0, 2) for k, v in (r.get("store") or {}).items() if float(v) > 0},
+            "reward": round(float(r.get("reward") or 0) / 100.0, 2),
+        }
+        if r.get("rotates_day") is not None:
+            item["rotates_day"] = int(r["rotates_day"])
+        out.append(item)
+    return out
+
+
 def build_recorded_payload(path: Path) -> dict:
     """A history as one frame for each day: what happened on it, and how everything stood when it was over.
 
@@ -673,6 +700,8 @@ def build_recorded_payload(path: Path) -> dict:
     since: dict[str, int] = {}  # the first morning on which one did not wake
     lines = 0
     hand = 0.0
+    leaked = 0.0
+    relays_done = 0
     radar, seen = console_events.Radar(minds), set()
     # Nothing in a history says how much of a machine rust and work have eaten. Since the written worlds its strength is its matter in pieces of
     # BODY, rounded up, and so sets an upper limit; before that, what was put in is all one knows.
@@ -716,6 +745,10 @@ def build_recorded_payload(path: Path) -> dict:
                     deep[n] += e.get("got", 0) / 100.0
             elif k == "wrote":
                 lines += 1
+            elif k == "leak":
+                leaked += (float(e.get("beings", 0)) + float(e.get("machines", 0))) / 100.0
+            elif k == "relay":
+                relays_done += 1
             elif k == "asleep":
                 since[e["name"]] = e["day"]
             elif k in ("woke", "died"):
@@ -765,12 +798,19 @@ def build_recorded_payload(path: Path) -> dict:
         got = _pieces(day, rows, where, minds, room(_texts(rows), each))
 
         stores = _stores(terrain, archive.stores(day))
+        raw_relays = state.get("relays")
+        if raw_relays is None and day in archive.mornings:
+            raw_relays = log[archive.mornings[day]].get("relays")
+        if raw_relays is None:
+            raw_relays = game.get("relays")
+        relays = _normalize_relays(raw_relays)
 
         frames.append({
             "day": day,
             "people": people,
             "machines": machines,
             "stores": stores,
+            **({"relays": relays} if relays else {}),
             **_shown_pages(written),
             "arcs": got["arcs"],
             "arcs_total": got["arcs_total"],
@@ -784,6 +824,8 @@ def build_recorded_payload(path: Path) -> dict:
                 "machines_count": len(machines),
                 "writings_lines": lines,
                 "recent_transfers": got["gifts"],
+                **({"energy_leaked": round(leaked, 1)} if leaked > 0 else {}),
+                **({"relays_completed": relays_done} if relays_done > 0 else {}),
                 **counted,
             },
             **_alerts(radar.day(day, rows, asleep, stores)),
@@ -799,6 +841,7 @@ def build_recorded_payload(path: Path) -> dict:
         "days": [first, last],
         "about": _about(str(game.get("name") or path.stem)) or (CREWS if archive.by_the_hour else None),
         "by_the_hour": archive.by_the_hour,
+        **({"think_scale": game["think_scale"]} if game.get("think_scale") is not None else {}),
         "terrain": terrain,
         "scorecard": institutions_v2.score(game, audit_limit=30) if len(log) <= SCORED_AT_ONCE else None,
         "frames": frames,

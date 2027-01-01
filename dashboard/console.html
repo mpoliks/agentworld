@@ -132,7 +132,12 @@
   .lcd-pill.cyan b { color: var(--cyan); }
   .lcd-pill.amber b { color: var(--amber); }
   #st-clock b { min-width: 42px; display: inline-block; text-align: right; }
-  @media (max-width: 1180px) { .opt { display: none; } }
+  @media (max-width: 1180px) {
+    .opt { display: none; }
+    #wl-top .top-row { gap: 3px; padding: 0 5px; }
+    #wl-top .xbtn { font-size: 11px; padding: 5px 5px; }
+    #wl-top .brand-tag { font-size: 11px; padding: 3px 6px; margin-right: 2px; letter-spacing: 1px; }
+  }
 
   /* ---- right: the running list of acts, and the view ---- */
   #wl-rail { position: fixed; top: calc(var(--top) + 6px); right: 6px; bottom: calc(var(--bottom) + 6px); width: var(--rail); z-index: 33; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
@@ -218,8 +223,14 @@
   .ebar-wrap { width: 130px; flex-shrink: 0; height: 9px; background: #03080c; border: 1px solid #2d4957; padding: 1px; }
   .has-drawer .ebar-wrap { width: 64px; }
   @media (max-width: 1500px) { .demo.has-drawer .mm-wrap { display: none; } }
+  @media (max-width: 1280px) { .has-drawer .mm-wrap { display: none; } }
   @media (max-width: 1190px) {
     .has-drawer .ebar-wrap, .demo .brand-tag, .demo.has-drawer .unit-head .st-pill, .demo.has-drawer .unit-head .unit-model { display: none; }
+  }
+  @media (max-width: 1080px) {
+    #wl-top .brand-tag { display: none; }
+    .mm-wrap { display: none; }
+    .has-drawer #wl-bridge, .has-drawer #wl-caption { display: none; }
   }
   .ebar-fill { height: 100%; background: #4ef57b; }
   .ebar-fill.mid { background: #ffca44; }
@@ -463,6 +474,8 @@
   body.cinema #wl-top-stats { min-width: 0; overflow: hidden; flex-shrink: 1; }
   body.cinema .watch-only { display: inline-flex; align-items: center; flex-shrink: 0; }
   @media (max-width: 1120px) { body.cinema #wl-mode-badge { display: none; } }
+  @media (max-width: 1080px) { body.cinema #st-acts { display: none; } }
+  @media (max-width: 820px) { body.cinema #wl-world { display: none; } }
   body.cinema #wl-rail, body.cinema #wl-drawer, body.cinema #wl-reader, body.cinema #wl-bridge { display: none !important; }
   body.cinema #wl-transport {
     background: rgba(9, 17, 23, 0.82);

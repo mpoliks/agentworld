@@ -113,6 +113,8 @@ export class WorldLabHUD {
       pill('', 'Awake', m.living === undefined ? DASH : `${count(m.awake)} of ${count(m.living)}`, '', `Beings awake, of those alive, ${when}`),
       `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count), '', `Machines that stand at the end of this day${m.machines_with_orders === undefined ? '' : `; ${count(m.machines_with_orders)} have orders, ${count(m.machines_in_trouble)} are in trouble`}`)}</span>`,
       pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', `Energy brought up by machines from the deep since day 1, ${when}`),
+      m.relays_completed > 0 ? `<span class="opt">${pill('', 'Relays', count(m.relays_completed), 'cyan', `Demand relays completed since day 1, ${when}`)}</span>` : '',
+      m.energy_leaked > 0 ? `<span class="opt">${pill('', 'Leaked', num(m.energy_leaked, 1), 'amber', `Energy lost to nightly storage decay since day 1, ${when}`)}</span>` : '',
       `<span class="opt">${pill('st-alt', 'Height', '')}</span>`,
       typeof spend === 'number' ? pill('', 'Spent', `$${spend.toFixed(2)}`, 'amber') : '',
     ].join(''));

@@ -117,7 +117,7 @@ export function toLabel(to) {
 
 const WORDS = new Set(['say', 'wrote']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought']);
+const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -215,6 +215,11 @@ export function actWords(a) {
       return say('dies');
     case 'born':
       return say(first ? `has a child, ${first}` : 'is born');
+    case 'relay': {
+      const rid = a.id === null || a.id === undefined ? '' : ` #${a.id}`;
+      const pay = a.reward ? ` for ${num(a.reward, 1)} energy` : '';
+      return say(`completes relay${rid}${pay}${place(a.at)}`);
+    }
     default: {
       const bits = [String(a.kind ?? 'acts'), stuff, first ? `(${actTo(a)})` : '', a.number ? `(${mach})` : ''];
       return say(a.plain ?? bits.filter(Boolean).join(' '), a.plain ? '' : a.text);
