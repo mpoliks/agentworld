@@ -86,6 +86,16 @@ The rules. All have to hold:
 5. **It holds.** With crews everywhere, 80% are awake on day 100 on average, no world's stores are less than 30% full, and the one in the middle has at least 80% of what it would have by hand.
 6. **It can be played.** No day takes the computer more than 3 seconds.
 
+**What came out**, on maps 5101 to 5116 (`outputs/native/crews_check.json`): all six hold.
+
+| | by hand | machines that stay | a crew |
+|---|---|---|---|
+| laid by after 30 days, the same six owners | 13 | 80 | 78 |
+| after 100 days | 44 | 390 | 612 |
+
+With crews everywhere, 94% are awake on day 100 (by hand 96%), the one in the middle has laid by 214 (by hand 57), there are about 320 machines from day 30 on, and bodies do about 7,900 things in a day, at
+least 6,978 on every map, against 267 on map 1600. The stores are 72% full. A day takes the computer less than a second.
+
 What it does not show: whether models will give orders at all; and whether the number of machines levels off by itself, since a scripted owner stops at nine.
 
 ## After that
