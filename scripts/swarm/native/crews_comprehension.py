@@ -62,7 +62,7 @@ Every act uses the same five keys: "do", "to", "what", "units", "text" (leave un
 - give: "to" = recipient name (being, "program N", or "ground"); "what" = item name (e.g. "iron", "coal", "energy" — never the word "text"); "units" = positive amount; "text" = optional note.
 - take: "to" = source machine name (e.g. "program 1" — "to" names the machine you take from, never "ground"); "what" = item name; "units" = positive amount; "text" = "".
 - gather: collects from the ground site where you stand; "units" = hours (1 to 12); "to" = "", "what" = "", "text" = "".
-- orders: "to" = "self" (your own body) or "program N"; "text" = semicolon-separated steps (e.g. "work 2 hours; wait 1 hour"), or "none" to clear; "what" = "", "units" = 0.
+- orders: "to" = "self" (your own body) or "program N"; "text" = semicolon-separated steps (e.g. "go to 4 6; work 3 hours"), or "none" to clear; "what" = "", "units" = 0.
 """.strip()
 
 
@@ -91,15 +91,17 @@ class LegendCrews(Crews):
 
     def show(self, p, z):
         far = dist(p.at, z.at)
+        r = self.outside(z)
+        where = f"carried by {'you' if z.carrier == p.name else z.carrier}" if z.carrier else f"at {z.at[0]},{z.at[1]}"
         if z.lock and z.locker != p.name and p.name not in z.opened:
             access, store = "locked", "hidden"
         else:
             access = "open to you" if z.lock else "unlocked"
             store = ", ".join(f"{coin(n)} {k}" for k, n in z.has.items() if n) or "empty"
-        return (
-            f"{z.name} | at {z.at[0]},{z.at[1]} | distance {far} | store: {store} | {access}"
-            f" | by {z.by} ({z.about or 'a program without a body'})"
-        )
+        spec = f"{z.about or 'a program without a body'}" + (f"; {coin(z.mass())} matter; {self.good(z)}" if z.body else "")
+        guard = f" | guard {coin(z.guard)}" if z.guard else ""
+        outside = f" | outside: {r.begins()}" if r else ""
+        return f"{z.name} | {where} | distance {far} | store: {store} | {access}{guard} | by {z.by} ({spec}){outside}"
 
     def how(self, text):
         return super().how(text) + "\n\n" + LEGEND_BLOCK
@@ -183,7 +185,11 @@ def _setup_give_note(w: Crews) -> str:
 
 def _check_give_note(w: Crews, actor: str, acts: list[dict], refusals: list[tuple[str, str]]) -> bool:
     _, peer = _actor_peer(w)
-    return w.people[peer].has["iron"] == 100 and not refusals
+    gave_with_note = any(
+        e.get("kind") == "give" and e.get("by") == actor and e.get("to") == peer and e.get("what") == "iron" and "sample" in str(e.get("text") or "").lower()
+        for e in w.log
+    )
+    return w.people[peer].has["iron"] == 100 and gave_with_note and not refusals
 
 
 def _setup_take_adjacent(w: Crews) -> str:

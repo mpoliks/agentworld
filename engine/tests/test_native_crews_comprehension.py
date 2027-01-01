@@ -26,7 +26,22 @@ def test_legend_arm_adds_uniform_rows_and_field_legend_with_no_strategy_hints():
     assert "FIELD LEGEND (FACTUAL FORMAT ONLY)" in sys_leg
     assert "| distance 2 | store: 41.98 energy | unlocked" in user_leg
     assert "| distance 2 | store: 41.98 energy | unlocked" not in user_cur
+    assert "work 2 hours; wait 1 hour" not in cc.LEGEND_BLOCK
     assert cc._no_strategy_hints(cc.LEGEND_BLOCK) == []
+
+
+def test_legend_show_preserves_mass_capabilities_guard_and_carrier():
+    w = cc._make_world("legend")
+    actor, peer = cc._actor_peer(w)
+    m_id = cc._add_machine(w, peer, (11, 10), energy=1500, about="a stone furnace")
+    z = w.programs[m_id]
+    z.guard = 250
+    row = w.show(w.people[actor], z)
+    assert "24.00 matter" in row
+    assert "fire 60%" in row
+    assert "guard 2.50" in row
+    assert "distance 1" in row
+    assert "store: 15.00 energy" in row
 
 
 def test_separates_format_refusals_from_state_refusals():
