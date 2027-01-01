@@ -462,7 +462,7 @@ def _live_world_snapshot(
         alerts = radar.day(day, rows, {p.name: p.asleep for p in w.living() if p.asleep} if now else None, terrain["stores"] if now else _stores(terrain, archive.stores(day)))
         found = alerts + found if day >= w.day - 1 else []
     recent = {day: archive.rows(day) for day in (w.day - 1, w.day) if day >= 1}
-    where = {**{p["name"]: (p["x"], p["y"]) for p in people}, **{z.name: z.at for z in w.programs.values()}}
+    where = {**{p["name"]: (p["x"], p["y"]) for p in people}, **{z.name: z.at for z in w.programs.values()}, **{r.name: r.at for r in getattr(w, "relays", {}).values()}}
     counted = _under_orders(archive.rows(max(1, w.day - 1)), people, machines, follow) if isinstance(w, Crews) else {}
     most = room([n for rows in recent.values() for n in _texts(rows)], DAY_WORDS)
     got = [_pieces(day, rows, where, archive.minds, most) for day, rows in recent.items()]
@@ -799,6 +799,7 @@ def build_recorded_payload(path: Path) -> dict:
         where = dict(placed)
         for stand in (morning, state):  # who is gone by the end of the day is drawn where the day found them
             where |= {k: v[0] for k, v in (stand.get("people") or {}).items()} | {f"program {n}": v[0] for n, v in (stand.get("programs") or {}).items()}
+            where |= {f"relay {r['id']}": (r["x"], r["y"]) for r in stand.get("relays") or ()}
         got = _pieces(day, rows, where, minds, room(_texts(rows), each))
 
         stores = _stores(terrain, archive.stores(day))

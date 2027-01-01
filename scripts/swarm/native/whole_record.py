@@ -24,6 +24,7 @@ def plain(game):
         "name": game["name"],
         "seed": game["seed"],
         "days": game["days"],
+        **({"think_scale": game["think_scale"]} if "think_scale" in game else {}),  # only where thinking had another price than usual
         "models": dict(Counter(game["minds"].values())),
         "minds": game["minds"],
         "designs": game["designs"],

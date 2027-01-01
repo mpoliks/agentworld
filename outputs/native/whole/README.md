@@ -30,3 +30,10 @@ Without thoughts and costs. Written by `scripts/swarm/native/whole_record.py`. T
 `crews-bare-free-live-shared-1650.json` is map 1650 with 50 beings and the usual mix of models, days 1 to 30. What came about is told in [the findings](../../../docs/findings/map-1650.md); what was fixed beforehand, and the faults found on the way, are in [the plan](../../../docs/plans/crews.md). Without thoughts and costs, like the others. `python -m scripts.swarm.native.crews_counts FILE` counts the numbers again.
 
 To watch it: `python -m scripts.swarm.native.console`, and choose it under "Worlds". `python -m scripts.swarm.native.console_page OUT outputs/native/whole/crews-bare-free-live-shared-1650.json` writes the same into a folder that needs no server of ours.
+
+
+# Three days with relays and with energy that leaks
+
+`relays-crews-bare-free-live-shared-1752.json` and `relays-crews-bare-free-live-shared-1752-think25.json` are the three-day trial on map 1752: 50 beings, the same start, and thinking at its usual price or at a quarter of it (`think_scale` in the second). What was fixed beforehand is in [the plan](../../../docs/plans/relays.md), and what came out is on [issue 55](https://github.com/mpoliks/agentworld/issues/55).
+
+To be read with one fault of the engine in mind: a body that walks by itself stands at its goal as soon as it sets out, while its being thinks again only when the way is over. So on day 3 Ossa paid Opal, and then used force against them, hours before Opal had arrived and could answer.
