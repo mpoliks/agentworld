@@ -50,7 +50,7 @@ def test_pages_counts_and_errors():
     a = Archive(GAME)
     assert a.pages()["pages"][0] == {"page": 4, "by": "Bo", "model": "y", "day": 2, "lines": 2, "hands": ["Bo", "Cy"], "last": 3}
     rows = {r["name"]: r for r in a.agents()["agents"]}
-    assert rows["Ada"]["public"] == 2 and rows["Ada"]["private"] == 1 and rows["Cy"]["died"] == 3
+    assert rows["Ada"]["public"] == 2 and rows["Ada"]["private"] == 1 and rows["Cy"]["died"] == 2
     assert answer(a, "talk", {"q": "AGREED"})["total"] == 1
     for bad in (("book", {"agent": "Nobody"}), ("page", {"page": "9"}), ("nothing", {})):
         with pytest.raises(KeyError):

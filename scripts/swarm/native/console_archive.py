@@ -50,6 +50,11 @@ def room(lengths: list[int], most: int, least: int = 80) -> int:
     return left[-1] if left else least
 
 
+def machine(who: str) -> int | None:
+    """The number of "program 3", or None for a being."""
+    return int(who.split()[1]) if who.startswith("program ") else None
+
+
 def words_of(e: dict) -> dict[str, str]:
     """What was said or written in an event; of a book ``text`` is the public one."""
     said = {"text": e.get({"program": "about", "rewrite": "code", "book": "public", "added to book": "public"}.get(e["kind"], "text")), "private": e.get("private")}
@@ -97,7 +102,7 @@ class Archive:
         for e in self.log:
             kind, who = e["kind"], e.get("by")
             if kind == "died":
-                died[e["name"]] = e["day"]
+                died[e["name"]] = e["day"] - 1  # it is written down on the morning after their last night
             if who not in n:
                 continue
             if kind in BOOK:
@@ -175,6 +180,23 @@ class Archive:
         begun = self.game.get("demo") or any(e["kind"] != "stores" for e in self.log[self.mornings[last] + 1 :])
         return max(1, min(self.mornings) - 1), last if begun else last - 1
 
+    def rows(self, day: int) -> list[tuple[int, dict]]:
+        """The events of a day with their places in the history: all that stands between its morning and the next.
+
+        So the night after a day belongs to it, and with it who falls asleep, wakes or dies, though the log gives these the number of the next day.
+        """
+        if not self.mornings:
+            return [(i, e) for i, e in enumerate(self.log) if e["day"] == day]
+        begin, end = self.mornings.get(day, -1) + 1, self.mornings.get(day + 1, len(self.log))
+        return [(i, self.log[i]) for i in range(begin, end) if self.log[i]["kind"] != "stores"]
+
+    def stores(self, day: int) -> dict | None:
+        """What was left in the stores of energy when a day was over, as the log has it; None if there are none or the day is not over."""
+        if day + 1 not in self.mornings:
+            return None
+        at = self.mornings[day + 1]
+        return next((e for e in self.log[at : at + 3] if e["kind"] == "stores"), None)
+
     def _first_morning(self, acts: list[dict], after: dict) -> dict[str, list[int]]:
         """Where everybody stood before anything had happened. The log does not say it, but the seed does."""
         if self.game.get("start"):
@@ -200,8 +222,7 @@ class Archive:
         first, last = self.days
         if not first <= day <= last:
             raise KeyError(f"no day {day}: this history has the days {first} to {last}")
-        begin, end = cuts.get(day, -1) + 1, cuts.get(day + 1, len(self.log))
-        rows = [(i, self.log[i]) for i in range(begin, end) if cuts or self.log[i]["day"] == day]
+        rows = self.rows(day)
         before, after = (self.log[cuts[d]] if d in cuts else {} for d in (day, day + 1))
         start = {k: list(v[0]) for k, v in before["people"].items()} if before else self._first_morning([e for _, e in rows], {k: v[0] for k, v in (after.get("people") or {}).items()})
         at = {**start, **{f"program {n}": list(v[0]) for n, v in (before.get("programs") or {}).items()}}
@@ -209,7 +230,7 @@ class Archive:
         hours = self._hours(rows, at)
         most = room([len(t) for _, e in shown for t in words_of(e).values()], ROOM)
         acts = [self._act(i, e, hours[i], at, most) for i, e in shown]  # one after the other, for each act leaves ``at`` as it finds it next
-        other = Counter(e["kind"] for _, e in rows if e["kind"] not in (*SHOWN, "look", "hours", "stores"))
+        other = Counter(e["kind"] for _, e in rows if e["kind"] not in (*SHOWN, "look", "hours"))
         return {"day": day, "hours": "recorded" if any("hour" in e for _, e in rows) else "guessed", "start": start, "acts": acts, "other": dict(other)}
 
     def _hours(self, rows: list[tuple[int, dict]], at: dict) -> dict[int, tuple[float, float | None]]:
@@ -282,8 +303,7 @@ class Archive:
             to, label = [], to  # so many heard it that the history does not name them
         to = to if isinstance(to, list) else [to] if to else []
         for name in (by, *to):
-            if number is None and name.startswith("program "):
-                number = int(name.split()[1])
+            number = machine(name) if number is None else number
         act = {"i": i, "hour": hour[0], "kind": "book" if kind in BOOK else kind, "by": by, "at": list(e["at"]) if kind in ("gather", "program") and "at" in e else at.get(by), "to": to, "label": label or ", ".join(to)}
         if hour[1] is not None:
             act["till"] = hour[1]
