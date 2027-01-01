@@ -107,7 +107,7 @@ def test(ask, rounds=2):
         except No:
             return None
 
-    with ThreadPoolExecutor(32) as pool:
+    with ThreadPoolExecutor(10) as pool:  # each call in flight counts at its worst against the cap
         got = dict(zip(jobs, pool.map(one, jobs), strict=True))
     rows = {(i, r): said for i in range(len(DESIGNS)) for r in range(rounds) if all(said := [got[i, r, k] for k in range(3)])}
     how = {j: middle(said) for j, said in rows.items()}
