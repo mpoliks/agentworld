@@ -15,7 +15,7 @@ const FIRST_CHOICE = 'free-live-shared-1600'; // when the server names no defaul
 const SECONDS_A_DAY = 24; // at 1x: one hour a second
 const SECONDS_A_DAY_WHOLE = 5; // at 1x, for a day that comes without hours
 const DAY_END = 24.6; // the evening is held for a moment before the next day begins
-const SHOT = 4.2; // seconds the camera stays with one act
+const SHOT = 5; // seconds the camera stays with one act
 
 async function apiJson(url, opts = {}) {
   const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
@@ -636,7 +636,7 @@ class WorldLabApp {
     const only = s.selection?.type === 'agent' ? s.selection.id : null;
     let pool;
     if (s.timed) {
-      const ahead = s.hour + 2.2 * s.speed;
+      const ahead = s.hour + s.speed;
       pool = s.acts.filter((a) => a.t > s.hour - 0.2 && a.t <= ahead);
     } else {
       if (this._wholeDay > 0.1 && this._shotDay === s.replayIdx) return;
@@ -660,6 +660,7 @@ class WorldLabApp {
     if (!this.planet.follow?.(best.by)) this.planet.slewTo(best.at[0], best.at[1]);
     const m = machineNumber(best.by);
     s.shown = m === null ? { type: 'agent', id: best.by } : { type: 'machine', id: m };
+    this._hideCaption(); // it spoke of the one the camera leaves
     this._coming = best;
     this.hud.renderCommandBridge(this.hudState, sprites);
   }
