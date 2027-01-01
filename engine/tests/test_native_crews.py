@@ -150,6 +150,16 @@ def test_without_energy_it_stands_still_and_says_so():
     assert z.at != stood and not z.trouble
 
 
+def test_a_cart_without_orders_has_no_trouble_and_a_day_that_is_over_is_told_in_hours():
+    w, a, _ = world()
+    cart, digger = machine(w, a, "a cart to go"), machine(w, a, "a digger to dig")
+    hours(w, 3)
+    assert not cart.trouble and "nothing for it to work on" in digger.trouble
+    a.works, a.until = 0, 24
+    w.bring(a, "iron", 400)
+    assert w.act(a.name, act("build", "new", "4 iron", text="a box")) == "Not done: the day is too short for that."
+
+
 def test_it_takes_from_who_ordered_it_and_from_nobody_else():
     w, a, b = world()
     z = machine(w, a, "a cart to go", energy=10)

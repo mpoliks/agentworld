@@ -41,6 +41,7 @@ PACE, WEIGHT = 3, 6000  # tiles in an hour for a machine that could not be bette
 AT_ONCE, LONG = 6, 12  # tiles that one act of moving goes at most, and hours that one act of work takes at most
 FREE_STEPS = 12  # steps that take no time, in one hour
 SCRAP = 50  # a machine with less matter falls to pieces
+NO_WORK = "it is not made for work of its own"
 LEAKS = "most of what it brings up leaks away"
 ALIKE = 10  # machines that one act can build alike
 BY_HAND = 0.3  # what part of the most hands get of energy. Springs are richer here, and hands work all day; with this they lay by about what they did in the last world
@@ -168,7 +169,7 @@ class Crew:
                 if not p.trouble.startswith(LEAKS):
                     p.trouble = ""
             except (Idle, No) as e:
-                p.trouble = str(e)
+                p.trouble = "" if str(e) == NO_WORK else str(e)  # a cart without orders has no trouble
             return
         used, tries = False, 0
         for _ in range(FREE_STEPS):
@@ -459,7 +460,7 @@ class Crew:
             return
         if any(p.does.get(j) for j in BY_ITSELF):
             raise No("there is nothing for it to work on here")
-        raise No("it is not made for work of its own")
+        raise No(NO_WORK)
 
     def dug(self, p, s, at, k, part):
         what = s["what"]
@@ -740,7 +741,10 @@ class Crew:
         before = self.part.pop((p.name, "building hours"), 0)
         habit = Counter(getattr(p, "habit", None) or {})
         works = p.works
-        said = super().do_build(p, x)
+        try:
+            said = super().do_build(p, x)
+        except No as e:
+            raise (No("the day is too short for that") if "piece of work" in str(e) else e) from None
         p.habit = habit
         self.practise(p, "building", works - p.works)
         self.part[p.name, "building hours"] = before
