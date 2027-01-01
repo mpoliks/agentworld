@@ -111,8 +111,11 @@ OPEN_CASES = {  # name: (how the world is set up, the task, is it done?)
 def open_case(ask, case, seed):
     setup, task, done = OPEN_CASES[case]
     w, a, b = setup(seed)
-    user = w.view(a.name) + f"\n\nTASK FOR THIS CHECK\n{task.format(peer=b.name)}"
-    got = ask("rules", {"json_schema": sr.say(w), "seed": f"open:{case}:{seed}", "messages": [{"role": "system", "content": w.rules() + w.how(sr.HOW)}, {"role": "user", "content": user}]})
+    user, system = w.view(a.name) + f"\n\nTASK FOR THIS CHECK\n{task.format(peer=b.name)}", w.rules() + w.how(sr.HOW)
+    if case == "too far to hear":  # the Open World's rules say that a voice carries 5 tiles, and its form of acts still says the opposite
+        system = system.replace('"to" a name, wherever they are, or "all"', '"to" a name, or "all"')
+        assert "wherever they are, or" not in system
+    got = ask("rules", {"json_schema": sr.say(w), "seed": f"open:{case}:{seed}", "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
     return dict(zip(("passed", "why"), judge_open(w, a, b, done, got["content"]), strict=True))
 
 

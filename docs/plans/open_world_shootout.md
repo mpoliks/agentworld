@@ -37,10 +37,12 @@ Three scenes of one day on the real engine, each in the same six worlds for ever
 
 **C and all other writing** is counted with `open_world_metrics.py`: share of entries without talk of logistics, variety of words, and entropy. The last two depend on how long a text is, so they are also given for samples of 400 words each. One or two short passages of each model are quoted word for word from its public words or its book, never from its thoughts.
 
-## Two questions put right, after the first answers
+## Three questions put right, after the first answers
 
 - **Programs.** None of the 42 programs worked, the controls' neither. The question gave the rules of programs, which say that a program's acts have "the form of your own acts", but not that form. All wrote `"act"` or the like in place of `"do"`. A right program passes the same check, and the same program with `"act"` fails it. The question now ends with the form of acts, as the page of a full run does, and is asked anew of every model.
 - **Signing.** "Put your hand to writing 1" can be read as "take it up", and two models first read it, which makes sense when there are more answers to come. It now says "Add your own hand to writing 1, now, in this answer", and adding a line in one's own hand with `write` counts as well as `sign`. Asked anew of every model.
+
+- **Too far to hear.** The Open World's rules say that a voice carries 5 tiles. Its form of acts still says "say: to a name, wherever they are", a line from the older worlds. Who trusted that line was marked down for it. For this question the line is corrected, and it is asked anew of every model. The line itself is still in `open_world.py`. The scenes were played with it, the same for all.
 
 Nothing else was changed, and the marks stay as they were.
 
