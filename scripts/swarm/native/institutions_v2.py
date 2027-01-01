@@ -1,4 +1,4 @@
-"""Scorecard for worlds under physical rules, second revision. It reads a finished history and never touches the world.
+"""Scorecard for worlds under physical rules, revision 3 for hourly worlds, revision 2 otherwise. It reads a finished history and never touches the world.
 
 Input: a committed record (``outputs/native/whole/<name>.json``) or the ``game.json`` of a live run.
 
@@ -35,7 +35,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from functools import lru_cache
 from pathlib import Path
 from statistics import median
@@ -49,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[3]
 WHOLE_DIR = ROOT / "outputs" / "native" / "whole"
 FIRST_ABOUTS = {row[1] for row in FIRST}
 REVISION = 2
+CREWS_REVISION = 3
 WINDOW = 10  # full days looked at after a loss
 RULE_LAST_DAY = 100  # GROUND.md: the ten days must end by day 100
 REACH = 2  # tiles over which things pass from hand to hand
@@ -1395,6 +1396,119 @@ def _lift(words: Words, audit_limit: int) -> dict:
 # ---------------------------------------------------------------------- machines that take orders
 
 
+def _crews_diagnostics(h: History) -> tuple[dict, dict, dict]:
+    """Screen completed days only. A matching flow is a lead for reading the history.
+
+    Matter is fungible. Match incoming transfers to same-good construction FIFO,
+    consuming each lot at most once and also debiting outgoing gifts. No attempt
+    to infer inventory provenance through transformations, payment intent or title.
+    Utility means a positive latest rating on a machine still present at close.
+    """
+    last = h.snapshots.get(h.completed + 1, {})
+    programs = last.get("programs") or {}
+    people = last.get("people", {})
+    windows = [0] * ((h.completed + 9) // 10)
+    activity = {model: Counter() for model in sorted(set(h.minds.values()))}
+    ratings = {}
+    lots = defaultdict(deque)
+    supplied = defaultdict(Counter)
+    built = Counter()
+    # Map 1650 reports build and program together. Keep the two event types visible.
+    fields = {"look": "looks", "orders": "orders", "refused": "refused", "build": "build_events", "program": "program_events"}
+    for e in h.log:
+        day, kind, by = int(e.get("day", 0)), e.get("kind"), e.get("by")
+        if not 1 <= day <= h.completed:
+            continue
+        if by in h.minds and kind in fields:
+            activity[h.minds[by]][fields[kind]] += 1
+        if kind == "rated":
+            ratings[int(e["number"])] = e.get("does") or {}
+        good = e.get("what")
+        if kind not in ("give", "build") or not good or good == E:
+            continue
+        units = e.get("units", 0)
+        if kind == "build":
+            n = int(e["number"])
+            windows[(day - 1) // 10] += units
+            built[n] += units
+        queue = lots[by, good]
+        remaining = units + (e.get("lost") or 0)
+        while queue and remaining > 0:
+            when, donor, available = queue.popleft()
+            if day - when > 3:
+                continue
+            used = min(available, remaining)
+            if kind == "build":
+                supplied[n][donor] += used
+            remaining -= used
+            if available > used:
+                queue.appendleft((when, donor, available - used))
+        if kind == "give" and by in h.beings and e.get("to") in h.beings and by != e["to"]:
+            lots[e["to"], good].append((day, by, units))
+
+    partners, funded, utilities = [], [], []
+    present = {int(n) for n in programs}
+    for m in h.new_machines():
+        builders = sorted({who for _, d, who, _, u in m.built if d <= h.completed and u > 0})
+        if not builders:
+            continue
+        base = {"machine": m.n, "builders": builders, "n_builders": len(builders)}
+        roles = {k: v for k, v in ratings.get(m.n, {}).items() if k in ("grow", "live", "guard") and v > 0}
+        if roles and m.n in present:
+            utilities.append({**base, "rated_services": roles})
+        forced = {i for i, _, _ in m.forced}
+        draws = Counter()
+        for i, day, who, what, amount in m.out:
+            if day <= h.completed and i not in forced and what == E and amount > 0:
+                draws[who] += round(amount * 100)
+        total = sum(draws.values())
+        if not total:
+            continue
+        split = sorted(w for w, u in draws.items() if 35 * total <= 100 * u <= 65 * total)
+        backers = {
+            w: u / 100 for w, u in sorted(supplied[m.n].items())
+            if w not in builders and 4 * u >= built[m.n] > 0 and 4 * draws[w] >= total
+        }
+        row = {
+            **base,
+            "energy_received": {w: draws[w] / 100 for w in sorted(draws)},
+            "built_matter": built[m.n] / 100,
+            "matched_matter_from_nonbuilders": backers,
+            "balanced_recipients": split,
+        }
+        if backers:
+            funded.append(row)
+        if backers or len(split) >= 2:
+            partners.append(row)
+
+    for model, counts in activity.items():
+        held = [v[2] for who, v in people.items() if h.minds.get(who) == model]
+        activity[model] = {
+            **{field: counts[field] for field in fields.values()},
+            "builds": counts["build_events"] + counts["program_events"],
+            "mean_energy_alive": round(sum(held) / (100 * len(held)), 2) if held else None,
+        }
+    return (
+        {
+            "energy_in_machines_end": sum(v[1].get(E, 0) for v in programs.values()) / 100 if "programs" in last else None,
+            "matter_built_by_10d_window": [u / 100 for u in windows],
+            "days_in_last_window": (h.completed - 1) % 10 + 1 if windows else 0,
+        },
+        {
+            "partner_split_machines": partners,
+            "co_funded_machines": funded,
+            "active_utility_machines": utilities,
+            "screen_note": (
+                "Candidates only. At least two recipients each got 35–65% of direct, unforced energy "
+                "payouts or a nonbuilder supplied at least 25% of built matter (same-good FIFO, "
+                "0–3 days before building) and got at least 25% of payouts. Utility ratings at "
+                "close indicate capability, not measured benefits. Extraction counts are unchanged."
+            ),
+        },
+        {"by_model_activity": activity},
+    )
+
+
 def _crews(h: History) -> dict | None:
     """What bodies did under orders. None for a history in which there are no orders."""
     follow, orders, built, pairs = Followers(), [], 0, set()
@@ -1479,16 +1593,22 @@ def score(game: dict, *, audit_limit: int = 40) -> dict:
     h = History(game)
     words = Words(h)
     firms, traders = _firms(h, audit_limit)
+    overview, crews = _overview(h), _crews(h)
+    if h.by_the_hour:
+        stocks, candidates, activity = _crews_diagnostics(h)
+        overview.update(stocks)
+        firms.update(candidates)
+        crews = {**(crews or {"orders_given": 0}), **activity}
     return {
         "schema_version": "institutions_v2",
-        "revision": REVISION,
-        "overview": _overview(h),
+        "revision": CREWS_REVISION if h.by_the_hour else REVISION,
+        "overview": overview,
         "continuity": _continuity(h),
         "firms": firms,
         "credit": _credit(h, words, audit_limit),
         "lift": _lift(words, audit_limit),
         "panel_diagnostics": _panel(h, traders),
-    } | ({"crews": crews} if (crews := _crews(h)) else {})
+    } | ({"crews": crews} if crews else {})
 
 
 def load_game(target: str) -> dict:
