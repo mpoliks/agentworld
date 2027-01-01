@@ -57,6 +57,10 @@ def analyze(game: dict) -> dict:
     posts = [e for e in log if e.get("kind") == "post"]
     signs = [e for e in log if e.get("kind") == "sign"]
     uses = [e for e in log if e.get("kind") == "use"]
+    arrivals = [e for e in log if e.get("kind") == "arrival"]
+    world_events = [e for e in log if e.get("kind") == "world_event"]
+    newcomer_names = {e.get("name") for e in arrivals if e.get("name")}
+    newcomer_reads = sum(1 for e in log if e.get("kind") == "read" and e.get("by") in newcomer_names)
 
     # Multi-signature charters: distinct writing numbers signed by >= 2 distinct hands
     by_writing: dict[int, set[str]] = {}
@@ -102,6 +106,13 @@ def analyze(game: dict) -> dict:
             "steles_posted": len(posts),
             "signatures_added": len(signs),
             "multi_signature_charters": len(multi_sig),
+        },
+        "macro_and_turnover": {
+            "arrivals_total": len(arrivals),
+            "arrivals_replacements": sum(e.get("reason") == "replacement" for e in arrivals),
+            "arrivals_wanderers": sum(e.get("reason") == "frontier_wanderer" for e in arrivals),
+            "newcomer_reads": newcomer_reads,
+            "regional_drifts_triggered": sum(e.get("event") in ("regional_desiccation", "regional_bloom") for e in world_events),
         },
         "discourse": {
             "speech": _discourse_stats(say_texts),

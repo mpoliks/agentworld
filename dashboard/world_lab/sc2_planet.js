@@ -1559,6 +1559,14 @@ export class UnifiedPlanetEngine {
         this.onGround.add(pos, n, rad * 0.65 * pulse, FLAME, 0.55, 0, 1, 0.86, 0.06);
       } else if (ev.event === 'anomaly_surge') {
         this.onGround.add(pos, n, rad * 0.55 * pulse, RELAY_CYAN, 0.42, 0, 1, 0.90, 0.04);
+      } else if (ev.event === 'regional_desiccation') {
+        const sev = Math.max(0.2, Number(ev.severity) || 0.5);
+        this.onGround.add(pos, n, rad * 0.85, AMBER, 0.14 * sev, 0, 0);
+        this.onGround.add(pos, n, rad * 0.85 * pulse, FLAME, 0.42 * sev, 0, 1, 0.92, 0.035);
+      } else if (ev.event === 'regional_bloom') {
+        const sev = Math.max(0.2, Number(ev.severity) || 0.5);
+        this.onGround.add(pos, n, rad * 0.85, SPEECH, 0.14 * sev, 0, 0);
+        this.onGround.add(pos, n, rad * 0.85 * pulse, PICKED, 0.44 * sev, 0, 1, 0.92, 0.035);
       }
     }
   }

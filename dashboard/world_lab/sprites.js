@@ -54,12 +54,12 @@ export function resolveFactionKey(model) {
   for (const key of FACTION_KEYS) {
     if (raw.includes(key) || key.includes(raw)) return key;
   }
-  if (raw.includes('deepseek')) return 'deepseek41';
-  if (raw.includes('qwen')) return 'qwen4';
-  if (raw.includes('inkling') || raw.includes('human') || raw.includes('gold')) return 'inkling2mini';
-  if (raw.includes('gpt') || raw.includes('oss')) return 'gptoss120b';
+  if (raw.includes('deepseek') || raw.includes('aion')) return 'deepseek41';
+  if (raw.includes('qwen') || raw.includes('dolphin') || raw.includes('venice')) return 'qwen4';
+  if (raw.includes('inkling') || raw.includes('human') || raw.includes('gold') || raw.includes('mistral')) return 'inkling2mini';
+  if (raw.includes('gpt') || raw.includes('oss') || raw.includes('cydonia') || raw.includes('skyfall')) return 'gptoss120b';
   if (raw.includes('gemma') || raw.includes('gemini')) return 'gemma4';
-  if (raw.includes('kimi') || raw.includes('moon')) return 'kimi31pro';
+  if (raw.includes('kimi') || raw.includes('moon') || raw.includes('grok')) return 'kimi31pro';
   // Deterministic fallback hash so any unknown model keeps a consistent faction skin
   let h = 0;
   for (let i = 0; i < raw.length; i++) h = ((h * 31) + raw.charCodeAt(i)) >>> 0;

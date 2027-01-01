@@ -117,7 +117,7 @@ export function toLabel(to) {
 
 const WORDS = new Set(['say', 'wrote', 'signal', 'post', 'sign']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay', 'anomaly', 'combine', 'world_event']);
+const NEWS = new Set(['force', 'died', 'born', 'arrival', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay', 'anomaly', 'combine', 'world_event']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -215,6 +215,8 @@ export function actWords(a) {
       return say('dies');
     case 'born':
       return say(first ? `has a child, ${first}` : 'is born');
+    case 'arrival':
+      return say(`arrives from the frontier${place(a.at)}${a.biome ? ` (${a.biome})` : ''}`);
     case 'relay': {
       const rid = a.id === null || a.id === undefined ? '' : ` #${a.id}`;
       const pay = a.reward ? ` for ${num(a.reward, 1)} energy` : '';

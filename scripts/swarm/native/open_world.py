@@ -61,6 +61,11 @@ SIGNAL_COST = 10  # 0.10E per tower hop out of the tower's store
 MONOLITH_BEACON_RANGE = 32  # range of an activated grooved monolith
 COMBINE_MIN = 100  # minimum 1.00 of each input to attempt synthesis
 TONIC_COST = 100  # 1.00 tonic consumed by use
+DRIFT_START = 14  # day when slow regional desiccation + distant bloom begin
+DRIFT_RAMP = 14  # days over which regional drift ramps to full strength
+DRIFT_END = 52  # day through which the continental shift persists
+DRIFT_RADIUS = 22  # tile radius of a regional drift basin
+ARRIVAL_INTERVAL = 10  # periodic newcomer wave cadence (days)
 
 # ------------------------------------------------------------------ Six Physical Biomes
 
@@ -365,12 +370,15 @@ class OpenWorldMixin:
     many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
 
     def __init__(self, seed, people=150, size=None, **k):
+        self.initial_people = people
         self.biomes = None
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
         self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
         self.custom_compounds: dict[str, dict] = {}  # name -> {inputs, traits, desc, maker, day}
-        self.world_events: list[dict] = []  # active continental events (dust_storm, etc.)
+        self.world_events: list[dict] = []  # active continental events (dust_storm, regional drift, etc.)
+        self.regional_drifts: list[dict] = []  # slow multi-week regional desiccation & bloom schedules
+        self.arrivals: list[dict] = []  # generational / frontier newcomer log
         self.chemist = None  # optional LLM naturalist judge(mats, text) -> {name, traits, yield, desc}
         self.temperaments: dict[str, str] = {}
         self.tonic_until: dict[str, int] = {}  # being -> day through which tonic eases living cost
@@ -384,6 +392,7 @@ class OpenWorldMixin:
         self._place_anomalies()
         self._apply_starting_diversity()
         self._seed_biome_deposits()
+        self._plan_regional_drift()
         self.audit()
 
     # ------------------------------------------------------------------ deterministic world enrichment
@@ -518,6 +527,60 @@ class OpenWorldMixin:
             # Axis 4: Existential temperament (non-economic)
             self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
 
+    def _plan_regional_drift(self):
+        """Schedule a deterministic continental push+pull (desiccation in one valley, bloom in a distant valley)."""
+        rng = random.Random(f"{self.seed}:drift")
+        centers = list(getattr(self, "settlement_centers", ()))
+        if len(centers) < 2:
+            centers = [(self.size // 4, self.size // 4), (3 * self.size // 4, 3 * self.size // 4)]
+        dry_at = rng.choice(centers)
+        bloom_at = max(centers, key=lambda c: dist(c, dry_at))
+        radius = min(DRIFT_RADIUS, max(10, self.size // 10))
+        self.regional_drifts = [
+            {
+                "event": "regional_desiccation",
+                "at": list(dry_at),
+                "radius": radius,
+                "start": DRIFT_START,
+                "ramp": DRIFT_RAMP,
+                "until": DRIFT_END,
+                "biome": self.biomes.at(dry_at),
+                "announced": False,
+            },
+            {
+                "event": "regional_bloom",
+                "at": list(bloom_at),
+                "radius": radius,
+                "start": DRIFT_START,
+                "ramp": DRIFT_RAMP,
+                "until": DRIFT_END,
+                "biome": self.biomes.at(bloom_at),
+                "announced": False,
+            },
+        ]
+
+    def _drift_severity(self, drift: dict, day: int | None = None) -> float:
+        d = self.day if day is None else day
+        if d < drift["start"] or d > drift["until"]:
+            return 0.0
+        return min(1.0, max(0.0, (d - drift["start"] + 1) / max(1, drift["ramp"])))
+
+    def _active_drift_at(self, pos: tuple[int, int]) -> tuple[str | None, float]:
+        for dr in self.regional_drifts:
+            sev = self._drift_severity(dr)
+            if sev > 0.0 and dist(pos, tuple(dr["at"])) <= dr["radius"]:
+                return dr["event"], sev
+        return None, 0.0
+
+    def springs(self, at, n):
+        base = super().springs(at, n)
+        kind, sev = self._active_drift_at(at)
+        if kind == "regional_desiccation":
+            return max(0, round(base * (1.0 - 0.72 * sev)))
+        if kind == "regional_bloom":
+            return round(base * (1.0 + 0.65 * sev))
+        return base
+
     def holders(self):
         return [*super().holders(), *self.anomalies.values()]
 
@@ -615,6 +678,11 @@ class OpenWorldMixin:
                 mult *= 0.85
             if any(a.archetype == "luminescent_sink" and a.active(self.day) and dist(p.at, a.at) <= a.radius for a in self.anomalies.values()):
                 mult *= 0.75
+            drift_kind, drift_sev = self._active_drift_at(p.at)
+            if drift_kind == "regional_desiccation":
+                mult *= 1.0 + 0.14 * drift_sev
+            elif drift_kind == "regional_bloom":
+                mult *= 1.0 - 0.10 * drift_sev
             if self.tonic_until.get(p.name, 0) >= self.day:
                 mult *= 0.60
             return max(1, round(c * mult))
@@ -1055,9 +1123,112 @@ class OpenWorldMixin:
                         ew = "east" if dx > 2 else "west" if dx < -2 else ""
                         self.tell(p, f"A faint resonant hum drifts from the {ns}{ew or 'nearby'}: {a.clue}.")
 
+        # 4. Slow regional climate / resource drift (desiccation push + distant bloom pull)
+        self.world_events = [ev for ev in self.world_events if ev.get("event") not in ("regional_desiccation", "regional_bloom")]
+        for dr in self.regional_drifts:
+            sev = self._drift_severity(dr)
+            if sev <= 0.0:
+                continue
+            b_label = BIOMES[dr["biome"]]["label"]
+            if dr["event"] == "regional_desiccation":
+                text = f"The {b_label} basin around {dr['at'][0]},{dr['at'][1]} is slowly drying out ({round(sev * 100)}% severity)."
+            else:
+                text = f"Deep springs and seams are surging in the {b_label} basin around {dr['at'][0]},{dr['at'][1]} ({round(sev * 100)}% strength)."
+            ev = {
+                "event": dr["event"],
+                "at": list(dr["at"]),
+                "radius": dr["radius"],
+                "until": dr["until"],
+                "biome": dr["biome"],
+                "severity": round(sev, 2),
+                "text": text,
+            }
+            self.world_events.append(ev)
+            if not dr["announced"]:
+                dr["announced"] = True
+                self.note("world_event", **ev)
+                for p in self.awake():
+                    d_here = dist(p.at, tuple(dr["at"]))
+                    if dr["event"] == "regional_desiccation" and d_here <= dr["radius"]:
+                        self.tell(p, "The local springs run noticeably shallower this morning; dry salt crust widens along the vents.")
+                    elif dr["event"] == "regional_bloom" and d_here <= dr["radius"]:
+                        self.tell(p, "Warm subterranean tremors open richer seepage through the ground around you.")
+                    elif dr["event"] == "regional_bloom" and d_here > dr["radius"] and rng.random() < 0.20:
+                        dx, dy = dr["at"][0] - p.at[0], dr["at"][1] - p.at[1]
+                        ns = "south" if dy > 6 else "north" if dy < -6 else ""
+                        ew = "east" if dx > 6 else "west" if dx < -6 else ""
+                        self.tell(p, f"Distant low tremors roll in from the {ns}{ew or 'horizon'}, carrying warm mineral dust.")
+
+    def _spawn_newcomer(self, rng: random.Random, at: tuple[int, int], reason: str):
+        """Spawn a blank-slate newcomer through super().born() using isolated arrivals RNG (zero self.rng perturbation)."""
+        saved_rng, saved_names = self.rng, self.names
+        try:
+            self.rng, self.names = rng, []
+            p = super().born(at, parent=None)
+        finally:
+            self.rng, self.names = saved_rng, saved_names
+        name = p.name
+        start_e = rng.randint(1800, 2800)
+        self.bring(p, E, start_e)
+        b_info = self.biomes.info(at)
+        if rng.random() < 0.55:
+            self.bring(p, rng.choice(b_info["native"]), 200)
+        p.habit = Counter({rng.choice((*b_info["native"], "building")): rng.randint(6, 12)})
+        self.temperaments[name] = rng.choice(TEMPERAMENTS)
+        p.memory = (
+            f"You arrived on day {self.day} at the rim of the {b_info['label']} ({b_info['sense']}), "
+            f"knowing nobody here and carrying no record of what came before. "
+            f"Steles, writings, or locals nearby may tell what this land holds."
+        )
+        # Ensure blank local books exist and zero private recipes are pre-known
+        if hasattr(self, "book"):
+            self.book(name)
+        rec = {"day": self.day, "name": name, "at": list(at), "biome": self.biomes.at(at), "reason": reason, "energy": start_e}
+        self.arrivals.append(rec)
+        self.note("arrival", **rec)
+        return p
+
+    def _process_arrivals(self):
+        """Generational / frontier newcomer turnover using isolated seed:arrivals:day RNG."""
+        rng = random.Random(f"{self.seed}:arrivals:{self.day}")
+        living_now = len(self.living())
+        max_pop = self.initial_people + max(3, self.initial_people // 25)
+        to_spawn: list[str] = []
+
+        # 1. Replace fallen seats (up to 2 per morning) so dynasties/legacy continue without shrinking to zero
+        if living_now < self.initial_people:
+            need = min(2, self.initial_people - living_now)
+            to_spawn.extend(["replacement"] * need)
+        # 2. Periodic frontier wanderers every ARRIVAL_INTERVAL days (bounded by max_pop cap)
+        elif self.day % ARRIVAL_INTERVAL == 0 and living_now < max_pop:
+            to_spawn.append("frontier_wanderer")
+
+        if not to_spawn:
+            return
+
+        centers = list(getattr(self, "settlement_centers", ()))
+        for reason in to_spawn:
+            if centers and rng.random() < 0.75:
+                cx, cy = rng.choice(centers)
+                # Spawn at valley rim (5-10 tiles out) so newcomers walk in as strangers and encounter steles/locals
+                dx = rng.choice((-1, 1)) * rng.randint(5, 10)
+                dy = rng.choice((-1, 1)) * rng.randint(5, 10)
+                at = (max(1, min(self.size - 2, cx + dx)), max(1, min(self.size - 2, cy + dy)))
+            else:
+                at = (rng.randrange(2, self.size - 2), rng.randrange(2, self.size - 2))
+            self._spawn_newcomer(rng, at, reason)
+
+        # Keep latest morning "day" log snapshot synchronized with arriving newcomers
+        for entry in reversed(self.log):
+            if entry.get("kind") == "day" and entry.get("day") == self.day:
+                entry["people"] = {p.name: [list(p.at), int(p.awake), p.has[E], len(p.memory)] for p in self.living()}
+                break
+        self.audit()
+
     def end_day(self):
         self._continental_events()
         super().end_day()
+        self._process_arrivals()
 
     def note(self, kind, **more):
         if kind == "day":
@@ -1126,6 +1297,11 @@ class OpenWorld(OpenWorldMixin, Relays):
         for line in text.split("\n"):
             if line.startswith("Places: "):
                 lines.append(f"Biome: {b['label']} ({b['sense']}).")
+                drift_kind, drift_sev = self._active_drift_at(p.at)
+                if drift_kind == "regional_desiccation" and drift_sev > 0.0:
+                    lines.append("Seasonal shift here: local springs are drying out and dry salt crust widens along the vents.")
+                elif drift_kind == "regional_bloom" and drift_sev > 0.0:
+                    lines.append("Seasonal shift here: warm tremors and rich seepage swell the ground.")
                 lines.append(fog_places)
                 if anom_line:
                     lines.append(anom_line)

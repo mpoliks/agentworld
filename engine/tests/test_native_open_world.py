@@ -263,3 +263,73 @@ def test_continental_events_dust_storm_and_matched_determinism():
     assert "Not done" in blocked
     w1.audit()
 
+
+def test_regional_climate_drift_push_pull_and_determinism():
+    w1 = OpenWorld(2010, people=50)
+    w2 = OpenWorld(2010, people=50)
+    assert w1.regional_drifts == w2.regional_drifts
+    assert len(w1.regional_drifts) == 2
+    dry = next(d for d in w1.regional_drifts if d["event"] == "regional_desiccation")
+    bloom = next(d for d in w1.regional_drifts if d["event"] == "regional_bloom")
+    dry_at, bloom_at = tuple(dry["at"]), tuple(bloom["at"])
+
+    # Advance to Day 20 (mid-ramp of desiccation + bloom)
+    for _ in range(19):
+        w1.end_day()
+        w2.end_day()
+    assert w1.day == 20
+    assert w1._drift_severity(dry) > 0.4
+    assert w1._drift_severity(bloom) > 0.4
+
+    # Desiccation lowers spring flow; bloom boosts spring flow
+    assert w1.springs(dry_at, 1000) < 750
+    assert w1.springs(bloom_at, 1000) > 1200
+
+    # Sensory cue surfaces in view() when standing in the drying basin
+    p = next(iter(w1.awake()))
+    p.at = dry_at
+    assert "local springs are drying out" in w1.view(p.name)
+    p.at = bloom_at
+    assert "warm tremors and rich seepage" in w1.view(p.name)
+
+    # Identical world_events across matched seeds
+    e1 = [e for e in w1.log if e["kind"] == "world_event" and e.get("event") in ("regional_desiccation", "regional_bloom")]
+    e2 = [e for e in w2.log if e["kind"] == "world_event" and e.get("event") in ("regional_desiccation", "regional_bloom")]
+    assert len(e1) == 2 and e1 == e2
+    w1.audit()
+
+
+def test_generational_newcomer_turnover_blank_slate_and_conservation():
+    w = OpenWorld(2011, people=50)
+    # Give a veteran a discovered recipe so we can verify newcomers don't inherit private recipes
+    vet = next(iter(w.people.values()))
+    w.known_recipes.setdefault(vet.name, set()).add("steel")
+
+    # Advance to Day 10 -> periodic frontier wanderer arrives
+    for _ in range(9):
+        w.end_day()
+    assert w.day == 10
+    assert any(a["reason"] == "frontier_wanderer" for a in w.arrivals)
+    newcomer_name = w.arrivals[0]["name"]
+    nc = w.people[newcomer_name]
+    assert nc.parent is None
+    assert "knowing nobody here" in nc.memory
+    assert "steel" not in w.known_recipes.get(newcomer_name, set())
+    # Morning day snapshot includes the arriving newcomer
+    last_day = next(e for e in reversed(w.log) if e["kind"] == "day")
+    assert newcomer_name in last_day["people"]
+
+    # Force a death and verify replacement arrival spawns next morning with exact audit
+    victim = next(p for p in w.living() if p.name != newcomer_name)
+    victim.gone = "died"
+    w.fall(victim)
+    # Also mark one more dead so living < initial_people (since 1 wanderer was already added)
+    victim2 = next(p for p in w.living() if p.name != newcomer_name)
+    victim2.gone = "died"
+    w.fall(victim2)
+    before_repl = sum(a["reason"] == "replacement" for a in w.arrivals)
+    w.end_day()
+    assert sum(a["reason"] == "replacement" for a in w.arrivals) > before_repl
+    w.audit()
+
+
