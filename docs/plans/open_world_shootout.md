@@ -120,3 +120,7 @@ For each 50 seats, 16 new ones (32%): **aion2 6, mistral5flash 6, grok43 4**; an
 - If voice matters more than competence, one or two of each 50 could be cydonia24b, as a talker.
 
 Six runs a scene, one day each, with others who do not answer: this shows leanings on a first day and nothing about what comes of them in 45 days.
+
+### Approved
+
+Marek approved this cast on 1 January 2027. It is `handover.OPEN_PANEL`, and `anything_run --open-world` plays with it. The faults that the shootout found in the page were put right before any run; the scenes above were played with the page as it was then (commit `46b1083`). What comes first: [open_world_trial.md](open_world_trial.md).

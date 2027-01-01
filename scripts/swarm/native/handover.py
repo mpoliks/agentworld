@@ -29,20 +29,24 @@ WAYS = {"as-it-was": (False, True), "new-minds": (True, True), "no-notes": (Fals
 AGAIN = 10
 PEOPLE, JUDGE = 50, "gptoss120b"
 PANEL = {"kimi31pro": ("low", 1, 410), "deepseek41": ("low", 8, 1290), "inkling2mini": ("low", 15, 175), "qwen4": ("none", 11, 275), "gptoss120b": ("low", 11, 430), "gemma4": ("none", 4, 190)}
+# the cast of the Open World, approved on 1 January 2027; why these: docs/plans/open_world_shootout.md. The usual tokens of the three new ones are the middle of their answers in its scenes
+OPEN_PANEL = {"kimi31pro": ("low", 1, 410), "deepseek41": ("low", 5, 1290), "inkling2mini": ("low", 10, 175), "qwen4": ("none", 8, 275), "gptoss120b": ("low", 7, 430), "gemma4": ("none", 3, 190),
+              "aion2": ("low", 6, 1460), "mistral5flash": ("low", 6, 1260), "grok43": ("low", 4, 490)}  # fmt: skip
 
 
-def seats(seed, new, people=PEOPLE):
+def seats(seed, new, people=PEOPLE, cast=None):
     """Which model each seat thinks with; more people are a multiple of the usual number, in the same mix. Anew: the same mix, and no seat keeps its model."""
+    cast = cast or PANEL
     if people < 1 or people % PEOPLE:
         raise SystemExit(f"The number of people has to be a multiple of {PEOPLE}")
-    panel = [m for m, v in PANEL.items() for _ in range(v[1] * people // PEOPLE)]
+    panel = [m for m, v in cast.items() for _ in range(v[1] * people // PEOPLE)]
     random.Random(seed).shuffle(panel)  # as sandbox_run.Minds does it
     if not new:
         return panel
     rng = random.Random(f"{seed}:new")
-    order = rng.sample(list(PANEL), len(PANEL))
+    order = rng.sample(list(cast), len(cast))
     line = sorted(range(len(panel)), key=lambda i: (order.index(panel[i]), rng.random()))  # seats, model by model
-    most = max(v[1] for v in PANEL.values()) * people // PEOPLE
+    most = max(v[1] for v in cast.values()) * people // PEOPLE
     dealt = {i: panel[line[(k + most) % len(line)]] for k, i in enumerate(line)}
     return [dealt[i] for i in range(len(panel))]
 

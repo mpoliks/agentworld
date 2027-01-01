@@ -62,6 +62,10 @@ def test_diverse_starting_states_and_freed_voice():
     assert "THE WIDE LAND, BIOMES & STRANGE PLACES" in rules_text
     assert "LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS" in rules_text
     assert "reaches them wherever they are" not in rules_text
+    # the form of acts says the same as the rules, and neither speaks of what holds for the whole land
+    assert "wherever they are" not in how_text and f"for those within {HEAR_LOCAL} tiles" in how_text
+    assert "search all writings" not in how_text and "all public books" not in how_text and "all that can be read from where you are" in how_text
+    assert "the public books of others" not in rules_text and "the public books of those within" in rules_text
     for banned in ("market", "price", "profit", "wage", "firm", "contract", "credit", "strategy"):
         assert not re.search(rf"\b{banned}s?\b", rules_text, flags=re.IGNORECASE), banned
 
@@ -333,3 +337,80 @@ def test_generational_newcomer_turnover_blank_slate_and_conservation():
     w.audit()
 
 
+def test_a_search_goes_only_through_what_can_be_read_from_here():
+    w = OpenWorld(2010, people=50)
+    a = w.awake()[0]
+    far = max(w.awake(), key=lambda q: dist(q.at, a.at))
+    near = next(q for q in w.awake() if q not in (a, far))
+    near.at = (a.at[0], a.at[1])
+    look = {"do": "read", "to": "all", "what": "", "units": 0, "text": "quartz copper"}
+    for q in (far, near):
+        w.bring(q, "clay", 300)
+        w.book(q.name)["public"].append((1, f"{q.name} put quartz and copper together."))
+    assert dist(far.at, a.at) > 40
+    got = w.act(a.name, look)
+    assert near.name in got and far.name not in got
+    # it goes on working once somebody has written a scroll, which it did not
+    assert "Posted writing 1" in w.act(near.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Copper and quartz wake the ring."})
+    assert "Posted writing 2" in w.act(far.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Quartz and copper do nothing."})
+    got = w.act(a.name, look)
+    assert "writing 1" in got and "wake the ring" in got and "writing 2" not in got and far.name not in got
+    # and a stele stands on the page once
+    assert w.view(a.name).count("writing 1 at") == 1
+
+
+def test_the_ring_hums_only_while_it_works():
+    w = OpenWorld(2011, people=50)
+    a, ring = w.awake()[0], next(x for x in w.anomalies.values() if x.archetype == "vitrified_ring")
+    a.at = ring.at
+    assert "humming" not in w.view(a.name) and "vitrified pillars" in w.view(a.name)
+    ring.active_until = w.day + 2
+    assert "humming softly" in w.view(a.name)
+
+
+def test_the_cast_of_the_open_world_is_the_one_approved_and_the_same_for_every_price():
+    from scripts.swarm.native import handover, model_screen
+
+    cast = handover.OPEN_PANEL
+    assert sum(v[1] for v in cast.values()) == handover.PEOPLE
+    assert {m: v[1] for m, v in cast.items() if m not in handover.PANEL} == {"aion2": 6, "mistral5flash": 6, "grok43": 4}
+    assert all(m in model_screen.HOSTS | model_screen.NONE | model_screen.MORE for m in cast)
+    deal = handover.seats(7, False, 150, cast)
+    assert len(deal) == 150 and deal.count("aion2") == 18 and deal == handover.seats(7, False, 150, cast)
+    assert sorted(handover.seats(7, False)) == sorted(m for m, v in handover.PANEL.items() for _ in range(v[1]))  # the older worlds keep theirs
+
+
+def test_the_runner_plays_an_open_world_with_stand_ins_and_goes_on_with_it(tmp_path, monkeypatch):
+    import json
+    import pickle
+    import sys
+
+    from scripts.swarm.native import anything_run, handover
+    from scripts.swarm.native import hive_run as hr
+
+    asked = set()
+
+    class Scripted:
+        def __init__(self, m, *a, **k):
+            self.m, self.most = m, 0
+
+        def __call__(self, payload):
+            asked.add(self.m)
+            acts = [{"do": "gather", "to": "", "what": "", "units": 2, "text": ""}, {"do": "say", "to": "all", "what": "", "units": 0, "text": "Hello."}, {"do": "read", "to": "all", "what": "", "units": 0, "text": ""}]
+            return {"content": json.dumps({"think": "", "private": "a", "public": "b", "acts": acts, "then": "done"}), "tokens": 200, "cost": 0}
+
+    monkeypatch.setattr(hr, "OUT", tmp_path)
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Scripted)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    monkeypatch.setattr(sandbox_run, "spares", lambda m: ())
+    monkeypatch.setattr(anything_run.subprocess, "check_output", lambda *a, **k: "")
+    for days in ("1", "2"):
+        monkeypatch.setattr(sys, "argv", ["x", "--open-world", "--seed", "9", "--days", days, "--cap", "1", "--think-scale", "0.25", "--spend-approved"])
+        anything_run.main()
+    folder = tmp_path / "sandbox-open-9-think25"
+    w = pickle.loads((folder / "days" / "3.pkl").read_bytes())
+    game = json.loads((folder / "game.json").read_text())
+    assert type(w) is OpenWorld and w.think_scale == 0.25 and w.engineer is None
+    assert set(handover.OPEN_PANEL) <= asked and [game["minds"][n] for n in list(w.people)[:50]] == handover.seats(9, False, 50, handover.OPEN_PANEL)
+    assert sum(e["kind"] == "looked up" for e in w.log) >= 100 and not any("unclear" in json.dumps(e) for e in w.log)

@@ -18,7 +18,7 @@ from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
 from scripts.swarm.native import cost_ledger, engineer, weapons
 from scripts.swarm.native import hive_run as hr
-from scripts.swarm.native.model_screen import SPARES, Brief, host, spares
+from scripts.swarm.native.model_screen import LOOSE, SPARES, Brief, host, spares
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
 from scripts.swarm.native.sandbox import KINDS, MATTER, E, No, Sandbox
 
@@ -72,6 +72,8 @@ class Room(Brief):
 
     def body(self, payload):
         got = {**super().body(payload), "max_tokens": self.most}
+        if self.name in LOOSE:
+            got["response_format"] = {"type": "json_object"}
         return {**got, "reasoning": {"enabled": False}} if payload.get("plain") and self.name in PLAIN else got
 
 

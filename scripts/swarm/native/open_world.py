@@ -18,8 +18,9 @@ from collections import Counter
 
 from scripts.swarm.native.crews import JOBS as CREWS_JOBS
 from scripts.swarm.native.crews import CrewsGround
+from scripts.swarm.native.free_words import READ
 from scripts.swarm.native.industry import FROM, RAWS
-from scripts.swarm.native.recorded import ENTRY, MINE, OPEN
+from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
 from scripts.swarm.native.relays import Relayed, Relays
 from scripts.swarm.native.sandbox import (
     GATHER,
@@ -164,7 +165,8 @@ SENSORY_DEPOSIT = {
 ANOMALY_KINDS: dict[str, dict] = {
     "vitrified_ring": {
         "title": "Vitrified Ring",
-        "clue": "a ring of warm vitrified pillars humming softly; dust drifts inward",
+        "clue": "a ring of warm vitrified pillars; dust drifts inward",
+        "stirred": "a ring of warm vitrified pillars humming softly; dust drifts inward",
         "inspected": "shallow sockets of fused copper and clear crystal ring the inner plinth",
         "need": {"quartz": 300, "copper": 300},
         "duration": 10,
@@ -343,6 +345,10 @@ class Anomaly:
 
     def active(self, day: int) -> bool:
         return self.active_until >= day
+
+    def looks(self, day: int) -> str:
+        """What the eye and ear make of it that day; some look or sound different while they are active."""
+        return ANOMALY_KINDS[self.archetype].get("stirred", self.clue) if self.active(day) else self.clue
 
     def plain(self, day: int) -> dict:
         return {
@@ -794,6 +800,23 @@ class OpenWorldMixin:
             return self.look_up(p, q.name, "public", x.get("text") or "")
         return super().do_read(p, x)
 
+    def search(self, p, words):
+        """Through what could also be read one by one from here: writings carried or in sight, and the public books of those near. Never the whole world."""
+        every = [(d, f"public book of {n}, day {d}: {t}") for n, b in self.books.items() if n != p.name and self.people[n].gone != "merged" and dist(self.people[n].at, p.at) <= SEE for d, t in b["public"]]
+        for r in self.writings.values():
+            try:
+                self._find_physical_writing(p, r.name)
+            except No:
+                continue
+            every += [(self.day, f"{r.name}, {hand}: {t}") for hand, t in r.lines]
+        every = [t for _, t in sorted(every, key=lambda e: e[0])]
+        lines = self.having(every, words) if words else every
+        some = newest([(0, t) for t in lines], READ)
+        self.note("looked up", by=p.name, whose="near", which="public", words=" ".join(words), found=len(lines), shown=len(some))
+        if not some:
+            return "Nothing that can be read from here" + (" has these words." if words else ".")
+        return f"{len(lines)} of {len(every)} entries and lines that can be read from here" + (" have these words" if words else "") + f"; the last {len(some)}:\n" + "\n".join(f"- {t}" for _, t in some)
+
     def _find_physical_writing(self, p, name: str) -> Writing:
         n = int(str(name).split()[-1])
         r = self.writings.get(n)
@@ -905,7 +928,7 @@ class OpenWorldMixin:
             self.note("inspect", by=p.name, target=a.name, at=list(a.at), archetype=a.archetype)
             held = ", ".join(f"{coin(k)} {m}" for m, k in a.has.items() if k) or "nothing"
             state = f"active until day {a.active_until}" if a.active(self.day) else "dormant"
-            return f"{a.name} at {a.at[0]},{a.at[1]} ({state}): {a.clue}. Closer look: {a.inspected_clue}. Inside it lies: {held}."
+            return f"{a.name} at {a.at[0]},{a.at[1]} ({state}): {a.looks(self.day)}. Closer look: {a.inspected_clue}. Inside it lies: {held}."
 
         # Otherwise survey all deposits within sight (or lens-boosted sight)
         reach = SEE + (2 if p.has["lens"] >= 100 else 0)
@@ -1275,7 +1298,7 @@ class OpenWorld(OpenWorldMixin, Relays):
         near_anoms = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
         anom_line = (
             "Strange landmarks in sight: "
-            + "; ".join(f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.clue}" for a in near_anoms)
+            + "; ".join(f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.looks(self.day)}" for a in near_anoms)
             + "."
             if near_anoms
             else ""
@@ -1288,8 +1311,7 @@ class OpenWorld(OpenWorldMixin, Relays):
             if near_steles
             else ""
         )
-        carried = [r for r in self.writings.values() if not r.gone and r.holder == name]
-        held_line = ("Writings you carry: " + "; ".join(f"{r.name}: {r.begins()}" for r in carried) + ".") if carried else ""
+        loose = [r for r in self.writings.values() if not r.gone and not getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE]
         # Swap exact Places line for fog-aware sensory Places line
         places = sorted((a for a in self.sites if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
         fog_places = "Places: " + ("; ".join(self.about_site(at, viewer=name) + (" HERE" if at == p.at else "") for at in places) or "none") + "."
@@ -1307,8 +1329,9 @@ class OpenWorld(OpenWorldMixin, Relays):
                     lines.append(anom_line)
                 if stele_line:
                     lines.append(stele_line)
-                if held_line:
-                    lines.append(held_line)
+            elif line.startswith("Writings: "):  # the steles among them have their own line above
+                if loose:
+                    lines.append("Writings on the ground: " + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]}, of {r.stuff}, begins {r.begins()}" for r in loose) + ".")
             else:
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
@@ -1332,6 +1355,10 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
         # Remove contradictory global-reach line from legacy Crews rules
         base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
         base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
+        base = base.replace(
+            "Earlier ones, and the public books of others, can be looked up by words or by day. When somebody is gone, their public book can still be read.",
+            f"Earlier ones, and the public books of those within {SEE} tiles, can be looked up by words or by day. When somebody is gone, their public book can still be read where they fell.",
+        )
         return base + extra
 
     def how(self, text):
@@ -1342,6 +1369,12 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
         if start != -1 and end != -1:
             freed = f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books — write whatever you choose: thoughts, rumours, doubts, plans, poems, warnings, bargains, or leave either brief (at most {ENTRY} characters each); '
             out = out[:start] + freed + out[end:]
+        for old, new in (
+            ('"to" a name, wherever they are, or "all" for those who can hear you;', f'"to" a name or "all", for those within {HEAR_LOCAL} tiles; farther only to a name, and from beside a powered signal machine;'),
+            ('a name for the public book of that being,', f'a name for the public book of that being, within {SEE} tiles,'),
+            ('"all" to search all writings and all public books,', '"all" to search all that can be read from where you are,'),
+        ):
+            out = out.replace(old, new)
         out += (
             '\n- inspect: examine nearby ground deposits or an unexplained landmark ("to" = "anomaly 1" or "").'
             '\n- combine: test two materials together ("what" = e.g. "iron and coal", "units" = amount of each).'
