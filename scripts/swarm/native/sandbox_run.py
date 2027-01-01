@@ -18,7 +18,7 @@ from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
 from scripts.swarm.native import cost_ledger, engineer, weapons
 from scripts.swarm.native import hive_run as hr
-from scripts.swarm.native.model_screen import Brief, host
+from scripts.swarm.native.model_screen import SPARES, Brief, host, spares
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
 from scripts.swarm.native.sandbox import KINDS, MATTER, E, No, Sandbox
 
@@ -85,6 +85,8 @@ class Minds:
         random.Random(seed).shuffle(self.panel)  # who gets which mind is a matter of chance
         self.ledger = hosted.Ledger(folder / "ledger.jsonl", cap)
         self.ask = {m: Room(m, host(m), self.ledger, folder / m, v[0]) for m, v in panel.items()}
+        for m in SPARES.keys() & self.ask.keys():
+            self.ask[m].spares = spares(m)
         self.judged = Brief(judge, host(judge), self.ledger, folder / f"judge-{judge}", "low")
         self.rates = Brief(engineer.JUDGE, host(engineer.JUDGE), self.ledger, folder / "engineer", "low")
 

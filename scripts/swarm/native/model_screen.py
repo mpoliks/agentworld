@@ -41,13 +41,26 @@ NONE = {"deepseek41": HOSTS["deepseek41"], "qwen4": HOSTS["qwen4"], "nemotron35"
 MORE = {"kimi31pro": ("moonshotai/kimi-k3.1-pro", "kt/mxfp4"), "sonnet56": ("anthropic/claude-sonnet-5.6", "anthropic"), "sol62": ("openai/gpt-6.2-sol", "openai"), "grok47": ("x-ai/grok-4.7", "xai"), "minimax4": ("minimax/minimax-m4", "fireworks")}
 
 
-def host(name):
+SPARES = {"kimi31pro": ("wafer/us",)}  # asked when the first host refuses or hangs: the same model at the same precision
+
+
+def host(name, tag=None):
     """The host as it is listed today."""
-    model, tag = (HOSTS | NONE | MORE)[name]
+    model, first = (HOSTS | NONE | MORE)[name]
+    tag = tag or first
     with urllib.request.urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=30) as f:
         e = next(e for e in json.load(f)["data"]["endpoints"] if e["tag"] == tag)
     p = e["pricing"]
     return hosted.Host(model, tag, e["provider_name"], e.get("quantization") or "not stated", float(p["prompt"]) * 1e6, float(p["completion"]) * 1e6)
+
+
+def spares(name):
+    """The other hosts that may answer for this model."""
+    first, more = host(name), [host(name, tag) for tag in SPARES.get(name, ())]
+    for h in more:
+        if h.precision != first.precision:
+            raise ValueError(f"{name}: {h.endpoint} serves {h.precision}, and {first.endpoint} {first.precision}")
+    return tuple(more)
 
 
 class Brief(hr.cr.Talker):

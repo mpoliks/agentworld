@@ -95,6 +95,36 @@ def test_retries_faults_but_not_refusals_or_another_provider(tmp_path):
         assert len(seen) == hosted.TRIES
 
 
+def test_a_spare_host_is_asked_at_once_and_stays_until_it_fails(tmp_path):
+    from dataclasses import replace
+
+    down = {"primeintellect/mxfp8"}
+
+    def respond(n, sent):
+        tag = sent["provider"]["only"][0]
+        return (429, {"error": "busy"}) if tag in down else good(sent, provider="Spare" if tag == "spare/mxfp8" else "PrimeIntellect")
+
+    def ready():
+        ask = asker(tmp_path, url)
+        ask.spares = (replace(ask.host, endpoint="spare/mxfp8", provider="Spare", price_in=0.2, price_out=0.9),)
+        return ask
+
+    with serving(respond) as (url, seen):
+        ask = ready()
+        first = ask(Q["payload"])
+        assert first["served"]["endpoint"] == "spare/mxfp8" and len(first["retries"]) == 1 and "429" in first["retries"][0]
+        assert seen[1][0]["provider"]["max_price"] == {"prompt": 0.2, "completion": 0.9} and seen[1][0]["messages"] == seen[0][0]["messages"]
+        assert ask({**Q["payload"], "seed": 1})["retries"] == [] and len(seen) == 3  # the busy host is left alone
+        down.symmetric_difference_update({"primeintellect/mxfp8", "spare/mxfp8"})
+        assert ask({**Q["payload"], "seed": 2})["served"]["endpoint"] == "primeintellect/mxfp8"  # and back
+        n = len(seen)
+        assert ready()(Q["payload"]) == first == asker(tmp_path, url)(Q["payload"]) and len(seen) == n  # found again, with a spare or without
+        down.update({"primeintellect/mxfp8", "spare/mxfp8"})
+        with pytest.raises(RuntimeError, match="no reply after"):
+            ask({**Q["payload"], "seed": 3})
+        assert len(seen) == n + 2 * hosted.TRIES and ask.ledger.total() == pytest.approx(0.003)
+
+
 def test_cap_holds_with_many_calls_at_once_and_after_a_restart(tmp_path):
     with serving(lambda n, sent: good(sent)) as (url, seen):
         ask = asker(tmp_path, url, cap=0.02)

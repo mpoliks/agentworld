@@ -184,6 +184,7 @@ class Asker:
         self.path = (folder or OUT / name) / "replies.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lock, self.kept, self.dead = threading.Lock(), {}, None
+        self.spares, self.at = (), 0  # other hosts of the same model at the same precision, and which of all of them is asked now
         if self.path.exists():
             for line in self.path.read_text().splitlines():
                 row = json.loads(line)
@@ -204,14 +205,19 @@ class Asker:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.loads(response.read())
 
-    def attempt(self, sent):
+    def moved(self, sent, host):
+        """The same request, for a spare host."""
+        return {**sent, "provider": {**sent["provider"], "only": [host.endpoint], "max_price": {"prompt": host.price_in, "completion": host.price_out}}}
+
+    def attempt(self, sent, host=None):
         """One paid call. Returns the reply, or the seconds to wait before the next try."""
+        host = host or self.host
         try:
             key()
         except OSError:
             raise Refused("no key: set OPENROUTER_API_KEY") from None  # before anything is put aside for it
         size = len(json.dumps(sent))  # characters: more than the tokens it can become
-        worst = (size * self.host.price_in + sent.get("max_tokens", LIMIT) * self.host.price_out) / 1e6
+        worst = (size * host.price_in + sent.get("max_tokens", LIMIT) * host.price_out) / 1e6
         call = self.ledger.reserve(self.name, worst)
         try:
             got = self.send(sent)
@@ -233,8 +239,8 @@ class Asker:
         choice = next(iter(got.get("choices") or ()), None) or {}
         if got.get("error") or choice.get("error") or choice.get("finish_reason") in (None, "error"):
             return None, 0, f"error in reply: {str(got.get('error') or choice)[:200]}"
-        if got.get("provider") != self.host.provider:
-            raise Refused(f"{self.name}: answered by {got.get('provider')}, not {self.host.provider}")
+        if got.get("provider") != host.provider:
+            raise Refused(f"{self.name}: answered by {got.get('provider')}, not {host.provider}")
         if not isinstance(read, int) or not isinstance(wrote, int) or not isinstance(choice.get("message"), dict):
             return None, 0, "the reply lacks its text or its count"
         return got, 0, None
@@ -242,26 +248,32 @@ class Asker:
     def __call__(self, payload):
         sent = self.body(payload)
         # The game's seed is not sent, but it keeps equal-looking turns of different games apart.
+        # An answer is kept under the request to the first host, whoever gave it. "served" says who did.
         text = json.dumps([sent, payload["seed"]], sort_keys=True)
         name = hashlib.sha256(text.encode()).hexdigest()
         if name in self.kept:
             return self.kept[name]
-        start, why = time.monotonic(), []
-        for i in range(TRIES):
+        start, why, hosts = time.monotonic(), [], (self.host, *self.spares)
+        for i in range(TRIES * len(hosts)):
             if self.dead:
                 raise Refused(self.dead)
+            k = self.at
+            host = hosts[k]
             try:
-                got, after, problem = self.attempt(sent)
+                got, after, problem = self.attempt(self.moved(sent, host), host) if k else self.attempt(sent)
             except Refused as e:
-                self.dead = str(e)
-                raise
+                if not k:
+                    self.dead = str(e)
+                    raise
+                got, after, problem = None, 0, str(e)
             if got:
                 break
-            why.append(problem)
-            if i < TRIES - 1:
-                time.sleep(max(min(after, 120), self.wait * 2**i * random.uniform(0.7, 1.3)))
+            why.append(problem if len(hosts) == 1 else f"{host.endpoint}: {problem}")
+            self.at = (k + 1) % len(hosts)  # the next one is asked at once, and stays the one that is asked until it fails too
+            if (i + 1) % len(hosts) == 0 and i < TRIES * len(hosts) - 1:
+                time.sleep(max(min(after, 120), self.wait * 2 ** (i // len(hosts)) * random.uniform(0.7, 1.3)))
         else:
-            raise RuntimeError(f"{self.name}: no reply after {TRIES} tries: {why}")
+            raise RuntimeError(f"{self.name}: no reply after {TRIES * len(hosts)} tries: {why}")
         choice, usage = got["choices"][0], got["usage"]
         message = choice["message"]
         raw = message.get("content") or ""
@@ -275,7 +287,7 @@ class Asker:
             "cost": usage.get("cost"),
             "finish": choice["finish_reason"],
             "served": {"id": got.get("id"), "model": got.get("model"), "provider": got["provider"],
-                       "endpoint": self.host.endpoint, "precision": self.host.precision},
+                       "endpoint": host.endpoint, "precision": host.precision},
             "retries": why,
         }  # fmt: skip
         with self.lock, self.path.open("a") as f:
