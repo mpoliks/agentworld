@@ -662,6 +662,7 @@ def build_recorded_payload(path: Path) -> dict:
     put: dict[int, Counter[str]] = defaultdict(Counter)  # what matter was put into each machine
     judged: dict[tuple, dict] = {}  # the engineer judges each design once, and only then is it written down what it does
     body: Counter[int] = Counter()
+    weighed: dict[int, int] = {}  # a world by the hour writes down each night how much matter each machine still has
     builders: dict[int, set[str]] = defaultdict(set)
     deep: Counter[int] = Counter()
     written: dict[int, list[dict]] = defaultdict(list)
@@ -695,6 +696,8 @@ def build_recorded_payload(path: Path) -> dict:
             elif k == "rated":  # what the engineer said of it, and the words it goes by now
                 does[int(e["number"])], about[int(e["number"])] = e["does"], e["text"]
                 judged[design(e["text"], e["shares"])] = e["does"]
+            elif k == "ways":
+                weighed.update({int(n): int(m) for n, m in e.get("mass", [])})
             elif k == "build":
                 n = int(e["number"])
                 builders[n].add(follow.owner(e["by"]) or e["by"])
@@ -743,7 +746,7 @@ def build_recorded_payload(path: Path) -> dict:
                 "does": {k: v for k, v in does.get(n, {}).items() if v},
                 "kind": _machine_kind(about.get(n, ""), does.get(n), deep[n]),
                 "strength": round(float(strength), 2),
-                "matter_total": round((min(body[n], strength * BODY) if tells and 0 < strength < 10 else body[n]) / 100.0, 1),
+                "matter_total": round((weighed[n] if n in weighed else min(body[n], strength * BODY) if tells and 0 < strength < 10 else body[n]) / 100.0, 1),
                 "energy": round(float((has or {}).get(E, 0)) / 100.0, 2),
                 "locked": bool(locked),
                 "builders": sorted(builders[n]),
