@@ -1090,6 +1090,7 @@ class WorldLabApp {
       this.planet.pullToOrbit(128);
       this.planet.camYaw = 0;
       this.planet.extraTilt = 0;
+      this.planet.resetViewPan();
     });
     on('btn-sfx', () => sfx.toggle());
     on('btn-help', () => this._help());
@@ -1125,7 +1126,7 @@ class WorldLabApp {
       ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'], ['V', 'watch mode: hide or show the side panels'],
       ...(live ? [['P M G S W T B K', 'orders to the chosen being: command, move, dig, say, write, give, build, use']] : [['N', 'list of beings'], ['B', 'books'], ['T', 'conversations'], ['P', 'shared pages'], ['C', "the day's words"]]),
       ['/', 'search all words'], ['L', 'look at the chosen one'], ['Tab', 'go through the buttons'], ['Esc', 'close what is open'],
-      ['Mouse', 'drag turns the globe, the wheel goes nearer, a click on a figure shows who it is, a double click goes down to them'], ['Arrows, Q, E', 'move and turn the view. On the ground also W, A, S, D'],
+      ['Mouse', 'drag turns the globe, two-finger / right drag moves the world laterally & up-down (Shift + right drag tilts/turns), the wheel goes nearer, a click on a figure shows who it is, a double click goes down to them'], ['Arrows, Q, E', 'move and turn the view. On the ground also W, A, S, D'],
     ];
     el.innerHTML = `<h2>Keys <button type="button" class="xbtn" id="help-close">✕ Close</button></h2><dl>${keys.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
       <p class="explain" style="margin-top:12px"><b>Public book:</b> a being writes it, all can read it. <b>Private book:</b> nobody else can read it. <b>Shared pages:</b> several beings write on them. Each act of the day is in the list on the right at its hour, and a click opens the whole text.</p>`;
@@ -1137,10 +1138,15 @@ class WorldLabApp {
 
   _bindCanvas() {
     const c = this.canvas;
-    let drag = null; // { x, y, right, moved }
+    let drag = null; // { x, y, far, right, panWorld, orbit }
     c.addEventListener('contextmenu', (e) => e.preventDefault());
     c.addEventListener('pointerdown', (e) => {
-      drag = { x: e.clientX, y: e.clientY, far: 0, right: e.button === 2 };
+      const right = e.button === 2;
+      const middle = e.button === 1;
+      const panWorld = (right && !e.shiftKey) || middle || (e.button === 0 && e.ctrlKey);
+      const orbit = right && e.shiftKey;
+      drag = { x: e.clientX, y: e.clientY, far: 0, right, panWorld, orbit };
+      if (panWorld) c.style.cursor = 'move';
       c.setPointerCapture(e.pointerId);
       document.activeElement?.blur?.();
     });
@@ -1152,20 +1158,25 @@ class WorldLabApp {
       if (drag.far <= 4) return; // a click may tremble
       drag.x = e.clientX;
       drag.y = e.clientY;
-      if (drag.right) this.planet.orbitDelta(dx, dy);
-      else {
+      if (drag.orbit) this.planet.orbitDelta(dx, dy);
+      else if (drag.panWorld) {
+        this._userMovedCamera();
+        this.planet.translateWorldDelta(dx, dy);
+      } else {
         this._userMovedCamera();
         this.planet.panScreenDelta(dx, dy);
       }
     });
+    const endDrag = () => { c.style.cursor = ''; };
     c.addEventListener('pointerup', (e) => {
       const d = drag;
       drag = null;
+      endDrag();
       if (!d || d.far > 4) return;
       if (d.right || e.shiftKey || this.hud.moveArmed) this._orderMove(e);
       else this._clickGlobe(e);
     });
-    c.addEventListener('pointercancel', () => { drag = null; });
+    c.addEventListener('pointercancel', () => { drag = null; endDrag(); });
     c.addEventListener('dblclick', (e) => {
       const hit = this.planet.pickAt(e.clientX, e.clientY);
       if (!this._where(hit)) return;

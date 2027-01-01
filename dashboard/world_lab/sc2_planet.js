@@ -553,6 +553,10 @@ export class UnifiedPlanetEngine {
     this.targetLat = null;
     this.camYaw = 0.0;
     this.extraTilt = 0.0;
+    this.viewPanX = 0.0;
+    this.viewPanY = 0.0;
+    this.targetPanX = 0.0;
+    this.targetPanY = 0.0;
     this.autoSpin = true;
     this.keys = new Set();
     this.followed = null;
@@ -879,13 +883,15 @@ export class UnifiedPlanetEngine {
     this.followed = null;
     this.targetLon = lon;
     this.targetLat = clamp(lat, -1.22, 1.22);
+    this.targetPanX = 0;
+    this.targetPanY = 0;
     this.autoSpin = false;
     if (newAlt !== null) this.targetAlt = clamp(newAlt, 10, 165);
   }
 
   diveTo(gx, gy, alt = 22) { this.slewTo(gx, gy, alt); }
 
-  pullToOrbit(alt = 132) { this.targetAlt = alt; this.extraTilt = 0; }
+  pullToOrbit(alt = 132) { this.targetAlt = alt; this.extraTilt = 0; this.targetPanX = 0; this.targetPanY = 0; }
 
   isGroundMode() { return this.camAlt < 54; }
 
@@ -914,6 +920,25 @@ export class UnifiedPlanetEngine {
     this.extraTilt = clamp(this.extraTilt - dy * 0.0045, -0.32, 0.38);
   }
 
+  /** Slide the entire world laterally / up-down in the viewport (1:1 with screen pixels). */
+  translateWorldDelta(dx, dy) {
+    this.autoSpin = false;
+    this.followed = null;
+    const h = Math.max(240, this._view?.h || this.canvas?.clientHeight || 800);
+    const w = Math.max(320, this._view?.w || this.canvas?.clientWidth || 1280);
+    const maxX = 0.85 * (w / h);
+    const maxY = 0.85;
+    this.viewPanX = clamp(this.viewPanX + dx / h, -maxX, maxX);
+    this.viewPanY = clamp(this.viewPanY + dy / h, -maxY, maxY);
+    this.targetPanX = this.viewPanX;
+    this.targetPanY = this.viewPanY;
+  }
+
+  resetViewPan() {
+    this.targetPanX = 0;
+    this.targetPanY = 0;
+  }
+
   zoomByFactor(factor) { this.targetAlt = clamp(this.targetAlt / factor, 10, 165); }
 
   addMoveBeacon(gx, gy) {
@@ -927,6 +952,7 @@ export class UnifiedPlanetEngine {
     if (!m.seen) this._place(m, this.hour ?? 0); // a new day, not drawn yet
     this.followed = null; this.autoSpin = false;
     this.targetLon = m.u * TAU; this.targetLat = clamp((0.5 - m.v) * Math.PI, -1.22, 1.22);
+    this.targetPanX = 0; this.targetPanY = 0;
     if (alt !== null) this.targetAlt = clamp(alt, 10, 165);
     return true;
   }
@@ -1147,6 +1173,8 @@ export class UnifiedPlanetEngine {
   _moveCamera(dt, hour) {
     const step = 1 - Math.exp(-dt * 6.8);
     this.camAlt += (this.targetAlt - this.camAlt) * step;
+    this.viewPanX += (this.targetPanX - this.viewPanX) * step;
+    this.viewPanY += (this.targetPanY - this.viewPanY) * step;
     if (this.followed) {
       const m = this.plan?.find(this.followed);
       // one who is gone, or not there yet, leaves the camera where it is
@@ -1186,11 +1214,22 @@ export class UnifiedPlanetEngine {
     const tilt = clamp(low * (0.84 + 0.12 * ease((20 - this.camAlt) / 10)) + this.extraTilt * low, 0.02, 1.2);
     const back = north.clone().multiplyScalar(-Math.cos(this.camYaw)).addScaledVector(east, Math.sin(this.camYaw)).normalize();
     this.camera.position.copy(focus).addScaledVector(up, this.camAlt * Math.cos(tilt)).addScaledVector(back, this.camAlt * Math.sin(tilt));
+    const approxUp = back.clone().multiplyScalar(-1).lerp(up, low * 0.82).normalize();
+    // Apply lateral / vertical world shift along the camera plane (1:1 screen-space drag)
+    if (Math.abs(this.viewPanX) > 1e-5 || Math.abs(this.viewPanY) > 1e-5) {
+      const viewDir = focus.clone().sub(this.camera.position).normalize();
+      const camRight = new THREE.Vector3().crossVectors(viewDir, approxUp).normalize();
+      const camUp = new THREE.Vector3().crossVectors(camRight, viewDir).normalize();
+      const span = 2 * this.camAlt * Math.tan((this.camera.fov * Math.PI) / 360);
+      const shift = camRight.multiplyScalar(-this.viewPanX * span).addScaledVector(camUp, this.viewPanY * span);
+      this.camera.position.add(shift);
+      focus.add(shift);
+    }
     // never below a hill
     const cu = this.camera.position.clone().normalize(); const g = this._vecToUV(cu);
     const floor = PLANET_R + this._sampleHeightUV(g.u, g.v) + 1.2;
     if (this.camera.position.length() < floor) this.camera.position.setLength(floor);
-    this.camera.up.copy(back).multiplyScalar(-1).lerp(up, low * 0.82).normalize();
+    this.camera.up.copy(approxUp);
     this.camera.lookAt(focus);
     this.camera.updateMatrixWorld();
   }
