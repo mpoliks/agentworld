@@ -278,6 +278,9 @@ class WorldLabApp {
     this.hud.closeDrawer();
     this.hud.markNav();
     document.body.classList.toggle('demo', mode === 'live');
+    if (mode === 'live') s.speed = Math.min(4, s.speed);
+    this._loading = mode !== 'live';
+    this._lookLater = null;
     Object.assign(s, { mode, worldId: id, selection: null, shown: null, recording: null, frames: [], replayIdx: 0, hour: 0, replayPlaying: false, playing: false, waiting: false, costLedger: null, longScorecard: null, trouble: '', byModels: this.state.recordings.find((r) => r.id === id)?.models !== false, acts: [], timed: false, guessed: false, dayWords: null });
     this.words.open(mode === 'live' ? '' : mode === 'tail' ? 'tail' : id);
     this._tracks.clear();
@@ -773,6 +776,10 @@ class WorldLabApp {
   }
 
   _lookAt(sel, alt = null) {
+    if (this._loading) {
+      this._lookLater = [sel, alt]; // the globe does not know this world or this day yet
+      return;
+    }
     if (sel && sel.type !== 'site' && this.planet.focusOn?.(sel.type === 'machine' ? `program ${sel.id}` : sel.id, alt)) return;
     const at = this._where(sel);
     if (at && alt !== null) this.planet.diveTo(at.x, at.y, alt);
@@ -1368,6 +1375,11 @@ class WorldLabApp {
         this.planet.setHour?.(Math.min(24, this.state.hour));
         this.planet.render(step, now / 1000, frame, this.state.selection || this.state.shown);
         this.hud.renderMinimap(this.planet, frame, now / 1000);
+        if (this._lookLater && !this._loading) {
+          const [sel, alt] = this._lookLater;
+          this._lookLater = null;
+          this._lookAt(sel, alt);
+        }
       }
       if (now - slow > 250) {
         slow = now;
