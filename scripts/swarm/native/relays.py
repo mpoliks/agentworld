@@ -7,7 +7,7 @@ could not be dug on the spot. Three things differ here, and all are facts of the
   dry springs    the places on the ground give out while the store below them is less deep.
   relays         a few fixed places take in a mix of matter that is not found near them, once a day, and give energy to whoever completes it. What they take changes.
 
-Besides, a machine that stands still says since when. Older worlds are as they were. The plan: docs/plans/agentic_economy_v2.md
+Besides, a machine that stands still says since when. Older worlds are as they were. The plan: docs/plans/agentic_economy_v2.md; the numbers and the free check: docs/plans/relays.md
 """
 
 import math
@@ -21,9 +21,9 @@ from scripts.swarm.native.industry import FROM
 from scripts.swarm.native.live import DAY
 from scripts.swarm.native.sandbox import BODY, REACH, E, Ground, No, coin, dist, units
 
-LEAK, KEPT, KEPT_BY = 0.05, 1000, 500  # the part that leaks in a night; what a being keeps without loss, and a machine for each 24.00 of its matter
+LEAK, KEPT, KEPT_BY = 0.03, 1000, 500  # the part that leaks in a night; what a being keeps without loss, and a machine for each 24.00 of its matter
 DRIES, INFLOW = 6, FILLS  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
-RELAYS, A_DAY, LASTS, FAR = 4, 1, (8, 10), 6  # relays for 50 beings; mixes that one uses up in a day; days until it takes something else; what it takes raw lies further away than this many tiles
+RELAYS, A_DAY, LASTS, FAR = 4, 1, (10, 10), 6  # relays for 50 beings; mixes that one uses up in a day; fewest and most days until it takes something else; what it takes raw lies further away than this many tiles
 GIVES = (1600, 2400, 4800)  # energy for a mix with nothing in it that was made in fire, with one such thing, with two
 MIXES = (("raw", "raw"), ("fired", "raw"), ("raw", "raw"), ("fired", "fired", "raw"))  # each relay goes through these, and no two begin with the same
 AMOUNTS = (400, 400), (400, 300, 400)
@@ -60,7 +60,7 @@ class Relayed:
 
     works, dries, inflow = Still, DRIES, INFLOW
     leaks, kept, kept_by = LEAK, KEPT, KEPT_BY
-    a_day, many, gives = A_DAY, RELAYS, GIVES
+    a_day, many, gives, lasts = A_DAY, RELAYS, GIVES, LASTS
 
     def __init__(self, *a, **k):
         self.relays = {}
@@ -90,7 +90,7 @@ class Relayed:
         raw, fired = rng.sample(far, 2), rng.sample(list(FROM.values()), 2)
         r.need = dict(zip([(raw if k == "raw" else fired).pop() for k in kinds], AMOUNTS[len(kinds) - 2], strict=True))
         r.reward = self.gives[kinds.count("fired")]
-        r.until = day + rng.randint(*LASTS)
+        r.until = day + rng.randint(*self.lasts)
         for t, k in list(r.has.items()):
             over = k - r.need.get(t, 0)
             if over > 0:

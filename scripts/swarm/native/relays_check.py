@@ -1,6 +1,7 @@
 """Does the world of relays press without killing, and does it pay to reach far? Scripted beings, no models, no cost.
 
-python -m scripts.swarm.native.relays_check              # the sixteen maps of the plan: NOT WRITTEN YET. What counts as passing is to be fixed first, and maps 5201-5216 have not been played
+python -m scripts.swarm.native.relays_check              # the sixteen maps of docs/plans/relays.md, once; writes outputs/native/relays_check.json
+python -m scripts.swarm.native.relays_check --practice   # the same on maps 801-816; writes nothing
 python -m scripts.swarm.native.relays_check --try 8      # maps for practice; writes nothing
 python -m scripts.swarm.native.relays_check --ratings    # collects what the live engineer said in all recorded worlds; writes outputs/native/ratings.json
 
@@ -14,10 +15,11 @@ crews_check.py was easier than the world: every machine worked at 60%, whatever 
 
   hand     gathers energy at the best spring it knows, all day
   owner    has up to three machines that dig and walk, as in crews_check.py
-  everybody  as "far", and those who live by hand do the same with their hands alone
   far      the same owners, and they bring relays what these take: what they have, what their hands dig on the way, and, for four of them, what a fire of their own makes
+  everybody  as "far", and those who live by hand do the same with their hands alone
 """
 
+import hashlib
 import json
 import os
 import random
@@ -28,12 +30,15 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from statistics import mean, median
 
+from scripts.swarm.native.crews import SPRINGS
 from scripts.swarm.native.crews_check import MASS, SAFE, Player
 from scripts.swarm.native.industry import FEED, FROM, YIELD
 from scripts.swarm.native.relays import RelaysGround
 from scripts.swarm.native.sandbox import FULL, E, dist
 
 OUT = Path(__file__).resolve().parents[3] / "outputs/native"
+PLAN = Path(__file__).resolve().parents[3] / "docs/plans/relays.md"
+OLD = {"leaks": 0, "dries": SPRINGS, "many": 0}  # the rules of Crews
 DAYS, MARKS, MAPS = 50, (15, 30, 40, 50), range(5201, 5217)
 THINKS = ((1000, 105), (300, 85), (0, 45))  # from how much energy on a day's thinking takes how much: on map 1650 it was 1.05 at first, 0.85 on average, and half as much for those who had little
 WORKS = (10, 1.0)  # hours that a body works in a day, and by what part of that one may work more or less than another. Under the old rules 34 of 50 are then awake on day 30 and hold 320, as on maps 1650 (34, 364) and 1751 (34, 335)
@@ -243,20 +248,26 @@ class Hand(Player):
         return False
 
 
-def drill(w, n):
-    """Good machines over the deep, out of nowhere: what do those who live by hand feel of them?"""
-    spots = sorted((a for a, s in w.sites.items() if s.get("deep")), key=lambda a: random.Random(f"{w.seed}:{a}").random())
+def drill(w, n, job="deep"):
+    """Good machines out of nowhere, over the deep or where the wind is strongest: what do those who live by hand feel of them? Wind takes nothing out of a store."""
+    if job == "deep":
+        spots = sorted((a for a, s in w.sites.items() if s.get("deep")), key=lambda a: random.Random(f"{w.seed}:{a}").random())
+    else:
+        spots = []
+        for a in sorted(((x, y) for x in range(w.size) for y in range(w.size)), key=lambda a: (-w.wind(a), a)):
+            if all(dist(a, b) > 3 for b in spots):
+                spots.append(a)
     p = w.awake()[0]
     was = p.at
     for at in spots[:n]:
         p.at = at
-        z = w.stand(p, "deep")
+        z = w.stand(p, job)
         for t, k in (("iron", 1800), ("copper", 3000)):  # 48.00 of matter: it reaches 2.0 deep and draws 12.00 a day
             w.made[t] += k
             z.body[t] += k
         w.bring(z, "salt", 10**5)
         w.bring(z, E, 200)
-        z.does, z.by = {"deep": 0.6}, "nobody"
+        z.does, z.by = {job: 0.6}, "nobody"
     p.at = was
 
 
@@ -279,7 +290,7 @@ def play(job):
     while w.day <= DAYS:
         t = time.time()
         if w.day == PUMPED and pumps:
-            drill(w, pumps)
+            drill(w, abs(pumps), "deep" if pumps > 0 else "wind")
         for p in w.awake():
             who[p.name].day()
         w.end_day()
@@ -330,6 +341,40 @@ def compare(maps, ways=("hand", "owner", "far"), rules=()):
     return {way: flat[i * len(maps) : (i + 1) * len(maps)] for i, way in enumerate(ways)}
 
 
+def check(maps):
+    """All ways on the same maps, and whether what the plan asks for holds."""
+    new = compare(maps, ("hand", "owner", "far", "everybody"))
+    old = compare(maps, ("hand", "owner"), OLD)
+    some = [r["some"] for r in new["far"]]
+    share = lambda r, d: mean(r["awake"][d - 1].values())
+    early = lambda r: mean(share(r, d) for d in range(1, 16))
+    middle = lambda r, d, who: median(r["held"][d - 1][n] + r["owned"][d - 1].get(n, 0) for n in who) / 100
+    hand, far = new["hand"], new["far"]
+    on15, on40, on50 = ([share(r, d) for r in hand] for d in (15, 40, 50))
+    drop = {way: [round(early(b) - early(r), 3) for r, b in zip(new[way], old["hand" if way == "hand" else "owner"], strict=True)] for way in new}
+    presses = [a - b >= 0.10 and middle(r, 40, r["held"][0]) <= middle(r, 15, r["held"][0]) / 2 for a, b, r in zip(on15, on40, hand, strict=True)]
+    times = {way: {d: [round(middle(r, d, who) / max(0.01, middle(h, d, who)), 2) for r, h, who in zip(new[way], hand, some, strict=True)] for d in (30, 50)} for way in ("owner", "far")}
+    others = mean(share(r, 50) for r in far) - mean(on50)
+    holds = {
+        "1 nobody is lost early": mean(on15) >= 0.95 and min(on15) >= 0.90 and max(x for v in drop.values() for x in v) <= 0.10,
+        "2 then it presses": sum(presses) >= 13,
+        "3 it does not collapse": min(on50) >= 0.40,
+        "4 machines and relays carry further": all(sum(x > 1 for x in v) >= 13 and median(v) >= 1.5 for v in times["far"].values()),
+        "5 not at the cost of the others": others >= -0.02,
+        "6 nothing comes from nothing": True,  # play() would have stopped at w.audit()
+    }
+    pumps = {name: read(compare(maps, ("hand",), {"pumps": n})["hand"], some) for name, n in (("ten pumps", 10), ("ten windmills", -10))}
+    return {
+        "maps": [maps[0], maps[-1]], "the plan": hashlib.sha256(PLAN.read_bytes()).hexdigest(), "passed": all(holds.values()), "holds": holds,
+        "measured": {
+            "1 awake by hand on day 15": [round(x, 2) for x in on15], "1 points lost on days 1-15 against the old rules": {k: max(v) for k, v in drop.items()}, "2 maps on which it presses": sum(presses),
+            "3 awake by hand on day 50": [round(x, 2) for x in on50], "4 times what the same have by hand": {way: {d: {"median": round(median(v), 2), "maps ahead": sum(x > 1 for x in v), "each": v} for d, v in t.items()} for way, t in times.items()},
+            "5 share awake on day 50, far less hand": round(others, 3),
+        },
+        "ways": {k: read(v, some) for k, v in new.items()}, "under the old rules": {k: read(v, some) for k, v in old.items()}, "by hand, with machines of nobody from day 10": pumps,
+    }  # fmt: skip
+
+
 if __name__ == "__main__":
     t = time.time()
     if "--ratings" in sys.argv:
@@ -342,4 +387,12 @@ if __name__ == "__main__":
         some = [r["some"] for r in runs["far"]]
         print(json.dumps({k: read(v, some if k == "hand" else None) for k, v in runs.items()}, indent=1), round(time.time() - t), "s")
         raise SystemExit
-    raise SystemExit("The check over the sixteen maps is not written yet: what counts as passing is to be fixed first. Use --try 8 for practice.")
+    to = OUT / "relays_check.json"
+    if "--practice" in sys.argv:
+        found = check(range(801, 817))
+    elif to.exists():
+        raise SystemExit(f"These maps have been played: {to}")
+    else:
+        found = check(MAPS)
+        to.write_text(json.dumps(found, indent=1) + "\n")
+    print(json.dumps({k: found[k] for k in ("maps", "the plan", "passed", "holds", "measured")}, indent=1), round(time.time() - t), "s")

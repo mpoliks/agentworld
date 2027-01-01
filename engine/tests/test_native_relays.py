@@ -38,11 +38,11 @@ def test_what_is_held_above_a_little_leaks_and_matter_does_not():
     w.bring(a, "salt", 5000)
     uses = Counter(w.uses)
     w.leak()
-    assert (a.has[E], b.has[E], z.has[E], a.has["salt"]) == (2900, KEPT, 2400, 5000)
+    assert (a.has[E], b.has[E], z.has[E], a.has["salt"]) == (2940, KEPT, 2440, 5000)
     e = events(w, "leak")[-1]
-    assert e["machines"] == 100 and e["beings"] >= 100
+    assert e["machines"] == 60 and e["beings"] >= 60
     assert w.uses["leaking"] - uses["leaking"] == e["beings"] + e["machines"] + e["ground"]
-    assert any("1.00 of your energy leaked away" in t for t in a.news) and not any("leaked" in t for t in b.news)
+    assert any("0.60 of your energy leaked away" in t for t in a.news) and not any("leaked" in t for t in b.news)
     w.audit()
 
 
@@ -60,7 +60,7 @@ def test_a_hoard_cannot_be_kept_by_dividing_it_or_by_laying_it_down():
     w.bring(a, E, 10000)
     w.act(a.name, act("give", "ground", E, 100))
     w.leak()
-    assert events(w, "leak")[-1]["ground"] == 500
+    assert events(w, "leak")[-1]["ground"] == 300
 
 
 # ---------------------------------------------------------------- relays
@@ -141,7 +141,7 @@ def test_what_it_takes_changes_and_what_is_left_over_lies_on_the_ground():
     r.until = w.day + 1
     before = r.turn
     w.end_day()
-    assert r.turn == before + 1 and 8 <= r.until - w.day <= 10
+    assert r.turn == before + 1 and r.until - w.day == 10
     lies = w.ground.get(r.at)
     for t, k in (("iron", 200), ("salt", 300)):
         assert r.has[t] + (lies.has[t] if lies else 0) == k and r.has[t] <= r.need.get(t, 0)
@@ -203,7 +203,7 @@ def test_the_rules_say_what_holds_and_nothing_of_what_it_is_good_for():
     text = w.rules() + w.how(sandbox_run.HOW)
     for word in ("trade", "price", "wage", "shop", "firm", "debt", "loan", "market", "profit", "hire", "contract", "money", "sell", "buy", "fleet", "crew", "pay", "demand", "supply", "reward", "hoard"):
         assert not re.search(rf"\b{word}s?\b", text.lower()), word
-    for fact in ("a twentieth of what you hold above 10.00 leaks away", "At four places on the map stand old relays", "nothing from 6 deep on", "a body that waits does no work"):
+    for fact in ("three parts in a hundred of what you hold above 10.00 leaks away", "At four places on the map stand old relays", "nothing from 6 deep on", "a body that waits does no work"):
         assert fact in text, fact
     assert "relay" not in Crews(5).rules() + Crews(5).how(sandbox_run.HOW) and "nothing from 8 deep on" in Crews(5).rules()
 
