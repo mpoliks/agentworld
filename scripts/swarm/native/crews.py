@@ -82,6 +82,7 @@ class Mover(Softer):
 class Crew:
     works, jobs, ahead, by_hand = Mover, JOBS, 4, BY_HAND
     fit, weary, helping = FITS, TIRES, DAY  # what was counted in pieces of work is counted in hours
+    dries = SPRINGS  # how deep a store lies when its springs are dry
     blows_land = True  # force takes effect when it is used, and not in the night
     weapon = None  # (text, shares, is it held) -> ({reach, beings, machines, guard}, why). Without one a weapon is as strong against everything, at arm's length.
     hour = 0.0
@@ -563,7 +564,7 @@ class Crew:
         if d is None:
             return n
         s, place = self.stores[self.of[at]], self.sites[at]
-        n = min(round(n * max(0, 1 - d / SPRINGS)), max(0, place["most"] - place["left"]), s["left"])
+        n = min(round(n * max(0, 1 - d / self.dries)), max(0, place["most"] - place["left"]), s["left"])
         s["left"] -= n
         return n
 
@@ -1069,7 +1070,7 @@ class Crews(Crew, BareHands):
             elif kind == "smelt":
                 out.append(f"turned {coin(new.get(('smelt', 'units', *key), 0))} {key[0]} into {coin(n)} {FROM[key[0]]}")
             else:
-                out.append({"take": "took {} {} from {}", "give": "gave {} {} to {}", "picked up": "picked up {} {}", "build": "built {} {} into program {}"}[kind].format(coin(n), key[-1], key[0]))
+                out.append({"take": "took {} {} from {}", "give": "gave {} {} to {}", "picked up": "picked up {} {}", "build": "built {} {} into program {}", "relay": "got {} {} from {}"}[kind].format(coin(n), key[-1], key[0]))
         return f"; since you last looked it {', '.join(out)}" if out else ""
 
     def nearest(self, p):
@@ -1139,7 +1140,7 @@ You want to go on. Energy is what keeps you here: without it you fall asleep, an
 
 ENERGY
 - Hands can gather it from places on the ground. Machines can also get it from wind, sun, burning coal and deep down. What is used is gone.
-- Under each part of the world lies one store of energy. The places on the ground there are its springs: what grows back at them each day comes out of it, less the deeper it lies, and nothing from {SPRINGS} deep on. A store fills up slowly by itself, the faster the more is missing in it. The more is taken out of it, the deeper lies what is left, for all places above it; an empty one lies 12 deep. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days.
+- Under each part of the world lies one store of energy. The places on the ground there are its springs: what grows back at them each day comes out of it, less the deeper it lies, and nothing from {self.dries:g} deep on. A store fills up slowly by itself, the faster the more is missing in it. The more is taken out of it, the deeper lies what is left, for all places above it; an empty one lies 12 deep. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days.
 - Each morning you use {coin(self.live)} to be awake. Thinking takes more the longer you think: about {coin(round(20 * getattr(self, "think_scale", 1.0)))} for an answer that you think over as long as is usual for you, twice as much for twice as long; each time you are told what it took. When it is not enough, you sleep.
 - Your body uses {GATHER / SHIFT / 100:g} for an hour of gathering and {coin(self.weary)} for an hour of building, and {coin(STEP)} for a tile of way, with 0.01 more for each 10.00 of matter that you carry. To make a thing takes 0.40, to place a program 1.00, to test code 0.10. Words take nothing: neither keeping them, nor saying, writing, reading or looking for them, nor giving orders.
 - Asleep, you lose a fifth of your memory each day, and nobody wakes by themselves. Anybody can give you energy while you sleep; if you then hold {coin(self.live)}, you wake the next morning. If not, you are gone for good 4 days after the morning on which you did not wake, and what you held lies on the ground.

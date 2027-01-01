@@ -45,6 +45,9 @@ class Words:
             if not z or z.gone:
                 raise No(f"there is no program {m[1]}")
             return z.name
+        m = re.fullmatch(r"relay\s*#?\s*(\d+)", low)
+        if m and int(m[1]) in getattr(self.w, "relays", {}):
+            return f"relay {int(m[1])}"
         for k, q in self.w.people.items():
             if k.lower() == low:
                 return k if not q.gone else self.nobody(t)
