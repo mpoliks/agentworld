@@ -1,791 +1,622 @@
-// WORLD LAB · X-COM Geoscape × StarCraft Command HUD Renderer
-// Renders the interactive radar minimap, CRT comm portrait, 3x3 command card,
-// Incident Radar, and collapsible Mission / Comms / Scorecard / Shocks drawers.
+// WORLD LAB · The console around the globe: top bar, clock and sliders, the day's notable
+// things, the one in view, and the left drawer (worlds, day's words, a being or a machine,
+// scorecard, changes to the demo). Whole texts are in reader.js, the running list in reader_feed.js.
 
 import { getFactionSkin } from './sprites.js';
+import { DASH, actWords, clock, count, esc, foldable, keyFocus, modelColor, nameTag, num, plural, toLabel } from './reader_text.js';
+import { FAMILIES } from './reader_feed.js';
 
-function esc(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+export const DEMO_LINE = 'Demo: moved by a script, not by models';
+const LIST_PART = 80; // pieces of the day's words shown before somebody asks for the rest
+const SPEEDS = [1, 2, 4, 8];
+const WORD_KINDS = [['all', 'All'], ['say', 'Messages'], ['wrote', 'Shared pages'], ['give', 'Gifts'], ['event', 'Events']];
+const SEVERITY = { crit: 'Alarm', inst: 'Institution', info: 'News' };
+const LAYER_KEYS = ['arcs', 'resources', 'labels', 'grid', 'clouds', 'spin'];
+
+/** Writes to the page only when something changed, so that scrolling, typing and focus survive. */
+function put(el, html) {
+  if (!el || el._html === html) return false;
+  el._html = html;
+  el.innerHTML = html;
+  return true;
 }
 
-function fmtNum(v, digits = 1) {
-  const n = Number(v);
-  return Number.isFinite(n) ? n.toFixed(digits) : '—';
+function text(id, value) {
+  const el = document.getElementById(id);
+  if (el && el.textContent !== value) el.textContent = value;
+}
+
+/** What an incident says, in the words this page uses for things. */
+export function incidentTitle(inc) {
+  const page = /^Board #(\d+) post by (.+)$/.exec(String(inc.title ?? ''));
+  return page ? `${page[2]} writes on shared page ${page[1]}` : String(inc.title ?? '');
 }
 
 export class WorldLabHUD {
   constructor(callbacks) {
     this.cb = callbacks;
-    this.activeDrawer = null; // null | 'missions' | 'comms' | 'scorecard' | 'shocks'
-    this.commsFilter = 'all'; // 'all' | 'say' | 'wrote' | 'events'
+    this.activeDrawer = null; // null | 'worlds' | 'words' | 'thing' | 'scorecard' | 'shocks'
+    this.wordKind = 'all';
+    this.wordsAll = false;
+    this.wordsKey = '';
+    this.railTab = 'feed';
     this.moveArmed = false;
     this.inlineForm = null; // null | 'say' | 'write' | 'give' | 'build'
     this._minimapCanvas = document.getElementById('wl-minimap');
     this._minimapCtx = this._minimapCanvas ? this._minimapCanvas.getContext('2d') : null;
-    this._lastRadarKey = '';
+    this._transportKind = '';
+    this._opener = null;
+
+    put(document.getElementById('wl-chips'), FAMILIES.map(([k, t]) => `<button type="button" data-family="${k}" class="${k === 'all' ? 'active' : ''}">${t}</button>`).join(''));
   }
 
+  // --- which panel is open ------------------------------------------------------
+
   setDrawer(name) {
-    this.activeDrawer = this.activeDrawer === name ? null : name;
-    this._syncDrawerButtons();
+    if (this.activeDrawer === name) this.closeDrawer();
+    else this.openDrawer(name);
+  }
+
+  openDrawer(name) {
     const el = document.getElementById('wl-drawer');
-    if (!el) return;
-    if (!this.activeDrawer) {
-      el.classList.remove('open');
+    if (this.activeDrawer !== name) {
+      if (!this.activeDrawer) this._opener = keyFocus();
+      this.activeDrawer = name;
+      el._html = null;
       el.innerHTML = '';
-    } else {
       el.classList.add('open');
+      document.body.classList.add('has-drawer');
     }
   }
 
   closeDrawer() {
-    this.activeDrawer = null;
-    this._syncDrawerButtons();
     const el = document.getElementById('wl-drawer');
-    if (el) {
-      el.classList.remove('open');
-      el.innerHTML = '';
-    }
+    this.activeDrawer = null;
+    el.classList.remove('open');
+    el._html = null;
+    el.innerHTML = '';
+    document.body.classList.remove('has-drawer');
+    if (this._opener?.isConnected) this._opener.focus({ preventScroll: true });
+    this._opener = null;
   }
 
-  _syncDrawerButtons() {
-    document.querySelectorAll('[data-drawer]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.drawer === this.activeDrawer);
+  markNav(view) {
+    document.querySelectorAll('[data-nav]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.nav === (view || this.activeDrawer));
     });
   }
+
+  // --- top bar --------------------------------------------------------------------
 
   renderTopBar(state) {
     const snap = state.currentFrame;
-    const modeEl = document.getElementById('wl-mode-badge');
-    const titleEl = document.getElementById('wl-mission-name');
-    const statsEl = document.getElementById('wl-top-stats');
-    const viewBtn = document.getElementById('btn-view-mode');
-    const sfxBtn = document.getElementById('btn-sfx');
+    const badge = document.getElementById('wl-mode-badge');
+    const [kind, words] = state.mode === 'tail'
+      ? ['tail', state.waiting ? 'Following: waiting for more' : 'Following a run']
+      : state.mode === 'recorded' ? ['replay', 'Recorded, played by models'] : ['demo', DEMO_LINE];
+    badge.className = `wl-badge badge-${kind}`;
+    text('wl-mode-badge', words);
+    text('wl-world', state.mode === 'live' ? (snap?.awaiting_human ? 'Waiting for your orders' : '') : state.title);
+    document.getElementById('wl-world').title = state.title;
+    document.getElementById('nav-shocks').hidden = state.mode !== 'live';
 
-    if (modeEl) {
-      if (state.mode === 'tail') {
-        modeEl.textContent = '● TAILING LIVE';
-        modeEl.className = 'wl-badge badge-tail';
-      } else if (state.mode === 'recorded') {
-        modeEl.textContent = 'REPLAY';
-        modeEl.className = 'wl-badge badge-replay';
-      } else if (snap?.awaiting_human) {
-        modeEl.textContent = 'HUMAN TURN';
-        modeEl.className = 'wl-badge badge-human';
-      } else if (state.playing) {
-        modeEl.textContent = '● LIVE SIM';
-        modeEl.className = 'wl-badge badge-live';
-      } else {
-        modeEl.textContent = 'PAUSED';
-        modeEl.className = 'wl-badge badge-paused';
-      }
-    }
+    const m = snap?.metrics || {};
+    const pill = (id, name, value, cls = '', title = '') => `<div class="lcd-pill ${cls}" ${id ? `id="${id}"` : ''} title="${esc(title)}"><span>${name}</span><b>${value}</b></div>`;
+    const spend = state.costLedger?.total_usd;
+    put(document.getElementById('wl-top-stats'), [
+      pill('', 'Day', snap ? `${esc(snap.day)}${state.lastDay ? ` / ${esc(state.lastDay)}` : ''}` : DASH, 'amber'),
+      state.timed ? pill('st-clock', 'Hour', '', 'amber', state.guessed ? 'This world kept no clock: the hours are guessed from the order of the acts' : 'The hour of the day') : '',
+      state.mode === 'live' ? '' : pill('st-acts', 'Acts', '', 'cyan', 'Acts of this day so far, and in the whole day'),
+      pill('', 'Awake', m.living === undefined ? DASH : `${count(m.awake)} of ${count(m.living)}`, '', 'Beings awake, of those alive'),
+      `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count))}</span>`,
+      pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', 'Energy brought up by machines from deep stores, since day 1'),
+      `<span class="opt">${pill('st-alt', 'Height', '')}</span>`,
+      typeof spend === 'number' ? pill('', 'Spent', `$${spend.toFixed(2)}`, 'amber') : '',
+    ].join(''));
+    this.tickTopBar(state);
 
-    if (titleEl) {
-      titleEl.textContent = state.missionTitle || 'BARE HANDS · SEED 1701';
-    }
+    const ground = document.getElementById('btn-view-mode');
+    ground.classList.toggle('active', state.viewMode === 'ground');
+    text('btn-view-mode', state.viewMode === 'ground' ? 'Back up to orbit' : 'Go down to the ground');
+    text('btn-sfx', state.sfxOn ? 'Sound: on' : 'Sound: off');
+  }
 
-    if (statsEl && snap) {
-      const m = snap.metrics || {};
-      const lastDayNum = state.mode === 'recorded' && state.recording?.frames?.length
-        ? (state.recording.frames[state.recording.frames.length - 1].day ?? state.recording.frames.length)
-        : null;
-      const dayLabel = lastDayNum !== null ? `${snap.day}/${lastDayNum}` : `${snap.day ?? 0}`;
-      const costPill = state.costLedger && typeof state.costLedger.total_usd === 'number'
-        ? `<div class="lcd-pill accent-amber"><span>SPEND</span><b>$${state.costLedger.total_usd.toFixed(2)}</b></div>`
-        : '';
-      const mapSz = snap.terrain?.size || 200;
-      statsEl.innerHTML = `
-        <div class="lcd-pill"><span>DAY</span><b>${esc(dayLabel)}</b></div>
-        <div class="lcd-pill accent-cyan"><span>MAP</span><b>${mapSz}×${mapSz}</b></div>
-        <div class="lcd-pill"><span>ALT</span><b>${esc(state.altitudeLabel || '2,400 KM')}</b></div>
-        <div class="lcd-pill"><span>AWAKE</span><b>${m.awake ?? 0}/${m.living ?? 0}</b></div>
-        <div class="lcd-pill"><span>SITES</span><b>${m.machines_count ?? 0}</b></div>
-        <div class="lcd-pill accent-cyan"><span>DEEP E</span><b>${fmtNum(m.deep_energy ?? 0, 1)}</b></div>
-        ${costPill}
-      `;
-    }
+  /** The parts that move with the clock. */
+  tickTopBar(state) {
+    const set = (id, value) => {
+      const b = document.querySelector(`#${id} b`);
+      if (b && b.textContent !== value) b.textContent = value;
+    };
+    set('st-clock', clock(state.hour));
+    set('st-acts', state.actsTotal === null ? DASH : state.timed ? `${count(state.actsSoFar)} / ${count(state.actsTotal)}` : count(state.actsTotal));
+    set('st-alt', state.altitudeLabel || DASH);
+  }
 
-    if (viewBtn) {
-      viewBtn.textContent = state.viewMode === 'ground' ? 'PULL TO ORBIT' : 'DIVE TO GROUND';
-      viewBtn.classList.toggle('active', state.viewMode === 'ground');
+  // --- the clock and its sliders ------------------------------------------------------
+
+  renderTransport(state) {
+    const el = document.getElementById('wl-transport');
+    const kind = state.mode === 'live' ? 'demo' : 'replay';
+    if (this._transportKind !== kind) {
+      this._transportKind = kind;
+      el._html = null;
+      if (kind === 'replay') this._buildReplay(el);
     }
-    if (sfxBtn) {
-      sfxBtn.textContent = state.sfxOn ? 'SFX: ON' : 'SFX: OFF';
-      sfxBtn.classList.toggle('active', state.sfxOn);
-    }
+    if (kind === 'demo') this._demoTransport(el, state);
+    else this._replayTransport(el, state);
+  }
+
+  _buildReplay(el) {
+    el.innerHTML = `
+      <button type="button" class="xbtn" id="tp-prev" title="Day before (,)" aria-label="Day before">◀</button>
+      <button type="button" class="xbtn" id="tp-play" title="Play or pause (space)"></button>
+      <button type="button" class="xbtn" id="tp-next" title="Next day (.)" aria-label="Next day">▶</button>
+      <div class="tp-track"><div class="tp-lab"><b id="tp-day"></b><span id="tp-last"></span></div>
+        <div class="tp-well"><svg id="tp-marks" preserveAspectRatio="none"></svg><input type="range" id="tp-days" min="0" step="1" aria-label="Day"></div></div>
+      <div class="tp-track hours"><div class="tp-lab"><b id="tp-hour"></b><span id="tp-what"></span></div>
+        <div class="tp-well"><svg id="tp-busy" preserveAspectRatio="none" viewBox="0 0 48 20"></svg><input type="range" id="tp-hours" min="0" max="24" step="0.05" aria-label="Hour of the day"></div></div>
+      <span class="tp-note" id="tp-plain"></span>
+      <span class="seg" role="group" aria-label="Speed">${SPEEDS.map((s) => `<button type="button" class="xbtn" data-spd="${s}" title="A day in ${24 / s} seconds">${s}×</button>`).join('')}</span>
+      <button type="button" class="xbtn" id="tp-follow" title="Let the camera go to what happens (F)"></button>
+      <button type="button" class="xbtn danger" id="tp-stop">Stop following</button>`;
+    const on = (id, ev, f) => el.querySelector(id).addEventListener(ev, f);
+    on('#tp-play', 'click', () => this.cb.onTogglePlay());
+    on('#tp-prev', 'click', () => this.cb.onReplayStep(-1));
+    on('#tp-next', 'click', () => this.cb.onReplayStep(1));
+    on('#tp-days', 'input', (e) => this.cb.onReplaySeek(Number(e.target.value)));
+    on('#tp-hours', 'input', (e) => this.cb.onHour(Number(e.target.value)));
+    on('#tp-follow', 'click', () => this.cb.onFollow());
+    on('#tp-stop', 'click', () => this.cb.onStopTail());
+    el.querySelectorAll('[data-spd]').forEach((b) => b.addEventListener('click', () => this.cb.onSetSpeed(Number(b.dataset.spd))));
+  }
+
+  _replayTransport(el, state) {
+    const n = Math.max(1, state.frames.length);
+    const days = el.querySelector('#tp-days');
+    if (days.max !== String(n - 1)) days.max = String(n - 1);
+    if (days.value !== String(state.replayIdx)) days.value = String(state.replayIdx);
+    days.setAttribute('aria-valuetext', `Day ${state.currentFrame?.day}`);
+    text('tp-day', `Day ${state.currentFrame?.day ?? DASH}`);
+    text('tp-last', state.lastDay ? `of ${state.lastDay}` : '');
+    text('tp-play', state.replayPlaying ? '❚❚ Pause' : '▶ Play');
+    el.querySelector('#tp-play').classList.toggle('active', state.replayPlaying);
+    el.querySelectorAll('[data-spd]').forEach((b) => b.classList.toggle('active', Number(b.dataset.spd) === state.speed));
+    const follow = el.querySelector('#tp-follow');
+    follow.classList.toggle('active', state.follow);
+    text('tp-follow', !state.follow ? 'Camera: yours' : state.selection?.type === 'agent' ? `Camera: ${state.selection.id}` : 'Camera: events');
+    el.querySelector('#tp-stop').hidden = state.mode !== 'tail';
+    el.querySelector('.hours').hidden = !state.timed;
+    text('tp-plain', state.timed ? '' : 'This day is shown as a whole');
+    text('tp-what', state.guessed ? 'hours are guessed' : 'acts by the hour');
+    const marks = state.frames.map((f, k) => {
+      const dead = (f.incidents || []).filter((i) => i.kind === 'agent_died').length;
+      return dead ? `<rect class="mark-died" x="${k + 0.3}" y="0" width="0.4" height="5"/>` : '';
+    }).join('');
+    const svg = el.querySelector('#tp-marks');
+    svg.setAttribute('viewBox', `0 0 ${n} 20`);
+    put(svg, marks);
+    const busy = new Array(48).fill(0);
+    for (const a of state.acts || []) busy[Math.min(47, Math.floor((a.hour || 0) * 2))] += a.n;
+    const most = Math.max(1, ...busy);
+    put(el.querySelector('#tp-busy'), busy.map((b, k) => (b ? `<rect x="${k + 0.1}" y="${(20 - (20 * b) / most).toFixed(1)}" width="0.8" height="${((20 * b) / most).toFixed(1)}"/>` : '')).join(''));
+    this.tickTransport(state);
+  }
+
+  tickTransport(state) {
+    if (this._transportKind !== 'replay' || !state.timed) return;
+    const s = document.getElementById('tp-hours');
+    const h = Math.min(24, state.hour).toFixed(2);
+    if (document.activeElement !== s || state.replayPlaying) s.value = h;
+    s.setAttribute('aria-valuetext', clock(state.hour));
+    text('tp-hour', clock(state.hour));
+  }
+
+  _demoTransport(el, state) {
+    const snap = state.currentFrame;
+    const gate = Boolean(snap?.pause_for_human);
+    const waiting = Boolean(snap?.awaiting_human);
+    const changed = put(el, `
+      <button type="button" class="xbtn ${state.playing ? 'active' : ''}" id="tp-play">${state.playing ? '❚❚ Pause' : '▶ Play'}</button>
+      <button type="button" class="xbtn" id="tp-step">One day more</button>
+      <span class="seg" role="group" aria-label="Speed">${[1, 2, 4].map((s) => `<button type="button" class="xbtn ${state.speed === s ? 'active' : ''}" data-spd="${s}">${s}×</button>`).join('')}</span>
+      <span class="tp-note"><b>${DEMO_LINE}.</b> <span class="opt-col">Recorded worlds are under Worlds.</span></span>
+      <span class="gap"></span>
+      <button type="button" class="xbtn ${gate ? 'active' : ''}" id="tp-gate" title="Stop every morning until you have given orders to the beings you command">Wait for my orders: ${gate ? 'yes' : 'no'}</button>
+      ${gate ? `<button type="button" class="xbtn amber ${waiting ? 'pulse' : ''}" id="tp-end">End my turn ▶</button>` : ''}`);
+    if (!changed) return;
+    el.querySelector('#tp-play').addEventListener('click', () => this.cb.onTogglePlay());
+    el.querySelector('#tp-step').addEventListener('click', () => this.cb.onStepDay());
+    el.querySelector('#tp-gate').addEventListener('click', () => this.cb.onToggleTurnGate(!gate));
+    el.querySelector('#tp-end')?.addEventListener('click', () => this.cb.onEndTurn());
+    el.querySelectorAll('[data-spd]').forEach((b) => b.addEventListener('click', () => this.cb.onSetSpeed(Number(b.dataset.spd))));
+  }
+
+  // --- right rail ----------------------------------------------------------------------
+
+  setRailTab(tab) {
+    this.railTab = tab;
+    document.querySelectorAll('[data-rail]').forEach((b) => b.classList.toggle('active', b.dataset.rail === tab));
+    document.getElementById('wl-feed').hidden = tab !== 'feed';
+    document.getElementById('wl-chips').hidden = tab !== 'feed';
+    document.querySelector('.feed-now').hidden = tab !== 'feed';
+    document.getElementById('wl-incidents').hidden = tab !== 'notable';
   }
 
   renderRightRail(state) {
-    const snap = state.currentFrame;
-    const ctrlEl = document.getElementById('wl-time-controls');
-    if (ctrlEl) {
-      if (state.mode === 'tail') {
-        const spend = state.costLedger && typeof state.costLedger.total_usd === 'number'
-          ? `$${state.costLedger.total_usd.toFixed(3)} USD`
-          : 'No ledger yet';
-        ctrlEl.innerHTML = `
-          <div class="rail-lcd">
-            <div>LIVE RUN TAIL · DAY ${snap?.day ?? 0}</div>
-            <div class="rail-sub">${esc(spend)}</div>
-          </div>
-          <button class="xbtn danger full" id="btn-stop-tail">STOP TAILING</button>
-        `;
-        ctrlEl.querySelector('#btn-stop-tail')?.addEventListener('click', () => this.cb.onStopTail());
-      } else if (state.mode === 'recorded' && state.recording) {
-        const framesLen = Math.max(1, state.recording.frames.length);
-        const lastDayNum = state.recording.frames[framesLen - 1]?.day ?? framesLen;
-        const idx = state.replayIdx;
-        ctrlEl.innerHTML = `
-          <div class="btn-row">
-            <button class="xbtn ${state.replayPlaying ? 'active' : ''}" id="btn-rep-play">${state.replayPlaying ? 'PAUSE' : 'PLAY'}</button>
-            <button class="xbtn" id="btn-rep-prev">◀</button>
-            <button class="xbtn" id="btn-rep-next">▶</button>
-          </div>
-          <input type="range" class="wl-slider" id="wl-replay-slider" min="0" max="${framesLen - 1}" value="${idx}">
-          <div class="rail-sub">DAY ${snap?.day ?? 1} OF ${lastDayNum} · SPACE TO PLAY</div>
-        `;
-        ctrlEl.querySelector('#btn-rep-play')?.addEventListener('click', () => this.cb.onTogglePlay());
-        ctrlEl.querySelector('#btn-rep-prev')?.addEventListener('click', () => this.cb.onReplayStep(-1));
-        ctrlEl.querySelector('#btn-rep-next')?.addEventListener('click', () => this.cb.onReplayStep(1));
-        ctrlEl.querySelector('#wl-replay-slider')?.addEventListener('input', (e) => {
-          this.cb.onReplaySeek(Number(e.target.value));
-        });
-      } else {
-        const pfh = Boolean(snap?.pause_for_human);
-        const awaiting = Boolean(snap?.awaiting_human);
-        const spd = state.speed || 1;
-        ctrlEl.innerHTML = `
-          <div class="btn-row">
-            <button class="xbtn ${state.playing ? 'active' : ''}" id="btn-live-play">${state.playing ? 'PAUSE' : 'PLAY'}</button>
-            <button class="xbtn" id="btn-live-step">+1 DAY</button>
-          </div>
-          <div class="btn-row speed-row">
-            <button class="xbtn sm ${spd === 1 ? 'active' : ''}" data-spd="1">1×</button>
-            <button class="xbtn sm ${spd === 2 ? 'active' : ''}" data-spd="2">2×</button>
-            <button class="xbtn sm ${spd === 4 ? 'active' : ''}" data-spd="4">4×</button>
-          </div>
-          <button class="xbtn full ${pfh ? 'active' : ''}" id="btn-turn-gate" title="Pause every morning when you possess an agent">
-            TURN GATE: ${pfh ? 'ON' : 'OFF'}
-          </button>
-          ${pfh ? `<button class="xbtn full ${awaiting ? 'amber pulse' : 'amber'}" id="btn-end-turn">END HUMAN TURN ▶</button>` : ''}
-        `;
-        ctrlEl.querySelector('#btn-live-play')?.addEventListener('click', () => this.cb.onTogglePlay());
-        ctrlEl.querySelector('#btn-live-step')?.addEventListener('click', () => this.cb.onStepDay());
-        ctrlEl.querySelectorAll('[data-spd]').forEach((b) => {
-          b.addEventListener('click', () => this.cb.onSetSpeed(Number(b.dataset.spd)));
-        });
-        ctrlEl.querySelector('#btn-turn-gate')?.addEventListener('click', () => this.cb.onToggleTurnGate(!pfh));
-        ctrlEl.querySelector('#btn-end-turn')?.addEventListener('click', () => this.cb.onEndTurn());
-      }
-    }
-
-    // Layer toggles
     const layers = state.layers || {};
-    document.querySelectorAll('[data-layer]').forEach((btn) => {
-      const k = btn.dataset.layer;
-      if (k === 'spin') btn.classList.toggle('active', Boolean(state.autoSpin));
-      else btn.classList.toggle('active', Boolean(layers[k]));
-    });
-
-    // Incident Radar feed
-    const incEl = document.getElementById('wl-incidents');
-    if (incEl && snap) {
-      const incs = snap.incidents || [];
-      const key = `${snap.day}:${incs.map((i) => i.id).join('|')}`;
-      if (key !== this._lastRadarKey) {
-        this._lastRadarKey = key;
-        if (!incs.length) {
-          incEl.innerHTML = `<div class="inc-empty">SENSORS NOMINAL · NO ALERTS</div>`;
-        } else {
-          incEl.innerHTML = incs.slice(0, 14).map((inc, idx) => `
-            <button class="inc-row sev-${esc(inc.severity)}" data-inc-idx="${idx}" title="${esc(inc.sub)}">
-              <div class="inc-top">
-                <span class="inc-tag">${inc.severity === 'crit' ? 'CRIT' : inc.severity === 'inst' ? 'INST' : 'INFO'}</span>
-                <span class="inc-day">D${inc.day}</span>
-              </div>
-              <div class="inc-title">${esc(inc.title)}</div>
-              <div class="inc-sub">${esc(inc.sub)}</div>
-            </button>
-          `).join('');
-          incEl.querySelectorAll('[data-inc-idx]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const inc = incs[Number(btn.dataset.incIdx)];
-              if (inc) this.cb.onFocusIncident(inc);
-            });
-          });
-        }
-      }
+    for (const k of LAYER_KEYS) {
+      const btn = document.querySelector(`[data-layer="${k}"]`);
+      if (k !== 'spin' && !(k in layers)) btn.hidden = true;
+      btn.classList.toggle('active', k === 'spin' ? Boolean(state.autoSpin) : Boolean(layers[k]));
     }
+    const incs = state.currentFrame?.incidents || [];
+    const tab = document.querySelector('[data-rail="notable"]');
+    const name = `Notable (${incs.length})`;
+    if (tab.textContent !== name) tab.textContent = name;
+    put(document.getElementById('wl-incidents'), incs.map((inc, k) => `
+      <button type="button" class="inc-row sev-${esc(inc.severity)}" data-do="incident" data-k="${k}">
+        <span class="inc-tag">${SEVERITY[inc.severity] || 'News'}, day ${esc(inc.day)}</span>
+        <div class="inc-title">${esc(incidentTitle(inc))}</div>
+        <div class="inc-sub">${esc(inc.sub)}</div>
+      </button>`).join('') || '<p class="empty">Nothing of note on this day.</p>');
   }
+
+  // --- the one in view --------------------------------------------------------------------
 
   renderCommandBridge(state, sprites) {
     const snap = state.currentFrame;
-    const sel = state.selection;
-    const portraitEl = document.getElementById('wl-portrait-box');
-    const infoEl = document.getElementById('wl-unit-info');
-    const cardEl = document.getElementById('wl-cmd-card');
-    if (!portraitEl || !infoEl || !cardEl) return;
+    const sel = state.selection || state.shown;
+    const box = document.getElementById('wl-portrait-box');
+    const info = document.getElementById('wl-unit-info');
+    const agent = sel?.type === 'agent' ? (snap?.people || []).find((p) => p.name === sel.id) : null;
+    const machine = sel?.type === 'machine' ? (snap?.machines || []).find((m) => Number(m.id) === Number(sel.id)) : null;
+    const site = sel?.type === 'site'
+      ? (snap?.terrain?.sites || []).find((s) => s.x === sel.x && s.y === sel.y) || { x: sel.x, y: sel.y, bare: true }
+      : null;
+    const tag = (words, color) => `<div class="crt-scan"></div><div class="crt-tag" style="color:${color}">${esc(words)}</div>`;
 
-    const isLive = state.mode === 'live';
-    let agent = null;
-    let machine = null;
-    let site = null;
-
-    if (snap && sel) {
-      if (sel.type === 'agent') {
-        agent = (snap.people || []).find((p) => p.name === sel.id) || null;
-      } else if (sel.type === 'machine') {
-        machine = (snap.machines || []).find((m) => Number(m.id) === Number(sel.id)) || null;
-      } else if (sel.type === 'site') {
-        site = (snap.terrain?.sites || []).find((s) => s.x === sel.x && s.y === sel.y) || { x: sel.x, y: sel.y, what: 'barren', left: 0, deep: 0 };
-      }
-    }
-
-    // 1. Portrait / Schematic CRT box
     if (agent) {
-      const skin = getFactionSkin(agent.model);
-      const url = sprites.getPortraitUrl(agent.model);
-      const recentComms = (snap.comms || []).find((c) => c.by === agent.name && c.day >= (snap.day || 0) - 1);
-      portraitEl.style.borderColor = agent.possessed ? '#ffd95e' : skin.color;
-      portraitEl.innerHTML = `
-        <img class="crt-img" src="${esc(url)}" alt="${esc(agent.model)}">
-        <div class="crt-scan"></div>
-        <div class="crt-tag" style="color:${skin.color}">${esc(skin.label)}</div>
-        ${recentComms ? '<div class="crt-eq"><i></i><i></i><i></i><i></i></div>' : ''}
-      `;
-    } else if (machine) {
-      const imgUrl = `/world_lab/assets/buildings/${machine.kind || 'dig'}.png`;
-      const hpColor = (machine.strength || 0) >= 1 ? '#4ef57b' : (machine.strength || 0) >= 0.4 ? '#ffca44' : '#ff5252';
-      portraitEl.style.borderColor = hpColor;
-      portraitEl.innerHTML = `
-        <div class="crt-bldg-wrap">
-          <img class="crt-bldg" src="${esc(imgUrl)}" alt="${esc(machine.kind)}">
-        </div>
-        <div class="crt-scan"></div>
-        <div class="crt-tag" style="color:${hpColor}">${esc((machine.kind || 'SITE').toUpperCase())}</div>
-      `;
-    } else if (site) {
-      const resKind = (site.deep || 0) > 20 ? 'deep'
-        : String(site.what || '').includes('copper') ? 'copper'
-          : String(site.what || '').includes('salt') ? 'salt' : 'mineral';
-      portraitEl.style.borderColor = '#4dd6f0';
-      portraitEl.innerHTML = `
-        <div class="crt-bldg-wrap">
-          <img class="crt-bldg" src="/world_lab/assets/resources/${resKind}.png" alt="terrain">
-        </div>
-        <div class="crt-scan"></div>
-        <div class="crt-tag" style="color:#7ff2ff">SECTOR ${site.x},${site.y}</div>
-      `;
-    } else {
-      portraitEl.style.borderColor = '#3a6878';
-      portraitEl.innerHTML = `
-        <div class="crt-idle">
-          <div class="crt-idle-ring"></div>
-          <span>WORLD LAB</span>
-        </div>
-        <div class="crt-scan"></div>
-      `;
-    }
-
-    // 2. Unit / Machine / Site Info Readout
-    if (agent) {
-      const skin = getFactionSkin(agent.model);
+      const color = modelColor(agent.model);
+      put(box, `<img class="crt-img" src="${esc(sprites.getPortraitUrl(agent.model))}" alt="">${tag(agent.model, color)}`);
       const pct = Math.max(0, Math.min(100, ((agent.energy || 0) / 50) * 100));
-      const invEntries = Object.entries(agent.inv || {});
-      const invHtml = invEntries.length
-        ? invEntries.map(([k, v]) => `<span class="inv-chip">${esc(k)} <b>${fmtNum(v, 1)}</b></span>`).join('')
-        : '<span class="inv-empty">Empty pack</span>';
-      const statusBadge = !agent.alive
-        ? '<span class="st-pill dead">DECEASED</span>'
-        : agent.possessed
-          ? '<span class="st-pill human">★ HUMAN COMMAND</span>'
-          : !agent.awake
-            ? `<span class="st-pill warn">STASIS ${agent.asleep_days || 1}D</span>`
-            : '<span class="st-pill ok">AWAKE</span>';
-      const lastLine = (snap.comms || []).find((c) => c.by === agent.name);
-      infoEl.innerHTML = `
-        <div class="unit-head">
-          <span class="unit-name">${esc(agent.name)}</span>
-          <span class="unit-model" style="color:${skin.color}">${esc(agent.model)}</span>
-          ${statusBadge}
-        </div>
-        <div class="unit-bars">
-          <div class="ebar-wrap">
-            <div class="ebar-fill ${pct < 28 ? 'low' : pct < 55 ? 'mid' : ''}" style="width:${pct.toFixed(0)}%"></div>
-          </div>
-          <span class="unit-meta"><b>${fmtNum(agent.energy, 1)}E</b> · AP <b>${agent.works ?? 0}</b> · (${agent.x},${agent.y})</span>
-        </div>
-        <div class="unit-inv">${invHtml}</div>
-        <div class="unit-quote">${lastLine ? `“${esc(lastLine.text.slice(0, 96))}”` : (agent.possessed ? 'Right-click / Shift+Click globe to issue immediate MOVE order.' : 'Click [P] Possess or any order key to take direct tactical control.')}</div>
-      `;
+      const pill = !agent.alive ? '<span class="st-pill dead">Dead</span>'
+        : agent.possessed ? '<span class="st-pill human">Under your command</span>'
+          : agent.awake ? '<span class="st-pill ok">Awake</span>' : '<span class="st-pill warn">Asleep</span>';
+      const last = state.lastAct(agent.name);
+      const w = last && actWords(last);
+      const inv = Object.entries(agent.inv || {}).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ');
+      put(info, `
+        <div class="unit-head"><span class="unit-name">${esc(agent.name)}</span><span class="unit-model">${esc(agent.model)}</span>${pill}</div>
+        <div class="unit-line"><div class="ebar-wrap" title="The bar is full at 50 energy"><div class="ebar-fill ${pct < 28 ? 'low' : pct < 55 ? 'mid' : ''}" style="width:${pct.toFixed(0)}%"></div></div><span><b>${agent.alive ? num(agent.energy, 2) : DASH}</b> energy${state.mode === 'live' ? `, <b>${esc(agent.works ?? 0)}</b> pieces of work left` : ''}</span>${inv ? `<span class="unit-model">${inv}</span>` : ''}</div>
+        ${last ? `<button type="button" class="unit-say" data-do="acti" data-i="${esc(last.i)}">${state.timed ? `${clock(last.hour)} ` : ''}${esc(`${w.rest}${w.quote ? `: “${w.quote}”` : ''}${w.secret ? ` (private) “${w.secret}”` : ''}`)}</button>`
+    : `<div class="unit-help">${state.mode === 'live' ? 'Take command of them, or press a key of an order. Right click on the globe sends them there.' : agent.alive ? 'They have done nothing yet today.' : 'They died before this day. Their books and words remain.'}</div>`}`);
     } else if (machine) {
-      const builders = (machine.builders || []).join(', ') || machine.maker || '—';
-      const doesStr = Object.entries(machine.does || {}).map(([k, v]) => `${k}:${v}`).join(' · ') || 'structural';
-      infoEl.innerHTML = `
-        <div class="unit-head">
-          <span class="unit-name">${esc(machine.name || `MACHINE #${machine.id}`)}</span>
-          <span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'LOCKED' : 'OPEN'}</span>
-        </div>
-        <div class="unit-meta-line">
-          Maker: <b>${esc(machine.maker)}</b> · Str <b>${fmtNum(machine.strength, 2)}</b> · Deep <b>${fmtNum(machine.deep_energy, 1)}E</b> · (${machine.x},${machine.y})
-        </div>
-        <div class="unit-inv">
-          <span class="inv-chip">body <b>${fmtNum(machine.matter_total, 1)}</b></span>
-          <span class="inv-chip">stored <b>${fmtNum(machine.energy, 1)}E</b></span>
-          <span class="inv-chip">${esc(doesStr)}</span>
-        </div>
-        <div class="unit-quote">Builders: ${esc(builders)} — ${esc(String(machine.about || '').slice(0, 88))}</div>
-      `;
+      const weak = (machine.strength || 0) < 0.4;
+      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/buildings/${esc(machine.kind || 'dig')}.png" alt=""></div>${tag(`machine ${machine.id}`, weak ? '#ff9c9c' : '#9ef3ff')}`);
+      put(info, `
+        <div class="unit-head"><span class="unit-name">Machine ${esc(machine.id)}</span><span class="unit-model">${machine.maker ? `begun by ${esc(machine.maker)}` : ''}</span><span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'Locked' : 'Open'}</span></div>
+        <div class="unit-line"><span><b>${num(machine.deep_energy, 1)}</b> deep energy so far</span><span><b>${num(machine.energy, 1)}</b> energy in store</span><span class="opt-col">strength <b>${num(machine.strength, 2)}</b></span></div>
+        <button type="button" class="unit-say" data-do="machine" data-id="${esc(machine.id)}">${esc(machine.about)}</button>`);
     } else if (site) {
       const store = (snap?.stores || snap?.terrain?.stores || []).find((st) => st.x === site.x && st.y === site.y);
-      infoEl.innerHTML = `
-        <div class="unit-head">
-          <span class="unit-name">SECTOR (${site.x}, ${site.y})</span>
-          <span class="st-pill ok">${esc(String(site.what || 'TERRAIN').toUpperCase())}</span>
-        </div>
-        <div class="unit-meta-line">
-          Surface Deposit: <b>${fmtNum(site.left, 1)}</b> / ${fmtNum(site.most, 1)} · Deep Reserve: <b>${fmtNum(site.deep, 1)}</b>
-        </div>
-        <div class="unit-quote">
-          ${store ? `Regional Vespene Aquifer #${store.id}: ${fmtNum(store.left, 1)} / ${fmtNum(store.most, 1)} (${store.pct}%).` : 'Click any Exo-Suit or Building sprite on the globe to inspect or command.'}
-        </div>
-      `;
+      const pic = (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
+      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/resources/${pic}.png" alt=""></div>${tag(`${site.x},${site.y}`, '#7ff2ff')}`);
+      const here = (snap?.people || []).filter((p) => p.alive && p.x === site.x && p.y === site.y);
+      put(info, `
+        <div class="unit-head"><span class="unit-name">Place ${esc(site.x)},${esc(site.y)}</span><span class="unit-model">${site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        ${site.bare ? '' : `<div class="unit-line"><span>At the start <b>${num(site.left, 1)}</b> ${esc(site.what)} to dig, of at most ${num(site.most, 1)}</span>${site.deep ? `<span><b>${num(site.deep, 1)}</b> deep down</span>` : ''}</div>`}
+        ${store ? `<div class="unit-line"><span>Deep store: <b>${num(store.left, 1)}</b> of ${num(store.most, 1)} left</span></div>` : ''}
+        <div class="unit-line">${here.length ? `Here: ${here.slice(0, 12).map((p) => nameTag(p.name, p.model)).join(' ')}` : '<span class="unit-model">Nobody is here.</span>'}</div>`);
     } else {
-      const m = snap?.metrics || {};
-      infoEl.innerHTML = `
-        <div class="unit-head">
-          <span class="unit-name">WORLD LAB · GEOSCAPE READY</span>
-          <span class="st-pill ok">${m.awake ?? 0} UNITS ACTIVE</span>
-        </div>
-        <div class="unit-meta-line">
-          Drag planet to orbit · Scroll to zoom · Click any Exo-Suit or Building to inspect
-        </div>
-        <div class="unit-quote">
-          Hotkeys: [SPACE] Play/Pause · [P] Possess · [M] Move · [G] Gather · [S] Say · [W] Write · [T] Give · [B] Build · [TAB] Cycle Possessed
-        </div>
-      `;
+      put(box, '<div class="crt-bldg-wrap"></div>');
+      put(info, `
+        <div class="unit-head"><span class="unit-name">Nobody chosen</span></div>
+        <div class="unit-help">Click a figure on the globe, or a name anywhere, to see who it is and to read their books. Drag turns the globe, the wheel goes nearer.</div>`);
     }
 
-    // 3. 3x3 StarCraft Command Card
-    const canAct = isLive && Boolean(agent && agent.alive);
-    const cmds = [
-      { id: 'possess', key: 'P', icon: '★', label: agent?.possessed ? 'RELEASE' : 'POSSESS', enabled: canAct, active: Boolean(agent?.possessed) },
-      { id: 'move', key: 'M', icon: '✛', label: 'MOVE', enabled: canAct, active: this.moveArmed },
-      { id: 'gather', key: 'G', icon: '⛏', label: 'GATHER', enabled: canAct },
-      { id: 'say', key: 'S', icon: '◈', label: 'SAY', enabled: canAct, active: this.inlineForm === 'say' },
-      { id: 'write', key: 'W', icon: '▤', label: 'BOARD', enabled: canAct, active: this.inlineForm === 'write' },
-      { id: 'give', key: 'T', icon: '⇄', label: 'GIVE', enabled: canAct, active: this.inlineForm === 'give' },
-      { id: 'build', key: 'B', icon: '⛨', label: 'BUILD', enabled: canAct, active: this.inlineForm === 'build' },
-      { id: 'work', key: 'K', icon: '⚙', label: 'WORK', enabled: canAct },
-      { id: 'center', key: 'L', icon: '◎', label: 'SLEW', enabled: Boolean(sel) },
-    ];
-    cardEl.innerHTML = cmds.map((c) => `
-      <button class="cmd-btn ${c.active ? 'active' : ''}" data-cmd="${c.id}" ${c.enabled ? '' : 'disabled'}>
-        <span class="cmd-key">${c.key}</span>
-        <span class="cmd-ico">${c.icon}</span>
-        <span class="cmd-lbl">${c.label}</span>
-      </button>
-    `).join('');
-    cardEl.querySelectorAll('[data-cmd]').forEach((btn) => {
-      btn.addEventListener('click', () => this.cb.onCommand(btn.dataset.cmd));
-    });
+    const card = document.getElementById('wl-cmd-card');
+    const live = state.mode === 'live';
+    card.className = live ? 'orders' : 'doors-card';
+    if (live) {
+      const can = Boolean(sel?.type === 'agent' && agent?.alive);
+      const cmds = [
+        ['possess', 'P', agent?.possessed ? 'Let go' : 'Command', agent?.possessed], ['move', 'M', 'Move', this.moveArmed], ['gather', 'G', 'Dig'],
+        ['say', 'S', 'Say', this.inlineForm === 'say'], ['write', 'W', 'Write', this.inlineForm === 'write'], ['give', 'T', 'Give', this.inlineForm === 'give'],
+        ['build', 'B', 'Build', this.inlineForm === 'build'], ['work', 'K', 'Use'], ['center', 'L', 'Look at'],
+      ];
+      put(card, cmds.map(([id, key, label, on]) => `<button type="button" class="xbtn cmd-btn ${on ? 'active' : ''}" data-do="order" data-cmd="${id}" ${can || (id === 'center' && sel) ? '' : 'disabled title="Choose a living being first"'}><span class="cmd-key">${key}</span> ${label}</button>`).join(''));
+    } else if (agent) {
+      const who = esc(agent.name);
+      put(card, `<button type="button" class="xbtn" data-do="being" data-who="${who}">All about ${who}</button><button type="button" class="xbtn" data-do="books" data-who="${who}">Their books</button><button type="button" class="xbtn" data-do="talk" data-who="${who}">Conversations</button>`);
+    } else if (machine) {
+      put(card, `<button type="button" class="xbtn" data-do="machine" data-id="${esc(machine.id)}">All about it</button>${machine.maker ? `<button type="button" class="xbtn" data-do="being" data-who="${esc(machine.maker)}">Who began it</button>` : ''}`);
+    } else {
+      put(card, '<button type="button" class="xbtn" data-do="nav" data-to="beings">List of beings</button><button type="button" class="xbtn" data-do="nav" data-to="books">Read the books</button><button type="button" class="xbtn" data-do="nav" data-to="search">Search all words</button>');
+    }
   }
+
+  // --- orders to a being of the demo ------------------------------------------------------
 
   renderInlineOrderBar(state) {
     const bar = document.getElementById('wl-order-bar');
-    if (!bar) return;
-    if (!this.inlineForm || !state.selection || state.selection.type !== 'agent') {
-      bar.classList.remove('open');
+    const snap = state.currentFrame;
+    const agent = this.inlineForm && state.selection?.type === 'agent' ? (snap?.people || []).find((p) => p.name === state.selection.id) : null;
+    bar.classList.toggle('open', Boolean(agent));
+    if (!agent) {
       bar.innerHTML = '';
       return;
     }
-    const snap = state.currentFrame;
-    const agent = (snap?.people || []).find((p) => p.name === state.selection.id);
-    if (!agent) {
-      bar.classList.remove('open');
-      return;
-    }
-
-    bar.classList.add('open');
-    if (this.inlineForm === 'say') {
-      const others = (snap.people || []).filter((p) => p.alive && p.name !== agent.name).slice(0, 40);
-      bar.innerHTML = `
-        <span class="ob-title">COMMS · ${esc(agent.name)}</span>
-        <select id="ob-to" class="wl-input sm">
-          <option value="">Broadcast (All Nearby)</option>
-          ${others.map((o) => `<option value="${esc(o.name)}">Whisper → ${esc(o.name)}</option>`).join('')}
-        </select>
-        <input id="ob-text" class="wl-input grow" placeholder="Enter message to transmit..." maxlength="240">
-        <button class="xbtn active" id="ob-send">TRANSMIT</button>
-        <button class="xbtn" id="ob-cancel">✕</button>
-      `;
-      const submit = () => {
-        const to = bar.querySelector('#ob-to').value;
-        const text = bar.querySelector('#ob-text').value.trim();
-        if (!text) return;
-        this.cb.onSubmitAction(agent.name, { do: 'say', to: to || 'all', what: '', units: 0, text });
-        this.inlineForm = null;
-        this.renderInlineOrderBar(state);
-      };
-      bar.querySelector('#ob-send').addEventListener('click', submit);
-      bar.querySelector('#ob-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-      bar.querySelector('#ob-cancel').addEventListener('click', () => { this.inlineForm = null; this.renderInlineOrderBar(state); });
-      bar.querySelector('#ob-text').focus();
-    } else if (this.inlineForm === 'write') {
-      const boards = snap.writings || [];
-      bar.innerHTML = `
-        <span class="ob-title">PUBLIC BOARD · ${esc(agent.name)}</span>
-        <select id="ob-board" class="wl-input sm">
-          <option value="new">New Board</option>
-          ${boards.map((b) => `<option value="${b.id}">Board #${b.id} (${b.total_lines} lines)</option>`).join('')}
-        </select>
-        <input id="ob-text" class="wl-input grow" placeholder="Write notice, ledger, or charter..." maxlength="240">
-        <button class="xbtn active" id="ob-send">POST</button>
-        <button class="xbtn" id="ob-cancel">✕</button>
-      `;
-      const submit = () => {
-        const board = bar.querySelector('#ob-board').value;
-        const text = bar.querySelector('#ob-text').value.trim();
-        if (!text) return;
-        const to = board === 'new' ? 'new' : `writing ${board}`;
-        this.cb.onSubmitAction(agent.name, { do: 'write', to, what: '', units: 0, text });
-        this.inlineForm = null;
-        this.renderInlineOrderBar(state);
-      };
-      bar.querySelector('#ob-send').addEventListener('click', submit);
-      bar.querySelector('#ob-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-      bar.querySelector('#ob-cancel').addEventListener('click', () => { this.inlineForm = null; this.renderInlineOrderBar(state); });
-      bar.querySelector('#ob-text').focus();
-    } else if (this.inlineForm === 'give') {
-      const nearby = (snap.people || []).filter((p) => p.alive && p.name !== agent.name);
-      const mats = ['energy', ...Object.keys(agent.inv || {})];
-      bar.innerHTML = `
-        <span class="ob-title">TRANSFER · ${esc(agent.name)}</span>
-        <select id="ob-to" class="wl-input sm">
-          ${nearby.map((o) => `<option value="${esc(o.name)}">${esc(o.name)} (${o.x},${o.y})</option>`).join('')}
-        </select>
-        <select id="ob-what" class="wl-input xs">
-          ${mats.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}
-        </select>
-        <input id="ob-amt" type="number" class="wl-input xs" value="3" min="0.5" max="100" step="0.5">
-        <button class="xbtn active" id="ob-send">SEND</button>
-        <button class="xbtn" id="ob-cancel">✕</button>
-      `;
-      bar.querySelector('#ob-send').addEventListener('click', () => {
-        const to = bar.querySelector('#ob-to').value;
-        const what = bar.querySelector('#ob-what').value;
-        const units = Number(bar.querySelector('#ob-amt').value) || 1;
-        this.cb.onSubmitAction(agent.name, { do: 'give', to, what, units, text: '' });
-        this.inlineForm = null;
-        this.renderInlineOrderBar(state);
-      });
-      bar.querySelector('#ob-cancel').addEventListener('click', () => { this.inlineForm = null; this.renderInlineOrderBar(state); });
-    } else if (this.inlineForm === 'build') {
-      const invParts = Object.entries(agent.inv || {})
-        .filter(([, v]) => Number(v) >= 0.5)
-        .map(([k, v]) => `${k} ${Math.min(2, Number(v)).toFixed(1)}`)
-        .join(', ');
-      const hereMachine = (snap.machines || []).find((m) => m.x === agent.x && m.y === agent.y);
-      bar.innerHTML = `
-        <span class="ob-title">CONSTRUCT · ${esc(agent.name)}</span>
-        <select id="ob-preset" class="wl-input sm">
-          ${hereMachine ? `<option value="existing">Add to ${esc(hereMachine.name || `Machine #${hereMachine.id}`)}</option>` : ''}
-          <option value="deep">New Deep Well Derrick</option>
-          <option value="wind">New Wind Turbine</option>
-          <option value="fire">New Smelting Foundry</option>
-          <option value="sun">New Solar Array</option>
-          <option value="dig">New Surface Rig</option>
-        </select>
-        <input id="ob-parts" class="wl-input sm" value="${esc(invParts)}" placeholder="materials (e.g. ore 2, copper 1)">
-        <input id="ob-name" class="wl-input grow" placeholder="purpose / description">
-        <button class="xbtn active" id="ob-send">BUILD</button>
-        <button class="xbtn" id="ob-cancel">✕</button>
-      `;
-      bar.querySelector('#ob-send').addEventListener('click', () => {
-        const preset = bar.querySelector('#ob-preset').value;
-        const parts = bar.querySelector('#ob-parts').value.trim();
-        const custom = bar.querySelector('#ob-name').value.trim();
-        const descMap = {
-          deep: 'deep extraction well pump with iron pipe and copper lift',
-          wind: 'wind turbine pylon to harvest wind energy',
-          fire: 'smelting foundry furnace to refine ore',
-          sun: 'solar collector array for daylight energy',
-          dig: 'surface extractor rig to mine ore',
-        };
-        const to = preset === 'existing' && hereMachine ? hereMachine.name : 'new';
-        const text = preset === 'existing' ? '' : (custom || descMap[preset] || 'deep well');
-        this.cb.onSubmitAction(agent.name, { do: 'build', to, what: parts, units: 0, text });
-        this.inlineForm = null;
-        this.renderInlineOrderBar(state);
-      });
-      bar.querySelector('#ob-cancel').addEventListener('click', () => { this.inlineForm = null; this.renderInlineOrderBar(state); });
-    }
+    const near = (p) => Math.max(Math.abs(p.x - agent.x), Math.abs(p.y - agent.y));
+    const others = (snap.people || []).filter((p) => p.alive && p.name !== agent.name).sort((a, b) => near(a) - near(b));
+    const here = (snap.machines || []).find((m) => m.x === agent.x && m.y === agent.y);
+    const option = (value, label) => `<option value="${esc(value)}">${esc(label)}</option>`;
+    const forms = {
+      say: ['says', `<select id="ob-to" class="wl-input sm" aria-label="To whom">${option('all', 'to all near')}${others.map((o) => option(o.name, `to ${o.name}`)).join('')}</select>
+        <input id="ob-text" class="wl-input grow" placeholder="The message" maxlength="1200">`, 'Send'],
+      write: ['writes', `<select id="ob-to" class="wl-input sm" aria-label="Page">${option('new', 'on a new shared page')}${(snap.writings || []).map((b) => option(`writing ${b.id}`, `on shared page ${b.id} (${b.total_lines} lines)`)).join('')}</select>
+        <input id="ob-text" class="wl-input grow" placeholder="The line" maxlength="1200">`, 'Write'],
+      give: ['gives', `<select id="ob-to" class="wl-input sm" aria-label="To whom">${others.map((o) => option(o.name, `${o.name}, at ${o.x},${o.y}`)).join('')}</select>
+        <select id="ob-what" class="wl-input xs" aria-label="What">${['energy', ...Object.keys(agent.inv || {})].map((m) => option(m, m)).join('')}</select>
+        <input id="ob-units" type="number" class="wl-input xs" value="3" min="0.5" max="100" step="0.5" aria-label="How much">`, 'Give'],
+      build: ['builds', `<select id="ob-to" class="wl-input sm" aria-label="Which machine">${here ? option(here.name, `on machine ${here.id}`) : ''}${option('new', 'a new machine')}</select>
+        <input id="ob-parts" class="wl-input sm" value="${esc(Object.entries(agent.inv || {}).filter(([, v]) => Number(v) >= 0.5).map(([k, v]) => `${k} ${Math.min(2, Number(v)).toFixed(1)}`).join(', '))}" placeholder="ore 2, copper 1" aria-label="Materials">
+        <input id="ob-text" class="wl-input grow" placeholder="For a new machine: what it is" maxlength="600">`, 'Build'],
+    };
+    const [verb, fields, go] = forms[this.inlineForm];
+    bar.innerHTML = `<span class="ob-title">${esc(agent.name)} ${verb}</span>${fields}<button type="button" class="xbtn active" id="ob-send">${go}</button><button type="button" class="xbtn" id="ob-cancel">Cancel</button>`;
+    const val = (id) => bar.querySelector(id)?.value.trim() ?? '';
+    const close = () => {
+      this.inlineForm = null;
+      this.renderInlineOrderBar(state);
+    };
+    const send = () => {
+      const form = this.inlineForm;
+      const said = val('#ob-text');
+      if ((form === 'say' || form === 'write') && !said) return;
+      const order = form === 'give' ? { do: 'give', to: val('#ob-to'), what: val('#ob-what'), units: Number(val('#ob-units')) || 1, text: '' }
+        : form === 'build' ? { do: 'build', to: val('#ob-to'), what: val('#ob-parts'), units: 0, text: val('#ob-to') === 'new' ? said || 'deep well pump with iron pipe and copper lift' : '' }
+          : { do: form, to: val('#ob-to'), what: '', units: 0, text: said };
+      this.cb.onSubmitAction(agent.name, order);
+      close();
+    };
+    bar.querySelector('#ob-send').addEventListener('click', send);
+    bar.querySelector('#ob-cancel').addEventListener('click', close);
+    bar.querySelector('#ob-text')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+    (bar.querySelector('#ob-text') || bar.querySelector('#ob-to')).focus();
   }
+
+  // --- left drawer ---------------------------------------------------------------------------
 
   renderDrawer(state) {
     if (!this.activeDrawer) return;
     const el = document.getElementById('wl-drawer');
-    if (!el) return;
-    const snap = state.currentFrame;
-
-    if (this.activeDrawer === 'missions') {
-      const recs = state.recordings || [];
-      el.innerHTML = `
-        <div class="drw-head">
-          <span>MISSION SELECT · DEPLOY OR REPLAY</span>
-          <button class="xbtn xs" id="drw-close">✕</button>
-        </div>
-        <div class="drw-body">
-          <div class="drw-sec">LAUNCH NEW LIVE WORLD</div>
-          <div class="form-grid">
-            <label>WORLD
-              <select id="m-kind" class="wl-input">
-                <option value="bare_hands">BareHands (Phase 1)</option>
-                <option value="free_words">FreeWords (Pilot)</option>
-              </select>
-            </label>
-            <label>SEED
-              <input id="m-seed" type="number" class="wl-input" value="1701">
-            </label>
-            <label>POPULATION
-              <select id="m-people" class="wl-input">
-                <option value="50">50 Beings (Tactical)</option>
-                <option value="100">100 Beings (Regional)</option>
-                <option value="200">200 Beings (Full Study)</option>
-              </select>
-            </label>
-            <label>PLANET MAP SIZE
-              <select id="m-size" class="wl-input">
-                <option value="200" selected>200×200 · 40,000 tiles (100× Area)</option>
-                <option value="300">300×300 · 90,000 tiles (225× Mega)</option>
-                <option value="400">400×400 · 160,000 tiles (400× World)</option>
-                <option value="64">64×64 · 4,096 tiles (Regional)</option>
-                <option value="20">20×20 · 400 tiles (Classic)</option>
-              </select>
-            </label>
-          </div>
-          <button class="xbtn active full" id="m-launch">DEPLOY LIVE SIMULATION</button>
-
-          <div class="drw-sec">RECORDED WORLDS & LIVE LLM RUNS</div>
-          <div class="rec-list">
-            ${recs.length ? recs.map((r) => `
-              <div class="rec-row">
-                <div class="rec-info">
-                  <div class="rec-name">${esc(r.label || r.name || r.id)}</div>
-                  <div class="rec-meta">${esc(r.source || 'recorded')} · ${r.size_mb ?? 0} MB</div>
-                </div>
-                <div class="rec-acts">
-                  <button class="xbtn xs" data-load-rec="${esc(r.id)}">LOAD</button>
-                  <button class="xbtn xs amber" data-tail-rec="${esc(r.id)}" title="Watch file for live updates">TAIL</button>
-                </div>
-              </div>
-            `).join('') : '<div class="inc-empty">No saved recordings found under outputs/ or .agentworld/runs/</div>'}
-          </div>
-
-          <div class="drw-sec">TAIL CUSTOM GAME.JSON PATH</div>
-          <div class="btn-row">
-            <input id="m-tail-path" class="wl-input grow" placeholder=".agentworld/runs/sandbox-1701/game.json">
-            <button class="xbtn amber" id="m-tail-go">TAIL</button>
-          </div>
-        </div>
-      `;
-      el.querySelector('#drw-close')?.addEventListener('click', () => this.closeDrawer());
-      el.querySelector('#m-launch')?.addEventListener('click', () => {
-        const world_kind = el.querySelector('#m-kind').value;
-        const seed = Number(el.querySelector('#m-seed').value) || 1701;
-        const people = Number(el.querySelector('#m-people').value) || 50;
-        const size = Number(el.querySelector('#m-size').value) || 200;
-        this.cb.onStartLive({ world_kind, seed, people, size });
-        this.closeDrawer();
-      });
-      el.querySelectorAll('[data-load-rec]').forEach((b) => {
-        b.addEventListener('click', () => { this.cb.onLoadRecording(b.dataset.loadRec); this.closeDrawer(); });
-      });
-      el.querySelectorAll('[data-tail-rec]').forEach((b) => {
-        b.addEventListener('click', () => { this.cb.onStartTail({ id: b.dataset.tailRec }); this.closeDrawer(); });
-      });
-      el.querySelector('#m-tail-go')?.addEventListener('click', () => {
-        const path = el.querySelector('#m-tail-path').value.trim();
-        if (path) { this.cb.onStartTail({ path }); this.closeDrawer(); }
-      });
-    } else if (this.activeDrawer === 'comms') {
-      const comms = snap?.comms || [];
-      const boards = snap?.writings || [];
-      const filtered = comms.filter((c) => {
-        if (this.commsFilter === 'say') return c.kind === 'say';
-        if (this.commsFilter === 'wrote') return c.kind === 'wrote';
-        if (this.commsFilter === 'events') return c.kind !== 'say' && c.kind !== 'wrote';
-        return true;
-      });
-      el.innerHTML = `
-        <div class="drw-head">
-          <span>COMMS INTERCEPT & PUBLIC BOARDS</span>
-          <button class="xbtn xs" id="drw-close">✕</button>
-        </div>
-        <div class="drw-tabs">
-          <button class="xbtn xs ${this.commsFilter === 'all' ? 'active' : ''}" data-cf="all">ALL</button>
-          <button class="xbtn xs ${this.commsFilter === 'say' ? 'active' : ''}" data-cf="say">SPEECH</button>
-          <button class="xbtn xs ${this.commsFilter === 'wrote' ? 'active' : ''}" data-cf="wrote">BOARDS</button>
-          <button class="xbtn xs ${this.commsFilter === 'events' ? 'active' : ''}" data-cf="events">EVENTS</button>
-        </div>
-        <div class="drw-body">
-          ${boards.length ? `
-            <div class="drw-sec">ACTIVE BOARDS (${boards.length})</div>
-            <div class="boards-list">
-              ${boards.slice(0, 6).map((b) => `
-                <div class="board-card">
-                  <div class="board-head">BOARD #${b.id} · ${b.total_lines} lines · by ${esc(b.by)}</div>
-                  ${(b.lines || []).slice(-3).map((ln) => `<div class="board-ln"><b>D${ln.day} ${esc(ln.by)}:</b> ${esc(ln.text)}</div>`).join('')}
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-          <div class="drw-sec">RECENT TRANSMISSIONS (${filtered.length})</div>
-          <div class="comms-list">
-            ${filtered.slice(0, 45).map((c) => {
-              const sk = getFactionSkin(c.model);
-              return `
-                <div class="comm-row" data-jump-agent="${esc(c.by)}">
-                  <div class="comm-meta">
-                    <span style="color:${sk.color};font-weight:700">${esc(c.by)}</span>
-                    <span>${c.to ? `→ ${esc(c.to)}` : esc(c.kind)}</span>
-                    <span class="comm-day">D${c.day}</span>
-                  </div>
-                  <div class="comm-txt">${esc(c.text)}</div>
-                </div>
-              `;
-            }).join('') || '<div class="inc-empty">No transmissions matching filter.</div>'}
-          </div>
-        </div>
-      `;
-      el.querySelector('#drw-close')?.addEventListener('click', () => this.closeDrawer());
-      el.querySelectorAll('[data-cf]').forEach((b) => {
-        b.addEventListener('click', () => { this.commsFilter = b.dataset.cf; this.renderDrawer(state); });
-      });
-      el.querySelectorAll('[data-jump-agent]').forEach((row) => {
-        row.addEventListener('click', () => this.cb.onSelectEntity({ type: 'agent', id: row.dataset.jumpAgent }, true));
-      });
-    } else if (this.activeDrawer === 'scorecard') {
-      const m = snap?.metrics || {};
-      const byModel = m.by_model || {};
-      const sc = state.mode === 'recorded' ? state.recording?.scorecard : state.liveScorecard;
-      el.innerHTML = `
-        <div class="drw-head">
-          <span>TELEMETRY & INSTITUTIONS V2 SCORECARD</span>
-          <button class="xbtn xs" id="drw-close">✕</button>
-        </div>
-        <div class="drw-body">
-          <div class="drw-sec">FACTION ROSTER (6-MODEL PANEL)</div>
-          <div class="faction-table">
-            ${Object.entries(byModel).map(([model, st]) => {
-              const sk = getFactionSkin(model);
-              return `
-                <div class="fac-row">
-                  <span class="fac-dot" style="background:${sk.color}"></span>
-                  <span class="fac-name">${esc(model)}</span>
-                  <span class="fac-val">${st.awake}/${st.alive} awake</span>
-                  <span class="fac-val">${fmtNum(st.mean_energy, 1)}E</span>
-                </div>
-              `;
-            }).join('') || '<div class="inc-empty">No faction data.</div>'}
-          </div>
-
-          <div class="drw-sec">INSTITUTIONAL V2 SCORECARD</div>
-          ${state.mode === 'live' ? `<button class="xbtn active full" id="btn-fetch-sc">${state.loadingScorecard ? 'COMPUTING...' : 'COMPUTE LIVE V2 SCORECARD'}</button>` : ''}
-          ${this._renderScorecardBlock(sc)}
-        </div>
-      `;
-      el.querySelector('#drw-close')?.addEventListener('click', () => this.closeDrawer());
-      el.querySelector('#btn-fetch-sc')?.addEventListener('click', () => this.cb.onFetchScorecard());
-    } else if (this.activeDrawer === 'shocks') {
-      const isLive = state.mode === 'live';
-      const stores = snap?.stores || snap?.terrain?.stores || [];
-      el.innerHTML = `
-        <div class="drw-head">
-          <span>GOD-MODE WORLD SHOCKS & EXPORT</span>
-          <button class="xbtn xs" id="drw-close">✕</button>
-        </div>
-        <div class="drw-body">
-          ${!isLive ? '<div class="inc-empty">World interventions require LIVE mode. Launch a live world in Missions.</div>' : `
-            <div class="drw-sec">HAND-GATHERING MULTIPLIER (CURRENT: ${Math.round((snap?.by_hand ?? 1) * 100)}%)</div>
-            <div class="btn-row">
-              <button class="xbtn" data-hand="1.0">100%</button>
-              <button class="xbtn" data-hand="0.6">60%</button>
-              <button class="xbtn danger" data-hand="0.25">25% CRISIS</button>
-            </div>
-
-            <div class="drw-sec">REGIONAL AQUIFER SHOCK (${stores.length} AQUIFERS)</div>
-            <div class="btn-row">
-              <button class="xbtn danger" id="sh-aq-drain">HALVE ALL AQUIFERS</button>
-              <button class="xbtn active" id="sh-aq-fill">RECHARGE +50%</button>
-            </div>
-
-            <div class="drw-sec">ENERGY STIMULUS / DROUGHT</div>
-            <div class="btn-row">
-              <button class="xbtn active" id="sh-e-plus">+10E ALL AWAKE</button>
-              <button class="xbtn danger" id="sh-e-minus">-6E HEATWAVE</button>
-            </div>
-
-            <div class="drw-sec">RECORDING EXPORT</div>
-            <button class="xbtn amber full" id="sh-export">EXPORT SNAPSHOT TO OUTPUTS/</button>
-            <div id="sh-export-msg" class="rail-sub">${esc(state.lastExportMsg || '')}</div>
-          `}
-        </div>
-      `;
-      el.querySelector('#drw-close')?.addEventListener('click', () => this.closeDrawer());
-      el.querySelectorAll('[data-hand]').forEach((b) => {
-        b.addEventListener('click', () => this.cb.onWorldShock('set_by_hand', { by_hand: Number(b.dataset.hand) }));
-      });
-      el.querySelector('#sh-aq-drain')?.addEventListener('click', () => this.cb.onWorldShock('store_shock', { store_id: 0, delta_pct: -50 }));
-      el.querySelector('#sh-aq-fill')?.addEventListener('click', () => this.cb.onWorldShock('store_shock', { store_id: 0, delta_pct: 50 }));
-      el.querySelector('#sh-e-plus')?.addEventListener('click', () => this.cb.onWorldShock('energy_grant', { amount: 10, target: 'all' }));
-      el.querySelector('#sh-e-minus')?.addEventListener('click', () => this.cb.onWorldShock('energy_grant', { amount: -6, target: 'all' }));
-      el.querySelector('#sh-export')?.addEventListener('click', () => this.cb.onExportSnapshot());
+    const draw = {
+      worlds: () => this._worlds(state),
+      words: () => this._words(state),
+      thing: () => this._thing(state),
+      scorecard: () => this._scorecard(state),
+      shocks: () => this._shocks(state),
+    }[this.activeDrawer];
+    const { title, tools = '', body, key = '' } = draw();
+    if (!el.querySelector('.drw-body')) {
+      el.innerHTML = `<div class="drw-head"><h2></h2><button type="button" class="xbtn" data-do="close-drawer" title="Close (Esc)" aria-label="Close">✕</button></div><div class="drw-tools"></div><div class="drw-body" tabindex="0"></div>`;
+    }
+    const h = el.querySelector('h2');
+    if (h.textContent !== title) h.textContent = title;
+    put(el.querySelector('.drw-tools'), tools);
+    const b = el.querySelector('.drw-body');
+    const top = b.scrollTop;
+    if (put(b, body)) {
+      b.scrollTop = this._drawerKey === key ? top : 0;
+      this._drawerKey = key;
     }
   }
 
-  _renderScorecardBlock(sc) {
-    if (!sc) {
-      return '<div class="inc-empty">Click "Compute Live V2 Scorecard" to score continuity, firms, credit & lift.</div>';
+  _worlds(state) {
+    const rows = [...(state.recordings || [])].sort((a, b) => (b.id === state.worldId) - (a.id === state.worldId));
+    const row = (r) => {
+      const running = r.running ?? r.source === 'active_run';
+      const bits = [
+        r.days !== undefined && plural(r.days, 'day'),
+        r.beings !== undefined && plural(r.beings, 'being'),
+        typeof r.books === 'number' ? (r.books ? plural(r.books, 'book entry', 'book entries') : 'no books') : r.books === true ? 'with books' : r.books === false ? 'no books' : false,
+        r.size_mb !== undefined && `${num(r.size_mb, 1)} MB`,
+      ].filter(Boolean);
+      const here = state.worldId === r.id;
+      return `<div class="rec-row ${here ? 'here' : ''}"><div class="rec-info">
+          <div class="rec-name">${esc(r.label || r.name || r.id)}</div>
+          <div class="rec-meta">${running ? '<span class="run">running now</span>, ' : ''}${esc(bits.join(', '))}${here ? ', open now' : ''}</div></div>
+        ${running ? `<button type="button" class="xbtn amber" data-do="follow-run" data-id="${esc(r.id)}" title="Stay with its newest day">Follow</button>` : ''}
+        <button type="button" class="xbtn ${here ? 'active' : ''}" data-do="world" data-id="${esc(r.id)}" title="From day 1">Watch</button></div>`;
+    };
+    return {
+      title: 'Worlds',
+      body: `
+        <p class="explain">Worlds played by language models. Each one is watched from its first day.</p>
+        ${rows.map(row).join('') || '<p class="empty">No recorded world was found under outputs/native/whole.</p>'}
+        <h3>Follow a run by its file</h3>
+        <div class="btn-row"><input id="m-tail-path" class="wl-input grow" placeholder="path to a game.json" aria-label="Path to a game.json"><button type="button" class="xbtn amber" data-do="follow-path" style="flex:0 0 auto">Follow</button></div>
+        <h3>Demo</h3>
+        <p class="explain"><b>${DEMO_LINE}.</b> In it you can command a being and change the world. Nothing in it is a result.</p>
+        <div class="form-grid">
+          <label>World<select id="m-kind" class="wl-input"><option value="bare_hands">Bare hands</option><option value="free_words">Free words</option></select></label>
+          <label>Seed<input id="m-seed" type="number" class="wl-input" value="1701"></label>
+          <label>Beings<select id="m-people" class="wl-input"><option>50</option><option>100</option><option>200</option></select></label>
+          <label>Map<select id="m-size" class="wl-input"><option value="200">200 by 200</option><option value="300">300 by 300</option><option value="400">400 by 400</option><option value="64">64 by 64</option><option value="20">20 by 20</option></select></label>
+        </div>
+        <div class="btn-row"><button type="button" class="xbtn" data-do="demo">Open the demo as it stands</button><button type="button" class="xbtn amber" data-do="new-demo">Start a new demo</button></div>`,
+    };
+  }
+
+  /** The words, gifts and events of the day shown. */
+  _words(state) {
+    const w = state.dayWords || { items: [], total: 0 };
+    const key = `${state.worldId}:${w.label}:${this.wordKind}`;
+    if (this.wordsKey !== key) {
+      this.wordsKey = key;
+      this.wordsAll = false;
     }
-    const ov = sc.overview || {};
-    const c = sc.continuity || {};
-    const f = sc.firms || {};
-    const cr = sc.credit || {};
-    const lf = sc.lift || {};
-    const ebs = ov.energy_by_source || {};
-    const handE = Number(ebs.hand || 0);
-    const deepE = Number(ebs.deep || 0);
-    const deepPct = (handE + deepE) > 0 ? (100 * deepE) / (handE + deepE) : 0;
+    const family = (t) => (['say', 'wrote', 'give'].includes(t.kind) ? t.kind : 'event');
+    const n = { all: w.items.length };
+    for (const t of w.items) n[family(t)] = (n[family(t)] || 0) + 1;
+    const fits = this.wordKind === 'all' ? w.items : w.items.filter((t) => family(t) === this.wordKind);
+    const total = this.wordKind === 'all' ? Math.max(w.total || 0, fits.length) : fits.length;
+    const shown = this.wordsAll ? fits : fits.slice(0, LIST_PART);
+    const rest = total - shown.length;
+    const note = rest > 0 ? `${count(shown.length)} of ${count(total)} shown` : plural(total, 'piece');
+    return {
+      title: `Words of day ${w.label ?? DASH}`,
+      key,
+      tools: `<div class="seg">${WORD_KINDS.map(([k, t]) => `<button type="button" class="xbtn ${this.wordKind === k ? 'active' : ''}" data-do="word-kind" data-kind="${k}">${t}${w.whole ? ` ${count(n[k] || 0)}` : ''}</button>`).join('')}</div>
+        <div class="dim">${w.whole ? note : `${note}. Reading the rest…`}</div>`,
+      body: shown.map((t) => this._piece(t)).join('') + (rest > 0 && w.whole ? `<button type="button" class="xbtn wide" data-do="all-words">Show the other ${count(rest)}</button>` : '')
+        || `<p class="empty">${this.wordKind === 'all' ? 'Nobody said or wrote anything on this day.' : 'Nothing of this kind on this day.'}</p>`,
+    };
+  }
+
+  _piece(t) {
+    const hour = t.hour === undefined || t.hour === null ? '' : clock(t.hour);
+    const time = `<span class="msg-day">${hour || `day ${esc(t.day)}`}</span>`;
+    if (!['say', 'wrote', 'give'].includes(t.kind)) {
+      const w = actWords(t);
+      return `<div class="comm-row k-event" data-do="piece" data-i="${esc(t.i)}" style="--c:${modelColor(t.model)}"><div class="msg-head">${/^Machine/.test(w.who) || !t.model ? `<b>${esc(w.who)}</b>` : nameTag(t.by, t.model)}<span>${esc(w.rest)}</span>${time}</div>${w.quote ? foldable(w.quote, 260) : ''}</div>`;
+    }
+    const to = t.to?.length ? toLabel(t.to) : toLabel(t.label);
+    const what = t.kind === 'give' ? `gives ${esc(to)} <b class="amount ${t.what === 'energy' ? 'en' : 'mat'}">${num(t.units, 2)} ${esc(t.what)}</b>`
+      : t.kind === 'wrote' ? `on shared page ${esc(t.page ?? t.number)}` : `to ${esc(to)}`;
+    const door = t.kind === 'wrote' ? 'Open the page' : t.to?.length === 1 ? 'Open their conversation' : `All that ${esc(t.by)} said`;
+    return `<div class="comm-row k-${esc(t.kind)}" data-do="piece" data-i="${esc(t.i)}" style="--c:${modelColor(t.model)}">
+      <div class="msg-head">${nameTag(t.by, t.model)}<span>${what}</span>${time}</div>
+      ${t.text ? foldable(t.text + (t.cut ? ' …' : ''), 260) : ''}
+      <button type="button" class="link" data-do="piece" data-i="${esc(t.i)}">${door}</button></div>`;
+  }
+
+  /** A being or a machine. */
+  _thing(state) {
+    const sel = state.selection;
+    if (sel?.type === 'agent') return { title: 'Being', key: `being:${sel.id}`, body: state.beingHtml(sel.id) };
+    const m = sel?.type === 'machine' ? (state.currentFrame?.machines || []).find((x) => Number(x.id) === Number(sel.id)) : null;
+    if (m) return { title: 'Machine', key: `machine:${m.id}`, body: this._machine(m, state) };
+    if (sel?.type === 'machine') return { title: 'Machine', body: `<p class="empty">Machine ${esc(sel.id)} does not stand on this day.</p>` };
+    return { title: 'Nobody chosen', body: '<p class="empty">Click a figure on the globe, or a name in any list.</p>' };
+  }
+
+  _machine(m, state) {
+    const models = Object.fromEntries((state.currentFrame?.people || []).map((p) => [p.name, p.model]));
+    const does = Object.entries(m.does || {}).map(([k, v]) => `${esc(k)} ${num(v, 2)}`).join(', ');
     return `
-      <div class="sc-grid">
-        <div class="sc-card">
-          <div class="sc-k">CONTINUITY</div>
-          <div class="sc-v">${c.multi_builder_deep_wells ?? 0} shared wells</div>
-          <div class="sc-s">Productive: ${c.productive_new_deep_wells ?? 0} · 10d pass: ${c.strict_ground_pass ?? 0}</div>
-        </div>
-        <div class="sc-card">
-          <div class="sc-k">FIRMS / HUBS</div>
-          <div class="sc-v">${f.enterprise_hubs_count ?? 0} hubs</div>
-          <div class="sc-s">Swaps: ${f.total_swaps ?? 0} · Locks shared: ${f.lock_shared_machines_count ?? 0}</div>
-        </div>
-        <div class="sc-card">
-          <div class="sc-k">CREDIT / SET-OFF</div>
-          <div class="sc-v">${cr.setoff_and_deposit_candidates_count ?? 0} set-off</div>
-          <div class="sc-s">Debt pairs: ${cr.debt_pairs_total ?? 0} · Lines: ${cr.written_debt_lines ?? 0}</div>
-        </div>
-        <div class="sc-card">
-          <div class="sc-k">INST. LIFT & DEEP</div>
-          <div class="sc-v">${fmtNum(deepPct, 1)}% deep</div>
-          <div class="sc-s">Lift mentions: ${lf.total_candidate_mentions ?? 0} · Deep E: ${fmtNum(deepE, 1)}</div>
-        </div>
-      </div>
-    `;
+      <div class="being-top" style="--c:#9ef3ff"><img src="/world_lab/assets/buildings/${esc(m.kind || 'dig')}.png" alt="" style="object-fit:contain">
+        <div><div class="being-name">Machine ${esc(m.id)}</div><div class="being-model">at ${esc(m.x)},${esc(m.y)}</div><span class="st-pill ${m.locked ? 'warn' : 'ok'}">${m.locked ? 'Locked' : 'Open'}</span></div></div>
+      <div class="doors"><button type="button" class="xbtn" data-do="look-machine" data-id="${esc(m.id)}">Look at it</button></div>
+      <h3>What it is, in its maker's words</h3>
+      <div class="words">${esc(m.about)}</div>
+      <h3>Who built it</h3>
+      <div>${[...new Set([m.maker, ...(m.builders || [])])].filter(Boolean).map((b) => `${nameTag(b, models[b])}${b === m.maker ? ' <span class="dim">began it</span>' : ''}`).join('<br>') || DASH}</div>
+      <h3>Today</h3>
+      <dl class="facts"><dt>Deep energy</dt><dd><b>${num(m.deep_energy, 2)}</b> brought up so far</dd><dt>In store</dt><dd><b>${num(m.energy, 2)}</b> energy</dd><dt>Body</dt><dd><b>${num(m.matter_total, 1)}</b> of material, strength ${num(m.strength, 2)}</dd>${does ? `<dt>Does</dt><dd>${does}</dd>` : ''}</dl>`;
+  }
+
+  // --- scorecard -------------------------------------------------------------------------------
+
+  _scorecard(state) {
+    const sc = state.mode === 'live' ? state.liveScorecard : state.recording?.scorecard;
+    const byModel = Object.entries(state.currentFrame?.metrics?.by_model || {});
+    return {
+      title: 'Scorecard',
+      key: 'scorecard',
+      tools: state.mode === 'live' ? `<button type="button" class="xbtn active" data-do="count-now">${state.loadingScorecard ? 'Counting…' : 'Count the demo now'}</button>` : '',
+      body: `
+        ${this._renderScorecardBlock(sc, state)}
+        <h3>Models <small>on day ${esc(state.currentFrame?.day ?? DASH)}</small></h3>
+        <table class="nums models"><tr><th>Model</th><th>awake</th><th>alive</th><th>energy each</th></tr>${byModel.map(([model, st]) => `<tr><td><i style="--c:${getFactionSkin(model).color}"></i>${esc(model)}</td><td>${count(st.awake)}</td><td>${count(st.alive)} of ${count(st.seats)}</td><td>${num(st.mean_energy, 1)}</td></tr>`).join('')}</table>`,
+    };
+  }
+
+  /** Shows what the scorecard holds. A key that is missing gives a dash, never a zero. */
+  _renderScorecardBlock(sc, state) {
+    if (!sc) return `<p class="empty">${state.mode === 'live' ? 'Nothing has been counted yet.' : 'This recording has no scorecard.'}</p>`;
+    const used = new Set();
+    const get = (path) => {
+      used.add(path);
+      return path.split('.').reduce((o, k) => (o === null || o === undefined ? undefined : o[k]), sc);
+    };
+    const row = (label, path, digits = 0) => `<tr><td>${label}</td><td>${num(get(path), digits)}</td></tr>`;
+    const share = (label, path) => {
+      const v = get(path);
+      return `<tr><td>${label}</td><td>${Number.isFinite(v) ? `${num(100 * v, 1)}%` : DASH}</td></tr>`;
+    };
+    const table = (...rows) => `<table class="nums">${rows.join('')}</table>`;
+    const bars = (data, digits, unit = '') => {
+      const list = Object.entries(data || {}).filter(([, v]) => Number.isFinite(Number(v))).sort((a, b) => b[1] - a[1]);
+      if (!list.length) return `<p class="dim">${DASH} not counted in this scorecard</p>`;
+      const sum = list.reduce((a, [, v]) => a + Number(v), 0);
+      const most = Math.max(...list.map(([, v]) => Number(v)), 1e-9);
+      return `<div class="bars sources">${list.map(([k, v]) => `<div class="bar-row"><span class="bar-name">${esc(k.replace(/_/g, ' '))}</span><span class="bar-track"><i style="width:${Math.max(0, (100 * v) / most).toFixed(1)}%"></i></span><span class="bar-n">${num(v, digits)}${unit}${digits && sum > 0 ? ` (${num((100 * v) / sum, 1)}%)` : ''}</span></div>`).join('')}</div>`;
+    };
+    const days = get('overview.days_in_log');
+    const sources = get('overview.energy_by_source');
+    const lift = get('lift.counts_by_category');
+    const body = `
+      <p class="explain">Counted over the whole recording${Number.isFinite(days) ? ` (day 1 to ${count(days)})` : ''}, not for the day shown.</p>
+      <h3>Where the energy came from</h3>${bars(sources, 1)}
+      <h3>The end</h3>${table(
+    `<tr><td>Beings alive</td><td>${num(get('overview.living_end'), 0)} of ${num(get('overview.beings_start'), 0)}</td></tr>`,
+    row('Awake', 'overview.awake_end'), row('Deaths', 'overview.deaths'),
+    row('Energy held by all', 'overview.energy_held_end', 1), share('Held by the ten richest', 'overview.top10_energy_share_end'),
+    row('Inequality of energy (Gini, 0 to 1)', 'overview.energy_gini_end', 2),
+  )}
+      <h3>Machines</h3>${table(
+    row('New machines begun', 'firms.new_machines_begun'), row('New machines that gave something', 'firms.new_machines_productive'),
+    row('Machines built by several', 'firms.multi_builder_machines_count'), row('Machines whose lock was shared', 'firms.lock_shared_machines_count'),
+    row('New deep wells that gave energy', 'continuity.productive_new_deep_wells'), row('Of these, built by several', 'continuity.multi_builder_deep_wells'),
+    row('Wells that went on 10 days after a builder was lost', 'continuity.persisted_production_10d'),
+  )}
+      <h3>Trade</h3>${table(
+    row('Swaps', 'firms.total_swaps'), row('Of these, material for energy', 'firms.matter_for_energy_swaps'), row('Beings who swapped', 'firms.beings_who_swapped'),
+    row('Pairs that traded again and again', 'firms.recurring_supplier_pairs_count'), row('Machine owners with several suppliers', 'firms.enterprise_hubs_count'),
+  )}
+      <h3>Mentions <small>a person has to check them</small></h3>
+      <p class="explain">These count words in messages and on shared pages. They do not show that such a thing existed.</p>
+      ${table(
+    row('Mentions of set-off or deposit', 'credit.setoff_and_deposit_candidates_count'), row('Lines that mention a debt on shared pages', 'credit.written_debt_lines'),
+    row('Pairs of beings where one spoke or wrote of a debt', 'credit.debt_pairs_total'), row('Of these, material went one way and energy came back later', 'credit.pairs_with_matter_then_energy'),
+    row('Mentions of shares, brokers, claims or later delivery', 'lift.total_candidate_mentions'),
+  )}${lift ? bars(lift, 0, ' mentions') : ''}`;
+    used.add('schema_version').add('overview.name').add('overview.seed').add('panel_diagnostics');
+    const more = [];
+    const walk = (o, path, depth) => {
+      for (const [k, v] of Object.entries(o || {})) {
+        const p = path ? `${path}.${k}` : k;
+        if (used.has(p)) continue;
+        if (v === null || ['number', 'boolean'].includes(typeof v) || (typeof v === 'string' && v.length < 160)) {
+          const shownValue = typeof v === 'number' ? (Number.isInteger(v) ? count(v) : num(v, 3)) : v === null ? DASH : typeof v === 'boolean' ? (v ? 'yes' : 'no') : esc(v);
+          more.push(`<tr><td>${esc(p.replace(/_/g, ' ').replace(/\./g, ': '))}</td><td style="white-space:normal">${shownValue}</td></tr>`);
+        } else if (typeof v === 'object' && !Array.isArray(v) && depth < 3) walk(v, p, depth + 1);
+      }
+    };
+    walk(sc, '', 0);
+    return `${body}${more.length ? `<details><summary>All other numbers in it (${count(more.length)})</summary><table class="nums">${more.join('')}</table></details>` : ''}`;
+  }
+
+  _shocks(state) {
+    const snap = state.currentFrame;
+    const stores = snap?.stores || snap?.terrain?.stores || [];
+    if (state.mode !== 'live') return { title: 'Change the demo', body: '<p class="empty">A recorded world cannot be changed. Open the demo under Worlds.</p>' };
+    const btn = (label, kind, params, cls = '') => `<button type="button" class="xbtn ${cls}" data-do="shock" data-kind="${kind}" data-params="${esc(JSON.stringify(params))}">${label}</button>`;
+    return {
+      title: 'Change the demo',
+      key: 'shocks',
+      body: `<p class="explain"><b>${DEMO_LINE}.</b></p>
+        <h3>Digging by hand <small>now ${num(100 * (snap?.by_hand ?? 1), 0)}%</small></h3>
+        <div class="btn-row">${btn('100%', 'set_by_hand', { by_hand: 1 })}${btn('60%', 'set_by_hand', { by_hand: 0.6 })}${btn('25%', 'set_by_hand', { by_hand: 0.25 }, 'danger')}</div>
+        <h3>Deep stores <small>${plural(stores.length, 'store')}</small></h3>
+        ${stores.map((st) => `<div class="btn-row"><span class="explain" style="flex:1">Store ${esc(st.id)}: ${num(st.pct, 0)}% left</span>${btn('Take 50%', 'store_shock', { store_id: st.id, delta_pct: -50 }, 'danger')}${btn('Add 50%', 'store_shock', { store_id: st.id, delta_pct: 50 })}</div>`).join('')}
+        <h3>Energy for everybody</h3>
+        <div class="btn-row">${btn('Give 10', 'energy_grant', { amount: 10, target: 'all' })}${btn('Take 6', 'energy_grant', { amount: -6, target: 'all' }, 'danger')}</div>
+        <h3>Keep this demo</h3>
+        <button type="button" class="xbtn" data-do="export">Save it under outputs/</button>
+        <p class="explain">${esc(state.lastExportMsg || '')}</p>`,
+    };
   }
 
   renderMinimap(planet, snap, nowSec) {

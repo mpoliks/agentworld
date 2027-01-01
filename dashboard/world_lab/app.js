@@ -1,51 +1,90 @@
-// WORLD LAB · Main Application Controller
-// Connects SSE (/api/events), live/replay/tail state, 3D Geoscape renderer,
-// VFX, retro audio, hotkeys, and the X-COM × StarCraft HUD.
+// WORLD LAB · The controller: which world is open, the clock that plays its days hour by hour,
+// the camera that goes to what happens, clicks and keys, and the link that keeps the moment.
 
 import { sprites } from './sprites.js';
 import { UnifiedPlanetEngine } from './sc2_planet.js';
-import { WorldLabHUD } from './hud.js';
+import { DEMO_LINE, WorldLabHUD } from './hud.js';
+import { WorldWords } from './reader_data.js';
+import { Reader } from './reader.js';
+import { BeingPanel } from './reader_being.js';
+import { Feed, timeActs } from './reader_feed.js';
+import { actWords, clock, esc, machineNumber, modelColor, num } from './reader_text.js';
 import { sfx } from './sfx.js';
 
+const FIRST_CHOICE = 'free-live-shared-1600'; // when the server names no default
+const SECONDS_A_DAY = 24; // at 1x: one hour a second
+const SECONDS_A_DAY_WHOLE = 5; // at 1x, for a day that comes without hours
+const NIGHT_END = 25.5; // the night (hour 24) is held this much longer, so that its acts can be seen
+const SHOT = 4.2; // seconds the camera stays with one act
+
 async function apiJson(url, opts = {}) {
-  const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
-    ...opts,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `The server answered ${res.status}`);
   return data;
 }
 
+const post = (url, body = {}) => apiJson(url, { method: 'POST', body: JSON.stringify(body) });
+
 class WorldLabApp {
   constructor() {
-    this.sc2Canvas = document.getElementById('wl-sc2');
     this.canvas = document.getElementById('wl-canvas');
-    this.planet = new UnifiedPlanetEngine(this.sc2Canvas, this.canvas);
-    this._rightDragging = false;
-    this._rightMoved = false;
+    this.planet = new UnifiedPlanetEngine(document.getElementById('wl-sc2'), this.canvas);
 
     this.state = {
-      mode: 'live', // 'live' | 'recorded' | 'tail'
-      missionTitle: 'BARE HANDS · LIVE',
-      liveSnap: null,
-      recording: null,
-      replayIdx: 0,
-      replayPlaying: false,
-      tailPayload: null,
-      costLedger: null,
-      playing: false,
-      speed: 1,
+      mode: 'recorded', // 'recorded' | 'tail' (a run being followed) | 'live' (the demo)
+      worldId: null,
+      title: '',
       recordings: [],
-      selection: null, // { type: 'agent'|'machine'|'site', id?, x?, y? }
+      // the demo
+      liveSnap: null,
+      playing: false,
       liveScorecard: null,
       loadingScorecard: false,
       lastExportMsg: '',
-      viewMode: 'orbit',
-      autoSpin: true,
-      layers: this.planet.layers,
-      sfxOn: false,
+      // a recording, or the run being followed
+      recording: null,
+      frames: [],
+      replayIdx: 0,
+      hour: 0,
+      replayPlaying: false,
+      waiting: false,
+      costLedger: null,
+      // the day shown
+      acts: [],
+      timed: false,
+      guessed: false,
+      dayWords: null,
+      // both
+      speed: 1,
+      follow: true,
+      selection: null, // { type: 'agent'|'machine'|'site', id?, x?, y? }
+      shown: null, // what the camera shows when nobody was chosen
     };
+
+    this.words = new WorldWords();
+    this.feed = new Feed(document.getElementById('wl-feed'), (name) => this._models.get(name));
+    this._models = new Map();
+    this._tracks = new Map();
+    this.reader = new Reader({
+      words: this.words,
+      frame: () => this.currentFrame,
+      day: () => this.currentFrame?.day ?? 1,
+      onView: (view) => this._onReader(view),
+    });
+    this.being = new BeingPanel({
+      words: this.words,
+      frame: () => this.currentFrame,
+      day: () => this.currentFrame?.day ?? 1,
+      mode: () => this.state.mode,
+      track: (name) => this._track(name),
+      goneMachines: () => this._goneMachines(),
+      portrait: (model) => sprites.getPortraitUrl(model),
+      hasMaterials: () => this.state.mode === 'live' || (this._materials ??= this.state.frames.some((f) => (f.people || []).some((p) => Object.keys(p.inv || {}).length))),
+      atEnd: () => this._stateAtEnd,
+      isPast: (i) => !this.state.timed || (this.state.acts.find((a) => a.i === i)?.t ?? 0) <= this.state.hour,
+      refresh: (name) => { if (this.state.selection?.id === name) this.hud.renderDrawer(this.hudState); },
+    });
 
     this.hud = new WorldLabHUD({
       onTogglePlay: () => this.togglePlay(),
@@ -54,765 +93,1235 @@ class WorldLabApp {
       onToggleTurnGate: (on) => this.setTurnGate(on),
       onEndTurn: () => this.endTurn(),
       onReplayStep: (delta) => this.replayStep(delta),
-      onReplaySeek: (idx) => this.replaySeek(idx),
-      onStartLive: (cfg) => this.startLive(cfg),
-      onLoadRecording: (id) => this.loadRecording(id),
-      onStartTail: (opts) => this.startTail(opts),
+      onReplaySeek: (idx) => this.goTo(idx, 0),
+      onHour: (h) => this.setHour(h),
+      onFollow: () => this.setFollow(!this.state.follow),
       onStopTail: () => this.stopTail(),
-      onCommand: (cmd) => this.handleCommand(cmd),
       onSubmitAction: (agent, action) => this.submitAgentAction(agent, action),
-      onFocusIncident: (inc) => this.focusIncident(inc),
-      onSelectEntity: (sel, slew) => this.selectEntity(sel, slew),
-      onFetchScorecard: () => this.fetchLiveScorecard(),
-      onWorldShock: (kind, params) => this.applyWorldShock(kind, params),
-      onExportSnapshot: () => this.exportSnapshot(),
     });
 
-    this._toastTimer = null;
-    this._sse = null;
-    this._replayTimer = 0;
-    this._isDragging = false;
-    this._dragMoved = false;
-    this._dragLast = { x: 0, y: 0 };
-    this._seenIncidentIds = new Set();
+    this._seen = new Set();
+    this._recentShots = [];
+    this._nextShot = 0;
+    this._loading = true;
+    this._turn = 0;
   }
 
+  // --- the day that is shown ------------------------------------------------------------
+
   get currentFrame() {
-    if (this.state.mode === 'recorded' && this.state.recording?.frames?.length) {
-      const f = this.state.recording.frames[this.state.replayIdx] || this.state.recording.frames[0];
-      return {
-        ...f,
-        mode: 'recorded',
-        seed: this.state.recording.seed,
-        terrain: this.state.recording.terrain,
-      };
+    const s = this.state;
+    if (s.mode === 'live') return s.liveSnap;
+    const f = s.frames[s.replayIdx];
+    if (!f) return null;
+    if (this._frameOf !== f) {
+      this._frameOf = f;
+      this._frame = { ...f, mode: s.mode, seed: s.recording?.seed, terrain: s.recording?.terrain };
     }
-    if (this.state.mode === 'tail' && this.state.tailPayload?.latest_frame) {
-      return {
-        ...this.state.tailPayload.latest_frame,
-        mode: 'tail',
-        seed: this.state.tailPayload.seed,
-        terrain: this.state.tailPayload.terrain,
-      };
-    }
-    return this.state.liveSnap;
+    return this._frame;
   }
 
   get hudState() {
+    const s = this.state;
     return {
-      ...this.state,
+      ...s,
       currentFrame: this.currentFrame,
+      lastDay: s.mode === 'live' ? null : s.frames[s.frames.length - 1]?.day,
       viewMode: this.planet.isGroundMode() ? 'ground' : 'orbit',
       altitudeLabel: this.planet.getAltitudeLabel(),
       autoSpin: this.planet.autoSpin,
       layers: this.planet.layers,
       sfxOn: sfx.enabled,
+      actsSoFar: this.feed.count(s.hour),
+      actsTotal: this._loading ? null : this.feed.total,
+      lastAct: (name) => this._lastAct(name),
+      beingHtml: (name) => this.being.html(name),
     };
   }
 
-  toast(msg, tone = 'info') {
-    const el = document.getElementById('wl-toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.className = `wl-toast show tone-${tone}`;
-    clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  /** The last thing a being did by now, words before the rest when both came together. */
+  _lastAct(name) {
+    let last = null;
+    for (const a of this.state.acts) {
+      if (this.state.timed && a.t > this.state.hour) break;
+      if (a.by === name) last = a;
+    }
+    return last;
   }
+
+  /** How a being stood on every day of the recording. */
+  _track(name) {
+    if (this.state.mode === 'live') return null;
+    if (!this._tracks.size) {
+      for (const f of this.state.frames) {
+        if (f.added) continue;
+        for (const p of f.people || []) {
+          if (!this._tracks.has(p.name)) this._tracks.set(p.name, []);
+          this._tracks.get(p.name).push({ day: f.day, energy: p.energy, awake: p.awake, alive: p.alive });
+        }
+      }
+    }
+    return this._tracks.get(name) || null;
+  }
+
+  /** Machines that stood on an earlier day and are not there on the day shown. */
+  _goneMachines() {
+    const gone = new Map();
+    for (const f of this.state.mode === 'live' ? [] : this.state.frames.slice(0, this.state.replayIdx)) for (const m of f.machines || []) gone.set(m.id, { ...m, day: f.day });
+    for (const m of this.currentFrame?.machines || []) gone.delete(m.id);
+    return [...gone.values()];
+  }
+
+  // --- opening a world ----------------------------------------------------------------------
 
   async init() {
-    // Load all 23 pre-rendered 90s PNG sprites & portraits in background
-    sprites.loadAll(() => {
-      this.refreshHUD();
-    });
-
-    this._bindStaticUI();
+    sprites.loadAll(() => {});
+    this._bindPage();
     this._bindCanvas();
     this._bindMinimap();
-    this._bindHotkeys();
-
-    // Load recordings manifest + initial live state
-    try {
-      const [recRes, snap] = await Promise.all([
-        apiJson('/api/recordings').catch(() => ({ recordings: [] })),
-        apiJson('/api/live/state'),
-      ]);
-      this.state.recordings = recRes.recordings || [];
-      this._applyLiveSnapshot(snap, false);
-    } catch (err) {
-      this.toast(`Connection error: ${err.message}`, 'warn');
-    }
-
+    this._bindKeys();
     this._connectSSE();
     this._startLoop();
-  }
-
-  _connectSSE() {
-    if (this._sse) this._sse.close();
-    const es = new EventSource('/api/events');
-    this._sse = es;
-
-    es.addEventListener('state', (ev) => {
-      try {
-        const snap = JSON.parse(ev.data);
-        if (this.state.mode === 'live') {
-          this._applyLiveSnapshot(snap, true);
-        } else {
-          this.state.liveSnap = snap;
-        }
-      } catch (_) {}
-    });
-
-    es.addEventListener('tail', (ev) => {
-      try {
-        const payload = JSON.parse(ev.data);
-        this.state.tailPayload = payload;
-        this.state.costLedger = payload.cost_ledger || null;
-        if (this.state.mode === 'tail') {
-          this.state.missionTitle = `TAIL · ${payload.name || 'LIVE RUN'}`;
-          this.refreshHUD();
-          sfx.comms();
-        }
-      } catch (_) {}
-    });
-  }
-
-  _applyLiveSnapshot(snap, animateDiff) {
-    if (!snap || !snap.terrain) return;
-    const prev = this.state.liveSnap;
-    this.state.liveSnap = snap;
-    if (animateDiff && prev) {
-      this._pingNewIncidents(snap.incidents || []);
-    }
-    this.refreshHUD();
-  }
-
-  _pingNewIncidents(incidents) {
-    let hasCrit = false;
-    let hasInst = false;
-    for (const inc of incidents) {
-      if (this._seenIncidentIds.has(inc.id)) continue;
-      this._seenIncidentIds.add(inc.id);
-      if (inc.severity === 'crit') hasCrit = true;
-      else if (inc.severity === 'inst') hasInst = true;
-    }
-    if (hasCrit) sfx.alert();
-    else if (hasInst) sfx.institution();
-  }
-
-  refreshHUD() {
-    const hs = this.hudState;
-    this.hud.renderTopBar(hs);
-    this.hud.renderRightRail(hs);
-    this.hud.renderCommandBridge(hs, sprites);
-    this.hud.renderDrawer(hs);
-  }
-
-  _bindStaticUI() {
-    document.getElementById('btn-view-mode')?.addEventListener('click', () => {
-      sfx.click();
-      if (!this.planet.isGroundMode()) {
-        const tgt = this._getSelectionCoords();
-        this.planet.diveTo(tgt.x, tgt.y, 20);
-        this.toast('Diving to Ground Level · Drag pan · Right-drag / Q-E orbit · WASD move', 'info');
-      } else {
-        this.planet.pullToOrbit(128);
-      }
-      this.refreshHUD();
-    });
-
-    document.getElementById('btn-sfx')?.addEventListener('click', () => {
-      sfx.toggle();
-      this.refreshHUD();
-    });
-
-    document.querySelectorAll('[data-drawer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sfx.click();
-        this.hud.setDrawer(btn.dataset.drawer);
-        this.refreshHUD();
-      });
-    });
-
-    document.querySelectorAll('[data-layer]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        sfx.click();
-        const k = btn.dataset.layer;
-        if (k === 'spin') this.planet.autoSpin = !this.planet.autoSpin;
-        else this.planet.layers[k] = !this.planet.layers[k];
-        this.refreshHUD();
-      });
-    });
-
-    document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
-      sfx.click();
-      this.planet.zoomByFactor(1.38);
-      this.refreshHUD();
-    });
-    document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
-      sfx.click();
-      this.planet.zoomByFactor(1 / 1.38);
-      this.refreshHUD();
-    });
-    document.getElementById('btn-zoom-reset')?.addEventListener('click', () => {
-      sfx.click();
-      this.planet.pullToOrbit(128);
-      this.planet.camYaw = 0;
-      this.planet.extraTilt = 0;
-      this.refreshHUD();
-    });
-  }
-
-  _bindCanvas() {
-    const c = this.canvas;
-    c.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-    });
-
-    c.addEventListener('pointerdown', (e) => {
-      if (e.button === 2) {
-        this._rightDragging = true;
-        this._rightMoved = false;
-        this._dragLast = { x: e.clientX, y: e.clientY };
-        c.setPointerCapture(e.pointerId);
-        return;
-      }
-      this._isDragging = true;
-      this._dragMoved = false;
-      this._dragLast = { x: e.clientX, y: e.clientY };
-      c.setPointerCapture(e.pointerId);
-    });
-
-    c.addEventListener('pointermove', (e) => {
-      if (this._rightDragging) {
-        const dx = e.clientX - this._dragLast.x;
-        const dy = e.clientY - this._dragLast.y;
-        if (Math.hypot(dx, dy) > 3) this._rightMoved = true;
-        this._dragLast = { x: e.clientX, y: e.clientY };
-        this.planet.orbitDelta(dx, dy);
-        return;
-      }
-      if (!this._isDragging) return;
-      const dx = e.clientX - this._dragLast.x;
-      const dy = e.clientY - this._dragLast.y;
-      if (Math.hypot(dx, dy) > 3) this._dragMoved = true;
-      this._dragLast = { x: e.clientX, y: e.clientY };
-      this.planet.panScreenDelta(dx, dy);
-    });
-
-    c.addEventListener('pointerup', (e) => {
-      if (this._rightDragging) {
-        this._rightDragging = false;
-        try { c.releasePointerCapture(e.pointerId); } catch (_) {}
-        if (!this._rightMoved) {
-          this._handleMoveOrderAtPointer(e);
-        }
-        return;
-      }
-      if (!this._isDragging) return;
-      this._isDragging = false;
-      try { c.releasePointerCapture(e.pointerId); } catch (_) {}
-      if (!this._dragMoved) {
-        if (e.shiftKey || this.hud.moveArmed) {
-          this._handleMoveOrderAtPointer(e);
-        } else {
-          const hit = this.planet.raycastScreen(e.clientX, e.clientY);
-          if (hit) this.selectEntity(hit, false);
-        }
-      }
-    });
-
-    c.addEventListener('dblclick', (e) => {
-      const hit = this.planet.raycastScreen(e.clientX, e.clientY);
-      if (hit) {
-        this.selectEntity(hit, false);
-        const tgt = this._getSelectionCoords();
-        sfx.order();
-        const nextAlt = this.planet.camAlt > 45 ? 20 : Math.max(11, this.planet.camAlt * 0.65);
-        this.planet.diveTo(tgt.x, tgt.y, nextAlt);
-        this.refreshHUD();
-      }
-    });
-
-    c.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.16 : 0.86;
-      this.planet.zoomByFactor(factor);
-      this.hud.renderTopBar(this.hudState);
-    }, { passive: false });
-  }
-
-  _getSelectionCoords() {
-    const snap = this.currentFrame;
-    const sel = this.state.selection;
-    const mid = Math.floor((snap?.terrain?.size || 200) / 2);
-    if (!snap || !sel) {
-      const firstM = (snap?.machines || [])[0];
-      if (firstM) return { x: firstM.x, y: firstM.y };
-      const firstP = (snap?.people || []).find((p) => p.alive);
-      if (firstP) return { x: firstP.x, y: firstP.y };
-      return { x: mid, y: mid };
-    }
-    if (sel.type === 'agent') {
-      const p = (snap.people || []).find((x) => x.name === sel.id);
-      if (p) return { x: p.x, y: p.y };
-    } else if (sel.type === 'machine') {
-      const m = (snap.machines || []).find((x) => Number(x.id) === Number(sel.id));
-      if (m) return { x: m.x, y: m.y };
-    } else if (sel.type === 'site') {
-      return { x: sel.x, y: sel.y };
-    }
-    return { x: mid, y: mid };
-  }
-
-  _bindMinimap() {
-    const mm = document.getElementById('wl-minimap');
-    if (!mm) return;
-    let dragging = false;
-    const slewFromEv = (e) => {
-      const rect = mm.getBoundingClientRect();
-      const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const v = Math.max(0.06, Math.min(0.94, (e.clientY - rect.top) / rect.height));
-      const sz = this.planet.worldSize || 200;
-      const gx = Math.floor(u * sz);
-      const gy = Math.floor(Math.max(0, Math.min(1, (v - 0.11) / 0.78)) * sz);
-      this.planet.slewTo(gx, gy);
-    };
-    mm.addEventListener('pointerdown', (e) => { dragging = true; slewFromEv(e); sfx.click(); });
-    mm.addEventListener('pointermove', (e) => { if (dragging) slewFromEv(e); });
-    window.addEventListener('pointerup', () => { dragging = false; });
-  }
-
-  _bindHotkeys() {
-    window.addEventListener('keyup', (e) => {
-      this.planet.keys.delete(e.key.toLowerCase());
-    });
-    window.addEventListener('keydown', (e) => {
-      const tag = (e.target?.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') {
-        if (e.key === 'Escape') {
-          this.hud.inlineForm = null;
-          this.hud.renderInlineOrderBar(this.hudState);
-        }
-        return;
-      }
-      const k = e.key.toLowerCase();
-      if (['q', 'e', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)
-        || (this.planet.isGroundMode() && ['w', 'a', 's', 'd'].includes(k))) {
-        this.planet.keys.add(k);
-        return;
-      }
-      if (k === ' ') { e.preventDefault(); this.togglePlay(); }
-      else if (k === 'escape') {
-        this.hud.moveArmed = false;
-        this.hud.inlineForm = null;
-        this.hud.renderInlineOrderBar(this.hudState);
-        this.hud.closeDrawer();
-        this.refreshHUD();
-      } else if (k === '1') this.setSpeed(1);
-      else if (k === '2') this.setSpeed(2);
-      else if (k === '3') this.setSpeed(4);
-      else if (k === 'tab') { e.preventDefault(); this.cyclePossessed(); }
-      else if (k === 'p') this.handleCommand('possess');
-      else if (k === 'm') this.handleCommand('move');
-      else if (k === 'g') this.handleCommand('gather');
-      else if (k === 's') this.handleCommand('say');
-      else if (k === 'w') this.handleCommand('write');
-      else if (k === 't') this.handleCommand('give');
-      else if (k === 'b') this.handleCommand('build');
-      else if (k === 'k') this.handleCommand('work');
-      else if (k === 'l') this.handleCommand('center');
-    });
-  }
-
-  async _handleMoveOrderAtPointer(e) {
-    if (this.state.mode !== 'live') return;
-    if (!this.state.selection || this.state.selection.type !== 'agent') {
-      this.toast('Select a living unit first to issue a MOVE order.', 'warn');
-      return;
-    }
-    const tile = this.planet.screenToGrid(e.clientX, e.clientY);
-    if (!tile) return;
-    const agentName = this.state.selection.id;
-    this.hud.moveArmed = false;
-    this.planet.addMoveBeacon(tile.x, tile.y);
-    sfx.order();
-    await this.submitAgentAction(agentName, { do: 'move', to: `${tile.x} ${tile.y}`, what: '', units: 0, text: '' });
-  }
-
-  selectEntity(sel, slew = false) {
-    this.state.selection = sel;
-    this.hud.moveArmed = false;
-    this.hud.inlineForm = null;
-    this.hud.renderInlineOrderBar(this.hudState);
-    sfx.select();
-    if (slew) this._slewToSelection(sel);
-    this.refreshHUD();
-  }
-
-  _slewToSelection(sel) {
-    const snap = this.currentFrame;
-    if (!snap || !sel) return;
-    let gx = null;
-    let gy = null;
-    if (sel.type === 'agent') {
-      const p = (snap.people || []).find((x) => x.name === sel.id);
-      if (p) { gx = p.x; gy = p.y; }
-    } else if (sel.type === 'machine') {
-      const m = (snap.machines || []).find((x) => Number(x.id) === Number(sel.id));
-      if (m) { gx = m.x; gy = m.y; }
-    } else if (sel.type === 'site') {
-      gx = sel.x; gy = sel.y;
-    }
-    if (gx === null || gy === null) return;
-    this.planet.slewTo(gx, gy);
-  }
-
-  focusIncident(inc) {
-    const snap = this.currentFrame;
-    if (!snap || !inc) return;
-    sfx.select();
-    if (inc.target_type === 'agent') {
-      this.selectEntity({ type: 'agent', id: String(inc.target_id) }, true);
-    } else if (inc.target_type === 'machine') {
-      this.selectEntity({ type: 'machine', id: Number(inc.target_id) }, true);
-    } else if (inc.target_type === 'store') {
-      const st = (snap.stores || snap.terrain?.stores || []).find((s) => Number(s.id) === Number(inc.target_id));
-      if (st) this.selectEntity({ type: 'site', x: st.x, y: st.y }, true);
-    }
-  }
-
-  cyclePossessed() {
-    const snap = this.currentFrame;
-    if (!snap) return;
-    const list = (snap.people || []).filter((p) => p.alive && p.possessed);
-    const pool = list.length ? list : (snap.people || []).filter((p) => p.alive);
-    if (!pool.length) return;
-    const curIdx = this.state.selection?.type === 'agent'
-      ? pool.findIndex((p) => p.name === this.state.selection.id)
-      : -1;
-    const next = pool[(curIdx + 1) % pool.length];
-    this.selectEntity({ type: 'agent', id: next.name }, true);
-  }
-
-  async handleCommand(cmd) {
-    if (cmd === 'center') {
-      sfx.click();
-      this._slewToSelection(this.state.selection);
-      return;
-    }
-    if (this.state.mode !== 'live') {
-      this.toast('Commands require LIVE mode.', 'warn');
-      return;
-    }
-    const sel = this.state.selection;
-    if (!sel || sel.type !== 'agent') return;
-    const snap = this.currentFrame;
-    const agent = (snap?.people || []).find((p) => p.name === sel.id);
-    if (!agent || !agent.alive) return;
-
-    if (cmd === 'possess') {
-      sfx.order();
-      const next = !agent.possessed;
-      try {
-        const res = await apiJson('/api/intervene/possess', {
-          method: 'POST',
-          body: JSON.stringify({ agent: agent.name, enabled: next }),
-        });
-        this._applyLiveSnapshot(res.snapshot || res, false);
-        this.toast(next ? `★ Command assumed over ${agent.name}` : `Released ${agent.name} to autonomy`, 'ok');
-      } catch (err) {
-        this.toast(err.message, 'warn');
-      }
-      return;
-    }
-
-    if (cmd === 'move') {
-      sfx.click();
-      this.hud.moveArmed = !this.hud.moveArmed;
-      this.hud.inlineForm = null;
-      this.hud.renderInlineOrderBar(this.hudState);
-      if (this.hud.moveArmed) this.toast('MOVE ARMED: Click destination sector on planet', 'info');
-      this.refreshHUD();
-      return;
-    }
-
-    if (cmd === 'gather') {
-      sfx.order();
-      await this.submitAgentAction(agent.name, { do: 'gather', to: '', what: '', units: 0, text: '' });
-      return;
-    }
-
-    if (cmd === 'work') {
-      sfx.order();
-      const here = (snap.machines || []).find((m) => m.x === agent.x && m.y === agent.y);
-      if (!here) {
-        this.toast(`No structure on (${agent.x},${agent.y}) to operate.`, 'warn');
-        return;
-      }
-      const takeAmt = Math.max(1, Math.min(5, Number(here.energy || 2)));
-      await this.submitAgentAction(agent.name, { do: 'take', to: here.name, what: 'energy', units: takeAmt, text: '' });
-      return;
-    }
-
-    if (['say', 'write', 'give', 'build'].includes(cmd)) {
-      sfx.click();
-      this.hud.moveArmed = false;
-      this.hud.inlineForm = this.hud.inlineForm === cmd ? null : cmd;
-      this.hud.renderInlineOrderBar(this.hudState);
-      this.refreshHUD();
-    }
-  }
-
-  async submitAgentAction(agentName, action) {
     try {
-      // Auto-possess seamlessly if user issues an order directly (<= 2 clicks!)
-      const snap = this.currentFrame;
-      const agent = (snap?.people || []).find((p) => p.name === agentName);
-      if (agent && !agent.possessed) {
-        await apiJson('/api/intervene/possess', {
-          method: 'POST',
-          body: JSON.stringify({ agent: agentName, enabled: true }),
-        });
-      }
-      const res = await apiJson('/api/intervene/act', {
-        method: 'POST',
-        body: JSON.stringify({ agent: agentName, action }),
-      });
-      this._applyLiveSnapshot(res.snapshot || res, true);
-      this.toast(res.result ? `${agentName}: ${String(res.result).slice(0, 72)}` : `Order executed for ${agentName}`, 'ok');
+      const res = await apiJson('/api/recordings');
+      this.state.recordings = res.recordings || [];
+      const named = typeof res.default === 'string' ? res.default : this.state.recordings.find((r) => r.default)?.id;
+      this._default = named || this.state.recordings.find((r) => r.id === FIRST_CHOICE)?.id || this.state.recordings[0]?.id || null;
     } catch (err) {
-      this.toast(`Order rejected: ${err.message}`, 'warn');
+      this.toast(`The list of worlds could not be read: ${err.message}`, 'warn');
+    }
+    await this._openLink();
+    window.addEventListener('hashchange', () => this._openLink());
+  }
+
+  /** Opens what the address asks for: #world=…&day=…&hour=…&being=…&view=… */
+  async _openLink() {
+    const q = new URLSearchParams(location.hash.slice(1));
+    const world = q.get('world') || this._default;
+    const at = { day: q.has('day') ? Number(q.get('day')) : undefined, hour: Number(q.get('hour')) || 0, being: q.get('being') || undefined };
+    if (!world || world === 'demo') await this.openDemo();
+    else if (q.get('follow')) await this.startTail({ id: world });
+    else if (this.state.mode === 'recorded' && this.state.worldId === world) {
+      if (at.day !== undefined) this.goToDay(at.day, at.hour);
+      if (at.being) this.showBeing(at.being);
+    } else await this.openWorld(world, { ...at, play: at.day === undefined });
+    const view = q.get('view');
+    if (view && this.state.worldId === world) {
+      const n = (k) => (q.has(k) ? Number(q.get(k)) : undefined);
+      this.reader.open({ v: view, who: at.being, other: q.get('with') || undefined, page: n('page'), i: n('i'), q: q.get('q') || undefined });
     }
   }
 
-  async togglePlay() {
-    sfx.click();
-    if (this.state.mode === 'recorded') {
-      this.state.replayPlaying = !this.state.replayPlaying;
-      this.refreshHUD();
-      return;
+  /** The address always names the moment that is shown, so that it can be sent to somebody. */
+  _writeLink() {
+    const s = this.state;
+    const q = new URLSearchParams();
+    if (s.mode === 'live') q.set('world', 'demo');
+    else {
+      if (!s.worldId) return;
+      q.set('world', s.worldId);
+      if (s.mode === 'tail') q.set('follow', '1');
+      else q.set('day', String(this.currentFrame?.day ?? ''));
+      if (s.mode === 'recorded' && s.timed && !s.replayPlaying && s.hour > 0.05) q.set('hour', s.hour.toFixed(1));
     }
-    if (this.state.mode !== 'live') return;
+    const v = this.reader.view;
+    const being = v?.who || (s.selection?.type === 'agent' ? s.selection.id : '');
+    if (being) q.set('being', being);
+    if (v) {
+      q.set('view', v.v);
+      if (v.other) q.set('with', v.other);
+      for (const k of ['page', 'i', 'q']) if (v[k] !== undefined) q.set(k, v[k]);
+    }
+    const hash = `#${q}`;
+    if (hash !== location.hash) history.replaceState(null, '', hash);
+  }
+
+  _newWorld(mode, id) {
+    const s = this.state;
+    this.reader.reset();
+    Object.assign(s, { mode, worldId: id, selection: null, shown: null, recording: null, frames: [], replayIdx: 0, hour: 0, replayPlaying: false, playing: false, waiting: false, costLedger: null, acts: [], timed: false, guessed: false, dayWords: null });
+    this.words.open(mode === 'live' ? '' : mode === 'tail' ? 'tail' : id);
+    this._tracks.clear();
+    this._materials = undefined;
+    this._seen.clear();
+    this._frameOf = null;
+    this.planet._syncKey = ''; // the globe compares days and counts only, and two worlds can agree in these
+    this.planet.setDayActs?.(null);
+    this.feed.setDay([], false);
+    this._hideCaption();
+  }
+
+  async openWorld(id, { day, hour = 0, being, play = true } = {}) {
+    const turn = ++this._turn;
+    this.toast('Opening the world…');
     try {
-      const url = this.state.playing ? '/api/live/pause' : '/api/live/play';
-      await apiJson(url, {
-        method: 'POST',
-        body: JSON.stringify({ speed: this.state.speed }),
-      });
-      this.state.playing = !this.state.playing;
-      this.refreshHUD();
-    } catch (err) {
-      this.toast(err.message, 'warn');
-    }
-  }
-
-  async stepDay() {
-    sfx.click();
-    if (this.state.mode !== 'live') return;
-    try {
-      const snap = await apiJson('/api/live/step', { method: 'POST', body: '{}' });
-      this._applyLiveSnapshot(snap, true);
-    } catch (err) {
-      this.toast(err.message, 'warn');
-    }
-  }
-
-  async setSpeed(spd) {
-    sfx.click();
-    this.state.speed = spd;
-    if (this.state.mode === 'live' && this.state.playing) {
-      await apiJson('/api/live/play', { method: 'POST', body: JSON.stringify({ speed: spd }) }).catch(() => {});
-    }
-    this.refreshHUD();
-  }
-
-  async setTurnGate(on) {
-    sfx.click();
-    try {
-      const res = await apiJson('/api/live/config', {
-        method: 'POST',
-        body: JSON.stringify({ pause_for_human: Boolean(on) }),
-      });
-      if (res && res.terrain) {
-        this._applyLiveSnapshot(res, false);
-      } else if (this.state.liveSnap && res) {
-        this.state.liveSnap.pause_for_human = Boolean(res.pause_for_human);
-        this.state.liveSnap.awaiting_human = Boolean(res.awaiting_human);
-        this.refreshHUD();
-      }
-      this.toast(on ? 'Turn-Gated Play ENABLED (pauses every morning for human seats)' : 'Turn-Gated Play OFF', 'info');
-    } catch (err) {
-      this.toast(err.message, 'warn');
-    }
-  }
-
-  async endTurn() {
-    sfx.order();
-    try {
-      const snap = await apiJson('/api/live/end-turn', { method: 'POST', body: '{}' });
-      this._applyLiveSnapshot(snap, true);
-    } catch (err) {
-      this.toast(err.message, 'warn');
-    }
-  }
-
-  async startLive(cfg) {
-    sfx.order();
-    this.toast(`Deploying ${cfg.world_kind} (seed ${cfg.seed}, ${cfg.people} beings)...`, 'info');
-    try {
-      await apiJson('/api/tail/stop', { method: 'POST', body: '{}' }).catch(() => {});
-      const snap = await apiJson('/api/live/start', {
-        method: 'POST',
-        body: JSON.stringify(cfg),
-      });
-      this.state.mode = 'live';
-      this.state.playing = false;
-      this.state.liveScorecard = null;
-      this.state.selection = null;
-      const sz = snap?.terrain?.size || cfg.size || 64;
-      this.state.missionTitle = `${String(cfg.world_kind).toUpperCase()} · ${sz}×${sz} · ${cfg.people}P`;
-      this._seenIncidentIds.clear();
-      this._applyLiveSnapshot(snap, false);
-      this.toast(`Live world deployed (${sz}×${sz} = ${(sz * sz).toLocaleString()} sectors, ${cfg.people} beings)`, 'ok');
-    } catch (err) {
-      this.toast(`Deploy failed: ${err.message}`, 'warn');
-    }
-  }
-
-  async loadRecording(id) {
-    sfx.click();
-    this.toast(`Loading recording ${id}...`, 'info');
-    try {
-      await apiJson('/api/live/pause', { method: 'POST', body: '{}' }).catch(() => {});
-      await apiJson('/api/tail/stop', { method: 'POST', body: '{}' }).catch(() => {});
+      await post('/api/live/pause').catch(() => {});
+      await post('/api/tail/stop').catch(() => {});
       const rec = await apiJson(`/api/recording?id=${encodeURIComponent(id)}`);
-      this.state.mode = 'recorded';
-      this.state.playing = false;
-      this.state.replayPlaying = false;
+      if (turn !== this._turn) return;
+      if (!rec.frames?.length) throw new Error('it has no days');
+      this._newWorld('recorded', id);
       this.state.recording = rec;
-      this.state.replayIdx = Math.max(0, (rec.frames?.length || 1) - 1);
-      this.state.selection = null;
-      this.state.missionTitle = `REPLAY · ${rec.name || id}`;
-      this.refreshHUD();
-      this.toast(`Loaded ${rec.name || id} (${rec.frames?.length || 0} days)`, 'ok');
+      this.state.title = this.state.recordings.find((r) => r.id === id)?.label || rec.label || rec.name || id;
+      const frames = await this._withFirstDay(rec.frames);
+      if (turn !== this._turn) return;
+      this.state.frames = frames;
+      this._learnModels(frames[0].people);
+      this.goTo(day === undefined ? 0 : this._indexOf(day), hour);
+      if (being) this.showBeing(being);
+      this.state.replayPlaying = play;
+      if (play && this.planet.camAlt > 90) this.planet.targetAlt = 78;
+      this.refresh();
+      this.toast(play ? `${this.state.title}: day 1 of ${frames[frames.length - 1].day}` : `${this.state.title}, day ${this.currentFrame.day}. Space plays on.`, 'ok');
     } catch (err) {
-      this.toast(`Load failed: ${err.message}`, 'warn');
+      if (turn === this._turn) this.toast(`This world could not be opened: ${err.message}`, 'warn');
+    }
+  }
+
+  /**
+   * Older frames begin with the morning of day 2 and carry the events of day 1 as well. When the
+   * archive can play day 1, it gets a frame of its own, with the state of that first count.
+   */
+  async _withFirstDay(frames) {
+    const first = await this.words.day(1); // also tells whether this server plays days by the hour
+    this._stateAtEnd = frames[0]?.day === 1; // newer frames hold the evening of their day, older ones the morning
+    if (frames[0]?.day !== 2 || !first?.acts.length) return frames;
+    const [f, ...rest] = frames;
+    const until = (list, day) => (list || []).filter((e) => (e.day ?? 2) === day);
+    const one = {
+      ...f,
+      day: 1,
+      added: true,
+      energyOf: 'on the morning of day 2, the first count there is',
+      arcs: [],
+      comms: [],
+      comms_total: undefined,
+      incidents: until(f.incidents, 1),
+      metrics: { ...f.metrics, deep_energy: null, hand_energy: null },
+    };
+    return [one, { ...f, incidents: until(f.incidents, 2) }, ...rest];
+  }
+
+  _learnModels(people) {
+    for (const p of people || []) this._models.set(p.name, p.model);
+  }
+
+  async openDemo(cfg = null) {
+    const turn = ++this._turn;
+    try {
+      await post('/api/tail/stop').catch(() => {});
+      const snap = cfg ? await post('/api/live/start', cfg) : await apiJson('/api/live/state');
+      if (turn !== this._turn) return;
+      this._newWorld('live', 'demo');
+      this.state.title = DEMO_LINE;
+      this.state.liveScorecard = null;
+      this._applyLive(snap);
+      this._writeLink();
+      this.toast(`${DEMO_LINE}.`, 'warn');
+    } catch (err) {
+      this.toast(`The demo could not be opened: ${err.message}`, 'warn');
     }
   }
 
   async startTail(opts) {
-    sfx.order();
-    this.toast('Starting live LLM run tailer...', 'info');
+    const turn = ++this._turn;
     try {
-      await apiJson('/api/live/pause', { method: 'POST', body: '{}' }).catch(() => {});
-      const res = await apiJson('/api/tail/start', {
-        method: 'POST',
-        body: JSON.stringify(opts),
-      });
-      this.state.mode = 'tail';
-      this.state.playing = false;
+      await post('/api/live/pause').catch(() => {});
+      this._newWorld('tail', opts.id || opts.path);
+      this.state.title = this.state.recordings.find((r) => r.id === opts.id)?.label || opts.id || opts.path;
+      this.refresh();
+      const res = await post('/api/tail/start', opts);
+      if (turn !== this._turn) return;
       this.state.costLedger = res.cost_ledger || null;
-      this.state.missionTitle = `TAIL · ${opts.id || opts.path}`;
-      this.refreshHUD();
-      this.toast(`Tailing ${res.path} (Day ${res.day})`, 'ok');
+      this.toast(`Following it. Its newest day is ${res.day}.`, 'ok');
     } catch (err) {
-      this.toast(`Tail failed: ${err.message}`, 'warn');
+      if (turn === this._turn) this.toast(`This run cannot be followed: ${err.message}`, 'warn');
     }
+  }
+
+  /** The run that is being followed has grown. */
+  async _onTail(payload) {
+    if (this.state.mode !== 'tail') return;
+    const s = this.state;
+    const turn = this._turn;
+    const fresh = !s.frames.length;
+    const atEnd = s.replayIdx >= s.frames.length - 1;
+    const given = payload.frames?.length ? payload.frames : payload.latest_frame ? [...s.frames.filter((f) => f.day < payload.latest_frame.day && !f.added), payload.latest_frame] : [];
+    if (!given.length) return;
+    this.words.forget();
+    const frames = await this._withFirstDay(given);
+    if (turn !== this._turn) return;
+    const day = this.currentFrame?.day;
+    s.recording = payload;
+    s.frames = frames;
+    s.costLedger = payload.cost_ledger || s.costLedger;
+    this._tracks.clear();
+    this._learnModels(frames[0].people);
+    if (fresh) {
+      this.goTo(frames.length - 1, 0);
+      s.replayPlaying = true;
+    } else this.goTo(this._indexOf(day), s.hour);
+    s.waiting = false;
+    if (atEnd) sfx.comms();
+    this.refresh();
   }
 
   async stopTail() {
     sfx.click();
-    await apiJson('/api/tail/stop', { method: 'POST', body: '{}' }).catch(() => {});
-    this.state.mode = 'live';
-    this.state.missionTitle = 'BARE HANDS · LIVE';
-    this.refreshHUD();
-    this.toast('Stopped live run tailer', 'info');
+    const id = this.state.worldId;
+    const known = this.state.recordings.some((r) => r.id === id);
+    await post('/api/tail/stop').catch(() => {});
+    if (known) await this.openWorld(id, { day: this.currentFrame?.day, play: false });
+    else await this.openWorld(this._default);
+  }
+
+  _connectSSE() {
+    const es = new EventSource('/api/events');
+    es.addEventListener('state', (ev) => {
+      const snap = JSON.parse(ev.data);
+      if (this.state.mode === 'live') this._applyLive(snap);
+    });
+    es.addEventListener('tail', (ev) => this._onTail(JSON.parse(ev.data)));
+  }
+
+  _applyLive(snap) {
+    if (!snap?.terrain || this.state.mode !== 'live') return;
+    const s = this.state;
+    const newDay = s.liveSnap?.day !== snap.day;
+    const first = s.liveSnap === null;
+    s.liveSnap = snap;
+    this._learnModels(snap.people);
+    if (newDay || first) this.words.forget();
+    this._ping(snap.incidents, first);
+    this._liveActs(snap);
+    this.refresh();
+  }
+
+  /** The demo is shown a day at a time: the list holds the acts of its last whole day. */
+  async _liveActs(snap) {
+    const day = Math.max(1, snap.day - 1);
+    const got = await this.words.day(day);
+    if (this.state.liveSnap !== snap || this.state.mode !== 'live') return;
+    const acts = got?.acts.length ? got.acts : this._actsOfFrame(snap);
+    this.state.acts = timeActs(acts);
+    this.feed.setDay(this.state.acts, false);
+    this._loadDayWords();
+    if (this.hud.activeDrawer) this.hud.renderDrawer(this.hudState);
+  }
+
+  _ping(incidents, quiet = false) {
+    let sound = '';
+    for (const inc of incidents || []) {
+      if (this._seen.has(inc.id)) continue;
+      this._seen.add(inc.id);
+      if (inc.severity === 'crit') sound = 'alert';
+      else if (inc.severity === 'inst' && !sound) sound = 'institution';
+    }
+    if (sound && !quiet) sfx[sound]();
+  }
+
+  // --- moving through the days ------------------------------------------------------------------
+
+  _indexOf(day) {
+    const frames = this.state.frames;
+    let at = 0;
+    for (let k = 0; k < frames.length; k += 1) if (frames[k].day <= day) at = k;
+    return at;
+  }
+
+  goToDay(day, hour = 0) {
+    if (this.state.mode === 'live') {
+      this.toast('The demo cannot go back to an earlier day.', 'warn');
+      return;
+    }
+    this.goTo(this._indexOf(Number(day)), hour);
+  }
+
+  goTo(idx, hour = 0) {
+    const s = this.state;
+    if (!s.frames.length) return;
+    s.replayIdx = Math.max(0, Math.min(s.frames.length - 1, idx));
+    s.hour = hour;
+    s.waiting = false;
+    this._wholeDay = 0;
+    this._nextShot = 0;
+    s.shown = null;
+    const day = this.currentFrame.day;
+    const had = this.words.peek(`day:${day}`);
+    if (had) this._setActs(day, had);
+    else {
+      // The clock stands still until the acts of the day are here.
+      this._loading = true;
+      this.words.day(day).then((got) => { if (this.currentFrame?.day === day) this._setActs(day, got); });
+    }
+    for (let k = 1; k <= (s.speed >= 4 ? 3 : 1); k += 1) {
+      const next = s.frames[s.replayIdx + k];
+      if (next) this.words.day(next.day);
+    }
+    this._ping(this.currentFrame.incidents, hour > 0);
+    this.reader.onDay();
+    this._loadDayWords();
+    this.refresh();
+  }
+
+  _setActs(day, got) {
+    const s = this.state;
+    this._loading = false;
+    s.timed = Boolean(got);
+    s.guessed = got?.hours === 'guessed';
+    s.acts = timeActs(got ? got.acts : this._actsOfFrame(this.currentFrame));
+    this.feed.setDay(s.acts, s.timed);
+    this.feed.show(s.hour);
+    this.planet.setDayActs?.(got?.start ? got : null);
+    const last = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
+    const isLast = s.replayIdx === s.frames.length - 1;
+    // The last frame of an older recording is only the morning after: nobody acts in it.
+    this._dayEnd = isLast && !s.acts.some((a) => a.hour > 0 && a.hour < 24) ? 1 : last >= 24 ? NIGHT_END : 24;
+    this._dayLast = last;
+    s.hour = Math.min(s.hour, this._dayEnd);
+    this.refresh();
+  }
+
+  /** For a server that does not play days by the hour: what the day's frame holds, without hours. */
+  _actsOfFrame(f) {
+    const at = new Map((f.people || []).map((p) => [p.name, [p.x, p.y]]));
+    const acts = [];
+    for (const c of [...(f.comms || [])].reverse()) {
+      const a = { i: c.i ?? -1, hour: 0, kind: c.kind, by: c.by, at: at.get(c.by), to: [], label: c.to, text: c.text, cut: c.cut };
+      if (c.kind === 'say') a.to = String(c.to ?? '').split(', ').filter((n) => at.has(n));
+      else if (c.kind === 'wrote') a.number = Number(/#(\d+)|page (\d+)/.exec(c.to ?? '')?.slice(1).find(Boolean));
+      else if (c.kind === 'build') a.plain = c.text;
+      acts.push(a);
+    }
+    for (const r of f.arcs || []) {
+      if (r.kind === 'give') acts.push({ i: r.i ?? -1, hour: 0, kind: 'give', by: r.from, at: [r.x1, r.y1], to: [r.to], label: r.to, what: r.what, units: r.units, text: r.text });
+    }
+    return acts;
+  }
+
+  /** The words, gifts and events of the day shown, whole, for the left drawer. */
+  async _loadDayWords() {
+    const f = this.currentFrame;
+    if (!f) return;
+    const s = this.state;
+    const day = s.mode === 'live' ? Math.max(1, f.day - 1) : f.day;
+    const people = new Set((f.people || []).map((p) => p.name));
+    const model = (by) => this._models.get(by);
+    const early = this._actsOfFrame(f).filter((a) => a.kind !== 'give').map((a) => ({ ...a, hour: null, day: f.day, model: model(a.by), page: a.number }));
+    s.dayWords = { label: day, items: early, total: f.comms_total ?? early.length, whole: false };
+    if (this.hud.activeDrawer !== 'words') return;
+    const mine = s.dayWords;
+    try {
+      // An older frame of day 2 stands for day 1 as well when day 1 has no frame.
+      const days = s.mode !== 'live' && s.replayIdx === 0 && day > 1 ? Array.from({ length: day }, (_, k) => k + 1) : [day];
+      const got = await Promise.all(days.map(async (d) => ({ talk: await this.words.talk({ day: d }), acts: await this.words.day(d) })));
+      if (s.dayWords !== mine) return;
+      const items = [];
+      for (const { talk, acts } of got) {
+        const hours = acts?.acts.length ? new Map(acts.acts.map((a) => [a.i, a.hour])) : null;
+        items.push(...talk.map((t) => ({ ...t, hour: hours?.get(t.i) })));
+        const events = acts?.acts.length ? acts.acts.map((a) => ({ ...a, day: acts.day, model: model(a.by) })) : early;
+        items.push(...events.filter((a) => ['program', 'removed', 'asleep', 'woke', 'died', 'born'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')));
+      }
+      items.sort((a, b) => a.day - b.day || (a.hour ?? 0) - (b.hour ?? 0) || a.i - b.i);
+      s.dayWords = { label: days.length > 1 ? `1 to ${day}` : day, items, total: items.length, whole: true, people };
+    } catch (err) {
+      s.dayWords = { ...mine, whole: true };
+      this.toast(`The words of this day could not be read whole: ${err.message}`, 'warn');
+    }
+    this.hud.renderDrawer(this.hudState);
   }
 
   replayStep(delta) {
-    if (!this.state.recording?.frames?.length) return;
     sfx.click();
-    const max = this.state.recording.frames.length - 1;
-    this.state.replayIdx = Math.max(0, Math.min(max, this.state.replayIdx + delta));
-    this.refreshHUD();
+    this.goTo(this.state.replayIdx + delta, 0);
   }
 
-  replaySeek(idx) {
-    if (!this.state.recording?.frames?.length) return;
-    const max = this.state.recording.frames.length - 1;
-    this.state.replayIdx = Math.max(0, Math.min(max, idx));
-    this.refreshHUD();
+  setHour(h) {
+    const s = this.state;
+    s.hour = Math.max(0, Math.min(h >= 24 ? this._dayEnd ?? 24 : h, this._dayEnd ?? 24));
+    this._nextShot = 0;
+    this._showHour();
+    this.hud.renderCommandBridge(this.hudState, sprites);
+    if (!s.replayPlaying) this._writeLinkSoon();
+  }
+
+  _writeLinkSoon() {
+    clearTimeout(this._linkTimer);
+    this._linkTimer = setTimeout(() => this._writeLink(), 250);
+  }
+
+  _showHour() {
+    if (this.state.timed) this.feed.show(this.state.hour);
+    const hs = this.hudState;
+    this.hud.tickTopBar(hs);
+    this.hud.tickTransport(hs);
+  }
+
+  /** One step of the clock. dt is real time in seconds, however slowly the globe is drawn. */
+  _tickClock(dt) {
+    const s = this.state;
+    if (!s.replayPlaying || s.mode === 'live' || this._loading || !s.frames.length) return;
+    const isLast = s.replayIdx >= s.frames.length - 1;
+    if (!s.timed) {
+      this._wholeDay += (dt * s.speed) / SECONDS_A_DAY_WHOLE;
+      if (this._wholeDay < 1) return;
+    } else {
+      const end = s.mode === 'tail' && isLast ? Math.min(this._dayEnd, this._dayLast + 0.05) : this._dayEnd;
+      s.hour = Math.min(end, s.hour + (dt * s.speed * 24) / SECONDS_A_DAY);
+      this._showHour();
+      if (s.hour < end) return;
+    }
+    if (!isLast) this.goTo(s.replayIdx + 1, 0);
+    else if (s.mode === 'tail') {
+      if (!s.waiting) {
+        s.waiting = true;
+        this.hud.renderTopBar(this.hudState);
+      }
+    } else {
+      s.replayPlaying = false;
+      this.toast('This is the end of the recording. Play starts again from day 1.');
+      this.refresh();
+      this._writeLink();
+    }
+  }
+
+  // --- the camera ----------------------------------------------------------------------------------
+
+  _worth(a) {
+    const base = { died: 100, born: 90, program: 62, removed: 45, asleep: 44, woke: 34, rewrite: 30, build: 30, give: 30, open: 18, wrote: 20, say: 16, take: 14, lock: 14, smelt: 12, burn: 12, book: 8 }[a.kind] ?? 2;
+    const names = a.to || [];
+    let v = base + Math.min(14, (a.text || '').length / 50);
+    if (a.kind === 'give') v += names.some((n) => machineNumber(n) === null) ? Math.min(20, a.units || 0) : -14;
+    if (machineNumber(a.by) !== null && a.kind === 'gather') v = 12 + Math.min(12, a.units || 0);
+    for (const r of this._recentShots) {
+      if (r.by === a.by) v -= 16;
+      if (r.kind === a.kind) v -= 7;
+    }
+    return v;
+  }
+
+  /** Every few seconds the camera goes to the act most worth seeing among those that come next. */
+  _direct(nowSec) {
+    const s = this.state;
+    if (!s.follow || !s.replayPlaying || this._loading || this.reader.isOpen || nowSec < this._nextShot || !s.acts.length) return;
+    const only = s.selection?.type === 'agent' ? s.selection.id : null;
+    let pool;
+    if (s.timed) {
+      const ahead = s.hour + 2.2 * s.speed;
+      pool = s.acts.filter((a) => a.t > s.hour - 0.2 && a.t <= ahead);
+    } else {
+      if (this._wholeDay > 0.1 && this._shotDay === s.replayIdx) return;
+      this._shotDay = s.replayIdx;
+      pool = s.acts;
+    }
+    if (only) pool = pool.filter((a) => a.by === only || (a.to || []).includes(only));
+    let best = null;
+    let most = -Infinity;
+    for (const a of pool) {
+      if (!Array.isArray(a.at)) continue;
+      const v = this._worth(a);
+      if (v > most) {
+        most = v;
+        best = a;
+      }
+    }
+    if (!best) return;
+    this._nextShot = nowSec + SHOT;
+    this._recentShots = [best, ...this._recentShots].slice(0, 4);
+    this.planet.slewTo(best.at[0], best.at[1]);
+    const m = machineNumber(best.by);
+    s.shown = m === null ? { type: 'agent', id: best.by } : { type: 'machine', id: m };
+    this._caption(best);
+    this.hud.renderCommandBridge(this.hudState, sprites);
+  }
+
+  _caption(a) {
+    const el = document.getElementById('wl-caption');
+    const w = actWords(a);
+    const model = this._models.get(a.by);
+    const quote = w.secret || w.quote;
+    el.className = `show f-${a.family} k-${String(a.kind).replace(/\W/g, '-')}`;
+    el.dataset.i = a.i;
+    this._captionAct = a;
+    el.innerHTML = `${model ? `<img src="${esc(sprites.getPortraitUrl(model))}" alt="">` : ''}<span><span class="cap-line">${this.state.timed ? `<span class="dim">${clock(a.hour)}</span> ` : ''}<b style="color:${modelColor(model)}">${esc(w.who)}</b> ${esc(w.rest)}</span>${quote ? `<span class="cap-quote">“${esc(quote.replace(/\s+/g, ' ').trim())}”</span>` : ''}</span>`;
+    clearTimeout(this._captionTimer);
+    this._captionTimer = setTimeout(() => { if (this.state.replayPlaying) this._hideCaption(); }, 7000);
+  }
+
+  _hideCaption() {
+    document.getElementById('wl-caption').classList.remove('show');
+  }
+
+  setFollow(on) {
+    if (this.state.follow === on) return;
+    this.state.follow = on;
+    this._nextShot = 0;
+    if (!on) {
+      this.state.shown = null;
+      this._hideCaption();
+    }
+    this.hud.renderTransport(this.hudState);
+    this.hud.renderCommandBridge(this.hudState, sprites);
+  }
+
+  _userMovedCamera() {
+    if (this.state.mode === 'live' || !this.state.follow) return;
+    this.setFollow(false);
+    if (!this._toldCamera) this.toast('The camera is yours now. F lets it follow the events again.');
+    this._toldCamera = true;
+  }
+
+  // --- choosing and opening ---------------------------------------------------------------------------
+
+  refresh() {
+    const hs = this.hudState;
+    this.hud.renderTopBar(hs);
+    this.hud.renderTransport(hs);
+    this.hud.renderRightRail(hs);
+    this.hud.renderCommandBridge(hs, sprites);
+    this.hud.renderDrawer(hs);
+    this._writeLink();
+  }
+
+  toast(msg, tone = 'info') {
+    const el = document.getElementById('wl-toast');
+    el.textContent = msg;
+    el.className = `wl-toast show tone-${tone}`;
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+  }
+
+  select(sel, look = false) {
+    this.state.selection = sel;
+    this.hud.moveArmed = false;
+    this.hud.inlineForm = null;
+    this.hud.renderInlineOrderBar(this.hudState);
+    this._nextShot = 0;
+    sfx.select();
+    if (look) this._lookAt(sel);
+    this.refresh();
+  }
+
+  /** Chooses a being and opens what there is to know about them. */
+  showBeing(name, look = true) {
+    if (!(this.currentFrame?.people || []).some((p) => p.name === name)) {
+      this.toast(`There is no being called ${name} in this world.`, 'warn');
+      return;
+    }
+    this.reader.close();
+    this.hud.openDrawer('thing');
+    this.select({ type: 'agent', id: name }, look);
+    this.hud.markNav('thing');
+  }
+
+  showMachine(id, look = true) {
+    this.reader.close();
+    this.hud.openDrawer('thing');
+    this.select({ type: 'machine', id: Number(id) }, look);
+    this.hud.markNav('thing');
+  }
+
+  _where(sel) {
+    const f = this.currentFrame;
+    if (!sel || !f) return null;
+    if (sel.type === 'site') return sel;
+    if (sel.type === 'machine') return (f.machines || []).find((m) => Number(m.id) === Number(sel.id));
+    const p = (f.people || []).find((x) => x.name === sel.id);
+    if (!p?.alive) return null;
+    // By the hour shown they may have walked on.
+    let at = null;
+    for (const a of this.state.timed ? this.state.acts : []) {
+      if (a.t > this.state.hour) break;
+      if (a.by === sel.id && Array.isArray(a.at) && a.kind !== 'move') at = a.at;
+    }
+    const start = this.words.peek(`day:${f.day}`)?.start?.[sel.id];
+    const here = at || (this.state.timed && start) || [p.x, p.y];
+    return { x: here[0], y: here[1] };
+  }
+
+  _lookAt(sel) {
+    const at = this._where(sel);
+    if (at) this.planet.slewTo(at.x, at.y);
+    else if (sel?.type === 'agent') this.toast(`${sel.id} is dead on this day.`, 'warn');
+  }
+
+  /** Opens the whole text behind an act, and chooses the being who did it. */
+  openAct(a) {
+    if (!a) return;
+    const name = a.by;
+    const isBeing = this._models.has(name);
+    if (isBeing) this.select({ type: 'agent', id: name });
+    const others = (a.to || []).filter((n) => n !== name);
+    if (a.kind === 'say' || a.kind === 'give') {
+      this.reader.open({ v: 'talk', who: name, other: others.length === 1 ? others[0] : undefined, i: a.i, day: a.day });
+    } else if (a.kind === 'wrote') this.reader.open({ v: 'pages', page: a.page ?? a.number, i: a.i });
+    else if (a.kind === 'book' || a.kind === 'added to book') this.reader.open({ v: 'books', who: name, i: a.i });
+    else {
+      const m = machineNumber(name) ?? machineNumber(others[0]) ?? (a.number || null);
+      if (m !== null && !['ran'].includes(a.kind) && !isBeing) this.showMachine(m);
+      else if (m !== null && a.kind !== 'move' && a.kind !== 'gather') this.showMachine(m);
+      else if (isBeing) this.showBeing(name);
+    }
+  }
+
+  openIncident(inc) {
+    if (!inc) return;
+    const acts = this.state.acts.filter((a) => a.by === String(inc.target_id));
+    const squash = (t) => String(t || '').split(/\s+/).join(' ').trim();
+    const part = squash(inc.sub).replace(/^\.\.\.|\.\.\.$/g, '');
+    const same = part.length > 12 ? acts.find((a) => squash(a.text).includes(part)) : null;
+    if (same) this.openAct(same);
+    else if (inc.target_type === 'agent') this.showBeing(String(inc.target_id));
+    else if (inc.target_type === 'machine') this.showMachine(inc.target_id);
+    else {
+      const f = this.currentFrame;
+      const st = (f.stores || f.terrain?.stores || []).find((x) => Number(x.id) === Number(inc.target_id));
+      if (st) this.select({ type: 'site', x: st.x, y: st.y }, true);
+    }
+  }
+
+  /** While somebody reads, the replay waits, unless they let it run. */
+  _onReader(view) {
+    const s = this.state;
+    if (view && !this._reading) {
+      this._resume = s.replayPlaying;
+      if (s.replayPlaying) {
+        s.replayPlaying = false;
+        this.toast('The replay waits while you read. Space lets it run.');
+      }
+    } else if (!view && this._reading) {
+      if (this._resume && s.mode !== 'live') s.replayPlaying = true;
+      this._resume = false;
+    }
+    this._reading = Boolean(view);
+    this.hud.markNav(view?.v);
+    this.hud.renderTransport(this.hudState);
+    this._writeLink();
+  }
+
+  nav(to) {
+    sfx.click();
+    const who = this.state.selection?.type === 'agent' ? this.state.selection.id : undefined;
+    if (['worlds', 'words', 'scorecard', 'shocks'].includes(to)) {
+      this.reader.close();
+      this.hud.setDrawer(to);
+      if (to === 'words' && this.hud.activeDrawer) this._loadDayWords();
+      this.refresh();
+      this.hud.markNav();
+    } else if (this.reader.view?.v === to) this.reader.close();
+    else if (to === 'books') this.reader.open({ v: 'books', who: who || this.currentFrame?.people?.[0]?.name });
+    else if (to === 'talk') this.reader.open({ v: 'talk', who });
+    else this.reader.open({ v: to });
+  }
+
+  // --- clicks on the page ---------------------------------------------------------------------------------
+
+  _bindPage() {
+    const acts = {
+      nav: (d) => this.nav(d.to),
+      being: (d) => this.showBeing(d.who),
+      machine: (d) => this.showMachine(d.id),
+      look: (d) => this._lookAt({ type: 'agent', id: d.who }),
+      'look-machine': (d) => this._lookAt({ type: 'machine', id: d.id }),
+      books: (d) => this.reader.open({ v: 'books', who: d.who, ...(d.i ? { i: Number(d.i) } : {}), ...(d.day ? { day: Number(d.day) } : {}) }),
+      talk: (d) => this.reader.open({ v: 'talk', who: d.who, other: d.other || undefined, ...(d.i ? { i: Number(d.i) } : {}) }),
+      page: (d) => this.reader.open({ v: 'pages', page: Number(d.page), ...(d.i ? { i: Number(d.i) } : {}) }),
+      day: (d) => {
+        this.reader.close();
+        this.goToDay(d.day);
+        this.toast(`The replay stands on day ${this.currentFrame?.day}.`);
+      },
+      act: (d) => this.openAct(this.feed.act(Number(d.k))),
+      acti: (d) => this.openAct(this.state.acts.find((a) => a.i === Number(d.i))),
+      caption: () => this.openAct(this._captionAct),
+      piece: (d) => { if (!String(getSelection())) this.openAct(this.state.dayWords?.items.find((t) => t.i === Number(d.i))); },
+      incident: (d) => this.openIncident(this.currentFrame?.incidents?.[Number(d.k)]),
+      whole: (d, el) => {
+        const box = el.closest('.fold');
+        const full = box.querySelector('.fold-full');
+        el.dataset.more ??= el.textContent;
+        full.hidden = !full.hidden;
+        box.querySelector('.fold-short').hidden = !full.hidden;
+        el.textContent = full.hidden ? el.dataset.more : 'Show less';
+      },
+      energy: (d, el, e) => this.goToDay(this.being.hover(el, e.clientX)),
+      earlier: () => this.feed.showEarlier(),
+      'feed-now': () => this.feed.toNow(),
+      'word-kind': (d) => { this.hud.wordKind = d.kind; this.hud.renderDrawer(this.hudState); },
+      'all-words': () => { this.hud.wordsAll = true; this.hud.renderDrawer(this.hudState); },
+      'close-drawer': () => { this.hud.closeDrawer(); this.hud.markNav(this.reader.view?.v); },
+      world: (d) => { this.hud.closeDrawer(); this.hud.markNav(); this.openWorld(d.id); },
+      'follow-run': (d) => { this.hud.closeDrawer(); this.hud.markNav(); this.startTail({ id: d.id }); },
+      'follow-path': () => {
+        const path = document.getElementById('m-tail-path').value.trim();
+        if (path) this.startTail({ path });
+      },
+      demo: () => this.openDemo(),
+      'new-demo': () => {
+        const v = (id) => document.getElementById(id).value;
+        this.openDemo({ world_kind: v('m-kind'), seed: Number(v('m-seed')) || 1701, people: Number(v('m-people')), size: Number(v('m-size')) });
+      },
+      order: (d) => this.handleCommand(d.cmd),
+      shock: (d) => this.applyWorldShock(d.kind, JSON.parse(d.params)),
+      export: () => this.exportSnapshot(),
+      'count-now': () => this.fetchLiveScorecard(),
+      pick: (d) => { this._closeChooser(); if (d.kind === 'machine') this.showMachine(d.id, false); else this.showBeing(d.id, false); },
+    };
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest?.('[data-do]');
+      if (!e.target.closest?.('#wl-chooser')) this._closeChooser();
+      if (el && acts[el.dataset.do]) acts[el.dataset.do](el.dataset, el, e);
+      // A click with the mouse leaves no focus on the console, so that the space bar stays with play.
+      const b = e.target.closest?.('#wl-top button, #wl-rail button, #wl-transport button, #wl-bridge button, #wl-caption');
+      if (b && e.detail > 0) b.blur();
+    });
+    document.addEventListener('pointermove', (e) => {
+      const box = e.target.closest?.('.energy');
+      if (!box) return;
+      const day = this.being.hover(box, e.clientX);
+      const t = this._track(this.state.selection?.id)?.find((x) => x.day === day);
+      box.querySelector('.energy-tip').textContent = t ? `day ${day}: ${t.alive ? `${num(t.energy, 2)}${t.awake ? '' : ', asleep'}` : 'dead'}` : `day ${day}`;
+    });
+
+    document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => this.nav(b.dataset.nav)));
+    document.querySelectorAll('[data-rail]').forEach((b) => b.addEventListener('click', () => this.hud.setRailTab(b.dataset.rail)));
+    document.getElementById('wl-chips').addEventListener('click', (e) => {
+      const family = e.target.dataset.family;
+      if (!family) return;
+      document.querySelectorAll('[data-family]').forEach((b) => b.classList.toggle('active', b === e.target));
+      this.feed.setFamily(family);
+    });
+    document.querySelectorAll('[data-layer]').forEach((btn) => btn.addEventListener('click', () => {
+      sfx.click();
+      const k = btn.dataset.layer;
+      if (k === 'spin') {
+        this.planet.autoSpin = !this.planet.autoSpin;
+        if (this.planet.autoSpin && this.state.follow) this.setFollow(false);
+      } else this.planet.layers[k] = !this.planet.layers[k];
+      this.hud.renderRightRail(this.hudState);
+    }));
+
+    const on = (id, f) => document.getElementById(id).addEventListener('click', () => { sfx.click(); f(); this.hud.renderTopBar(this.hudState); });
+    on('btn-view-mode', () => this._toggleGround());
+    on('btn-zoom-in', () => this.planet.zoomByFactor(1.38));
+    on('btn-zoom-out', () => this.planet.zoomByFactor(1 / 1.38));
+    on('btn-zoom-reset', () => {
+      this.planet.pullToOrbit(128);
+      this.planet.camYaw = 0;
+      this.planet.extraTilt = 0;
+    });
+    on('btn-sfx', () => sfx.toggle());
+    on('btn-help', () => this._help());
+    on('btn-share', async () => {
+      this._writeLink();
+      try {
+        await navigator.clipboard.writeText(location.href);
+        this.toast('The link to this moment is copied.', 'ok');
+      } catch {
+        this.toast('The address of this page is the link to this moment. Copy it from the address bar.');
+      }
+    });
+  }
+
+  _toggleGround() {
+    if (this.planet.isGroundMode()) {
+      this.planet.pullToOrbit(128);
+      return;
+    }
+    const f = this.currentFrame;
+    const at = this._where(this.state.selection || this.state.shown) || f?.machines?.[0] || f?.people?.find((p) => p.alive);
+    if (at) this.planet.diveTo(at.x, at.y, 20);
+  }
+
+  _help(show = document.getElementById('wl-help').hidden) {
+    const el = document.getElementById('wl-help');
+    el.hidden = !show;
+    if (!show) return;
+    const live = this.state.mode === 'live';
+    const keys = [
+      ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'],
+      ...(live ? [['P M G S W T B K', 'orders to the chosen being: command, move, dig, say, write, give, build, use']] : [['N', 'list of beings'], ['B', 'books'], ['T', 'conversations'], ['P', 'shared pages'], ['C', "the day's words"]]),
+      ['/', 'search all words'], ['L', 'look at the chosen one'], ['Tab', 'go through the buttons'], ['Esc', 'close what is open'],
+      ['Mouse', 'drag turns the globe, the wheel goes nearer, a click on a figure shows who it is, a double click goes down to them'], ['Arrows, Q, E', 'move and turn the view. On the ground also W, A, S, D'],
+    ];
+    el.innerHTML = `<h2>Keys <button type="button" class="xbtn" id="help-close">✕ Close</button></h2><dl>${keys.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
+      <p class="explain" style="margin-top:12px"><b>Public book:</b> a being writes it, all can read it. <b>Private book:</b> nobody else can read it. <b>Shared pages:</b> several beings write on them. Each act of the day is in the list on the right at its hour, and a click opens the whole text.</p>`;
+    el.querySelector('#help-close').addEventListener('click', () => this._help(false));
+    el.querySelector('#help-close').focus();
+  }
+
+  // --- the globe --------------------------------------------------------------------------------------------
+
+  _bindCanvas() {
+    const c = this.canvas;
+    let drag = null; // { x, y, right, moved }
+    c.addEventListener('contextmenu', (e) => e.preventDefault());
+    c.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY, far: 0, right: e.button === 2 };
+      c.setPointerCapture(e.pointerId);
+      document.activeElement?.blur?.();
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      drag.far += Math.hypot(dx, dy);
+      if (drag.far <= 4) return; // a click may tremble
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      if (drag.right) this.planet.orbitDelta(dx, dy);
+      else {
+        this._userMovedCamera();
+        this.planet.panScreenDelta(dx, dy);
+      }
+    });
+    c.addEventListener('pointerup', (e) => {
+      const d = drag;
+      drag = null;
+      if (!d || d.far > 4) return;
+      if (d.right || e.shiftKey || this.hud.moveArmed) this._orderMove(e);
+      else this._clickGlobe(e);
+    });
+    c.addEventListener('pointercancel', () => { drag = null; });
+    c.addEventListener('dblclick', (e) => {
+      const hit = this.planet.raycastScreen(e.clientX, e.clientY);
+      const at = this._where(hit);
+      if (!at) return;
+      this._closeChooser();
+      sfx.order();
+      this._userMovedCamera();
+      this.planet.diveTo(at.x, at.y, this.planet.camAlt > 45 ? 20 : Math.max(11, this.planet.camAlt * 0.65));
+    });
+    c.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      this.planet.zoomByFactor(e.deltaY < 0 ? 1.16 : 0.86);
+    }, { passive: false });
+  }
+
+  /**
+   * Beings drawn within r pixels of a point, the nearest first: [{ id, d }].
+   * Uses planet.beingsNear(x, y, r) when the globe has it; else reads its figures.
+   */
+  _beingsNear(x, y, r) {
+    if (this.planet.beingsNear) return this.planet.beingsNear(x, y, r);
+    const { camera, unitMeshes, canvas } = this.planet;
+    if (!camera || !unitMeshes) return [];
+    const rect = canvas.getBoundingClientRect();
+    const eye = camera.position.clone().normalize();
+    const onScreen = (entry, height) => {
+      const v = entry.mesh.position.clone().addScaledVector(entry.normal, height).project(camera);
+      return v.z > 1 ? null : { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
+    };
+    const found = [];
+    for (const [id, entry] of unitMeshes) {
+      if (!entry.mesh?.visible || !entry.normal || entry.normal.dot(eye) < 0.08) continue;
+      const foot = onScreen(entry, 0.1);
+      const head = onScreen(entry, 1.7);
+      if (!foot || !head) continue;
+      // How far the point is from the line between foot and head.
+      const long = (head.x - foot.x) ** 2 + (head.y - foot.y) ** 2;
+      const f = long ? Math.max(0, Math.min(1, ((x - foot.x) * (head.x - foot.x) + (y - foot.y) * (head.y - foot.y)) / long)) : 0;
+      const d = Math.hypot(foot.x + f * (head.x - foot.x) - x, foot.y + f * (head.y - foot.y) - y);
+      if (d <= Math.max(r, Math.sqrt(long) * 0.3)) found.push({ id, d });
+    }
+    return found.sort((a, b) => a.d - b.d);
+  }
+
+  _clickGlobe(e) {
+    const ground = this.planet.isGroundMode();
+    const hit = this.planet.raycastScreen(e.clientX, e.clientY);
+    const all = this._beingsNear(e.clientX, e.clientY, ground ? 10 : 14);
+    const near = all.filter((n) => n.d <= Math.max(ground ? 2 : 8, all[0].d + (ground ? 2 : 7)));
+    const machine = hit?.type === 'machine';
+    if (near.length + (machine && !(ground && near.length) ? 1 : 0) > 1) this._choose(e, near, hit);
+    else if (near.length) this.showBeing(near[0].id, false);
+    else if (machine) this.showMachine(hit.id, false);
+    else if (hit?.type === 'agent') this.showBeing(hit.id, false);
+    else if (hit) this.select(hit);
+  }
+
+  /** From high up several figures stand under one click: ask which one is meant. */
+  _choose(e, near, hit) {
+    const el = document.getElementById('wl-chooser');
+    const machine = hit?.type === 'machine' ? `<button type="button" class="xbtn" data-do="pick" data-kind="machine" data-id="${esc(hit.id)}">Machine ${esc(hit.id)}</button>` : '';
+    el.innerHTML = `<span class="dim">Who do you mean?</span>${machine}${near.slice(0, 14).map(({ id }) => `<button type="button" class="xbtn" data-do="pick" data-kind="agent" data-id="${esc(id)}" style="text-align:left;border-left:4px solid ${modelColor(this._models.get(id))}">${esc(id)} <span class="dim">${esc(this._models.get(id))}</span></button>`).join('')}`;
+    el.hidden = false;
+    el.style.left = `${Math.min(e.clientX + 8, innerWidth - el.offsetWidth - 8)}px`;
+    el.style.top = `${Math.min(e.clientY + 8, innerHeight - el.offsetHeight - 66)}px`;
+    this._chooserFresh = true;
+  }
+
+  _closeChooser() {
+    // The click that opened it also reaches the page.
+    if (!this._chooserFresh) document.getElementById('wl-chooser').hidden = true;
+    this._chooserFresh = false;
+  }
+
+  _bindMinimap() {
+    const mm = document.getElementById('wl-minimap');
+    let down = false;
+    const go = (e) => {
+      const rect = mm.getBoundingClientRect();
+      const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const v = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const size = this.planet.worldSize || 200;
+      this._userMovedCamera();
+      this.planet.slewTo(Math.floor(u * (size - 1)), Math.floor(Math.max(0, Math.min(1, (v - 0.11) / 0.78)) * (size - 1)));
+    };
+    mm.addEventListener('pointerdown', (e) => { down = true; go(e); });
+    mm.addEventListener('pointermove', (e) => { if (down) go(e); });
+    window.addEventListener('pointerup', () => { down = false; });
+  }
+
+  // --- keys ----------------------------------------------------------------------------------------------------
+
+  _bindKeys() {
+    window.addEventListener('keyup', (e) => this.planet.keys.delete(e.key.toLowerCase()));
+    window.addEventListener('blur', () => this.planet.keys.clear());
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      const el = e.target;
+      const tag = (el?.tagName || '').toLowerCase();
+      const typing = tag === 'select' || tag === 'textarea' || (tag === 'input' && !['range', 'checkbox'].includes(el.type));
+      if (k === 'escape') {
+        this._escape();
+        return;
+      }
+      if (typing) return;
+      const sliding = tag === 'input' && el.type === 'range';
+      const reading = this.reader.isOpen;
+      if (k === ' ') {
+        if (tag === 'button' || tag === 'summary' || el.type === 'checkbox') return;
+        e.preventDefault();
+        this.togglePlay();
+        return;
+      }
+      const arrows = ['arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
+      if (arrows.includes(k) && (sliding || reading || el.closest?.('#wl-drawer, #wl-rail'))) return;
+      if (!reading && (arrows.includes(k) || ['q', 'e'].includes(k) || (this.planet.isGroundMode() && ['w', 'a', 's', 'd'].includes(k)))) {
+        if (!['q', 'e'].includes(k)) this._userMovedCamera();
+        this.planet.keys.add(k);
+        return;
+      }
+      const live = this.state.mode === 'live';
+      const any = {
+        '?': () => this._help(), '/': () => { if (this.reader.view?.v !== 'search') this.nav('search'); }, f: () => this.setFollow(!this.state.follow), l: () => this._lookAt(this.state.selection || this.state.shown),
+        ',': () => this.replayStep(-1), '.': () => (live ? this.stepDay() : this.replayStep(1)), 1: () => this.setSpeed(1), 2: () => this.setSpeed(2), 3: () => this.setSpeed(4), 4: () => this.setSpeed(live ? 4 : 8),
+        backspace: () => { if (reading) this.reader.back(); },
+      };
+      const replay = { n: () => this.nav('beings'), b: () => this.nav('books'), t: () => this.nav('talk'), p: () => this.nav('pages'), c: () => this.nav('words') };
+      const order = { p: 'possess', m: 'move', g: 'gather', s: 'say', w: 'write', t: 'give', b: 'build', k: 'work' };
+      const act = any[k] || (live ? order[k] && (() => this.handleCommand(order[k])) : replay[k]);
+      if (act) {
+        e.preventDefault();
+        act();
+      }
+    });
+  }
+
+  _escape() {
+    const chooser = document.getElementById('wl-chooser');
+    if (!document.getElementById('wl-help').hidden) this._help(false);
+    else if (!chooser.hidden) chooser.hidden = true;
+    else if (this.hud.inlineForm || this.hud.moveArmed) {
+      this.hud.inlineForm = null;
+      this.hud.moveArmed = false;
+      this.hud.renderInlineOrderBar(this.hudState);
+      this.refresh();
+    } else if (this.reader.isOpen) this.reader.close();
+    else if (this.hud.activeDrawer) {
+      this.hud.closeDrawer();
+      this.hud.markNav();
+    } else if (this.state.selection) this.select(null);
+  }
+
+  // --- play and speed --------------------------------------------------------------------------------------------
+
+  async togglePlay() {
+    sfx.click();
+    const s = this.state;
+    if (s.mode !== 'live') {
+      if (!s.frames.length) return;
+      const atEnd = s.replayIdx >= s.frames.length - 1 && s.mode === 'recorded' && (!s.timed || s.hour >= (this._dayEnd ?? 0));
+      s.replayPlaying = !s.replayPlaying;
+      this._resume = false;
+      if (s.replayPlaying && atEnd) this.goTo(0, 0);
+      this.hud.renderTransport(this.hudState);
+      this._writeLink();
+      return;
+    }
+    try {
+      await post(s.playing ? '/api/live/pause' : '/api/live/play', { speed: s.speed });
+      s.playing = !s.playing;
+      this.refresh();
+    } catch (err) {
+      this.toast(err.message, 'warn');
+    }
+  }
+
+  async setSpeed(speed) {
+    this.state.speed = speed;
+    if (this.state.mode === 'live' && this.state.playing) await post('/api/live/play', { speed }).catch(() => {});
+    this.hud.renderTransport(this.hudState);
+  }
+
+  // --- the demo ----------------------------------------------------------------------------------------------------
+
+  async _demo(f, failed) {
+    try {
+      await f();
+    } catch (err) {
+      this.toast(`${failed}: ${err.message}`, 'warn');
+    }
+    this.refresh();
+  }
+
+  stepDay() {
+    if (this.state.mode !== 'live') return;
+    sfx.click();
+    this._demo(async () => this._applyLive(await post('/api/live/step')), 'The day could not be played');
+  }
+
+  setTurnGate(on) {
+    this._demo(async () => {
+      const res = await post('/api/live/config', { pause_for_human: on });
+      if (res.terrain) this._applyLive(res);
+      else Object.assign(this.state.liveSnap, { pause_for_human: Boolean(res.pause_for_human), awaiting_human: Boolean(res.awaiting_human) });
+    }, 'This could not be changed');
+  }
+
+  endTurn() {
+    sfx.order();
+    this._demo(async () => this._applyLive(await post('/api/live/end-turn')), 'The turn could not be ended');
+  }
+
+  handleCommand(cmd) {
+    if (cmd === 'center') {
+      this._lookAt(this.state.selection);
+      return;
+    }
+    const agent = this.state.mode === 'live' && this.state.selection?.type === 'agent' ? (this.currentFrame?.people || []).find((p) => p.name === this.state.selection.id) : null;
+    if (!agent?.alive) {
+      this.toast('Choose a living being first.', 'warn');
+      return;
+    }
+    sfx.order();
+    const order = (o) => this.submitAgentAction(agent.name, { to: '', what: '', units: 0, text: '', ...o });
+    if (cmd === 'possess') {
+      const on = !agent.possessed;
+      this._demo(async () => {
+        const res = await post('/api/intervene/possess', { agent: agent.name, enabled: on });
+        this._applyLive(res.snapshot || res);
+        this.toast(on ? `${agent.name} now waits for your orders.` : `${agent.name} is moved by the script again.`, 'ok');
+      }, 'This could not be changed');
+    } else if (cmd === 'gather') order({ do: 'gather' });
+    else if (cmd === 'work') {
+      const here = (this.currentFrame.machines || []).find((m) => m.x === agent.x && m.y === agent.y);
+      if (here) order({ do: 'take', to: here.name, what: 'energy', units: Math.max(1, Math.min(5, Number(here.energy || 2))) });
+      else this.toast(`No machine stands at ${agent.x},${agent.y}.`, 'warn');
+    } else {
+      if (cmd === 'move') {
+        this.hud.moveArmed = !this.hud.moveArmed;
+        this.hud.inlineForm = null;
+        if (this.hud.moveArmed) this.toast(`Click where ${agent.name} shall go.`);
+      } else {
+        this.hud.moveArmed = false;
+        this.hud.inlineForm = this.hud.inlineForm === cmd ? null : cmd;
+      }
+      this.hud.renderInlineOrderBar(this.hudState);
+      this.refresh();
+    }
+  }
+
+  _orderMove(e) {
+    if (this.state.mode !== 'live') return;
+    const at = this.planet.screenToGrid(e.clientX, e.clientY);
+    if (this.state.selection?.type !== 'agent') {
+      this.toast('Choose a living being first, then right click where they shall go.', 'warn');
+      return;
+    }
+    if (!at) return;
+    this.hud.moveArmed = false;
+    this.planet.addMoveBeacon(at.x, at.y);
+    this.submitAgentAction(this.state.selection.id, { do: 'move', to: `${at.x} ${at.y}`, what: '', units: 0, text: '' });
+  }
+
+  submitAgentAction(name, action) {
+    return this._demo(async () => {
+      // Whoever gets an order is under command from then on.
+      if (!(this.currentFrame?.people || []).find((p) => p.name === name)?.possessed) await post('/api/intervene/possess', { agent: name, enabled: true });
+      const res = await post('/api/intervene/act', { agent: name, action });
+      this._applyLive(res.snapshot || res);
+      this.toast(res.result ? `${name}: ${res.result}` : `${name} has done it.`, 'ok');
+    }, 'The order was not carried out');
+  }
+
+  applyWorldShock(kind, params) {
+    sfx.alert();
+    return this._demo(async () => {
+      const res = await post('/api/intervene/world', { kind, params });
+      this._applyLive(res.snapshot || res);
+      this.toast(res.result || 'Done.', 'ok');
+    }, 'This could not be changed');
   }
 
   async fetchLiveScorecard() {
-    sfx.click();
     this.state.loadingScorecard = true;
-    this.refreshHUD();
-    try {
-      this.state.liveScorecard = await apiJson('/api/live/scorecard');
-      this.toast('Live Institutions v2 Scorecard updated', 'ok');
-    } catch (err) {
-      this.toast(`Scorecard error: ${err.message}`, 'warn');
-    } finally {
-      this.state.loadingScorecard = false;
-      this.refreshHUD();
-    }
+    this.refresh();
+    await this._demo(async () => { this.state.liveScorecard = await apiJson('/api/live/scorecard'); }, 'The scorecard could not be counted');
+    this.state.loadingScorecard = false;
+    this.refresh();
   }
 
-  async applyWorldShock(kind, params) {
-    sfx.alert();
-    try {
-      const res = await apiJson('/api/intervene/world', {
-        method: 'POST',
-        body: JSON.stringify({ kind, params }),
-      });
-      this._applyLiveSnapshot(res.snapshot || res, true);
-      this.toast(res.result || `World shock applied: ${kind}`, 'ok');
-    } catch (err) {
-      this.toast(`Shock failed: ${err.message}`, 'warn');
-    }
+  exportSnapshot() {
+    return this._demo(async () => {
+      const res = await post('/api/intervene/export');
+      this.state.lastExportMsg = `Saved as ${res.path}`;
+    }, 'It could not be saved');
   }
 
-  async exportSnapshot() {
-    sfx.order();
-    try {
-      const res = await apiJson('/api/intervene/export', { method: 'POST', body: '{}' });
-      this.state.lastExportMsg = `Saved: ${res.path || 'exported'}`;
-      this.toast('Live world snapshot exported!', 'ok');
-      this.refreshHUD();
-    } catch (err) {
-      this.toast(`Export failed: ${err.message}`, 'warn');
-    }
-  }
+  // --- the loop -----------------------------------------------------------------------------------------------------
 
   _startLoop() {
     let last = performance.now();
+    let drawn = 0;
+    let slow = 0;
     const tick = (now) => {
-      const dt = Math.min(0.08, (now - last) / 1000);
+      const dt = (now - last) / 1000;
       last = now;
-      const nowSec = now / 1000;
+      // After a long pause of the page (a hidden tab) the clock goes on from where it was.
+      this._tickClock(Math.min(1, dt));
+      this._direct(now / 1000);
 
-      // Replay auto-advance
-      if (this.state.mode === 'recorded' && this.state.replayPlaying && this.state.recording?.frames?.length) {
-        this._replayTimer += dt;
-        if (this._replayTimer >= 0.75 / Math.max(1, this.state.speed)) {
-          this._replayTimer = 0;
-          if (this.state.replayIdx < this.state.recording.frames.length - 1) {
-            this.replayStep(1);
-          } else {
-            this.state.replayPlaying = false;
-            this.refreshHUD();
-          }
-        }
+      const frame = this.currentFrame;
+      // Under the reader the globe is hardly seen: it is drawn seldom, and the page stays quick.
+      if (frame && (!this.reader.isOpen || now - drawn > 2500)) {
+        const step = Math.min(0.08, (now - drawn) / 1000);
+        drawn = now;
+        this.planet.setHour?.(Math.min(24, this.state.hour));
+        this.planet.render(step, now / 1000, frame, this.state.selection || this.state.shown);
+        this.hud.renderMinimap(this.planet, frame, now / 1000);
       }
-
-      const snap = this.currentFrame;
-      this.planet.render(dt, nowSec, snap, this.state.selection);
-      this.hud.renderMinimap(this.planet, snap, nowSec);
-      // Periodically keep altitude & view button live while zooming smoothly
-      if (Math.floor(nowSec * 6) !== this._lastHudTick) {
-        this._lastHudTick = Math.floor(nowSec * 6);
-        this.hud.renderTopBar(this.hudState);
+      if (now - slow > 250) {
+        slow = now;
+        const hs = this.hudState;
+        this.hud.tickTopBar(hs);
+        if (this.state.replayPlaying && !this.reader.isOpen) {
+          this.hud.renderCommandBridge(hs, sprites);
+          const sel = this.state.selection;
+          const last = sel?.type === 'agent' ? this._lastAct(sel.id)?.i : undefined;
+          if (last !== this._lastShown && this.hud.activeDrawer === 'thing') this.hud.renderDrawer(hs);
+          this._lastShown = last;
+        }
+        const ground = this.planet.isGroundMode();
+        if (ground !== this._wasGround || this.planet.autoSpin !== this._wasSpin) {
+          this._wasGround = ground;
+          this._wasSpin = this.planet.autoSpin;
+          this.hud.renderTopBar(hs);
+          this.hud.renderRightRail(hs);
+        }
       }
       requestAnimationFrame(tick);
     };
