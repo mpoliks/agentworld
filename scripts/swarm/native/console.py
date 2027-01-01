@@ -5,7 +5,7 @@ It serves ``dashboard/console.html`` and ``dashboard/world_lab/`` and gives them
 1. **Recorded worlds**: the histories under ``outputs/native/whole/*.json``, which models played, and the runs kept on this computer
    under ``.agentworld/runs/native/sandbox-*/``. The page opens on the newest of them.
 2. **A running world**: the ``game.json`` of a run is watched, and each new day is passed on as it is written.
-3. **A demo**: a ``BareHands``, ``FreeWords`` or ``Shared`` world in memory whose beings are moved by a script and not by models. It costs
+3. **A demo**: a ``BareHands``, ``FreeWords``, ``Shared`` or ``Crews`` world in memory whose beings are moved by a script and not by models. It costs
    nothing, it says everywhere that it is a demo, and it begins only when somebody asks for it. In it one can play a being.
 
 What is sent, and what it means, is written down in ``dashboard/world_lab/README.md``.
@@ -31,6 +31,7 @@ from collections import Counter, OrderedDict, defaultdict
 from collections.abc import Callable
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from itertools import pairwise
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -38,8 +39,12 @@ from scripts.swarm.native import console_archive, console_events, handover, inst
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST, RATED
 from scripts.swarm.native.bare_hands import BareHands
-from scripts.swarm.native.console_archive import machine, room, shorten
+from scripts.swarm.native.console_archive import FELL, carried, machine, room, shorten
+from scripts.swarm.native.crews import JOBS, Crews
+from scripts.swarm.native.crews_check import Player
 from scripts.swarm.native.free_words import FreeWords
+from scripts.swarm.native.industry import FROM
+from scripts.swarm.native.institutions_v2 import Followers
 from scripts.swarm.native.sandbox import BODY, E, dist
 from scripts.swarm.native.shared import Shared
 
@@ -55,6 +60,7 @@ DEMO_LABEL = "Demo: moved by a script, not by models"
 GROUND = "the ground"  # to whom one gives what one puts down
 RUNNING = 20 * 60  # seconds since the last change within which a run counts as going on
 DAY_WORDS, ALL_WORDS = 60_000, 6_000_000  # characters of text in a day's frame, and in all frames of a world together
+ABOUT_MACHINES = 40_000  # characters in a frame for what all machines are, for their orders, and for what each could not do; of each of the three
 PAGES, LINES, LINE = 20, 8, 240  # of the shared pages a frame carries: how many, the last lines of each, and characters of a line
 SCORED_AT_ONCE = 60_000  # events; the scorecard of a longer history comes by itself, for it takes seconds
 
@@ -78,6 +84,14 @@ WORLD_CLASSES = {
     "bare_hands": BareHands,
     "free_words": FreeWords,
     "shared": Shared,
+    "crews": Crews,
+}
+CREWS = "Crews: machines walk and take orders"
+WORLD_LABELS = {  # the same in words, for whoever starts a demo
+    "bare_hands": "Bare hands: words reach everywhere, and hands get less energy out of the ground",
+    "free_words": "Free words: words cost nothing and reach everywhere",
+    "shared": "Shared stores: all places of a region draw on one store of energy",
+    "crews": CREWS,
 }
 
 FIRST_ABOUTS = {row[1] for row in FIRST}
@@ -117,6 +131,15 @@ def _offline_engineer(text: str, shares: dict) -> tuple[dict[str, float], str]:
     if any(k in low for k in ("cart", "road", "move", "carry")):
         return {"move": 0.65}, "transport aid (offline engineer)"
     return {"dig": 0.65}, "surface digger (offline engineer)"
+
+
+def _offline_engineer_of_crews(text: str, shares: dict) -> tuple[dict[str, float], str]:
+    """The same for worlds in which machines walk: it goes by the names of the jobs, and by words for going."""
+    words = set(re.findall(r"[a-z]+", (text or "").lower()))
+    does = {k: 0.6 for k in JOBS if k in words} or _offline_engineer(text, shares)[0]
+    if words & {"walks", "walking", "walker", "wheels", "legs", "cart", "wagon", "carrier", "porter"}:
+        does = {**does, "go": 0.6}
+    return does, "what its words say (offline engineer)"
 
 
 def _gini(values: list[float]) -> float:
@@ -175,8 +198,82 @@ def _stores(terrain: dict, e: dict | None) -> list[dict] | None:
     return [{**s, "left": round(a / 100.0, 1), "most": round(b / 100.0, 1), "pct": round(100.0 * a / max(1, b), 1)} for s, a, b in zip(terrain["stores"], e["left"], e["most"], strict=True)]
 
 
+def _machines(names: list[str]) -> str:
+    """ "machine 3", "machines 3 to 9 and 12", or "their own body" """
+    numbers = sorted(n for n in map(machine, names) if n is not None)
+    runs: list[list[int]] = []
+    for n in numbers:
+        if runs and runs[-1][-1] == n - 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    said = [part for run in runs for part in ([f"{run[0]} to {run[-1]}"] if len(run) > 2 else map(str, run))]
+    if not said:
+        return "their own body"
+    return f"machine{'s' * (len(numbers) > 1)} {', '.join(said[:-1])}{' and ' * (len(said) > 1)}{said[-1]}"
+
+
+def _did(rows: list[tuple[int, dict]]) -> dict[str, dict]:
+    """What every body did on a day by the hour, in numbers: {"program 3": {"got": {"copper": 4.2}, "gave": {"copper": 4}, "tiles": 12}}."""
+    did: dict[str, dict] = defaultdict(lambda: defaultdict(Counter))
+    for _, e in rows:
+        k, by = e["kind"], e.get("by")
+        if k in ("gather", "burn", "smelt"):
+            did[by]["got"][E if k == "burn" else FROM.get(e["what"], e["what"]) if k == "smelt" else e["what"]] += e.get("got", 0)
+        elif k in ("give", "take"):
+            did[by]["gave" if k == "give" else "took"][e["what"]] += e.get("units", 0)
+        elif k == "build":
+            did[by]["built"][""] += e.get("units", 0)
+        elif k == "move" and "from" in e:
+            did[by]["tiles"][""] += dist(e["from"], e["to"])
+        elif k == "ways":
+            for who, way in e["ways"].items():
+                did[who]["tiles"][""] += sum(dist(a[1:], b[1:]) for a, b in pairwise(way))
+    out = {}
+    for who, kinds in did.items():
+        row = {k: round(n[""] / 100, 2) if k == "built" else n[""] if k == "tiles" else {t: round(v / 100, 2) for t, v in n.items() if v} for k, n in kinds.items()}
+        out[who] = {k: v for k, v in row.items() if v}
+    return out
+
+
+def _under_orders(rows: list[tuple[int, dict]], people: list[dict], machines: list[dict], follow: Followers) -> dict:
+    """Adds to everybody and to each machine whose orders it follows, what they are, what it could not do, and what it did that day.
+
+    Only for worlds in which bodies work by the hour. With hundreds of machines the texts are shortened; ``/api/archive/machine`` has them whole.
+    Returns what the frame counts of it.
+    """
+    did, trouble = _did(rows), {f"program {n}": said for _, e in rows if e["kind"] == "ways" for n, said in e["stuck"]}
+    steps = {m["name"]: text for m in (*people, *machines) if (text := follow.orders.get(m["name"], (0, ""))[1])}
+    for m in machines:
+        m |= {"boss": follow.boss.get(m["name"]), "trouble": trouble.get(m["name"], ""), "orders": steps.get(m["name"], "")}
+    for p in people:
+        p["orders"] = steps.get(p["name"], "")
+    for key in ("about", "orders", "trouble"):
+        bodies = [m for m in (*machines, *(people if key == "orders" else ())) if m[key]]
+        most = room([len(m[key]) for m in bodies], ABOUT_MACHINES)
+        for m in bodies:
+            m[key], cut = shorten(m[key], most)
+            if cut:
+                m["cut"] = True
+                if key == "orders" and ";" in m[key]:  # whole steps only
+                    m[key] = m[key].rpartition(";")[0]
+    for m in (*people, *machines):
+        m["did"] = did.get(m["name"], {})
+        for key in ("boss", "orders", "trouble", "did"):
+            if key in m and not m[key]:
+                del m[key]
+    return {
+        "machines_with_orders": sum("orders" in m for m in machines),
+        "machines_in_trouble": sum("trouble" in m for m in machines),
+        "machine_tiles": sum(row.get("tiles", 0) for who, row in did.items() if machine(who) is not None),
+        "deliveries": sum(e.get("times", 1) for _, e in rows if e["kind"] == "give" and carried(e)),
+    }
+
+
 def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str, str], most: int) -> dict:
     """All that was said, written and given on a day and what became of whom, in order, and nothing left out.
+
+    What machines hand over, put down and build by order is not among it. It stands with each machine, under ``did``.
 
     ``where``: where every being and machine is drawn. ``most``: characters of a text; a longer one is shortened and carries ``cut``.
     """
@@ -196,12 +293,20 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
 
     for i, e in rows:
         k, by = e["kind"], e.get("by") or e.get("name") or ""
+        if k in FELL:
+            k, by = "broken", f"program {e['number']}"
+        if carried(e):
+            continue
         piece = {"i": i, "day": day, "kind": k, "by": by, "model": minds.get(by, "machine" if machine(by) else SCRIPT)}
+        if "hour" in e:
+            piece["hour"] = e["hour"]
+        if e.get("by_orders"):
+            piece |= {"by_orders": True, "times": e.get("times", 1)}
         if k == "give" and e["to"] == GROUND:
             units, said = round(float(e.get("units", 0)) / 100.0, 2), words(e)
             comms.append({**piece, "kind": "put down", "to": GROUND, "what": e["what"], "units": units, **said, "text": f"put {units:g} {e['what']} on the ground{': ' if said['text'] else ''}{said['text']}"})
         elif k == "give":
-            arc(i, "give", by, e["to"], what=e["what"], units=round(float(e.get("units", 0)) / 100.0, 2), **words(e))
+            arc(i, "give", by, e["to"], what=e["what"], units=round(float(e.get("units", 0)) / 100.0, 2), **words(e), **{k: e[k] for k in ("by_orders", "times") if k in e})
             gifts += by in minds and e["to"] in minds
         elif k == "say":
             to = e.get("to")
@@ -214,6 +319,11 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
             comms.append({**piece, "to": f"machine {e['number']}", "number": e["number"], "text": f"put {float(e.get('units', 0)) / 100:.1f} {e.get('what')} into machine {e['number']}"})
         elif k == "born":
             comms.append({**piece, "to": e["name"], "text": f"{e['name']} came into the world from {by}"})
+        elif k == "orders":
+            said = words(e)
+            comms.append({**piece, "to": _machines(e["to"]), **said, "text": said["text"] or "no orders any more"})
+        elif k == "broken":
+            comms.append({**piece, "to": "", "night": True, "number": e["number"], "text": f"machine {e['number']} fell to pieces"})
         elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day
             comms.append({**piece, "to": "", "night": True, "text": {"died": f"{by} is gone for good", "asleep": f"{by} did not wake for want of energy", "woke": f"{by} woke up again"}[k]})
         elif k in console_archive.BOOK:
@@ -224,7 +334,7 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
 
 
 def _texts(rows: list[tuple[int, dict]]) -> list[int]:
-    return [len(str(e.get("text") or "")) for _, e in rows if e["kind"] in console_archive.TALK]
+    return [len(str(e.get("text") or "")) for _, e in rows if e["kind"] in (*console_archive.TALK, "orders")]
 
 
 def _measures(people: list[dict], start: int) -> dict:
@@ -286,9 +396,14 @@ def _live_world_snapshot(
     builders: dict[int, set[str]] = defaultdict(set)
     deep: Counter[int] = Counter()
     hand_e = 0.0
-    for e in w.log:
-        if e["kind"] == "build":
-            builders[e["number"]].add(e["by"])
+    follow = Followers()
+    maker = {z.n: z.by for z in w.programs.values()}
+    for i, e in enumerate(w.log):
+        follow.read(i, e)
+        if e["kind"] == "program":
+            maker[e["number"]] = follow.owner(e["by"]) or e["by"]
+        elif e["kind"] == "build":
+            builders[e["number"]].add(follow.owner(e["by"]) or e["by"])
         elif e["kind"] == "gather" and e["what"] == E:
             n = machine(e["by"])
             if n is None:
@@ -299,7 +414,8 @@ def _live_world_snapshot(
     machines = [{
         "id": z.n,
         "name": z.name,
-        "maker": z.by,
+        "maker": maker[z.n],
+        **({"made_by": z.by} if maker[z.n] != z.by else {}),
         "x": z.at[0],
         "y": z.at[1],
         "about": z.about,
@@ -326,6 +442,7 @@ def _live_world_snapshot(
         found = alerts + found if day >= w.day - 1 else []
     recent = {day: archive.rows(day) for day in (w.day - 1, w.day) if day >= 1}
     where = {**{p["name"]: (p["x"], p["y"]) for p in people}, **{z.name: z.at for z in w.programs.values()}}
+    counted = _under_orders(archive.rows(max(1, w.day - 1)), people, machines, follow) if isinstance(w, Crews) else {}
     most = room([n for rows in recent.values() for n in _texts(rows)], DAY_WORDS)
     got = [_pieces(day, rows, where, archive.minds, most) for day, rows in recent.items()]
     comms, arcs = [c for g in got for c in g["comms"]], [a for g in got for a in g["arcs"]]
@@ -356,6 +473,7 @@ def _live_world_snapshot(
             "machines_count": len(machines),
             "writings_lines": sum(len(ls) for ls in written.values()),
             "recent_transfers": sum(g["gifts"] for g in got),
+            **counted,
         },
         **_alerts(found),
     }
@@ -488,6 +606,38 @@ def _auto_actor_day(w, tiers: dict[str, str], possessed: set[str], rng: random.R
     w.end_day()
 
 
+def _crews_day(w, players: dict[str, Player], possessed: set[str], rng: random.Random) -> None:
+    """One day of the demo of a world in which bodies work by the hour. ``crews_check.Player`` moves everybody, each at an hour of the morning."""
+    told = len(w.log)
+    for hour, name in sorted((round(rng.uniform(0, 6), 2), p.name) for p in w.awake() if p.name not in possessed):
+        w.pass_time(hour)
+        w.hour = hour
+        p = w.people[name]
+        if p.gone or not p.awake:
+            continue
+        players.setdefault(name, Player(w, name, "hand")).day()  # one who came into the world since works by hand
+        mine = [e for e in w.log[told:] if e["kind"] == "orders" and e["by"] == name and e["to"] != ["self"]]
+        if mine and rng.random() < 0.3:
+            w.act(name, {"do": "say", "to": "all", "what": "", "units": 0, "text": f"{mine[-1]['to'][0].capitalize()} now has these orders: {mine[-1]['text']}."})
+        told = len(w.log)
+    w.end_day()
+
+
+def _crews_players(w) -> dict[str, Player]:
+    """Those who can reach matter and energy have machines that walk, and the others work by hand."""
+    out = {}
+    for name in w.people:
+        p = Player(w, name, "crew")
+        able = p.best(E) and any(w.sites[a]["what"] not in (E, "salt") for a in p.knows)
+        out[name] = p if able else Player(w, name, "hand")
+    return out
+
+
+def _design(about: str, shares: dict[str, int]) -> tuple:
+    """What an engineer judges a machine by (``anything.py``): its words, and how much of it is of which matter, in steps of 5 per cent."""
+    return about.lower(), tuple(sorted((t, k) for t, k in shares.items() if k))
+
+
 def build_recorded_payload(path: Path) -> dict:
     """A history as one frame for each day: what happened on it, and how everything stood when it was over.
 
@@ -503,7 +653,11 @@ def build_recorded_payload(path: Path) -> dict:
 
     about: dict[int, str] = {}
     maker: dict[int, str] = {}
+    made_by: dict[int, str] = {}  # the machine that built a machine, where it is known whose orders that one followed
+    follow = Followers()
     does: dict[int, dict] = {}
+    design: dict[int, Counter[str]] = defaultdict(Counter)  # what matter was put into each machine
+    judged: dict[tuple, dict] = {}  # the engineer judges each design once, and only then is it written down what it does
     body: Counter[int] = Counter()
     builders: dict[int, set[str]] = defaultdict(set)
     deep: Counter[int] = Counter()
@@ -525,18 +679,26 @@ def build_recorded_payload(path: Path) -> dict:
         if closed:
             state = log[archive.mornings[day + 1]]
         placed: dict[str, list[int]] = {}
-        for _, e in rows:
+        for i, e in rows:
             k = e["kind"]
+            follow.read(i, e)
             if k == "program":
-                n = int(e["number"])
-                about[n], maker[n], placed[f"program {n}"] = e.get("about", ""), e.get("by", ""), e["at"]
+                n, by = int(e["number"]), e.get("by", "")
+                about[n], maker[n], placed[f"program {n}"] = e.get("about", ""), follow.owner(by) or by, e["at"]
+                if maker[n] != by:
+                    made_by[n] = by
                 if day == 1 and about[n] in FIRST_BODIES:
                     does[n], body[n] = FIRST_BODIES[about[n]]
             elif k == "rated":  # what the engineer said of it, and the words it goes by now
                 does[int(e["number"])], about[int(e["number"])] = e["does"], e["text"]
+                judged[_design(e["text"], e["shares"])] = e["does"]
             elif k == "build":
-                builders[int(e["number"])].add(e["by"])
-                body[int(e["number"])] += e.get("units", 0)
+                n = int(e["number"])
+                builders[n].add(follow.owner(e["by"]) or e["by"])
+                body[n] += e.get("units", 0)
+                design[n][e.get("what")] += e.get("units", 0)
+                same = _design(about.get(n, ""), {t: 5 * round(20 * v / body[n]) for t, v in design[n].items() if body[n]})
+                does[n] = judged.get(same, does.get(n, {}))
             elif k == "gather" and e.get("what") == E:
                 n = machine(str(e["by"]))
                 if n is None:
@@ -572,6 +734,7 @@ def build_recorded_payload(path: Path) -> dict:
                 "id": n,
                 "name": f"program {n}",
                 "maker": maker.get(n, ""),
+                **({"made_by": made_by[n]} if n in made_by else {}),
                 "x": at[0],
                 "y": at[1],
                 "about": about.get(n, ""),
@@ -586,6 +749,7 @@ def build_recorded_payload(path: Path) -> dict:
                 "initial": about.get(n, "") in FIRST_ABOUTS,
             })
 
+        counted = _under_orders(rows, people, machines, follow) if archive.by_the_hour else {}
         where = dict(placed)
         for stand in (morning, state):  # who is gone by the end of the day is drawn where the day found them
             where |= {k: v[0] for k, v in (stand.get("people") or {}).items()} | {f"program {n}": v[0] for n, v in (stand.get("programs") or {}).items()}
@@ -611,6 +775,7 @@ def build_recorded_payload(path: Path) -> dict:
                 "machines_count": len(machines),
                 "writings_lines": lines,
                 "recent_transfers": got["gifts"],
+                **counted,
             },
             **_alerts(radar.day(day, rows, asleep, stores)),
             **({} if closed else {"under_way": True}),
@@ -623,6 +788,8 @@ def build_recorded_payload(path: Path) -> dict:
         "seed": game.get("seed"),
         "path": str(path),
         "days": [first, last],
+        "about": _about(str(game.get("name") or path.stem)) or (CREWS if archive.by_the_hour else None),
+        "by_the_hour": archive.by_the_hour,
         "terrain": terrain,
         "scorecard": institutions_v2.score(game, audit_limit=30) if len(log) <= SCORED_AT_ONCE else None,
         "frames": frames,
@@ -670,6 +837,7 @@ class ConsoleEngine:
         self.seed = DEMO_SEED
         self.start: dict[str, list[int]] = {}
         self.tiers: dict[str, str] = {}
+        self.players: dict[str, Player] = {}  # of a world of the kind "crews"
         self.possessed: set[str] = set()
         self.interventions: list[dict] = []
         self.rng = random.Random(DEMO_SEED)
@@ -700,7 +868,7 @@ class ConsoleEngine:
 
     def _snapshot_unlocked(self) -> dict:
         snap = _live_world_snapshot(self._demo(), self.possessed, self.interventions, pause_for_human=self.pause_for_human, awaiting_human=self.awaiting_human)
-        return {**snap, "world_kind": self.world_kind, "playing": self.playing, "speed": self.speed, "error": self.trouble}
+        return {**snap, "world_kind": self.world_kind, "world_label": WORLD_LABELS[self.world_kind], "playing": self.playing, "speed": self.speed, "error": self.trouble}
 
     def _tell_all(self) -> dict:
         """The demo as it stands now, which every open page hears of too."""
@@ -761,7 +929,7 @@ class ConsoleEngine:
         people = max(50, min(200, ((int(people) + 49) // 50) * 50))
         map_size = None if size is None else max(16, min(400, int(size)))
         w = WORLD_CLASSES[world_kind](int(seed), people=people, size=map_size)
-        w.engineer = _offline_engineer
+        w.engineer = _offline_engineer_of_crews if isinstance(w, Crews) else _offline_engineer
         deal = handover.seats(int(seed), False, people)
         with self.lock:
             self.playing = self.awaiting_human = False
@@ -769,6 +937,7 @@ class ConsoleEngine:
             self.world_kind, self.seed, self.world = world_kind, int(seed), w
             self.start = {p.name: list(p.at) for p in w.people.values()}  # where the first day begins, which the log does not say
             self.tiers = {name: deal[i % len(deal)] for i, name in enumerate(w.people)}
+            self.players = _crews_players(w) if isinstance(w, Crews) else {}
             self.possessed = set()
             self.interventions = []
             self.rng = random.Random(f"console:{self.seed}")
@@ -784,7 +953,11 @@ class ConsoleEngine:
     def step_day(self) -> dict:
         with self.lock:
             self.awaiting_human = False
-            _auto_actor_day(self._demo(), self.tiers, self.possessed, self.rng)
+            w = self._demo()
+            if self.players:
+                _crews_day(w, self.players, self.possessed, self.rng)
+            else:
+                _auto_actor_day(w, self.tiers, self.possessed, self.rng)
             self.trouble = None
             return self._tell_all()
 
@@ -1041,6 +1214,7 @@ KINDS = {  # the names that the runners give: anything_run.py, industry_run.py, 
     "live-apart": "Every deep place has a store of energy of its own, and the day has hours",
     "free-live-shared": "Words cost nothing and reach everywhere. Regions share stores of energy, and the day has hours",
     "bare-free-live-shared": "Words cost nothing and reach everywhere, and hands get less energy out of the ground",
+    "crews-bare-free-live-shared": CREWS,
 }
 WAYS = {
     "as-it-was": "with nothing changed",
@@ -1073,7 +1247,7 @@ def _summary(path: Path) -> dict:
     except ValueError:  # the log does not stand last
         head = json.loads(raw)
     gap = b" " if b'"kind": "' in raw else b""
-    n = {k: raw.count(b'"kind":' + gap + b'"' + k.encode() + b'"') for k in ("day", "look", "gather", "say", "book", "wrote", "born")}
+    n = {k: raw.count(b'"kind":' + gap + b'"' + k.encode() + b'"') for k in ("day", "look", "gather", "say", "book", "wrote", "born", "orders", "ways")}
     name = str(head.get("name") or path.stem)
     return {
         "name": name,
@@ -1082,7 +1256,7 @@ def _summary(path: Path) -> dict:
         "models": n["look"] > 0 and not head.get("demo"),
         "books": n["book"] > 0,
         "pages": n["wrote"] > 0,
-        "about": _about(name),
+        "about": _about(name) or (CREWS if n["orders"] or n["ways"] else None),
         "seed": head.get("seed"),
         "same": (name, head.get("seed"), *n.values()),
     }
@@ -1261,7 +1435,7 @@ def make_handler(engine: ConsoleEngine):
                 self._send_json({"ok": True})
             elif p == "/api/recordings":
                 rows = list_recordings()
-                self._send_json({"recordings": rows, "default": default_recording(rows)})
+                self._send_json({"recordings": rows, "default": default_recording(rows), "worlds": WORLD_LABELS})
             elif p == "/api/recording":
                 self._send(worlds.get(engine.path_of(asked.get("id", ""))), "application/json; charset=utf-8", packed=True)
             elif p == "/api/scorecard":
