@@ -1,0 +1,344 @@
+"""Bodies work by the hour, and machines walk and follow orders. No model is asked."""
+
+import json
+import pickle
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from scripts.swarm.native import live, sandbox_run
+from scripts.swarm.native.crews import JOBS, SHIFT, Crews, CrewsGround
+from scripts.swarm.native.orders import read, told
+from scripts.swarm.native.sandbox import E, No, dist
+
+
+def act(do, to="", what="", units=0, text=""):
+    return {"do": do, "to": to, "what": what, "units": units, "text": text}
+
+
+def world(kind=CrewsGround, seed=5, people=30):
+    """A world, two beings in it, and everybody else far away and with nothing to do."""
+    w = kind(seed, people=people)
+    w.engineer = lambda text, shares: ({k: 0.5 for k in JOBS if k in text.split()}, "")
+    a, b, *rest = w.awake()
+    a.at, b.at = (2, 2), (4, 2)
+    for p in (a, b):  # what they begin with is out of the way
+        for t in w.matter:
+            w.used[t] += p.has.pop(t, 0)
+    for q in rest:
+        q.at = (w.size - 1, w.size - 1)
+    w.sites = {k: v for k, v in w.sites.items() if dist(k, (2, 2)) > 10}
+    w.of = {k: i for k, i in w.of.items() if k in w.sites}
+    return w, a, b
+
+
+def place(w, at, what, left=5000, deep=0):
+    w.sites[at] = {"what": what, "left": left, "flow": 0, "most": max(left, 1), "deep": deep}
+    if what == E:
+        w.of[at] = 0
+
+
+def machine(w, p, text, matter=800, energy=500):
+    w.bring(p, "iron", matter)
+    w.bring(p, E, 5000)
+    said = w.act(p.name, act("build", "new", f"{matter / 100} iron", text=text))
+    z = w.programs[len(w.programs)]
+    assert said.startswith("You put in"), said
+    while z.mass() < matter:
+        p.until = 0
+        w.act(p.name, act("build", z.name, f"{(matter - z.mass()) / 100} iron"))
+    p.until = 0
+    w.bring(z, E, energy)
+    return z
+
+
+def hours(w, n):
+    w.pass_time(w.clock + n - 1)
+
+
+# ---------------------------------------------------------------- orders
+def test_orders_are_read_as_they_would_be_said():
+    w, a, b = world()
+    z = machine(w, a, "a cart to go")
+    said = {
+        f"go to 5 7; work until 12 copper; go to program {z.n}; give all copper to program {z.n}": ["go to 5 7", "work until copper >= 12", f"go to {z.name}", f"give all copper to {z.name}"],
+        f"1. Go to (5, 7)\n2. dig copper for 6 hours\n3. go back to {b.name}\n4. give everything to {b.name.lower()}, then repeat": ["go to 5 7", "work 6 hours", f"go to {b.name}", f"give all to {b.name}"],
+        f"if energy < 2: take 3 energy from program {z.n}; wait until given 3 copper, then give 1 energy to giver": [f"if energy < 2: take 3 energy from {z.name}", "wait until given 3 copper", "give 1 energy to giver"],
+        f"build 6 iron, 4 stone into new like program {z.n}; stop": [f"build 6 iron, 4 stone into new like {z.name}", "stop"],
+        "go to 3 3, take 2 salt from ground, and wait 3 hours": ["go to 3 3", "take 2 salt from ground", "wait 3 hours"],
+    }
+    for text, steps in said.items():
+        assert [told(s) for s in read(w, a, text)] == steps
+        assert read(w, a, "; ".join(steps)) == read(w, a, text)  # told again it means the same
+
+
+@pytest.mark.parametrize("text", ["fly away", "go to Nobody", "give 5 gold to ground", "go to 99 99", "work until full", "", "; ".join(["wait"] * 21)])
+def test_what_is_not_understood_is_refused_and_changes_nothing(text):
+    w, a, _ = world()
+    z = machine(w, a, "a cart to go")
+    w.act(a.name, act("orders", z.name, text="wait"))
+    before = z.orders
+    said = w.do_orders(a, act("orders", z.name, text=text)) if not text else w.act(a.name, act("orders", z.name, text=text))
+    if text:
+        assert said.startswith("Not done") and z.orders == before
+    else:
+        assert z.orders is None
+
+
+def test_a_machine_fetches_matter_by_itself_all_day():
+    w, a, _ = world()
+    place(w, (6, 2), "copper")
+    z = machine(w, a, "a digger to dig and go")
+    w.act(a.name, act("orders", "all", text=f"go to 6 2; work 4; go to {a.name}; give all copper to {a.name}"))
+    w.end_day()
+    way = next(e for e in w.log if e["kind"] == "ways")["ways"][z.name]
+    assert [6, 2] in [x[1:] for x in way] and len(way) > 8
+    got = next(e for e in w.log if e["kind"] == "gather" and e["by"] == z.name and e["what"] == "copper")
+    gave = next(e for e in w.log if e["kind"] == "give" and e["by"] == z.name)
+    assert got["times"] >= 8 and gave["to"] == a.name and gave["times"] >= 2
+    assert a.has["copper"] == gave["units"] == a.brought[z.name, "copper"] > 0
+
+
+def test_ten_small_ones_do_as_much_as_one_that_is_ten_times_as_big():
+    def dug(n, matter):
+        w, a, _ = world()
+        place(w, (2, 2), "copper", left=10**6)
+        some = [machine(w, a, "a digger to dig", matter) for _ in range(n)]
+        w.end_day()
+        return sum(z.has["copper"] for z in some)
+
+    small, big = dug(5, 480), dug(1, 2400)
+    assert abs(small - big) <= 10 and big > 300
+
+
+def test_it_does_not_matter_how_many_beings_there_are():
+    def day(people):
+        w, a, _ = world(people=people)
+        for q in w.awake()[2:]:
+            q.at = (3, 3)  # all of them stand around
+        place(w, (2, 2), "copper", left=10**6)
+        z = machine(w, a, "a digger to dig")
+        w.end_day()
+        return z.has["copper"], z.mass()
+
+    assert day(5) == day(60)
+
+
+def test_what_is_heavier_goes_slower_and_takes_more():
+    def way(load):
+        w, a, _ = world()
+        z = machine(w, a, "a cart to go", energy=5000)
+        w.bring(z, "stone", load)
+        w.act(a.name, act("orders", z.name, text="go to 2 17; stop"))
+        hours(w, 6)
+        return z.at[1] - 2, 5000 - z.has[E]
+
+    (far, took), (near, more) = way(0), way(800)
+    assert far == 9 and near == 4 and more / near > 1.5 * took / far
+
+
+def test_without_energy_it_stands_still_and_says_so():
+    w, a, _ = world()
+    z = machine(w, a, "a cart to go", energy=3)
+    w.act(a.name, act("orders", z.name, text="go to 2 12; go to 2 2"))
+    hours(w, 20)
+    stood = z.at
+    assert "no energy" in z.trouble and z.step == 0 and stood != (2, 12)
+    w.bring(z, E, 100)
+    hours(w, 2)
+    assert z.at != stood and not z.trouble
+
+
+def test_it_takes_from_who_ordered_it_and_from_nobody_else():
+    w, a, b = world()
+    z = machine(w, a, "a cart to go", energy=10)
+    had = b.has[E]
+    w.act(a.name, act("orders", z.name, text=f"take 2 energy from {b.name}; wait"))
+    hours(w, 3)
+    assert b.has[E] == had and "did not give this order" in z.trouble
+    w.act(a.name, act("orders", z.name, text=f"if energy < 2: take 2 energy from {a.name}; wait"))
+    had = a.has[E]
+    hours(w, 3)
+    assert a.has[E] == had - 200 and z.has[E] == 210
+
+
+def test_from_afar_it_listens_to_who_built_or_locked_it_or_knows_the_word():
+    w, a, b = world()
+    z = machine(w, a, "a cart to go")
+    a.at = (0, 14)
+    order = act("orders", z.name, text="wait")
+    assert w.act(a.name, order).startswith("program")
+    assert w.act(b.name, order).startswith("program")  # near by, and it is not locked
+    assert w.act(a.name, act("lock", z.name, text="heron")).endswith("opens only to that word.")
+    assert w.act(b.name, order).startswith("Not done")
+    assert w.act(b.name, act("open", z.name, text="crane")).startswith("Not done")
+    assert "until its word is changed" in w.act(b.name, act("open", z.name, text="heron"))
+    b.at = (14, 0)
+    w.end_day()
+    assert w.act(b.name, order).startswith("program")  # and the next day too
+    w.act(a.name, act("lock", "all", text="amber"))
+    assert w.act(b.name, order).startswith("Not done")
+
+
+def test_a_locked_store_is_open_to_the_machines_of_the_same_being_only():
+    w, a, b = world()
+    full, cart, thief = machine(w, a, "a box"), machine(w, a, "a cart to go"), machine(w, b, "a cart to go")
+    w.bring(full, "salt", 400)
+    w.act(a.name, act("lock", full.name, text="heron"))
+    w.act(b.name, act("orders", thief.name, text=f"take 1 salt from {full.name}; stop"))
+    w.act(a.name, act("orders", cart.name, text=f"take 1 salt from {full.name}; stop"))
+    hours(w, 2)
+    assert cart.has["salt"] == 100 and thief.has["salt"] == 0 and "locked" in thief.trouble
+
+
+def test_something_for_something_else():
+    """A machine can hand out one thing for another. Nobody is told of it."""
+    w, a, b = world()
+    shop = machine(w, a, "a box")
+    w.bring(b, "copper", 1000)
+    w.act(a.name, act("orders", shop.name, text="wait until given 3 copper; give 1 energy to giver"))
+    hours(w, 2)
+    had = b.has[E]
+    w.act(b.name, act("give", shop.name, "copper", 2))
+    hours(w, 2)
+    assert b.has[E] == had
+    w.act(b.name, act("give", shop.name, "copper", 4))
+    hours(w, 3)
+    assert b.has[E] == had + 200
+    for text in (Crews(5, people=10).rules(), Crews(5, people=10).how(sandbox_run.HOW)):
+        for word in ("trade", "price", "wage", "shop", "firm", "debt", "loan", "market", "profit", "hire", "contract", "money", "sell", "buy", "fleet", "crew"):
+            assert not re.search(rf"\b{word}s?\b", text.lower()), word
+
+
+def test_a_machine_builds_another_like_itself():
+    w, a, _ = world()
+    z = machine(w, a, "a fitter to build and go", energy=2000)
+    w.bring(z, "iron", 800)
+    w.act(a.name, act("lock", z.name, text="heron"))
+    w.act(a.name, act("orders", z.name, text=f"build 8 iron into new like {z.name}; stop"))
+    for _ in range(4):
+        w.end_day()
+    child = w.programs[len(w.programs)]
+    assert child.by == z.name and child.about == z.about and child.does == z.does and child.mass() > 750
+    assert child.lock == "heron" and child in w.mine(a) and [told(s) for s in child.orders] == [told(s) for s in z.orders]
+
+
+def test_a_body_goes_on_with_its_orders_but_its_own_acts_come_first():
+    w, a, _ = world()
+    place(w, (2, 2), "copper", left=10**6)
+    w.hour = 1
+    w.pass_time(1)
+    w.act(a.name, act("orders", "self", text="work"))
+    said = w.act(a.name, act("gather", units=5))
+    assert "in 5 hours" in said
+    dug = a.has["copper"]
+    w.pass_time(5)
+    assert a.has["copper"] == dug  # its hands were busy until hour 6
+    w.pass_time(8)
+    assert a.has["copper"] > dug
+    w.end_day()
+    one = next(e for e in w.log if e["kind"] == "gather" and e["by"] == a.name and not e.get("by_orders"))
+    assert (one["hour"], one["till"]) == (1, 6)
+
+
+def test_hands_bring_in_a_day_about_what_three_pieces_of_work_brought():
+    w, a, _ = world()
+    place(w, (2, 2), "copper", left=10**6)
+    a.habit = {"copper": 25}
+    w.act(a.name, act("orders", "self", text="work"))
+    w.end_day()
+    assert SHIFT * 3 == 24 and 850 <= a.has["copper"] <= 900
+
+
+def test_small_ones_that_wear_out_fall_to_pieces_and_nothing_gets_lost():
+    w, a, _ = world()
+    place(w, (2, 2), "copper", left=10**6)
+    z = machine(w, a, "a digger to dig", matter=60)
+    for _ in range(20):
+        w.end_day()  # it checks every time that nothing came from nothing
+    assert z.gone and z.at in w.ground
+
+
+def test_orders_given_ahead_of_the_bodies_wait_for_their_hour():
+    w, a, _ = world()
+    z = machine(w, a, "a cart to go")
+    w.act(a.name, act("orders", z.name, text="wait"))
+    w.pass_time(2)
+    w.hour = 5.5  # somebody else is still at hour 2
+    w.act(a.name, act("orders", z.name, text="go to 2 17"))
+    w.pass_time(4)
+    assert z.at == (2, 2)
+    w.pass_time(7)
+    assert z.at != (2, 2)
+
+
+# ---------------------------------------------------------------- with minds
+class Minds:
+    """Everybody builds one machine, gives it orders and rests."""
+
+    def __init__(self):
+        self.usual, self.ask, self.pages = {"m": 1000}, {"m": self.reply}, []
+
+    def of(self, w, n):
+        return "m"
+
+    def reply(self, x):
+        n, page = x["seed"].split(":")[3], x["messages"][-1]["content"]
+        self.pages.append((n, page))
+        if len(x["messages"]) > 2:
+            acts = []
+        elif "WHAT LISTENS TO YOU" in page:
+            acts = [act("orders", "self", text="work")]
+        else:
+            acts = [act("build", "new", "2 iron, 2 stone", text="a walker to dig and go"), act("give", "program 7", E, 0.5), act("orders", "all", text=f"work 2; go to {n}; give all to {n}")]
+        return {"content": json.dumps({"think": "", "private": "I am here.", "public": "", "acts": acts, "then": "go on" if acts else "done"}), "tokens": 100, "cost": 0}
+
+
+def test_days_with_minds_and_a_world_that_can_be_put_away():
+    w = Crews(905, people=20)
+    w.engineer = lambda text, shares: ({"dig": 0.5, "go": 0.5}, "")
+    for p in w.awake():
+        w.bring(p, "iron", 300)
+        w.bring(p, "stone", 300)
+    minds = Minds()
+    with ThreadPoolExecutor(8) as pool:
+        w.one_day(w, minds, pool, whole=True)
+        w.engineer = None
+        w = pickle.loads(pickle.dumps(w))
+        w.engineer = lambda text, shares: ({"dig": 0.5, "go": 0.5}, "")
+        w.one_day(w, minds, pool, whole=True)
+    assert w.day == 3 and sum(z.by in w.people for z in w.programs.values() if not z.gone) >= 18
+    morning = [p for _, p in minds.pages if "WHAT LISTENS TO YOU" in p and p.startswith("DAY 2")]
+    assert len(morning) >= 18 and sum("orders: 1. work 2 hours" in p for p in morning) >= 16  # the others owned a machine before
+    later = [p for _, p in minds.pages if "What listens to you:" in p]
+    assert later and all("hours of the day left" in p for p in later)
+    assert minds.matter == w.matter and minds.jobs is JOBS
+    looks = [e for e in w.log if e["kind"] == "look"]
+    assert all(0 <= e["hour"] < live.DAY for e in looks)
+
+
+def test_what_is_told_names_every_ability_and_every_act():
+    w = Crews(905, people=20)
+    rules, how = w.rules(), w.how(sandbox_run.HOW)
+    assert all(f"  {k}: {v}" in rules for k, v in JOBS.items()) and "remember" not in JOBS
+    for do in [*sandbox_run.DOES, *w.more_acts]:
+        assert re.search(rf"(?:^- |\. |, |use ){do}\b", how, re.MULTILINE), do
+    assert "pieces of work" not in rules + how + w.view(w.awake()[0].name)
+    assert len(rules) < 14000
+
+
+def test_nobody_reads_a_locked_store():
+    w = Crews(905, people=20)
+    w.engineer = lambda text, shares: ({"go": 0.5}, "")
+    a, b, *_ = w.awake()
+    b.at = a.at
+    w.bring(a, "iron", 400)
+    w.act(a.name, act("build", "new", "4 iron", text="a cart"))
+    z = w.programs[len(w.programs)]
+    w.bring(z, "salt", 777)
+    assert "7.77 salt" in w.view(b.name)
+    w.act(a.name, act("lock", z.name, text="heron"))
+    assert "7.77 salt" not in w.view(b.name) and "7.77 salt" in w.view(a.name) and "locked" in w.view(b.name)
+    with pytest.raises(No):
+        w.holds(b, (z.name, "salt", ">", 1))

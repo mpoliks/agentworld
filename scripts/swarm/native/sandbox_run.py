@@ -79,7 +79,7 @@ class Minds:
     """Which model each being thinks with, and the calls. panel: {model: (effort, how many, tokens of a usual look)}"""
 
     def __init__(self, panel, judge, folder, cap, seed=0):
-        self.matter = MATTER
+        self.matter, self.jobs = MATTER, engineer.JOBS
         self.usual = {m: v[2] for m, v in panel.items()}
         self.panel = [m for m, v in panel.items() for _ in range(v[1])]
         random.Random(seed).shuffle(self.panel)  # who gets which mind is a matter of chance
@@ -104,7 +104,7 @@ class Minds:
         """Three answers, and the middle one for each job. When one never comes, nobody can tell yet, and it is asked again in the night."""
         try:
             with ThreadPoolExecutor(3) as pool:
-                return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}"), range(3))))
+                return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}", self.jobs), range(3))), self.jobs)
         except RuntimeError as e:
             if "no reply after" not in str(e):
                 raise

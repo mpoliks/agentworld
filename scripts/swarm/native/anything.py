@@ -91,7 +91,9 @@ class Machine(Works):
 
 class Anything(Industry):
     works, head, most_looks, plain = Machine, 2, 5, 4
+    jobs = eng.JOBS  # what a machine can be good at
     catches = CATCH  # what a piece of work brings at most from wind and from sun
+    fit, weary = FIT, WEARY  # matter that a piece of building puts in, in practised hands, and the energy it takes
     engineer = None  # (text, shares) -> ({job: 0 to 1}, why). Without one, as in scripts and tests, a machine does well what its first word names.
 
     def __init__(self, seed, people=50, raw=0.6, flow=4, first=True, **more):
@@ -220,13 +222,13 @@ class Anything(Industry):
             raise No("you hold nothing of that to build with")
         if give and p.works <= 0:
             raise No("putting matter into a machine takes a piece of work, and you have none left today")
-        fits = max(1, round(FIT * part * (1 + self.help(p, "build")[0] / 50)))
+        fits = max(1, round(self.fit * part * (1 + self.help(p, "build")[0] / 50)))
         room, whole = fits * p.works, sum(sum(self.raw_of(t, n).values()) for t, n in give.items())
         if whole > room:
             give = +Counter({t: n * room // whole for t, n in give.items()})
         if give:
             takes = max(1, math.ceil(min(whole, room) / fits))
-            self.spend(p, WEARY * takes, "building")
+            self.spend(p, self.weary * takes, "building")
             p.works -= takes
             if p.kind == "being":
                 p.habit = getattr(p, "habit", None) or Counter()

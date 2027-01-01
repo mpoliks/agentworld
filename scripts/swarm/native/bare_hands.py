@@ -19,7 +19,7 @@ TRADE = "My trade is gathering energy: my hands are practised in it."
 class Bare:
     """What is different in the ground and in the machines; to be put before a world whose ground hangs together."""
 
-    by_hand = BY_HAND
+    by_hand, helping = BY_HAND, WORKS  # the second: with how much work a machine helps in a day for each 24 of its matter
 
     def __init__(self, *a, **k):
         self.helped = Counter()  # with how many pieces of work each machine has helped today
@@ -37,7 +37,7 @@ class Bare:
         best, d = Sandbox.help(self, p, kind)
         if kind in HELPS:
             for z in self.programs.values():
-                if z.gone or z.carrier or z is p or not z.does.get(kind) or dist(z.at, p.at) > REACH or self.helped[z.name, self.day] >= WORKS * z.strength():
+                if z.gone or z.carrier or z is p or not z.does.get(kind) or dist(z.at, p.at) > REACH or self.helped[z.name, self.day] >= self.helping * z.strength():
                     continue
                 amount = min(100, round(100 * z.power(kind)))
                 if amount > best:
@@ -56,7 +56,7 @@ class Bare:
         return True
 
     def wear(self, p, d):
-        if not self.helps(d, 1 if p.kind == "being" else WORKS):
+        if not self.helps(d, 1 if p.kind == "being" else self.helping):
             super().wear(p, d)
 
     def cost(self, p, kind, n):
@@ -65,7 +65,7 @@ class Bare:
         if d not in self.machines():
             return super().cost(p, kind, n)
         if kind == "live":
-            self.helps(d, WORKS)
+            self.helps(d, self.helping)
         return max(1, round(n * 100 / (100 + amount)))
 
     def with_help(self, p, kind, act, x):

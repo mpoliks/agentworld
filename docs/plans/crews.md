@@ -1,6 +1,7 @@
 # A world that moves: machines that walk and work by the hour
 
-Status: plan, written on 1 January 2027, before any code. Nothing has been run. No model plays it before the free check below has passed.
+Status: the plan was written on 1 January 2027, before any code. The numbers and the rules below were fixed on practice maps, before the sixteen maps of the check were played. No model plays it before the
+free check has passed.
 
 ## Why
 
@@ -44,24 +45,43 @@ energy out of the ground. All older worlds stay as they are and replay as before
 - No amount anywhere depends on how many beings take part. One being with ten machines gets what ten beings with one machine each get.
 - "giver" in the orders is whoever last put something into a machine. That makes a machine possible that hands something out for something else. The rules do not mention such a use.
 
+## The numbers, as found on the practice maps
+
+| | |
+|---|---|
+| hands | 0.37 matter in an hour at a full place, if practised; 0.11 energy |
+| a machine | in proportion to its matter: for each 24.00 of it, 9.00 of matter a day at a full place if it could not be better; the engineer usually says 0.5 to 0.7 of that |
+| way | a being goes 1 tile an hour, a machine up to 3; the heavier the load, the slower |
+| springs | dry when the store lies 8 deep (it was 4) |
+| inflow into the stores | 60,000 hundredths a day for 50 beings if they were empty (it was 45,000) |
+
+Three things were changed on the way, and why:
+
+- **Springs and inflow.** With the old numbers, scripted fleets drew the stores down to 4 deep within 60 days. There every spring ran dry, and who had no machine over the deep died.
+- **Hands get half of the energy they got.** With richer springs and hands that work all day, somebody living by hand laid by 154 energy in 100 days, and 42 in the last world. The last change to the
+  rules had been made so that this should not pay so well. Now it is 46.
+- **The scripted owners got some sense.** The first ones dug matter that nobody used and did not serve their wells, and came out poorer than hands. That was the script. Models get no such advice.
+
 ## The free check
 
-Scripted beings, no model, no cost. First practice maps (from 801 on), on which the numbers may still change. Then the rules below are fixed and committed, and only then the sixteen
-maps 5001 to 5016 are played, once.
+Scripted beings, no model, no cost. Practice was on maps 801 to 804. The check is played once, on maps 5001 to 5016, 100 days each, with `python -m scripts.swarm.native.crews_check`.
 
-- **hand**: gathers energy at the best spring it knows, all day.
-- **crew**: the same being. When it has a few days' energy, it digs matter, builds machines one after the other, and gives them orders.
+- **hand**: gathers energy at the best spring it knows, all day. Everybody does.
+- **still**: six owners on each map build up to eight machines that dig where they stand, and go round to collect. All others live by hand.
+- **crew**: the same six owners, but their machines also walk, and they build one over the deep, which two others serve with salt.
+- **crews everywhere**: everybody who can is such an owner.
 
-What has to hold, with exact thresholds set after practice and before the sixteen maps:
+The rules. All have to hold:
 
-1. By hand alone it is still a living: nearly everybody is awake on day 100.
-2. Machines with orders pay: the same being lays by more with a crew than by hand, on most maps.
-3. Walking pays: crews with machines that fetch and carry do better than crews whose machines stay where they are, on most maps.
-4. It moves: many times more acts in a day than on map 1600.
-5. It holds: with crews everywhere the energy does not run out for good, and the number of machines levels off.
-6. It can be played: a day of several hundred machines takes the computer less than a few seconds.
+1. **By hand it is still a living.** On day 100, 90% are awake on average, and 75% on the worst map.
+2. **Machines with orders pay.** The six owners have laid by more with a crew than the same beings by hand, on 12 of 16 maps, on day 30 and on day 100.
+3. **Walking pays.** They have laid by more with a crew than with machines that stay where they are, on 12 of 16 maps, on day 100. In the first version of this rule the day was 30. On the practice maps the
+   two are about even by then, and the crew is ahead later.
+4. **It moves.** With crews everywhere, bodies do at least 20 times as many things in a day as there were acts on map 1600 (267), on every map, on average from day 21 on.
+5. **It holds.** With crews everywhere, 80% are awake on day 100 on average, no world's stores are less than 30% full, and the one in the middle has at least 80% of what it would have by hand.
+6. **It can be played.** No day takes the computer more than 3 seconds.
 
-A scripted being shows only that the world pays for such work. It says nothing about whether models will do it.
+What it does not show: whether models will give orders at all; and whether the number of machines levels off by itself, since a scripted owner stops at nine.
 
 ## After that
 
