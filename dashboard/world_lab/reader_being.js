@@ -54,6 +54,7 @@ export class BeingPanel {
         <button type="button" class="xbtn" data-do="books" data-who="${esc(name)}">Both books${row ? ` (${count(Math.max(row.public, row.private))})` : ''}</button>
         <button type="button" class="xbtn" data-do="talk" data-who="${esc(name)}">Conversations${row ? ` (${count(row.say + row.give)})` : ''}</button>
         ${p.alive ? `<button type="button" class="xbtn" data-do="look" data-who="${esc(name)}">Look at them</button>` : ''}
+        ${p.alive && host.mode() !== 'live' ? `<button type="button" class="xbtn" data-do="go-along" data-who="${esc(name)}" title="Play, and let the camera stay with them">Go along with them</button>` : ''}
       </div>
       <dl class="facts">
         <dt>Energy</dt><dd>${this._energyToday(p, track, frame, day)}</dd>

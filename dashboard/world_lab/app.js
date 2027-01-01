@@ -288,7 +288,8 @@ class WorldLabApp {
     this._seen.clear();
     this._frameOf = null;
     this._globeOf = null;
-    this.planet.setDayActs?.(null);
+    this.planet.setDayActs(null);
+    this.planet.follow(null);
     this.feed.setDay([], false);
     this._hideCaption();
   }
@@ -497,14 +498,32 @@ class WorldLabApp {
     this._loading = false;
     s.timed = Boolean(got);
     s.guessed = got?.hours === 'guessed';
-    s.acts = timeActs(got ? got.acts : this._actsOfFrame(this.currentFrame));
+    this.planet.setDayActs(got?.start ? got : null, s.frames[s.replayIdx - 1] || null);
+    s.acts = got ? timeActs(got.acts, this._nightOnTheGlobe(got.acts)) : timeActs(this._actsOfFrame(this.currentFrame));
     this.feed.setDay(s.acts, s.timed);
     this.feed.show(s.hour);
-    this.planet.setDayActs?.(got?.start ? got : null, s.frames[s.replayIdx - 1] || null);
     this._dayLast = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
     this._dayEnd = DAY_END;
     s.hour = Math.min(s.hour, this._dayEnd);
     this.refresh();
+  }
+
+  /** At what hour the globe shows each act of the night, so that the list says it in the same moment. */
+  _nightOnTheGlobe(acts) {
+    this.planet.syncSnapshot(this._globeFrame); // makes the plan of the day now and not with the next picture
+    const { plan } = this.planet;
+    if (!plan || plan.still) return undefined;
+    const at = new Map();
+    const done = new Map();
+    for (const a of [...acts].sort((x, y) => x.hour - y.hour || x.i - y.i)) {
+      const mover = plan.find(a.by);
+      const list = ['asleep', 'woke', 'died'].includes(a.kind) ? mover?.turns : ['gather', 'ran', 'smelt', 'burn'].includes(a.kind) ? mover?.nights : null;
+      if (!list) continue;
+      const k = done.get(a.by) || 0;
+      done.set(a.by, k + 1);
+      if (a.hour >= 24 && list[k]) at.set(a.i, list[k].t0);
+    }
+    return { dusk: plan.dusk, at };
   }
 
   /** For a server that does not play days by the hour: what the day's frame holds, without hours. */
@@ -658,10 +677,11 @@ class WorldLabApp {
         best = a;
       }
     }
+    if (only) this.planet.follow(only); // also while they only walk
     if (!best) return;
     this._nextShot = nowSec + SHOT;
     this._recentShots = [best, ...this._recentShots].slice(0, 4);
-    if (!this.planet.follow?.(best.by)) this.planet.slewTo(best.at[0], best.at[1]);
+    if (!only && !this.planet.follow(best.by)) this.planet.slewTo(best.at[0], best.at[1]);
     const m = machineNumber(best.by);
     s.shown = m === null ? { type: 'agent', id: best.by } : { type: 'machine', id: m };
     this._hideCaption(); // it spoke of the one the camera leaves
@@ -692,6 +712,7 @@ class WorldLabApp {
     this.state.follow = on;
     this._nextShot = 0;
     if (!on) {
+      this.planet.follow(null);
       this.state.shown = null;
       this._hideCaption();
     }
@@ -780,7 +801,7 @@ class WorldLabApp {
       this._lookLater = [sel, alt]; // the globe does not know this world or this day yet
       return;
     }
-    if (sel && sel.type !== 'site' && this.planet.focusOn?.(sel.type === 'machine' ? `program ${sel.id}` : sel.id, alt)) return;
+    if (sel && sel.type !== 'site' && this.planet.focusOn(sel.type === 'machine' ? `program ${sel.id}` : sel.id, alt)) return;
     const at = this._where(sel);
     if (at && alt !== null) this.planet.diveTo(at.x, at.y, alt);
     else if (at) this.planet.slewTo(at.x, at.y);
@@ -792,7 +813,7 @@ class WorldLabApp {
     if (!a) return;
     const name = a.by;
     const isBeing = this._models.has(name);
-    if (isBeing) this.select({ type: 'agent', id: name });
+    if (isBeing) this.select({ type: 'agent', id: name }, true);
     const others = (a.to || []).filter((n) => n !== name);
     if (a.kind === 'say' || a.kind === 'give') {
       this.reader.open({ v: 'talk', who: name, other: others.length === 1 ? others[0] : undefined, i: a.i, day: a.day });
@@ -893,6 +914,12 @@ class WorldLabApp {
       being: (d) => this.showBeing(d.who),
       machine: (d) => this.showMachine(d.id),
       look: (d) => this._lookAt({ type: 'agent', id: d.who }),
+      'go-along': (d) => {
+        this._lookAt({ type: 'agent', id: d.who }, 40);
+        this.setFollow(true);
+        if (!this.state.replayPlaying) this.togglePlay();
+        this.toast(`The camera goes along with ${d.who}. A drag lets go of them.`);
+      },
       'look-machine': (d) => this._lookAt({ type: 'machine', id: d.id }),
       books: (d) => this.reader.open({ v: 'books', who: d.who, ...(d.i ? { i: Number(d.i) } : {}), ...(d.day ? { day: Number(d.day) } : {}) }),
       talk: (d) => this.reader.open({ v: 'talk', who: d.who, other: d.other || undefined, ...(d.i ? { i: Number(d.i) } : {}) }),
@@ -1059,7 +1086,7 @@ class WorldLabApp {
     });
     c.addEventListener('pointercancel', () => { drag = null; });
     c.addEventListener('dblclick', (e) => {
-      const hit = this.planet.raycastScreen(e.clientX, e.clientY);
+      const hit = this.planet.pickAt(e.clientX, e.clientY);
       if (!this._where(hit)) return;
       this._closeChooser();
       sfx.order();
@@ -1075,7 +1102,7 @@ class WorldLabApp {
   /** Beings whose figures stand within r pixels of a point, the nearest first: [{ id, d }]. */
   _beingsNear(x, y, r) {
     const { camera, figures, canvas } = this.planet;
-    if (!camera || !figures) return [];
+    if (!camera) return [];
     const rect = canvas.getBoundingClientRect();
     const far = camera.position.length();
     const eye = camera.position.clone().divideScalar(far);
@@ -1099,7 +1126,7 @@ class WorldLabApp {
 
   _clickGlobe(e) {
     const ground = this.planet.isGroundMode();
-    const hit = this.planet.raycastScreen(e.clientX, e.clientY);
+    const hit = this.planet.pickAt(e.clientX, e.clientY);
     const near = ground ? [] : this._beingsNear(e.clientX, e.clientY, 9);
     if (hit?.type === 'agent' && near.length && !near.some((n) => n.id === hit.id)) near.unshift({ id: hit.id, d: 0 });
     if (near.length + (hit?.type === 'machine' ? 1 : 0) > 1) this._choose(e, near, hit);
@@ -1135,8 +1162,8 @@ class WorldLabApp {
       const v = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       const size = this.planet.worldSize || 200;
       // The map lies between these two heights of the picture, above and below is land nobody lives on.
-      const top = this.planet.gridToUV?.(-0.5, -0.5).v ?? 0.11;
-      const low = this.planet.gridToUV?.(size - 0.5, size - 0.5).v ?? 0.89;
+      const top = this.planet.gridToUV(-0.5, -0.5).v;
+      const low = this.planet.gridToUV(size - 0.5, size - 0.5).v;
       const square = (f) => Math.max(0, Math.min(size - 1, Math.floor(f * size)));
       this._userMovedCamera();
       this.planet.slewTo(square(u), square((v - top) / (low - top)));
@@ -1372,7 +1399,8 @@ class WorldLabApp {
       if (frame && (!this.reader.isOpen || now - drawn > 2500)) {
         const step = Math.min(0.08, (now - drawn) / 1000);
         drawn = now;
-        this.planet.setHour?.(Math.min(24, this.state.hour));
+        // While the acts of a day are on their way the globe stays at the midnight before it.
+        this.planet.setHour(this._loading && this.state.replayIdx > 0 ? 24 : Math.min(24, this.state.hour));
         this.planet.render(step, now / 1000, frame, this.state.selection || this.state.shown);
         this.hud.renderMinimap(this.planet, frame, now / 1000);
         if (this._lookLater && !this._loading) {

@@ -10,22 +10,22 @@ const BUSY = 1500; // from so many lines a day on, digging and walking would dro
 export const FAMILIES = [['all', 'All'], ['words', 'Words'], ['gifts', 'Gifts'], ['books', 'Books'], ['news', 'News'], ['work', 'Work']];
 
 /**
- * Gives every act the moment at which it is shown. What the history puts at hour 24 is the night: it is
- * shown one thing after another in the last stretch before midnight, in the same hours as on the globe.
+ * Gives every act the moment at which it is shown, and puts them in that order. What the history puts at
+ * hour 24 is the night. The globe plays it in the last stretch before midnight, and `night` tells at what
+ * hour it shows which act: { dusk, at: Map(i => hour) }. What the globe does not time is spread evenly.
  */
-export function timeActs(acts) {
+export function timeActs(acts, night = { dusk: 22, at: new Map() }) {
   const inTime = acts.map((a) => ({ ...a, hour: Number(a.hour ?? 0) })).sort((a, b) => a.hour - b.hour || a.i - b.i);
-  const groups = groupActs(inTime).map((g, k) => ({ ...g, k, family: actFamily(g.kind) }));
-  const night = groups.filter((g) => g.hour >= NIGHT);
-  const latest = Math.max(0, ...groups.filter((g) => g.hour < NIGHT).map((g) => g.hour));
-  const dusk = Math.max(21.4, Math.min(23, latest + 0.4));
-  night.forEach((g, j) => { g.t = dusk + ((j + 1) / night.length) * (NIGHT - dusk); });
+  const groups = groupActs(inTime).map((g) => ({ ...g, t: g.hour, family: actFamily(g.kind) }));
+  const late = groups.filter((g) => g.hour >= NIGHT);
+  late.forEach((g, j) => { g.t = night.at.get(g.i) ?? night.dusk + ((j + 1) / late.length) * (NIGHT - night.dusk); });
+  groups.sort((a, b) => a.t - b.t);
   let seen = 0;
-  for (const g of groups) {
-    g.t ??= g.hour;
+  groups.forEach((g, k) => {
     seen += g.n;
+    g.k = k;
     g.seen = seen; // acts of the day up to and with this one
-  }
+  });
   return groups;
 }
 
