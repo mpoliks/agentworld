@@ -299,6 +299,63 @@ def test_keys_the_viewer_reads_stay():
     assert v2.SETOFF_RE.search("Hold it for Zinc.").start() == 0
 
 
+def orders(day, by, to, text):
+    return {"day": day, "kind": "orders", "by": by, "to": to, "text": text}
+
+
+def test_a_machine_is_the_hand_of_the_being_whose_orders_it_follows():
+    """Program 8 builds program 9 like program 7, and puts matter into program 7. All of it counts for Usk; nobody else built anything."""
+    by_order = {"by_orders": True, "hour": 3, "till": 9, "times": 6}
+    events = [
+        *[program(2, n) for n in (7, 8)],
+        build(2, "Usk"),
+        build(2, "Usk", n=8),
+        orders(2, "Usk", ["program 7"], "work"),
+        orders(2, "Usk", ["program 8"], "build 8 ore into program 7; build 8 ore into new like program 7"),
+        program(3, 9, "program 8"),
+        build(3, "program 8") | by_order,
+        build(3, "program 8", n=9) | by_order,
+    ]
+    h = v2.History(world(events))
+    assert h.follow.boss == dict.fromkeys(("program 7", "program 8", "program 9"), "Usk")
+    assert h.follow.orders["program 9"][1] == "work", "a new one has the orders of the one it was made like"
+    made = h.machines[9]
+    assert made.maker == "Usk" and [b[2] for b in made.built] == ["Usk"] and not made.built_by_machines
+    assert [b[2] for b in h.machines[7].built] == ["Usk", "Usk"]
+    card = v2.score(world(events))
+    assert len(h.new_machines()) == 3 and card["firms"]["multi_builder_machines_count"] == 0
+    assert card["crews"]["machines_built_by_machines"] == 1
+    # Without orders in the log nobody knows whose hand it was, and it stays the work of a machine.
+    bare = v2.History(world([e for e in events if e["kind"] != "orders"]))
+    assert bare.machines[9].maker == "program 8" and bare.machines[9].built_by_machines and not bare.machines[9].built
+
+
+def test_what_machines_carry_under_orders_is_no_gift_and_no_swap():
+    by_order = {"by_orders": True, "hour": 0, "till": 20, "times": 5}
+    there = give(3, "program 7", "Jarl", 5, "copper") | by_order
+    back = give(3, "program 8", "Usk", 5) | by_order
+    events = [*[program(2, n, who) for n, who in ((7, "Usk"), (8, "Jarl"))], orders(2, "Usk", ["program 7"], "x"), orders(2, "Jarl", ["program 8"], "y"), there, back, give(3, "program 7", "Usk", 2) | by_order]
+    card = v2.score(world(events))
+    assert card["firms"]["total_swaps"] == 0
+    assert card["crews"]["owner_receiver_pairs_by_machine"] == 2
+    assert card["crews"]["handed_over_by_machines_to"] == {"other_beings": {"copper": 5.0, "energy": 5.0}, "whose_orders_they_follow": {"energy": 2.0}}
+    assert card["crews"]["things_done_under_orders"] == {"by machines": 15}
+    # The same between the beings themselves is a swap, and a history without orders has no such part at all.
+    plain = v2.score(world([give(3, "Usk", "Jarl", 5, "copper"), give(3, "Jarl", "Usk", 5)]))
+    assert plain["firms"]["total_swaps"] == 1 and "crews" not in plain
+
+
+def test_where_bodies_walk_by_the_hour_no_taking_is_from_afar():
+    """The morning found Jarl ten tiles away. In a world of pieces of work that is a riddle; by the hour they simply walked."""
+    log = world([*WELL, deep(7), take(8, "Jarl", 2)])
+    for e in log["log"]:
+        if e["kind"] == "day" and e["day"] == 8:
+            e["people"]["Jarl"][0] = [25, 5]
+    assert v2.History(log).machines[7].unclear
+    log["log"].append({"day": 20, "kind": "ways", "ways": {}, "stuck": []})
+    assert not v2.History(log).machines[7].unclear
+
+
 def test_a_world_that_has_not_begun():
     s = v2.score({"name": "new", "seed": 1, "days": 3, "minds": MINDS, "log": []})
     assert s["overview"]["days_completed"] == 0 and s["continuity"]["strict_rule"]["conditional_persistence"] is None

@@ -789,6 +789,7 @@ class Crew:
             try:
                 steps = read(self, z, x.get("text")) if str(x.get("text") or "").strip().lower() not in ("", "none") else None
                 self.start(z, steps, z.boss)
+                self.note("orders", by=z.name, to=["self"], text="; ".join(map(told, steps)) if steps else "")
                 return "orders: done"
             except No as e:
                 return f"not done: orders: {e}"
@@ -811,8 +812,8 @@ class Crew:
                 more["text"] = ""
             self.note(kind, by=by, by_orders=True, **more)
         stuck = [[z.n, z.trouble] for z in self.programs.values() if z.trouble and not z.gone]
-        if self.path or stuck:
-            self.note("ways", ways=self.path, stuck=stuck)
+        mass = []
+        self.note("ways", ways=self.path, stuck=stuck, mass=mass)
         self.tally, self.path = {}, {}
         for z in self.programs.values():
             if not z.gone and z.mass() < SCRAP:
@@ -820,6 +821,7 @@ class Crew:
                 self.fall(z)
                 self.note("broken", number=z.n)
         super().end_day()
+        mass += [[z.n, z.mass()] for z in self.programs.values() if z.body and not z.gone]  # what work and rust have left of each
         self.hour, self.clock = 0.0, 0
         for p in self.people.values():
             p.until = 0.0

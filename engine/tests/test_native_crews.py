@@ -150,6 +150,16 @@ def test_without_energy_it_stands_still_and_says_so():
     assert z.at != stood and not z.trouble
 
 
+def test_the_record_holds_what_programs_order_and_what_each_machine_weighs():
+    w, a, _ = world()
+    z = machine(w, a, "a digger to dig")
+    assert w.program_act(z, act("orders", "self", text="work 2; wait")) == "orders: done"
+    w.end_day()
+    said = [e for e in w.log if e["kind"] == "orders"][-1]
+    assert (said["by"], said["to"], said["text"]) == (z.name, ["self"], "work 2 hours; wait 1 hours")
+    assert [z.n, z.mass()] in next(e for e in w.log if e["kind"] == "ways")["mass"] and z.mass() < 800
+
+
 def test_a_cart_without_orders_has_no_trouble_and_a_day_that_is_over_is_told_in_hours():
     w, a, _ = world()
     cart, digger = machine(w, a, "a cart to go"), machine(w, a, "a digger to dig")

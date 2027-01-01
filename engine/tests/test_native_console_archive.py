@@ -1,11 +1,16 @@
 """The World Lab archive gives every word, whole."""
 
+import functools
+import itertools
 import json
 from pathlib import Path
 
 import pytest
 
 from scripts.swarm.native.console_archive import Archive, answer, room, shorten
+from scripts.swarm.native.crews import Crews
+from scripts.swarm.native.crews_check import GOOD, Player
+from scripts.swarm.native.sandbox import E, dist
 
 WHOLE = Path(__file__).resolve().parents[2] / "outputs/native/whole"
 
@@ -149,3 +154,156 @@ def test_texts_are_shortened_between_words_only():
     assert shorten("one two three", 7) == ("one two", True)
     assert shorten("incomprehensible words", 4) == ("incomprehensible", True)
     assert room([10, 10, 500], 300, 20) == 280 and room([10, 10], 300) == 10
+
+
+# ------------------------------------------------------------------ worlds in which bodies work by the hour
+
+
+@functools.cache
+def crews_game() -> str:
+    """Four days of a small world of the kind "crews", played by a script, as the text of its ``game.json``. It shows nothing but the format.
+
+    Two beings do by hand one thing of each kind: a machine builds a machine, one brings things to another being, one is told to go and cannot,
+    one is carried, one falls to pieces. Three more are moved by the script of ``crews_check.py``.
+    """
+    w = Crews(5, people=30)
+    w.engineer = lambda text, shares: ({k: GOOD for k in w.jobs if k in text.split()}, "")
+    start = {p.name: list(p.at) for p in w.living()}
+    a, b, *rest = w.awake()
+    able = [p.name for p in rest if any(w.sites[k]["what"] not in (E, "salt") for k in Player(w, p.name, "crew").knows) and Player(w, p.name, "crew").best(E)]
+    players = [Player(w, name, "crew") for name in able[:3]]
+
+    def do(p, do, to="", what="", units=0, text=""):
+        p.until = 0
+        said = w.act(p.name, {"do": do, "to": to, "what": what, "units": units, "text": text})
+        assert "not understood" not in said and "unclear" not in said, said
+
+    def new(p, text, iron, energy=500):
+        w.bring(p, "iron", iron)
+        w.bring(p, E, 1000)
+        do(p, "build", "new", f"{iron / 100} iron", text=text)
+        z = w.programs[len(w.programs)]
+        w.bring(z, E, energy)
+        return z
+
+    def at(hour):
+        w.pass_time(hour)
+        w.hour = float(hour)
+
+    for x in players:
+        x.day()
+    at(1)
+    digger, builder, porter, idle, light = new(a, "dig go", 400), new(a, "build", 400), new(a, "go", 400), new(a, "dig", 400), new(a, "sun", 100)
+    w.bring(builder, "iron", 900)
+    do(a, "orders", digger.name, text="go to 12 12; work until 3 energy; go to 14 3")
+    do(a, "orders", builder.name, text=f"build 4 iron into new like {digger.name}; stop")
+    do(a, "orders", porter.name, text=f"go to {b.name}; give 0.5 energy to {b.name}; wait 3 hours")
+    do(a, "orders", idle.name, text="go to 3 3; work")
+    do(a, "say", "all", text="My machines walk now.")
+    there = [min(w.size - 1, v + 4) if v < w.size / 2 else v - 4 for v in b.at]
+    at(5)
+    do(b, "move", f"{there[0]} {there[1]}")
+    do(b, "say", "all", text="I have come over here.")
+    at(12)
+    do(b, "orders", "self", text=f"go to {start[b.name][0]} {start[b.name][1]}; work")
+    w.end_day()
+    for x in players:
+        x.day()
+    at(2)
+    a.at = light.at
+    do(a, "pick up", what=light.name)
+    do(a, "move", "10 10")
+    w.end_day()
+    w.used["iron"] += light.body["iron"] - 10  # as if rust had taken it
+    light.body["iron"] = 10
+    w.end_day()
+    at(3)
+    do(a, "orders", digger.name, text="none")
+    w.end_day()
+    minds = dict.fromkeys(w.people, "script")
+    return json.dumps({"name": "crews-made-up", "seed": 5, "days": 4, "minds": minds, "designs": {}, "log": w.log, "start": start})
+
+
+def test_a_day_by_the_hour_ends_where_the_next_morning_begins():
+    """Everybody and every machine, also those that walk by order, are carried or were built that day."""
+    a = Archive(json.loads(crews_game()))
+    mornings = {e["day"]: e for e in a.log if e["kind"] == "day"}
+    walked = set()
+    for day in range(1, 5):
+        got = a.day(day)
+        here = {f"program {n}": v[0] for n, v in mornings.get(day, {}).get("programs", {}).items()}
+        here |= {x["to"][0]: x["at"] for x in got["acts"] if x["kind"] == "program"} | got["start"] | {who: way[-1][1:] for who, way in got["ways"].items()}
+        after = mornings[day + 1]
+        for who, v in [*after["people"].items(), *((f"program {n}", v) for n, v in after["programs"].items())]:
+            assert here[who] == v[0], (day, who)
+        for who, way in got["ways"].items():
+            walked.add(who.split()[0] == "program")
+            for (h, *p), (k, *q) in itertools.pairwise(way):
+                assert 0 <= h <= k <= 24 and dist(p, q) <= 6 * (k - h) + 1e-9, (day, who, way)
+        assert all(x["at"] for x in got["acts"])
+    assert walked == {True, False}
+
+
+def test_the_acts_of_a_day_by_the_hour():
+    game = json.loads(crews_game())
+    a = Archive(game)
+    got, (ada, bo) = a.day(1), list(game["minds"])[:2]
+    assert got["hours"] == "recorded"
+    acts = {x["i"]: x for x in got["acts"]}
+    summed = [x for x in acts.values() if x.get("by_orders")]
+    assert summed and all(x["times"] >= 1 and x["hour"] < x["till"] <= 24 for x in summed)
+    # A porter's many hand-overs are one act that says how often, and from when until when.
+    porter = next(x for x in summed if x["kind"] == "give" and x["to"] == [bo])
+    assert porter["times"] > 2 and porter["units"] == pytest.approx(0.5 * porter["times"]) and porter["till"] - porter["hour"] > 5
+    # What a being says at the end of a way is said there and then.
+    way = next(x for x in acts.values() if x["kind"] == "move" and x["by"] == bo)
+    said = next(x for x in acts.values() if x["kind"] == "say" and x["by"] == bo)
+    assert (way["hour"], said["hour"]) == (5, way["till"]) and said["at"] == way["at"] and way["till"] > 5
+    assert [way["hour"], *got["start"][bo]] in got["ways"][bo] and [way["till"], *way["at"]] in got["ways"][bo]
+    # Orders are told whole, and a machine that a machine built is there.
+    told = [x for x in acts.values() if x["kind"] == "orders" and x["by"] == ada]
+    assert told[0]["text"] == "go to 12 12; work until energy >= 3; go to 14 3" and told[0]["to"] == [f"program {told[0]['number']}"]
+    own = next(x for x in acts.values() if x["kind"] == "orders" and x["by"] == bo)
+    assert own["to"] == [bo] and own["label"] == "their own body"
+    child = next(x for x in acts.values() if x["kind"] == "program" and x["by"].startswith("program "))
+    assert child["number"] and child["to"] == [f"program {child['number']}"]
+    idle = f"program {told[3]['number']}"
+    assert "cannot go by itself" in got["trouble"][idle] and "ways" not in got["other"]
+    broken = [x for day in (2, 3) for x in a.day(day)["acts"] if x["kind"] == "broken"]
+    assert len(broken) == 1 and broken[0]["hour"] == 24 and broken[0]["by"] == f"program {broken[0]['number']}"
+
+
+def test_the_two_words_for_a_broken_machine_mean_the_same():
+    log = [{"day": 1, "kind": "program", "number": 3, "by": "Ada", "at": [4, 4], "about": "x", "code": ""}, {"day": 1, "kind": "fell apart", "number": 3}]
+    acts = Archive({"minds": {"Ada": "x"}, "log": log}).day(1)["acts"]
+    assert [(x["kind"], x["by"], x["at"]) for x in acts] == [("program", "Ada", [4, 4]), ("broken", "program 3", [4, 4])]
+
+
+def test_what_machines_carry_by_order_is_not_among_the_gifts_unless_asked_for():
+    game = json.loads(crews_game())
+    a, (ada, bo) = Archive(game), list(game["minds"])[:2]
+    gifts = a.talk(agent=bo, kinds=("give",))
+    assert gifts["total"] == 0 and gifts["carried"] >= 1
+    brought = a.talk(agent=bo, kinds=("carried",))
+    assert brought["total"] == gifts["carried"] and "carried" not in brought
+    assert all(x["by_orders"] and x["times"] and x["by"].startswith("program ") for x in brought["items"])
+    told = answer(a, "talk", {"kind": "orders", "agent": ada})
+    assert told["total"] == sum(e["kind"] == "orders" and e["by"] == ada for e in a.log) == {r["name"]: r for r in a.agents()["agents"]}[ada]["orders"]
+    assert "carried" not in Archive(GAME).talk()
+
+
+def test_one_machine_is_known_from_beginning_to_end():
+    game = json.loads(crews_game())
+    a, ada = Archive(game), next(iter(game["minds"]))
+    first = next(e for e in a.log if e["kind"] == "orders" and e["by"] == ada)
+    digger = int(first["to"][0].split()[1])
+    got = answer(a, "machine", {"number": str(digger)})
+    assert (got["by"], got["boss"], got["about"], got["day"], got["gone"]) == (ada, ada, "dig go", 1, None)
+    assert got["does"] == {"dig": GOOD, "go": GOOD} and [o["text"] for o in got["orders"]] == [first["text"], ""]
+    child = next(e for e in a.log if e["kind"] == "program" and e["by"].startswith("program "))
+    got = a.machine(child["number"])
+    assert got["by"] == child["by"] and got["boss"] == ada and got["does"] == {"dig": GOOD, "go": GOOD} and got["orders"][0] == {"i": a.log.index(first), "day": 1, "by": ada, "text": first["text"]}
+    broken = next(e for e in a.log if e["kind"] == "broken")
+    assert a.machine(broken["number"])["gone"] == broken["day"]
+    with pytest.raises(KeyError):
+        a.machine(999)
