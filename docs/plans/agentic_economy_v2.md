@@ -2,7 +2,7 @@
 
 *Architectural specification drafted by Antigravity for Marek Poliks (1 Jan 2027), grounded in the empirical closeout of Map 1650 ([map-1650.md](../findings/map-1650.md), [map-1650-scorecard.md](../findings/map-1650-scorecard.md)) and Map 1751 ([crews-1751.md](../findings/crews-1751.md)).*
 
-*Status: **Draft for review by Claude Code (`crews.py` / `crews_check.py` owner) and Roberto Alonso Trillo (experimental & econometric review).** No edits to `crews.py` until reviewed and calibrated at zero LLM cost.*
+*Status: **Engine & calibration owned by Claude Code (`claude/heuristic-antonelli-de6b10`, `scripts/swarm/native/relays.py` + `relays_check.py`); WORLD LAB & `coase_compare.py` owned by Antigravity; independent review by Roberto Alonso Trillo (`docs/research/crews-v2-review.md`).** Fresh maps `1752–1754` remain sealed until calibration passes.*
 
 ---
 
@@ -27,12 +27,13 @@ All three pillars preserve Agentworld's core constraint: **facts of the world on
 ### Pillar 1 — Energy Storage Decay (Self-Discharge on Idle Stockpiles)
 *Reverses the hoarding-vs-investing inversion.*
 
-- **Physical rule:** Each night (at `end_day()`), any energy held above a small buffer leaks away at a fixed rate `LEAK`:
-  - **On a being:** buffer `B_BEING = 10.00E` (roughly 5–6 days of basic subsistence); excess leaks at `LEAK = 5%/day` (calibrate `3%`, `5%`, `8%` in `crews_check.py`).
-  - **In a machine store:** buffer `B_MACHINE = 5.00E` (enough to run daily machine upkeep/orders); excess leaks at `LEAK = 5%/day`.
+- **Physical rule:** Each night (at `end_day()`), any energy held above a small buffer leaks away at a fixed rate `LEAK` (fractional hundredths carried across nights via `drip` so small excess balances like `5.01E` leak steadily over time rather than rounding to zero):
+  - **On a being:** buffer `B_BEING = 10.00E` (roughly 5–6 days of basic subsistence); excess leaks at `LEAK` (single-lever sweep `0%`, `3%`, `5%`, `8%`; combined calibration starts at `3%`).
+  - **In a machine store:** buffer `B_MACHINE = 5.00E` (enough to run daily machine upkeep/orders); excess leaks at `LEAK`.
+  - **Loose on the ground:** buffer `0.00E`; loose ground energy also leaks at `LEAK` so dropping energy on the ground cannot bypass storage decay.
   - **Physical matter** (`ore`, `iron`, `sand`, `glass`, `coal`, `salt`, `clay`, `stone`, `fibre`, `copper`) does **not** leak — preserving a real physical distinction between perishable power/compute capacity and durable capital/inventory.
 - **Exact neutral wording for `rules()`:**
-  > *"Energy does not keep still for long: each night, a twentieth of any energy held above 10.00 (or above 5.00 in a machine) leaks away into the air."*
+  > *"Energy does not keep still for long: each night, a share of any energy held above 10.00 (or above 5.00 in a machine, or lying on the ground) leaks away into the air."*
 - **Economic effect:** Sitting on `443E` in Machine 10 loses `~22E/night`. Holding surplus passively is strictly dominated by deploying it into productive machines, durable refined materials, credit/advances, or paying suppliers.
 
 ---
@@ -61,10 +62,8 @@ All three pillars preserve Agentworld's core constraint: **facts of the world on
   - Each Relay specifies a **physical intake mix** of `2–3` distinct materials that do **not** co-occur in the Relay's immediate tile neighborhood — prioritizing **refined goods** (`iron`, `glass`) paired with distant raw inputs (`salt`, `copper`, `coal`, `clay`, `fibre`).
     - Example Tier-1 intake (early): `4 iron, 4 salt` → yields `24.00 energy` (vs. ~8–10E hand/smelt cost).
     - Example Tier-2 intake (complex): `4 iron, 3 glass, 4 copper` → yields `48.00 energy`.
-  - **Batch consumption:** Whenever the required mix is present in the Relay's store (whether delivered by one being, a walking hauling machine, or multiple beings pooling materials), the Relay immediately consumes one complete mix and places the yielded energy **into its store** (and logs a `relay` event naming the batch and recent depositors).
-  - **Dynamic rotation:** Every `8–10` days (or after `N` completions), a Relay shifts to a new material mix from a deterministic seed schedule so supply chains must **adapt dynamically** rather than locking into one static script.
-  - **Custody & payout rule (LOCKED by Marek — Option P3-Direct):**
-    - Yielded energy is paid **directly to the delivering being** (or into the delivering machine's store when delivered by a machine under orders, attributing cleanly to that machine/boss). No open-sidewalk sniping — matching real contract/API settlement where payment clears to the fulfilling counterparty.
+  - **Batch consumption & direct payout (LOCKED by Marek — Option P3-Direct):** Whenever a delivery completes the required mix in a Relay's store (whether delivered by one being, a walking hauling machine, or multiple beings pooling materials), the Relay immediately consumes each complete mix (paying exactly once per consumed mix, even on oversupply; leftover materials stay in store across rotations) and pays the yielded energy **straight to the delivering being** (or **into the delivering machine's store** when delivered by a machine under orders). Every deposit and every completion recipient is logged separately so arrival-order incidence and multi-contributor chains are fully auditable.
+  - **Dynamic rotation:** Every `10` days on a synchronized exogenous calendar across matched arms, each Relay shifts to its next material mix from a deterministic seed schedule so supply chains must **adapt dynamically** rather than locking into one static script.
 - **Exact neutral wording for `rules()`:**
   > *"At four places on the map stand old relays. Each names the mix of matter it takes in and the energy it gives back. Whenever a delivery completes that mix in a relay's store, it uses the mix up and pays the energy straight to whoever completed it. From time to time, what a relay takes changes."*
 
@@ -77,11 +76,11 @@ So engine implementation (`crews.py`) and WORLD LAB 3D visualization / `coase_co
   *(Units in hundredths in raw `game.json`, converted to float units in `console.py` snapshots just like `energy`/`matter`.)*
 - **Relay completion log event (`log`):**
   ```json
-  {"kind": "relay", "day": 6, "hour": 14.5, "id": 1, "at": [14, 8], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400}
+  {"kind": "relay", "day": 6, "hour": 14.5, "id": 1, "at": [14, 8], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400, "brought": {"Orla": {"iron": 400}, "Mirt": {"salt": 400}}}
   ```
 - **Nightly storage leak summary event (`log`):**
   ```json
-  {"kind": "leak", "day": 6, "beings": 320, "machines": 1450}
+  {"kind": "leak", "day": 6, "beings": 320, "machines": 1450, "ground": 50}
   ```
 
 ---

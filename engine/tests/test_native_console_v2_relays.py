@@ -72,9 +72,10 @@ def _synthetic_game(with_v2: bool = True) -> dict:
                 "by": "Mirt",
                 "need": {"iron": 400, "salt": 400},
                 "reward": 2400,
+                "brought": {"Orla": {"iron": 400}, "Mirt": {"salt": 400}},
             }
         )
-        log.append({"kind": "leak", "day": 1, "beings": 320, "machines": 1450})
+        log.append({"kind": "leak", "day": 1, "beings": 320, "machines": 1450, "ground": 50})
 
     log.append(
         {
@@ -121,7 +122,7 @@ def test_console_payload_and_archive_expose_v2_relays_and_leaks(tmp_path: Path):
         "rotates_day": 10,
     }
     assert r2["store"] == {"copper": 1.0}
-    assert day1["metrics"]["energy_leaked"] == 17.7
+    assert day1["metrics"]["energy_leaked"] == 18.2
     assert day1["metrics"]["relays_completed"] == 1
 
     relay_comms = [c for c in day1["comms"] if c["kind"] == "relay"]
@@ -142,6 +143,7 @@ def test_console_payload_and_archive_expose_v2_relays_and_leaks(tmp_path: Path):
     assert act["at"] == [14, 8]
     assert act["reward"] == 24.0
     assert act["need"] == {"iron": 4.0, "salt": 4.0}
+    assert act["brought"] == {"Orla": {"iron": 4.0}, "Mirt": {"salt": 4.0}}
     assert act["hour"] == 14.5
 
 

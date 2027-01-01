@@ -491,6 +491,8 @@ class Archive:
                 act["reward"] = round(float(e["reward"]) / 100, 2)
             if isinstance(e.get("need"), dict):
                 act["need"] = {str(k): round(float(v) / 100, 2) for k, v in e["need"].items()}
+            if isinstance(e.get("brought"), dict):
+                act["brought"] = {str(who): {str(k): round(float(v) / 100, 2) for k, v in got.items()} for who, got in e["brought"].items() if isinstance(got, dict)}
         if "what" in e or kind == "burn":
             act |= {"what": e.get("what", "coal"), "units": round(float(e.get("units", e.get("coal", e.get("got"))) or 0) / 100, 2)}
         if kind in ("smelt", "burn"):
