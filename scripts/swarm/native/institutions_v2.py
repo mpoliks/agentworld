@@ -18,6 +18,10 @@ counts are mentions: they show that somebody used such words, never that such an
 The number of beings who take part is described and never valued. Nothing here needs two or more of them to count,
 except Roberto's strict rule, which is theirs.
 
+Where machines take orders (crews.py), a machine is the hand of whoever's orders it follows, but it is not that being.
+What it hands over or takes is neither a gift nor a swap between beings; it stands under "crews", a part that only
+such histories have. What it builds, and what it puts into other machines, counts for the being whose orders it follows.
+
 Texts are kept apart by who can read them: speech, shared pages, public books (every being may read them), private
 books (only the writer reads them) and words that go with a handover. Notes to self of the older worlds (``remember``)
 are not read.
@@ -399,6 +403,44 @@ def _initial_program_ids(log: list[dict]) -> set[int]:
     return {int(e["number"]) for e in placed if int(e.get("day", 0)) == 1 and e.get("about") in FIRST_ABOUTS}
 
 
+class Followers:
+    """Whose orders each machine follows, and what they are, read event by event in the order of the log.
+
+    A machine that is built by order, "into new like program 3", has the orders of program 3 and follows the same being.
+    The log does not say which machine the new one was made like, so it is found by the builder's orders and the description.
+    """
+
+    def __init__(self):
+        self.boss: dict[str, str] = {}  # "program 3" -> a being
+        self.orders: dict[str, tuple[int, str]] = {}  # a machine, or a being for its own body -> place in the log, steps
+        self.about: dict[str, str] = {}
+
+    def owner(self, by) -> str | None:
+        """A being for itself, and for a machine the being whose orders it follows, if the log says so."""
+        return self.boss.get(by) if _program(by) is not None else by
+
+    def read(self, i: int, e: dict) -> None:
+        kind, by = e.get("kind"), e.get("by")
+        if kind == "orders":
+            for name in e["to"]:
+                body = by if name == "self" else name
+                self.orders[body] = i, str(e.get("text") or "")
+                if body != by:
+                    self.boss[body] = by
+        elif kind == "rated":
+            self.about[f"program {e['number']}"] = e.get("text", "")
+        elif kind == "program":
+            new, about = f"program {e['number']}", e.get("about", "")
+            self.about[new] = about
+            models = re.findall(r"into new like (program \d+)", self.orders.get(by, (0, ""))[1])
+            like = next((z for z in models if self.about.get(z) == about), models[0] if models and _program(by) is not None else None)
+            boss = self.boss.get(like) or (self.boss.get(by) if _program(by) is not None else None)
+            if boss:
+                self.boss[new] = boss
+            if like in self.orders:
+                self.orders[new] = self.orders[like]
+
+
 # ---------------------------------------------------------------------- one pass over the log
 
 
@@ -408,7 +450,8 @@ class Machine:
     def __init__(self, n: int, maker: str | None, day: int, about: str, starting: bool):
         self.n, self.maker, self.day, self.about, self.starting = n, maker, day, about, starting
         self.built: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units
-        self.built_by_machines = 0.0
+        self.built_by_machines = 0.0  # by machines that follow nobody's orders
+        self.by_order: set[int] = set()  # places in the log of those in ``built`` that a machine put in for somebody
         self.work: list[tuple[int, int, str, float]] = []  # index, day, kind of work, units that came in
         self.out: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units received
         self.fed: list[tuple[int, int, str, str, float]] = []  # index, day, being, good, units given up
@@ -457,6 +500,8 @@ class History:
         self.written: dict[str, Counter[str]] = {s: Counter() for s in SOURCES}  # entries by being
         self.length: dict[str, Counter[str]] = {s: Counter() for s in SOURCES}  # words by being
         self.had_own: dict[tuple[str, str], int] = {}  # being and good -> first place in the log with a source of their own
+        self.follow = Followers()
+        self.by_the_hour = any(e.get("kind") == "ways" for e in self.log)
         self._read()
 
     def machine(self, n: int, maker=None, day=0, about="") -> Machine:
@@ -475,6 +520,7 @@ class History:
         said: dict[int, str] = {}
         for i, e in enumerate(self.log):
             kind, day, by = e.get("kind"), int(e.get("day", 0)), e.get("by")
+            self.follow.read(i, e)
             m = self.machine(int(e["number"]), by, day) if kind in ("build", "rewrite", "open", "rated") else None
 
             if kind == "look":
@@ -498,14 +544,18 @@ class History:
 
             elif kind == "program":
                 n = int(e["number"])
+                by = self.follow.owner(by) or by
                 m = self.machine(n, by, day, e.get("about", ""))
                 m.maker, m.day, m.about = by, day, e.get("about", "")
                 said[n], last_hand[n] = m.about, by
                 stands[n] = tuple(e["at"]) if e.get("at") else None
             elif kind == "build":
-                if by in self.beings:
-                    m.built.append((i, day, by, e.get("what", ""), _units(e)))
-                    last_hand[m.n] = by
+                who = self.follow.owner(by)
+                if who in self.beings:
+                    m.built.append((i, day, who, e.get("what", ""), _units(e)))
+                    last_hand[m.n] = who
+                    if who != by:
+                        m.by_order.add(i)
                 else:
                     m.built_by_machines += _units(e)
             elif kind == "rewrite":
@@ -549,7 +599,8 @@ class History:
                     m.out.append((i, day, by, e["what"], _units(e)))
                     self.had_own.setdefault((by, e["what"]), i)
                     a, b = at.get(by), stands.get(n)
-                    far = a and b and max(abs(a[0] - b[0]), abs(a[1] - b[1])) > REACH
+                    # Where bodies walk by the hour nothing can be taken from afar, and nobody is where the morning found them.
+                    far = not self.by_the_hour and a and b and max(abs(a[0] - b[0]), abs(a[1] - b[1])) > REACH
                     if far and "lost" not in e:
                         m.unclear.append((i, day, by))
                 elif taker is not None and e.get("of") in self.beings:
@@ -958,7 +1009,7 @@ def _bought_and_built_in(h: History, made: list[Machine]) -> Counter:
     own = defaultdict(list)
     for m in made:
         for i, _, who, what, u in (*m.built, *m.fed):
-            if who == m.maker and what != E:
+            if who == m.maker and what != E and i not in m.by_order:  # what a machine puts in was counted when it was given to that machine
                 own[who].append((i, "in", what, u))
     for a, b in swaps(h.gives):
         pay, lot = (a, b) if a["what"] == E else (b, a)
@@ -1341,6 +1392,48 @@ def _lift(words: Words, audit_limit: int) -> dict:
     }
 
 
+# ---------------------------------------------------------------------- machines that take orders
+
+
+def _crews(h: History) -> dict | None:
+    """What bodies did under orders. None for a history in which there are no orders."""
+    follow, orders, built, pairs = Followers(), [], 0, set()
+    times, gave, took = Counter(), defaultdict(Counter), defaultdict(Counter)
+    for i, e in enumerate(h.log):
+        follow.read(i, e)
+        kind, by = e.get("kind"), e.get("by")
+        boss = follow.boss.get(by)
+        if kind == "orders":
+            orders.append(e)
+        elif kind == "program":
+            built += _program(by) is not None
+        if not e.get("by_orders"):
+            continue
+        times["by machines" if _program(by) is not None else "by the bodies of beings"] += int(e.get("times", 1))
+        if _program(by) is None or kind not in ("give", "take"):
+            continue
+        other = e.get("to") if kind == "give" else e.get("of")
+        whom = "whose_orders_they_follow" if other == boss else "other_beings" if other in h.beings else "machines" if _program(other) is not None else "the_ground"
+        (gave if kind == "give" else took)[whom][e["what"]] += _units(e)
+        if kind == "give" and whom == "other_beings" and boss:
+            pairs.add((boss, other))
+    if not orders and not times:
+        return None
+    told = {name for e in orders for name in e["to"] if name != "self"}
+    return {
+        "note": "what machines hand over is neither a gift nor a swap between beings, and is counted nowhere else. What reached other beings in this way may have been part of a deal; nobody has looked",
+        "orders_given": len(orders),
+        "orders_for_their_own_body": sum(e["to"] == ["self"] for e in orders),
+        "beings_who_gave_orders": len({e["by"] for e in orders}),
+        "machines_that_got_orders": len(told),
+        "machines_built_by_machines": built,
+        "things_done_under_orders": dict(times),
+        "handed_over_by_machines_to": {k: _rounded(v) for k, v in gave.items()},
+        "taken_by_machines_from": {k: _rounded(v) for k, v in took.items()},
+        "owner_receiver_pairs_by_machine": len(pairs),
+    }
+
+
 # ---------------------------------------------------------------------- 6. panel
 
 
@@ -1395,7 +1488,7 @@ def score(game: dict, *, audit_limit: int = 40) -> dict:
         "credit": _credit(h, words, audit_limit),
         "lift": _lift(words, audit_limit),
         "panel_diagnostics": _panel(h, traders),
-    }
+    } | ({"crews": crews} if (crews := _crews(h)) else {})
 
 
 def load_game(target: str) -> dict:

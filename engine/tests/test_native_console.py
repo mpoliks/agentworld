@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 
+from engine.tests.test_native_console_archive import crews_game
 from scripts.swarm.native import console, console_events, institutions_v2
 from scripts.swarm.native.anything import FIRST
 from scripts.swarm.native.bare_hands import BareHands
@@ -203,9 +204,31 @@ def test_a_lasting_state_keeps_its_id_and_says_since_when():
     assert [x["day"] for x in radar.day(7, [], {}, low)] == [7]
 
 
-@pytest.mark.parametrize("path", HISTORIES, ids=lambda p: p.stem)
-def test_radar_and_scorecard_count_the_same(path: Path):
-    game = json.loads(path.read_text())
+def test_what_machines_do_by_order_is_the_work_of_whoever_gave_the_order():
+    """Machine 11 of alice builds machine 12 and works on machine 10; machine 20 of bob brings energy for copper. Nobody has swapped or built together."""
+    by_order = {"by_orders": True, "hour": 2, "till": 20, "times": 4}
+    log = [
+        *({"day": 1, "kind": "program", "number": n, "by": who, "about": about} for n, who, about in ((10, "alice", "dig"), (11, "alice", "build"), (20, "bob", "go"))),
+        {"day": 1, "kind": "build", "number": 10, "by": "alice", "what": "iron", "units": 600},
+        {"day": 1, "kind": "orders", "by": "alice", "to": ["program 11"], "text": "build 6 iron into program 10; build 6 iron into new like program 10"},
+        {"day": 1, "kind": "orders", "by": "bob", "to": ["program 20"], "text": "give 5 energy to alice; take 2 copper from program 10; give 2 copper to bob"},
+        {"day": 2, "kind": "program", "number": 12, "by": "program 11", "about": "dig"},
+        {"day": 2, "kind": "gather", "by": "program 10", "what": "copper", "got": 300, "at": [1, 1]} | by_order,
+        {"day": 2, "kind": "build", "number": 10, "by": "program 11", "what": "iron", "units": 600} | by_order,
+        {"day": 2, "kind": "build", "number": 12, "by": "program 11", "what": "iron", "units": 600} | by_order,
+        {"day": 2, "kind": "give", "by": "program 20", "to": "alice", "what": "energy", "units": 500, "text": ""} | by_order,
+        {"day": 2, "kind": "give", "by": "program 10", "to": "bob", "what": "copper", "units": 200, "text": ""} | by_order,
+    ]
+    alerts = _radar(log)
+    assert Counter(a["kind"] for a in alerts) == {"machine_placed": 4}
+    assert next(a for a in alerts if a["target_id"] == 12)["sub"] == "by program 11, which follows the orders of alice: dig"
+    helped = _radar([*log, {"day": 2, "kind": "build", "number": 12, "by": "bob", "what": "iron", "units": 100}])
+    assert [(a["target_id"], a["sub"]) for a in helped if a["kind"] == "multi_builder_machine"] == [(12, "Built by alice and bob")]
+
+
+@pytest.mark.parametrize("path", [*HISTORIES, None], ids=lambda p: p.stem if p else "crews")
+def test_radar_and_scorecard_count_the_same(path: Path | None):
+    game = json.loads(path.read_text() if path else crews_game())
     card = institutions_v2.score(game, audit_limit=10**6)
     archive, radar = Archive(game), console_events.Radar(game["minds"])
     alerts = [a for day in range(archive.days[0], archive.days[1] + 1) for a in radar.day(day, archive.rows(day))]
@@ -475,13 +498,13 @@ def test_frames_hold_every_day_whole_and_end_as_it_ended(path: Path):
 
     shown = [c["i"] for f in frames for c in f["comms"]]
     drawn = [a["i"] for f in frames for a in f["arcs"]]
-    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] in ("say", "give", "wrote", "build", "born", "asleep", "woke", "died")]
+    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] in ("say", "give", "wrote", "build", "born", "broken", "asleep", "woke", "died")]
     assert len(shown) == len(set(shown)) and len(drawn) == len(set(drawn))
     for f in frames:
         assert f["comms_total"] == len(f["comms"]) and f["arcs_total"] == len(f["arcs"])
         for c in f["comms"]:
             e = log[c["i"]]
-            assert e["day"] == f["day"] + bool(c.get("night"))
+            assert e["day"] == f["day"] + (c["kind"] in ("asleep", "woke", "died"))  # found out in the morning, and so written down
             if e["kind"] in ("say", "wrote"):
                 assert c["text"] == e["text"] and "cut" not in c  # no day of these has too many words
             if e["kind"] == "say":
@@ -632,6 +655,117 @@ def test_a_recorded_machine_has_at_most_the_matter_that_is_said(tmp_path: Path):
 
 
 # ---------------------------------------------------------------------- the list of worlds
+# ------------------------------------------------------------------ worlds in which machines walk and take orders
+def _crews(folder: Path) -> tuple[dict, dict]:
+    game = json.loads(crews_game())
+    return game, console.build_recorded_payload(_write(folder, game))
+
+
+def test_frames_show_machines_with_their_orders_and_what_they_did(tmp_path: Path):
+    game, world = _crews(tmp_path)
+    assert world["by_the_hour"] and world["about"] == "Crews: machines walk and take orders" and world["terrain"]["known"]
+    mornings = {e["day"]: e for e in game["log"] if e["kind"] == "day"}
+    ada, bo = list(game["minds"])[:2]
+    for f in world["frames"]:
+        after = mornings[f["day"] + 1]
+        assert {m["id"]: [m["x"], m["y"]] for m in f["machines"]} == {int(n): v[0] for n, v in after["programs"].items()}
+        assert f["metrics"]["machines_with_orders"] == sum("orders" in m for m in f["machines"]) and f["metrics"]["machines_in_trouble"] == sum("trouble" in m for m in f["machines"])
+        assert not any(a["from"].startswith("program ") for a in f["arcs"])
+        for m in (*f["machines"], *f["people"]):
+            assert all(m.get(k, True) for k in ("boss", "orders", "trouble", "did")), "what does not apply is left out"
+    first, last = world["frames"][0], world["frames"][-1]
+    told = [e for e in game["log"] if e["kind"] == "orders" and e["by"] == ada]
+    digger, _, porter, idle = ({m["name"]: m for m in first["machines"]}[e["to"][0]] for e in told[:4])
+    assert digger["boss"] == ada and digger["orders"] == told[0]["text"] and digger["did"]["tiles"] > 3
+    assert porter["did"]["gave"]["energy"] >= 1.5 and first["metrics"]["deliveries"] >= 3
+    assert idle["trouble"].endswith("it cannot go by itself") and "tiles" not in idle.get("did", {})
+    # The machine that a machine built belongs to the being whose orders the builder follows, and does what its model does.
+    child = next(m for m in first["machines"] if "made_by" in m)
+    assert (child["maker"], child["boss"], child["builders"], child["orders"], child["does"]) == (ada, ada, [ada], digger["orders"], digger["does"])
+    assert "orders" not in next(m for m in last["machines"] if m["name"] == digger["name"]), "they were taken away on the last day"
+    assert next(p for p in first["people"] if p["name"] == bo)["orders"].endswith("; work 1 hours")
+    pieces = [c for f in world["frames"] for c in f["comms"]]
+    assert {c["to"] for c in pieces if c["kind"] == "orders" and c["by"] == bo} == {"their own body"}
+    assert next(c for c in pieces if c["i"] == game["log"].index(told[0]))["to"] == f"machine {digger['id']}"
+    assert [c["text"] for c in pieces if c["kind"] == "broken"] == [f"machine {next(e['number'] for e in game['log'] if e['kind'] == 'broken')} fell to pieces"]
+    assert all(c["hour"] <= 24 for c in pieces)
+
+
+def test_old_worlds_have_no_keys_for_orders():
+    world = console.build_recorded_payload(WHOLE / "free-live-shared-1600.json")
+    assert not world["by_the_hour"] and "machine_tiles" not in world["frames"][-1]["metrics"]
+    assert not any({"boss", "orders", "trouble", "did", "made_by", "cut"} & set(m) for f in world["frames"] for m in (*f["machines"], *f["people"]))
+
+
+def test_several_machines_are_named_in_few_words():
+    some = lambda *ns: [f"program {n}" for n in ns]
+    assert console._machines(["self"]) == "their own body"
+    assert console._machines(some(7)) == "machine 7"
+    assert console._machines(some(7, 8)) == "machines 7 and 8"
+    assert console._machines(some(12, 3, 4, 5, 20)) == "machines 3 to 5, 12 and 20"
+
+
+def test_machines_of_the_same_design_do_the_same(tmp_path: Path):
+    """The engineer judges each design once, and only the first machine of it has that in the log."""
+    begun = [e for n in (1, 2, 3) for e in ({"day": 1, "kind": "program", "number": n, "by": "Ada", "at": [n, 1], "about": "A windmill", "code": ""}, {"day": 1, "kind": "build", "number": n, "by": "Ada", "what": "iron" if n < 3 else "clay", "units": 800, "strength": 1})]
+    rated = {"day": 1, "kind": "rated", "number": 1, "text": "A windmill", "shares": {"iron": 100}, "does": {"wind": 0.7}, "why": ""}
+    log = [begun[0], begun[1], rated, *begun[2:], {"day": 2, "kind": "day", "people": {"Ada": [[1, 1], 1, 100, 0]}, "programs": {str(n): [[n, 1], {}, 1, 0, None] for n in (1, 2, 3)}}]
+    frame = console.build_recorded_payload(_write(tmp_path, {**_history([], days=1), "log": log}))["frames"][0]
+    assert [m["does"] for m in frame["machines"]] == [{"wind": 0.7}, {"wind": 0.7}, {}]
+
+
+def test_a_frame_with_hundreds_of_machines_stays_small(tmp_path: Path):
+    """Each has long orders and a trouble. The page gets whole steps of them, and the archive has the rest."""
+    steps = "; ".join(f"go to {k} {k}; work until 12 copper; give all copper to Ada" for k in range(8))
+    ns = range(1, 501)
+    log = [
+        *({"day": 1, "kind": "program", "number": n, "by": "Ada", "at": [n % 28, 1], "about": f"a digger on legs, number {n}", "code": "", "hour": 1} for n in ns),
+        {"day": 1, "kind": "orders", "by": "Ada", "to": [f"program {n}" for n in ns], "text": steps, "hour": 2},
+        *({"day": 1, "kind": "gather", "by": f"program {n}", "what": "copper", "got": 212, "at": [n % 28, 1], "hour": 3, "till": 20, "times": 9, "by_orders": True} for n in ns),
+        {"day": 1, "kind": "ways", "hour": 24, "ways": {f"program {n}": [[h, n % 28, h] for h in range(4)] for n in ns}, "stuck": [[n, "step 2, work until copper >= 12: there is nothing for it to work on here"] for n in ns]},
+        {"day": 2, "kind": "day", "people": {"Ada": [[1, 1], 1, 100, 0]}, "programs": {str(n): [[n % 28, 3], {"copper": 212}, 1, 0, None] for n in ns}},
+    ]
+    path = _write(tmp_path, {**_history([], days=1), "log": log})
+    frame = console.build_recorded_payload(path)["frames"][0]
+    assert len(frame["machines"]) == 500 and frame["metrics"]["machine_tiles"] == 1500 and frame["metrics"]["deliveries"] == 0
+    for m in frame["machines"]:
+        assert m["cut"] and steps.startswith(m["orders"] + ";") and m["did"] == {"got": {"copper": 2.12}, "tiles": 3}
+    assert len(json.dumps(frame)) < 500 * 600
+    assert next(c for c in frame["comms"] if c["kind"] == "orders")["to"] == "machines 1 to 500"
+    assert Archive(json.loads(path.read_text())).machine(500)["orders"][0]["text"] == steps
+
+
+def test_a_demo_in_which_machines_walk():
+    eng = console.ConsoleEngine()
+    try:
+        snap = eng.start_live(world_kind="crews")
+        assert snap["label"] == console.DEMO_LABEL and snap["world_label"] == "Crews: machines walk and take orders" and snap["demo"]
+        for _ in range(7):
+            snap = eng.step_day()
+        assert snap["error"] is None and snap["metrics"]["machines_with_orders"] and snap["metrics"]["machine_tiles"]
+        walker = next(m for m in snap["machines"] if m.get("did", {}).get("tiles"))
+        assert walker["boss"] == walker["maker"] and "go to" in walker["orders"]
+        played = eng.archive().day(snap["day"] - 1)
+        end = played["start"] | {who: way[-1][1:] for who, way in played["ways"].items()}
+        assert all(end[p["name"]] == [p["x"], p["y"]] for p in snap["people"] if p["alive"])
+        who = snap["people"][0]["name"]
+        eng.possess(who, True)
+        after = eng.intervene_act(who, {"do": "orders", "to": "self", "what": "", "units": 0, "text": "work 2 hours"})["snapshot"]
+        assert next(p for p in after["people"] if p["name"] == who)["orders"] == "work 2 hours"
+        assert eng.step_day()["day"] == snap["day"] + 1
+    finally:
+        eng.close()
+
+
+def test_a_world_of_crews_is_called_by_its_name(shelves):
+    whole, _ = shelves
+    game = json.loads(crews_game())
+    for name in ("crews-bare-free-live-shared-1801", "crews-sample-905"):  # the name its runner gives, and one that says nothing
+        _write(whole, {**game, "name": name})
+    assert {r["about"] for r in console.list_recordings() if r["name"].startswith("crews")} == {"Crews: machines walk and take orders"}
+    assert set(console.WORLD_LABELS) == set(console.WORLD_CLASSES)
+
+
 def _look(day: int) -> dict:
     return {"day": day, "kind": "look", "by": "Ada", "text": "a word with \"kind\":\"wrote\" in it"}
 

@@ -9,6 +9,9 @@ so that the number of alerts of a kind over a whole history is the number on the
 ``deep_well_strike``      ``continuity.wells``
 ``setoff_mention``        ``credit.setoff_and_deposit_candidates_count``: a search for words, which nobody has checked
 ========================  ===================================================================
+
+What a machine does by order (``crews.py``) is no gift and no swap. A machine that is built by a machine belongs to the being whose orders
+the builder follows, if the history says whose they are (``institutions_v2.Followers``).
 """
 
 from __future__ import annotations
@@ -56,6 +59,7 @@ class Radar:
 
     def __init__(self, beings: Iterable[str] = ()) -> None:
         self.beings = set(beings)
+        self.follow = institutions_v2.Followers()
         self.maker: dict[int, str] = {}
         self.locker: dict[int, str] = {}
         self.first: set[int] = set()  # the machines that were there at the beginning
@@ -94,17 +98,19 @@ class Radar:
 
     def _event(self, day: int, i: int, e: dict, tell: Callable[..., None]) -> None:
         kind, by, number = e.get("kind"), str(e.get("by") or ""), e.get("number")
+        self.follow.read(i, e)
+        owner = self.follow.owner(by) or by
         if kind == "program":
-            self.maker[number] = self.locker[number] = by
+            self.maker[number] = self.locker[number] = owner
             if e.get("day") == 1 and e.get("about") in FIRST_ABOUTS:
                 self.first.add(number)
                 return
-            tell("info", "machine_placed", "machine", number, f"Machine {number} begun", f"by {by}: {_excerpt(e.get('about'), limit=90)}", i=i)
+            tell("info", "machine_placed", "machine", number, f"Machine {number} begun", f"by {by}{f', which follows the orders of {owner}' if owner != by else ''}: {_excerpt(e.get('about'), limit=90)}", i=i)
         elif kind == "build":
-            self.maker.setdefault(number, by)
+            self.maker.setdefault(number, owner)
             before = len(self.builders[number])
-            if by in self.beings and e.get("units", 0) > 0:
-                self.builders[number].add(by)
+            if owner in self.beings and e.get("units", 0) > 0:
+                self.builders[number].add(owner)
             if number not in self.first and before == 1 and len(self.builders[number]) == 2:
                 tell("inst", "multi_builder_machine", "machine", number, f"Machine {number} has a second builder", f"Built by {' and '.join(sorted(self.builders[number]))}", i=i)
         elif kind in ("gather", "burn", "smelt") and by.startswith("program ") and e.get("got", 0) > 0:
