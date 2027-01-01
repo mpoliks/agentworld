@@ -11,6 +11,8 @@ from scripts.swarm.native import crews_counts, crews_freeze, institutions_v2
 
 
 def reason(text):
+    if text == 'say in "text" what you write':
+        return "missing writing"
     try:
         return crews_freeze.classify(text)
     except ValueError:
@@ -45,6 +47,11 @@ def review(game):
             "nonempty_orders": sum(e["kind"] == "orders" and bool(e.get("text")) for e in events),
         })
     firms = score["firms"]
+    completed = [e for e in log if 1 <= e["day"] <= len(days)]
+    kinds = Counter(e["kind"] for e in completed)
+    machine_events = Counter(
+        e["kind"] for e in completed if crews_counts.machine(e.get("by"))
+    )
     return {
         "seed": game["seed"], "completed_days": len(days),
         "unread": score["overview"]["answers_unread"],
@@ -52,6 +59,11 @@ def review(game):
         "days": daily,
         "three_day_windows": max(0, len(days) - 2),
         "windows_below_refusal_threshold": screen(days),
+        "force_events": kinds["force"],
+        "weapon_events": kinds["weapon"],
+        "machine_actions": dict(machine_events),
+        "enterprise_hubs": firms["enterprise_hubs_count"],
+        "matter_by_window": score["overview"]["matter_built_by_10d_window"],
         "swaps": firms["total_swaps"],
         "recurring_pairs": firms["recurring_supplier_pairs_count"],
         "new_machines": firms["new_machines_begun"],
