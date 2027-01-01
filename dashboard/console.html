@@ -157,6 +157,8 @@
   .act.f-words { border-left-color: var(--green); }
   .act.f-gifts { border-left-color: var(--amber); color: #ffe9b0; }
   .act.f-books { border-left-color: #b79bff; }
+  .act.k-crew { border-left-color: var(--amber); color: #fff; }
+  .act.k-orders { border-left-color: #ffa63a; }
   .act.f-news { border-left-color: var(--cyan); color: #fff; background: rgba(28, 74, 92, 0.35); }
   .act.k-died { border-left-color: var(--red); background: rgba(110, 22, 28, 0.5); }
   .act.k-asleep { border-left-color: #ff9f43; }
@@ -313,6 +315,22 @@
   .bar-n { font-size: 12px; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sums { font-family: var(--read); font-size: 13px; color: var(--soft); }
   .built { border-left: 3px solid #35505d; padding-left: 8px; }
+  body { font-variant-ligatures: none; } /* ">=" has to stay two signs, as it was written */
+  body.demo.has-drawer #wl-unit-info :is(.unit-model, .opt-col), body.demo .has-drawer #wl-unit-info :is(.unit-model, .opt-col) { display: none; }
+  .steps { margin: 4px 0; padding-left: 26px; }
+  .steps li { padding: 2px 6px; border-left: 2px solid #35505d; margin-bottom: 2px; }
+  .steps li::marker { color: var(--muted); }
+  .steps li.stuck { border-left-color: var(--amber); background: rgba(255, 190, 70, 0.10); }
+  .trouble-box { border-left: 3px solid var(--amber); background: #1a1508; padding: 7px 10px; margin: 6px 0; }
+  .did { width: 100%; border-collapse: collapse; }
+  .did td { padding: 4px 6px 4px 0; border-bottom: 1px solid #1d2b33; vertical-align: top; }
+  .did td:first-child { color: var(--muted); width: 74px; }
+  #crew ~ .did td:first-child { width: 130px; }
+  .crew-row { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-left: 3px solid #35505d; color: inherit; font: inherit; padding: 4px 8px; cursor: pointer; }
+  .crew-row:hover, .crew-row:focus-visible { background: #14252d; }
+  .crew-row b { white-space: nowrap; color: var(--cyan); font-weight: 600; }
+  .crew-row span { flex: 1; color: var(--muted); }
+  .crew-row i { color: var(--amber); font-style: normal; white-space: nowrap; }
   .sources .bar-row { grid-template-columns: 132px 1fr 136px; }
   .sources .bar-n { text-align: right; }
 

@@ -7,8 +7,9 @@ import { DEMO_LINE, WorldLabHUD } from './hud.js';
 import { WorldWords } from './reader_data.js';
 import { Reader } from './reader.js';
 import { BeingPanel } from './reader_being.js';
+import { MachinePanel } from './reader_machine.js';
 import { Feed, timeActs } from './reader_feed.js';
-import { actWords, clock, esc, machineNumber, modelColor, num } from './reader_text.js';
+import { actWords, clock, esc, machineNumber, modelColor, num, sumUpCrews } from './reader_text.js';
 import { sfx } from './sfx.js';
 
 const FIRST_CHOICE = 'free-live-shared-1600'; // when the server names no default
@@ -75,6 +76,17 @@ class WorldLabApp {
       day: () => this.currentFrame?.day ?? 1,
       onView: (view) => this._onReader(view),
     });
+    this.machine = new MachinePanel({
+      words: this.words,
+      frame: () => this.currentFrame,
+      frames: () => this.state.frames,
+      day: () => this.currentFrame?.day ?? 1,
+      mode: () => this.state.mode,
+      model: (name) => this._models.get(name),
+      where: (id) => this._where({ type: 'machine', id }),
+      isPast: (i) => this._isPast(i),
+      refresh: (id) => { if (this.state.selection?.type === 'machine' && Number(this.state.selection.id) === Number(id)) this.hud.renderDrawer(this.hudState); },
+    });
     this.being = new BeingPanel({
       words: this.words,
       frame: () => this.currentFrame,
@@ -86,7 +98,8 @@ class WorldLabApp {
       portrait: (model) => sprites.getPortraitUrl(model),
       hasMaterials: () => this.state.mode === 'live' || (this._materials ??= this.state.frames.some((f) => (f.people || []).some((p) => Object.keys(p.inv || {}).length))),
       morning: () => this._morning,
-      isPast: (i) => !this.state.timed || (this.state.acts.find((a) => a.i === i)?.t ?? 0) <= this.state.hour,
+      crew: (name) => this.state.acts.find((a) => a.kind === 'crew' && a.by === name)?.crew,
+      isPast: (i) => this._isPast(i),
       refresh: (name) => { if (this.state.selection?.id === name) this.hud.renderDrawer(this.hudState); },
     });
 
@@ -174,7 +187,13 @@ class WorldLabApp {
       actsTotal: this._loading ? null : this.feed.total,
       lastAct: (name) => this._lastAct(name),
       beingHtml: (name) => this.being.html(name),
+      machineHtml: (m) => this.machine.html(m),
     };
+  }
+
+  /** Whether something of the day shown has happened by the hour shown. */
+  _isPast(i) {
+    return !this.state.timed || (this.state.acts.find((a) => a.i === i)?.t ?? 0) <= this.state.hour;
   }
 
   /** The last thing a being did by now, words before the rest when both came together. */
@@ -182,7 +201,7 @@ class WorldLabApp {
     let last = null;
     for (const a of this.state.acts) {
       if (this.state.timed && a.t > this.state.hour) break;
-      if (a.by === name) last = a;
+      if (a.by === name && a.kind !== 'crew') last = a;
     }
     return last;
   }
@@ -222,6 +241,7 @@ class WorldLabApp {
     try {
       const res = await apiJson('/api/recordings');
       this.state.recordings = res.recordings || [];
+      this.state.worldKinds = res.worlds;
       this._default = res.default || this.state.recordings.find((r) => r.id === FIRST_CHOICE)?.id || this.state.recordings[0]?.id || null;
     } catch (err) {
       this.toast(`The list of worlds could not be read: ${err.message}`, 'warn');
@@ -429,7 +449,7 @@ class WorldLabApp {
     const day = Math.max(1, snap.day - 1);
     const got = await this.words.day(day);
     if (this.state.liveSnap !== snap || this.state.mode !== 'live') return;
-    const acts = got?.acts.length ? got.acts : this._actsOfFrame(snap);
+    const acts = got?.acts.length ? this._inShort(got) : this._actsOfFrame(snap);
     this.state.acts = timeActs(acts);
     this.feed.setDay(this.state.acts, false);
     this.feed.show(Infinity);
@@ -499,13 +519,25 @@ class WorldLabApp {
     s.timed = Boolean(got);
     s.guessed = got?.hours === 'guessed';
     this.planet.setDayActs(got?.start ? got : null, s.frames[s.replayIdx - 1] || null);
-    s.acts = got ? timeActs(got.acts, this._nightOnTheGlobe(got.acts)) : timeActs(this._actsOfFrame(this.currentFrame));
+    s.acts = got ? timeActs(this._inShort(got), this._nightOnTheGlobe(got.acts)) : timeActs(this._actsOfFrame(this.currentFrame));
     this.feed.setDay(s.acts, s.timed);
     this.feed.show(s.hour);
     this._dayLast = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
     this._dayEnd = DAY_END;
     s.hour = Math.min(s.hour, this._dayEnd);
     this.refresh();
+  }
+
+  /** The acts of a day for the list. What machines did by order is one line for each being they listen to. */
+  _inShort(got) {
+    if (!got.acts.some((a) => a.by_orders)) return got.acts;
+    const frames = [this.state.frames[this.state.replayIdx - 1], this.currentFrame];
+    const bosses = new Map();
+    for (const f of frames) for (const m of f?.machines || []) bosses.set(Number(m.id), m.boss || '');
+    for (const a of got.acts) if (a.kind === 'orders') for (const n of a.to || []) if (machineNumber(n) !== null && !bosses.has(machineNumber(n))) bosses.set(machineNumber(n), a.by);
+    const size = new Map();
+    for (const m of this.currentFrame?.machines || []) size.set(m.boss || '', (size.get(m.boss || '') || 0) + 1);
+    return sumUpCrews(got.acts, Object.assign((n) => bosses.get(n), { size: (boss) => size.get(boss) }), got.trouble || {});
   }
 
   /** At what hour the globe shows each act of the night, so that the list says it in the same moment. */
@@ -562,7 +594,7 @@ class WorldLabApp {
       const events = acts?.acts.length ? acts.acts.map((a) => ({ ...a, day, model: model(a.by) })) : early;
       const items = [
         ...talk.map((t) => ({ ...t, hour: hours.get(t.i) })),
-        ...events.filter((a) => ['program', 'removed', 'put down', 'asleep', 'woke', 'died', 'born'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')),
+        ...events.filter((a) => ['program', 'removed', 'put down', 'asleep', 'woke', 'died', 'born', 'orders', 'broken'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')),
       ].sort((a, b) => (a.hour ?? 0) - (b.hour ?? 0) || a.i - b.i);
       s.dayWords = { label: day, items, total: items.length, whole: true };
     } catch (err) {
@@ -637,7 +669,7 @@ class WorldLabApp {
   // --- the camera ----------------------------------------------------------------------------------
 
   _worth(a) {
-    const base = { died: 100, born: 90, program: 62, removed: 45, asleep: 44, woke: 34, rewrite: 30, build: 30, give: 30, open: 18, wrote: 20, say: 16, take: 14, lock: 14, smelt: 12, burn: 12, book: 8 }[a.kind] ?? 2;
+    const base = { died: 100, born: 90, program: 62, removed: 45, asleep: 44, broken: 42, woke: 34, orders: 12, rewrite: 30, build: 30, give: 30, open: 18, wrote: 20, say: 16, take: 14, lock: 14, smelt: 12, burn: 12, book: 8 }[a.kind] ?? 2;
     const names = a.to || [];
     let v = base + Math.min(14, (a.text || '').length / 50);
     if (a.kind === 'give') v += names.some((n) => machineNumber(n) === null) ? Math.min(20, a.units || 0) : -14;
@@ -658,7 +690,7 @@ class WorldLabApp {
       this._coming = null;
     }
     if (!s.follow || !s.replayPlaying || this._loading || this.reader.isOpen || nowSec < this._nextShot || !s.acts.length) return;
-    const only = s.selection?.type === 'agent' ? s.selection.id : null;
+    const only = s.selection?.type === 'agent' ? s.selection.id : s.selection?.type === 'machine' ? `program ${s.selection.id}` : null;
     let pool;
     if (s.timed) {
       const ahead = s.hour + s.speed;
@@ -784,6 +816,14 @@ class WorldLabApp {
     const f = this.currentFrame;
     if (!sel || !f) return null;
     if (sel.type === 'site') return sel;
+    // In a world by the hour the ways tell it, for beings and machines.
+    if (this.state.timed && this.words.peek(`day:${f.day}`)?.ways) {
+      const m = this.planet.plan?.find(sel.type === 'machine' ? `program ${sel.id}` : sel.id);
+      if (m?.placed && this.planet.plan.still === false) {
+        const [x, y] = m.squareAt(Math.min(24, this.state.hour));
+        if (sel.type === 'machine' || (f.people || []).find((p) => p.name === sel.id)?.alive) return { x, y };
+      }
+    }
     if (sel.type === 'machine') return (f.machines || []).find((m) => Number(m.id) === Number(sel.id));
     const p = (f.people || []).find((x) => x.name === sel.id);
     if (!p?.alive) return null;
@@ -815,6 +855,15 @@ class WorldLabApp {
     if (!a) return;
     const name = a.by;
     const isBeing = this._models.has(name);
+    if (a.kind === 'crew' && !isBeing) {
+      this.toast('Nobody gave these machines orders. They work where they stand. A click on one opens it.');
+      return;
+    }
+    if (a.kind === 'crew') {
+      this.showBeing(name);
+      document.getElementById('crew')?.scrollIntoView({ block: 'start' });
+      return;
+    }
     if (isBeing) this.select({ type: 'agent', id: name }, true);
     const others = (a.to || []).filter((n) => n !== name);
     if (a.kind === 'say' || a.kind === 'give') {
@@ -921,6 +970,12 @@ class WorldLabApp {
         this.setFollow(true);
         if (!this.state.replayPlaying) this.togglePlay();
         this.toast(`The camera goes along with ${d.who}. A drag lets go of them.`);
+      },
+      'go-along-machine': (d) => {
+        this._lookAt({ type: 'machine', id: d.id }, 30);
+        this.setFollow(true);
+        if (!this.state.replayPlaying) this.togglePlay();
+        this.toast(`The camera goes along with machine ${d.id}. A drag lets go of it.`);
       },
       'look-machine': (d) => this._lookAt({ type: 'machine', id: d.id }),
       books: (d) => this.reader.open({ v: 'books', who: d.who, ...(d.i ? { i: Number(d.i) } : {}), ...(d.day ? { day: Number(d.day) } : {}) }),

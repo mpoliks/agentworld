@@ -111,7 +111,7 @@ export class WorldLabHUD {
       state.timed ? pill('st-clock', 'Hour', '', 'amber', state.guessed ? 'This world kept no clock: the hours are guessed from the order of the acts' : 'The hour of the day') : '',
       state.mode === 'live' ? '' : pill('st-acts', 'Acts', '', 'cyan', 'Acts of this day so far, and in the whole day'),
       pill('', 'Awake', m.living === undefined ? DASH : `${count(m.awake)} of ${count(m.living)}`, '', `Beings awake, of those alive, ${when}`),
-      `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count), '', 'Machines that stand at the end of this day')}</span>`,
+      `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count), '', `Machines that stand at the end of this day${m.machines_with_orders === undefined ? '' : `; ${count(m.machines_with_orders)} have orders, ${count(m.machines_in_trouble)} are in trouble`}`)}</span>`,
       pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', `Energy brought up by machines from the deep since day 1, ${when}`),
       `<span class="opt">${pill('st-alt', 'Height', '')}</span>`,
       typeof spend === 'number' ? pill('', 'Spent', `$${spend.toFixed(2)}`, 'amber') : '',
@@ -186,7 +186,7 @@ export class WorldLabHUD {
     el.querySelectorAll('[data-spd]').forEach((b) => b.classList.toggle('active', Number(b.dataset.spd) === state.speed));
     const follow = el.querySelector('#tp-follow');
     follow.classList.toggle('active', state.follow);
-    text('tp-follow', !state.follow ? 'Camera: yours' : state.selection?.type === 'agent' ? `Camera: ${state.selection.id}` : 'Camera: events');
+    text('tp-follow', !state.follow ? 'Camera: yours' : state.selection?.type === 'agent' ? `Camera: ${state.selection.id}` : state.selection?.type === 'machine' ? `Camera: machine ${state.selection.id}` : 'Camera: events');
     el.querySelector('#tp-stop').hidden = state.mode !== 'tail';
     el.querySelector('.hours').hidden = !state.timed;
     text('tp-plain', state.timed ? '' : 'This day is shown as a whole');
@@ -304,9 +304,9 @@ export class WorldLabHUD {
       const weak = (machine.strength || 0) < 0.4;
       put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/buildings/${esc(machine.kind || 'dig')}.png" alt=""></div>${tag(`machine ${machine.id}`, weak ? '#ff9c9c' : '#9ef3ff')}`);
       put(info, `
-        <div class="unit-head"><span class="unit-name">Machine ${esc(machine.id)}</span><span class="unit-model">${machine.maker ? `begun by ${esc(machine.maker)}` : ''}</span><span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'Locked' : 'Open'}</span></div>
-        <div class="unit-line"><span><b>${num(machine.deep_energy, 1)}</b> deep energy so far</span><span><b>${num(machine.energy, 1)}</b> energy in store</span><span class="opt-col">strength <b>${num(machine.strength, 2)}</b></span></div>
-        <button type="button" class="unit-say" data-do="machine" data-id="${esc(machine.id)}">${esc(machine.about)}</button>`);
+        <div class="unit-head"><span class="unit-name">Machine ${esc(machine.id)}</span><span class="unit-model">${machine.boss ? `listens to ${esc(machine.boss)}` : machine.maker ? `begun by ${esc(machine.maker)}` : ''}</span><span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'Locked' : 'Open'}</span></div>
+        <div class="unit-line">${machine.boss && !machine.deep_energy ? '' : `<span><b>${num(machine.deep_energy, 1)}</b> deep energy so far</span>`}<span><b>${num(machine.energy, 1)}</b> energy in store</span><span class="opt-col">strength <b>${num(machine.strength, 2)}</b></span></div>
+        <button type="button" class="unit-say" data-do="machine" data-id="${esc(machine.id)}">${esc(machine.orders ? `Orders: ${machine.orders}` : machine.about)}</button>`);
     } else if (site) {
       const store = (snap?.stores || snap?.terrain?.stores || []).find((st) => st.x === site.x && st.y === site.y);
       const pic = (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
@@ -339,7 +339,7 @@ export class WorldLabHUD {
       const who = esc(agent.name);
       put(card, `<button type="button" class="xbtn" data-do="being" data-who="${who}">All about ${who}</button><button type="button" class="xbtn" data-do="books" data-who="${who}">Their books</button><button type="button" class="xbtn" data-do="talk" data-who="${who}">Conversations</button>`);
     } else if (machine) {
-      put(card, `<button type="button" class="xbtn" data-do="machine" data-id="${esc(machine.id)}">All about it</button>${machine.maker ? `<button type="button" class="xbtn" data-do="being" data-who="${esc(machine.maker)}">Who began it</button>` : ''}`);
+      put(card, `<button type="button" class="xbtn" data-do="machine" data-id="${esc(machine.id)}">All about it</button>${machine.boss ? `<button type="button" class="xbtn" data-do="being" data-who="${esc(machine.boss)}">Whom it listens to</button>` : machine.maker ? `<button type="button" class="xbtn" data-do="being" data-who="${esc(machine.maker)}">Who began it</button>` : ''}`);
     } else {
       put(card, '<button type="button" class="xbtn" data-do="nav" data-to="beings">List of beings</button><button type="button" class="xbtn" data-do="nav" data-to="books">Read the books</button><button type="button" class="xbtn" data-do="nav" data-to="search">Search all words</button>');
     }
@@ -450,7 +450,7 @@ export class WorldLabHUD {
         <h3>Demo</h3>
         <p class="explain"><b>${DEMO_LINE}.</b> In it you can command a being and change the world. Nothing in it is a result.</p>
         <div class="form-grid">
-          <label>World<select id="m-kind" class="wl-input"><option value="bare_hands">Bare hands</option><option value="free_words">Free words</option></select></label>
+          <label>World<select id="m-kind" class="wl-input">${Object.entries(state.worldKinds || { bare_hands: 'Bare hands', free_words: 'Free words' }).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>
           <label>Seed<input id="m-seed" type="number" class="wl-input" placeholder="as it is"></label>
           <label>Beings<select id="m-people" class="wl-input"><option>50</option><option>100</option><option>200</option></select></label>
           <label>Map<select id="m-size" class="wl-input"><option value="">Natural size</option><option value="20">20 by 20</option><option value="64">64 by 64</option><option value="200">200 by 200</option></select></label>
@@ -507,24 +507,9 @@ export class WorldLabHUD {
     const sel = state.selection;
     if (sel?.type === 'agent') return { title: 'Being', key: `being:${sel.id}`, body: state.beingHtml(sel.id) };
     const m = sel?.type === 'machine' ? (state.currentFrame?.machines || []).find((x) => Number(x.id) === Number(sel.id)) : null;
-    if (m) return { title: 'Machine', key: `machine:${m.id}`, body: this._machine(m, state) };
+    if (m) return { title: 'Machine', key: `machine:${m.id}`, body: state.machineHtml(m) };
     if (sel?.type === 'machine') return { title: 'Machine', body: `<p class="empty">Machine ${esc(sel.id)} does not stand on this day.</p>` };
     return { title: 'Nobody chosen', body: '<p class="empty">Click a figure on the globe, or a name in any list.</p>' };
-  }
-
-  _machine(m, state) {
-    const models = Object.fromEntries((state.currentFrame?.people || []).map((p) => [p.name, p.model]));
-    const does = Object.entries(m.does || {}).map(([k, v]) => `${esc(k)} ${num(v, 2)}`).join(', ');
-    return `
-      <div class="being-top" style="--c:#9ef3ff"><img src="/world_lab/assets/buildings/${esc(m.kind || 'dig')}.png" alt="" style="object-fit:contain">
-        <div><div class="being-name">Machine ${esc(m.id)}</div><div class="being-model">at ${esc(m.x)},${esc(m.y)}</div><span class="st-pill ${m.locked ? 'warn' : 'ok'}">${m.locked ? 'Locked' : 'Open'}</span></div></div>
-      <div class="doors"><button type="button" class="xbtn" data-do="look-machine" data-id="${esc(m.id)}">Look at it</button></div>
-      <h3>What it is, in its maker's words</h3>
-      <div class="words">${esc(m.about)}</div>
-      <h3>Who built it</h3>
-      <div>${[...new Set([m.maker, ...(m.builders || [])])].filter(Boolean).map((b) => `${nameTag(b, models[b])}${b === m.maker ? ' <span class="dim">began it</span>' : ''}`).join('<br>') || DASH}</div>
-      <h3>${state.mode === 'live' || state.currentFrame.under_way ? 'Now' : 'At the end of this day'}</h3>
-      <dl class="facts"><dt>Deep energy</dt><dd><b>${num(m.deep_energy, 2)}</b> brought up so far</dd><dt>In store</dt><dd><b>${num(m.energy, 2)}</b> energy</dd><dt>Body</dt><dd>${state.mode === 'live' ? '' : 'at most '}<b>${num(m.matter_total, 1)}</b> of material, strength ${num(m.strength, 2)}</dd>${does ? `<dt>Does</dt><dd>${does}</dd>` : ''}</dl>`;
   }
 
   // --- scorecard -------------------------------------------------------------------------------
@@ -594,6 +579,11 @@ export class WorldLabHUD {
     row('Pairs that traded again and again', 'firms.recurring_supplier_pairs_count'), row('Owners whose new machine gave something and who bought material', 'firms.enterprise_hubs_count'),
     row('Goods handed on by one who had none of their own', 'firms.goods_handed_on.times_without_a_source_of_their_own'),
   )}${prices.length ? `<table class="nums models"><tr><th>Energy for one unit</th><th>swaps</th><th>lowest</th><th>highest</th><th>middle</th></tr>${prices.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v.n_swaps, 0)}</td><td>${v.min > 0 && v.min < 0.005 ? 'under 0.01' : num(v.min, 2)}</td><td>${num(v.max, 2)}</td><td>${num(v.median, 2)}</td></tr>`).join('')}</table>` : ''}
+      ${get('crews.orders_given') === undefined ? '' : `<h3>Machines under orders</h3>${table(
+    row('Orders given', 'crews.orders_given'), row('Of these, for their own body', 'crews.orders_for_their_own_body'), row('Beings who gave orders', 'crews.beings_who_gave_orders'),
+    row('Machines that got orders', 'crews.machines_that_got_orders'), row('Machines built by machines', 'crews.machines_built_by_machines'),
+    row('Things done by machines under orders', 'crews.things_done_under_orders.by machines'), row('Things done by bodies of beings under orders', 'crews.things_done_under_orders.by the bodies of beings'),
+  )}<p class="explain">What machines brought to those they listen to:</p>${bars(get('crews.handed_over_by_machines_to.whose_orders_they_follow'), 1)}`}
       <h3>Mentions <small>leads to read, no proof</small></h3>
       <p class="explain">These count words that beings said or wrote. A person has to read them: they do not show that such a thing existed.</p>
       ${table(

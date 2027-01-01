@@ -1,8 +1,9 @@
 // WORLD LAB · One being: state, energy over the days, dealings, buildings, latest private note,
 // and the doors to their books and conversations. Shown in the left drawer.
 
-import { DASH, count, esc, foldable, modelColor, num, plural } from './reader_text.js';
+import { DASH, amounts, count, esc, foldable, listed, modelColor, num, plural } from './reader_text.js';
 import { partners } from './reader.js';
+import { crewOf } from './reader_machine.js';
 
 const W = 340;
 const H = 74;
@@ -10,7 +11,7 @@ const TOP = 6;
 const BOTTOM = 58;
 
 export class BeingPanel {
-  /** host: { words, frame(), day(), track(name), where(name), goneMachines(), portrait(model), mode(), hasMaterials(), morning(), isPast(i), refresh(name) } */
+  /** host: { words, frame(), day(), track(name), where(name), goneMachines(), portrait(model), mode(), hasMaterials(), morning(), crew(name), isPast(i), refresh(name) } */
   constructor(host) {
     this.host = host;
     this._asked = '';
@@ -64,6 +65,8 @@ export class BeingPanel {
       ${this._energy(track, day)}
       <h3>Latest private note</h3>
       ${this._note(name, book, day)}
+      ${crewOf(name, frame, host.crew(name), day)}
+      ${p.orders ? `<h3>Orders for their own body <small>${p.cut ? 'the first steps' : ''}</small></h3><div class="words">${esc(p.orders)}</div>${this._bodyDid(p, day)}` : ''}
       <h3>Dealt with most <small>up to day ${esc(day)}</small></h3>
       ${this._dealings(name, talk, day, agents)}
       <h3>Built</h3>
@@ -151,16 +154,24 @@ export class BeingPanel {
       <p class="sums"><b>Gave other beings</b> ${list(sums.gave)}.<br><b>Got from them</b> ${list(sums.got)}.</p>`;
   }
 
+  /** What their own body did by those orders, out of the frame of the day. */
+  _bodyDid(p, day) {
+    const d = p.did || {};
+    const bits = [amounts(d.got, 2) && `got ${amounts(d.got, 2)}`, amounts(d.gave, 2) && `gave ${amounts(d.gave, 2)}`, amounts(d.took, 2) && `took ${amounts(d.took, 2)}`, d.tiles && `went ${plural(d.tiles, 'square')}`].filter(Boolean);
+    return bits.length ? `<p class="sums"><b>On the whole of day ${esc(day)}</b> their body ${esc(listed(bits))}.</p>` : '';
+  }
+
   _built(name, frame) {
     const mine = (m) => m.maker === name || (m.builders || []).includes(name);
     const own = (frame?.machines || []).filter(mine);
     const gone = this.host.goneMachines().filter(mine);
-    const fallen = gone.length ? `<p class="dim">No longer standing: ${gone.map((m) => `machine ${esc(m.id)} (last seen on day ${esc(m.day)})`).join(', ')}.</p>` : '';
+    const fallen = gone.length ? `<p class="dim">No longer standing: ${gone.slice(0, 12).map((m) => `machine ${esc(m.id)} (last seen on day ${esc(m.day)})`).join(', ')}${gone.length > 12 ? ` and ${count(gone.length - 12)} more` : ''}.</p>` : '';
     if (!own.length) return fallen || '<p class="dim">No machine so far.</p>';
-    return own.map((m) => `<div class="built">
+    const row = (m) => `<div class="built">
       <button type="button" class="link" data-do="machine" data-id="${esc(m.id)}">Machine ${esc(m.id)}</button>
       <span class="dim">${m.maker === name ? (m.initial ? 'theirs from the first day' : 'begun by them') : `helped to build, begun by ${esc(m.maker)}`}${m.deep_energy ? `, ${num(m.deep_energy, 1)} deep energy so far` : ''}</span>
-      ${foldable(m.about, 130)}</div>`).join('') + fallen;
+      ${foldable(m.about, 130)}</div>`;
+    return own.slice(0, 6).map(row).join('') + (own.length > 6 ? `<details><summary>The other ${count(own.length - 6)}</summary>${own.slice(6).map(row).join('')}</details>` : '') + fallen;
   }
 
   /** The value under the pointer, for the energy line. */

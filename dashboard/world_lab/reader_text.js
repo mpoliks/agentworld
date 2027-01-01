@@ -84,7 +84,32 @@ export function partyName(v) {
   return n === null ? String(v ?? '') : `machine ${n}`;
 }
 
+/** "machines 3 to 9 and 12" for a list of machines. */
+function machineList(numbers) {
+  const sorted = [...new Set(numbers)].sort((a, b) => a - b);
+  const runs = [];
+  for (const n of sorted) {
+    const last = runs[runs.length - 1];
+    if (last && n === last[1] + 1) last[1] = n;
+    else runs.push([n, n]);
+  }
+  const parts = runs.flatMap(([a, b]) => (b - a > 1 ? [`${a} to ${b}`] : b > a ? [a, b] : [a]));
+  return `${sorted.length > 1 ? 'machines' : 'machine'} ${listed(parts)}`;
+}
+
+/** "a, b and c" */
+export function listed(parts) {
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : String(parts[0] ?? '');
+}
+
+/** "24.1 sand and 3.0 energy" out of { sand: 24.1, energy: 3 }, the most first. */
+export function amounts(sums, digits = 1) {
+  return listed(Object.entries(sums || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v < 0.5 * 10 ** -digits ? `under ${num(10 ** -digits, digits)}` : num(v, digits)} ${k}`));
+}
+
 export function toLabel(to) {
+  const numbers = Array.isArray(to) ? to.map(machineNumber) : [];
+  if (numbers.length > 1 && numbers.every((n) => n !== null)) return machineList(numbers);
   const s = Array.isArray(to) ? to.map(partyName).join(', ') : String(to ?? '');
   const near = /^(\d+) near$/.exec(s);
   return near ? `the ${near[1]} near` : partyName(s);
@@ -92,7 +117,7 @@ export function toLabel(to) {
 
 const WORDS = new Set(['say', 'wrote']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['died', 'born', 'asleep', 'woke', 'program', 'removed', 'drought']);
+const NEWS = new Set(['died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -125,17 +150,19 @@ export function actWords(a) {
   const stuff = `${a.units === null || a.units === undefined ? '' : `${sums} `}${a.what ?? ''}`.trim();
   const mach = a.number === null || a.number === undefined ? 'a machine' : `machine ${a.number}`;
   const first = Array.isArray(a.to) ? a.to[0] : a.to;
+  // Work done by order comes as the sum of the day.
+  const often = a.by_orders && a.times > 1 ? `, in ${a.times} times` : '';
   const say = (rest, quote = '', secret = '') => ({ who, rest, quote: String(quote ?? ''), secret: String(secret ?? '') });
   switch (a.kind) {
     case 'gather':
-      return say(`${machine === null ? 'digs' : 'brings up'} ${stuff}${place(a.at)}`);
+      return say(`${machine === null ? 'digs' : 'brings up'} ${stuff}${a.by_orders ? ` by the order they gave themselves${often}` : place(a.at)}`);
     case 'move':
       if (a.till !== undefined && a.till <= a.hour) return say(`stays at ${Array.isArray(a.at) ? a.at.join(',') : 'their place'}`);
       return say(`walks to ${Array.isArray(a.at) ? a.at.join(',') : 'another place'}`);
     case 'give':
-      return machineNumber(first) === null ? say(`gives ${actTo(a)} ${stuff}`, a.text) : say(`puts ${stuff} into ${partyName(first)}`, a.text);
+      return machineNumber(first) === null ? say(`gives ${actTo(a)} ${stuff}${often}`, a.text) : say(`puts ${stuff} into ${partyName(first)}${often}`, a.text);
     case 'take':
-      return say(`takes ${stuff} out of ${first ? partyName(first) : mach}`);
+      return say(`takes ${stuff} ${first && machineNumber(first) === null ? 'from' : 'out of'} ${first ? partyName(first) : mach}${often}`);
     case 'say':
       return say(`to ${actTo(a)}`, a.text);
     case 'wrote':
@@ -146,6 +173,15 @@ export function actWords(a) {
       const verb = a.kind === 'book' ? 'writes in' : 'adds to';
       return say(both ? `${verb} both their books` : `${verb} their ${a.private ? 'private' : 'public'} book`, a.text, a.private);
     }
+    case 'orders': {
+      const own = first === a.by || a.to === 'their own body' || (!first && !a.number);
+      if (!a.text) return say(own ? 'takes back the orders for their own body' : `takes back the orders of ${actTo(a)}`);
+      return say(own ? 'gives their own body orders' : `gives ${actTo(a)} orders`, a.text);
+    }
+    case 'broken':
+      return say('falls to pieces');
+    case 'crew':
+      return { who: a.crew.who, rest: crewWords(a.crew), quote: '', secret: '' };
     case 'build':
       return say(`adds ${stuff} to ${mach}`);
     case 'program':
@@ -181,6 +217,89 @@ export function actWords(a) {
   }
 }
 
+const trouble = (c) => (c.trouble ? `${c.trouble === c.size ? (c.size === 1 ? 'it' : 'all') : count(c.trouble)} ${c.trouble === 1 ? 'is' : 'are'} in trouble` : '');
+
+/** What the machines of one being did on a day, in few words. The panel of the being says all of it. */
+function crewWords(c) {
+  const did = [];
+  if (amounts(c.brought)) did.push(`brought them ${amounts(c.brought)}`);
+  const others = [...c.others.entries()].sort((a, b) => sumOf(b[1]) - sumOf(a[1]));
+  if (others.length) did.push(`gave ${partyName(others[0][0])} ${amounts(others[0][1])}${others.length > 1 ? ` and something to ${plural(others.length - 1, 'other')}` : ''}`);
+  if (c.built > 0.05) did.push(`built with ${num(c.built, 1)} of material`);
+  if (!did.length && amounts(c.got)) did.push(`got ${amounts(c.got)} from the land`);
+  const cost = did.length && amounts(c.used) ? ` for ${amounts(c.used)} of theirs` : '';
+  return `${did.length ? listed(did) : 'got nothing done'}${cost}${trouble(c) ? `; ${trouble(c)}` : ''}${amounts(c.own) ? `. ${c.boss} dug ${amounts(c.own)}` : ''}`;
+}
+
+/** The same, whole, as rows [what, how much] for the panel of the being. */
+export function crewRows(c) {
+  const rows = [['Got from the land', amounts(c.got, 2)], ['Brought them', amounts(c.brought, 2)]];
+  for (const [name, what] of [...c.others.entries()].sort((a, b) => sumOf(b[1]) - sumOf(a[1]))) rows.push([`Gave ${partyName(name)}`, amounts(what, 2)]);
+  rows.push(['Took from them', amounts(c.used, 2)], ['Built in', c.built > 0.005 ? `${num(c.built, 2)} of material` : '']);
+  return rows.filter((r) => r[1]);
+}
+
+const sumOf = (o) => Object.values(o).reduce((a, v) => a + v, 0);
+
+/**
+ * In a world in which machines take orders their work of a day is hundreds of sums. Here it becomes one line for each
+ * being they listen to. It stands at the hour at which the last of them was done, for only then is it true.
+ * bossOf(number) tells whom a machine listens to, troubles is { "program 3": "step 2, ..." } of that day.
+ */
+export function sumUpCrews(acts, bossOf, troubles = {}) {
+  const crews = new Map();
+  const team = (number) => {
+    const boss = bossOf(number) || '';
+    if (!crews.has(boss)) crews.set(boss, { boss, brought: {}, others: new Map(), got: {}, used: {}, own: {}, built: 0, ids: new Set(), trouble: 0, till: 0, n: 0, i: null });
+    const c = crews.get(boss);
+    c.ids.add(number);
+    return c;
+  };
+  const add = (sums, a) => { sums[a.what ?? 'things'] = (sums[a.what ?? 'things'] || 0) + (Number(a.units) || 0); };
+  const rest = [];
+  const own = [];
+  for (const a of acts) {
+    const number = a.by_orders ? machineNumber(a.by) : null;
+    if (number === null) {
+      if (a.by_orders && a.kind === 'gather') own.push(a);
+      else rest.push(a.by_orders && a.till ? { ...a, hour: Math.min(24, a.till) } : a);
+      continue;
+    }
+    const c = team(number);
+    const other = a.to?.[0];
+    if (a.kind === 'give' && other === c.boss) add(c.brought, a);
+    else if (a.kind === 'give' && other) {
+      if (!c.others.has(other)) c.others.set(other, {});
+      add(c.others.get(other), a);
+    } else if (a.kind === 'take' && other === c.boss) add(c.used, a);
+    else if (a.kind === 'gather') add(c.got, a);
+    else if (a.kind === 'build') c.built += Number(a.units) || 0;
+    c.till = Math.max(c.till, a.till ?? a.hour);
+    c.i ??= a.i;
+    c.n += 1;
+  }
+  for (const name of Object.keys(troubles)) {
+    const number = machineNumber(name);
+    if (number !== null) team(number).trouble += 1;
+  }
+  for (const a of own) {
+    const c = crews.get(a.by);
+    if (!c) rest.push({ ...a, hour: Math.min(24, a.till ?? a.hour) });
+    else {
+      add(c.own, a);
+      c.n += 1;
+      c.till = Math.max(c.till, a.till ?? a.hour);
+    }
+  }
+  let none = -2;
+  for (const c of crews.values()) {
+    c.size = Math.max(c.ids.size, bossOf.size?.(c.boss) || 0);
+    c.who = c.boss ? `${c.boss}'s ${c.size === 1 ? 'machine' : `${count(c.size)} machines`}` : c.size === 1 ? 'One machine without orders' : `${count(c.size)} machines without orders`;
+    rest.push({ i: c.i ?? (none -= 1), hour: Math.min(24, c.till || 24), kind: 'crew', by: c.boss, to: [], crew: c, sums: c.n });
+  }
+  return rest;
+}
+
 /** Acts of one being in one moment that differ only in amount become one line that keeps every amount. */
 export function groupActs(acts) {
   const out = [];
@@ -195,7 +314,7 @@ export function groupActs(acts) {
       last.n += 1; // what the machine did in its night is said already
       continue;
     }
-    out.push({ ...a, amounts: [a.units], n: 1 });
+    out.push({ ...a, amounts: [a.units], n: a.sums ?? 1 });
   }
   return out;
 }

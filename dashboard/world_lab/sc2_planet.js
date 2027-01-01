@@ -46,7 +46,7 @@ const PLACES = [
   ...[0.065, -0.065, 0.195, -0.195, 0.325, -0.325, 0.45, -0.45].map((x) => [x, 0.42]),
   ...[0.36, -0.36, 0.45, -0.45].map((x) => [x, 0.08]),
 ];
-const MACHINE_PLACES = [[0, -0.08], [0.33, -0.10], [-0.33, -0.10], [0.17, -0.36], [-0.17, -0.36], [0.42, -0.34], [-0.42, -0.34]];
+const MACHINE_PLACES = [[0, -0.08], [0.33, -0.10], [-0.33, -0.10], [0.17, -0.36], [-0.17, -0.36], [0.42, -0.34], [-0.42, -0.34], [0.17, 0.10], [-0.17, 0.10], [0, -0.24], [0.30, -0.22], [-0.30, -0.22], [0.45, 0.04], [-0.45, 0.04], [0, -0.46]];
 
 function kindFromWords(text) {
   const low = String(text || '').toLowerCase();
@@ -85,9 +85,65 @@ class Mover {
   /** The square it stands on or is walking to at an hour. */
   squareAt(h) {
     let x = this.x; let y = this.y;
-    for (const w of this.walks) { if (w.t0 > h) break; x = w.x1; y = w.y1; }
+    for (const w of this.walks) {
+      if (w.t0 > h) break;
+      const next = w.path ? w.path.find((q) => q.t >= h) || w : null;
+      x = next?.x ?? w.x1; y = next?.y ?? w.y1;
+    }
     return [x, y];
   }
+}
+
+// What a history of bodies that walk by the hour says of one of them: points [hour, x, y], to be gone through evenly.
+// Each stretch without a halt becomes one walk. It goes through every point at its hour, and round the corners.
+function walksFrom(points) {
+  const walks = []; let w = null;
+  for (let i = 1; i < points.length; i++) {
+    const [t0, x0, y0] = points[i - 1]; const [t, x, y] = points[i];
+    if (x0 === x && y0 === y) { w = null; continue; }
+    if (!w) { w = { t0, x0, y0, path: [{ t: t0, x: x0, y: y0, gone: 0, vx: 0, vy: 0 }] }; walks.push(w); }
+    const last = w.path[w.path.length - 1];
+    w.path.push({ t: Math.max(t, last.t + 0.05), x, y, gone: last.gone + Math.hypot(x - x0, y - y0), vx: 0, vy: 0 });
+    Object.assign(w, { t1: w.path[w.path.length - 1].t, x1: x, y1: y });
+  }
+  // the pace at a corner, never so fast that it would overshoot
+  const pace = (v0, v1, mean) => (v0 * v1 <= 0 ? 0 : Math.sign(mean) * Math.min(Math.abs(mean), 3 * Math.min(Math.abs(v0), Math.abs(v1))));
+  for (const { path } of walks) {
+    for (let i = 1; i < path.length - 1; i++) {
+      const a = path[i - 1]; const q = path[i]; const b = path[i + 1];
+      for (const [k, v] of [['x', 'vx'], ['y', 'vy']]) q[v] = pace((q[k] - a[k]) / (q.t - a.t), (b[k] - q[k]) / (b.t - q.t), (b[k] - a[k]) / (b.t - a.t));
+    }
+  }
+  return walks;
+}
+
+// Where one who walks is at an hour: the square as a broken number, the place in it, the direction, and the steps done.
+const WAY = { x: 0, y: 0, ox: 0, oy: 0, dx: 0, dy: 0, steps: 0 };
+function wayAt(w, h, places) {
+  const f = clamp((h - w.t0) / (w.t1 - w.t0), 0, 1);
+  // sets out and arrives gently, with an even pace between
+  const e = f < 0.12 ? (f * f) / 0.24 / 0.88 : f > 0.88 ? 1 - ((1 - f) * (1 - f)) / 0.24 / 0.88 : (f - 0.06) / 0.88;
+  const a = places[w.p0]; const b = places[w.p1];
+  WAY.ox = a[0] + (b[0] - a[0]) * e; WAY.oy = a[1] + (b[1] - a[1]) * e;
+  if (!w.path) {
+    WAY.dx = w.x1 - w.x0; WAY.dy = w.y1 - w.y0;
+    WAY.x = w.x0 + WAY.dx * e; WAY.y = w.y0 + WAY.dy * e;
+    WAY.steps = e * (2 + Math.hypot(WAY.dx, WAY.dy) * 2.5);
+    return WAY;
+  }
+  let i = 1; while (i < w.path.length - 1 && w.path[i].t < h) i++;
+  const p = w.path[i - 1]; const q = w.path[i]; const long = q.t - p.t; const k = clamp((h - p.t) / long, 0, 1);
+  const k2 = k * k; const k3 = k2 * k; const at = 3 * k2 - 2 * k3; const out = (k3 - 2 * k2 + k) * long; const into = (k3 - k2) * long;
+  WAY.dx = q.x - p.x; WAY.dy = q.y - p.y;
+  WAY.x = p.x + WAY.dx * at + p.vx * out + q.vx * into; WAY.y = p.y + WAY.dy * at + p.vy * out + q.vy * into;
+  WAY.steps = (p.gone + (q.gone - p.gone) * k) * 2.5;
+  return WAY;
+}
+
+// How strongly something is under way at an hour: up within half an hour, then even, and down again.
+function under(n, h) {
+  const edge = Math.min(0.5, (n.t1 - n.t0) / 2);
+  return h <= n.t0 || h >= n.t1 ? 0 : Math.sin(Math.min(1, (h - n.t0) / edge, (n.t1 - h) / edge) * Math.PI * 0.5);
 }
 
 function programNumber(name) {
@@ -124,6 +180,7 @@ export function planDay(snapshot, day, before = null) {
   const built = new Map((snapshot?.machines || []).map((m) => [Number(m.id), m]));
   const acts = day ? [...(day.acts || [])].sort((a, b) => a.hour - b.hour || a.i - b.i) : [];
   const start = day?.start || {};
+  const ways = day?.ways || null; // in a world by the hour: everybody and every machine that moved
   const fx = [];
 
   // the night is hour 24: its acts are played in the last stretch before it, so that they can be seen
@@ -169,7 +226,14 @@ export function planDay(snapshot, day, before = null) {
   const nextHour = new Map();
   for (let i = acts.length - 1; i >= 0; i--) { acts[i] = { ...acts[i], next: nextHour.get(acts[i].by) ?? 24 }; if (acts[i].hour < (nextHour.get(acts[i].by) ?? 25)) nextHour.set(acts[i].by, acts[i].hour); }
   const ends = new Map();
-  for (const a of acts) {
+  for (const [name, points] of Object.entries(ways || {})) {
+    if (!points.length) continue;
+    const m = mover(name); const last = points[points.length - 1];
+    [, m.x, m.y] = points[0]; m.placed = true;
+    m.walks = walksFrom(points);
+    ends.set(m, { x: last[1], y: last[2], t: last[0] });
+  }
+  for (const a of ways ? [] : acts) {
     if (!a.by || !Array.isArray(a.at) || a.kind === 'born') continue;
     const m = mover(a.by);
     if (m.kind === 'machine' && a.hour >= 24 && a.kind !== 'move') continue; // the frame tells better where it ended the day
@@ -193,11 +257,14 @@ export function planDay(snapshot, day, before = null) {
   }
   for (const a of acts) {
     if (a.kind === 'program') evening += built.has(a.number) ? 3 : -3;
-    if (a.kind === 'removed') evening += built.has(a.number) ? -3 : 3;
+    if (a.kind === 'removed' || a.kind === 'broken') evening += built.has(a.number) ? -3 : 3;
     const p = about.get(a.by);
     if (p?.alive && a.kind === 'asleep') evening += p.awake ? -1 : 1;
   }
   const late = evening > 0;
+
+  // in a world by the hour a machine that did not move was begun where it stands, or stood there the day before
+  if (ways) for (const a of acts) if (a.kind === 'program' && Array.isArray(a.at)) { const m = machine(Number(a.number)); if (!m.placed) { m.x = a.at[0]; m.y = a.at[1]; m.placed = true; } }
 
   for (const b of built.values()) {
     const m = machine(Number(b.id));
@@ -207,11 +274,12 @@ export function planDay(snapshot, day, before = null) {
     if (!m.placed) { m.x = b.x; m.y = b.y; m.placed = true; }
   }
   if (day && before && Number(before.day) === Number(day.day) - 1) {
-    const removed = new Set(acts.filter((a) => a.kind === 'removed').map((a) => a.number));
+    const removed = new Set(acts.filter((a) => a.kind === 'removed' || a.kind === 'broken').map((a) => Number(a.number)));
     for (const b of before.machines || []) {
       const m = removed.has(Number(b.id)) ? machine(Number(b.id)) : machines.get(Number(b.id));
       if (!m) continue;
-      if (!m.data) { m.data = b; m.sort = KINDS.includes(b.kind) ? b.kind : 'dig'; m.strength = Math.max(0.2, Number(b.strength) || 1); m.per = b.matter_total > 0 ? b.matter_total / m.strength : 24; m.x = b.x; m.y = b.y; m.placed = true; }
+      if (!m.data) { m.data = b; m.sort = KINDS.includes(b.kind) ? b.kind : 'dig'; m.strength = Math.max(0.2, Number(b.strength) || 1); m.per = b.matter_total > 0 ? b.matter_total / m.strength : 24; if (!m.placed) { m.x = b.x; m.y = b.y; m.placed = true; } }
+      if (ways) continue;
       if (m.x === b.x && m.y === b.y) continue;
       // it went at an hour nobody wrote down: after it was last met at the old place and before it was first met at the new one
       let t0 = null; let t1 = m.walks.length ? m.walks[0].t0 : 24;
@@ -248,6 +316,13 @@ export function planDay(snapshot, day, before = null) {
     if (sort === 'born') m.from = t;
     m.turns.push({ sort, t0: t, t1: t + d });
   };
+  // What one body did by order with one other on the day comes as a sum. It is handed over in parts, one in each of
+  // the hours in which the two stood nearest to each other; the first and the last hour are known.
+  const handovers = (a, from, to) => {
+    const first = Math.min(a.till, a.hour + 1); const hours = [];
+    for (let t = first; t <= a.till; t += 1) { const p = from.squareAt(t); const q = to.squareAt(t); hours.push([t === first || t + 1 > a.till ? -1 : Math.max(Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])), t]); }
+    return hours.sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, Math.max(1, Math.min(a.times || 1, 24))).map((p) => p[1]);
+  };
   const atNight = new Map();
   for (const a of acts) if (a.hour >= 24) atNight.set(a.by, (atNight.get(a.by) || 0) + 1);
   const nightDone = new Map();
@@ -265,11 +340,12 @@ export function planDay(snapshot, day, before = null) {
     const kind = a.kind;
     if (kind === 'gather' && !byMachine) {
       const t1 = d ? t + d : Math.min(t + 1.2, Math.max(t + 0.4, a.next));
-      person(a.by).digs.push({ t0: t, t1 });
-      fx.push({ sort: 'dig', t0: t, t1, who: a.by, color: materialColor(a.what), what: a.what, units: a.units });
+      const dig = { t0: t, t1 };
+      person(a.by).digs.push(dig);
+      fx.push({ sort: 'dig', dig, t0: t, t1, who: a.by, color: materialColor(a.what), what: a.what, units: a.units });
     } else if (kind === 'gather' || kind === 'ran' || kind === 'smelt' || kind === 'burn') {
       const m = machine(number ?? programNumber(a.by));
-      m.nights.push({ t0: t, t1: t + d, units: kind === 'gather' ? a.units || 0 : 0, what: a.what || 'energy', sort: kind });
+      m.nights.push({ t0: t, t1: t + (d || 1), units: kind === 'gather' ? a.units || 0 : 0, what: a.what || 'energy', sort: kind });
     } else if (kind === 'say') {
       let to = (a.to || []).filter((n) => n !== a.by); let near = false;
       const many = /^(\d+) near/.exec(a.label || (typeof a.to === 'string' ? a.to : ''));
@@ -283,7 +359,11 @@ export function planDay(snapshot, day, before = null) {
       fx.push({ sort: 'say', t0: t, t1: t + 1.5, who: a.by, to, near });
     } else if (kind === 'give' || kind === 'take') {
       const other = a.to?.[0];
-      if (other) {
+      if (other && a.by_orders && a.till > a.hour) {
+        const who = kind === 'give' ? a.by : other; const to = kind === 'give' ? other : a.by;
+        const at = handovers(a, mover(who), mover(to));
+        for (const h of at) fx.push({ sort: 'give', flight: 0.7, t0: Math.max(0, h - 0.35), t1: Math.min(24, h + 0.85), who, to, what: a.what, units: Number(((a.units || 0) / at.length).toFixed(2)), color: materialColor(a.what) });
+      } else if (other) {
         const e = { sort: 'give', t0: t, t1: t + 3.0, who: kind === 'give' ? a.by : other, to: kind === 'give' ? other : a.by, what: a.what, units: a.units || 0, color: materialColor(a.what) };
         if (night) e.t1 = Math.min(24, e.t1);
         fx.push(e);
@@ -306,6 +386,12 @@ export function planDay(snapshot, day, before = null) {
       if (!m.placed) { m.x = a.at[0]; m.y = a.at[1]; m.placed = true; m.sort = 'dig'; m.data = { id: number, kind: 'dig', strength: 1 }; m.strength = 1; m.per = 24; }
       m.until = t + 1.2; m.leaves = t;
       sign(a.by, t, SIGNS.tool);
+    } else if (kind === 'broken') {
+      const m = machine(number);
+      if (m.placed) { m.leaves = Math.min(t, 22.7); m.until = m.leaves + 1.2; if (!m.data) { m.data = { id: number, kind: 'dig', strength: 0 }; m.strength = 0; m.per = 24; m.sort = 'dig'; } }
+    } else if (kind === 'orders') {
+      const to = (a.to || []).filter((n) => n !== a.by);
+      if (to.length) fx.push({ sort: 'say', t0: t, t1: t + 1.5, who: a.by, to, near: to.length > 6, color: AMBER }); else sign(a.by, t, SIGNS.tool);
     } else if (kind === 'asleep' || kind === 'woke' || kind === 'died') {
       const who = a.by || a.name;
       turnOf(who, kind, t, d ?? 1);
@@ -802,14 +888,10 @@ export class UnifiedPlanetEngine {
     let ox = p[0]; let oy = p[1];
     m.walking = null;
     if (walk) {
-      const f = (h - walk.t0) / (walk.t1 - walk.t0); const b = places[walk.p1];
-      if (f >= 1) { x = walk.x1; y = walk.y1; ox = b[0]; oy = b[1]; } else {
-        const a = places[walk.p0];
-        // sets out and arrives gently, with an even pace between
-        const e = f < 0.12 ? (f * f) / 0.24 / 0.88 : f > 0.88 ? 1 - ((1 - f) * (1 - f)) / 0.24 / 0.88 : (f - 0.06) / 0.88;
-        x = walk.x0 + (walk.x1 - walk.x0) * e; y = walk.y0 + (walk.y1 - walk.y0) * e;
-        ox = a[0] + (b[0] - a[0]) * e; oy = a[1] + (b[1] - a[1]) * e;
-        m.walking = walk; m.way = e;
+      const b = places[walk.p1];
+      if (h >= walk.t1) { x = walk.x1; y = walk.y1; ox = b[0]; oy = b[1]; } else {
+        ({ x, y, ox, oy, dx: m.dx, dy: m.dy, steps: m.steps } = wayAt(walk, h, places));
+        m.walking = walk;
       }
     }
     m.gx = x; m.gy = y;
@@ -940,6 +1022,7 @@ export class UnifiedPlanetEngine {
   _drawFigures(h, now, still) {
     const unit = this._unit; const t = this._tmp;
     const right = t[0].setFromMatrixColumn(this.camera.matrixWorld, 0).clone();
+    const many = this.plan.machines.size > 60; // then the diggers are smaller and shine less, or they would hide the beings
 
     for (const m of this.plan.machines.values()) {
       m.seen = h >= m.from && h < m.until;
@@ -952,18 +1035,23 @@ export class UnifiedPlanetEngine {
         if (f > 0 && f < 1) building = Math.max(building, Math.sin(f * Math.PI));
       }
       let work = 0;
-      for (const n of m.nights) if (h >= n.t0 && h < n.t1) work = Math.max(work, Math.sin(((h - n.t0) / (n.t1 - n.t0)) * Math.PI));
+      if (!m.walking) for (const n of m.nights) work = Math.max(work, under(n, h));
       m.work = work;
       const rise = m.from > 0 ? ease((h - m.from) / 0.8) : 1; const fall = m.leaves !== undefined && h > m.leaves ? ease((h - m.leaves) / 1.2) : 0;
       const grown = 0.58 + 0.27 * Math.log(1 + 1.7 * Math.max(0, strong));
-      const size = unit * 0.74 * Math.min(1.5, grown) * (0.35 + 0.65 * rise) * (1 - 0.35 * fall) * (1 + 0.025 * building * Math.sin(h * 40));
+      const size = unit * (many && m.sort === 'dig' ? 0.52 : 0.74) * Math.min(1.5, grown) * (0.35 + 0.65 * rise) * (1 - 0.35 * fall) * (1 + 0.025 * building * Math.sin(h * 40));
       m.size = size; m.height = size * 0.86; m.strong = strong;
       const dark = this._dark(m.nrm);
-      this.buildings[m.sort || 'dig'].add(m.pos, size, size, { gone: Math.max(fall, (1 - rise) * 0.8), bright: 0.5 * work + 0.25 * building });
+      let roll = 0; let feet = m.pos;
+      if (m.walking) {
+        roll = Math.sin(m.steps * Math.PI) * 0.045; feet = t[4].copy(m.pos).addScaledVector(m.nrm, Math.abs(Math.sin(m.steps * Math.PI)) * 0.03 * size);
+        if (this.camAlt < 60) this._footDust(m, h, size * 0.8, MACHINE_PLACES);
+      }
+      this.buildings[m.sort || 'dig'].add(feet, size, size, { roll, gone: Math.max(fall, (1 - rise) * 0.8), bright: 0.5 * work + 0.25 * building });
       this.onGround.add(m.pos, m.nrm, size * 0.50, BLACK, 0.72 * rise * (1 - fall), 1);
       this.onGround.add(this._beside(m, size * 0.13, size * 0.06), m.nrm, size * 0.58, BLACK, 0.42 * rise * (1 - fall), 1);
       const lamp = m.sort === 'fire' ? FLAME : GOLD;
-      this.onGround.add(m.pos, m.nrm, size * (0.62 + 0.45 * work), lamp, (0.07 + 0.16 * dark + 0.42 * work) * (0.92 + 0.08 * Math.sin(now * 1.3 + m.id)) * (1 - fall) * rise, 0);
+      this.onGround.add(m.pos, m.nrm, size * (0.62 + 0.45 * work), lamp, (many ? 0.3 : 1) * (0.07 + 0.16 * dark + 0.42 * work) * (0.92 + 0.08 * Math.sin(now * 1.3 + m.id)) * (1 - fall) * rise, 0);
       this._workAtNight(m, h, size);
       this.figures.push(m);
     }
@@ -985,12 +1073,11 @@ export class UnifiedPlanetEngine {
       let roll = 0; let hop = 0; let flip = 1;
       m.digging = null;
       if (m.walking) {
-        const w = m.walking; const far = Math.hypot(w.x1 - w.x0, w.y1 - w.y0);
-        const steps = m.way * (2 + far * 2.5) * Math.PI;
+        const steps = m.steps * Math.PI;
         hop = Math.abs(Math.sin(steps)) * 0.07 * size; roll = Math.sin(steps) * 0.06;
-        const way = t[1].set(0, 0, 0).addScaledVector(this._east(m.nrm, t[2]), (w.x1 - w.x0) * this.tile.w).addScaledVector(this._south(m.nrm, t[3]), (w.y1 - w.y0) * this.tile.h);
+        const way = t[1].set(0, 0, 0).addScaledVector(this._east(m.nrm, t[2]), m.dx * this.tile.w).addScaledVector(this._south(m.nrm, t[3]), m.dy * this.tile.h);
         flip = way.dot(right) > 0 ? -1 : 1;
-        this._footDust(m, h, size);
+        this._footDust(m, h, size, PLACES);
       } else {
         for (const d of m.digs) if (h >= d.t0 && h < d.t1) { m.digging = d; break; }
         if (m.digging && sleep < 0.05) { const s = this._stroke(h, m); roll = -0.16 * s.lift + 0.14 * s.hit; hop = 0.03 * size * s.lift; }
@@ -1030,13 +1117,13 @@ export class UnifiedPlanetEngine {
     return { lift, hit, since: f - 0.55, count: Math.floor(p) };
   }
 
-  _footDust(m, h, size) {
-    const w = m.walking; const len = w.t1 - w.t0;
+  _footDust(m, h, size, places) {
+    const w = m.walking; const len = w.path ? 1 : w.t1 - w.t0;
     for (let k = 1; k <= 3; k++) {
       const back = h - k * 0.10 * Math.max(0.6, len * 0.35);
       if (back < w.t0) break;
-      const f = (back - w.t0) / len; const u = MAP.u0 + ((w.x0 + (w.x1 - w.x0) * f + 0.5 + PLACES[w.p0][0] * (1 - f) + PLACES[w.p1][0] * f) / this.worldSize) * (MAP.u1 - MAP.u0);
-      const v = MAP.v0 + ((w.y0 + (w.y1 - w.y0) * f + 0.5 + PLACES[w.p0][1] * (1 - f) + PLACES[w.p1][1] * f) / this.worldSize) * (MAP.v1 - MAP.v0);
+      const at0 = wayAt(w, back, places); const u = MAP.u0 + ((at0.x + 0.5 + at0.ox) / this.worldSize) * (MAP.u1 - MAP.u0);
+      const v = MAP.v0 + ((at0.y + 0.5 + at0.oy) / this.worldSize) * (MAP.v1 - MAP.v0);
       const n = this._uvToNormal(u, v, this._tmp[1]); const at = this._tmp[2].copy(n).multiplyScalar(PLANET_R + this._sampleHeightUV(u, v) + size * 0.04 * k);
       this.inAir.add(at, null, size * (0.10 + 0.05 * k), DUST, 0.34 / k, 0.8);
     }
@@ -1078,7 +1165,7 @@ export class UnifiedPlanetEngine {
       if (e.sort === 'sign') {
         if (m.seen) this._sign(m, e.which, h - e.t0, e.t1 - e.t0);
       } else if (e.sort === 'dig') {
-        if (m.seen && m.digging) this._dig(m, e, h, size);
+        if (m.seen && m.digging === e.dig) this._dig(m, e, h, size);
       } else if (e.sort === 'say') {
         if (this.layers.arcs) this._say(m, e, h - e.t0);
       } else if (e.sort === 'give') {
@@ -1170,18 +1257,18 @@ export class UnifiedPlanetEngine {
   }
 
   _say(m, e, age) {
-    const k = e.near ? 0.5 : 1; const unit = this._unit;
+    const k = e.near ? 0.5 : 1; const unit = this._unit; const color = e.color || SPEECH;
     const ring = clamp(age / 0.9, 0, 1);
-    this.onGround.add(m.pos, m.nrm, m.size * (0.5 + (e.near ? 2.2 : 1.1) * ease(ring)), SPEECH, 0.75 * (1 - ring), 0, 1, 0.92, 0.035);
+    this.onGround.add(m.pos, m.nrm, m.size * (0.5 + (e.near ? 2.2 : 1.1) * ease(ring)), color, 0.75 * (1 - ring), 0, 1, 0.92, 0.035);
     for (const name of e.to) {
       const q = this.plan.find(name);
       if (!q || !q.seen || q === m) continue;
       const way = this._between(m, q, e.near ? 0.45 : 0.8);
       const head = age / 0.85;
-      if (head < 1.35) this._trail(way, clamp(head - 0.38, 0, 1), clamp(head, 0, 1), SPEECH, 0, 0.9 * k, e.near ? 1.6 : 2.4);
-      if (head > 0.02 && head < 1) this.inAir.add(way.point(head, this._tmp[1]), null, unit * (e.near ? 0.05 : 0.08), SPEECH, 0.95 * k, 0, 3);
+      if (head < 1.35) this._trail(way, clamp(head - 0.38, 0, 1), clamp(head, 0, 1), color, 0, 0.9 * k, e.near ? 1.6 : 2.4);
+      if (head > 0.02 && head < 1) this.inAir.add(way.point(head, this._tmp[1]), null, unit * (e.near ? 0.05 : 0.08), color, 0.95 * k, 0, 3);
       const got = (age - 0.85) / 0.6;
-      if (got > 0 && got < 1) this.onGround.add(q.pos, q.nrm, q.size * (0.4 + 0.45 * got), SPEECH, 0.65 * k * (1 - got), 0, 1, 0.9, 0.06);
+      if (got > 0 && got < 1) this.onGround.add(q.pos, q.nrm, q.size * (0.4 + 0.45 * got), color, 0.65 * k * (1 - got), 0, 1, 0.9, 0.06);
     }
   }
 
@@ -1196,7 +1283,7 @@ export class UnifiedPlanetEngine {
   _give(m, e, h) {
     const q = this.plan.find(e.to);
     if (!q || !q.seen || !m.seen || q === m) return;
-    const age = h - e.t0; const flight = 1.5; const way = this._between(m, q, 1); const f = ease(age / flight);
+    const age = h - e.t0; const flight = e.flight || 1.5; const way = this._between(m, q, 1); const f = ease(age / flight);
     const fade = age < flight ? 1 : 1 - (age - flight) / (e.t1 - e.t0 - flight);
     const px = 1.5 + 0.55 * Math.cbrt(e.units);
     this._trail(way, 0, f, e.color, age < flight ? 0.10 : 0.34 * fade, age < flight ? 0.62 : 0.34 * fade, px);
@@ -1227,24 +1314,24 @@ export class UnifiedPlanetEngine {
       if (h < n.t0) continue;
       const f = clamp((h - n.t0) / (n.t1 - n.t0), 0, 1);
       if (n.units) { m.lifted += n.units * f; m.liftedWhat = n.what; }
-      if (f >= 1) continue;
-      const glow = Math.sin(f * Math.PI);
+      if (f >= 1 || m.walking) continue;
+      const glow = under(n, h); const long = Math.max(1, n.t1 - n.t0); // the sparks keep their pace when the work goes on all day
       if (n.sort === 'gather') {
         const color = materialColor(n.what); const strong = clamp(Math.cbrt(n.units) * 0.55, 0.3, 1.5);
         if (m.sort === 'deep') {
           this.ribbons.add(m.pos, t[6].copy(m.pos).addScaledVector(m.nrm, size * 1.15), color, 0.55 * glow * strong, 0, Math.max(2, size * 0.13 * this._pixelsAt(m.pos)));
-          this.onGround.add(m.pos, m.nrm, size * (1.25 - 0.8 * f), color, 0.55 * glow, 0, 1, 0.92, 0.05);
+          this.onGround.add(m.pos, m.nrm, size * (1.25 - 0.8 * fract(f * long)), color, 0.55 * glow, 0, 1, 0.92, 0.05);
         }
         const many = clamp(Math.round(2 + n.units * 1.5), 2, 9);
         for (let k = 0; k < many; k++) {
-          const g = fract(f * 1.4 + k / many); const a = (k * 2.4 + m.id) + g * 3.0; const wide = size * (m.sort === 'deep' ? 0.16 : 0.42 * (1 - g * 0.6));
+          const g = fract(f * 1.4 * long + k / many); const a = (k * 2.4 + m.id) + g * 3.0; const wide = size * (m.sort === 'deep' ? 0.16 : 0.42 * (1 - g * 0.6));
           const at = t[3].copy(m.pos).addScaledVector(this._east(m.nrm, t[4]), Math.cos(a) * wide).addScaledVector(this._south(m.nrm, t[4]), Math.sin(a) * wide)
             .addScaledVector(m.nrm, m.sort === 'deep' ? size * 1.05 * g : size * (1.0 - 0.55 * g));
           this.inAir.add(at, null, size * 0.055 * strong, color, glow * Math.sin(g * Math.PI), 0, 3);
         }
       } else if (n.sort !== 'ran') {
         for (let k = 0; k < 7; k++) {
-          const g = fract(f * 2.2 + k / 7);
+          const g = fract(f * 2.2 * long + k / 7);
           const at = t[3].copy(m.pos).addScaledVector(this._east(m.nrm, t[4]), size * 0.18 * Math.sin(k * 5 + g * 4)).addScaledVector(m.nrm, size * (0.55 + 0.75 * g));
           this.inAir.add(at, null, size * 0.05, FLAME, glow * (1 - g), 0, 3);
         }
@@ -1372,7 +1459,7 @@ export class UnifiedPlanetEngine {
     const chosen = this._chosen(selection);
 
     // who gets a name, and who comes first
-    const wanted = []; const s = {};
+    const wanted = []; const s = {}; const many = (this.plan?.machines.size || 0) > 60;
     for (const m of this.figures) {
       if (this._hidden(m.nrm)) continue;
       this._project(m.pos, s);
@@ -1380,9 +1467,10 @@ export class UnifiedPlanetEngine {
       const k = this._pixelsAt(m.pos); const tall = m.height * k; const picked = m === chosen;
       let rank; let text; let color; let bold = false;
       if (m.kind === 'machine') {
-        if (!this.layers.labels && !picked) continue;
+        // where there are hundreds, a small one has its name only from near
+        if (!picked && (!this.layers.labels || (many && tall < (m.data.initial || m.sort !== 'dig' ? 26 : 44)))) continue;
         text = `${(m.sort || 'dig').toUpperCase()} #${m.id}`; color = '#a9ecf7'; bold = true; rank = 50 + Math.min(20, m.strong || 0);
-        if (m.lifted > 0.05 && tall > 40) text += `  +${m.lifted.toFixed(1)} ${m.liftedWhat}`;
+        if (m.lifted > 0.05 && tall > 40 && (!many || picked || tall > 90)) text += `  +${m.lifted.toFixed(1)} ${m.liftedWhat}`;
       } else {
         const possessed = m.data.possessed;
         if (!picked && !possessed && (!this.layers.labels || tall < 24)) continue;
@@ -1430,7 +1518,7 @@ export class UnifiedPlanetEngine {
       ctx.font = '10px "JetBrains Mono", Menlo, monospace';
       for (const e of this.plan?.fx || []) {
         if (e.t0 > hour) break;
-        if (e.sort !== 'give' || !e.at || hour >= e.t0 + 1.5) continue;
+        if (e.sort !== 'give' || !e.at || hour >= e.t0 + (e.flight || 1.5)) continue;
         if (this._hidden(this._tmp[1].copy(e.at).normalize())) continue;
         this._project(e.at, s);
         const text = `${e.units} ${e.what}`; const tw = ctx.measureText(text).width; const b = { x0: s.x + 8, x1: s.x + 12 + tw, y0: s.y - 9, y1: s.y + 4 };

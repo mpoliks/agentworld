@@ -62,6 +62,11 @@ export class WorldWords {
     return this._keep(`book:${agent}`, () => this._ask('book', { agent }));
   }
 
+  /** Who began a machine, all the orders it got, and its trouble. Null when the server does not know. */
+  machine(number) {
+    return this._keep(`machine:${number}`, () => this._ask('machine', { number }).catch((err) => { if (err.status === 404) return null; throw err; }));
+  }
+
   pages() {
     return this._keep('pages', () => this._ask('pages').then((d) => d.pages || []));
   }
