@@ -1,4 +1,4 @@
-"""Energy leaks, springs run dry sooner, and relays take in what lies far apart. No model is asked."""
+"""Energy leaks, and relays take in what lies far apart. No model is asked."""
 
 import json
 import pickle
@@ -203,7 +203,7 @@ def test_the_rules_say_what_holds_and_nothing_of_what_it_is_good_for():
     text = w.rules() + w.how(sandbox_run.HOW)
     for word in ("trade", "price", "wage", "shop", "firm", "debt", "loan", "market", "profit", "hire", "contract", "money", "sell", "buy", "fleet", "crew", "pay", "demand", "supply", "reward", "hoard"):
         assert not re.search(rf"\b{word}s?\b", text.lower()), word
-    for fact in ("three parts in a hundred of what you hold above 10.00 leaks away", "At four places on the map stand old relays", "nothing from 6 deep on", "a body that waits does no work"):
+    for fact in ("three parts in a hundred of what you hold above 10.00 leaks away", "At four places on the map stand old relays", "nothing from 8 deep on", "a body that waits does no work"):
         assert fact in text, fact
     assert "relay" not in Crews(5).rules() + Crews(5).how(sandbox_run.HOW) and "nothing from 8 deep on" in Crews(5).rules()
 

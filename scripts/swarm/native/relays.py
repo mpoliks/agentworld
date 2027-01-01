@@ -1,13 +1,13 @@
-"""The world of crews in which energy does not keep, springs run dry sooner, and relays ask for matter from far apart.
+"""The world of crews in which energy does not keep, and relays ask for matter from far apart.
 
-On maps 1650 and 1751 building stopped after ten days while energy lay idle: what lay in a store was lost to nobody, a spring fed whoever stood at it, and nothing was wanted that
-could not be dug on the spot. Three things differ here, and all are facts of the ground:
+On maps 1650 and 1751 building stopped after ten days while energy lay idle: what lay in a store was lost to nobody, and nothing was wanted that
+could not be dug on the spot. Two things differ here, and both are facts of the ground:
 
   energy leaks   each night a part of what is held above a small amount is gone, wherever it lies. Matter keeps.
-  dry springs    the places on the ground give out while the store below them is less deep.
   relays         a few fixed places take in a mix of matter that is not found near them, once a day, and give energy to whoever completes it. What they take changes.
 
-Besides, a machine that stands still says since when. Older worlds are as they were. The plan: docs/plans/agentic_economy_v2.md; the numbers and the free check: docs/plans/relays.md
+Besides, a machine that stands still says since when. That springs run dry sooner was tried and dropped: next to nothing came of it.
+`dries` and `inflow` are still there for trials. Older worlds are as they were. The plan: docs/plans/agentic_economy_v2.md; the numbers and the free check: docs/plans/relays.md
 """
 
 import math
@@ -16,13 +16,13 @@ import re
 from collections import Counter
 
 from scripts.swarm.native.anything import BY_ITSELF
-from scripts.swarm.native.crews import FILLS, SHIFT, Crews, CrewsGround, Mover
+from scripts.swarm.native.crews import FILLS, SHIFT, SPRINGS, Crews, CrewsGround, Mover
 from scripts.swarm.native.industry import FROM
 from scripts.swarm.native.live import DAY
 from scripts.swarm.native.sandbox import BODY, REACH, E, Ground, No, coin, dist, units
 
 LEAK, KEPT, KEPT_BY = 0.03, 1000, 500  # the part that leaks in a night; what a being keeps without loss, and a machine for each 24.00 of its matter
-DRIES, INFLOW = 6, FILLS  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
+DRIES, INFLOW = SPRINGS, FILLS  # as in the world of crews: how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
 RELAYS, A_DAY, LASTS, FAR = 4, 1, (10, 10), 6  # relays for 50 beings; mixes that one uses up in a day; fewest and most days until it takes something else; what it takes raw lies further away than this many tiles
 GIVES = (1600, 2400, 4800)  # energy for a mix with nothing in it that was made in fire, with one such thing, with two
 MIXES = (("raw", "raw"), ("fired", "raw"), ("raw", "raw"), ("fired", "fired", "raw"))  # each relay goes through these, and no two begin with the same

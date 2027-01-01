@@ -39,7 +39,7 @@ from scripts.swarm.native.sandbox import FULL, E, dist
 OUT = Path(__file__).resolve().parents[3] / "outputs/native"
 PLAN = Path(__file__).resolve().parents[3] / "docs/plans/relays.md"
 OLD = {"leaks": 0, "dries": SPRINGS, "many": 0}  # the rules of Crews
-DAYS, MARKS, MAPS = 50, (15, 30, 40, 50), range(5201, 5217)
+DAYS, MARKS, MAPS = 50, (15, 30, 40, 50), range(5301, 5317)
 THINKS = ((1000, 105), (300, 85), (0, 45))  # from how much energy on a day's thinking takes how much: on map 1650 it was 1.05 at first, 0.85 on average, and half as much for those who had little
 WORKS = (10, 1.0)  # hours that a body works in a day, and by what part of that one may work more or less than another. Under the old rules 34 of 50 are then awake on day 30 and hold 320, as on maps 1650 (34, 364) and 1751 (34, 335)
 OWNERS, MOST, SMITHS = 12, 3, 4  # owners on a map, machines of each, and how many of them have a fire

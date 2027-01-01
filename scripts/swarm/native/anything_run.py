@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--hands", choices=("bare",), help="with --words free: hands gather less energy, and no rule counts how many are there; the plan is docs/plans/bare_hands.md")
     parser.add_argument("--crews", action="store_true", help="with --hands bare: every body works by the hour, machines can walk and take orders; the plan is docs/plans/crews.md")
     parser.add_argument("--legend", action="store_true", help="with --crews: add the neutral transfer-field legend and uniform factual machine store rows (see docs/plans/phase2_coase.md)")
-    parser.add_argument("--relays", action="store_true", help="with --crews: energy leaks, springs run dry sooner, and relays take in what lies far apart; the plan is docs/plans/relays.md")
+    parser.add_argument("--relays", action="store_true", help="with --crews: energy leaks, and relays take in what lies far apart; the plan is docs/plans/relays.md")
     parser.add_argument("--think-scale", type=float, default=1.0, help="multiplier on thinking energy cost (default 1.0; e.g. 0.25 for the low-transaction-cost Coasean arm)")
     parser.add_argument("--spend-approved", action="store_true")
     a = parser.parse_args()
