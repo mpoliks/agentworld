@@ -50,6 +50,7 @@ BY_HAND = 0.3  # what part of the most hands get of energy. Springs are richer h
 SPRINGS, FILLS = 8, 90000  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
 STRUCK = CHOICE.replace("to you by name while you were thinking.", "to you by name while you were thinking, or somebody uses force against you.")
 
+DEEDS = {"gather": (0, 2), "take": (0, 1), "give": (0, 1), "picked up": (0,), "build": (0, 1), "smelt": (0,), "burn": ()}  # which parts of the key of a count are told to whoever a body listens to
 
 class Idle(Exception):
     """Nothing more can be done in this hour, and the step stays as it is."""
@@ -60,6 +61,7 @@ class Mover(Softer):
 
     orders, step, count, pace, todo, giver, given, trouble, later, lent_on, boss = None, 0, 0, 0.0, None, None, None, "", (), (0, 0), None
     wrong_at = -1  # the step at which the trouble was
+    did = None  # Counter: what it has done on orders since it was built
 
     def powers(self):
         return dict(self.does) if self.body else {}
@@ -92,6 +94,7 @@ class Crew:
         p = super().born(at, parent)
         p.orders, p.step, p.count, p.pace, p.todo, p.giver, p.given, p.trouble, p.later = None, 0, 0, 0.0, None, None, None, "", ()
         p.until, p.brought, p.boss, p.wrong_at = 0.0, Counter(), None, -1
+        p.did, p.knows, p.unread = Counter(), {}, None  # knows: how much of what each body did it has been told
         return p
 
     # ------------------------------------------------------------------ small amounts
@@ -131,6 +134,11 @@ class Crew:
         row["till"], row["times"] = self.clock + 1, row["times"] + 1
         for a, n in units.items():
             row[a] = row.get(a, 0) + n
+        if p.kind in ("being", "program"):
+            p.did = getattr(p, "did", None) or Counter()
+            for a, n in units.items():
+                if a != "lost":
+                    p.did[(kind, a, *(key[i] for i in DEEDS[kind]))] += n
 
     # ------------------------------------------------------------------ time
     def pass_time(self, hour):
@@ -684,6 +692,7 @@ class Crew:
             raise No("the day is over for your hands")
         got = hours = 0
         keep, self.tally = self.tally, {}
+        did, p.did = getattr(p, "did", None), Counter()  # it is told in the answer
         try:
             for _ in range(n):
                 self.pays(p, GATHER / SHIFT, "gathering")
@@ -693,7 +702,7 @@ class Crew:
             if not hours:
                 raise No(str(e)) from e
         finally:
-            self.tally = keep
+            self.tally, p.did = keep, did
         p.works -= hours
         begun = max(self.hour, p.until)
         self.note("gather", by=p.name, what=s["what"], got=got, lost=0, at=at, deep=False, hour=round(begun, 2), till=round(begun + hours, 2))
@@ -881,6 +890,14 @@ class Crew:
             if new:
                 raise No('say in "text" what it is that you build, and in "what" the matter for it')
             x = {**x, "what": x.get("what") or text.rstrip("."), "text": ""}
+        old = None if new else self.machine(p, x["to"])
+        was, more = old.about if old and old.body else "", ""
+        if str(x.get("what") or "").strip().lower() in ("", "none", "nothing", "no matter", "-"):
+            x = {**x, "what": ""}
+        elif was and x.get("text"):  # words said about the matter, or about the work; the engineer would judge the machine by them
+            if " ".join(str(x["text"]).lower().split()) != was.lower():
+                more = ' It stays what it was; what you wrote in "text" has not changed that. To say anew what it is, use build with "what" empty and all of what it is in "text".'
+            x = {**x, "text": ""}
         try:
             said = super().do_build(p, x)
         except No as e:
@@ -891,7 +908,9 @@ class Crew:
         if new:
             z = self.programs[len(self.programs)]
             said += f" It is {z.name}" + (", and listens to you from afar." if self.listens(p, z) else ".")
-        return said
+        elif was and old.about != was:
+            more = f' Until now it was: "{was}".'
+        return said + more
 
     def do_think(self, p, x):
         if p.kind == "program":
@@ -1030,13 +1049,49 @@ class Crews(Crew, BareHands):
             text += f"; orders: {'; '.join(f'{i}. {told(s)}' for i, s in enumerate(steps, 1))}; now at step {at + 1}"
         elif z.body:
             text += "; no orders"
+        text += self.deeds(p, z)
         wrong = z.trouble or z.wrong
         return text + (f"; TROUBLE: {wrong[:160]}" if wrong else "") + ("" if z.lock else "; not locked")
 
+    def deeds(self, p, z):
+        """What a body did on orders since p was last told of it."""
+        did, knows = getattr(z, "did", None) or Counter(), getattr(p, "knows", None) or {}
+        seen = knows.get(z.name, {} if z is p or z.by == p.name else did)  # who comes upon a machine hears what it does from now on
+        new = {k: n - seen.get(k, 0) for k, n in did.items() if n > seen.get(k, 0)}
+        out = []
+        for (kind, unit, *key), n in new.items():
+            if kind == "give" and key[0] == p.name or unit in ("coal", "units") and kind in ("burn", "smelt"):
+                continue  # what machines gave is told in a line of its own, and what was burnt together with what came of it
+            if kind == "gather":
+                out.append(f"{'brought up' if key[1] == 'deep' else 'got'} {coin(n)} {key[0]}" + (f" from the {key[1]}" if key[1] else ""))
+            elif kind == "burn":
+                out.append(f"burnt {coin(new.get(('burn', 'coal'), 0))} coal for {coin(n)} energy")
+            elif kind == "smelt":
+                out.append(f"turned {coin(new.get(('smelt', 'units', *key), 0))} {key[0]} into {coin(n)} {FROM[key[0]]}")
+            else:
+                out.append({"take": "took {} {} from {}", "give": "gave {} {} to {}", "picked up": "picked up {} {}", "build": "built {} {} into program {}"}[kind].format(coin(n), key[-1], key[0]))
+        return f"; since you last looked it {', '.join(out)}" if out else ""
+
+    def nearest(self, p):
+        return sorted(self.mine(p), key=lambda z: (not (z.trouble or z.wrong), dist(z.at, p.at), z.n))
+
+    def has_looked(self, p, most):
+        """What was on the page is known from now on. If the answer to it gets lost, it is told again."""
+        p.unread, knows = (p.brought, getattr(p, "knows", None) or {}), {}
+        for z in [p, *self.nearest(p)[:most]]:
+            knows[z.name] = Counter(getattr(z, "did", None) or {})
+        p.brought, p.knows = Counter(), p.unread[1] | knows
+
+    def not_read(self, p):
+        brought, p.knows = p.unread
+        p.brought += brought
+
     def reports(self, name, most):
         p = self.people[name]
-        mine = sorted(self.mine(p), key=lambda z: (not (z.trouble or z.wrong), dist(z.at, p.at), z.n))
-        own = f"- Your own body: {'; '.join(f'{i}. {told(s)}' for i, s in enumerate(p.orders, 1))}; now at step {p.step + 1}" + (f"; TROUBLE: {p.trouble}" if p.trouble else "") if p.orders else ""
+        mine, deeds = self.nearest(p), self.deeds(p, p)
+        own = f"- Your own body: {'; '.join(f'{i}. {told(s)}' for i, s in enumerate(p.orders, 1))}; now at step {p.step + 1}{deeds}" + (f"; TROUBLE: {p.trouble}" if p.trouble else "") if p.orders else ""
+        if deeds and not own:
+            own = f"- Your own body: no orders{deeds}"
         lines = ([own] if own else []) + [f"- {self.report(p, z)}" for z in mine[:most]]
         if len(mine) > most:
             lines.append(f"- and {len(mine) - most} more without trouble: " + ", ".join(f"{z.n}" for z in mine[most:]))
@@ -1059,16 +1114,18 @@ class Crews(Crew, BareHands):
         others = sorted((z for z in self.programs.values() if not z.gone and dist(z.at, p.at) <= SEE and not self.listens(p, z)), key=lambda z: (dist(z.at, p.at), z.n))
         seen = "; ".join(self.show(p, z) for z in others[:14]) or "none"
         text = "\n".join(f"Machines and programs of others: {seen}" + (f"; and {len(others) - 14} more" if len(others) > 14 else "") + "." if x.startswith("Programs: ") else x for x in text.split("\n"))
-        lines, p.brought = self.reports(name, 24), Counter()
+        lines = self.reports(name, 24)
+        self.has_looked(p, 24)
         i = text.index("\n\nSINCE YOU LAST LOOKED\n")
         return text[:i] + ("\n\nWHAT LISTENS TO YOU\n" + "\n".join(lines) if lines else "") + text[i:]
 
     def glance(self, name):
         p = self.people[name]
-        brought = p.brought
+        brought, knows = p.brought, getattr(p, "knows", None) or {}
         text = super().glance(name)  # it makes the whole page and keeps two lines of it
-        p.brought = brought
-        lines, p.brought = self.reports(name, 12), Counter()
+        p.brought, p.knows = brought, knows
+        lines = self.reports(name, 12)
+        self.has_looked(p, 12)
         return text + ("\nWhat listens to you:\n" + "\n".join(lines) if lines else "")
 
     # ------------------------------------------------------------------ what is told
@@ -1095,7 +1152,7 @@ TIME AND WORK
 - You can make a new thing to hold: say what it is and what it is made of. What it does follows from that, as it would in the real world. It can help whoever holds a whole unit of it with one of: gather energy, gather matter, move, guard, force, live; or, lying at a place, make it grow back faster. Things wear with use. Once something has been made, anybody who knows its name can make it.
 
 MACHINES
-- A machine is whatever you say it is, built of whatever matter you put into it, by anybody, bit by bit. What it really does, and how well, follows from what it is and what it is made of, as it would in the real world. Nobody has a list of what is right. Many different machines can do the same job, some better than others, and one machine can be good at up to three. You see what one is good at as soon as something is put into it, and can change it at any time.
+- A machine is whatever you say it is, built of whatever matter you put into it, by anybody, bit by bit. What it really does, and how well, follows from what it is and what it is made of, as it would in the real world. Nobody has a list of what is right. Many different machines can do the same job, some better than others, and one machine can be good at up to three. You see what one is good at as soon as something is put into it. It stays what it is when more matter is put in, until somebody says anew what it is.
 - What machines can do in this world:
 {jobs}
 - Any size works. What a machine gets done is in proportion to its matter, up to {coin(10 * BODY)}. In an hour practised hands put {coin(self.fit)} of matter into one, unused hands {coin(self.fit * self.raw)}.
@@ -1106,7 +1163,7 @@ MACHINES
 - What helps those who are near helps them without being asked, and whoever comes first: in a day it helps one being or machine for each {coin(BODY)} of matter in it.
 - A machine belongs to nobody. It is called "program" and a number. Whoever is within {REACH} tiles can put things into its store and take them out, build on it or take it apart; or pick it up, carry it off, hand it on or set it down (it does not work while it is carried).
 - Unless it is locked: whoever has access can set a word, and from then on only they have access, and whoever says that word; a try takes 0.10. Access lasts until the word is changed. A word can be told, and can be forgotten. What a locked machine holds cannot be seen. When the one who set it is gone for good, the lock falls open. A lock does not keep a machine from being carried off or from force; a guard on it does.
-- From afar a machine listens to whoever built it or last set its word, and to whoever has said its word. Near by it listens to anybody, if it is not locked. What listens to you also tells you where it is, what it holds and what goes wrong.
+- From afar a machine listens to whoever built it or last set its word, and to whoever has said its word. Near by it listens to anybody, if it is not locked. What listens to you also tells you where it is, what it holds, what it has got, given and taken on orders since you last looked, and what goes wrong. So does your own body.
 
 ORDERS
 - Orders are steps, with ";" between them. A body goes through them again and again, hour by hour, day after day, until it gets others. The same orders can go to many machines at once, and your own body can have some too: it goes on with them while you think, wait or are done for the day.
@@ -1148,7 +1205,7 @@ The hours are the same for everybody, and what you do happens at the hour at whi
 {keep('- give: "to" a being')}
 {keep('- say: "to"')}
 {keep('- make: "what"')}
-- build: "to" is "new" for a new machine, which stands where you are, "3 new" for three alike, or "program 3" to add to one; "what" is the matter for each, like "6 copper, 4 stone"; "text" says what the machine is. Leave "text" empty to add to one that stays what it is. It takes as many hours as the matter needs, as far as the day has them; what does not go in stays with you. What is only given to a machine lies in its store and does not make it bigger.
+- build: "to" is "new" for a new machine, which stands where you are, "3 new" for three alike, or "program 3" to add to one; "what" is the matter for each, like "6 copper, 4 stone"; "text" says what a new machine is. One that you add to stays what it is; to say anew what it is, leave "what" empty and say all of it in "text". It takes as many hours as the matter needs, as far as the day has them; what does not go in stays with you. What is only given to a machine lies in its store and does not make it bigger.
 - take: "to" a machine, "what", "units" from its store. lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away. open: "to" a machine, wherever it is, "text" its word. remove: "to" a machine, to take it apart. read: "to" a machine. To pick up a machine, hand it on or set it down, use pick up and give with "what" its name, like "program 3".
 - place: "text" is the code of a program that stands alone, "what" a few words on what it is. rewrite: "to" a machine or program, "text" its new code; "none" takes the code away. let: "to" a program, "what", "units" it may take from you each day; 0 ends it. test: "text" is code to run for yourself; you see what it prints.
 {keep('- write: "to" is "new"')}

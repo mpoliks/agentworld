@@ -338,6 +338,38 @@ def test_days_with_minds_and_a_world_that_can_be_put_away():
     assert all(0 <= e["hour"] < live.DAY for e in looks)
 
 
+def test_whoever_loses_an_answer_hears_the_next_morning_what_its_machines_did_on_both_days():
+    w = Crews(905, people=20)
+    w.engineer = lambda text, shares: ({"go": 0.5}, "")
+    a = w.awake()[0]
+    w.bring(a, "iron", 400)
+    w.act(a.name, act("build", "new", "4 iron", text="a cart"))
+    z = w.programs[len(w.programs)]
+    w.bring(z, E, 3000)
+    w.act(a.name, act("orders", z.name, text=f"give 1 energy to {a.name}; take 0.50 energy from {a.name}; wait 24 hours"))
+    minds, lost = Minds(), []
+
+    def reply(x, answers=minds.reply):
+        day, _, n = x["seed"].split(":")[1:4]
+        if n != a.name:
+            return answers(x)
+        if day == "2":
+            lost.append(x["messages"][-1]["content"])
+            return {"content": "", "tokens": 0, "cost": 0}
+        minds.pages.append((n, x["messages"][-1]["content"]))
+        return {"content": json.dumps({"think": "", "private": "I am here.", "public": "", "acts": [], "then": "done"}), "tokens": 100, "cost": 0}
+
+    minds.ask["m"] = reply
+    with ThreadPoolExecutor(8) as pool:
+        for _ in range(3):
+            w.one_day(w, minds, pool, whole=True)
+    told = [p for n, p in minds.pages if n == a.name and p.startswith("DAY 3")]
+    got = lambda page: (float(re.search(rf"([\d.]+) energy \({z.name}\)", page)[1]), float(re.search(rf"took ([\d.]+) energy from {a.name}", page)[1]))
+    assert lost and len(told) == 1
+    first, both = got(lost[0]), got(told[0])
+    assert first[0] >= 1 and both[0] > first[0] and both[1] > first[1], (first, both)
+
+
 def test_what_is_told_names_every_ability_and_every_act():
     w = Crews(905, people=20)
     rules, how = w.rules(), w.how(sandbox_run.HOW)
@@ -410,6 +442,99 @@ def test_matter_written_where_the_name_belongs_does_not_rename_a_machine():
     w.act(a.name, act("build", z.name, "1 clay", text="4 clay and 2 iron"))
     assert z.about == "a machine to grow" and z.body["clay"] == 239
     assert "say in" in w.act(a.name, act("build", "new", "2 clay", text="2 clay"))
+
+
+@pytest.mark.parametrize("words", ["expanding shaft casing with stone", "Build all held copper into machine mass", "A PUMP for the  deep"])
+def test_adding_matter_never_changes_what_a_machine_is(words):
+    """On map 1650 the first two made a pump a casing, and a sun catcher nothing at all."""
+    w, a, _ = world()
+    z = machine(w, a, "a pump for the deep")
+    w.bring(a, "stone", 500)
+    said = w.act(a.name, act("build", z.name, "1 stone", text=words))
+    assert z.about == "a pump for the deep" and z.does == {"deep": 0.5} and z.body["stone"] == 100
+    assert ("It stays what it was" in said) == ("PUMP" not in words)
+
+
+def test_what_a_machine_is_can_be_said_anew_on_purpose():
+    w, a, b = world()
+    z = machine(w, a, "a pump for the deep")
+    had = z.mass(), a.has["iron"]
+    for what in ("", "none"):
+        said = w.act(a.name, act("build", z.name, what, text="an oven with fire"))
+        assert z.about == "an oven with fire" and z.does == {"fire": 0.5} and (z.mass(), a.has["iron"]) == had
+        assert 'Until now it was: "a pump for the deep".' in said
+        w.act(a.name, act("build", z.name, what, text="a pump for the deep"))
+        assert z.does == {"deep": 0.5}
+    w.act(a.name, act("lock", z.name, text="heron"))
+    b.at = a.at
+    assert w.act(b.name, act("build", z.name, text="a toy")).startswith("Not done") and z.about == "a pump for the deep"
+
+
+# ---------------------------------------------------------------- what bodies did
+def its_line(page, start):
+    return next(x for x in page.split("\n") if x.startswith(f"- {start}"))
+
+
+def test_a_being_is_told_once_what_its_body_did():
+    """On map 1650 a body emptied a pump on standing orders, and its being took the pump for broken."""
+    w, a, _ = world(Crews)
+    z = machine(w, a, "a pump for the deep", energy=700)
+    place(w, (2, 2), "clay")
+    a.has[E] = 1000
+    w.view(a.name)
+    w.act(a.name, act("orders", z.name, text="wait"))
+    w.act(a.name, act("orders", "self", text=f"take all energy from {z.name}; work 2 hours; give 0.10 clay to {z.name}; wait 30 hours"))
+    w.pass_time(w.clock + 3)
+    line = its_line(w.view(a.name), "Your own body")
+    took = re.search(rf"took ([\d.]+) energy from {z.name}", line)[1]
+    assert float(took) > 5 and re.search(r"got [\d.]+ clay", line) and f"gave 0.10 clay to {z.name}" in line, line
+    assert line.index("since you last looked") < line.index("TROUBLE") if "TROUBLE" in line else True
+    assert "since you last looked" not in its_line(w.view(a.name), "Your own body")
+
+
+def test_what_hands_do_in_an_answer_is_not_told_twice():
+    w, a, _ = world(Crews)
+    place(w, (2, 2), "clay")
+    w.act(a.name, act("orders", "self", text="wait"))
+    assert "You gathered" in w.act(a.name, act("gather", units=3))
+    assert "since you last looked" not in its_line(w.view(a.name), "Your own body")
+
+
+def test_machines_tell_what_they_did_to_whoever_they_listen_to():
+    w, a, b = world(Crews)
+    place(w, (2, 2), E, deep=9000)
+    w.stores[0]["left"] = w.stores[0]["most"]
+    pump, oven = machine(w, a, "a pump for the deep", matter=2400), machine(w, a, "an oven with fire", matter=2400)
+    w.bring(pump, "salt", 500)
+    w.bring(oven, "coal", 900)
+    w.act(a.name, act("orders", pump.name, text=f"work 3 hours; give 0.20 energy to {b.name}; give 0.10 energy to {a.name}; wait 4 hours"))
+    w.pass_time(w.clock + 5)
+    page = w.view(a.name)
+    up, fire = its_line(page, pump.name), its_line(page, oven.name)
+    assert re.search(r"since you last looked it brought up [\d.]+ energy", up) and f"0.20 energy to {b.name}" in up and "10 energy to" not in up, up
+    assert re.search(r"burnt [1-9][\d.]* coal for [\d.]+ energy", fire), fire
+    assert f"0.10 energy ({pump.name})" in page  # this is told where it says what machines gave
+    assert "since you last looked it" not in its_line(w.view(a.name), pump.name)
+    w.act(a.name, act("lock", pump.name, text="heron"))
+    assert not w.act(b.name, act("open", pump.name, text="heron")).startswith("Not done")  # who gets to know the word hears of it from now on
+    assert "since you last looked it" not in its_line(w.view(b.name), pump.name)
+    w.pass_time(w.clock + 5)
+    assert "since you last looked it brought up" in its_line(w.view(b.name), pump.name)
+
+
+def test_what_was_told_with_a_lost_answer_is_told_again():
+    w, a, _ = world(Crews)
+    z = machine(w, a, "a cart", energy=900)
+    w.act(a.name, act("orders", z.name, text=f"give 1 energy to {a.name}; wait 30 hours"))
+    w.act(a.name, act("orders", "self", text=f"take 2 energy from {z.name}; wait 30 hours"))
+    w.pass_time(w.clock + 1)
+    for look in (w.view, w.glance):
+        page = look(a.name)
+        assert "took 2.00 energy" in page and f"1.00 energy ({z.name})" in page
+        w.not_read(a)
+    assert "took 2.00 energy" in w.glance(a.name)
+    page = w.glance(a.name)
+    assert "took 2.00 energy" not in page and f"1.00 energy ({z.name})" not in page
 
 
 def test_a_body_can_be_ordered_to_pick_up_all_energy_that_lies_on_the_ground():

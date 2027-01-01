@@ -53,6 +53,9 @@ class Timely:
     def left(self, p):
         return f"{p.works} pieces of work"
 
+    def not_read(self, p):
+        """Its answer was lost, and with it what the page told only once, apart from news and mail."""
+
     def glance(self, name):
         """The places and beings in sight, as they are now."""
         p = self.people[name]
@@ -198,6 +201,7 @@ def one_day(w, minds, pool, whole=False):
         talk[n].append({"role": "assistant", "content": reply["content"]})
         free = max(w.free_at(p, works), reached[n])
         if not x:  # it never took in what it was told
+            w.not_read(p)
             p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if turn[n] > 1 else ''}."], told[n][1]
         elif p.gone or turn[n] >= w.looks(p) or free >= DAY:
             close(n)

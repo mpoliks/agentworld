@@ -164,13 +164,25 @@ One map, with the orders fault in it until day 20. Counted from the log; the dea
 
 **Corrected on 1 January 2027, when the findings were written down.** The first version of this section said that no machine with several builders ever brought in anything, and that the two at 5,14 were never finished. Both were wrong. They make the clay there grow back faster, which a count of what machines gather does not show. Fifteen beings gave to them. The first worked until day 4 and was then judged anew as "1.39 clay"; the second has worked since day 5 (7.7 clay a day instead of 6.0), and since day 16 nobody digs there. The section also missed a company: Plum's deep pump, with shares in writing (Jost 15%, Pike 20%, Plum 65%), a rule for paying out, and shareholders who asked on seven days. Plum's body collected 4.99 and 5.11 from it on standing orders on days 18 and 19. Plum's page did not say so, and Plum told the shareholders that the pump had collapsed. Nobody was paid. Pike never paid in. [The findings](../findings/map-1650.md) tell it in full.
 
-**Two faults of the world that follow from it, not mended yet.** (a) Words that are written when matter is added rename a machine, and the engineer judges it by them. Since day 3 we knew this for bare amounts ("4 stone") and mended that for later worlds; "expanding shaft casing with stone" and "Build all held copper into machine mass" get past the mending. Machines 9, 12, 22 and 23 lost what they could do in this way. (b) The page does not tell beings what their own body took, gave or collected on standing orders, and showed Plum "there is no energy to spare" after it had collected everything.
+**Two faults of the world that follow from it, mended for worlds after 1650 (see below).** (a) Words that are written when matter is added rename a machine, and the engineer judges it by them. Since day 3 we knew this for bare amounts ("4 stone") and mended that for later worlds; "expanding shaft casing with stone" and "Build all held copper into machine mass" get past the mending. Machines 9, 12, 22 and 23 lost what they could do in this way. (b) The page does not tell beings what their own body took, gave or collected on standing orders, and showed Plum "there is no energy to spare" after it had collected everything.
 
 **Energy that nobody uses.** Hode's furnace holds 42.5 energy, and Hode, who owns it and stands two tiles away, asked others for half an energy again and again and fell asleep. It stands on Hode's page, and Hode wrote it down ("plenty of energy"), and never took any of it. In all 155 energy lie in machines, nearly half as much as all beings hold.
 
 **A share in nothing.** Kern gave 41 stone, 8 salt and 5 fibre for two fifths of what Aldo's deep machine at 25,22 would lift. The page said from the first day that the store there "cannot be reached from here". Both repeated how deep it lies and left that out. Aldo had also promised Mirt a third for 4 copper, noted on day 11 that the machine was stuck, and promised Nive another two fifths on day 12: 113% in all. Aldo died on the evening of day 20. The machine never lifted anything.
 
 **Stopped by the machine on day 23.** The computer that runs this world started again. Day 23 is carried on from its morning with the answers already given. The mended orders count from day 21.
+
+## Two faults mended, in worlds after 1650
+
+Marek asked for this on 1 January 2027. Map 1650 goes on to day 30 as it is, from its own copy of the code.
+
+1. **Adding matter never changes what a machine is.** Words that come with the matter do not reach the engineer any more, and who wrote them is told that the machine stays what it was. To say anew what a machine is, one builds with "what" empty and all of it in "text", and is told what it was until then. The rules say so.
+2. **Bodies tell what they did.** The page says of a being's own body, and of every machine that listens to it, what it got, brought up, burnt, gave, took and built on orders since the being last looked. What hands do in an answer is told in the answer, as before. The rules say that this is told; they do not say what it is good for.
+3. **Found on the way:** when the answer to a page was lost, what the page had said of gifts from machines was never told again. Now it is, with what the bodies did.
+
+Who took something out of a machine by hand is not told, as before. One can find out by comparing what the machine brought up with what it holds.
+
+**Tried on Plum's own day.** The saved morning of day 18 was played on with the new code and the orders that Plum gave, without any model. On the next morning the page says: "since you last looked it got 1.18 energy, took 4.99 energy from program 24". The record of map 1650 has the same 4.99. Older worlds play as before.
 
 ## Force lands at once, in worlds after 1650
 
