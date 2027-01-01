@@ -24,6 +24,8 @@ study protocol and scope lock.
 
 ---
 
+**Newest findings:** [Fifty AI agents, twenty days, no instructions](docs/findings/map-1650.md) — what came about on map 1650, in plain words, with the full history to check it.
+
 **Where the agent economies stand, and what comes next:** [`docs/plans/handover.md`](docs/plans/handover.md) · **Active study spec:** [`docs/plans/bare_hands.md`](docs/plans/bare_hands.md) · **Independent QA & World Lab:** [`ws/H6-world-lab`](https://github.com/mpoliks/agentworld/tree/ws/H6-world-lab/docs/world-lab).
 
 ## Repository map
@@ -41,6 +43,7 @@ study protocol and scope lock.
 | `engine/sensitivity.py` | Saltelli/Sobol global sensitivity and the phase-space sweep |
 | `scripts/progress.py` | Live terminal monitor for local runs |
 | `dashboard/` | Static dashboard (`index.html`) and live run viewer (`live.html`) |
+| `docs/findings/` | Findings in plain words, for readers who are new here |
 | `docs/plans/` | Active study protocols (`bare_hands.md`, `free_words.md`, `handover.md`) and earlier findings notes |
 | `docs/concepts/` | Model documentation and the theory behind each mechanism |
 | `docs/bibliography.md` | Sources |

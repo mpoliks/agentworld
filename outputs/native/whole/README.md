@@ -25,8 +25,8 @@ This is one world and one draw of each version. It shows no effect; it only says
 Without thoughts and costs. Written by `scripts/swarm/native/whole_record.py`. The saved mornings are in `outputs/records/mornings-sandbox-grown-1201*.tar.xz`.
 
 
-# The first three days with machines that walk and follow orders
+# Twenty days with machines that walk and follow orders
 
-`crews-bare-free-live-shared-1650.json` is a rehearsal on map 1650 with 50 beings and the usual mix of models, and no result. What it was to show, and what it showed, is in [the plan](../../../docs/plans/crews.md). Without thoughts and costs, like the others.
+`crews-bare-free-live-shared-1650.json` is map 1650 with 50 beings and the usual mix of models, days 1 to 20 of 30. What came about is told in [the findings](../../../docs/findings/map-1650.md); what was fixed beforehand, and the faults found on the way, are in [the plan](../../../docs/plans/crews.md). Without thoughts and costs, like the others. `python -m scripts.swarm.native.crews_counts FILE` counts the numbers again.
 
 To watch it: `python -m scripts.swarm.native.console`, and choose it under "Worlds". `python -m scripts.swarm.native.console_page OUT outputs/native/whole/crews-bare-free-live-shared-1650.json` writes the same into a folder that needs no server of ours.
