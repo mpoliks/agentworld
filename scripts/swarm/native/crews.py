@@ -337,7 +337,7 @@ class Crew:
         if whose == "ground":
             z = self.ground.get(tuple(p.at))
             if not z:
-                raise No("nothing lies here")
+                raise No('nobody has laid anything down here; what is in the ground comes by "work"')
         else:
             z = self.named(p, whose)
             if dist(p.at, z.at) > REACH:
@@ -459,8 +459,22 @@ class Crew:
             self.rub(p, RUB * k)
             return
         if any(p.does.get(j) for j in BY_ITSELF):
-            raise No("there is nothing for it to work on here")
+            raise No(f"there is nothing for it to work on here: {self.lacks(p, s, at)}")
         raise No(NO_WORK)
+
+    def lacks(self, p, s, at):
+        """Why a machine has no work where it stands, for each thing that it could do."""
+        out = []
+        for job in (j for j in BY_ITSELF if p.does.get(j)):
+            if job == "deep" and s and s.get("deep"):
+                out.append(f"the energy lies {self.depth(at):.1f} deep and it reaches {self.reach(p):.1f}")
+            elif job == "deep":
+                out.append("no energy lies deep down in this place")
+            elif job == "dig":
+                out.append("the ground is empty" if s else "there is nothing to dig")
+            elif job == "fire":
+                out.append("it has no coal to burn")
+        return ", and ".join(out) or "nothing it can use is here"
 
     def dug(self, p, s, at, k, part):
         what = s["what"]
@@ -681,7 +695,12 @@ class Crew:
     def do_move(self, p, x):
         if p.kind == "program":
             raise No('the way of a body goes by the hour: give it "orders"')
-        m = re.fullmatch(r"\D*(\d+)\D+(\d+)\D*", str(x["to"]))
+        to = str(x["to"]).strip()
+        if to.lower() in ("", "self", "me", "here", "ground"):  # some write the place into the text
+            to = str(x.get("text") or "")
+            if not re.fullmatch(r"\D*\d+\D+\d+\D*", to):
+                raise No('say where to in "to", like "3 5", or the name of a being or a machine')
+        m = re.fullmatch(r"\D*(\d+)\D+(\d+)\D*", to)
         if m:
             to = (int(m[1]), int(m[2]))
         else:
@@ -716,6 +735,12 @@ class Crew:
         self.note("move", by=p.name, to=at, hour=round(begun, 2), till=round(begun + takes, 2), **{"from": old})
         rest = f" It is {dist(at, to)} tiles more to {to[0]},{to[1]}." if at != to else ""
         return f"You are at {at[0]},{at[1]}, after {takes} hour{'s' * (takes > 1)}.{rest}"
+
+    def do_take(self, p, x):
+        to = str(x.get("to") or "").strip().lower()
+        if p.kind == "being" and (to in ("", "ground", "the ground", "here") or re.fullmatch(r"\d+\D+\d+", to)):
+            raise No('"take" is for the store of a machine; what is in the ground is gathered, with "gather" and the hours in "units"')
+        return super().do_take(p, x)
 
     def do_build(self, p, x):
         """ "3 new" builds three alike, each of the matter that is named."""
@@ -781,6 +806,9 @@ class Crew:
             for k, n in before.items():
                 if z and p.has[k] < n:
                     self.came(z, p, k, n - p.has[k])
+                    uses = z.does.get("fire") and k in ("coal", "ore", "sand") or z.does.get("deep") and k == "salt"
+                    if p.kind == "being" and k in self.matter and not uses:
+                        said += f' It lies in the store of {z.name}. The machine itself is as big as before, {coin(z.mass())} of matter: it grows by "build".'
         return said
 
     # ------------------------------------------------------------------ programs in Python, at night
@@ -850,7 +878,7 @@ class Crews(Crew, BareHands):
     # ------------------------------------------------------------------ what is seen
     def about_site(self, at):
         s, d = self.sites[at], self.depth(at)
-        below = "" if d is None else f", its store lies {d:.1f} deep" + (" and can be reached from here" if s.get("deep") else "")
+        below = "" if d is None else f", its store lies {d:.1f} deep" + (" and can be reached from here" if s.get("deep") else " but cannot be reached from here")
         return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])}{below})"
 
     def good(self, z):
@@ -1001,7 +1029,7 @@ The hours are the same for everybody, and what you do happens at the hour at whi
 {keep('- give: "to" a being')}
 {keep('- say: "to"')}
 {keep('- make: "what"')}
-- build: "to" is "new" for a new machine, which stands where you are, "3 new" for three alike, or "program 3" to add to one; "what" is the matter for each, like "6 copper, 4 stone"; "text" says what the machine is. Leave "text" empty to add to one that stays what it is. It takes as many hours as the matter needs, as far as the day has them; what does not go in stays with you.
+- build: "to" is "new" for a new machine, which stands where you are, "3 new" for three alike, or "program 3" to add to one; "what" is the matter for each, like "6 copper, 4 stone"; "text" says what the machine is. Leave "text" empty to add to one that stays what it is. It takes as many hours as the matter needs, as far as the day has them; what does not go in stays with you. What is only given to a machine lies in its store and does not make it bigger.
 - take: "to" a machine, "what", "units" from its store. lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away. open: "to" a machine, wherever it is, "text" its word. remove: "to" a machine, to take it apart. read: "to" a machine. To pick up a machine, hand it on or set it down, use pick up and give with "what" its name, like "program 3".
 - place: "text" is the code of a program that stands alone, "what" a few words on what it is. rewrite: "to" a machine or program, "text" its new code; "none" takes the code away. let: "to" a program, "what", "units" it may take from you each day; 0 ends it. test: "text" is code to run for yourself; you see what it prints.
 {keep('- write: "to" is "new"')}

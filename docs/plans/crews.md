@@ -112,3 +112,21 @@ It is a rehearsal and no result: three days on one map say nothing about economi
 5. Do beings use their own body by the hour, or do they run out of day?
 
 Maps 1701 to 1703, which were planned with the older rules, go on waiting.
+
+### What the three days showed
+
+Played on 1 January 2027, to the end and within the limit. The plain history is `outputs/native/whole/crews-bare-free-live-shared-1650.json`.
+
+1. **Orders are understood.** 72 were taken, those included that take orders back, and 1 was refused. Of all acts, 81 were refused, most of them for two habits of the models: "take" from the "ground" for digging (25 times), and "move" with the place in the wrong field (11 times).
+2. **Few machines do anything.** Of 12 machines on day 3, 6 were there from the start. Three had orders. Three gathered energy from the wind, one dug copper, two passed energy on to their owners, and three work by standing there (two shelters and the common machine below). Four could do nothing, and were told only that there was "nothing for it to work on here": the furnace had no coal, one pump reached 1.9 deep where the energy lay 2.0 deep, one stood on copper, and one at a spring from which the store below cannot be reached. Of that last one the page had told the depth, and that it cannot be reached only by not saying that it can. Two beings worked for two days on a pump for that place.
+3. **More moves than before, and less than could.** About 835, 989 and 880 things a day, next to 267 on map 1600. Scripted owners come to 2,547 on day 3 and have 67 machines by then, where the models have 12. The 7,900 in the question were counted from day 21 on, so they are no measure for day 3.
+4. **The models read the page and answer.** All 705 answers were read. 27 first tries, all of one model (`deepseek41`), were cut off at the limit and asked again.
+5. **Bodies work about 15 of 24 hours.** They run out of answers rather than of day: the last answer comes at hour 14 to 19 for the one in the middle, and only some leave an order for the hours after it.
+
+Not asked, but seen:
+
+- **Prices, and deals carried out by order.** Seven pairs paid energy for matter within three days, and others swapped matter. One being (Wisp) offered 0.5 energy a unit for clay and 2.5 for salt; another (Toll) bought salt at 1 and set out to bring it for 2.5. On day 3 Wisp ordered its own body to "wait until given 3 salt; give 10 energy to Toll; go to 5 14; wait until given 5 fibre; give 7.5 energy to Jost". That a body can wait until it is given something is part of the language of orders and was told to them. What they used it for was not.
+- **A common work.** Eleven beings at one clay pit agreed to build a machine that makes the ground grow back faster, for all who dig there, and brought matter for it. It stayed unfinished, and the fault is ours: seven gave 30.5 units of matter to its store, and nobody was told that a machine grows only by what is built into it. It stood at 19.4 of the 24 it needed, with more than enough lying inside.
+- **Energy falls.** Beings held 25 each at the start and 20 after three days. Of 318 energy used, 157 went into thinking, 75 into staying awake, 49 into gathering and 34 into walking. They dig matter for machines and live on what they had. The free check took 0.75 a day for thinking; the models use about 1.05. At this pace the first ones fall asleep in the second week, unless their machines pay by then.
+
+Mended after this, before anything longer: a machine without work says what it lacks, with the depth and its reach; a spring from which the store cannot be reached is said to be one; a place written into the wrong field of "move" is understood; "take" from the ground says that the word is "gather"; who gives matter to a machine is told that it lies in the store and that the machine grows by "build", and the page says so too. None of this changes what anything costs or yields.

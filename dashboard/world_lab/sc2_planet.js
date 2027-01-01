@@ -48,6 +48,15 @@ const PLACES = [
 ];
 const MACHINE_PLACES = [[0, -0.08], [0.33, -0.10], [-0.33, -0.10], [0.17, -0.36], [-0.17, -0.36], [0.42, -0.34], [-0.42, -0.34], [0.17, 0.10], [-0.17, 0.10], [0, -0.24], [0.30, -0.22], [-0.30, -0.22], [0.45, 0.04], [-0.45, 0.04], [0, -0.46]];
 
+// What has no figure of its own is drawn as a digger, but is called by what it does best.
+const CALLED = { live: 'SHELTER', grow: 'GROW', go: 'CART', build: 'BUILDER', wire: 'LINE', guard: 'GUARD', force: 'FORCE', move: 'ROAD' };
+function callIt(m) {
+  const sort = m.sort || 'dig';
+  const does = Object.entries(m.data?.does || {}).sort((a, b) => b[1] - a[1]);
+  if (sort !== 'dig' || !does.length || does[0][0] === 'dig') return sort.toUpperCase();
+  return CALLED[does[0][0]] || does[0][0].toUpperCase();
+}
+
 function kindFromWords(text) {
   const low = String(text || '').toLowerCase();
   const has = (...w) => w.some((x) => low.includes(x));
@@ -1469,7 +1478,7 @@ export class UnifiedPlanetEngine {
       if (m.kind === 'machine') {
         // where there are hundreds, a small one has its name only from near
         if (!picked && (!this.layers.labels || (many && tall < (m.data.initial || m.sort !== 'dig' ? 26 : 44)))) continue;
-        text = `${(m.sort || 'dig').toUpperCase()} #${m.id}`; color = '#a9ecf7'; bold = true; rank = 50 + Math.min(20, m.strong || 0);
+        text = `${callIt(m)} #${m.id}`; color = '#a9ecf7'; bold = true; rank = 50 + Math.min(20, m.strong || 0);
         if (m.lifted > 0.05 && tall > 40 && (!many || picked || tall > 90)) text += `  +${m.lifted.toFixed(1)} ${m.liftedWhat}`;
       } else {
         const possessed = m.data.possessed;

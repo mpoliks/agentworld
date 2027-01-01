@@ -75,7 +75,7 @@ def build(out: Path, paths: list[tuple[Path, str | None]], title: str) -> None:
     page = relative((PAGE / "console.html").read_text())
     page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>\n{ABOUT}", page, count=1, flags=re.DOTALL)
     first = page.index("<script")
-    page = page[:first] + '<script src="static.js"></script>\n' + page[first:]
+    page = page[:first] + '<style>#btn-share { display: none; }</style>\n<script src="static.js"></script>\n' + page[first:]  # a link made here would lead nowhere
     (out / "index.html").write_text(page)
     rows = [history(p, out, label) for p, label in paths]
     (out / "data" / "worlds.json").write_text(compact({"recordings": rows, "default": rows[0]["id"], "worlds": {}}))

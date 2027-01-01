@@ -362,3 +362,39 @@ def test_nobody_reads_a_locked_store():
     assert "7.77 salt" not in w.view(b.name) and "7.77 salt" in w.view(a.name) and "locked" in w.view(b.name)
     with pytest.raises(No):
         w.holds(b, (z.name, "salt", ">", 1))
+
+
+def test_an_idle_machine_says_what_it_lacks():
+    w, a, _ = world()
+    place(w, (2, 2), E, deep=5000)
+    w.stores[0]["left"] = w.stores[0]["most"] // 10
+    pump, oven = machine(w, a, "a pump for the deep"), machine(w, a, "an oven with fire")
+    hours(w, 3)
+    lies, reach = re.search(r"the energy lies ([\d.]+) deep and it reaches ([\d.]+)", pump.trouble).groups()
+    assert float(lies) > float(reach) > 0
+    assert "it has no coal to burn" in oven.trouble
+
+
+def test_what_was_meant_is_understood_or_it_is_said_what_to_do():
+    w, a, _ = world()
+    place(w, (2, 2), "clay")
+    assert w.act(a.name, act("move", "self", text="to 4 2")).startswith("You are at 4,2")
+    assert w.act(a.name, act("move", "")) == 'Not done: say where to in "to", like "3 5", or the name of a being or a machine.'
+    for to in ("ground", "here", "2,2"):
+        assert '"gather"' in w.act(a.name, act("take", to, "clay", 2))
+    w.act(a.name, act("orders", "self", text="take 1 clay from ground"))
+    a.until = 0
+    hours(w, 3)
+    assert 'by "work"' in a.trouble
+
+
+def test_who_gives_matter_to_a_machine_is_told_that_it_lies_in_its_store():
+    w, a, _ = world(Crews)
+    z, oven = machine(w, a, "a machine that helps to live"), machine(w, a, "an oven with fire")
+    w.bring(a, "clay", 500)
+    w.bring(a, "coal", 500)
+    said = w.act(a.name, act("give", z.name.replace("program", "Machine"), "clay", 5))
+    assert f"It lies in the store of {z.name}" in said and "8.00 of matter" in said and '"build"' in said
+    assert z.mass() == 800 and z.has["clay"] == 500
+    assert w.act(a.name, act("give", oven.name, "coal", 5)) == f"You gave {oven.name} 5.00 coal."
+    assert "does not make it bigger" in w.how(sandbox_run.HOW)

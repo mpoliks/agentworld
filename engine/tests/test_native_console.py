@@ -23,7 +23,7 @@ from engine.tests.test_native_console_archive import crews_game
 from scripts.swarm.native import console, console_events, institutions_v2
 from scripts.swarm.native.anything import FIRST
 from scripts.swarm.native.bare_hands import BareHands
-from scripts.swarm.native.console_archive import Archive
+from scripts.swarm.native.console_archive import Archive, carried
 from scripts.swarm.native.industry_counts import NEAR
 
 WHOLE = console.ROOT / "outputs" / "native" / "whole"
@@ -498,7 +498,7 @@ def test_frames_hold_every_day_whole_and_end_as_it_ended(path: Path):
 
     shown = [c["i"] for f in frames for c in f["comms"]]
     drawn = [a["i"] for f in frames for a in f["arcs"]]
-    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] in ("say", "give", "wrote", "build", "born", "broken", "asleep", "woke", "died")]
+    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] in ("say", "give", "wrote", "orders", "build", "born", "broken", "asleep", "woke", "died") and not (e["kind"] == "give" and carried(e))]  # what machines hand over by order is told at the machine
     assert len(shown) == len(set(shown)) and len(drawn) == len(set(drawn))
     for f in frames:
         assert f["comms_total"] == len(f["comms"]) and f["arcs_total"] == len(f["arcs"])
