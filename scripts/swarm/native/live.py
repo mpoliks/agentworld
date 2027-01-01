@@ -36,6 +36,7 @@ class Timely:
     head, most_looks, hour = 6, 10, 0.0
     ahead = AHEAD  # by how many hours one may be ahead of anybody else
     tells_thought = False  # is each being told what thinking its answer over took
+    in_turn = False  # does an act wait until the body is done with the acts before it. Otherwise all acts of an answer happen at its hour, and only the next answer waits
     plain_again = False  # is an answer that was cut off asked for again without thinking, where the model allows it
 
     def view(self, name):
@@ -111,15 +112,20 @@ def contacts(w, notes):
     return out
 
 
-def ripe(w, n, due, busy, pairs):
-    """Can n be asked now, or has somebody else to come first?"""
-    at, h = w.people[n].at, due[n]
+def apart(p, q):
+    """How far from each other they are, or will be when they have got where they are going."""
+    return min(dist(a, b) for a in {tuple(p.at), tuple(p.goal())} for b in {tuple(q.at), tuple(q.goal())})
+
+
+def ripe(w, n, due, busy, pairs, h=None):
+    """Can n be asked now, or has somebody else to come first? h: the hour, if it is another than that at which it is due."""
+    h = due[n] if h is None else h
     for m, k in [*due.items(), *busy.items()]:
         if m == n:
             continue
         if h > k + w.ahead:
             return False
-        if dist(at, w.people[m].at) <= NEAR and (m in busy or (k, m) < (h, n) if frozenset((n, m)) in pairs else k < h - WINDOW):
+        if apart(w.people[n], w.people[m]) <= NEAR and (m in busy or (k, m) < (h, n) if frozenset((n, m)) in pairs else k < h - WINDOW):
             return False
     return True
 
@@ -136,6 +142,7 @@ def one_day(w, minds, pool, whole=False):
     minds.matter, minds.jobs = w.matter, w.jobs
     due = {p.name: w.rng.uniform(0, MORNING) for p in w.awake()}
     turn, talk, came_of, waits, told, busy, flying, reached = Counter(), {}, {}, {}, {}, {}, {}, Counter()
+    rest, doing, ends = {}, {}, {}  # acts that wait until the body is done with those before them; the hour at which they go on; how the answer wants to go on after them
     pairs, read = contacts(w, [e for e in w.log if e.get("day", 0) >= w.day - 1]), len(w.log)
 
     def page(n):
@@ -145,7 +152,7 @@ def one_day(w, minds, pool, whole=False):
             talk[n] = [{"role": "system", "content": rules}, {"role": "user", "content": w.view(n)}]
             return
         news, mail, p.news, p.mail = p.news[-w.hears[0] :], p.mail[-w.hears[1] :], [], []
-        talk[n].append({"role": "user", "content": f"DAY {w.day}, hour {w.hour:.0f} of {DAY}. WHAT CAME OF IT\n" + ("\n".join(came_of[n]) or "You did nothing.") + ("\n\nSINCE THEN\n" + "\n".join(f"- {t}" for t in news + mail) if news + mail else "")
+        talk[n].append({"role": "user", "content": f"DAY {w.day}, hour {w.hour:.0f} of {DAY}. WHAT CAME OF IT\n" + ("\n".join(came_of[n]) or "You did nothing.") + (f"\nStill to come, from hour {doing[n]:.1f} on: " + "; ".join(f"{i}. {a.get('do')}" for i, a in rest[n]) if n in doing else "") + ("\n\nSINCE THEN\n" + "\n".join(f"- {t}" for t in news + mail) if news + mail else "")
                         + f"\n\n{w.glance(n)}\nYou are at {p.at[0]},{p.at[1]}, hold {coin(p.has[E])} energy" + "".join(f", {coin(k)} {t}" for t, k in p.has.items() if k and t != E) + f", and have {w.left(p)} left. This is answer {turn[n] + 1} of at most {w.looks(p)} today."})  # fmt: skip
 
     def ask(n):
@@ -187,9 +194,22 @@ def one_day(w, minds, pool, whole=False):
         tokens = max(0, tokens - w.unthought(x) // 4)
         took = min(p.has[E], round(run.THINK * getattr(w, "think_scale", 1.0) / run.STEPS * tokens / minds.usual[minds.of(w, n)]))
         w.spend(p, took, "thinking")
-        works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in [*due, *busy]}
-        wrote = w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over
-        came_of[n] = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)] + wrote + ([f"Thinking this answer over took {coin(took)} energy."] if w.tells_thought else [])
+        works, tail = p.works, w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over
+        tail += [f"Thinking this answer over took {coin(took)} energy."] if w.tells_thought else []
+        talk[n].append({"role": "assistant", "content": reply["content"]})
+        came_of[n] = tail if w.in_turn else []
+        rest[n] = rest.get(n, []) + list(enumerate(acts, 1))
+        ends[n] = x, then, works, [] if w.in_turn else tail
+        go_on(n)
+
+    def go_on(n):
+        """The acts of n, one after the other. Where acts go in turn, one waits until the body is done with those before it."""
+        nonlocal read
+        p, had = w.people[n], {q: len(w.people[q].news) + len(w.people[q].mail) for q in {**due, **busy, **doing} if q != n}
+        doing.pop(n, None)
+        while rest[n] and not (w.in_turn and p.own > w.hour + 1e-6):
+            i, a = rest[n].pop(0)
+            came_of[n].append(f"{i}. {a.get('do')}: {w.act(n, a)}")
         pairs.update(contacts(w, w.log[read:]))
         struck = {e["on"] for e in w.log[read:] if e["kind"] == "blow"} if getattr(w, "blows_land", False) else ()
         read = len(w.log)
@@ -198,17 +218,22 @@ def one_day(w, minds, pool, whole=False):
                 reached[q] = max(reached[q], w.hour)
                 if q in due:
                     due[q] = max(due[q], w.hour)
-        talk[n].append({"role": "assistant", "content": reply["content"]})
-        free = max(w.free_at(p, works), reached[n])
-        if not x:  # it never took in what it was told
-            w.not_read(p)
-            p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if turn[n] > 1 else ''}."], told[n][1]
-        elif p.gone or turn[n] >= w.looks(p) or free >= DAY:
-            close(n)
-        elif then == "go on":
-            due[n] = free
-        else:  # words that came while it thought count too, also for one who is done
-            waits[n] = (free, then == "listen", len(p.news))
+        then = None
+        if rest[n] and not p.gone:
+            doing[n] = min(p.own, DAY)
+        else:
+            x, then, works, tail = ends[n]
+            came_of[n] += tail
+            free = max(w.free_at(p, works), reached[n])
+            if not x:  # it never took in what it was told
+                w.not_read(p)
+                p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if turn[n] > 1 else ''}."], told[n][1]
+            elif p.gone or turn[n] >= w.looks(p) or free >= DAY:
+                close(n)
+            elif then == "go on":
+                due[n] = free
+            else:  # words that came while it thought count too, also for one who is done
+                waits[n] = (free, then == "listen", len(p.news))
         for q, (ready, listens, seen) in list(waits.items()):
             if called(w.people[q], seen, listens) and not w.people[q].gone:
                 waits.pop(q)
@@ -220,23 +245,30 @@ def one_day(w, minds, pool, whole=False):
         if then not in THEN[1:3] and n in waits:
             waits.pop(n)
             close(n)
-        for q in struck:  # force also reaches one whose day was over
+        for q in struck:  # force also reaches one whose day was over, and one who is on the way or at work
             z = w.people.get(q)
-            if z and z.awake and not z.gone and q != n and q not in due and q not in busy and turn[q] < w.looks(z) and w.hour + MOMENT < DAY:
+            if z and z.awake and not z.gone and q != n and (w.in_turn or q not in due) and q not in busy and turn[q] < w.looks(z) and w.hour + MOMENT < DAY:
                 z.news[:] = [t for t in z.news if not t.startswith("What came of your last acts: ")]  # it is on the page anyway
-                due[q] = w.hour + MOMENT
+                due[q] = min(due.get(q, DAY), w.hour + MOMENT)
 
-    while due or flying:
-        w.pass_time(min([*due.values(), *busy.values()]))
-        for n in sorted(due, key=lambda n: (due[n], n)):
+    while due or doing or flying:
+        w.pass_time(min([*due.values(), *busy.values(), *doing.values()]))
+        next_of = {**doing, **{n: min(h, doing.get(n, h)) for n, h in due.items()}}  # the hour at which each is heard of again
+        went = False
+        for h, n, asks in sorted([(h, n, True) for n, h in due.items()] + [(h, n, False) for n, h in doing.items()]):
             if w.people[n].gone:
-                due.pop(n)
-            elif ripe(w, n, due, busy, pairs):
-                w.hour = due[n]
+                (due if asks else doing).pop(n)
+                next_of.pop(n, None)
+            elif n not in busy and ripe(w, n, next_of, busy, pairs, h):
+                w.hour = h
+                if not asks:
+                    go_on(n)
+                    went = True
+                    break  # others may have been called by it
                 page(n)
                 busy[n] = due.pop(n)
                 flying[pool.submit(ask, n)] = n
-        if not flying:
+        if went or not flying:
             continue
         done, _ = wait(flying, return_when=FIRST_COMPLETED)
         for f in sorted(done, key=lambda f: (busy[flying[f]], flying[f])):

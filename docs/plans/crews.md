@@ -226,3 +226,19 @@ In none of the 17 worlds so far did an agent build a machine that was a weapon, 
 **The first try failed:** 27 of 32 answers were in range (84%); the reach was the same twice every time (`outputs/native/weapons_first.json`). Out of range were a wall with spikes, twice, for "guard" was read as how well the weapon itself protects; a weapon that is only praised, twice, which got the reach of a catapult; and a cannon, once, as better against bodies than against machines, for everything hurts a body more easily than iron. The three places in the question are said more clearly now. What counts as right for the first 16 designs stays as it was, and 12 new ones are added, whose ranges are written down before they are asked about. It passes if at least 90% of all answers are in range, and at least 90% of those on the new designs, and the reach is the same twice as before. This is the last try: if it fails too, weapons stay as they were until a better way is found.
 
 **The second try passed:** 55 of 56 answers in range (98%), 23 of 24 on the new designs (96%), and the same reach twice every time (`outputs/native/weapons.json`). The one that was out of range is a blowpipe, rated slightly too good against machines. Worlds after 1650 use this question.
+
+## Who walks is on the way, in worlds after the first try of map 1752
+
+Until now, whoever set out on foot by their own act was at the goal at once; only their hours were booked. So others could deal with somebody who had not come yet. On map 1752 one being paid another, threatened them and took copper from them by force, all more than five hours before the other arrived. Handovers of this kind: 46 on map 1650, and 3 to 4 in each of the two worlds on map 1752. What bodies and machines do under orders was always done hour by hour and had no such fault.
+
+- Whoever is on foot is, at every hour, as far as one gets by then, tile by tile, and so are the machines they carry. Others see them there, and can reach them only there.
+- The acts of one answer happen one after the other. Each waits until the body is done with the one before it, words too: "I am here", put after a way of five hours, is heard five hours later. Before, all acts of an answer happened in the hour in which it was given.
+- The next question comes when all acts of the answer are done. Whoever is struck while on the way or at work is asked at once, and is told where they are and which acts are still to come; those go on afterwards, and new acts come after them.
+- Whoever is held on the way gets no further.
+- The agents are told this in half a sentence about how acts are done, and nothing about what it is good for.
+
+Left as it is: what is dug, and a machine that is built, are there from the beginning of the hours they take, for whoever dug or built them. Nobody else can be handed any of it before those hours are over, as handing over waits for the body; but a machine that is not finished can be seen.
+
+The free checks with scripted agents, and all worlds before, keep the old way of counting.
+
+**The replay, fixed before it is played:** the three days on map 1752 once more, at both prices of thinking, kept apart as 1752b. The gate is the same as the first time (`coase_compare.py`, in `phase2_coase.md`). The first recordings stay where they are. Besides the walking, one thing is new: if a model's host is overloaded, a second host with the same model at the same precision is asked. Three days on one map say whether the world runs as it should, and nothing yet about what the price of thinking does.

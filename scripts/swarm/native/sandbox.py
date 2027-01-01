@@ -48,6 +48,7 @@ def dist(a, b):
 
 class Being:
     kind = "being"
+    own, trip = 0.0, None  # until when its body is busy with what it did itself; (from, to, begun, done) of a way on foot. Only where ways take their time
 
     def __init__(self, name, at, day):
         self.name, self.at, self.day = name, at, day
@@ -55,6 +56,10 @@ class Being:
         self.awake, self.asleep, self.gone, self.full = True, 0, None, 0
         self.guard, self.held, self.works, self.gone_today, self.parent = 0, False, WORKS, 0, None
         self.lets = {}  # program number -> {what: most a day}
+
+    def goal(self):
+        """Where it will be when it has got where it is going."""
+        return self.trip[1] if self.trip else self.at
 
 
 class Program:

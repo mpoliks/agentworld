@@ -685,6 +685,108 @@ def test_who_is_struck_answers_on_the_same_day_even_if_its_day_was_over(how):
     assert f"{a.name} used force against you: took 4.00 energy." in page
 
 
+# ---------------------------------------------------------------- one thing after another
+def told_to(w, name, kind="say"):
+    return [e for e in w.log if e["kind"] == kind and name in (e["to"] if isinstance(e["to"], list) else [e["to"]])]
+
+
+def test_who_is_on_foot_is_not_there_before_the_way_is_over():
+    """As on map 1752: one is paid, and then robbed, hours before it has come."""
+    w, a, b = world(Crews)
+    b.at = (2, 9)
+    for p in (a, b):
+        w.bring(p, E, 2000)
+    w.bring(b, "copper", 400)
+
+    def answer(n, k):
+        if n == b.name:
+            return ([act("say", a.name, text="I am coming"), act("move", "2 3"), act("give", a.name, "copper", 4), act("say", a.name, text="here it is")], "done") if k == 0 else ([], "done")
+        if n == a.name and k == 1:
+            return [act("give", b.name, E, 8), act("force", b.name, "take copper", 2), act("say", b.name, text="where are you?")], "wait"
+        return [], "wait" if n == a.name else "done"
+
+    minds = Answers(answer)
+    with ThreadPoolExecutor(4) as pool:
+        w.one_day(w, minds, pool)
+    way = next(e for e in w.log if e["kind"] == "move")
+    assert way["till"] - way["hour"] == pytest.approx(7) and not [e for e in w.log if e["kind"] in ("blow", "force")]
+    assert sorted(e["what"] for e in w.log if e["kind"] == "refused" and e["by"] == a.name) == ["force", "give"]
+    gift, words = told_to(w, a.name, "give"), told_to(w, a.name)
+    assert [e["hour"] for e in gift] == [way["till"]] and [e["hour"] for e in words] == [way["hour"], way["till"]]
+    assert a.has["copper"] == 400 and b.at == (2, 3)
+    pages = [t for n, t in minds.asked if n == a.name]
+    assert len(pages) == 3 and f"{b.name} at 2,9" not in pages[2] and f"{b.name} at 2,3" in pages[2]
+
+
+def test_a_way_is_gone_tile_by_tile_with_what_is_carried():
+    w, a, b = world(Crews)
+    z = machine(w, a, "a stove", matter=100)
+    w.act(a.name, act("pick up", what=z.name))
+    a.until = a.own = 0.0
+    w.hour = 1.5
+    said = w.act(a.name, act("move", "2 8"))
+    assert a.at == (2, 2) and said.startswith("On foot to 2,8, until hour "), said
+    begun, done, seen = 1.5, a.own, []
+    for i in range(50):
+        w.hour = begun + (done - begun) * i / 49
+        assert z.at == a.at and b.at == (4, 2)
+        seen.append(a.at[1])
+    assert seen == sorted(seen) and set(seen) == set(range(2, 9)) and a.trip is None
+    w.hour = 1.0  # what happens elsewhere a little earlier brings nobody back
+    assert a.at == (2, 8)
+
+
+def test_who_is_struck_on_the_way_is_asked_at_once_and_then_goes_on():
+    w, a, b = world(Crews)
+    b.at = (3, 2)
+    for p in (a, b):
+        w.bring(p, E, 2000)
+
+    def answer(n, k):
+        if n == b.name:
+            return ([act("say", a.name, text="bye"), act("move", "3 8"), act("say", a.name, text="I am there")], "done") if k == 0 else ([act("say", a.name, text="why?")], "done")
+        return ([act("force", b.name, "take energy", 2)], "done") if n == a.name and k == 1 else ([], "wait" if n == a.name else "done")
+
+    minds = Answers(answer)
+    with ThreadPoolExecutor(4) as pool:
+        w.one_day(w, minds, pool)
+    way, blow = (next(e for e in w.log if e["kind"] == kind) for kind in ("move", "blow"))
+    asked = [e["hour"] for e in w.log if e["kind"] == "look" and e["by"] == b.name]
+    assert way["hour"] < blow["hour"] < asked[1] < blow["hour"] + 1 < way["till"]
+    page = [t for n, t in minds.asked if n == b.name][1]
+    assert "You are on the way to 3,8 and get there at hour" in page and "Still to come, from hour" in page and "3. say" in page and f"{a.name} used force against you" in page
+    assert [(e["text"], e["hour"]) for e in told_to(w, a.name)][1:] == [("I am there", way["till"]), ("why?", way["till"])] and b.at == (3, 8)
+
+
+def test_who_is_held_on_the_way_gets_no_further():
+    w, a, b = world(Crews)
+    b.at = (3, 2)
+    for p in (a, b):
+        w.bring(p, E, 2000)
+    w.act(b.name, act("move", "3 8"))
+    w.hour = b.trip[2] + 1.01
+    at = b.at
+    assert at == (3, 3) and "holds it for a day" in w.act(a.name, act("force", b.name, "hold", 3))
+    assert b.trip is None and b.own == w.hour and any("no further than 3,3" in t for t in b.news)
+    w.hour = 20.0
+    assert b.at == at and [e["at"] for e in w.log if e["kind"] == "stopped"] == [[3, 3]]
+
+
+def test_what_comes_after_work_waits_until_it_is_done_also_at_the_end_of_the_day():
+    w, a, b = world(Crews)
+    w.bring(a, E, 2000)
+    place(w, (2, 2), "stone", 20000)
+
+    def answer(n, k):
+        return ([act("gather", units=8), act("give", b.name, "stone", 1), act("gather", units=12), act("gather", units=12), act("gather", units=12), act("say", b.name, text="enough")], "go on") if n == a.name and k == 0 else ([], "done")
+
+    with ThreadPoolExecutor(4) as pool:
+        w.one_day(w, Answers(answer), pool)
+    dug = [e for e in w.log if e["kind"] == "gather" and e["by"] == a.name]
+    assert told_to(w, b.name, "give")[0]["hour"] == dug[0]["till"] == dug[1]["hour"] and dug[-1]["till"] - 1e-6 <= told_to(w, b.name)[0]["hour"] <= live.DAY
+    assert w.hour == 0.0 == a.own
+
+
 def test_the_page_says_how_force_works():
     w = Crews(5)
     assert "Force takes effect at once" in w.rules() and "on the same day adds up" not in w.rules()

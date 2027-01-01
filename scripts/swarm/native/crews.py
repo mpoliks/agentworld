@@ -669,11 +669,11 @@ class Crew:
         p.works = before = max(0, math.floor(DAY - now + 1e-9))
         said = super().act(name, x)
         if p.works < before:
-            p.until = now + before - p.works
+            p.until = p.own = now + before - p.works
         return said
 
     def free_at(self, p, works):
-        return max(self.hour + MOMENT, p.until if not p.orders else 0)
+        return max(self.hour + MOMENT, p.own if self.in_turn else 0, p.until if not p.orders else 0)
 
     def left(self, p):
         return f"{max(0, math.floor(DAY - max(self.hour, p.until)))} hours of the day"
@@ -989,7 +989,7 @@ class Crew:
         mass += [[z.n, z.mass()] for z in self.programs.values() if z.body and not z.gone]  # what work and rust have left of each
         self.hour, self.clock = 0.0, 0
         for p in (*self.people.values(), *self.programs.values()):
-            p.until = 0.0
+            p.until = p.own = 0.0
             if p.later:  # what was said too late for yesterday begins in the morning
                 p.later = (0.0, *p.later[1:])
         for z in self.programs.values():
@@ -1013,6 +1013,55 @@ class Crews(Crew, BareHands):
     """For models."""
 
     more_acts = (*BareHands.more_acts, "orders")
+    in_turn = True
+    _hour = 0.0
+
+    # ------------------------------------------------------------------ on the way
+    @property
+    def hour(self):
+        return self._hour
+
+    @hour.setter
+    def hour(self, hour):
+        """Whoever is on foot is as far as one gets by this hour."""
+        self._hour = hour
+        for p in self.people.values() if "people" in self.__dict__ else ():
+            if p.trip:
+                self.get_on(p)
+
+    def get_on(self, p):
+        """Tile by tile, and never back, also when what happens next elsewhere happened a little earlier."""
+        old, to, begun, done = p.trip
+        far = dist(old, to)
+        n = far if self.hour > done - 1e-6 else max(dist(old, p.at), math.floor(far * max(0, self.hour - begun) / (done - begun) + 1e-9))
+        self.be_at(p, tuple(a + max(-n, min(n, b - a)) for a, b in zip(old, to, strict=True)))
+        if n == far:
+            p.trip = None
+
+    def be_at(self, p, at):
+        p.at = at
+        for z in self.programs.values():
+            if z.carrier == p.name:
+                z.at = at
+
+    def do_move(self, p, x):
+        old, works, begun = tuple(p.at), p.works, max(self.hour, p.until)
+        said = super().do_move(p, x)
+        if p.works == works:
+            return said
+        to, takes = tuple(p.at), works - p.works
+        self.be_at(p, old)
+        p.trip = (old, to, begun, begun + takes)
+        return said.replace(f"You are at {to[0]},{to[1]}, after {takes} hour", f"On foot to {to[0]},{to[1]}, until hour {begun + takes:.1f}: {takes} hour", 1)
+
+    def do_force(self, p, x):
+        said = super().do_force(p, x)
+        for z in self.people.values():
+            if z.trip and z.held and self.bound(z):  # it gets no further
+                self.tell(z, f"So you got no further than {z.at[0]},{z.at[1]}.")
+                self.note("stopped", by=z.name, at=list(z.at))
+                z.trip, z.until, z.own = None, min(z.until, self.hour), min(z.own, self.hour)
+        return said
 
     # ------------------------------------------------------------------ what is seen
     def about_site(self, at):
@@ -1125,6 +1174,8 @@ class Crews(Crew, BareHands):
         brought, knows = p.brought, getattr(p, "knows", None) or {}
         text = super().glance(name)  # it makes the whole page and keeps two lines of it
         p.brought, p.knows = brought, knows
+        if p.trip:
+            text += f"\nYou are on the way to {p.trip[1][0]},{p.trip[1][1]} and get there at hour {p.trip[3]:.1f}."
         lines = self.reports(name, 12)
         self.has_looked(p, 12)
         return text + ("\nWhat listens to you:\n" + "\n".join(lines) if lines else "")
@@ -1200,7 +1251,7 @@ OTHERS
         return f"""
 
 HOW YOU LIVE A DAY
-The hours are the same for everybody, and what you do happens at the hour at which you do it: whoever is near sees or hears it then and can answer at once. You begin at some hour of the morning. You can answer up to {self.head} times a day, and more often if a machine thinks for you (up to {self.most_looks}). Answer each with one JSON object: "think" is for yourself, a few sentences at most; {books}"acts" are done in order, up to 10; {STRUCK} Your body and your machines go on with their orders all the same. Every act has "do", "to", "what", "units" and "text"; leave what does not apply as "" or 0.
+The hours are the same for everybody, and what you do happens at the hour at which you do it: whoever is near sees or hears it then and can answer at once. You begin at some hour of the morning. You can answer up to {self.head} times a day, and more often if a machine thinks for you (up to {self.most_looks}). Answer each with one JSON object: "think" is for yourself, a few sentences at most; {books}"acts" are done in order, up to 10, and each when the one before it is over: what you put after a way of five hours happens five hours later, words too; {STRUCK} Your body and your machines go on with their orders all the same. Every act has "do", "to", "what", "units" and "text"; leave what does not apply as "" or 0.
 - orders: "to" is "self" for your own body, "program 3", several like "3, 4, 7" or "3-9", "all" for all that listen to you, or "all" and a word in their description, like "all pumps"; "text" is the steps, with ";" between them, or "none" to take the orders away.
 - gather: with your own hands, where you stand, now; "units" is how many hours, up to {LONG}. move: on foot, now; "to" is like "3 5", up to {AT_ONCE} tiles for one act.
 {keep('- give: "to" a being')}

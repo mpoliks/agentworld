@@ -231,7 +231,9 @@ def test_everybody_sees_how_the_relays_stand():
     assert f"in it now: 1.00 {first}" in w.view(q.name) and f"relay 2 lacks 3.00 {first}" in w.glance(q.name)
     far = next(x for x in w.relays.values() if x.n != 2)
     w.act(p.name, act("move", f"relay {far.n}"))
-    assert p.at != r.at
+    assert p.at == r.at and p.goal() != r.at  # it has only set out
+    w.hour = p.own
+    assert p.at == p.goal() != r.at
 
 
 def test_days_go_by_and_the_history_has_what_the_others_read():
