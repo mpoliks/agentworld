@@ -185,7 +185,7 @@ def one_day(w, minds, pool, whole=False):
         tokens = reply.get("tokens") or 0
         w.note("look", by=n, look=turn[n], hour=round(w.hour, 2), then=then if x else None, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
         tokens = max(0, tokens - w.unthought(x) // 4)
-        took = min(p.has[E], round(run.THINK / run.STEPS * tokens / minds.usual[minds.of(w, n)]))
+        took = min(p.has[E], round(run.THINK * getattr(w, "think_scale", 1.0) / run.STEPS * tokens / minds.usual[minds.of(w, n)]))
         w.spend(p, took, "thinking")
         works, had = p.works, {q: len(w.people[q].news) + len(w.people[q].mail) for q in [*due, *busy]}
         wrote = w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over

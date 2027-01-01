@@ -177,7 +177,7 @@ def one_day(w, minds, pool, whole=False):
             tokens = reply.get("tokens") or 0
             w.note("look", by=n, look=look, tokens=tokens, cost=reply.get("cost") or 0, think=str(x.get("think", ""))[:600], read=bool(x), lost=reply.get("lost"))
             tokens = max(0, tokens - sum(len(str(x.get(k) or "")) for k in w.writes) // 4)  # what goes into the books is no thinking
-            w.spend(p, min(p.has[E], round(THINK / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
+            w.spend(p, min(p.has[E], round(THINK * getattr(w, "think_scale", 1.0) / STEPS * tokens / minds.usual[minds.of(w, n)])), "thinking")
             came = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)]
             if w.writes and x and not p.gone:
                 came += w.write_down(p, x)
@@ -199,7 +199,7 @@ def one_day(w, minds, pool, whole=False):
     w.end_day()
 
 
-def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=Sandbox):
+def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=Sandbox, think_scale=1.0):
     """world: which kind of world it is. deal: which model each seat thinks with, if not by the seed. whole: how often a day is begun again when an answer never came;
     nothing of such a day is kept, and what was answered is not asked twice. At 0 a lost answer is a being that does nothing."""
     folder = hr.OUT / f"sandbox-{name}"
@@ -217,6 +217,8 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
             w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
             if hasattr(world, "take_over") and type(w) is not world:  # a world that began without what this kind has
                 w = world.take_over(w)
+            if think_scale != 1.0 or hasattr(w, "think_scale"):
+                w.think_scale = think_scale
             call(w, minds)
             return w
 
@@ -228,7 +230,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                     getattr(w, "one_day", one_day)(w, minds, pool, whole=bool(whole))
                     again = 0
                 except hosted.OverBudget:
-                    game = {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
+                    game = {"name": name, "days": days, "panel": panel, "seed": seed, **({"think_scale": think_scale} if think_scale != 1.0 else {}), "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
                     cost_ledger.write_for_run(folder, game, cap_usd=cap, world_class=world.__name__, stop_reason="cap_reached")
                     raise
                 except RuntimeError as e:
@@ -242,7 +244,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                 call(w, None)  # calls are not kept in the file
                 (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
                 call(w, minds)
-                game = {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
+                game = {"name": name, "days": days, "panel": panel, "seed": seed, **({"think_scale": think_scale} if think_scale != 1.0 else {}), "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
                 write_json(folder / "game.json", game)
                 cost_ledger.write_for_run(folder, game, cap_usd=cap, world_class=world.__name__)
                 n = Counter(r["kind"] for r in w.log if r["day"] == day)
