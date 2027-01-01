@@ -410,3 +410,17 @@ def test_matter_written_where_the_name_belongs_does_not_rename_a_machine():
     w.act(a.name, act("build", z.name, "1 clay", text="4 clay and 2 iron"))
     assert z.about == "a machine to grow" and z.body["clay"] == 239
     assert "say in" in w.act(a.name, act("build", "new", "2 clay", text="2 clay"))
+
+
+def test_a_body_can_be_ordered_to_pick_up_all_energy_that_lies_on_the_ground():
+    w, a, _ = world()
+    w.bring(a, E, 900)
+    w.bring(a, "clay", 300)
+    had = a.has[E], a.has["clay"]
+    w.hand(a, 400, E, "ground")
+    w.hand(a, 200, "clay", "ground")
+    w.fetch(a, None, E, "ground")
+    assert a.has[E] == had[0] and w.ground[a.at].has["clay"] == 200
+    w.hand(a, 400, E, "ground")
+    w.fetch(a, None, None, "ground")
+    assert (a.has[E], a.has["clay"]) == had

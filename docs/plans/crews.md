@@ -147,3 +147,5 @@ It is still one map, on which the answers of the world changed after day 3. It c
 Nothing is added to the list afterwards without saying so.
 
 **Found on the way, on day 6.** On day 4 a being added clay to the common machine and wrote "1.39 clay" into the field that says what the machine *is*. The engineer then judged a thing called "1.39 clay", and it was good for nothing. The beings took the fibre that had gone in some hours before for the cause, warned each other of it, and began a second machine of pure clay. The same slip spoiled another machine on day 7. This run goes on as it is, so that it stays one world. For worlds after it, an amount of matter in that field is read as what it is.
+
+**A crash on day 10.** A being ordered its body to pick up whatever energy lay on the ground, and the code took the ground for a machine and broke off. The one line is mended, in the copy that plays this world too. Days 1 to 9 stand as they were, and day 10 is played again from its morning with the answers already given. No rule, cost or yield has changed.

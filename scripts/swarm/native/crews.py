@@ -317,7 +317,7 @@ class Crew:
 
     def spare(self, p, what):
         """All of it; but of energy it keeps what it needs itself for a day."""
-        if what != E or p.kind == "being":
+        if what != E or p.kind in ("being", "ground"):
             return p.has[what]
         return max(0, p.has[E] - math.ceil(GATHER * p.size() + (DAY * PACE * p.mass() / 1000 if p.does.get("go") else 0)))
 
