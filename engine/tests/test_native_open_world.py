@@ -22,14 +22,14 @@ def test_scale_biomes_and_matched_seed_determinism():
     w2 = OpenWorld(2001, people=150)
 
     assert len(w1.people) == 150
-    assert w1.size == 95  # 9,025 tiles (~11.5x old 28x28)
+    assert w1.size == 240  # 57,600 tiles (~73x old 28x28 — ~15-25 days to cross on foot!)
     assert len(w1.matter) == len(OPEN_MATTER) == 22
-    assert len(w1.anomalies) == 12
+    assert len(w1.anomalies) == 18
     assert {a.archetype for a in w1.anomalies.values()} == set(ANOMALY_ORDER)
     assert len(w1.relays) == 6
 
     # All 6 biomes appear on the continent
-    sampled_biomes = {w1.biomes.at((x, y)) for x in range(0, w1.size, 5) for y in range(0, w1.size, 5)}
+    sampled_biomes = {w1.biomes.at((x, y)) for x in range(0, w1.size, 10) for y in range(0, w1.size, 10)}
     assert sampled_biomes == set(BIOME_NAMES)
 
     # Bit-for-bit matched-seed determinism across arms
@@ -212,6 +212,54 @@ def test_150_agent_continental_multi_day_conservation_and_speed():
     assert elapsed < 10.0, f"150-agent 5-day tick took {elapsed:.2f}s"
     assert len(w.awake()) >= 120
     day_snaps = [e for e in w.log if e["kind"] == "day"]
-    assert day_snaps[-1]["anomalies"] and len(day_snaps[-1]["anomalies"]) == 12
+    assert day_snaps[-1]["anomalies"] and len(day_snaps[-1]["anomalies"]) == 18
     assert day_snaps[-1]["relays"] and len(day_snaps[-1]["relays"]) == 6
     w.audit()
+
+
+def test_open_ended_custom_synthesis_and_use_traits():
+    w = OpenWorld(2008, people=50)
+    a = next(iter(w.people.values()))
+    w.bring(a, "sulfur", 200)
+    w.bring(a, "coal", 200)
+    w.bring(a, "quartz", 200)
+    w.bring(a, "timber", 200)
+
+    # Custom volatile flare (sulfur + coal + description) -> registered in w.matter & usable for burst energy!
+    res = w.act(a.name, {"do": "combine", "to": "", "what": "sulfur and coal", "units": 2, "text": "black powder flare"})
+    assert "black powder" in res and "volatility" in res
+    assert "black powder" in w.matter and a.has["black powder"] >= 100
+    e_before = a.has[E]
+    used = w.act(a.name, {"do": "use", "to": "", "what": "black powder", "units": 0, "text": ""})
+    assert "3.50 energy" in used and a.has[E] == e_before + 350
+
+    # Custom optical scope (quartz + timber + description) -> usable to survey SEE + 4!
+    res2 = w.act(a.name, {"do": "combine", "to": "", "what": "quartz and timber", "units": 2, "text": "survey prism scope"})
+    assert "survey prism" in res2 and "optics" in res2
+    scan = w.act(a.name, {"do": "use", "to": "", "what": "survey prism", "units": 0, "text": ""})
+    assert "Scanning through survey prism" in scan
+    w.audit()
+
+
+def test_continental_events_dust_storm_and_matched_determinism():
+    w1 = OpenWorld(2009, people=50)
+    w2 = OpenWorld(2009, people=50)
+    for _ in range(10):
+        w1.end_day()
+        w2.end_day()
+    evs1 = [e for e in w1.log if e["kind"] == "world_event"]
+    evs2 = [e for e in w2.log if e["kind"] == "world_event"]
+    assert evs1 == evs2  # bit-for-bit matched across arms!
+    assert any(e["event"] == "anomaly_surge" for e in evs1)
+
+    # Verify dust storm physically shortens local voice to 2 tiles
+    names = list(w1.people)[:2]
+    a, b = w1.people[names[0]], w1.people[names[1]]
+    a.awake = b.awake = True
+    a.at = (20, 20)
+    b.at = (24, 20)  # 4 tiles away: normally within HEAR_LOCAL=5
+    w1.world_events.append({"event": "dust_storm", "at": [20, 20], "radius": 10, "until": w1.day + 2})
+    blocked = w1.act(a.name, {"do": "say", "to": b.name, "what": "", "units": 0, "text": "Can you hear through the dust?"})
+    assert "Not done" in blocked
+    w1.audit()
+

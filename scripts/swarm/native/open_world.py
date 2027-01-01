@@ -219,6 +219,56 @@ CRAFT_RUMORS = (
 )
 
 
+# ------------------------------------------------------------------ Open-Ended Physical Property Table (Custom Synthesis)
+
+MAT_TRAITS: dict[str, set[str]] = {
+    "iron": {"durability", "edge"},
+    "steel": {"durability", "edge"},
+    "obsidian": {"edge", "volatility"},
+    "stone": {"durability", "mark"},
+    "clay": {"insulation", "mark"},
+    "ceramic": {"insulation", "durability"},
+    "quartz": {"optics", "resonance"},
+    "glass": {"optics"},
+    "lens": {"optics", "resonance"},
+    "copper": {"resonance", "durability"},
+    "herbs": {"medicinal"},
+    "salt": {"medicinal", "insulation"},
+    "tonic": {"medicinal"},
+    "resin": {"insulation", "mark"},
+    "sealant": {"insulation"},
+    "sulfur": {"volatility"},
+    "coal": {"volatility"},
+    "timber": {"mark", "insulation"},
+    "fibre": {"mark", "insulation"},
+    "pigment": {"mark"},
+    "ore": {"durability"},
+    "sand": {"optics"},
+}
+
+
+def _offline_chemist(mats: list[str], text: str) -> dict:
+    """Deterministic physical-property composer for open-ended custom synthesis (replaceable with an LLM judge live)."""
+    low = text.lower()
+    traits: set[str] = set()
+    for m in mats:
+        traits |= MAT_TRAITS.get(m, set())
+    if any(w in low for w in ("lamp", "prism", "mirror", "scope", "optic", "glass", "beacon")):
+        traits.add("optics")
+    if any(w in low for w in ("balm", "draught", "salve", "tea", "elixir", "remedy", "tonic")):
+        traits.add("medicinal")
+    if any(w in low for w in ("bomb", "flare", "fuel", "charge", "spark", "powder", "torch")):
+        traits.add("volatility")
+    if any(w in low for w in ("mask", "banner", "idol", "charm", "seal", "mosaic", "totem", "relic")):
+        traits.add("mark")
+    # Build a clean canonical short name from the description or materials
+    words = [w for w in re.findall(r"[a-z]+", low) if w not in ("a", "an", "the", "of", "with", "and", "from", "made", "for", "into", "using")]
+    slug = " ".join(words[:2]) if words else f"{mats[0]}-{mats[1]} blend"
+    if slug in OPEN_MATTER or slug == E:
+        slug = f"{mats[0]} {slug}"
+    return {"name": slug[:28], "traits": sorted(traits)[:3], "yield": 0.72, "desc": text[:100]}
+
+
 class BiomeMap:
     """Deterministic six-biome continental field built from Voronoi seeds + ridge noise."""
 
@@ -319,30 +369,59 @@ class OpenWorldMixin:
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
         self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
+        self.custom_compounds: dict[str, dict] = {}  # name -> {inputs, traits, desc, maker, day}
+        self.world_events: list[dict] = []  # active continental events (dust_storm, etc.)
+        self.chemist = None  # optional LLM naturalist judge(mats, text) -> {name, traits, yield, desc}
         self.temperaments: dict[str, str] = {}
         self.tonic_until: dict[str, int] = {}  # being -> day through which tonic eases living cost
-        # Continental scale: ~11.5x map area (95x95 for 150 beings, 55x55 for 50)
-        world_size = size or max(28, round(math.sqrt(people * 60)))
+        self.matter = OPEN_MATTER  # instance-level tuple so open synthesis can register new conserved substances
+        # Planetary continental scale: 240x240 (57,600 tiles, 73x old 28x28) at 150 beings (~15-25 days to traverse on foot!)
+        world_size = size or max(80, round(math.sqrt(people * 384)))
         self.biomes = BiomeMap(seed, world_size)
         super().__init__(seed, people=people, size=world_size, **k)
         self.writings = getattr(self, "writings", {})
         self.books = getattr(self, "books", {})
-        self._seed_biome_deposits()
         self._place_anomalies()
         self._apply_starting_diversity()
+        self._seed_biome_deposits()
         self.audit()
 
     # ------------------------------------------------------------------ deterministic world enrichment
     def _seed_biome_deposits(self):
-        """Enrich sites with biome-native materials (timber, obsidian, sulfur, quartz, resin, herbs) using isolated RNG."""
+        """Enrich valleys and the wide continent with biome-native deposits (isolated RNG)."""
         rng = random.Random(f"{self.seed}:open_sites")
-        free = [(x, y) for x in range(1, self.size - 1) for y in range(1, self.size - 1) if (x, y) not in self.sites and (x, y) not in {r.at for r in self.relays.values()}]
-        rng.shuffle(free)
-        extra_count = max(12, round(len(self.people) * 0.75))
-        for _ in range(min(extra_count, len(free))):
-            at = free.pop()
+        occupied = {*self.sites, *(r.at for r in self.relays.values()), *(a.at for a in self.anomalies.values())}
+
+        # 1. Ensure each regional settlement valley has local springs & biome-native raw seams within 8 tiles
+        for cx, cy in getattr(self, "settlement_centers", ()):
+            b_info = self.biomes.info((cx, cy))
+            for k in range(4):
+                for _ in range(25):
+                    ax = max(1, min(self.size - 2, cx + rng.randint(-7, 7)))
+                    ay = max(1, min(self.size - 2, cy + rng.randint(-7, 7)))
+                    if (ax, ay) not in occupied:
+                        occupied.add((ax, ay))
+                        what = E if k < 2 else rng.choice(b_info["native"])
+                        self.sites[(ax, ay)] = {
+                            "what": what,
+                            "left": rng.randint(2800, 5000),
+                            "flow": round(rng.randint(140, 280) * b_info["regrow"]),
+                            "most": 6500,
+                            **({"deep": rng.randint(10000, 26000)} if what == E and k == 0 else {}),
+                        }
+                        break
+
+        # 2. Scatter biome-native frontier veins across the wide 240x240 continent
+        extra_count = max(24, round(len(self.people) * 1.6))
+        placed = 0
+        for _ in range(extra_count * 4):
+            if placed >= extra_count:
+                break
+            at = (rng.randrange(1, self.size - 1), rng.randrange(1, self.size - 1))
+            if at in occupied:
+                continue
+            occupied.add(at)
             b_info = self.biomes.info(at)
-            # Prefer the 6 new biome-native materials so every biome has unique regional exports
             native_new = [m for m in b_info["native"] if m in EXTRA_RAWS]
             what = rng.choice(native_new) if native_new and rng.random() < 0.78 else rng.choice(b_info["native"])
             self.sites[at] = {
@@ -351,16 +430,23 @@ class OpenWorldMixin:
                 "flow": round(rng.randint(120, 260) * b_info["regrow"]),
                 "most": 7000,
             }
+            placed += 1
 
     def _place_anomalies(self):
         """Place spaced, unlabeled sensory anomalies across the continent (isolated RNG)."""
         rng = random.Random(f"{self.seed}:anomalies")
-        count = max(4, round(12 * len(self.people) / 150))
+        count = max(6, round(18 * len(self.people) / 150))
         taken = {*self.sites, *(r.at for r in self.relays.values()), *(tuple(z.at) for z in self.programs.values())}
-        free = [(x, y) for x in range(3, self.size - 3) for y in range(3, self.size - 3) if (x, y) not in taken]
-        if len(free) < count:
+        # Sample candidate spots directly so 240x240 stays instant
+        pool = []
+        for _ in range(count * 40):
+            t = (rng.randrange(4, self.size - 4), rng.randrange(4, self.size - 4))
+            if t not in taken:
+                pool.append(t)
+        pool = list(dict.fromkeys(pool))
+        if len(pool) < count:
             return
-        candidates = [rng.sample(free, count) for _ in range(150)]
+        candidates = [rng.sample(pool, count) for _ in range(120)]
         spots = sorted(max(candidates, key=lambda c: min((dist(a, b) for i, a in enumerate(c) for b in c[:i]), default=0)))
         for idx, at in enumerate(spots, 1):
             arch = ANOMALY_ORDER[(idx - 1) % len(ANOMALY_ORDER)]
@@ -373,9 +459,14 @@ class OpenWorldMixin:
         if not living:
             return
 
-        # Axis 1: Regional settlement clusters across biomes (plus ~15% lone frontier wanderers)
-        n_clusters = max(4, min(10, len(living) // 18))
-        centers = [(rng.randrange(4, self.size - 4), rng.randrange(4, self.size - 4)) for _ in range(n_clusters)]
+        # Axis 1: Distinct regional valley settlements far apart (60-140 tiles = many days' journey!), plus ~15% frontier drifters
+        n_clusters = max(4, min(10, len(living) // 16))
+        cand_sets = [
+            [(rng.randrange(8, self.size - 8), rng.randrange(8, self.size - 8)) for _ in range(n_clusters)]
+            for _ in range(120)
+        ]
+        centers = max(cand_sets, key=lambda c: min((dist(a, b) for i, a in enumerate(c) for b in c[:i]), default=0))
+        self.settlement_centers = centers
 
         for idx, p in enumerate(living):
             if rng.random() < 0.15:
@@ -431,9 +522,16 @@ class OpenWorldMixin:
         return [*super().holders(), *self.anomalies.values()]
 
     # ------------------------------------------------------------------ Biome Physics Modifiers
+    def _in_dust_storm(self, pos: tuple[int, int]) -> bool:
+        return any(
+            ev.get("event") == "dust_storm" and ev.get("until", 0) >= self.day and dist(pos, tuple(ev["at"])) <= ev.get("radius", 10)
+            for ev in self.world_events
+        )
+
     def way(self, p, load):
         base = super().way(p, load)
-        return base * self.biomes.info(p.at)["walk"]
+        storm = 1.30 if self._in_dust_storm(p.at) else 1.0
+        return base * self.biomes.info(p.at)["walk"] * storm
 
     def wind(self, at):
         return round(min(1.5, super().wind(at) * self.biomes.info(at)["wind"]), 2)
@@ -575,10 +673,11 @@ class OpenWorldMixin:
             raise No("there was nothing to say")
         text = text[:1200]
         everybody = to.lower() in ("", "all", "everyone", "anyone")
+        hear_now = 2 if self._in_dust_storm(p.at) else HEAR_LOCAL
         if everybody:
-            ears = [q for q in self.people.values() if q is not p and q.awake and not q.gone and dist(p.at, q.at) <= HEAR_LOCAL]
+            ears = [q for q in self.people.values() if q is not p and q.awake and not q.gone and dist(p.at, q.at) <= hear_now]
             if not ears:
-                raise No(f"nobody is within {HEAR_LOCAL} tiles to hear")
+                raise No(f"nobody is within {hear_now} tiles to hear")
             for q in ears:
                 q.mail.append(f"{p.name} said near you (day {self.day}): {text}")
             self.note("say", by=p.name, to=[q.name for q in ears] if len(ears) < 4 else f"{len(ears)} near", text=text, far=False)
@@ -588,7 +687,7 @@ class OpenWorldMixin:
         if q is p:
             raise No("that is yourself")
         far_dist = dist(p.at, q.at)
-        if far_dist <= HEAR_LOCAL:
+        if far_dist <= hear_now:
             q.mail.append({"from": p.name, "text": text} if q.kind == "program" else f"{p.name} said to you (day {self.day}): {text}")
             self.note("say", by=p.name, to=[q.name], text=text, far=False)
             return f"{q.name} heard you."
@@ -799,57 +898,172 @@ class OpenWorldMixin:
         return ""
 
     def do_combine(self, p, x):
-        """Synthesize two materials into a compound. Knowledge of working recipes stays local to discoverers."""
+        """Synthesize two or three materials into a base or open-ended custom compound. Knowledge stays local."""
         raw_what = str(x.get("what") or "").lower()
         mats = [m for m in self.matter if re.search(rf"\b{re.escape(m)}\b", raw_what)]
         if len(mats) < 2:
-            raise No('name two materials to combine in "what", like "iron and coal"')
-        a, b = sorted(mats[:2])
-        qty = units(x.get("units") or 1)
-        qty = max(COMBINE_MIN, qty)
-        if p.has[a] < qty or p.has[b] < qty:
-            raise No(f"combining takes at least {coin(qty)} each of {a} and {b}")
+            raise No('name two or three materials to combine in "what", like "iron and coal"')
+        chosen = sorted(dict.fromkeys(mats))[:3]
+        qty = max(COMBINE_MIN, units(x.get("units") or 1))
+        for m in chosen:
+            if p.has[m] < qty:
+                raise No(f"combining takes at least {coin(qty)} each of {', '.join(chosen)}")
         self.spend(p, GATHER, "combining")
-        recipe = COMPOUND_RECIPES.get((a, b))
-        if not recipe:
-            # Failed experiment consumes a small sample (0.50 of each) so trial-and-error has real cost
+        recipe = COMPOUND_RECIPES.get((chosen[0], chosen[1])) if len(chosen) == 2 else None
+        desc_text = str(x.get("text") or "").strip()
+
+        if recipe:
+            out_name, eff, desc = recipe
+            traits = sorted(MAT_TRAITS.get(out_name, set()))
+        elif len(desc_text) >= 6:
+            # Open-ended custom synthesis! Judge physical properties & register as a conserved substance
+            judge = self.chemist or _offline_chemist
+            spec = judge(chosen, desc_text)
+            out_name = re.sub(r"\s+", " ", str(spec.get("name") or "").strip().lower())[:28]
+            if not out_name or out_name == E:
+                out_name = f"{chosen[0]}-{chosen[1]} craft"
+            eff = max(0.35, min(0.90, float(spec.get("yield", 0.72))))
+            traits = list(spec.get("traits") or ())
+            desc = str(spec.get("desc") or desc_text)[:120]
+            if out_name not in self.matter:
+                self.matter = (*self.matter, out_name)
+                self.custom_compounds[out_name] = {
+                    "inputs": chosen,
+                    "traits": traits,
+                    "desc": desc,
+                    "maker": p.name,
+                    "day": self.day,
+                }
+        else:
+            # Failed blind trial without a craft description consumes a small sample (0.50 of each)
             sample = min(50, qty)
-            p.has[a] -= sample
-            p.has[b] -= sample
-            self.used[a] += sample
-            self.used[b] += sample
-            self.note("combine", by=p.name, inputs=[a, b], outcome="nothing", got=0)
-            return f"You tried combining {a} and {b} (using {coin(sample)} of each), and nothing new formed."
-        out_name, eff, desc = recipe
-        # Fire-dependent compounds benefit from a nearby fire machine or volcanic rift
+            for m in chosen:
+                p.has[m] -= sample
+                self.used[m] += sample
+            self.note("combine", by=p.name, inputs=chosen, outcome="nothing", got=0)
+            return f"You tried combining {', '.join(chosen)} (using {coin(sample)} of each), and nothing new formed. Describe what you are crafting in \"text\" to try a custom blend."
+
         bonus = 1.15 if any(not z.gone and z.does.get("fire") and dist(p.at, z.at) <= REACH for z in self.programs.values()) else 1.0
-        p.has[a] -= qty
-        p.has[b] -= qty
-        self.used[a] += qty
-        self.used[b] += qty
+        for m in chosen:
+            p.has[m] -= qty
+            self.used[m] += qty
         got = max(1, round(qty * eff * bonus))
         self.bring(p, out_name, got)
         self.known_recipes.setdefault(p.name, set()).add(out_name)
-        self.note("combine", by=p.name, inputs=[a, b], outcome=out_name, units=qty, got=got)
-        return f"You combined {coin(qty)} {a} and {coin(qty)} {b} into {coin(got)} {out_name} ({desc})."
+        self.note("combine", by=p.name, inputs=chosen, outcome=out_name, traits=traits, units=qty, got=got, custom=out_name in self.custom_compounds)
+        trait_str = f" [{', '.join(traits)}]" if traits else ""
+        return f"You combined {coin(qty)} each of {', '.join(chosen)} into {coin(got)} {out_name}{trait_str} ({desc})."
 
     def do_use(self, p, x):
-        """Consume 1.00 tonic to steady memory and lower living cost for 2 days."""
+        """Consume 1.00 tonic or a custom compound with medicinal/volatility/optics traits."""
         what = self.key(x.get("what") or "")
-        if what != "tonic":
-            raise No('only "tonic" can be taken directly with "use"')
-        if p.has["tonic"] < TONIC_COST:
-            raise No(f"you need at least {coin(TONIC_COST)} tonic")
-        p.has["tonic"] -= TONIC_COST
-        self.used["tonic"] += TONIC_COST
-        self.tonic_until[p.name] = max(self.tonic_until.get(p.name, 0), self.day + 2)
-        self.note("use", by=p.name, what="tonic", units=TONIC_COST)
-        return f"You drank {coin(TONIC_COST)} tonic; waking takes less energy through day {self.tonic_until[p.name]}."
+        custom = self.custom_compounds.get(what)
+        if what == "tonic" or (custom and "medicinal" in custom.get("traits", ())):
+            if p.has[what] < TONIC_COST:
+                raise No(f"you need at least {coin(TONIC_COST)} {what}")
+            p.has[what] -= TONIC_COST
+            self.used[what] += TONIC_COST
+            self.tonic_until[p.name] = max(self.tonic_until.get(p.name, 0), self.day + 2)
+            self.note("use", by=p.name, what=what, units=TONIC_COST, effect="medicinal")
+            return f"You used {coin(TONIC_COST)} {what}; waking takes less energy through day {self.tonic_until[p.name]}."
+        if custom and "volatility" in custom.get("traits", ()):
+            if p.has[what] < TONIC_COST:
+                raise No(f"you need at least {coin(TONIC_COST)} {what}")
+            p.has[what] -= TONIC_COST
+            self.used[what] += TONIC_COST
+            self.bring(p, E, 350)
+            self.note("use", by=p.name, what=what, units=TONIC_COST, effect="volatility", got=350)
+            return f"You ignited {coin(TONIC_COST)} {what}, releasing 3.50 energy."
+        if custom and "optics" in custom.get("traits", ()):
+            if p.has[what] < TONIC_COST:
+                raise No(f"you need at least {coin(TONIC_COST)} {what}")
+            found = []
+            seen_set = self.surveyed.setdefault(p.name, set())
+            for at, s in self.sites.items():
+                if dist(at, p.at) <= SEE + 4:
+                    seen_set.add(at)
+                    found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
+            self.note("use", by=p.name, what=what, units=0, effect="optics", sites=len(found))
+            return f"Scanning through {what} reveals: " + ("; ".join(found[:12]) or "open ground") + "."
+        raise No(f'"{what}" cannot be used directly with "use"')
 
-    # ------------------------------------------------------------------ Day Snapshot & End Day
+    # ------------------------------------------------------------------ Dynamic Continental Events & Snapshot
+    def _continental_events(self):
+        """Deterministic macro events (dust storms, seismic rifts, anomaly surges) synchronized across matched arms."""
+        rng = random.Random(f"{self.seed}:events:{self.day}")
+        self.world_events = [ev for ev in self.world_events if ev.get("until", 0) >= self.day]
+
+        # 1. Dust storm (~14% chance/day in alkali or badlands)
+        if rng.random() < 0.14:
+            at = (rng.randrange(4, self.size - 4), rng.randrange(4, self.size - 4))
+            b_name = self.biomes.at(at)
+            ev = {
+                "event": "dust_storm",
+                "at": list(at),
+                "radius": 10,
+                "until": self.day + 3,
+                "biome": b_name,
+                "text": f"A blinding dust storm sweeps across the {BIOMES[b_name]['label']} around {at[0]},{at[1]} for 3 days.",
+            }
+            self.world_events.append(ev)
+            self.note("world_event", **ev)
+            for p in self.awake():
+                if dist(p.at, at) <= 10:
+                    self.tell(p, "A blinding dust storm closes in around you; sight and voice shorten.")
+
+        # 2. Seismic rift shift (~10% chance/day after day 3: opens a fresh frontier deposit!)
+        if self.day >= 3 and rng.random() < 0.10:
+            for _ in range(20):
+                at = (rng.randrange(3, self.size - 3), rng.randrange(3, self.size - 3))
+                if at not in self.sites and at not in {r.at for r in self.relays.values()}:
+                    what = rng.choice(("obsidian", "quartz", "copper", "sulfur", E))
+                    self.sites[at] = {"what": what, "left": 5000, "flow": 180, "most": 6500, **({"deep": 15000} if what == E else {})}
+                    ev = {
+                        "event": "seismic_rift",
+                        "at": list(at),
+                        "radius": 6,
+                        "until": self.day + 2,
+                        "what": what,
+                        "text": f"The crust cracks open near {at[0]},{at[1]}, exposing a fresh vein.",
+                    }
+                    self.world_events.append(ev)
+                    self.note("world_event", **ev)
+                    for p in self.awake():
+                        if dist(p.at, at) <= 16:
+                            self.tell(p, f"A deep tremor shakes the ground to the {'south' if at[1] > p.at[1] else 'north'}.")
+                    break
+
+        # 3. Anomaly harmonic surge (every 7 days on a dormant anomaly -> sensory pulse across 18 tiles)
+        if self.anomalies and self.day % 7 == 0:
+            dormant = [a for a in self.anomalies.values() if not a.active(self.day)]
+            if dormant:
+                a = rng.choice(dormant)
+                ev = {
+                    "event": "anomaly_surge",
+                    "id": a.n,
+                    "at": list(a.at),
+                    "radius": 18,
+                    "until": self.day + 1,
+                    "text": f"A strange resonant hum ripples outward from {a.at[0]},{a.at[1]}.",
+                }
+                self.world_events.append(ev)
+                self.note("world_event", **ev)
+                for p in self.awake():
+                    if dist(p.at, a.at) <= 18:
+                        dx, dy = a.at[0] - p.at[0], a.at[1] - p.at[1]
+                        ns = "south" if dy > 2 else "north" if dy < -2 else ""
+                        ew = "east" if dx > 2 else "west" if dx < -2 else ""
+                        self.tell(p, f"A faint resonant hum drifts from the {ns}{ew or 'nearby'}: {a.clue}.")
+
+    def end_day(self):
+        self._continental_events()
+        super().end_day()
+
     def note(self, kind, **more):
         if kind == "day":
             more["anomalies"] = [a.plain(self.day) for a in self.anomalies.values()]
+            if self.world_events:
+                more["world_events"] = [dict(ev) for ev in self.world_events if ev.get("until", 0) >= self.day]
             steles = [
                 {"id": r.n, "x": r.at[0], "y": r.at[1], "by": r.lines[0][0] if r.lines else "", "signers": len({h for h, _ in r.lines}), "begins": r.begins()}
                 for r in self.writings.values()

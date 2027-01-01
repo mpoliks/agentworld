@@ -372,6 +372,7 @@ export function groundKey(terrain) {
   eat(`size ${terrain?.size};`);
   for (const s of terrain?.sites || []) eat(`${s.x},${s.y},${s.what};`);
   for (const r of terrain?.regions || []) eat(`r${r.x},${r.y},${r.what};`);
+  if (terrain?.biomes?.cells) eat(`b${terrain.biomes.step},${terrain.biomes.cells.length};`);
   return h >>> 0;
 }
 
@@ -479,6 +480,17 @@ export function paintGround(terrain) {
     b += part * (a0[2] + (a1[2] - a0[2]) * f);
   };
   const wander = Math.min(spacing * 0.9, size * 0.12);
+  const bGrid = terrain?.biomes?.cells?.length ? terrain.biomes : null;
+  // Six dry-geology planetary biome tints (strictly mineral/arid — zero water):
+  // highlands (basalt slate), alkali (salt pan), badlands (red clay), rift (obsidian), steppe (ochre loam), frontier (quartz silver)
+  const BIOME_TINT = [
+    [0.24, 0.25, 0.29],
+    [0.74, 0.72, 0.63],
+    [0.58, 0.30, 0.20],
+    [0.14, 0.13, 0.16],
+    [0.44, 0.43, 0.27],
+    [0.52, 0.56, 0.61],
+  ];
   const tile = { w: ((MAP.u1 - MAP.u0) * Math.PI * 2 * PLANET_R) / size, h: ((MAP.v1 - MAP.v0) * Math.PI * PLANET_R) / size };
   for (let j = 0; j < H; j++) {
     const v = (j + 0.5) / H; const th = v * Math.PI; const s = Math.sin(th); const y0 = Math.cos(th);
@@ -558,6 +570,24 @@ export function paintGround(terrain) {
         } else {
           const roll = fbm(x * 8 + 4, y * 8, z * 8, 3);
           add(part, 0.32 + 0.7 * roll + 0.15 * fine, TONES[k], 0.5 + roll * 0.9 + fine * 1.0);
+        }
+      }
+      if (bGrid && edge < 0.99) {
+        const bx = clamp(Math.floor((mx + wx * wander * 1.3) / bGrid.step), 0, bGrid.cells[0].length - 1);
+        const by = clamp(Math.floor((my + wy * wander * 1.3) / bGrid.step), 0, bGrid.cells.length - 1);
+        const bIdx = bGrid.cells[by][bx];
+        const bt = BIOME_TINT[bIdx];
+        if (bt) {
+          const blend = 0.42 * (1 - edge);
+          r = r * (1 - blend) + bt[0] * blend;
+          g = g * (1 - blend) + bt[1] * blend;
+          b = b * (1 - blend) + bt[2] * blend;
+          if (bIdx === 0) h += 0.35 * (1 - edge) * ridged(x * 7, y * 7, z * 7, 3);
+          else if (bIdx === 1) h *= 1 - 0.32 * (1 - edge);
+          else if (bIdx === 3) {
+            const crack = smooth(0.86, 0.98, 1 - Math.abs(noise(x * 13, y * 13, z * 13)) * 1.65);
+            r += crack * 0.22 * (1 - edge); g += crack * 0.06 * (1 - edge);
+          }
         }
       }
       if (edge > 0.01) {

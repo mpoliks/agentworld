@@ -1429,19 +1429,22 @@ export class UnifiedPlanetEngine {
     this._anomalies = [];
     this._steles = [];
     const unit = this._unit;
-    const COLORS = {
-      vitrified_ring: [0.76, 0.48, 1.0],
-      pitch_dome: [1.0, 0.56, 0.20],
-      grooved_monolith: [0.46, 0.80, 1.0],
-      luminescent_sink: [0.36, 0.96, 0.62],
-    };
+    if (!this._anomColors) {
+      this._anomColors = {
+        vitrified_ring: new THREE.Color(0xc47aff),
+        pitch_dome: new THREE.Color(0xff8e33),
+        grooved_monolith: new THREE.Color(0x6ecbff),
+        luminescent_sink: new THREE.Color(0x5cf59e),
+      };
+      this._anomDefault = new THREE.Color(0xcc8cff);
+    }
     for (const a of raw) {
       if (!Number.isFinite(a.x) || !Number.isFinite(a.y)) continue;
       const { u, v } = this.gridToUV(a.x, a.y);
       const n = this._uvToNormal(u, v);
       const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
       const size = unit * (a.active ? 1.08 : 0.82);
-      const col = COLORS[a.archetype] || [0.80, 0.55, 1.0];
+      const col = this._anomColors[a.archetype] || this._anomDefault;
       const pulse = 0.88 + 0.12 * Math.sin(now * (a.active ? 3.2 : 1.5) + (a.id || 0));
       this.crystals.add(pos, size * 0.72, size * 1.15, { tint: col, stain: a.active ? 0.95 : 0.55 });
       this.onGround.add(pos, n, size * 0.64, BLACK, 0.70, 1);
@@ -1462,6 +1465,23 @@ export class UnifiedPlanetEngine {
       const top = this._tmp[6].copy(pos).addScaledVector(n, size * 1.1);
       this.ribbons.add(pos, top, GOLD, 0.65, 0, Math.max(2, size * 0.14 * this._pixelsAt(pos)));
       this._steles.push({ id: st.id, x: st.x, y: st.y, pos, n, size, height: size * 1.0, signers: st.signers || 1 });
+    }
+    // Dynamic continental events (dust storms, seismic rifts, harmonic anomaly surges)
+    for (const ev of snapshot?.world_events || []) {
+      if (!Array.isArray(ev.at) || ev.at.length < 2) continue;
+      const { u, v } = this.gridToUV(ev.at[0], ev.at[1]);
+      const n = this._uvToNormal(u, v);
+      const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+      const rad = Math.max(2, Number(ev.radius) || 6) * unit * 0.65;
+      const pulse = 0.88 + 0.12 * Math.sin(now * 2.1);
+      if (ev.event === 'dust_storm') {
+        this.onGround.add(pos, n, rad * pulse, AMBER, 0.24, 0, 0);
+        this.onGround.add(pos, n, rad * 0.72, DUST, 0.34, 0, 1, 0.90, 0.05);
+      } else if (ev.event === 'seismic_rift') {
+        this.onGround.add(pos, n, rad * 0.65 * pulse, FLAME, 0.55, 0, 1, 0.86, 0.06);
+      } else if (ev.event === 'anomaly_surge') {
+        this.onGround.add(pos, n, rad * 0.55 * pulse, RELAY_CYAN, 0.42, 0, 1, 0.90, 0.04);
+      }
     }
   }
 

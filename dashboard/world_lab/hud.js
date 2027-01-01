@@ -410,8 +410,13 @@ export class WorldLabHUD {
       const relayNeed = relay ? Object.entries(relay.need || {}).map(([k, v]) => `<b>${num(v, 1)}</b> ${esc(k)}`).join(', ') : '';
       const relayStore = relay ? Object.entries(relay.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';
       const anomStore = anom ? Object.entries(anom.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';
+      const bGrid = snap?.terrain?.biomes || state.recording?.terrain?.biomes;
+      const bName = bGrid?.cells?.length
+        ? (bGrid.legend || [])[bGrid.cells[Math.min(bGrid.cells.length - 1, Math.max(0, Math.floor(site.y / bGrid.step)))]?.[Math.min(bGrid.cells[0].length - 1, Math.max(0, Math.floor(site.x / bGrid.step)))]] || ''
+        : '';
+      const biomeTag = bName ? ` · ${bName}` : '';
       put(info, `
-        <div class="unit-head"><span class="unit-name">${anom ? `${esc(anom.title)} #${esc(anom.id)} (${esc(site.x)},${esc(site.y)})` : relay ? `Relay #${esc(relay.id)} (${esc(site.x)},${esc(site.y)})` : stele ? `Stele #${esc(stele.id)} (${esc(site.x)},${esc(site.y)})` : `Place ${esc(site.x)},${esc(site.y)}`}</span><span class="unit-model">${anom ? (anom.active ? `active through day ${anom.active_until}` : anom.discovered ? 'inspected · dormant' : 'unexplained landmark') : relay ? `pays ${num(relay.reward || 0, 1)} energy` : stele ? `${count(stele.signers || 1)} hands` : site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        <div class="unit-head"><span class="unit-name">${anom ? `${esc(anom.title)} #${esc(anom.id)} (${esc(site.x)},${esc(site.y)})` : relay ? `Relay #${esc(relay.id)} (${esc(site.x)},${esc(site.y)})` : stele ? `Stele #${esc(stele.id)} (${esc(site.x)},${esc(site.y)})` : `Place ${esc(site.x)},${esc(site.y)}`}</span><span class="unit-model">${anom ? (anom.active ? `active through day ${anom.active_until}` : anom.discovered ? 'inspected · dormant' : 'unexplained landmark') : relay ? `pays ${num(relay.reward || 0, 1)} energy` : stele ? `${count(stele.signers || 1)} hands` : site.bare ? `bare ground${biomeTag}` : `${esc(site.what)}${biomeTag}`}</span></div>
         ${anom ? `<div class="unit-line"><span>${esc(anom.clue)}</span>${anomStore ? `<span class="unit-model">inside: ${anomStore}</span>` : ''}</div>` : ''}
         ${stele ? `<div class="unit-line"><span>${esc(stele.begins || '')}</span></div>` : ''}
         ${relay ? `<div class="unit-line"><span>Takes: ${relayNeed || 'none'}</span>${relayStore ? `<span class="unit-model">in store: ${relayStore}</span>` : ''}</div>` : ''}

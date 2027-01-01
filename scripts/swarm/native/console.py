@@ -190,6 +190,8 @@ def _terrain_from_world(w) -> dict:
             "pct": round(100.0 * st["left"] / max(1.0, st["most"]), 1),
         })
     out = {"known": True, "size": w.size, "sites": sites, "stores": stores, "matter": list(w.matter)}
+    if getattr(w, "biomes", None) is not None:
+        out["biomes"] = w.biomes.grid(step=max(2, w.size // 32))
     regions = []
     for what, at in getattr(w, "centres", {}).items():
         far = [dist(a, at) for a, s in w.sites.items() if s["what"] == what and (what != E or s.get("deep"))]
@@ -202,9 +204,24 @@ def _recorded_terrain(game: dict) -> dict:
     """The ground of a recorded world as it was on the first morning, or ``known: False`` if it cannot be made again."""
     w = console_archive.rebuild(game)
     if w is not None:
-        return _terrain_from_world(w)
+        out = _terrain_from_world(w)
+        if game.get("biomes") and "biomes" not in out:
+            out["biomes"] = game["biomes"]
+        return out
     seen = [v for e in game.get("log") or [] if e["kind"] == "day" for row in (*e["people"].values(), *e["programs"].values()) for v in row[0]]
-    return {"known": False, "size": max(seen, default=27) + 1, "sites": [], "stores": [], "matter": []}
+    size = int(game["size"]) if game.get("size") else max(seen, default=27) + 1
+    sites = []
+    if isinstance(game.get("sites"), dict):
+        for k, s in game["sites"].items():
+            try:
+                sx, sy = (int(v) for v in str(k).split(","))
+            except ValueError:
+                continue
+            sites.append({"x": sx, "y": sy, "what": s.get("what", ""), "left": round(float(s.get("rich", 1.0)) * 30.0, 2), "most": 60.0, "deep": round(float(s.get("deep", 0)) / 100.0, 1)})
+    out = {"known": bool(sites), "size": size, "sites": sites, "stores": [], "matter": []}
+    if game.get("biomes"):
+        out["biomes"] = game["biomes"]
+    return out
 
 
 def _stores(terrain: dict, e: dict | None) -> list[dict] | None:
@@ -363,6 +380,8 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
             comms.append({**piece, "to": f"writing {e.get('number')}", "number": e.get("number"), "signers": list(e.get("signers") or ()), "text": f"signed writing {e.get('number')} ({len(e.get('signers') or ())} hands)"})
         elif k == "post":
             comms.append({**piece, "to": f"writing {e.get('number')}", "number": e.get("number"), "text": f"posted stele #{e.get('number')}"})
+        elif k == "world_event":
+            comms.append({**piece, "by": "The land", "model": SCRIPT, "to": "", "event": e.get("event"), "text": str(e.get("text") or e.get("event") or "world event")})
         elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day
             comms.append({**piece, "to": "", "night": True, "text": {"died": f"{by} is gone for good", "asleep": f"{by} did not wake for want of energy", "woke": f"{by} woke up again"}[k]})
         elif k in console_archive.BOOK:
@@ -865,6 +884,7 @@ def build_recorded_payload(path: Path) -> dict:
             raw_anoms = log[archive.mornings[day]].get("anomalies")
         anomalies = _normalize_anomalies(raw_anoms)
         steles = state.get("steles") or (log[archive.mornings[day]].get("steles") if day in archive.mornings else None) or []
+        world_events = state.get("world_events") or (log[archive.mornings[day]].get("world_events") if day in archive.mornings else None) or []
 
         frames.append({
             "day": day,
@@ -874,6 +894,7 @@ def build_recorded_payload(path: Path) -> dict:
             **({"relays": relays} if relays else {}),
             **({"anomalies": anomalies} if anomalies else {}),
             **({"steles": steles} if steles else {}),
+            **({"world_events": world_events} if world_events else {}),
             **_shown_pages(written),
             "arcs": got["arcs"],
             "arcs_total": got["arcs_total"],

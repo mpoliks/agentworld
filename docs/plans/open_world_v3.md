@@ -27,8 +27,8 @@ Every v3 mechanism must obey four hard scientific invariants:
 
 ## 3. Six Structural Upgrades in `OpenWorld` (`scripts/swarm/native/open_world.py`)
 
-### 3.1 Scale & Six Physical Biomes (`150` beings × `95×95` = `9,025` tiles, `11.5×` area)
-- **Population & map scaling:** Default `150` beings (any multiple of `50`, preserving `handover.PANEL`'s exact model mix) on `size = round(math.sqrt(people * 60))` (`55×55` for 50, `77×77` for 100, `95×95` for 150, `110×110` for 200). Crossing the map takes 3–5 days on foot, creating genuine continental geography, frontiers, and caravan corridors.
+### 3.1 Planetary Scale & Six Physical Biomes (`150` beings × `240×240` = `57,600` tiles, `73×` area)
+- **Population & map scaling:** Default `150` beings (any multiple of `50`, preserving `handover.PANEL`'s exact model mix) on `size = max(80, round(math.sqrt(people * 384)))` (`139×139` for 50, `196×196` for 100, **`240×240` for 150**, `277×277` for 200). Crossing the globe on foot takes **15–25 days** (longer with loads through Basalt Highlands, Volcanic Rifts, or dust storms), while starting populations cluster into `8–10` regional valleys (`12–16` neighbours locally on Day 1, separated from other settlements by `60–140` tiles of wilderness) so both local civic life and multi-week continental expeditions emerge naturally.
 - **Six deterministic physical biomes** (purely dry planetary geology — zero fake water — with real mechanical modifiers):
 
 | Biome | Walk cost | Climate living cost | Wind / Sun / Fire | Characteristic deposits |
