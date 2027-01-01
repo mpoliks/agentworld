@@ -39,7 +39,15 @@ from scripts.swarm.native import console_archive, console_events, handover, inst
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.anything import FIRST, RATED
 from scripts.swarm.native.bare_hands import BareHands
-from scripts.swarm.native.console_archive import FELL, carried, machine, room, shorten
+from scripts.swarm.native.console_archive import (
+    FELL,
+    carried,
+    design,
+    machine,
+    room,
+    shares_of,
+    shorten,
+)
 from scripts.swarm.native.crews import JOBS, Crews
 from scripts.swarm.native.crews_check import Player
 from scripts.swarm.native.free_words import FreeWords
@@ -633,11 +641,6 @@ def _crews_players(w) -> dict[str, Player]:
     return out
 
 
-def _design(about: str, shares: dict[str, int]) -> tuple:
-    """What an engineer judges a machine by (``anything.py``): its words, and how much of it is of which matter, in steps of 5 per cent."""
-    return about.lower(), tuple(sorted((t, k) for t, k in shares.items() if k))
-
-
 def build_recorded_payload(path: Path) -> dict:
     """A history as one frame for each day: what happened on it, and how everything stood when it was over.
 
@@ -656,7 +659,7 @@ def build_recorded_payload(path: Path) -> dict:
     made_by: dict[int, str] = {}  # the machine that built a machine, where it is known whose orders that one followed
     follow = Followers()
     does: dict[int, dict] = {}
-    design: dict[int, Counter[str]] = defaultdict(Counter)  # what matter was put into each machine
+    put: dict[int, Counter[str]] = defaultdict(Counter)  # what matter was put into each machine
     judged: dict[tuple, dict] = {}  # the engineer judges each design once, and only then is it written down what it does
     body: Counter[int] = Counter()
     builders: dict[int, set[str]] = defaultdict(set)
@@ -691,14 +694,13 @@ def build_recorded_payload(path: Path) -> dict:
                     does[n], body[n] = FIRST_BODIES[about[n]]
             elif k == "rated":  # what the engineer said of it, and the words it goes by now
                 does[int(e["number"])], about[int(e["number"])] = e["does"], e["text"]
-                judged[_design(e["text"], e["shares"])] = e["does"]
+                judged[design(e["text"], e["shares"])] = e["does"]
             elif k == "build":
                 n = int(e["number"])
                 builders[n].add(follow.owner(e["by"]) or e["by"])
                 body[n] += e.get("units", 0)
-                design[n][e.get("what")] += e.get("units", 0)
-                same = _design(about.get(n, ""), {t: 5 * round(20 * v / body[n]) for t, v in design[n].items() if body[n]})
-                does[n] = judged.get(same, does.get(n, {}))
+                put[n][e.get("what")] += e.get("units", 0)
+                does[n] = judged.get(design(about.get(n, ""), shares_of(put[n])), does.get(n, {}))
             elif k == "gather" and e.get("what") == E:
                 n = machine(str(e["by"]))
                 if n is None:

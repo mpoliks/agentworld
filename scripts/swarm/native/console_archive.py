@@ -64,6 +64,17 @@ def carried(e: dict) -> bool:
     return bool(e.get("by_orders")) and machine(str(e.get("by") or "")) is not None
 
 
+def shares_of(put: dict[str, int]) -> dict[str, int]:
+    """How much of a machine is of which matter, in steps of 5 per cent."""
+    whole = sum(put.values())
+    return {t: 5 * round(20 * n / whole) for t, n in put.items()} if whole else {}
+
+
+def design(about: str, shares: dict[str, int]) -> tuple:
+    """What the engineer judges a machine by (``anything.py``). Each design is judged once, and only then does the log say what it does."""
+    return about.lower(), tuple(sorted((t, n) for t, n in shares.items() if n))
+
+
 def tracks(rows: list[tuple[int, dict]], borne: dict[str, str] | None = None) -> dict[str, list[list]]:
     """Of each body that moved in a day by the hour: [[hour, x, y], ...]. Between two points it goes evenly, or stands if they are the same place.
 
@@ -230,7 +241,7 @@ class Archive:
         """All that is known of one machine: who made it, whose orders it follows, what it can do, every order it got, and what it could not do."""
         name, follow = f"program {number}", Followers()
         got = {"machine": number, "by": None, "day": None, "about": "", "does": {}, "why": "", "boss": None, "orders": [], "trouble": [], "gone": None}
-        known = None
+        known, put, judged = None, Counter(), {}
         for i, e in enumerate(self.log):
             kind, mine = e["kind"], e.get("number") == number
             follow.read(i, e)
@@ -239,8 +250,14 @@ class Archive:
                 if name in follow.orders:  # made like another, and with its orders
                     at, text = follow.orders[name]
                     got["orders"].append({"i": at, "day": e["day"], "by": follow.boss.get(name), "text": text})
-            elif kind == "rated" and mine:
-                got |= {"does": e.get("does") or {}, "why": e.get("why") or ""}
+            elif kind == "rated":
+                said = {"does": e.get("does") or {}, "why": e.get("why") or ""}
+                judged[design(e["text"], e["shares"])] = said
+                if mine:
+                    got |= {**said, "about": e["text"]}
+            elif kind == "build" and mine:
+                put[e.get("what")] += e.get("units", 0)
+                got |= judged.get(design(got["about"], shares_of(put)), {})
             elif kind == "orders" and name in e["to"]:
                 got["orders"].append({"i": i, "day": e["day"], "by": e["by"], "text": e.get("text", "")})
             elif kind == "ways":

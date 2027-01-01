@@ -302,7 +302,7 @@ def test_one_machine_is_known_from_beginning_to_end():
     assert got["does"] == {"dig": GOOD, "go": GOOD} and [o["text"] for o in got["orders"]] == [first["text"], ""]
     child = next(e for e in a.log if e["kind"] == "program" and e["by"].startswith("program "))
     got = a.machine(child["number"])
-    assert got["by"] == child["by"] and got["boss"] == ada and got["orders"][0] == {"i": a.log.index(first), "day": 1, "by": ada, "text": first["text"]}
+    assert got["by"] == child["by"] and got["boss"] == ada and got["does"] == {"dig": GOOD, "go": GOOD} and got["orders"][0] == {"i": a.log.index(first), "day": 1, "by": ada, "text": first["text"]}
     broken = next(e for e in a.log if e["kind"] == "broken")
     assert a.machine(broken["number"])["gone"] == broken["day"]
     with pytest.raises(KeyError):
