@@ -114,6 +114,8 @@ export class WorldLabHUD {
       `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count), '', `Machines that stand at the end of this day${m.machines_with_orders === undefined ? '' : `; ${count(m.machines_with_orders)} have orders, ${count(m.machines_in_trouble)} are in trouble`}`)}</span>`,
       pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', `Energy brought up by machines from the deep since day 1, ${when}`),
       m.relays_completed > 0 ? `<span class="opt">${pill('', 'Relays', count(m.relays_completed), 'cyan', `Demand relays completed since day 1, ${when}`)}</span>` : '',
+      m.anomalies_discovered > 0 ? `<span class="opt">${pill('', 'Anomalies', `${count(m.anomalies_discovered)}${m.anomalies_activated ? ` (${count(m.anomalies_activated)}★)` : ''}`, 'cyan', `Unexplained landmarks inspected / activated, ${when}`)}</span>` : '',
+      m.compounds_made > 0 ? `<span class="opt">${pill('', 'Compounds', count(m.compounds_made), 'amber', `Compounds synthesized since day 1, ${when}`)}</span>` : '',
       m.energy_leaked > 0 ? `<span class="opt">${pill('', 'Leaked', num(m.energy_leaked, 1), 'amber', `Energy lost to nightly storage decay since day 1, ${when}`)}</span>` : '',
       `<span class="opt">${pill('st-alt', 'Height', '')}</span>`,
       typeof spend === 'number' ? pill('', 'Spent', `$${spend.toFixed(2)}`, 'amber') : '',
@@ -204,7 +206,14 @@ export class WorldLabHUD {
       }).join('')}`
       : '';
 
-    put(el, `${relayHtml}<h3>Busy hubs (day ${esc(snap.day)})</h3>${hubHtml}<h3>Top machines</h3>${machHtml}<h3>Active beings</h3>${beingHtml}`);
+    const anomalies = (snap.anomalies || []).slice(0, 6);
+    const anomHtml = anomalies.length
+      ? `<h3>Frontier anomalies</h3>${anomalies.map((a) => `<button type="button" class="hs-row" style="--c:${a.active ? '#6ef7a2' : '#c48bff'}" data-do="jump-tile" data-x="${esc(a.x)}" data-y="${esc(a.y)}">
+          <div class="hs-main"><div class="hs-title">${esc(a.title || `Anomaly #${a.id}`)} at ${esc(a.x)},${esc(a.y)}</div><div class="hs-sub">${esc((a.clue || '').slice(0, 56))}</div></div>
+          <span class="hs-tag">${a.active ? 'ACTIVE' : a.discovered ? 'seen' : 'unknown'}</span></button>`).join('')}`
+      : '';
+
+    put(el, `${anomHtml}${relayHtml}<h3>Busy hubs (day ${esc(snap.day)})</h3>${hubHtml}<h3>Top machines</h3>${machHtml}<h3>Active beings</h3>${beingHtml}`);
   }
 
   /** The parts that move with the clock. */
@@ -393,13 +402,18 @@ export class WorldLabHUD {
     } else if (site) {
       const store = (snap?.stores || snap?.terrain?.stores || []).find((st) => st.x === site.x && st.y === site.y);
       const relay = (snap?.relays || snap?.terrain?.relays || []).find((r) => r.x === site.x && r.y === site.y);
-      const pic = relay ? 'deep' : (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
-      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/${relay ? 'buildings/mind' : `resources/${pic}`}.png" alt=""></div>${tag(relay ? `relay ${relay.id}` : `${site.x},${site.y}`, '#7ff2ff')}`);
+      const anom = (snap?.anomalies || []).find((a) => a.x === site.x && a.y === site.y);
+      const stele = (snap?.steles || []).find((st) => st.x === site.x && st.y === site.y);
+      const pic = relay || anom ? 'deep' : (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
+      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/${relay || anom ? 'buildings/mind' : `resources/${pic}`}.png" alt=""></div>${tag(anom ? `anomaly ${anom.id}` : relay ? `relay ${relay.id}` : stele ? `stele ${stele.id}` : `${site.x},${site.y}`, anom ? '#d7a8ff' : '#7ff2ff')}`);
       const here = (snap?.people || []).filter((p) => p.alive && p.x === site.x && p.y === site.y);
       const relayNeed = relay ? Object.entries(relay.need || {}).map(([k, v]) => `<b>${num(v, 1)}</b> ${esc(k)}`).join(', ') : '';
       const relayStore = relay ? Object.entries(relay.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';
+      const anomStore = anom ? Object.entries(anom.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';
       put(info, `
-        <div class="unit-head"><span class="unit-name">${relay ? `Relay #${esc(relay.id)} (${esc(site.x)},${esc(site.y)})` : `Place ${esc(site.x)},${esc(site.y)}`}</span><span class="unit-model">${relay ? `pays ${num(relay.reward || 0, 1)} energy` : site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        <div class="unit-head"><span class="unit-name">${anom ? `${esc(anom.title)} #${esc(anom.id)} (${esc(site.x)},${esc(site.y)})` : relay ? `Relay #${esc(relay.id)} (${esc(site.x)},${esc(site.y)})` : stele ? `Stele #${esc(stele.id)} (${esc(site.x)},${esc(site.y)})` : `Place ${esc(site.x)},${esc(site.y)}`}</span><span class="unit-model">${anom ? (anom.active ? `active through day ${anom.active_until}` : anom.discovered ? 'inspected · dormant' : 'unexplained landmark') : relay ? `pays ${num(relay.reward || 0, 1)} energy` : stele ? `${count(stele.signers || 1)} hands` : site.bare ? 'bare ground' : esc(site.what)}</span></div>
+        ${anom ? `<div class="unit-line"><span>${esc(anom.clue)}</span>${anomStore ? `<span class="unit-model">inside: ${anomStore}</span>` : ''}</div>` : ''}
+        ${stele ? `<div class="unit-line"><span>${esc(stele.begins || '')}</span></div>` : ''}
         ${relay ? `<div class="unit-line"><span>Takes: ${relayNeed || 'none'}</span>${relayStore ? `<span class="unit-model">in store: ${relayStore}</span>` : ''}</div>` : ''}
         ${site.bare ? '' : `<div class="unit-line"><span>At the start <b>${num(site.left, 1)}</b> ${esc(site.what)} to dig, of at most ${num(site.most, 1)}</span>${site.deep ? `<span><b>${num(site.deep, 1)}</b> deep down</span>` : ''}</div>`}
         ${store ? `<div class="unit-line"><span>Deep store: <b>${num(store.left, 1)}</b> of ${num(store.most, 1)} left</span></div>` : ''}

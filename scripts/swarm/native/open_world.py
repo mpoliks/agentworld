@@ -1,0 +1,962 @@
+"""Open World v3: continental scale, six physical biomes, opaque anomalies, open synthesis, local communication, physical charters, and seeded starting diversity.
+
+Additive layer on top of Relays / Crews (docs/plans/open_world_v3.md). Leaves crews.py, relays.py, and all v1/v2 worlds untouched.
+
+Core invariants preserved for the research project:
+- Strict neutrality: physical and sensory facts only in rules() — zero economic/political coaching.
+- Exact integer-hundredths conservation: Sandbox.audit() balances energy and all 22 materials dawn-to-dawn.
+- Matched-seed causal identification: isolated deterministic RNGs (seed:biomes, seed:anomalies, seed:origins, seed:relays)
+  ensure --think-scale arms share bit-for-bit identical geography, anomalies, relays, and initial beings.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+import re
+from collections import Counter
+
+from scripts.swarm.native.crews import JOBS as CREWS_JOBS
+from scripts.swarm.native.crews import CrewsGround
+from scripts.swarm.native.industry import FROM, RAWS
+from scripts.swarm.native.recorded import ENTRY, MINE, OPEN
+from scripts.swarm.native.relays import Relayed, Relays
+from scripts.swarm.native.sandbox import (
+    GATHER,
+    REACH,
+    SEE,
+    TEXT,
+    E,
+    No,
+    coin,
+    dist,
+    units,
+)
+from scripts.swarm.native.written import LINE, ROOM, SHEET, Writing, Written
+
+# ------------------------------------------------------------------ Expanded Ontology
+
+EXTRA_RAWS = ("timber", "obsidian", "sulfur", "quartz", "resin", "herbs")
+OPEN_RAWS = (*RAWS, *EXTRA_RAWS)  # 14 raw materials
+COMPOUND_RECIPES: dict[tuple[str, str], tuple[str, float, str]] = {
+    ("coal", "iron"): ("steel", 0.80, "dense, hard alloy for heavy frames and edges"),
+    ("clay", "quartz"): ("ceramic", 0.80, "heatproof, weather-resistant fired shell"),
+    ("herbs", "salt"): ("tonic", 0.75, "sharp restorative draught; eases waking and steadies memory"),
+    ("glass", "quartz"): ("lens", 0.70, "clear optic; sharpens sight and stretches signal reach"),
+    ("resin", "sulfur"): ("sealant", 0.75, "dark pitch; slows rust and energy leak in a machine"),
+    ("clay", "resin"): ("pigment", 0.85, "vivid lasting stain for steles and permanent marks"),
+}
+OPEN_COMPOUNDS = tuple(v[0] for v in COMPOUND_RECIPES.values())
+OPEN_MATTER = (*OPEN_RAWS, *FROM.values(), *OPEN_COMPOUNDS)  # 22 total materials
+
+OPEN_JOBS = {
+    **CREWS_JOBS,
+    "signal": "relays spoken messages and written notes across great distances",
+}
+
+HEAR_LOCAL = 5  # local voice radius in tiles (breaks global Slack)
+SIGNAL_RANGE = 24  # base hop distance of a working signal tower
+SIGNAL_LENS_BONUS = 12  # extra hop range when tower holds >= 1.00 lens
+SIGNAL_COST = 10  # 0.10E per tower hop out of the tower's store
+MONOLITH_BEACON_RANGE = 32  # range of an activated grooved monolith
+COMBINE_MIN = 100  # minimum 1.00 of each input to attempt synthesis
+TONIC_COST = 100  # 1.00 tonic consumed by use
+
+# ------------------------------------------------------------------ Six Physical Biomes
+
+BIOMES: dict[str, dict] = {
+    "highlands": {
+        "label": "Basalt Highlands",
+        "walk": 1.35,
+        "climate": 1.15,
+        "wind": 1.35,
+        "sun": 0.90,
+        "fire": 1.00,
+        "regrow": 0.90,
+        "native": ("ore", "quartz", "stone", "coal"),
+        "sense": "dark fractured basalt ridges under a cold, steady wind",
+    },
+    "alkali": {
+        "label": "Alkali Flats",
+        "walk": 0.85,
+        "climate": 1.05,
+        "wind": 0.80,
+        "sun": 1.35,
+        "fire": 1.00,
+        "regrow": 0.85,
+        "native": ("salt", "sand", "sulfur"),
+        "sense": "bright crusted salt pans glaring under open sky",
+    },
+    "badlands": {
+        "label": "Red Badlands",
+        "walk": 1.10,
+        "climate": 1.00,
+        "wind": 1.00,
+        "sun": 1.05,
+        "fire": 1.00,
+        "regrow": 0.95,
+        "native": ("clay", "copper", "ore", "stone"),
+        "sense": "layered red clay gullies and iron-stained scree",
+    },
+    "rift": {
+        "label": "Volcanic Rift",
+        "walk": 1.45,
+        "climate": 1.15,
+        "wind": 1.00,
+        "sun": 0.95,
+        "fire": 1.25,
+        "regrow": 0.80,
+        "native": ("obsidian", "coal", "sulfur", "ore"),
+        "sense": "cracked black glass ledges warm with dry sulfurous vents",
+    },
+    "steppe": {
+        "label": "Scrub Steppe",
+        "walk": 0.95,
+        "climate": 0.90,
+        "wind": 1.00,
+        "sun": 1.00,
+        "fire": 1.00,
+        "regrow": 1.25,
+        "native": ("timber", "fibre", "resin", "herbs"),
+        "sense": "dry scrub, gnarled roots, and pale ochre loam",
+    },
+    "frontier": {
+        "label": "Crystalline Frontier",
+        "walk": 1.15,
+        "climate": 1.05,
+        "wind": 1.05,
+        "sun": 1.10,
+        "fire": 1.00,
+        "regrow": 0.80,
+        "native": ("quartz", "salt", "copper", "obsidian"),
+        "sense": "quiet pale gravel plains broken by jutting mineral spires",
+    },
+}
+BIOME_NAMES = tuple(BIOMES)
+
+# ------------------------------------------------------------------ Opaque Sensory Labels (Fog of Measurement)
+
+SENSORY_DEPOSIT = {
+    E: "warm shimmering seepage",
+    "stone": "pale bedded rock",
+    "clay": "fine red-ochre earth",
+    "fibre": "tough dry stalks",
+    "ore": "heavy rust-streaked stone",
+    "coal": "crumbly matte black seam",
+    "sand": "pale wind-sorted grit",
+    "copper": "green-stained mineral vein",
+    "salt": "white crystalline crust",
+    "timber": "sun-bleached petrified boughs",
+    "obsidian": "razor-edged black glass",
+    "sulfur": "pungent yellow crust",
+    "quartz": "clear six-sided crystal clusters",
+    "resin": "amber hardened sap knots",
+    "herbs": "bitter aromatic dry leaves",
+}
+
+# ------------------------------------------------------------------ Unlabeled World Anomalies
+
+ANOMALY_KINDS: dict[str, dict] = {
+    "vitrified_ring": {
+        "title": "Vitrified Ring",
+        "clue": "a ring of warm vitrified pillars humming softly; dust drifts inward",
+        "inspected": "shallow sockets of fused copper and clear crystal ring the inner plinth",
+        "need": {"quartz": 300, "copper": 300},
+        "duration": 10,
+        "radius": 5,
+    },
+    "pitch_dome": {
+        "title": "Pitch Dome",
+        "clue": "a cracked basalt dome seeping dark viscous pitch with a sharp smell",
+        "inspected": "hollow vents beneath the crust hiss whenever black coal-dust or yellow brimstone touches them",
+        "need": {"coal": 200, "sulfur": 200},
+        "duration": 10,
+        "radius": 5,
+    },
+    "grooved_monolith": {
+        "title": "Grooved Monolith",
+        "clue": "tall weathered slate slabs cut with deep geometric channels",
+        "inspected": "a recessed optical cradle near the crown catches light across the whole valley; stained grooves hold lasting marks",
+        "need": {"lens": 100, "pigment": 200},
+        "duration": 15,
+        "radius": MONOLITH_BEACON_RANGE,
+    },
+    "luminescent_sink": {
+        "title": "Luminescent Sink",
+        "clue": "a sunken hollow lined with pale faintly glowing moss",
+        "inspected": "brittle pale stems drink up white salt crust and fine clay dust along the rim",
+        "need": {"salt": 300, "clay": 300},
+        "duration": 10,
+        "radius": 5,
+    },
+}
+ANOMALY_ORDER = tuple(ANOMALY_KINDS)
+
+# ------------------------------------------------------------------ 12 Non-Economic Existential Temperaments
+
+TEMPERAMENTS = (
+    "You are drawn to strange, unexplained things and prefer testing a mystery with your own hands.",
+    "You value quiet independence and judge others by what they actually do rather than what they promise.",
+    "You are restless when staying too long in one place and feel pulled toward unmapped horizons.",
+    "You care deeply about keeping an honest record of places, people, and what gets forgotten.",
+    "You are protective of the ground where you settle and wary of uninvited strangers.",
+    "You enjoy gathering people around a shared hearth and hearing travellers' tales.",
+    "You prefer building lasting works that will still stand long after you are gone.",
+    "You are cautious and methodical, preferring steady preparation over sudden gambles.",
+    "You keep your own counsel and rarely reveal everything you have seen or learned.",
+    "You are bold and willing to take risks that others shy away from when something unusual appears.",
+    "You are curious about how different substances react and like experimenting with raw matter.",
+    "You care about reputation and keeping your word once you have put your hand to a mark.",
+)
+
+CRAFT_RUMORS = (
+    "Somebody once mentioned that fusing iron with coal in a hot fire makes something far tougher than iron alone.",
+    "An old traveller swore that baking clay with clear quartz yields a shell that shrugs off heat and weather.",
+    "Word in the scrub says steeping bitter herbs with salt makes a draught that steadies a fading mind.",
+    "A glassmaker once claimed that grinding glass with quartz sharpens distant sight and carries signals far.",
+    "You half-remember a trick: mixing amber resin with yellow sulfur makes a dark pitch that stops leaks and rust.",
+    "Someone stained a boundary stone with red clay and resin; the mark never weathered away.",
+)
+
+
+class BiomeMap:
+    """Deterministic six-biome continental field built from Voronoi seeds + ridge noise."""
+
+    def __init__(self, seed, size: int):
+        self.size = size
+        rng = random.Random(f"{seed}:biomes")
+        # 2-3 regions per biome so continents feel organic rather than 6 giant boxes
+        self.anchors: list[tuple[int, int, str]] = []
+        for b in BIOME_NAMES:
+            for _ in range(2):
+                self.anchors.append((rng.randrange(size), rng.randrange(size), b))
+        self._cache: dict[tuple[int, int], str] = {}
+
+    def at(self, pos: tuple[int, int]) -> str:
+        pos = (int(pos[0]), int(pos[1]))
+        got = self._cache.get(pos)
+        if got is not None:
+            return got
+        x, y = pos
+        best_b, best_d = "steppe", 1e18
+        for ax, ay, b in self.anchors:
+            # Slight deterministic warp so boundaries are rugged, not straight polygons
+            warp = 2.2 * math.sin((x + ax) * 0.13) + 1.8 * math.cos((y - ay) * 0.11)
+            d = math.hypot(x - ax, y - ay) + warp
+            if d < best_d:
+                best_d, best_b = d, b
+        self._cache[pos] = best_b
+        return best_b
+
+    def info(self, pos: tuple[int, int]) -> dict:
+        return BIOMES[self.at(pos)]
+
+    def grid(self, step: int = 4) -> dict:
+        """Compact downsampled biome grid for WORLD LAB planetary rendering."""
+        step = max(1, int(step))
+        cols = math.ceil(self.size / step)
+        rows = []
+        for gy in range(0, self.size, step):
+            row = []
+            for gx in range(0, self.size, step):
+                row.append(BIOME_NAMES.index(self.at((min(self.size - 1, gx), min(self.size - 1, gy)))))
+            rows.append(row)
+        return {"step": step, "cols": cols, "legend": list(BIOME_NAMES), "cells": rows}
+
+
+class Anomaly:
+    """An unlabeled physical phenomenon in the world. Conserves deposited matter as a holder."""
+
+    kind, gone, guard, mail, lock = "anomaly", None, 0, (), ""
+
+    def __init__(self, n: int, at: tuple[int, int], archetype: str):
+        self.n = n
+        self.name = f"anomaly {n}"
+        self.at = tuple(at)
+        self.archetype = archetype
+        spec = ANOMALY_KINDS[archetype]
+        self.title = spec["title"]
+        self.clue = spec["clue"]
+        self.inspected_clue = spec["inspected"]
+        self.need = dict(spec["need"])
+        self.duration = int(spec["duration"])
+        self.radius = int(spec["radius"])
+        self.has = Counter()
+        self.inspected_by: set[str] = set()
+        self.active_until = 0
+        self.activations = 0
+
+    def active(self, day: int) -> bool:
+        return self.active_until >= day
+
+    def plain(self, day: int) -> dict:
+        return {
+            "id": self.n,
+            "x": self.at[0],
+            "y": self.at[1],
+            "archetype": self.archetype,
+            "title": self.title,
+            "clue": self.clue,
+            "discovered": bool(self.inspected_by) or self.activations > 0,
+            "active": self.active(day),
+            "active_until": self.active_until,
+            "activations": self.activations,
+            "store": {t: k for t, k in self.has.items() if k},
+        }
+
+
+class OpenWorldMixin:
+    """Mixin placed before Relays/CrewsGround to create Open World v3."""
+
+    raws = OPEN_RAWS
+    matter = OPEN_MATTER
+    jobs = OPEN_JOBS
+    head = 4  # token-efficient baseline for 150 agents; expandable up to 10 via mind machines
+    many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
+
+    def __init__(self, seed, people=150, size=None, **k):
+        self.biomes = None
+        self.anomalies: dict[int, Anomaly] = {}
+        self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
+        self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
+        self.temperaments: dict[str, str] = {}
+        self.tonic_until: dict[str, int] = {}  # being -> day through which tonic eases living cost
+        # Continental scale: ~11.5x map area (95x95 for 150 beings, 55x55 for 50)
+        world_size = size or max(28, round(math.sqrt(people * 60)))
+        self.biomes = BiomeMap(seed, world_size)
+        super().__init__(seed, people=people, size=world_size, **k)
+        self.writings = getattr(self, "writings", {})
+        self.books = getattr(self, "books", {})
+        self._seed_biome_deposits()
+        self._place_anomalies()
+        self._apply_starting_diversity()
+        self.audit()
+
+    # ------------------------------------------------------------------ deterministic world enrichment
+    def _seed_biome_deposits(self):
+        """Enrich sites with biome-native materials (timber, obsidian, sulfur, quartz, resin, herbs) using isolated RNG."""
+        rng = random.Random(f"{self.seed}:open_sites")
+        free = [(x, y) for x in range(1, self.size - 1) for y in range(1, self.size - 1) if (x, y) not in self.sites and (x, y) not in {r.at for r in self.relays.values()}]
+        rng.shuffle(free)
+        extra_count = max(12, round(len(self.people) * 0.75))
+        for _ in range(min(extra_count, len(free))):
+            at = free.pop()
+            b_info = self.biomes.info(at)
+            # Prefer the 6 new biome-native materials so every biome has unique regional exports
+            native_new = [m for m in b_info["native"] if m in EXTRA_RAWS]
+            what = rng.choice(native_new) if native_new and rng.random() < 0.78 else rng.choice(b_info["native"])
+            self.sites[at] = {
+                "what": what,
+                "left": rng.randint(2400, 6000),
+                "flow": round(rng.randint(120, 260) * b_info["regrow"]),
+                "most": 7000,
+            }
+
+    def _place_anomalies(self):
+        """Place spaced, unlabeled sensory anomalies across the continent (isolated RNG)."""
+        rng = random.Random(f"{self.seed}:anomalies")
+        count = max(4, round(12 * len(self.people) / 150))
+        taken = {*self.sites, *(r.at for r in self.relays.values()), *(tuple(z.at) for z in self.programs.values())}
+        free = [(x, y) for x in range(3, self.size - 3) for y in range(3, self.size - 3) if (x, y) not in taken]
+        if len(free) < count:
+            return
+        candidates = [rng.sample(free, count) for _ in range(150)]
+        spots = sorted(max(candidates, key=lambda c: min((dist(a, b) for i, a in enumerate(c) for b in c[:i]), default=0)))
+        for idx, at in enumerate(spots, 1):
+            arch = ANOMALY_ORDER[(idx - 1) % len(ANOMALY_ORDER)]
+            self.anomalies[idx] = Anomaly(idx, at, arch)
+
+    def _apply_starting_diversity(self):
+        """Four orthogonal axes of deterministic starting diversity (isolated seed:origins RNG)."""
+        rng = random.Random(f"{self.seed}:origins")
+        living = list(self.people.values())
+        if not living:
+            return
+
+        # Axis 1: Regional settlement clusters across biomes (plus ~15% lone frontier wanderers)
+        n_clusters = max(4, min(10, len(living) // 18))
+        centers = [(rng.randrange(4, self.size - 4), rng.randrange(4, self.size - 4)) for _ in range(n_clusters)]
+
+        for idx, p in enumerate(living):
+            if rng.random() < 0.15:
+                p.at = (rng.randrange(2, self.size - 2), rng.randrange(2, self.size - 2))
+            else:
+                cx, cy = centers[idx % len(centers)]
+                dx, dy = rng.randint(-4, 4), rng.randint(-4, 4)
+                p.at = (max(1, min(self.size - 2, cx + dx)), max(1, min(self.size - 2, cy + dy)))
+
+            # Log-normal starting energy spread (12.00E to 45.00E, conserving made[E])
+            target_e = max(1200, min(4500, round(2500 * math.exp(rng.gauss(0.0, 0.30)))))
+            delta_e = target_e - p.has[E]
+            if delta_e > 0:
+                self.bring(p, E, delta_e)
+            elif delta_e < 0:
+                take = min(p.has[E], -delta_e)
+                p.has[E] -= take
+                self.used[E] += take
+
+            # Asymmetric starting stocks / heirlooms (strictly conserved via bring())
+            b_info = self.biomes.info(p.at)
+            roll = rng.random()
+            if roll < 0.45:
+                mat = rng.choice(b_info["native"])
+                self.bring(p, mat, rng.randint(2, 6) * 100)
+            elif roll < 0.62:
+                # Rare starter refined heirloom (lens, tonic, pigment, or steel)
+                heirloom = rng.choice(("lens", "tonic", "pigment", "steel"))
+                self.bring(p, heirloom, 100)
+
+            # Axis 2: 1-2 embodied aptitudes (habit)
+            p.habit = getattr(p, "habit", None) or Counter()
+            for skill in rng.sample((*b_info["native"], "building"), k=min(2, len(b_info["native"]) + 1)):
+                p.habit[skill] = rng.randint(6, 16)
+
+            # Axis 3: Fragmentary prior memories & rumors (no global omniscient map)
+            mem_bits = [f"You woke in the {b_info['label']}: {b_info['sense']}."]
+            if self.anomalies and rng.random() < 0.65:
+                anom = rng.choice(list(self.anomalies.values()))
+                dx, dy = anom.at[0] - p.at[0], anom.at[1] - p.at[1]
+                ns = "south" if dy > 4 else "north" if dy < -4 else ""
+                ew = "east" if dx > 4 else "west" if dx < -4 else ""
+                direction = f"{ns}{ew}" or "nearby"
+                mem_bits.append(f"A half-remembered rumour speaks of {anom.clue} somewhere to the {direction}.")
+            if rng.random() < 0.45:
+                mem_bits.append(rng.choice(CRAFT_RUMORS))
+            p.memory = " ".join(mem_bits)
+
+            # Axis 4: Existential temperament (non-economic)
+            self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
+
+    def holders(self):
+        return [*super().holders(), *self.anomalies.values()]
+
+    # ------------------------------------------------------------------ Biome Physics Modifiers
+    def way(self, p, load):
+        base = super().way(p, load)
+        return base * self.biomes.info(p.at)["walk"]
+
+    def wind(self, at):
+        return round(min(1.5, super().wind(at) * self.biomes.info(at)["wind"]), 2)
+
+    def season(self):
+        return super().season()
+
+    def caught(self, p, what, at, k, good):
+        if what == "sun":
+            before = p.has[E]
+            super().caught(p, what, at, k, good)
+            mult = self.biomes.info(at)["sun"]
+            if mult > 1.0 and p.has[E] > before:
+                bonus = round((p.has[E] - before) * (mult - 1.0))
+                if bonus > 0:
+                    self.bring(p, E, bonus)
+            return
+        super().caught(p, what, at, k, good)
+
+    def fired(self, p, k, good):
+        boost = self.biomes.info(tuple(p.at))["fire"]
+        if any(a.archetype == "pitch_dome" and a.active(self.day) and dist(p.at, a.at) <= a.radius for a in self.anomalies.values()):
+            boost *= 1.25
+        super().fired(p, k, good * boost)
+
+    def rub(self, z, n=30):
+        # Sealant in a machine cuts wear & rust in half
+        if z.kind == "program" and z.has["sealant"] >= 100:
+            n = n * 0.5
+        super().rub(z, n)
+
+    def leak(self):
+        """Nightly leak respects vitrified_ring resonance (halves leak nearby) and sealant in machines."""
+        saved_leaks = self.leaks
+        # Temporarily track per-holder leak adjustments by overriding with exact conservation
+        lost = {"beings": 0, "machines": 0, "ground": 0}
+        ring_zones = [a for a in self.anomalies.values() if a.archetype == "vitrified_ring" and a.active(self.day)]
+
+        def rate_for(h, kind):
+            r = self.leaks
+            if any(dist(h.at, a.at) <= a.radius for a in ring_zones):
+                r *= 0.5
+            if kind == "machines" and h.has["sealant"] >= 100:
+                r *= 0.5
+            return r
+
+        from scripts.swarm.native.sandbox import BODY
+
+        for kind, every, keeps in (
+            ("beings", self.living(), lambda _h: self.kept),
+            ("machines", [z for z in self.programs.values() if not z.gone], lambda z: round(self.kept_by * z.mass() / BODY)),
+            ("ground", self.ground.values(), lambda _h: 0),
+        ):
+            for h in every:
+                r = rate_for(h, kind)
+                n = math.floor(max(0, h.has[E] - keeps(h)) * r + 1e-9)
+                h.leaked = n
+                h.has[E] -= n
+                lost[kind] += n
+                if n and kind == "beings":
+                    self.tell(h, f"In the night {coin(n)} of your energy leaked away.")
+        self.used[E] += sum(lost.values())
+        self.uses["leaking"] += sum(lost.values())
+        self.note("leak", **lost)
+        self.leaks = saved_leaks
+
+    def looks(self, p):
+        base = super().looks(p)
+        if any(a.archetype == "vitrified_ring" and a.active(self.day) and dist(p.at, a.at) <= a.radius for a in self.anomalies.values()):
+            return min(self.most_looks, base + 1)
+        return base
+
+    def cost(self, p, kind, n):
+        c = super().cost(p, kind, n)
+        if kind == "live" and p.kind == "being":
+            mult = self.biomes.info(p.at)["climate"]
+            # Hearth village synergy: 2+ awake beings near a shelter ('live') cut living cost by 15%
+            near_shelter = any(not z.gone and not z.carrier and z.does.get("live") and dist(p.at, z.at) <= REACH for z in self.programs.values())
+            near_company = sum(1 for q in self.living() if q is not p and q.awake and dist(p.at, q.at) <= REACH) >= 1
+            if near_shelter and near_company:
+                mult *= 0.85
+            if any(a.archetype == "luminescent_sink" and a.active(self.day) and dist(p.at, a.at) <= a.radius for a in self.anomalies.values()):
+                mult *= 0.75
+            if self.tonic_until.get(p.name, 0) >= self.day:
+                mult *= 0.60
+            return max(1, round(c * mult))
+        return c
+
+    # ------------------------------------------------------------------ Information Locality & Signal Towers
+    def _signal_towers(self):
+        return [z for z in self.programs.values() if not z.gone and not z.carrier and z.does.get("signal", 0) > 0]
+
+    def _tower_range(self, z) -> int:
+        good = z.does.get("signal", 0) * z.fill()
+        bonus = SIGNAL_LENS_BONUS if z.has["lens"] >= 100 else 0
+        return max(HEAR_LOCAL, round(SIGNAL_RANGE * max(0.4, good)) + bonus)
+
+    def _reachable_via_signal(self, p, target_at: tuple[int, int]) -> list:
+        """Return chain of powered signal towers (or activated monoliths) connecting p to target_at, or []."""
+        # Collect usable relay nodes near p
+        towers = [z for z in self._signal_towers() if z.has[E] >= SIGNAL_COST]
+        monoliths = [a for a in self.anomalies.values() if a.archetype == "grooved_monolith" and a.active(self.day)]
+        starts = []
+        for z in towers:
+            if dist(p.at, z.at) <= REACH:
+                try:
+                    self.may(p, z)
+                    starts.append(("tower", z, self._tower_range(z)))
+                except No:
+                    pass
+        for m in monoliths:
+            if dist(p.at, m.at) <= REACH:
+                starts.append(("monolith", m, m.radius))
+        if not starts:
+            return []
+
+        nodes = [("tower", z, self._tower_range(z)) for z in towers] + [("monolith", m, m.radius) for m in monoliths]
+        queue = [(s, [s]) for s in starts]
+        visited = {id(s[1]) for s in starts}
+        while queue:
+            cur, chain = queue.pop(0)
+            _, obj, rng = cur
+            if dist(obj.at, target_at) <= rng:
+                return chain
+            if len(chain) >= 4:
+                continue
+            for nxt in nodes:
+                if id(nxt[1]) in visited:
+                    continue
+                if dist(obj.at, nxt[1].at) <= rng:
+                    visited.add(id(nxt[1]))
+                    queue.append((nxt, [*chain, nxt]))
+        return []
+
+    def do_say(self, p, x):
+        """Local voice (HEAR_LOCAL=5 tiles) unless routed through a built Signal Tower or active Monolith."""
+        text, to = str(x.get("text") or "").strip(), str(x.get("to") or "").strip()
+        if not text:
+            raise No("there was nothing to say")
+        text = text[:1200]
+        everybody = to.lower() in ("", "all", "everyone", "anyone")
+        if everybody:
+            ears = [q for q in self.people.values() if q is not p and q.awake and not q.gone and dist(p.at, q.at) <= HEAR_LOCAL]
+            if not ears:
+                raise No(f"nobody is within {HEAR_LOCAL} tiles to hear")
+            for q in ears:
+                q.mail.append(f"{p.name} said near you (day {self.day}): {text}")
+            self.note("say", by=p.name, to=[q.name for q in ears] if len(ears) < 4 else f"{len(ears)} near", text=text, far=False)
+            return f"{len(ears)} heard you."
+
+        q = self.find(p, to, 10**6)
+        if q is p:
+            raise No("that is yourself")
+        far_dist = dist(p.at, q.at)
+        if far_dist <= HEAR_LOCAL:
+            q.mail.append({"from": p.name, "text": text} if q.kind == "program" else f"{p.name} said to you (day {self.day}): {text}")
+            self.note("say", by=p.name, to=[q.name], text=text, far=False)
+            return f"{q.name} heard you."
+
+        chain = self._reachable_via_signal(p, q.at)
+        if not chain:
+            raise No(f"{q.name} is {far_dist} tiles away (voice carries {HEAR_LOCAL} tiles; stand beside a powered signal tower or send a courier)")
+        hops = []
+        for kind, obj, _ in chain:
+            if kind == "tower":
+                self.spend(obj, SIGNAL_COST, "signalling")
+                hops.append(obj.name)
+            else:
+                hops.append(obj.name)
+        q.mail.append({"from": p.name, "text": text} if q.kind == "program" else f"[signal via {', '.join(hops)}] {p.name} (day {self.day}): {text}")
+        self.note("signal", by=p.name, to=[q.name], via=hops, far=far_dist, text=text)
+        return f"Relayed to {q.name} via {' -> '.join(hops)}."
+
+    # ------------------------------------------------------------------ Local Public Books & Physical Charters
+    def do_read(self, p, x):
+        """Public books are strictly LOCAL (within SEE); physical writings & posted steles work locally or via active monolith."""
+        to = " ".join(str(x.get("to") or "").lower().split())
+        if to in MINE or to == p.name.lower():
+            return self.look_up(p, p.name, "private", x.get("text") or "")
+        if to in OPEN:
+            return self.look_up(p, p.name, "public", x.get("text") or "")
+        if self.is_writing(to):
+            r = self._find_physical_writing(p, to)
+            self.note("read", by=p.name, number=r.n, hands=sorted({h for h, _ in r.lines}))
+            return f"{r.name} ({'posted stele' if getattr(r, 'posted', False) else 'carried scroll'}, of {r.stuff}):\n{r.text()}"
+        name = re.sub(r"('s)?( public)?( book)?$", "", to)
+        q = next((q for n, q in self.people.items() if n.lower() == name and q.gone != "merged"), None)
+        if q:
+            if dist(q.at, p.at) > SEE:
+                raise No(f"{q.name} is {dist(q.at, p.at)} tiles away; you can only read someone's public mark when within {SEE} tiles")
+            return self.look_up(p, q.name, "public", x.get("text") or "")
+        return super().do_read(p, x)
+
+    def _find_physical_writing(self, p, name: str) -> Writing:
+        n = int(str(name).split()[-1])
+        r = self.writings.get(n)
+        if not r or r.gone or r.on:
+            raise No(f"there is no {' '.join(str(name).lower().split())}")
+        if r.holder:
+            if r.holder != p.name:
+                raise No(f"{r.holder} holds {r.name}")
+            return r
+        # Posted stele can be read from SEE, or from MONOLITH_BEACON_RANGE if posted next to an active monolith
+        reach = SEE
+        if getattr(r, "posted", False) and any(a.archetype == "grooved_monolith" and a.active(self.day) and dist(r.at, a.at) <= REACH for a in self.anomalies.values()):
+            reach = MONOLITH_BEACON_RANGE
+        if dist(r.at, p.at) > reach:
+            raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+        return r
+
+    def do_write(self, p, x):
+        """Physical scrolls (carried) and steles — NO global shared wiki!"""
+        text, to = str(x.get("text") or "").strip()[:LINE], str(x.get("to") or "").strip()
+        if not text:
+            raise No('say in "text" what you write')
+        book = "private" if to.lower() in MINE else "public" if to.lower() in OPEN else None
+        if book:
+            self.book(p.name)[book].append((self.day, text))
+            self.note("added to book", by=p.name, **{book: text})
+            return f"Added to your {book} book."
+        if self.is_writing(to):
+            r = self._find_physical_writing(p, to)
+            if not r.holder and dist(r.at, p.at) > REACH:
+                raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+            if r.size() + len(text) > ROOM:
+                raise No(f"there is room for only {ROOM - r.size()} characters more on {r.name}")
+            r.lines.append((p.name, text))
+            self.note("wrote", by=p.name, number=r.n, of=r.stuff, on=None, line=len(r.lines), text=text)
+            return f"Added your hand to {r.name}."
+        if to.lower() in ("", "new", "scroll", "new writing", "writing", "stele", "post"):
+            what = str(x.get("what") or "").strip().lower()
+            if not what or what not in self.matter:
+                what = next((m for m in ("pigment", "clay", "fibre", "stone", "timber", *self.matter) if p.has[m] >= SHEET), "")
+            if not what or p.has[what] < SHEET:
+                raise No(f'a new physical writing takes {coin(SHEET)} of matter that you hold; name it in "what"')
+            p.has[what] -= SHEET
+            self.used[what] += SHEET
+            r = Writing(len(self.writings) + 1, what, holder=p.name)
+            r.posted = False
+            r.lines.append((p.name, text))
+            self.writings[r.n] = r
+            if to.lower() in ("stele", "post"):
+                r.holder, r.at, r.posted = None, tuple(p.at), True
+                self.note("post", by=p.name, number=r.n, at=list(p.at), of=what, text=text)
+                return f"Posted {r.name} at {p.at[0]},{p.at[1]}."
+            self.note("wrote", by=p.name, number=r.n, of=what, on=None, line=1, text=text)
+            return f"Created {r.name} (of {what}), which you hold."
+        return super().do_write(p, x)
+
+    def do_sign(self, p, x):
+        """Add an unforgeable hand-mark to a physical scroll or posted stele within reach."""
+        to = str(x.get("to") or "").strip()
+        if not self.is_writing(to):
+            raise No('name the writing to sign in "to", like "writing 1"')
+        r = self._find_physical_writing(p, to)
+        if not r.holder and dist(r.at, p.at) > REACH:
+            raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+        note = str(x.get("text") or "signed").strip()[:240]
+        r.lines.append((p.name, f"[signed day {self.day}] {note}"))
+        signers = sorted({h for h, _ in r.lines})
+        self.note("sign", by=p.name, number=r.n, signers=signers, text=note)
+        return f"Signed {r.name} ({len(signers)} distinct hands on it now)."
+
+    def do_post(self, p, x):
+        """Bolt a carried physical writing onto the current tile as a permanent stele."""
+        to = str(x.get("to") or x.get("what") or "").strip()
+        if not self.is_writing(to):
+            raise No('name the writing you hold in "to", like "writing 1"')
+        r = self._find_physical_writing(p, to)
+        if r.holder != p.name:
+            raise No(f"you must hold {r.name} to post it here")
+        r.holder, r.at, r.posted = None, tuple(p.at), True
+        self.note("post", by=p.name, number=r.n, at=list(p.at), of=r.stuff, text=r.lines[0][1][:200] if r.lines else "")
+        return f"{r.name} now stands posted at {p.at[0]},{p.at[1]}."
+
+    # ------------------------------------------------------------------ Discovery: Inspect, Anomaly Feed, Combine, Use
+    def _anomaly_target(self, p, text: str, near=REACH) -> Anomaly | None:
+        low = " ".join(str(text or "").lower().split())
+        if not self.anomalies or not low.startswith("anomaly"):
+            return None
+        m = re.fullmatch(r"anomaly\s*#?\s*(\d+)", low)
+        if m:
+            a = self.anomalies.get(int(m[1]))
+            if not a:
+                raise No(f"there is no anomaly {m[1]}")
+            if dist(p.at, a.at) > near:
+                raise No(f"{a.name} is {dist(p.at, a.at)} tiles away")
+            return a
+        if low == "anomaly":
+            close = [a for a in self.anomalies.values() if dist(p.at, a.at) <= near]
+            if len(close) == 1:
+                return close[0]
+            raise No(f"there is no anomaly within {near} tiles")
+        return None
+
+    def do_inspect(self, p, x):
+        """Examine an opaque deposit, biome tile, or unlabeled Anomaly within sight."""
+        to = str(x.get("to") or "").strip()
+        a = self._anomaly_target(p, to, near=SEE) if to.lower().startswith("anomaly") else next((an for an in self.anomalies.values() if dist(p.at, an.at) <= REACH), None)
+        if a is not None:
+            a.inspected_by.add(p.name)
+            self.note("inspect", by=p.name, target=a.name, at=list(a.at), archetype=a.archetype)
+            held = ", ".join(f"{coin(k)} {m}" for m, k in a.has.items() if k) or "nothing"
+            state = f"active until day {a.active_until}" if a.active(self.day) else "dormant"
+            return f"{a.name} at {a.at[0]},{a.at[1]} ({state}): {a.clue}. Closer look: {a.inspected_clue}. Inside it lies: {held}."
+
+        # Otherwise survey all deposits within sight (or lens-boosted sight)
+        reach = SEE + (2 if p.has["lens"] >= 100 else 0)
+        found = []
+        seen_set = self.surveyed.setdefault(p.name, set())
+        for at, s in self.sites.items():
+            if dist(at, p.at) <= reach:
+                seen_set.add(at)
+                found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
+        self.note("inspect", by=p.name, target="ground", at=list(p.at), sites=len(found))
+        b = self.biomes.info(p.at)
+        return f"Biome: {b['label']} ({b['sense']}). Surveyed: " + ("; ".join(found[:10]) or "bare ground") + "."
+
+    def do_give(self, p, x):
+        """Extend give to allow offering matter to an Anomaly and handing physical scrolls."""
+        if hasattr(self, "is_writing") and self.is_writing(x.get("what") or ""):
+            return Written.do_give(self, p, x)
+        a = self._anomaly_target(p, x.get("to") or "", near=REACH)
+        if a is not None:
+            what, n = self.key(x["what"]), units(x["units"])
+            if what == E or what not in self.matter:
+                raise No("it takes physical matter, not energy")
+            self.pass_on(p, a, what, n)
+            self.note("give", by=p.name, to=a.name, what=what, units=n, text=str(x.get("text") or "")[:TEXT])
+            if all(a.has[m] >= q for m, q in a.need.items()):
+                for m, q in a.need.items():
+                    a.has[m] -= q
+                    self.used[m] += q
+                a.active_until = self.day + a.duration
+                a.activations += 1
+                extra = ""
+                if a.archetype == "pitch_dome":
+                    self.bring(p, E, 2000)
+                    self.bring(p, "resin", 200)
+                    extra = " A hot surge yields 20.00 energy and 2.00 resin."
+                elif a.archetype == "luminescent_sink":
+                    self.bring(p, "herbs", 200)
+                    self.bring(p, "resin", 200)
+                    extra = " The hollow blooms with 2.00 herbs and 2.00 resin."
+                elif a.archetype == "vitrified_ring":
+                    extra = f" The pillars hum brightly for {a.duration} days."
+                elif a.archetype == "grooved_monolith":
+                    extra = f" The channels flare into a valley beacon for {a.duration} days."
+                self.note("anomaly", by=p.name, id=a.n, at=list(a.at), archetype=a.archetype, active_until=a.active_until)
+                return f"You placed {coin(n)} {what} into {a.name}. It responds!{extra}"
+            return f"You placed {coin(n)} {what} into {a.name}. Nothing stirs yet."
+        return super().do_give(p, x)
+
+    def do_pick_up(self, p, x):
+        if hasattr(self, "is_writing") and self.is_writing(x.get("what") or ""):
+            return Written.do_pick_up(self, p, x)
+        return super().do_pick_up(p, x)
+
+    def fresh(self, name, room):
+        return []
+
+    def on_writing(self):
+        return ""
+
+    def do_combine(self, p, x):
+        """Synthesize two materials into a compound. Knowledge of working recipes stays local to discoverers."""
+        raw_what = str(x.get("what") or "").lower()
+        mats = [m for m in self.matter if re.search(rf"\b{re.escape(m)}\b", raw_what)]
+        if len(mats) < 2:
+            raise No('name two materials to combine in "what", like "iron and coal"')
+        a, b = sorted(mats[:2])
+        qty = units(x.get("units") or 1)
+        qty = max(COMBINE_MIN, qty)
+        if p.has[a] < qty or p.has[b] < qty:
+            raise No(f"combining takes at least {coin(qty)} each of {a} and {b}")
+        self.spend(p, GATHER, "combining")
+        recipe = COMPOUND_RECIPES.get((a, b))
+        if not recipe:
+            # Failed experiment consumes a small sample (0.50 of each) so trial-and-error has real cost
+            sample = min(50, qty)
+            p.has[a] -= sample
+            p.has[b] -= sample
+            self.used[a] += sample
+            self.used[b] += sample
+            self.note("combine", by=p.name, inputs=[a, b], outcome="nothing", got=0)
+            return f"You tried combining {a} and {b} (using {coin(sample)} of each), and nothing new formed."
+        out_name, eff, desc = recipe
+        # Fire-dependent compounds benefit from a nearby fire machine or volcanic rift
+        bonus = 1.15 if any(not z.gone and z.does.get("fire") and dist(p.at, z.at) <= REACH for z in self.programs.values()) else 1.0
+        p.has[a] -= qty
+        p.has[b] -= qty
+        self.used[a] += qty
+        self.used[b] += qty
+        got = max(1, round(qty * eff * bonus))
+        self.bring(p, out_name, got)
+        self.known_recipes.setdefault(p.name, set()).add(out_name)
+        self.note("combine", by=p.name, inputs=[a, b], outcome=out_name, units=qty, got=got)
+        return f"You combined {coin(qty)} {a} and {coin(qty)} {b} into {coin(got)} {out_name} ({desc})."
+
+    def do_use(self, p, x):
+        """Consume 1.00 tonic to steady memory and lower living cost for 2 days."""
+        what = self.key(x.get("what") or "")
+        if what != "tonic":
+            raise No('only "tonic" can be taken directly with "use"')
+        if p.has["tonic"] < TONIC_COST:
+            raise No(f"you need at least {coin(TONIC_COST)} tonic")
+        p.has["tonic"] -= TONIC_COST
+        self.used["tonic"] += TONIC_COST
+        self.tonic_until[p.name] = max(self.tonic_until.get(p.name, 0), self.day + 2)
+        self.note("use", by=p.name, what="tonic", units=TONIC_COST)
+        return f"You drank {coin(TONIC_COST)} tonic; waking takes less energy through day {self.tonic_until[p.name]}."
+
+    # ------------------------------------------------------------------ Day Snapshot & End Day
+    def note(self, kind, **more):
+        if kind == "day":
+            more["anomalies"] = [a.plain(self.day) for a in self.anomalies.values()]
+            steles = [
+                {"id": r.n, "x": r.at[0], "y": r.at[1], "by": r.lines[0][0] if r.lines else "", "signers": len({h for h, _ in r.lines}), "begins": r.begins()}
+                for r in self.writings.values()
+                if not r.gone and getattr(r, "posted", False) and r.at
+            ]
+            if steles:
+                more["steles"] = steles
+        super().note(kind, **more)
+
+
+class OpenWorldGround(OpenWorldMixin, Relayed, CrewsGround):
+    """Zero-cost scripted Open World v3 for scale benchmarks and calibration."""
+
+
+class OpenWorld(OpenWorldMixin, Relays):
+    """Full Open World v3 for language models."""
+
+    more_acts = (*Relays.more_acts, "inspect", "combine", "sign", "post", "use")
+
+    def about_site(self, at, viewer: str | None = None):
+        """Opaque sensory view until surveyed or holding a lens."""
+        s = self.sites[at]
+        p = self.people.get(viewer) if viewer else None
+        clear = bool(p and (at in self.surveyed.get(viewer, ()) or p.has["lens"] >= 100 or at == p.at))
+        if clear:
+            return super().about_site(at)
+        label = SENSORY_DEPOSIT.get(s["what"], "unfamiliar mineral seam")
+        rich = "abundant" if s["left"] >= 3000 else "modest" if s["left"] >= 1200 else "scarce"
+        deep = ", faint deep hum underfoot" if s.get("deep") else ""
+        return f"{rich} {label} at {at[0]},{at[1]}{deep}"
+
+    def view(self, name):
+        p = self.people[name]
+        # Replace exact site dump with fog-of-measurement sensory lines + biome + anomalies + local steles + temperament
+        text = super().view(name)
+        b = self.biomes.info(p.at)
+        temp = self.temperaments.get(name, "")
+        near_anoms = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
+        anom_line = (
+            "Strange landmarks in sight: "
+            + "; ".join(f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.clue}" for a in near_anoms)
+            + "."
+            if near_anoms
+            else ""
+        )
+        near_steles = [r for r in self.writings.values() if not r.gone and getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE]
+        stele_line = (
+            "Posted steles in sight: "
+            + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): {r.begins()}" for r in near_steles)
+            + "."
+            if near_steles
+            else ""
+        )
+        carried = [r for r in self.writings.values() if not r.gone and r.holder == name]
+        held_line = ("Writings you carry: " + "; ".join(f"{r.name}: {r.begins()}" for r in carried) + ".") if carried else ""
+        # Swap exact Places line for fog-aware sensory Places line
+        places = sorted((a for a in self.sites if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
+        fog_places = "Places: " + ("; ".join(self.about_site(at, viewer=name) + (" HERE" if at == p.at else "") for at in places) or "none") + "."
+        lines = []
+        for line in text.split("\n"):
+            if line.startswith("Places: "):
+                lines.append(f"Biome: {b['label']} ({b['sense']}).")
+                lines.append(fog_places)
+                if anom_line:
+                    lines.append(anom_line)
+                if stele_line:
+                    lines.append(stele_line)
+                if held_line:
+                    lines.append(held_line)
+            else:
+                lines.append(line)
+        head_extra = f"\n{temp}" if temp else ""
+        out = "\n".join(lines)
+        return out.replace("\n\nYOUR MEMORY", f"{head_extra}\n\nYOUR MEMORY", 1)
+
+    def rules(self):
+        base = super().rules()
+        extra = f"""
+
+THE WIDE LAND, BIOMES & STRANGE PLACES
+- This land spans {self.size} by {self.size} tiles across six distinct terrains (Basalt Highlands, Alkali Flats, Red Badlands, Volcanic Rift, Scrub Steppe, and Crystalline Frontier). Steep basalt and volcanic rifts take more effort to cross; cold ridges take more energy to endure; volcanic rifts heat furnaces further; scrub steppes regrow faster; sharing a shelter with awake companions eases the night.
+- Deposits at a distance look only as they appear to the eye until you inspect them or carry a lens.
+- Across the frontier stand unexplained ancient landmarks (called "anomaly 1", "anomaly 2", ...). Nobody knows from the outset what they do; you may inspect them or place matter into them to see how they answer.
+- Beyond raw matter ({", ".join(OPEN_RAWS)}) and fired iron and glass, pairs of materials can be tested together with "combine" to discover new compounds. Only those who discover or learn a combination know it.
+
+LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
+- Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
+- Your private book is yours alone; your public mark is seen only by those who come within {SEE} tiles of you. There is no global wall of shared pages.
+- With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign"."""
+        # Remove contradictory global-reach line from legacy Crews rules
+        base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
+        base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
+        return base + extra
+
+    def how(self, text):
+        """Free the voice: remove the forced status-report LOOKS_BACK straitjacket."""
+        out = super().how(text)
+        start = out.find('"private" and "public" are what you write')
+        end = out.find('"acts" are done in order', start) if start != -1 else -1
+        if start != -1 and end != -1:
+            freed = f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books — write whatever you choose: thoughts, rumours, doubts, plans, poems, warnings, bargains, or leave either brief (at most {ENTRY} characters each); '
+            out = out[:start] + freed + out[end:]
+        out += (
+            '\n- inspect: examine nearby ground deposits or an unexplained landmark ("to" = "anomaly 1" or "").'
+            '\n- combine: test two materials together ("what" = e.g. "iron and coal", "units" = amount of each).'
+            '\n- sign: add your unforgeable hand-mark to a physical scroll or stele within reach ("to" = "writing 1", "text" = your mark).'
+            '\n- post: bolt a scroll you carry onto the current tile as a permanent stele ("to" = "writing 1").'
+            '\n- use: consume 1.00 tonic ("what" = "tonic").'
+        )
+        return out

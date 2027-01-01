@@ -449,6 +449,10 @@ export function planDay(snapshot, day, before = null) {
       fx.push({ sort: 'pickup', t0: t, t1: t + 1.2, who: a.by, color: materialColor(a.what), units: a.units || 0 });
     } else if (kind === 'relay') {
       fx.push({ sort: 'relay', t0: t, t1: Math.min(24, t + 2.2), id: a.id ?? a.number, at: a.at, who: a.by, reward: a.reward || a.units || 0 });
+    } else if (kind === 'anomaly') {
+      fx.push({ sort: 'relay', t0: t, t1: Math.min(24, t + 2.6), id: a.id, at: a.at, who: a.by, reward: 0 });
+    } else if (kind === 'signal') {
+      for (const to of a.to || []) fx.push({ sort: 'say', t0: t, t1: Math.min(24, t + 2.0), who: a.by, to, text: a.text || '' });
     } else if (kind === 'book') sign(a.by, t, SIGNS.book);
     else if (kind === 'wrote') sign(a.by, t, SIGNS.page);
     else if (kind === 'open' || kind === 'lock') sign(a.by, t, SIGNS.lock);
@@ -1165,6 +1169,7 @@ export class UnifiedPlanetEngine {
       this._drawFigures(hour, nowSec, still);
       if (this.layers.resources) this._drawCrystals(snapshot);
       this._drawRelays(snapshot, nowSec);
+      this._drawAnomalies(snapshot, nowSec);
       this._drawHappenings(hour, nowSec);
       if (still && this.layers.arcs) this._drawArcsOfDay(snapshot.arcs || [], nowSec);
     }
@@ -1414,6 +1419,49 @@ export class UnifiedPlanetEngine {
       this.ribbons.add(pos, top, RELAY_CYAN, 0.45 * pulse, 0, Math.max(2, size * 0.12 * this._pixelsAt(pos)));
       const needPairs = Object.entries(r.need || {}).map(([k, val]) => `${Number(val) % 1 ? Number(val).toFixed(1) : Math.round(val)} ${k}`);
       this._relays.push({ id: r.id, x: r.x, y: r.y, pos, n, size, height: size * 0.95, reward: r.reward || 0, mix: needPairs.join(', ') });
+    }
+  }
+
+  // Unlabeled Frontier Anomalies & Posted Steles (Open World v3; no-op on v1/v2 worlds).
+  _drawAnomalies(snapshot, now) {
+    const raw = snapshot?.anomalies || [];
+    const steles = snapshot?.steles || [];
+    this._anomalies = [];
+    this._steles = [];
+    const unit = this._unit;
+    const COLORS = {
+      vitrified_ring: [0.76, 0.48, 1.0],
+      pitch_dome: [1.0, 0.56, 0.20],
+      grooved_monolith: [0.46, 0.80, 1.0],
+      luminescent_sink: [0.36, 0.96, 0.62],
+    };
+    for (const a of raw) {
+      if (!Number.isFinite(a.x) || !Number.isFinite(a.y)) continue;
+      const { u, v } = this.gridToUV(a.x, a.y);
+      const n = this._uvToNormal(u, v);
+      const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+      const size = unit * (a.active ? 1.08 : 0.82);
+      const col = COLORS[a.archetype] || [0.80, 0.55, 1.0];
+      const pulse = 0.88 + 0.12 * Math.sin(now * (a.active ? 3.2 : 1.5) + (a.id || 0));
+      this.crystals.add(pos, size * 0.72, size * 1.15, { tint: col, stain: a.active ? 0.95 : 0.55 });
+      this.onGround.add(pos, n, size * 0.64, BLACK, 0.70, 1);
+      this.onGround.add(pos, n, size * (a.active ? 1.35 : 0.95) * pulse, col, a.active ? 0.85 : 0.52, 0, 1, 0.88, 0.048);
+      if (a.active || a.discovered) {
+        const top = this._tmp[6].copy(pos).addScaledVector(n, size * (a.active ? 2.2 : 1.1));
+        this.ribbons.add(pos, top, col, (a.active ? 0.75 : 0.35) * pulse, 0, Math.max(2, size * 0.14 * this._pixelsAt(pos)));
+      }
+      this._anomalies.push({ id: a.id, x: a.x, y: a.y, pos, n, size, height: size * 1.15, title: a.title || `Anomaly #${a.id}`, active: Boolean(a.active), discovered: Boolean(a.discovered), col });
+    }
+    for (const st of steles) {
+      if (!Number.isFinite(st.x) || !Number.isFinite(st.y)) continue;
+      const { u, v } = this.gridToUV(st.x, st.y);
+      const n = this._uvToNormal(u, v);
+      const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+      const size = unit * 0.52;
+      this.onGround.add(pos, n, size * 0.85, GOLD, 0.72, 0, 1, 0.88, 0.055);
+      const top = this._tmp[6].copy(pos).addScaledVector(n, size * 1.1);
+      this.ribbons.add(pos, top, GOLD, 0.65, 0, Math.max(2, size * 0.14 * this._pixelsAt(pos)));
+      this._steles.push({ id: st.id, x: st.x, y: st.y, pos, n, size, height: size * 1.0, signers: st.signers || 1 });
     }
   }
 
@@ -1710,6 +1758,8 @@ export class UnifiedPlanetEngine {
     }
     if (this.layers.resources) for (const c of this._crystals || []) if (c.shown) test(c.pos, c.n, c.size * 0.7, c.size * 0.7, 1, { type: 'site', x: c.x, y: c.y });
     for (const r of this._relays || []) test(r.pos, r.n, r.size * 0.75, r.size * 0.95, 0.75, { type: 'site', x: r.x, y: r.y });
+    for (const a of this._anomalies || []) test(a.pos, a.n, a.size * 0.8, a.size * 1.15, 0.72, { type: 'site', x: a.x, y: a.y });
+    for (const st of this._steles || []) test(st.pos, st.n, st.size * 0.8, st.size * 1.0, 0.85, { type: 'site', x: st.x, y: st.y });
     if (best) return best;
     const g = this.screenToGrid(clientX, clientY);
     return g ? { type: 'site', x: g.x, y: g.y } : null;
@@ -1842,6 +1892,23 @@ export class UnifiedPlanetEngine {
         if (!free(b)) continue;
         boxes.push(b);
         this._write(ctx, text, s.x, y1 - 2, '#7ef7ff');
+      }
+    }
+
+    if (this.layers.labels && this._anomalies?.length) {
+      ctx.font = '600 10px "JetBrains Mono", Menlo, monospace';
+      for (const a of this._anomalies) {
+        if (this._hidden(a.n)) continue;
+        this._project(a.pos, s);
+        if (s.z > 1 || s.x < -40 || s.x > w + 40 || s.y < -20 || s.y > h + 60) continue;
+        const tall = a.height * this._pixelsAt(a.pos);
+        const text = a.active ? `★ ${a.title.toUpperCase()} #${a.id}` : a.discovered ? `${a.title} #${a.id}` : `ANOMALY #${a.id}`;
+        const tw = ctx.measureText(text).width;
+        const y1 = s.y - tall - 8;
+        const b = { x0: s.x - tw / 2 - 4, x1: s.x + tw / 2 + 4, y0: y1 - 14, y1: y1 + 1 };
+        if (!free(b)) continue;
+        boxes.push(b);
+        this._write(ctx, text, s.x, y1 - 2, a.active ? '#8dffb0' : '#dcb2ff');
       }
     }
 

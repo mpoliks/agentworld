@@ -26,7 +26,7 @@ from scripts.swarm.native.shared import Apart, Shared
 
 BOOK = ("book", "added to book")
 TALK = ("say", "wrote", "give")
-SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "orders", "force", "broken", "fell apart", "relay")  # the acts that a played day has
+SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "orders", "force", "broken", "fell apart", "relay", "inspect", "combine", "sign", "post", "signal", "anomaly", "use")  # the acts that a played day has
 FELL = ("broken", "fell apart")  # two words for the same: so little matter is left that the machine is none any more
 NIGHT, PIECE = 24, 3  # the hour at which machines work and sleep begins; hours for a piece of work, as in live.py
 LIGHT = (6, 22)  # where no hour was recorded, the acts of a day are spread between these
@@ -476,7 +476,7 @@ class Archive:
         to = to if isinstance(to, list) else [to] if to else []
         for name in (by, *to):
             number = machine(name) if number is None else number
-        spot = list(e["at"]) if kind in ("gather", "program", "relay") and "at" in e else list(at[by]) if kind == "move" else place or at.get(by)
+        spot = list(e["at"]) if kind in ("gather", "program", "relay", "inspect", "post", "anomaly") and "at" in e else list(at[by]) if kind == "move" else place or at.get(by)
         act = {"i": i, "hour": hour[0], "kind": "book" if kind in BOOK else "broken" if kind in FELL else kind, "by": by, "at": spot, "to": to, "label": label or ", ".join(to)}
         if hour[1] is not None:
             act["till"] = hour[1]
@@ -493,6 +493,24 @@ class Archive:
                 act["need"] = {str(k): round(float(v) / 100, 2) for k, v in e["need"].items()}
             if isinstance(e.get("brought"), dict):
                 act["brought"] = {str(who): {str(k): round(float(v) / 100, 2) for k, v in got.items()} for who, got in e["brought"].items() if isinstance(got, dict)}
+        elif kind == "inspect":
+            if e.get("target"):
+                act["target"] = e["target"]
+            if e.get("archetype"):
+                act["archetype"] = e["archetype"]
+        elif kind == "combine":
+            act |= {"inputs": list(e.get("inputs") or ()), "outcome": e.get("outcome", "nothing"), "got": round(float(e.get("got") or 0) / 100, 2)}
+        elif kind == "signal":
+            if e.get("via"):
+                act["via"] = list(e["via"])
+        elif kind == "sign":
+            if e.get("signers"):
+                act["signers"] = list(e["signers"])
+        elif kind == "anomaly":
+            if e.get("id") is not None:
+                act["id"] = e["id"]
+            if e.get("archetype"):
+                act["archetype"] = e["archetype"]
         if "what" in e or kind == "burn":
             act |= {"what": e.get("what", "coal"), "units": round(float(e.get("units", e.get("coal", e.get("got"))) or 0) / 100, 2)}
         if kind in ("smelt", "burn"):

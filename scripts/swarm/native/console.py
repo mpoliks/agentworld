@@ -53,6 +53,7 @@ from scripts.swarm.native.crews_check import Player
 from scripts.swarm.native.free_words import FreeWords
 from scripts.swarm.native.industry import FROM
 from scripts.swarm.native.institutions_v2 import Followers
+from scripts.swarm.native.open_world import OpenWorld
 from scripts.swarm.native.relays import Relays
 from scripts.swarm.native.sandbox import BODY, E, dist
 from scripts.swarm.native.shared import Shared
@@ -95,15 +96,18 @@ WORLD_CLASSES = {
     "shared": Shared,
     "crews": Crews,
     "relays": Relays,
+    "open_world": OpenWorld,
 }
 CREWS = "Crews: machines walk and take orders"
 RELAYS = "Relays: crews by the hour, nightly energy leak, and four demand relays"
+OPEN_WORLD = "Open World v3: six biomes, opaque anomalies, open synthesis, local voice & physical charters"
 WORLD_LABELS = {  # the same in words, for whoever starts a demo
     "bare_hands": "Bare hands: words reach everywhere, and hands get less energy out of the ground",
     "free_words": "Free words: words cost nothing and reach everywhere",
     "shared": "Shared stores: all places of a region draw on one store of energy",
     "crews": CREWS,
     "relays": RELAYS,
+    "open_world": OPEN_WORLD,
 }
 
 FIRST_ABOUTS = {row[1] for row in FIRST}
@@ -345,6 +349,20 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
             reward = round(float(e.get("reward") or 0) / 100.0, 2)
             extra = {"at": list(e["at"])} if isinstance(e.get("at"), list) else {}
             comms.append({**piece, **extra, "to": f"relay {rid}" if rid is not None else "relay", "id": rid, "reward": reward, "text": f"completed relay #{rid} for {reward:.1f} energy" if rid is not None else f"completed a relay for {reward:.1f} energy"})
+        elif k == "signal":
+            to = e.get("to")
+            comms.append({**piece, "to": ", ".join(to) if isinstance(to, list) else str(to or ""), "via": list(e.get("via") or ()), **words(e)})
+            if isinstance(to, list) and len(to) == 1:
+                arc(i, "say", by, to[0])
+        elif k == "anomaly":
+            comms.append({**piece, "to": f"anomaly {e.get('id')}", "id": e.get("id"), "archetype": e.get("archetype"), "text": f"activated anomaly #{e.get('id')} ({e.get('archetype', 'landmark')})"})
+        elif k == "combine" and e.get("outcome") and e.get("outcome") != "nothing":
+            got_u = round(float(e.get("got") or 0) / 100.0, 2)
+            comms.append({**piece, "to": "", "outcome": e["outcome"], "got": got_u, "text": f"synthesized {got_u:g} {e['outcome']}"})
+        elif k == "sign":
+            comms.append({**piece, "to": f"writing {e.get('number')}", "number": e.get("number"), "signers": list(e.get("signers") or ()), "text": f"signed writing {e.get('number')} ({len(e.get('signers') or ())} hands)"})
+        elif k == "post":
+            comms.append({**piece, "to": f"writing {e.get('number')}", "number": e.get("number"), "text": f"posted stele #{e.get('number')}"})
         elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day
             comms.append({**piece, "to": "", "night": True, "text": {"died": f"{by} is gone for good", "asleep": f"{by} did not wake for want of energy", "woke": f"{by} woke up again"}[k]})
         elif k in console_archive.BOOK:
@@ -676,6 +694,29 @@ def _normalize_relays(raw: list[dict] | None) -> list[dict]:
     return out
 
 
+def _normalize_anomalies(raw: list[dict] | None) -> list[dict]:
+    if not raw:
+        return []
+    out = []
+    for a in raw:
+        if not isinstance(a, dict) or "x" not in a or "y" not in a:
+            continue
+        out.append({
+            "id": a.get("id"),
+            "x": int(a["x"]),
+            "y": int(a["y"]),
+            "archetype": a.get("archetype", ""),
+            "title": a.get("title", f"Anomaly #{a.get('id')}"),
+            "clue": a.get("clue", ""),
+            "discovered": bool(a.get("discovered")),
+            "active": bool(a.get("active")),
+            "active_until": int(a.get("active_until") or 0),
+            "activations": int(a.get("activations") or 0),
+            "store": {str(k): round(float(v) / 100.0, 2) for k, v in (a.get("store") or {}).items() if float(v) > 0},
+        })
+    return out
+
+
 def build_recorded_payload(path: Path) -> dict:
     """A history as one frame for each day: what happened on it, and how everything stood when it was over.
 
@@ -706,6 +747,9 @@ def build_recorded_payload(path: Path) -> dict:
     hand = 0.0
     leaked = 0.0
     relays_done = 0
+    compounds_made = 0
+    anomalies_act = 0
+    charters_signed = 0
     radar, seen = console_events.Radar(minds), set()
     # Nothing in a history says how much of a machine rust and work have eaten. Since the written worlds its strength is its matter in pieces of
     # BODY, rounded up, and so sets an upper limit; before that, what was put in is all one knows.
@@ -753,6 +797,12 @@ def build_recorded_payload(path: Path) -> dict:
                 leaked += (float(e.get("beings", 0)) + float(e.get("machines", 0)) + float(e.get("ground", 0))) / 100.0
             elif k == "relay":
                 relays_done += 1
+            elif k == "combine" and e.get("outcome") and e.get("outcome") != "nothing":
+                compounds_made += 1
+            elif k == "anomaly":
+                anomalies_act += 1
+            elif k == "sign":
+                charters_signed += 1
             elif k == "asleep":
                 since[e["name"]] = e["day"]
             elif k in ("woke", "died"):
@@ -810,12 +860,20 @@ def build_recorded_payload(path: Path) -> dict:
             raw_relays = game.get("relays")
         relays = _normalize_relays(raw_relays)
 
+        raw_anoms = state.get("anomalies")
+        if raw_anoms is None and day in archive.mornings:
+            raw_anoms = log[archive.mornings[day]].get("anomalies")
+        anomalies = _normalize_anomalies(raw_anoms)
+        steles = state.get("steles") or (log[archive.mornings[day]].get("steles") if day in archive.mornings else None) or []
+
         frames.append({
             "day": day,
             "people": people,
             "machines": machines,
             "stores": stores,
             **({"relays": relays} if relays else {}),
+            **({"anomalies": anomalies} if anomalies else {}),
+            **({"steles": steles} if steles else {}),
             **_shown_pages(written),
             "arcs": got["arcs"],
             "arcs_total": got["arcs_total"],
@@ -831,6 +889,9 @@ def build_recorded_payload(path: Path) -> dict:
                 "recent_transfers": got["gifts"],
                 **({"energy_leaked": round(leaked, 1)} if leaked > 0 else {}),
                 **({"relays_completed": relays_done} if relays_done > 0 else {}),
+                **({"anomalies_discovered": sum(a["discovered"] for a in anomalies), "anomalies_activated": anomalies_act} if anomalies else {}),
+                **({"compounds_made": compounds_made} if compounds_made > 0 else {}),
+                **({"charters_signed": charters_signed} if charters_signed > 0 else {}),
                 **counted,
             },
             **_alerts(radar.day(day, rows, asleep, stores)),
@@ -1273,6 +1334,7 @@ KINDS = {  # the names that the runners give: anything_run.py, industry_run.py, 
     "bare-free-live-shared": "Words cost nothing and reach everywhere, and hands get less energy out of the ground",
     "crews-bare-free-live-shared": CREWS,
     "relays-crews-bare-free-live-shared": RELAYS,
+    "open-world": OPEN_WORLD,
 }
 WAYS = {
     "as-it-was": "with nothing changed",

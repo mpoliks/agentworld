@@ -115,9 +115,9 @@ export function toLabel(to) {
   return near ? `the ${near[1]} near` : partyName(s);
 }
 
-const WORDS = new Set(['say', 'wrote']);
+const WORDS = new Set(['say', 'wrote', 'signal', 'post', 'sign']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay']);
+const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay', 'anomaly', 'combine']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -222,6 +222,22 @@ export function actWords(a) {
       const withWho = team.length >= 2 ? ` (brought by ${team.join(', ')})` : '';
       return say(`completes relay${rid}${pay}${place(a.at)}${withWho}`);
     }
+    case 'inspect':
+      return say(`inspects ${a.target || 'the ground'}${place(a.at)}`);
+    case 'combine':
+      return a.outcome && a.outcome !== 'nothing'
+        ? say(`synthesizes ${num(a.got, 2)} ${a.outcome}${a.inputs?.length ? ` from ${a.inputs.join(' + ')}` : ''}`)
+        : say(`experiments with ${(a.inputs || []).join(' + ')} (nothing formed)`);
+    case 'anomaly':
+      return say(`activates anomaly #${a.id ?? ''}${a.archetype ? ` (${a.archetype.replace(/_/g, ' ')})` : ''}${place(a.at)}`);
+    case 'signal':
+      return say(`signals ${actTo(a)}${a.via?.length ? ` via ${a.via.join(' → ')}` : ''}`, a.text);
+    case 'post':
+      return say(`posts stele #${a.number ?? ''}${place(a.at)}`, a.text);
+    case 'sign':
+      return say(`signs writing ${a.number ?? ''}${a.signers?.length ? ` (${a.signers.length} hands)` : ''}`, a.text);
+    case 'use':
+      return say(`drinks ${stuff || 'tonic'}`);
     default: {
       const bits = [String(a.kind ?? 'acts'), stuff, first ? `(${actTo(a)})` : '', a.number ? `(${mach})` : ''];
       return say(a.plain ?? bits.filter(Boolean).join(' '), a.plain ? '' : a.text);
