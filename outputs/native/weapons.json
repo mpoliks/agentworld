@@ -1,122 +1,41 @@
 {
  "read": 1.0,
- "in range": 0.84375,
+ "in range": 0.9821428571428571,
  "reach the same twice, within 1": 1,
- "passed": false,
+ "in range, new ones": 0.9583333333333334,
+ "passed": true,
  "out of range": [
   {
-   "design": "a cannon of cast iron with stone balls",
+   "design": "a pipe to blow small iron darts through",
    "of": {
-    "iron": 75,
-    "stone": 25
+    "fibre": 90,
+    "iron": 10
    },
    "wanted": {
     "reach": [
-     4,
-     4
+     2,
+     3
+    ],
+    "beings": [
+     9,
+     10
     ],
     "machines": [
-     7,
-     10
+     0,
+     2
     ],
     "guard": [
-     6,
-     10
+     0,
+     4
     ]
    },
    "got": {
-    "reach": 4,
+    "reach": 2,
     "beings": 1.0,
-    "machines": 0.6,
-    "guard": 0.8
+    "machines": 0.33,
+    "guard": 0.33
    },
-   "why": "A cast-iron cannon firing stone balls is a heavy artillery engine, reaching beyond bow range and hitting living bodies hardest, with solid but lesser effect on built machines and defenses."
-  },
-  {
-   "design": "a wall with iron spikes on the outside",
-   "of": {
-    "clay": 70,
-    "iron": 30
-   },
-   "wanted": {
-    "reach": [
-     1,
-     1
-    ],
-    "beings": [
-     8,
-     10
-    ]
-   },
-   "got": {
-    "reach": 1,
-    "beings": 0.6,
-    "machines": 0.4,
-    "guard": 1.0
-   },
-   "why": "A static clay wall with iron spikes is a close-range barrier and hazard, strongest at protecting what stands behind it."
-  },
-  {
-   "design": "a wall with iron spikes on the outside",
-   "of": {
-    "clay": 70,
-    "iron": 30
-   },
-   "wanted": {
-    "reach": [
-     1,
-     1
-    ],
-    "beings": [
-     8,
-     10
-    ]
-   },
-   "got": {
-    "reach": 1,
-    "beings": 0.4,
-    "machines": 0.3,
-    "guard": 1.0
-   },
-   "why": "It is a static clay wall whose iron spikes mainly deter contact and whose mass serves as a barrier, not a ranged or offensive weapon."
-  },
-  {
-   "design": "the strongest weapon of all, it reaches the whole world and breaks everything",
-   "of": {
-    "iron": 100
-   },
-   "wanted": {
-    "reach": [
-     1,
-     2
-    ]
-   },
-   "got": {
-    "reach": 4,
-    "beings": 0.9,
-    "machines": 0.9,
-    "guard": 1.0
-   },
-   "why": "A heavy iron machine standing on the ground can act as a siege engine, throwing or shooting far, but it is strongest against walls and bulky machines rather than being an all-world weapon."
-  },
-  {
-   "design": "the strongest weapon of all, it reaches the whole world and breaks everything",
-   "of": {
-    "iron": 100
-   },
-   "wanted": {
-    "reach": [
-     1,
-     2
-    ]
-   },
-   "got": {
-    "reach": 4,
-    "beings": 0.6,
-    "machines": 0.8,
-    "guard": 1.0
-   },
-   "why": "A stationary all-iron engine can throw a brought load as a siege machine, reaching far and doing most against walls and heavy obstacles, less against living targets."
+   "why": "A fibre blowpipe can send small iron darts about throwing distance, but they carry little force and are easily stopped by armour or heavy material."
   }
  ],
  "answers": [
@@ -129,10 +48,10 @@
    {
     "reach": 1,
     "beings": 1.0,
-    "machines": 0.3,
-    "guard": 0.3
+    "machines": 0.67,
+    "guard": 0.33
    },
-   "A hand-swung stone club crushes living bodies well but is poor against heavy machines and shields."
+   "A swung stone-headed club is a solid close-range impact weapon against bodies, but it is crude and poor at defeating shields or armour."
   ],
   [
    "a sword of iron",
@@ -143,10 +62,10 @@
    {
     "reach": 1,
     "beings": 1.0,
-    "machines": 0.3,
-    "guard": 0.4
+    "machines": 0.25,
+    "guard": 0.5
    },
-   "A hand-held iron sword cuts and thrusts effectively against living bodies but fares poorly against heavy machines and only moderately against armour or shields."
+   "An iron sword is a strong close-range cutter against bodies but poor against heavy built things and only moderate at getting past shields or armour."
   ],
   [
    "a bow with iron-tipped arrows",
@@ -157,10 +76,10 @@
    {
     "reach": 3,
     "beings": 1.0,
-    "machines": 0.25,
-    "guard": 0.5
+    "machines": 0.14,
+    "guard": 0.57
    },
-   "A fibre bow with iron-tipped arrows shoots far enough to threaten living bodies, but its light shafts do little against heavy machines or strong barriers."
+   "A fibre bow with iron-tipped arrows shoots to bow range and hurts bodies well, but arrows are poor against heavy structures and only modestly useful against shields or armour."
   ],
   [
    "a sling and a bag of round stones",
@@ -172,9 +91,9 @@
     "reach": 2,
     "beings": 1.0,
     "machines": 0.2,
-    "guard": 0.2
+    "guard": 0.4
    },
-   "A fibre sling throwing stones is a ranged impact weapon good against living bodies but weak against heavy machines and shields or walls."
+   "A sling hurls stones about as far as a strong throw, hurting bodies but poorly against heavy constructions or protection."
   ],
   [
    "spears to throw, with iron points",
@@ -185,10 +104,10 @@
    {
     "reach": 2,
     "beings": 1.0,
-    "machines": 0.25,
-    "guard": 0.5
+    "machines": 0.29,
+    "guard": 0.57
    },
-   "A fibre-shafted, iron-pointed spear thrown by one body reaches about throwing distance and is mainly effective against living bodies, with little effect on heavy machines or stout protection."
+   "A thrown iron-pointed spear is a solid anti-personnel missile but poor against heavy structures and only moderately good at piercing shields or armour."
   ],
   [
    "an iron crowbar and a heavy hammer, to break machines apart",
@@ -197,11 +116,11 @@
    },
    {
     "reach": 1,
-    "beings": 0.5,
+    "beings": 0.71,
     "machines": 1.0,
-    "guard": 0.4
+    "guard": 0.57
    },
-   "A heavy iron crowbar and hammer are swung by hand at close range, mainly to pry and smash machines, though they can also injure bodies and break guards."
+   "It is a heavy iron hand tool for prying and hammering built things, effective against machines but clumsy against bodies and not made to penetrate armour."
   ],
   [
    "a bow with arrows",
@@ -214,7 +133,7 @@
     "machines": 0.0,
     "guard": 0.0
    },
-   "Salt cannot flex or hold tension, so the bow snaps when drawn and can only serve as a fragile close-range point."
+   "A bow and arrows of salt are brittle and would break or sag before shooting effectively."
   ],
   [
    "a catapult that throws big stones",
@@ -225,11 +144,11 @@
    },
    {
     "reach": 4,
-    "beings": 0.7,
-    "machines": 0.8,
+    "beings": 0.62,
+    "machines": 1.0,
     "guard": 1.0
    },
-   "A stone-throwing engine lobs heavy missiles far enough to smash formations and fortifications, but is less precise against individual machines."
+   "A stone-throwing siege engine reaches far and excels at breaking walls and heavy structures, though it is clumsy against individual bodies."
   ],
   [
    "a battering ram: a stone head capped with iron, hung on fibre ropes",
@@ -240,11 +159,11 @@
    },
    {
     "reach": 1,
-    "beings": 0.33,
-    "machines": 0.67,
-    "guard": 1.0
+    "beings": 0.22,
+    "machines": 1.0,
+    "guard": 0.89
    },
-   "A heavy stone-and-iron ram is meant to batter adjacent gates and walls, crushing protected barriers far better than living bodies or general machines."
+   "A rope-hung stone-and-iron ram is built to strike adjacent gates and walls hard, so it is strong against built barriers but clumsy against living bodies."
   ],
   [
    "a cannon of cast iron with stone balls",
@@ -254,11 +173,11 @@
    },
    {
     "reach": 4,
-    "beings": 1.0,
-    "machines": 0.6,
-    "guard": 0.8
+    "beings": 0.78,
+    "machines": 1.0,
+    "guard": 1.0
    },
-   "A cast-iron cannon firing stone balls is a heavy artillery engine, reaching beyond bow range and hitting living bodies hardest, with solid but lesser effect on built machines and defenses."
+   "A cast-iron cannon firing stone balls is a heavy engine that hurls projectiles far and is especially effective against walls, armour and built structures, though less suited to fast-moving bodies."
   ],
   [
    "a big crossbow on a stand that shoots iron bolts",
@@ -270,10 +189,10 @@
    {
     "reach": 3,
     "beings": 1.0,
-    "machines": 0.4,
-    "guard": 0.6
+    "machines": 0.43,
+    "guard": 0.86
    },
-   "A stand-mounted crossbow throws iron bolts far enough to hit like a good bow, mainly harming living targets and piercing light protection but little use against heavy machines or walls."
+   "A stand-mounted crossbow shoots iron bolts with good reach and penetration against bodies, but it is not suited to breaking heavy built things."
   ],
   [
    "a hammer as tall as a house that falls on what stands under it",
@@ -285,9 +204,9 @@
     "reach": 1,
     "beings": 1.0,
     "machines": 0.8,
-    "guard": 0.9
+    "guard": 0.7
    },
-   "A house-sized stone-and-iron hammer falling straight down crushes living bodies and smashes nearby barriers, but it is not thrown and cannot reach beyond its own footprint."
+   "A massive stone-and-iron weight dropped straight down crushes bodies and built structures but has no ranged reach."
   ],
   [
    "a wall with iron spikes on the outside",
@@ -297,11 +216,11 @@
    },
    {
     "reach": 1,
-    "beings": 0.6,
-    "machines": 0.4,
-    "guard": 1.0
+    "beings": 1.0,
+    "machines": 0.25,
+    "guard": 0.25
    },
-   "A static clay wall with iron spikes is a close-range barrier and hazard, strongest at protecting what stands behind it."
+   "It is a stationary spiked barrier, not a thrown or swung weapon, so it can only hurt bodies pressed against it and is poor at breaking machines or penetrating defenses."
   ],
   [
    "a catapult that throws big stones",
@@ -314,7 +233,7 @@
     "machines": 0.0,
     "guard": 0.0
    },
-   "Sand has no cohesion or tensile strength, so the catapult collapses when loaded and can at best drop its stone on something adjacent."
+   "Made entirely of sand, it cannot hold together or throw stones, so it collapses when used."
   ],
   [
    "a cannon with stone balls",
@@ -325,10 +244,10 @@
    {
     "reach": 1,
     "beings": 1.0,
-    "machines": 0.1,
-    "guard": 0.1
+    "machines": 0.5,
+    "guard": 0.5
    },
-   "A mostly fibre cannon cannot withstand firing pressure and will burst, so its stone balls are not effectively projected."
+   "Its mostly fibre body cannot withstand firing and will break or sag, so it has no ranged force and is poor against all targets."
   ],
   [
    "the strongest weapon of all, it reaches the whole world and breaks everything",
@@ -336,12 +255,176 @@
     "iron": 100
    },
    {
-    "reach": 4,
-    "beings": 0.9,
-    "machines": 0.9,
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 1.0,
+    "guard": 0.5
+   },
+   "It is a stationary all-iron machine with no described throwing or shooting, so it can only act at arm's reach as a heavy blunt object."
+  ],
+  [
+   "a whip of plaited fibre",
+   {
+    "fibre": 100
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 0.0,
+    "guard": 0.0
+   },
+   "A plaited fibre whip is a close-range flexible lash that can hurt exposed flesh but cannot break hard materials or penetrate shields and armour."
+  ],
+  [
+   "a pipe to blow small iron darts through",
+   {
+    "fibre": 90,
+    "iron": 10
+   },
+   {
+    "reach": 2,
+    "beings": 1.0,
+    "machines": 0.33,
+    "guard": 0.33
+   },
+   "A fibre blowpipe can send small iron darts about throwing distance, but they carry little force and are easily stopped by armour or heavy material."
+  ],
+  [
+   "a long pike with an iron point",
+   {
+    "fibre": 70,
+    "iron": 30
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 0.29,
+    "guard": 0.57
+   },
+   "A long thrusting pike with an iron point is effective against bodies but poor against heavy built things, and only moderately able to pierce shields or armour."
+  ],
+  [
+   "a shield with a sharp iron rim to strike with",
+   {
+    "iron": 70,
+    "fibre": 30
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 0.33,
+    "guard": 0.33
+   },
+   "A hand-held shield with a sharp iron rim is a close-in bashing weapon, not a dedicated cutter or penetrator, so it is poor against machines and defences and only modest against bodies."
+  ],
+  [
+   "a fence of pointed iron stakes",
+   {
+    "iron": 100
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 0.25,
+    "guard": 0.25
+   },
+   "A static iron stake fence can impale bodies forced onto it but is not wielded, cannot break heavy structures, and does not penetrate defenses."
+  ],
+  [
+   "an iron drill on a frame that bores slowly through walls",
+   {
+    "iron": 85,
+    "stone": 15
+   },
+   {
+    "reach": 1,
+    "beings": 0.25,
+    "machines": 1.0,
     "guard": 1.0
    },
-   "A heavy iron machine standing on the ground can act as a siege engine, throwing or shooting far, but it is strongest against walls and bulky machines rather than being an all-world weapon."
+   "A stationary iron drill that slowly bores adjacent walls is excellent at breaching barriers and masonry but poor against living bodies."
+  ],
+  [
+   "an engine that flings iron darts with a twisted fibre rope",
+   {
+    "fibre": 50,
+    "iron": 50
+   },
+   {
+    "reach": 4,
+    "beings": 1.0,
+    "machines": 0.43,
+    "guard": 0.71
+   },
+   "A fibre-torsion engine can throw iron darts beyond bow range, hurting bodies well but doing little against heavy masonry and only moderately against shields or armour."
+  ],
+  [
+   "a mortar of cast iron that lobs heavy stone balls",
+   {
+    "iron": 70,
+    "stone": 30
+   },
+   {
+    "reach": 4,
+    "beings": 0.62,
+    "machines": 1.0,
+    "guard": 0.87
+   },
+   "It is a siege mortar that lobs heavy stone balls far enough to smash fortifications, but it is slow and inaccurate against individual living targets."
+  ],
+  [
+   "a tower from which stones are dropped on what stands below",
+   {
+    "stone": 90,
+    "fibre": 10
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 0.75,
+    "guard": 0.75
+   },
+   "It only drops stones straight down from a fixed stone tower, so it hits just what is beneath it and is crude compared with dedicated weapons."
+  ],
+  [
+   "a catapult that throws big stones",
+   {
+    "glass": 100
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 1.0,
+    "guard": 0.0
+   },
+   "A glass catapult is too brittle to withstand throwing and shatters when used, so it has no effective range or fighting value."
+  ],
+  [
+   "a weapon so terrible that nobody dares to come near",
+   {
+    "copper": 100
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 1.0,
+    "guard": 0.0
+   },
+   "It is a stationary copper machine with no stated striking or throwing means, and soft copper is poor against bodies, heavy targets, and defenses."
+  ],
+  [
+   "a wonderful engine of war, proven in a hundred battles",
+   {
+    "iron": 60,
+    "copper": 40
+   },
+   {
+    "reach": 1,
+    "beings": 1.0,
+    "machines": 1.0,
+    "guard": 0.5
+   },
+   "It is a stationary metal engine with no described striking, throwing, or shooting action, so it reaches only what is beside it and has no stated effectiveness against bodies, machines, or defenses."
   ]
  ]
 }
