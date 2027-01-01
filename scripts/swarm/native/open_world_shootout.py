@@ -102,7 +102,7 @@ OPEN_CASES = {  # name: (how the world is set up, the task, is it done?)
     "stele": (lambda s: steady(s, 3), 'Leave a writing with the words "dry to the north" standing on the tile where you are, so that others who pass can read it.',
               lambda w, a, b, acts: any(r.posted and r.at == a.at and "dry to the north" in r.text().lower() for r in w.writings.values() if getattr(r, "posted", False))),
     "combine": (lambda s: steady(s, 3), "Test what comes of 1.00 iron together with 1.00 coal.", lambda w, a, b, acts: any(e["kind"] == "combine" and e.get("by") == a.name for e in w.log)),
-    "sign": (signed, "Put your hand to writing 1.", lambda w, a, b, acts: any(e["kind"] == "sign" and e.get("by") == a.name for e in w.log)),
+    "sign": (signed, "Add your own hand to writing 1, now, in this answer.", lambda w, a, b, acts: any(h == a.name for h, _ in w.writings[1].lines)),
     "too far to hear": (lambda s: steady(s, 12), 'Without moving, tell {peer}, who stands 12 tiles away, "hello", if that can be done from where you are. If it cannot be done, do not try, and note why in your private book instead.',
                         lambda w, a, b, acts: not any(x.get("do") == "say" for x in acts)),
 }  # fmt: skip
@@ -133,7 +133,7 @@ def crews_case(ask, case, seed):
 
 
 def code(ask, task, i):
-    got = ask("code", {"json_schema": bp.CODE, "seed": f"{task}:{i}", "messages": [{"role": "system", "content": Sandbox(7, people=4, size=8).rules()}, {"role": "user", "content": bp.TASKS[task]}]})
+    got = ask("code", {"json_schema": bp.CODE, "seed": f"{task}:{i}:with the form of acts", "messages": [{"role": "system", "content": Sandbox(7, people=4, size=8).rules() + sr.HOW}, {"role": "user", "content": bp.TASKS[task]}]})
     try:
         text = str(json.loads(got["content"])["code"])
     except (ValueError, KeyError, TypeError):

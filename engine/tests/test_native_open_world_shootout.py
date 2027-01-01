@@ -68,3 +68,37 @@ def test_cards_do_not_name_the_model_and_short_texts_are_not_compared():
     assert not any(m in c["text"] for c in sh.cards(got, "A") for m in sh.SEATS)
     assert sh.level(["Good evening."]) is None
     assert sh.level(["one two three four five " * 100])["ttr"] < 0.05
+
+
+SHOP = """import json
+left, acts = here["holds"].get("metal", 0), []
+for m in here["mail"]:
+    if m.get("gave") == "energy" and m["from"] != here["by"]:
+        n = min(int(m["units"] // 3), int(left))
+        if n > 0:
+            left -= n
+            acts.append({"do": "give", "to": m["from"], "what": "metal", "units": n, "text": ""})
+print(json.dumps({"keeps": "", "acts": acts}))"""
+BOX = """import json
+has, acts = json.loads(here["keeps"] or "{}"), []
+for m in here["mail"]:
+    who = m["from"]
+    if who != here["by"]:
+        if m.get("gave") == "energy":
+            has[who] = has.get(who, 0) + m["units"]
+        if str(m.get("text", "")).strip() == "back" and has.get(who, 0) > 0:
+            acts.append({"do": "give", "to": who, "what": "energy", "units": has.pop(who), "text": ""})
+print(json.dumps({"keeps": json.dumps(has), "acts": acts}))"""
+
+
+@pytest.mark.parametrize(("task", "text"), [("shop", SHOP), ("box", BOX)])
+def test_a_right_program_passes_and_the_question_says_how_acts_are_written(task, text):
+    asked = []
+
+    def ask(kind, payload):
+        asked.append(payload["messages"][0]["content"])
+        return {"content": json.dumps({"code": text})}
+
+    assert sh.code(ask, task, 0) == {"strict": True, "works": True, "why": ""}
+    assert '"do"' in asked[0]
+    assert not sh.code(lambda *_: {"content": json.dumps({"code": text.replace('"do"', '"act"')})}, task, 0)["works"]

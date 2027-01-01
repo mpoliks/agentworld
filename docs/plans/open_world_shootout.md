@@ -37,6 +37,13 @@ Three scenes of one day on the real engine, each in the same six worlds for ever
 
 **C and all other writing** is counted with `open_world_metrics.py`: share of entries without talk of logistics, variety of words, and entropy. The last two depend on how long a text is, so they are also given for samples of 400 words each. One or two short passages of each model are quoted word for word from its public words or its book, never from its thoughts.
 
+## Two questions put right, after the first answers
+
+- **Programs.** None of the 42 programs worked, the controls' neither. The question gave the rules of programs, which say that a program's acts have "the form of your own acts", but not that form. All wrote `"act"` or the like in place of `"do"`. A right program passes the same check, and the same program with `"act"` fails it. The question now ends with the form of acts, as the page of a full run does, and is asked anew of every model.
+- **Signing.** "Put your hand to writing 1" can be read as "take it up", and two models first read it, which makes sense when there are more answers to come. It now says "Add your own hand to writing 1, now, in this answer", and adding a line in one's own hand with `write` counts as well as `sign`. Asked anew of every model.
+
+Nothing else was changed, and the marks stay as they were.
+
 ## What is recommended
 
 Two or three of those that pass gate 1. Among them, first those whose labels in A and B differ most from what the two controls do, then those whose writing differs most, then those whose host keeps no data and answers fast. With six runs a scene only large differences show: one model at 6 of 6 and another at 1 of 6 is one, 4 against 2 is not.
