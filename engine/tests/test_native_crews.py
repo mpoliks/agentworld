@@ -398,3 +398,15 @@ def test_who_gives_matter_to_a_machine_is_told_that_it_lies_in_its_store():
     assert z.mass() == 800 and z.has["clay"] == 500
     assert w.act(a.name, act("give", oven.name, "coal", 5)) == f"You gave {oven.name} 5.00 coal."
     assert "does not make it bigger" in w.how(sandbox_run.HOW)
+
+
+def test_matter_written_where_the_name_belongs_does_not_rename_a_machine():
+    w, a, _ = world()
+    z = machine(w, a, "a machine to grow")
+    w.bring(a, "clay", 500)
+    w.act(a.name, act("build", z.name, text="1.39 clay"))
+    assert z.about == "a machine to grow" and z.does == {"grow": 0.5} and z.body["clay"] == 139
+    a.until = 0
+    w.act(a.name, act("build", z.name, "1 clay", text="4 clay and 2 iron"))
+    assert z.about == "a machine to grow" and z.body["clay"] == 239
+    assert "say in" in w.act(a.name, act("build", "new", "2 clay", text="2 clay"))

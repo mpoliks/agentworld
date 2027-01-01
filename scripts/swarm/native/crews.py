@@ -766,6 +766,12 @@ class Crew:
         before = self.part.pop((p.name, "building hours"), 0)
         habit = Counter(getattr(p, "habit", None) or {})
         works = p.works
+        text = str(x.get("text") or "").strip().lower()
+        amount = rf"\d+(?:\.\d+)?\s*(?:units?\s+)?(?:of\s+)?(?:{'|'.join(map(re.escape, self.matter))})"
+        if re.fullmatch(rf"{amount}(?:\s*(?:,|;|\+|and)\s*{amount})*\.?", text):  # matter, written where it is said what the machine is
+            if new:
+                raise No('say in "text" what it is that you build, and in "what" the matter for it')
+            x = {**x, "what": x.get("what") or text.rstrip("."), "text": ""}
         try:
             said = super().do_build(p, x)
         except No as e:

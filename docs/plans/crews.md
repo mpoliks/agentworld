@@ -145,3 +145,5 @@ It is still one map, on which the answers of the world changed after day 3. It c
 5. **Does anybody work for somebody else?** Beings that were paid more than once by the same one for matter or for work, whose machines bring energy to whom, and how much of all matter in machines the five largest owners have. Counted with the scorecard as it stands (revision 2), and read in the history.
 
 Nothing is added to the list afterwards without saying so.
+
+**Found on the way, on day 6.** On day 4 a being added clay to the common machine and wrote "1.39 clay" into the field that says what the machine *is*. The engineer then judged a thing called "1.39 clay", and it was good for nothing. The beings took the fibre that had gone in some hours before for the cause, warned each other of it, and began a second machine of pure clay. The same slip spoiled another machine on day 7. This run goes on as it is, so that it stays one world. For worlds after it, an amount of matter in that field is read as what it is.
