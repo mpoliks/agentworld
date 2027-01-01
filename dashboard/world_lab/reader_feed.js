@@ -5,6 +5,7 @@ import { clock, esc, modelColor, actFamily, actWords, groupActs, shorten } from 
 
 const ROWS = 420; // as many lines as the page holds at once; earlier ones come back on a click
 const NIGHT = 24;
+const BUSY = 1500; // from so many lines a day on, digging and walking would drown the rest
 
 export const FAMILIES = [['all', 'All'], ['words', 'Words'], ['gifts', 'Gifts'], ['books', 'Books'], ['news', 'News'], ['work', 'Work']];
 
@@ -48,6 +49,7 @@ export class Feed {
   /** groups: what timeActs gave. timed: false when the day has no hours and is shown at once. */
   setDay(groups, timed = true) {
     this.groups = groups;
+    this.busy = groups.length > BUSY;
     this.timed = timed;
     this.stick = true;
     this.el.parentElement.classList.remove('held');
@@ -60,7 +62,7 @@ export class Feed {
   }
 
   _filter() {
-    this.rows = this.family === 'all' ? this.groups : this.groups.filter((g) => g.family === this.family);
+    this.rows = this.family === 'all' ? (this.busy ? this.groups.filter((g) => g.family !== 'work') : this.groups) : this.groups.filter((g) => g.family === this.family);
     this.lo = 0;
     this.hi = 0;
     this.el.innerHTML = '';

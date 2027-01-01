@@ -170,6 +170,7 @@ class WorldLabApp {
       layers: this.planet.layers,
       sfxOn: sfx.enabled,
       actsSoFar: this.feed.count(s.hour),
+      feedBusy: this.feed.busy,
       actsTotal: this._loading ? null : this.feed.total,
       lastAct: (name) => this._lastAct(name),
       beingHtml: (name) => this.being.html(name),

@@ -255,6 +255,9 @@ export class WorldLabHUD {
       if (k !== 'spin' && !(k in layers)) btn.hidden = true;
       btn.classList.toggle('active', k === 'spin' ? Boolean(state.autoSpin) : Boolean(layers[k]));
     }
+    const allChip = document.querySelector('[data-family="all"]');
+    const allName = state.feedBusy ? 'All but work' : 'All';
+    if (allChip.textContent !== allName) allChip.textContent = allName;
     const incs = state.currentFrame?.incidents || [];
     const tab = document.querySelector('[data-rail="notable"]');
     const all = Math.max(incs.length, state.currentFrame?.incidents_total || 0);
