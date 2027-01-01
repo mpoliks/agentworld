@@ -753,6 +753,8 @@ class ConsoleEngine:
             "designs": {},
             "log": list(w.log),
             "interventions": list(self.interventions),
+            "demo": True,
+            "start": self.start,
         }
 
     def subscribe(self) -> queue.Queue[str]:
@@ -799,6 +801,7 @@ class ConsoleEngine:
             w.engineer = _offline_engineer
             self.world = w
             self.map_size = w.size
+            self.start = {p.name: list(p.at) for p in w.people.values()}  # where the first day begins, which the log does not say
             deal = handover.seats(self.seed, False, people)
             self.minds = {name: deal[i % len(deal)] for i, name in enumerate(w.people)}
             self.possessed = set()

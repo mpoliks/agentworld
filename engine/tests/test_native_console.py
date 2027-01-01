@@ -57,6 +57,13 @@ def test_live_console_step_possess_and_interventions():
         assert snap["metrics"]["living"] > 0
         assert isinstance(snap["incidents"], list)
 
+        # A played day can be asked for hour by hour, also the one that has just begun
+        for day in (1, 3, 4):
+            played = eng.archive().day(day)
+            assert played["hours"] == "guessed" and len(played["start"]) >= 49 and bool(played["acts"]) == (day < 4)
+        at = {p["name"]: [p["x"], p["y"]] for p in snap["people"]}
+        assert all(at[who] == place for who, place in eng.archive().day(4)["start"].items())
+
         # Possess an awake agent and run real engine actions
         target = next(p["name"] for p in snap["people"] if p["awake"])
         pos_res = eng.possess(target, True)
