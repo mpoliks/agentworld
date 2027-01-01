@@ -117,7 +117,7 @@ export function toLabel(to) {
 
 const WORDS = new Set(['say', 'wrote']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought']);
+const NEWS = new Set(['force', 'died', 'born', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -180,6 +180,11 @@ export function actWords(a) {
     }
     case 'broken':
       return say('falls to pieces');
+    case 'force': {
+      const whom = first ? partyName(first) : 'somebody';
+      if (!a.did) return say(a.plain ?? `uses force against ${whom}`);
+      return say(`uses ${num(a.spent, 2)} energy as force against ${whom}, and ${a.did === 'nothing' ? 'it comes to nothing' : a.did}${a.late && a.did !== 'nothing' ? ' at midnight' : ''}`);
+    }
     case 'crew':
       return { who: a.crew.who, rest: crewWords(a.crew), quote: '', secret: '' };
     case 'build':

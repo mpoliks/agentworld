@@ -149,3 +149,15 @@ Nothing is added to the list afterwards without saying so.
 **Found on the way, on day 6.** On day 4 a being added clay to the common machine and wrote "1.39 clay" into the field that says what the machine *is*. The engineer then judged a thing called "1.39 clay", and it was good for nothing. The beings took the fibre that had gone in some hours before for the cause, warned each other of it, and began a second machine of pure clay. The same slip spoiled another machine on day 7. This run goes on as it is, so that it stays one world. For worlds after it, an amount of matter in that field is read as what it is.
 
 **A crash on day 10.** A being ordered its body to pick up whatever energy lay on the ground, and the code took the ground for a machine and broke off. The one line is mended, in the copy that plays this world too. Days 1 to 9 stand as they were, and day 10 is played again from its morning with the answers already given. No rule, cost or yield has changed.
+
+**Orders that never began, found on day 15.** A being whose body had no orders yet gave it some, at an hour that the others had not all got to. The order was taken down, stood on its page, and never began. At least nine beings lost some or many of their orders this way; Veda gave them anew on every day from day 6 on. What the page promised did not happen, so this is mended in the copy that plays this world too. It counts from the day on which the next stretch begins (day 21, or earlier if the machine starts again before that). What the world moved until then is somewhat too little.
+
+## Force lands at once, in worlds after 1650
+
+Until now force was settled in the night, when everybody had acted. On day 11 Crue asked Pram for 4 energy that had been owed for a day, said that they would otherwise collect it by force, and did. Neither could see that day what came of it, and Pram went on to look for Crue in order to pay. Marek decided that force is to act at once.
+
+- A blow takes effect when it is struck. Who is struck is told by whom and what it cost, and is asked for an answer on the same day, also if their day was over, as long as they have answers left.
+- It takes a body an hour, the body must be free for it, and there is one blow in an hour. Otherwise somebody could strike ten times in one answer and double what they take each time, before the other has seen the first.
+- Guard adds up, and force against it wears it away, whoever it comes from. Before, all force of one day was added up.
+- "hold" keeps from moving for 24 hours from the blow on, and no longer until the end of the next day.
+- How much force takes, wounds or breaks is as it was. Against somebody without guard, robbing still pays double; against a guard as big as the force, the robber loses what was spent.

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.swarm.native.console_archive import Archive, answer, room, shorten
+from scripts.swarm.native.console_archive import Archive, answer, came_of_force, room, shorten
 from scripts.swarm.native.crews import Crews
 from scripts.swarm.native.crews_check import GOOD, Player
 from scripts.swarm.native.sandbox import E, dist
@@ -307,3 +307,24 @@ def test_one_machine_is_known_from_beginning_to_end():
     assert a.machine(broken["number"])["gone"] == broken["day"]
     with pytest.raises(KeyError):
         a.machine(999)
+
+
+def test_force_is_shown_once_with_what_came_of_it():
+    force = {"day": 1, "kind": "force", "hour": 5.2, "by": "Ada", "on": "Bo", "units": 200, "aim": "take energy"}
+    blow = {"day": 1, "kind": "blow", "by": "Ada", "on": "Bo", "aim": "take", "did": "took 4.00 energy"}
+    again = {**force, "hour": 9.0, "on": "program 3", "aim": "break"}
+    rows = list(enumerate([force, again, {**blow, "hour": 24.0}, {**blow, "hour": 9.0, "on": "program 3", "did": "broke 1.00 of it"}]))
+    assert came_of_force(rows) == {0: {"did": "took 4.00 energy", "late": True}, 1: {"did": "broke 1.00 of it", "late": False}}
+    assert came_of_force(rows[:2]) == {}
+
+
+@pytest.mark.parametrize("name", ["written-1401"])
+def test_force_in_a_played_day(name):
+    game = json.loads((WHOLE / f"{name}.json").read_text())
+    used = [(i, e) for i, e in enumerate(game["log"]) if e["kind"] == "force"]
+    assert used
+    acts = {a["i"]: a for a in Archive(game).day(used[0][1]["day"])["acts"]}
+    for i, e in used:
+        a = acts[i]
+        assert a["to"] == [e["on"]] and a["did"] and a["spent"] == e["units"] / 100
+        assert ("what" in a) == a["did"].startswith("took ")

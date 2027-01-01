@@ -24,6 +24,7 @@ const FLAME = new THREE.Color(0xff8a3c);
 const WHITE = new THREE.Color(0xffffff);
 const BLACK = new THREE.Color(0x05060a);
 const AMBER = new THREE.Color(0xffa63a);
+const FORCE = new THREE.Color(0xff3324);
 const PICKED = new THREE.Color(0x6eff9a);
 const KINDS = ['deep', 'fire', 'mind', 'wind', 'sun', 'dig'];
 const HEARD = 5; // tiles within which a word to all near is heard
@@ -376,6 +377,12 @@ export function planDay(snapshot, day, before = null) {
         const e = { sort: 'give', t0: t, t1: t + 3.0, who: kind === 'give' ? a.by : other, to: kind === 'give' ? other : a.by, what: a.what, units: a.units || 0, color: materialColor(a.what) };
         if (night) e.t1 = Math.min(24, e.t1);
         fx.push(e);
+      }
+    } else if (kind === 'force') {
+      const other = a.to?.[0];
+      if (other) {
+        fx.push({ sort: 'force', t0: t, t1: Math.min(24, t + 2.4), who: a.by, to: other });
+        if (a.units > 0) fx.push({ sort: 'give', t0: Math.min(23.2, t + 0.7), t1: Math.min(24, t + 3.4), who: other, to: a.by, what: a.what, units: a.units, color: materialColor(a.what) });
       }
     } else if (kind === 'program') {
       const m = machine(number);
@@ -1179,6 +1186,8 @@ export class UnifiedPlanetEngine {
         if (this.layers.arcs) this._say(m, e, h - e.t0);
       } else if (e.sort === 'give') {
         if (this.layers.arcs) this._give(m, e, h);
+      } else if (e.sort === 'force') {
+        this._force(m, e, h - e.t0);
       } else if (e.sort === 'build') {
         this._build(m, e, h);
       } else if (e.sort === 'begun') {
@@ -1279,6 +1288,21 @@ export class UnifiedPlanetEngine {
       const got = (age - 0.85) / 0.6;
       if (got > 0 && got < 1) this.onGround.add(q.pos, q.nrm, q.size * (0.4 + 0.45 * got), color, 0.65 * k * (1 - got), 0, 1, 0.9, 0.06);
     }
+  }
+
+  // A blow: a red bolt, and rings that burst where it lands. Seen also when the lines are hidden.
+  _force(m, e, age) {
+    const q = this.plan.find(e.to);
+    if (!q || !q.seen || !m.seen || q === m) return;
+    const way = this._between(m, q, 0.5); const unit = this._unit;
+    const head = age / 0.35;
+    this._trail(way, 0, clamp(head, 0, 1), FORCE, 0.5 * (1 - clamp(age / 1.6, 0, 1)), 1 - clamp(age / 1.2, 0, 1), 4.5);
+    for (const k of [0, 1, 2]) {
+      const f = (age - 0.3 - 0.25 * k) / 0.9;
+      if (f > 0 && f < 1) this.onGround.add(q.pos, q.nrm, unit * (0.25 + 0.95 * ease(f)), FORCE, 0.95 * (1 - f), 0, 1, 0.84, 0.05);
+    }
+    const flash = (age - 0.3) / 0.5;
+    if (flash > 0 && flash < 1) this.inAir.add(this._tmp[3].copy(q.pos).addScaledVector(q.nrm, unit * 0.25), null, unit * 0.9 * (1 - 0.4 * flash), FORCE, 0.9 * (1 - flash), 0);
   }
 
   // What is handed over: energy is a spark, matter a small crystal; the more, the bigger.

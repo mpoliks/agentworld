@@ -424,3 +424,143 @@ def test_a_body_can_be_ordered_to_pick_up_all_energy_that_lies_on_the_ground():
     w.hand(a, 400, E, "ground")
     w.fetch(a, None, None, "ground")
     assert (a.has[E], a.has["clay"]) == had
+
+
+def robbers():
+    w, a, b = world()
+    b.at = (3, 2)
+    w.hour = 9.0
+    for p in (a, b):
+        w.used[E] += p.has.pop(E, 0)
+        w.bring(p, E, 1000)
+    return w, a, b
+
+
+def test_force_lands_at_once_and_the_one_who_is_struck_is_told():
+    w, a, b = robbers()
+    said = w.act(a.name, act("force", b.name, "take energy", 2))
+    assert said == f"Your force against {b.name}: took 4.00 energy."
+    assert a.has[E] == 1200 and b.has[E] == 600
+    assert b.news[-1] == f"{a.name} used force against you: took 4.00 energy." and not any("force" in t for t in a.news)
+    assert [(e["hour"], e["did"]) for e in w.log if e["kind"] == "blow"] == [(9.0, "took 4.00 energy")]
+    w.audit()
+    had = a.has[E], b.has[E]
+    w.end_day()
+    assert sum(e["kind"] == "blow" for e in w.log) == 1 and b.has[E] <= had[1]
+
+
+def test_a_blow_takes_the_body_an_hour_and_there_is_one_in_an_hour():
+    w, a, b = robbers()
+    w.act(a.name, act("force", b.name, "take energy", 1))
+    assert a.until == 10.0
+    assert "once an hour" in w.act(a.name, act("force", b.name, "take energy", 1)) and b.has[E] == 800
+    w.hour = 10.0
+    assert "took 2.00" in w.act(a.name, act("force", b.name, "take energy", 1))
+    a.until = 15.0
+    w.hour = 11.0
+    assert "busy until hour 15" in w.act(a.name, act("force", b.name, "take energy", 1))
+    w.hour, a.until = 23.5, 0.0
+    assert "too short" in w.act(a.name, act("force", b.name, "take energy", 1))
+
+
+def test_guard_is_worn_away_by_force_and_what_goes_beyond_it_lands():
+    w, a, b = robbers()
+    w.act(b.name, act("guard", "self", units=3))
+    assert w.act(a.name, act("force", b.name, "take energy", 2)).endswith(": nothing.") and b.guard == 100
+    w.hour = 10.0
+    assert "took 2.00 energy" in w.act(a.name, act("force", b.name, "take energy", 2)) and b.guard == 0
+
+
+def test_who_is_held_cannot_walk_for_a_day_and_then_can():
+    w, a, b = robbers()
+    assert "holds it for a day" in w.act(a.name, act("force", b.name, "hold", 1))
+    assert "held until hour 9 of day 2" in w.act(b.name, act("move", "4 2"))
+    w.act(b.name, act("orders", "self", text="go to 6 2"))
+    w.end_day()
+    assert b.at == (3, 2)
+    w.pass_time(8.0)
+    assert b.at == (3, 2)
+    w.pass_time(12.0)
+    assert b.at != (3, 2)
+
+
+@pytest.mark.parametrize("had", [False, True])
+def test_orders_for_a_body_begin_also_when_the_others_are_behind(had):
+    """On map 1650 a first order that came before everybody had got to that hour was taken down and never begun."""
+    w, a, _ = world()
+    w.bring(a, E, 2000)
+    if had:
+        w.act(a.name, act("orders", "self", text="wait 1 hour"))
+    w.pass_time(5.0)
+    w.hour = 8.5
+    w.act(a.name, act("orders", "self", text="go to 2 6; stop"))
+    w.pass_time(6.0)
+    assert a.at == (2, 2)
+    w.pass_time(13.0)
+    assert a.at == (2, 6) and not a.later
+
+
+def test_orders_that_came_too_late_for_a_day_begin_in_the_next_morning():
+    w, a, _ = world()
+    w.bring(a, E, 2000)
+    w.hour = 20.0
+    w.act(a.name, act("orders", "self", text="go to 2 6; stop"))
+    a.until = 24.0
+    w.end_day()
+    assert a.at == (2, 2) and a.later
+    w.pass_time(4.0)
+    assert a.at == (2, 6)
+
+
+def test_a_machine_breaks_at_once_and_leaves_its_matter():
+    w, a, b = robbers()
+    z = machine(w, b, "a machine to grow", matter=800, energy=0)
+    w.bring(a, E, 2000)
+    w.hour, a.until, z.guard = 12.0, 0.0, 0
+    assert "broke 5.00" in w.act(a.name, act("force", z.name, "break", 5))
+    assert z.gone and w.ground[z.at].has["iron"] >= 700
+    assert next(e for e in w.log if e["kind"] == "broken")["hour"] == 12.0
+
+
+class Answers:
+    """Answers made up by a function of who is asked and how often it was asked before."""
+
+    def __init__(self, answer):
+        self.answer, self.usual, self.ask, self.asked = answer, {"m": 1000}, {"m": self.reply}, []
+
+    def of(self, w, n):
+        return "m"
+
+    def reply(self, x):
+        n = x["seed"].split(":")[3]
+        acts, then = self.answer(n, sum(m == n for m, _ in self.asked))
+        self.asked.append((n, x["messages"][-1]["content"]))
+        return {"content": json.dumps({"think": "", "private": "", "public": "", "acts": acts, "then": then}), "tokens": 100, "cost": 0}
+
+
+@pytest.mark.parametrize("how", ["done", "wait"])
+def test_who_is_struck_answers_on_the_same_day_even_if_its_day_was_over(how):
+    w, a, b = world(Crews)
+    b.at = (3, 2)
+    for p in (a, b):
+        w.bring(p, E, 2000)
+
+    def answer(n, k):
+        if n == a.name:  # by the time it is back, the other has long been asked
+            return ([act("move", ("2 8", "2 2")[k])], "go on") if k < 2 else ([act("force", b.name, "take energy", 2)], "done") if k == 2 else ([], "done")
+        return ([act("force", a.name, "take energy", 2)], "done") if n == b.name and k else ([], how)
+
+    minds = Answers(answer)
+    with ThreadPoolExecutor(4) as pool:
+        w.one_day(w, minds, pool)
+    blows = [(e["by"], e["on"], e["hour"]) for e in w.log if e["kind"] == "blow"]
+    assert [(x, y) for x, y, _ in blows] == [(a.name, b.name), (b.name, a.name)], blows
+    assert blows[0][2] < blows[1][2] < blows[0][2] + 1
+    page = [t for n, t in minds.asked if n == b.name][1]
+    assert f"{a.name} used force against you: took 4.00 energy." in page
+
+
+def test_the_page_says_how_force_works():
+    w = Crews(5)
+    assert "It takes effect at once" in w.rules() and "on the same day adds up" not in w.rules()
+    assert "or somebody uses force against you" in w.how(sandbox_run.HOW)

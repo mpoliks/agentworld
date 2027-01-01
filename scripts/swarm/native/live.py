@@ -101,7 +101,7 @@ def contacts(w, notes):
     """The pairs of beings of whom one has said something to the other by name, or handed it something."""
     out = set()
     for e in notes:
-        to = e.get("to") if e["kind"] in ("say", "give") else None
+        to = e.get("to") if e["kind"] in ("say", "give") else e.get("on") if e["kind"] == "blow" and getattr(w, "blows_land", False) else None
         to = to[0] if isinstance(to, list) and len(to) == 1 else to
         if isinstance(to, str) and to in w.people and e.get("by") in w.people:
             out.add(frozenset((to, e["by"])))
@@ -188,6 +188,7 @@ def one_day(w, minds, pool, whole=False):
         wrote = w.write_down(p, x) if w.writes and x else []  # before the acts, as it is about what is over
         came_of[n] = [f"{i}. {a.get('do')}: {w.act(n, a)}" for i, a in enumerate(acts, 1)] + wrote + ([f"Thinking this answer over took {coin(took)} energy."] if w.tells_thought else [])
         pairs.update(contacts(w, w.log[read:]))
+        struck = {e["on"] for e in w.log[read:] if e["kind"] == "blow"} if getattr(w, "blows_land", False) else ()
         read = len(w.log)
         for q, k in had.items():  # nobody goes on at an hour before that of the last words or things that reached it, also if it was thinking then
             if len(w.people[q].news) + len(w.people[q].mail) > k:
@@ -215,6 +216,11 @@ def one_day(w, minds, pool, whole=False):
         if then not in THEN[1:3] and n in waits:
             waits.pop(n)
             close(n)
+        for q in struck:  # force also reaches one whose day was over
+            z = w.people.get(q)
+            if z and z.awake and not z.gone and q != n and q not in due and q not in busy and turn[q] < w.looks(z) and w.hour + MOMENT < DAY:
+                z.news[:] = [t for t in z.news if not t.startswith("What came of your last acts: ")]  # it is on the page anyway
+                due[q] = w.hour + MOMENT
 
     while due or flying:
         w.pass_time(min([*due.values(), *busy.values()]))

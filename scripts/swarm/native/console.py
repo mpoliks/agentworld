@@ -299,6 +299,7 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
             (x1, y1), (x2, y2) = where[a], where[z]
             arcs.append({"i": i, "kind": kind, "day": day, "from": a, "to": z, "x1": x1, "y1": y1, "x2": x2, "y2": y2, **more})
 
+    came = console_archive.came_of_force(rows)
     for i, e in rows:
         k, by = e["kind"], e.get("by") or e.get("name") or ""
         if k in FELL:
@@ -330,6 +331,9 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
         elif k == "orders":
             said = words(e)
             comms.append({**piece, "to": _machines(e["to"]), **said, "text": said["text"] or "no orders any more"})
+        elif k == "force":
+            whom = f"machine {machine(e['on'])}" if machine(e["on"]) is not None else e["on"]
+            comms.append({**piece, "to": whom, "text": f"used force against {whom}" + (f": {came[i]['did']}" if i in came else "")})
         elif k == "broken":
             comms.append({**piece, "to": "", "night": True, "number": e["number"], "text": f"machine {e['number']} fell to pieces"})
         elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day

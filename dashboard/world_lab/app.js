@@ -566,7 +566,7 @@ class WorldLabApp {
       const a = { i: c.i ?? -1, hour: 0, kind: c.kind, by: c.by, at: at.get(c.by), to: [], label: c.to, text: c.text, cut: c.cut };
       if (c.kind === 'say') a.to = String(c.to ?? '').split(', ').filter((n) => at.has(n));
       else if (c.kind === 'wrote') a.number = c.number;
-      else if (c.kind === 'build' || c.kind === 'put down') a.plain = c.text;
+      else if (c.kind === 'build' || c.kind === 'put down' || c.kind === 'force') a.plain = c.text;
       acts.push(a);
     }
     for (const r of f.arcs || []) {
@@ -594,7 +594,7 @@ class WorldLabApp {
       const events = acts?.acts.length ? acts.acts.map((a) => ({ ...a, day, model: model(a.by) })) : early;
       const items = [
         ...talk.map((t) => ({ ...t, hour: hours.get(t.i) })),
-        ...events.filter((a) => ['program', 'removed', 'put down', 'asleep', 'woke', 'died', 'born', 'orders', 'broken'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')),
+        ...events.filter((a) => ['program', 'removed', 'put down', 'asleep', 'woke', 'died', 'born', 'orders', 'force', 'broken'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')),
       ].sort((a, b) => (a.hour ?? 0) - (b.hour ?? 0) || a.i - b.i);
       s.dayWords = { label: day, items, total: items.length, whole: true };
     } catch (err) {
@@ -669,7 +669,7 @@ class WorldLabApp {
   // --- the camera ----------------------------------------------------------------------------------
 
   _worth(a) {
-    const base = { died: 100, born: 90, program: 62, removed: 45, asleep: 44, broken: 42, woke: 34, orders: 12, rewrite: 30, build: 30, give: 30, open: 18, wrote: 20, say: 16, take: 14, lock: 14, smelt: 12, burn: 12, book: 8 }[a.kind] ?? 2;
+    const base = { died: 100, force: 96, born: 90, program: 62, removed: 45, asleep: 44, broken: 42, woke: 34, orders: 12, rewrite: 30, build: 30, give: 30, open: 18, wrote: 20, say: 16, take: 14, lock: 14, smelt: 12, burn: 12, book: 8 }[a.kind] ?? 2;
     const names = a.to || [];
     let v = base + Math.min(14, (a.text || '').length / 50);
     if (a.kind === 'give') v += names.some((n) => machineNumber(n) === null) ? Math.min(20, a.units || 0) : -14;

@@ -11,6 +11,7 @@ The shapes are described in ``dashboard/world_lab/README.md``.
 from __future__ import annotations
 
 import math
+import re
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from functools import cached_property
@@ -25,7 +26,7 @@ from scripts.swarm.native.shared import Apart, Shared
 
 BOOK = ("book", "added to book")
 TALK = ("say", "wrote", "give")
-SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "orders", "broken", "fell apart")  # the acts that a played day has
+SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "orders", "force", "broken", "fell apart")  # the acts that a played day has
 FELL = ("broken", "fell apart")  # two words for the same: so little matter is left that the machine is none any more
 NIGHT, PIECE = 24, 3  # the hour at which machines work and sleep begins; hours for a piece of work, as in live.py
 LIGHT = (6, 22)  # where no hour was recorded, the acts of a day are spread between these
@@ -113,6 +114,18 @@ def whereabouts(track: list[list] | None, hour: float) -> list[int] | None:
     if not track:
         return None
     return list(track[max(0, bisect_right(track, hour, key=lambda p: p[0]) - 1)][1:])
+
+
+def came_of_force(rows: list[tuple[int, dict]]) -> dict[int, dict]:
+    """What each use of force came to: of its index ``did`` and, in worlds where blows landed in the night after, ``late``."""
+    out, open_ = {}, defaultdict(list)
+    for i, e in rows:
+        if e["kind"] == "force":
+            open_[e["by"], e["on"]].append((i, e))
+        elif e["kind"] == "blow" and open_[e["by"], e["on"]]:
+            k, f = open_[e["by"], e["on"]].pop(0)
+            out[k] = {"did": e["did"], "late": f.get("hour", 0) < NIGHT <= e.get("hour", NIGHT)}
+    return out
 
 
 def words_of(e: dict) -> dict[str, str]:
@@ -340,7 +353,8 @@ class Archive:
             ways = tracks(rows, {f"program {n}": v[4] for n, v in (before.get("programs") or {}).items() if v[4:] and v[4]})
         start = {k: list(v[0]) for k, v in before["people"].items()} if before else self._first_morning([e for _, e in rows], people) | {k: v[0][1:] for k, v in ways.items() if k in self.minds}
         at = {**start, **{f"program {n}": list(v[0]) for n, v in (before.get("programs") or {}).items()}}
-        shown = [(i, e) for i, e in rows if e["kind"] in SHOWN]
+        came = came_of_force(rows)
+        shown = [(i, {**e, **came.get(i, {})}) for i, e in rows if e["kind"] in SHOWN]
         most = room([len(t) for _, e in shown for t in words_of(e).values()], ROOM)
         if self.by_the_hour:
             hours, places = self._clock(rows, at, ways)
@@ -444,6 +458,8 @@ class Archive:
             to, at[e["name"]] = [e["name"]], at.get(by)
         elif kind == "take":
             to = e.get("of")
+        elif kind == "force":
+            to = e["on"]
         elif kind == "wrote":
             label = f"page {number}"
         elif kind in ("program", "build", "open", "lock", "rewrite", "removed"):
@@ -469,6 +485,11 @@ class Archive:
             act["got"] = round(float(e["got"]) / 100, 2)
         if kind == "open":
             act["good"] = bool(e.get("good"))
+        if kind == "force":
+            act |= {"spent": round(float(e.get("units") or 0) / 100, 2), "did": e.get("did", "")} | ({"late": True} if e.get("late") else {})
+            took = re.fullmatch(r"took ([\d.]+) (.+)", act["did"])
+            if took and float(took[1]):
+                act |= {"what": took[2], "units": float(took[1])}
         if kind == "lock":
             act["on"] = bool(e.get("on"))
         for key, text in words_of(e).items():

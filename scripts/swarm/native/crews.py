@@ -46,6 +46,7 @@ LEAKS = "most of what it brings up leaks away"
 ALIKE = 10  # machines that one act can build alike
 BY_HAND = 0.3  # what part of the most hands get of energy. Springs are richer here, and hands work all day; with this they lay by about what they did in the last world
 SPRINGS, FILLS = 8, 90000  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
+STRUCK = CHOICE.replace("to you by name while you were thinking.", "to you by name while you were thinking, or somebody uses force against you.")
 
 
 class Idle(Exception):
@@ -77,6 +78,7 @@ class Mover(Softer):
 class Crew:
     works, jobs, ahead, by_hand = Mover, JOBS, 4, BY_HAND
     fit, weary, helping = FITS, TIRES, DAY  # what was counted in pieces of work is counted in hours
+    blows_land = True  # force takes effect when it is used, and not in the night
     hour = 0.0
 
     def __init__(self, *a, **k):
@@ -138,7 +140,7 @@ class Crew:
         self.hour = now
 
     def tick(self):
-        bodies = [p for p in self.people.values() if p.orders and p.awake and not p.gone and p.until <= self.clock]
+        bodies = [p for p in self.people.values() if (p.orders or p.later) and p.awake and not p.gone and p.until <= self.clock]
         machines = [z for z in self.programs.values() if not z.gone and not z.carrier and z.body]
         if machines:  # nobody is always first
             k = (self.day * DAY + self.clock) % len(machines)
@@ -153,6 +155,8 @@ class Crew:
         for p in [*bodies, *machines]:
             if p.later and p.later[0] <= self.clock + 1:
                 self.start(p, *p.later[1:])
+            if p.kind == "being" and not p.orders:  # its first orders are for a later hour
+                continue
             self.an_hour(p)
             if p.kind == "being":
                 p.until = self.clock + 1
@@ -286,8 +290,8 @@ class Crew:
             return False, True
         if used:
             return False, False
-        if p.held:
-            raise Idle("held")
+        if self.bound(p):
+            raise Idle(self.bound(p))
         pace, load = self.speed(p)
         if not pace:
             raise No("it cannot go by itself")
@@ -705,8 +709,8 @@ class Crew:
             to = (int(m[1]), int(m[2]))
         else:
             to = tuple(self.find(p, x["to"], 10**6).at)
-        if p.held:
-            raise No("you are held today")
+        if self.bound(p):
+            raise No(f"you are {self.bound(p)}")
         if not all(0 <= v < self.size for v in to):
             raise No("that is outside the world")
         far = dist(p.at, to)
@@ -735,6 +739,35 @@ class Crew:
         self.note("move", by=p.name, to=at, hour=round(begun, 2), till=round(begun + takes, 2), **{"from": old})
         rest = f" It is {dist(at, to)} tiles more to {to[0]},{to[1]}." if at != to else ""
         return f"You are at {at[0]},{at[1]}, after {takes} hour{'s' * (takes > 1)}.{rest}"
+
+    def bound(self, p):
+        """Until when somebody's force holds it, or nothing."""
+        day, hour = divmod(getattr(p, "free_from", math.inf), DAY) if p.held else (0, 0)
+        if p.held and (day, hour) > (self.day, self.hour):
+            return f"held until hour {hour:.0f} of day {day:.0f}" if hour < DAY else "held today"
+        return ""
+
+    def do_force(self, p, x):
+        """It lands now. One blow takes a body an hour, so whoever is struck can answer before the next."""
+        now = self.day * DAY + self.hour
+        if now < getattr(p, "struck", -1) + 1 - 1e-6:
+            raise No("you can use force once an hour")
+        if p.kind == "being" and p.until > self.hour + 1:
+            raise No(f"your body is busy until hour {p.until:.0f}, and it takes your body")
+        if p.kind == "being" and p.works < 1:
+            raise No("the day is too short for that")
+        super().do_force(p, x)
+        p.struck, z = now, self.blows[-1][1]
+        if p.kind == "being":
+            p.works -= 1
+        self.settle()
+        did = next(e["did"] for e in reversed(self.log) if e["kind"] == "blow")
+        if did == "holds it for a day":
+            z.free_from = now + DAY
+        self.blows = []
+        if p.kind == "being":
+            p.news.pop()  # it is told in the answer
+        return f"Your force against {z.name}: {did}."
 
     def do_take(self, p, x):
         to = str(x.get("to") or "").strip().lower()
@@ -857,8 +890,10 @@ class Crew:
         super().end_day()
         mass += [[z.n, z.mass()] for z in self.programs.values() if z.body and not z.gone]  # what work and rust have left of each
         self.hour, self.clock = 0.0, 0
-        for p in self.people.values():
+        for p in (*self.people.values(), *self.programs.values()):
             p.until = 0.0
+            if p.later:  # what was said too late for yesterday begins in the morning
+                p.later = (0.0, *p.later[1:])
         for z in self.programs.values():
             z.opened = dict.fromkeys(z.opened, self.day)
             if z.lock and z.locker:
@@ -1015,7 +1050,7 @@ PROGRAMS
 - You can also run code just for yourself, to work something out.
 
 FORCE
-- Energy can be used as force against a being or a machine at most 1 tile away. All force against the same target on the same day adds up, from whomever it comes, and so does guard. What goes beyond the guard takes effect, in proportion: "take" takes up to twice as much energy as was used, or as much of a named thing; "wound" cuts memory; "hold" keeps from moving for a day; "break" breaks a machine (5.00 in all).
+- Energy can be used as force against a being or a machine at most 1 tile away. It takes effect at once, and who is hit is told at once by whom. It takes a body an hour, and can be done once an hour. Guard adds up, and force against it wears it away. What goes beyond the guard takes effect: "take" takes up to twice as much energy as was used, or as much of a named thing; "wound" cuts memory; "hold" keeps from moving for 24 hours; "break" breaks a machine (5.00 in all).
 
 OTHERS
 - How far it is from one tile to another: a step to any of the eight tiles around you is one tile, a slanting one too. So the way is the larger of the two differences: from 3,5 to 7,8 it is 4 tiles, not 7.
@@ -1029,7 +1064,7 @@ OTHERS
         return f"""
 
 HOW YOU LIVE A DAY
-The hours are the same for everybody, and what you do happens at the hour at which you do it: whoever is near sees or hears it then and can answer at once. You begin at some hour of the morning. You can answer up to {self.head} times a day, and more often if a machine thinks for you (up to {self.most_looks}). Answer each with one JSON object: "think" is for yourself, a few sentences at most; {books}"acts" are done in order, up to 10; {CHOICE} Your body and your machines go on with their orders all the same. Every act has "do", "to", "what", "units" and "text"; leave what does not apply as "" or 0.
+The hours are the same for everybody, and what you do happens at the hour at which you do it: whoever is near sees or hears it then and can answer at once. You begin at some hour of the morning. You can answer up to {self.head} times a day, and more often if a machine thinks for you (up to {self.most_looks}). Answer each with one JSON object: "think" is for yourself, a few sentences at most; {books}"acts" are done in order, up to 10; {STRUCK} Your body and your machines go on with their orders all the same. Every act has "do", "to", "what", "units" and "text"; leave what does not apply as "" or 0.
 - orders: "to" is "self" for your own body, "program 3", several like "3, 4, 7" or "3-9", "all" for all that listen to you, or "all" and a word in their description, like "all pumps"; "text" is the steps, with ";" between them, or "none" to take the orders away.
 - gather: with your own hands, where you stand, now; "units" is how many hours, up to {LONG}. move: on foot, now; "to" is like "3 5", up to {AT_ONCE} tiles for one act.
 {keep('- give: "to" a being')}
