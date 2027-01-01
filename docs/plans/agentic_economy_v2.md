@@ -63,12 +63,26 @@ All three pillars preserve Agentworld's core constraint: **facts of the world on
     - Example Tier-2 intake (complex): `4 iron, 3 glass, 4 copper` → yields `48.00 energy`.
   - **Batch consumption:** Whenever the required mix is present in the Relay's store (whether delivered by one being, a walking hauling machine, or multiple beings pooling materials), the Relay immediately consumes one complete mix and places the yielded energy **into its store** (and logs a `relay` event naming the batch and recent depositors).
   - **Dynamic rotation:** Every `8–10` days (or after `N` completions), a Relay shifts to a new material mix from a deterministic seed schedule so supply chains must **adapt dynamically** rather than locking into one static script.
-  - **Custody & defense design choice (for Marek + Claude Code + Roberto to lock before coding):**
-    - **Option P3-Open (High-Stakes Custody):** Yielded energy appears in the Relay's unlocked intake store (anyone within 2 tiles can `take` it — creating natural urgency for timely pickup, guards, escorts, or coordinated handoffs!).
-    - **Option P3-Direct (Attributed Payout):** Yielded energy goes directly to the being (or machine/boss) whose delivery completed the mix (cleanest attribution for supply-chain firms, zero sniping).
-    - *(Recommendation: **Option P3-Direct** for the primary Coasean firm study so supply-chain coordination isn't overwhelmed by sniping, with **Option P3-Open** available as a clean Phase 3 custody/enforcement contrast!)*
+  - **Custody & payout rule (LOCKED by Marek — Option P3-Direct):**
+    - Yielded energy is paid **directly to the delivering being** (or into the delivering machine's store when delivered by a machine under orders, attributing cleanly to that machine/boss). No open-sidewalk sniping — matching real contract/API settlement where payment clears to the fulfilling counterparty.
 - **Exact neutral wording for `rules()`:**
-  > *"At four places on the map stand old relays. Each names the mix of matter it takes in and the energy it gives back. Whenever that mix lies in a relay's store, it uses it up and yields the energy. From time to time, what a relay takes changes."*
+  > *"At four places on the map stand old relays. Each names the mix of matter it takes in and the energy it gives back. Whenever a delivery completes that mix in a relay's store, it uses the mix up and pays the energy straight to whoever completed it. From time to time, what a relay takes changes."*
+
+### Proposed Event & Snapshot Contract (for Parallel Claude Code + WORLD LAB Integration)
+So engine implementation (`crews.py`) and WORLD LAB 3D visualization / `coase_compare.py` integrate cleanly on the first merge:
+- **Snapshot (`day` event / `terrain.relays` or `snapshot.relays`):**
+  ```json
+  {"id": 1, "x": 14, "y": 8, "need": {"iron": 400, "salt": 400}, "store": {"iron": 200}, "reward": 2400, "rotates_day": 10}
+  ```
+  *(Units in hundredths in raw `game.json`, converted to float units in `console.py` snapshots just like `energy`/`matter`.)*
+- **Relay completion log event (`log`):**
+  ```json
+  {"kind": "relay", "day": 6, "hour": 14.5, "id": 1, "at": [14, 8], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400}
+  ```
+- **Nightly storage leak summary event (`log`):**
+  ```json
+  {"kind": "leak", "day": 6, "beings": 320, "machines": 1450}
+  ```
 
 ---
 
