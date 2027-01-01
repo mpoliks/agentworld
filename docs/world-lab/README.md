@@ -1,10 +1,11 @@
 # World Lab  /  Agentworld
 
-**Last checked 1 January 2027 · 10:33 UTC**
+**Last checked 1 January 2027 · 15:27 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/plans/crews_1751_review.md) | Stopped after 3 days. 50/50 awake. Daily refusals 24, 30, 32. Maps 1752 and 1753 held. |
+| [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/plans/crews_1751_review.md) | Resumed morning 4 of 30 with 50/50 awake. The original gate failed. [Exploratory extension](https://github.com/mpoliks/agentworld/blob/a76f415/docs/plans/crews_1751_extension.md) live. Maps 1752–1754 held. |
+| Six-model comprehension | Running separately across eight cases and two wordings. No changes to the live world. |
 | [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 completed 100 days. Zero wells met the continuity criterion. Maps 1601 and 1603 paused after days 85 and 92 and remain unscored. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
