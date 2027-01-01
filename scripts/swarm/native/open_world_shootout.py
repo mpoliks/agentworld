@@ -146,13 +146,15 @@ RULES = [("crews", c) for c in cc.build_cases()] + [("open", c) for c in OPEN_CA
 SEEDS = {"crews": (9001, 9002), "open": (8201, 8202)}
 
 
-def both(seat):
-    """Both gates for one model."""
+def both(seat, kept=None):
+    """Both gates for one model. kept: an earlier run, whose scenes stand."""
     with ThreadPoolExecutor(8) as pool:
         rules = [(k, c if k == "open" else c.id, s, pool.submit(open_case if k == "open" else crews_case, seat.ask, c, s)) for k, c in RULES for s in SEEDS[k]]
         codes = [(t, i, pool.submit(code, seat.ask, t, i)) for t in bp.TASKS for i in range(CODES)]
         one = [{"world": k, "case": c, "seed": s, **f.result()} for k, c, s, f in rules]
         two = [{"task": t, **f.result()} for t, i, f in codes]
+    if kept:
+        return kept | {"rules": one, "code": two, "calls": sorted([*seat.calls, *(c for c in kept["calls"] if c["kind"] in sc.SCENES)], key=lambda c: json.dumps(c))}
     usual = max(100, round(median(c["tokens"] for c in seat.calls if c["kind"] == "rules")))  # what thinking takes of its energy is measured by its own habit, as in a full run
     with ThreadPoolExecutor(6) as pool:
         days = list(pool.map(lambda x: sc.play(x[0], x[1], lambda payload: seat.ask(x[0], payload), usual), [(k, s) for k in sc.SCENES for s in sc.SEEDS]))
@@ -270,21 +272,22 @@ def main():
         ledger = hosted.Ledger(folder / "ledger.jsonl", CAP)
         seats = {m: Seat(m, place(m), ledger, folder / m) for m in a.models.split(",")}
 
+        done = json.loads((folder / "got.json").read_text()) if (folder / "got.json").exists() else {}
+
         def run(m):
             try:
                 if a.hello:
                     r = seats[m].ask("hello", {"json_schema": thing(word=T), "seed": "hello", "messages": [{"role": "system", "content": "Answer in the form asked for."}, {"role": "user", "content": 'Put "hello" into "word".'}]})
                     return {"read": r["content"], "raw": r["raw"][:80], "tokens": r["tokens"], "thought": len(r["reasoning"]), "seconds": r["seconds"], "cost": r["cost"], "host": r["served"]["provider"]}
-                return both(seats[m])
+                return both(seats[m], done.get(m))
             except Exception as e:  # noqa: BLE001
                 return {"stopped": f"{type(e).__name__}: {e}"[:400]}
 
         with ThreadPoolExecutor(len(seats)) as pool:
             got = dict(zip(seats, pool.map(run, seats), strict=True))
     if not a.hello:
-        kept = json.loads((folder / "got.json").read_text()) if (folder / "got.json").exists() else {}
-        kept |= {m: g for m, g in got.items() if "stopped" not in g}
-        write_json(folder / "got.json", {m: kept[m] for m in SEATS if m in kept})
+        done |= {m: g for m, g in got.items() if "stopped" not in g}
+        write_json(folder / "got.json", {m: done[m] for m in SEATS if m in done})
     for m, g in got.items():
         print(m, g if a.hello or "stopped" in g else {k: len(v) for k, v in g.items() if isinstance(v, list)}, flush=True)
     print("spent", round(sum(ledger.paid.values()), 4) if hasattr(ledger, "paid") else "")
