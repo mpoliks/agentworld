@@ -930,7 +930,7 @@ export class UnifiedPlanetEngine {
       this._sunMoves = hour !== null && this.sunDir.dot(goal) > 0.995;
     } else this.sunDir.copy(goal);
     const noon = hour === null ? 0.7 : 0.5 + 0.5 * Math.cos(((hour - 12) / 24) * TAU);
-    this.shared.uNight.value = 0.95 + 0.65 * noon;
+    this.shared.uNight.value = 1.25 + 0.35 * noon;
     this.shared.uDay.value = 0.14 + 0.86 * ease((noon - 0.06) / 0.36);
   }
 
@@ -998,6 +998,7 @@ export class UnifiedPlanetEngine {
       }
       const feet = hop ? t[4].copy(m.pos).addScaledVector(m.nrm, hop) : m.pos;
       const standing = 1 - ease(sleep / 0.55); const pod = ease((sleep - 0.45) / 0.55);
+      m.height = size * (0.92 - 0.30 * pod); // the name and the mouse follow one who lies down
       const grey = dead > 0 ? { tint: WHITE, stain: dead * 0.9 } : {};
       const batch = this.units[m.faction];
       if (standing > 0.01) {
