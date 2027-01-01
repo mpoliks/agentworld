@@ -16,7 +16,7 @@ from statistics import mean
 
 from scripts.paired_pilot import write_json
 from scripts.swarm.firms import hosted
-from scripts.swarm.native import cost_ledger, engineer
+from scripts.swarm.native import cost_ledger, engineer, weapons
 from scripts.swarm.native import hive_run as hr
 from scripts.swarm.native.model_screen import Brief, host
 from scripts.swarm.native.run import ROOT, I, N, T, digest, many, thing
@@ -102,9 +102,16 @@ class Minds:
 
     def engineer(self, text, shares):
         """Three answers, and the middle one for each job. When one never comes, nobody can tell yet, and it is asked again in the night."""
+        return engineer.middle(self.thrice(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}", self.jobs)), self.jobs)
+
+    def weapon(self, text, shares, held):
+        """The same of how a weapon works."""
+        return weapons.middle(self.thrice(lambda i: weapons.ask_about(self.rates, text, shares, held, f"weapon {i}")))
+
+    def thrice(self, ask):
         try:
             with ThreadPoolExecutor(3) as pool:
-                return engineer.middle(list(pool.map(lambda i: engineer.rate(self.rates, self.matter, text, shares, f"engineer {i}", self.jobs), range(3))), self.jobs)
+                return list(pool.map(ask, range(3)))
         except RuntimeError as e:
             if "no reply after" not in str(e):
                 raise
@@ -117,6 +124,12 @@ class Minds:
             return json.loads(got["content"])
         except ValueError:
             return {}
+
+
+def call(w, minds):
+    """Connects a world to the models that it asks, or, with None, cuts it off from them."""
+    for what in ("judge", "mind", *(k for k in ("engineer", "weapon") if hasattr(type(w), k))):
+        setattr(w, what, getattr(minds, what) if minds else None)
 
 
 def readable(reply):
@@ -204,9 +217,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
             w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
             if hasattr(world, "take_over") and type(w) is not world:  # a world that began without what this kind has
                 w = world.take_over(w)
-            w.judge, w.mind = minds.judge, minds.mind
-            if hasattr(world, "engineer"):
-                w.engineer = minds.engineer
+            call(w, minds)
             return w
 
         w, again = morning(), 0
@@ -228,13 +239,9 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
                     time.sleep(WAIT)
                     w = morning()
                     continue
-                w.judge = w.mind = None  # calls are not kept in the file
-                if hasattr(world, "engineer"):
-                    w.engineer = None
+                call(w, None)  # calls are not kept in the file
                 (folder / "days" / f"{w.day}.pkl").write_bytes(pickle.dumps(w))
-                w.judge, w.mind = minds.judge, minds.mind
-                if hasattr(world, "engineer"):
-                    w.engineer = minds.engineer
+                call(w, minds)
                 game = {"name": name, "days": days, "panel": panel, "seed": seed, "minds": {n: minds.of(w, n) for n in w.people}, "designs": {k: {**d, "parts": {m: float(v) for m, v in d["parts"].items()}} for k, d in w.designs.items()}, "log": w.log}
                 write_json(folder / "game.json", game)
                 cost_ledger.write_for_run(folder, game, cap_usd=cap, world_class=world.__name__)

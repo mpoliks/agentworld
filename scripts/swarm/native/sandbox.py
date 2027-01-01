@@ -666,7 +666,7 @@ class Sandbox:
             if z.gone:
                 continue
             for p, _, k, aim, what in rows:
-                part, did = through * k // n, "nothing"
+                part, did = through * k // n if n else 0, "nothing"
                 if not part:
                     pass
                 elif aim == "take":

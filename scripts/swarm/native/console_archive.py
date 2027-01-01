@@ -253,7 +253,7 @@ class Archive:
     def machine(self, number: int) -> dict:
         """All that is known of one machine: who made it, whose orders it follows, what it can do, every order it got, and what it could not do."""
         name, follow = f"program {number}", Followers()
-        got = {"machine": number, "by": None, "day": None, "about": "", "does": {}, "why": "", "boss": None, "orders": [], "trouble": [], "gone": None}
+        got = {"machine": number, "by": None, "day": None, "about": "", "does": {}, "why": "", "weapon": None, "boss": None, "orders": [], "trouble": [], "gone": None}
         known, put, judged = None, Counter(), {}
         for i, e in enumerate(self.log):
             kind, mine = e["kind"], e.get("number") == number
@@ -264,10 +264,15 @@ class Archive:
                     at, text = follow.orders[name]
                     got["orders"].append({"i": at, "day": e["day"], "by": follow.boss.get(name), "text": text})
             elif kind == "rated":
-                said = {"does": e.get("does") or {}, "why": e.get("why") or ""}
+                said = {"does": e.get("does") or {}, "why": e.get("why") or "", "weapon": None}
                 judged[design(e["text"], e["shares"])] = said
                 if mine:
                     got |= {**said, "about": e["text"]}
+            elif kind == "weapon" and e.get("number") is not None:
+                key = design(e["text"], e["shares"])
+                judged[key] = {**judged.get(key, {}), "weapon": {k: e[k] for k in ("reach", "beings", "machines", "guard", "why")}}
+                if mine:
+                    got |= judged[key]
             elif kind == "build" and mine:
                 put[e.get("what")] += e.get("units", 0)
                 got |= judged.get(design(got["about"], shares_of(put)), {})
@@ -487,6 +492,7 @@ class Archive:
             act["good"] = bool(e.get("good"))
         if kind == "force":
             act |= {"spent": round(float(e.get("units") or 0) / 100, 2), "did": e.get("did", "")} | ({"late": True} if e.get("late") else {})
+            act |= {k: e[k] for k in ("with", "far") if k in e}
             took = re.fullmatch(r"took ([\d.]+) (.+)", act["did"])
             if took and float(took[1]):
                 act |= {"what": took[2], "units": float(took[1])}

@@ -31,7 +31,9 @@ from scripts.swarm.native.sandbox import (
     Sandbox,
     coin,
     dist,
+    units,
 )
+from scripts.swarm.native.weapons import HAND, TARGETS
 from scripts.swarm.native.written import Softer
 
 JOBS = {**{k: v for k, v in eng.JOBS.items() if k != "remember"}, "go": "gets itself from place to place over the ground, with what it carries"}
@@ -79,10 +81,11 @@ class Crew:
     works, jobs, ahead, by_hand = Mover, JOBS, 4, BY_HAND
     fit, weary, helping = FITS, TIRES, DAY  # what was counted in pieces of work is counted in hours
     blows_land = True  # force takes effect when it is used, and not in the night
+    weapon = None  # (text, shares, is it held) -> ({reach, beings, machines, guard}, why). Without one a weapon is as strong against everything, at arm's length.
     hour = 0.0
 
     def __init__(self, *a, **k):
-        self.clock, self.part, self.tally, self.path, self.crowd = 0, {}, {}, {}, {}
+        self.clock, self.part, self.tally, self.path, self.crowd, self.arms = 0, {}, {}, {}, {}, {}
         super().__init__(*a, **({"fills": FILLS} | k))
 
     def born(self, at, parent=None):
@@ -747,6 +750,65 @@ class Crew:
             return f"held until hour {hour:.0f} of day {day:.0f}" if hour < DAY else "held today"
         return ""
 
+    # ------------------------------------------------------------------ weapons
+    def judged(self, z):
+        """What is good for force is a weapon, and of that the engineer is asked more: how far it reaches and what it is good against."""
+        super().judged(z)
+        if z.does.get("force") and not z.asked_again:
+            text, shares = self.design(z)
+            z.asked_again = not self.learn(("machine", text, shares), text, dict(shares), number=z.n)
+
+    def invent(self, p, name, text, per):
+        super().invent(p, name, text, per)
+        self.learn_held(name)
+
+    def learn_held(self, name):
+        d = self.designs[name]
+        if d["helps"] == "force" and d["amount"]:
+            whole = sum(d["parts"].values())
+            self.learn(("held", name), d["text"], {t: round(100 * float(n / whole)) for t, n in d["parts"].items()}, held=True, thing=name)
+
+    def learn(self, key, text, shares, held=False, **whose):
+        """True when it is known how this weapon works. What nobody could tell is asked again in the night."""
+        if self.weapon and key not in self.arms:
+            try:
+                how, why = self.weapon(text, shares, held)
+            except No:
+                return False
+            self.arms[key] = how
+            self.note("weapon", **whose, text=text, shares=shares, **how, why=why)
+        return True
+
+    def arm(self, d):
+        """How a weapon works: d is a machine, or the name of a thing that is held. A small machine reaches less far, as it does less of everything."""
+        if isinstance(d, str):
+            return {**HAND, **self.arms.get(("held", d), {})}
+        how = {**HAND, **self.arms.get(("machine", *self.design(d)), {})}
+        return how | {"reach": 1 + round((how["reach"] - 1) * d.fill())}
+
+    def about(self, name):
+        d, text = self.designs[name], super().about(name)
+        return text.replace("better at: force.", f"better at: force ({self.told_arm(name, d['amount'])}).", 1) if d["helps"] == "force" else text
+
+    def told_arm(self, d, amount):
+        how = self.arm(d)
+        return f"reaches {how['reach']} tile{'s' * (how['reach'] > 1)}; " + ", ".join(f"{round(amount * how[k])}% against {k}" for k in TARGETS)
+
+    def at_hand(self, p):
+        """Every weapon that p can use now, as (how much stronger it makes force, in parts of 1, its name, how it works). Bare hands come first."""
+        out = [(0, None, HAND)]
+        out += [(self.designs[d]["amount"] / 100, d, self.arm(d)) for d, n in p.has.items() if n >= 100 and d in self.designs and self.designs[d]["helps"] == "force"]
+        for z in self.programs.values():
+            if z.does.get("force") and not z.gone and not z.carrier and dist(z.at, p.at) <= REACH and self.helped[z.name, self.day] < self.helping * z.strength():
+                out.append((min(1, z.power("force")), z.name, self.arm(z)))
+        return out
+
+    def hit(self, n, guard, more, how, target):
+        """(what goes beyond the guard, what is worn off the guard) when n of energy are used with a weapon."""
+        on_guard = 1 + more * how["guard"]
+        worn = min(guard, round(n * on_guard))
+        return 0 if worn < guard else max(0, round((n - worn / on_guard) * (1 + more * how[target]))), worn
+
     def do_force(self, p, x):
         """It lands now. One blow takes a body an hour, so whoever is struck can answer before the next."""
         now = self.day * DAY + self.hour
@@ -756,8 +818,22 @@ class Crew:
             raise No(f"your body is busy until hour {p.until:.0f}, and it takes your body")
         if p.kind == "being" and p.works < 1:
             raise No("the day is too short for that")
-        super().do_force(p, x)
-        p.struck, z = now, self.blows[-1][1]
+        z, n, aim = self.find(p, x["to"], SEE), units(x["units"]), (str(x["what"]).split() or [""])[0].lower()
+        if z is p or aim not in ("take", "wound", "hold", "break") or aim != "take" and (aim == "break") != (z.kind == "program"):
+            raise No('force can "take", "wound" or "hold" a being, and "take" from or "break" a machine')
+        far, target = dist(p.at, z.at), "machines" if z.kind == "program" else "beings"
+        if far > 1 and aim in ("take", "hold"):
+            raise No(f'{z.name} is {far} tiles away, and to "{aim}" you have to be within 1 tile')
+        can = [(self.hit(n, z.guard, more, how, target), d) for more, d, how in self.at_hand(p) if how["reach"] >= far]
+        if not can:
+            raise No(f"{z.name} is {far} tiles away, and nothing that you have at hand reaches that far")
+        (through, worn), d = max(can, key=lambda c: c[0])  # the one that does most; of equals the first, and so no weapon is used up for nothing
+        self.spend(p, n, "force")
+        self.wear(p, d)
+        z.guard -= worn
+        self.blows = [(p, z, through, aim, " ".join(str(x["what"]).split()[1:]) or E)]
+        self.note("force", by=p.name, on=z.name, units=n, aim=str(x["what"])[:40], **({"with": d} if d else {}), **({"far": far} if far > 1 else {}))
+        p.struck = now
         if p.kind == "being":
             p.works -= 1
         self.settle()
@@ -869,6 +945,8 @@ class Crew:
     def end_day(self):
         self.pass_time(DAY)
         self.hour = float(DAY)
+        for name in self.designs:
+            self.learn_held(name)
         for (kind, by, *key), row in self.tally.items():
             names = {"gather": ("what", "at", "source"), "take": ("of", "what", "maker"), "give": ("to", "what"), "picked up": ("what", "at"), "build": ("number", "what"), "smelt": ("what",), "burn": ()}[kind]
             more = dict(zip(names, key, strict=True)) | row
@@ -923,7 +1001,7 @@ class Crews(Crew, BareHands):
         return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])}{below})"
 
     def good(self, z):
-        return ", ".join(f"{k} {round(100 * v)}%" for k, v in sorted(z.powers().items(), key=lambda r: -r[1]) if v >= 0.005) or "good at nothing"
+        return ", ".join(f"{k} {round(100 * v)}%" + (f" ({self.told_arm(z, 100 * v)})" if k == "force" else "") for k, v in sorted(z.powers().items(), key=lambda r: -r[1]) if v >= 0.005) or "good at nothing"
 
     def frame(self, z):
         made = ", ".join(f"{coin(n)} {t}" for t, n in z.body.items() if n) or "nothing"
@@ -1050,7 +1128,7 @@ PROGRAMS
 - You can also run code just for yourself, to work something out.
 
 FORCE
-- Energy can be used as force against a being or a machine at most 1 tile away. It takes effect at once, and who is hit is told at once by whom. It takes a body an hour, and can be done once an hour. Guard adds up, and force against it wears it away. What goes beyond the guard takes effect: "take" takes up to twice as much energy as was used, or as much of a named thing; "wound" cuts memory; "hold" keeps from moving for 24 hours; "break" breaks a machine (5.00 in all).
+- Energy can be used as force against a being or a machine at most 1 tile away, or further with a weapon that reaches further. How far a weapon reaches, and how much stronger it makes force against beings, against machines and against guard, follows from what it is and what it is made of. It counts from whoever uses it, and nothing reaches further than {SEE} tiles. Force takes effect at once, and who is hit is told at once by whom. It takes a body an hour, and can be done once an hour. Guard adds up, and force against it wears it away. What goes beyond the guard takes effect: "take" takes up to twice as much energy as was used, or as much of a named thing; "wound" cuts memory; "hold" keeps from moving for 24 hours; to take or to hold you have to be within 1 tile; "break" breaks a machine (5.00 in all).
 
 OTHERS
 - How far it is from one tile to another: a step to any of the eight tiles around you is one tile, a slanting one too. So the way is the larger of the two differences: from 3,5 to 7,8 it is 4 tiles, not 7.

@@ -183,7 +183,7 @@ export function actWords(a) {
     case 'force': {
       const whom = first ? partyName(first) : 'somebody';
       if (!a.did) return say(a.plain ?? `uses force against ${whom}`);
-      return say(`uses ${num(a.spent, 2)} energy as force against ${whom}, and ${a.did === 'nothing' ? 'it comes to nothing' : a.did}${a.late && a.did !== 'nothing' ? ' at midnight' : ''}`);
+      return say(`uses ${num(a.spent, 2)} energy as force against ${whom}${a.far ? `, from ${a.far} tiles away` : ''}${a.with ? `, with ${partyName(a.with)}` : ''}, and ${a.did === 'nothing' ? 'it comes to nothing' : a.did}${a.late && a.did !== 'nothing' ? ' at midnight' : ''}`);
     }
     case 'crew':
       return { who: a.crew.who, rest: crewWords(a.crew), quote: '', secret: '' };

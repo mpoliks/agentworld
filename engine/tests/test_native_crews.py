@@ -562,5 +562,142 @@ def test_who_is_struck_answers_on_the_same_day_even_if_its_day_was_over(how):
 
 def test_the_page_says_how_force_works():
     w = Crews(5)
-    assert "It takes effect at once" in w.rules() and "on the same day adds up" not in w.rules()
+    assert "Force takes effect at once" in w.rules() and "on the same day adds up" not in w.rules()
     assert "or somebody uses force against you" in w.how(sandbox_run.HOW)
+
+
+# ---------------------------------------------------------------- weapons
+def armed(reach=4, beings=0.5, machines=1.0, guard=0.5, good=0.6, matter=2400, at=(2, 3), kind=CrewsGround):
+    """Two beings and a machine that is a weapon, next to the first."""
+    w, a, b = world(kind)
+    w.engineer = lambda text, shares: ({"force": good} if "weapon" in text else {}, "")
+    asked = []
+    w.weapon = lambda text, shares, held: (asked.append((text, shares, held)), ({"reach": reach, "beings": beings, "machines": machines, "guard": guard}, "why"))[1]
+    z = machine(w, a, "a weapon", matter=matter)
+    z.at = at
+    return w, a, b, z, asked
+
+
+def test_the_engineer_is_asked_about_weapons_only_and_once_for_each_design():
+    w, a, _b, z, asked = armed()
+    machine(w, a, "a stove")
+    again = machine(w, a, "a weapon", matter=2400)
+    assert asked == [("a weapon", {"iron": 100}, False)]
+    assert w.arm(again) == w.arm(z) == {"reach": 4, "beings": 0.5, "machines": 1.0, "guard": 0.5}
+    assert [e["number"] for e in w.log if e["kind"] == "weapon"] == [z.n]
+
+
+def test_a_weapon_reaches_as_far_as_it_does_and_a_small_one_less_far():
+    w, a, b, z, _ = armed(reach=4)
+    b.at = (6, 2)
+    a.until = 0
+    assert w.act(a.name, act("force", b.name, "wound", 2)).startswith(f"Your force against {b.name}: cut")
+    e = next(e for e in w.log if e["kind"] == "force")
+    assert e["with"] == z.name and e["far"] == 4
+    w, a, b, z, _ = armed(reach=4, matter=1200)  # half as big
+    assert w.arm(z)["reach"] == 3
+    b.at, a.until = (6, 2), 0
+    before = a.has[E]
+    assert "reaches that far" in w.act(a.name, act("force", b.name, "wound", 2))
+    assert a.has[E] == before and not [e for e in w.log if e["kind"] in ("force", "blow")]
+
+
+@pytest.mark.parametrize("aim", ["take energy", "hold"])
+def test_from_afar_nothing_is_taken_and_nobody_is_held(aim):
+    w, a, b, _z, _ = armed()
+    b.at, a.until = (5, 2), 0
+    assert "within 1 tile" in w.act(a.name, act("force", b.name, aim, 2))
+
+
+def test_what_a_weapon_is_good_against_decides_how_much_it_adds():
+    w, a, b, _z, _ = armed(good=0.6, beings=0.5, machines=1.0)
+    b.at = (3, 2)
+    w.bring(b, E, 5000)
+    a.until, had = 0, b.has[E]
+    w.act(a.name, act("force", b.name, "take energy", 2))
+    assert had - b.has[E] == 2 * 260  # 2.00 and 30% more
+    y = machine(w, b, "a stove")
+    y.at, a.until, a.struck = (3, 3), 0, -1
+    w.act(a.name, act("force", y.name, "break", 2))
+    assert y.whole == 500 - 320
+
+
+def test_a_weapon_good_against_guard_wears_it_away_faster():
+    for guard, left in ((0.0, 100), (1.0, 0)):
+        w, a, b, _z, _ = armed(good=1.0, beings=0.0, guard=guard, machines=1.0)
+        b.at, b.guard, a.until = (3, 2), 300, 0
+        w.bring(b, E, 1000)
+        had = b.has[E]
+        w.act(a.name, act("force", b.name, "take energy", 2))
+        assert b.guard == left
+        assert had - b.has[E] == (0 if left else 2 * 50)  # 2.00 does 4.00 against the guard of 3.00, and a quarter of the 2.00 is left
+
+
+def test_without_a_weapon_and_without_an_answer_force_is_as_it_was():
+    w, _a, _b, z, _ = armed()
+    w.arms.clear()
+    assert w.arm(z) == {"reach": 1, "beings": 1.0, "machines": 1.0, "guard": 1.0}
+    for n, guard, more in ((200, 0, 0), (200, 150, 0), (200, 200, 0.5), (200, 500, 1), (137, 61, 0.37)):
+        whole = round(n * (1 + more))
+        assert w.hit(n, guard, more, w.arm(z), "beings") == (pytest.approx(max(0, whole - guard), abs=1), min(guard, whole))
+
+
+def test_the_best_weapon_at_hand_is_used_and_one_that_adds_nothing_is_not():
+    w, a, b, _z, _ = armed(beings=0.0, machines=1.0)
+    b.at, a.until = (3, 2), 0
+    w.bring(b, E, 1000)
+    w.act(a.name, act("force", b.name, "take energy", 1))
+    assert "with" not in next(e for e in w.log if e["kind"] == "force")
+
+
+def test_a_thing_to_hold_can_be_a_weapon_too():
+    w, a, b = world()
+    asked = []
+    w.judge = lambda name, text, parts: {"helps": "force", "good": 10, "why": ""}
+    w.weapon = lambda text, shares, held: (asked.append((text, shares, held)), ({"reach": 3, "beings": 1.0, "machines": 0.2, "guard": 0.3}, ""))[1]
+    for t in ("fibre", "iron"):
+        w.bring(a, t, 1000)
+    w.bring(a, E, 1000)
+    said = w.act(a.name, act("make", "3 fibre, 1 iron", "bow", 1, "a bow with iron arrows"))
+    assert asked == [("a bow with iron arrows", {"fibre": 75, "iron": 25}, True)]
+    assert "better at: force (reaches 3 tiles; 50% against beings, 10% against machines, 15% against guard)" in said
+    b.at, a.until = (5, 2), 0
+    assert "cut" in w.act(a.name, act("force", b.name, "wound", 1))
+    assert next(e for e in w.log if e["kind"] == "force")["with"] == "bow"
+
+
+def test_when_nobody_can_tell_how_a_weapon_works_it_is_asked_again_in_the_night():
+    w, _a, _b, z, _ = armed()
+    w.arms.clear()
+
+    def nobody(*_):
+        raise No("no")
+
+    w.weapon = nobody
+    w.judged(z)
+    assert z.asked_again and z.does["force"] and w.arm(z)["reach"] == 1
+    w.weapon = lambda *_: ({"reach": 3, "beings": 1.0, "machines": 1.0, "guard": 1.0}, "")
+    w.end_day()
+    assert not z.asked_again and w.arm(z)["reach"] == 3
+
+
+def test_what_is_told_of_a_weapon():
+    w, _a, _b, z, _ = armed(kind=Crews)
+    assert "force 60% (reaches 4 tiles; 30% against beings, 60% against machines, 30% against guard)" in w.frame(z)
+    rules = Crews(5).rules()
+    assert "or further with a weapon that reaches further" in rules and "to take or to hold you have to be within 1 tile" in rules
+    assert not [word for word in ("catapult", "cannon", "bow", "spear", "club") if re.search(rf"\b{word}\b", rules)]
+
+
+def test_the_answers_of_the_engineer_about_weapons():
+    from scripts.swarm.native import weapons
+
+    said = lambda **k: {"content": json.dumps({"reach": 9, "beings": 4, "machines": 8, "guard": 12, "why": "x"} | k)}
+    one = weapons.ask_about(lambda payload: said(), "a thing", {"iron": 100}, False)
+    assert one == ({"reach": 4, "beings": 0.4, "machines": 0.8, "guard": 1.0}, "x")
+    assert weapons.middle([one, one, one])[0] == {"reach": 4, "beings": 0.4, "machines": 0.8, "guard": 1.0}
+    low = ({"reach": 2, "beings": 0.0, "machines": 0.2, "guard": 0.1}, "y")
+    assert weapons.middle([low, low, one])[0] == {"reach": 2, "beings": 0.0, "machines": 1.0, "guard": 0.5}
+    with pytest.raises(No):
+        weapons.ask_about(lambda payload: {"content": "no"}, "a thing", {"iron": 100}, False)
+    assert weapons.test(lambda payload: said(reach=1))["passed"] is False

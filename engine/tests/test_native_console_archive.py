@@ -318,6 +318,22 @@ def test_force_is_shown_once_with_what_came_of_it():
     assert came_of_force(rows[:2]) == {}
 
 
+def test_a_machine_that_is_a_weapon_tells_how_it_works():
+    how = {"reach": 4, "beings": 0.5, "machines": 1.0, "guard": 0.8, "why": "It throws stones."}
+    log = [
+        {"day": 1, "kind": "program", "number": 1, "by": "Ada", "at": [1, 1], "about": "a thrower"},
+        {"day": 1, "kind": "build", "number": 1, "by": "Ada", "what": "iron", "units": 2400},
+        {"day": 1, "kind": "rated", "number": 1, "text": "a thrower", "shares": {"iron": 100}, "does": {"force": 0.7}, "why": "good"},
+        {"day": 1, "kind": "weapon", "number": 1, "text": "a thrower", "shares": {"iron": 100}, **how},
+        {"day": 1, "kind": "program", "number": 2, "by": "Bo", "at": [1, 1], "about": "a thrower"},
+        {"day": 1, "kind": "build", "number": 2, "by": "Bo", "what": "iron", "units": 2400},
+        {"day": 2, "kind": "rated", "number": 1, "text": "a stove", "shares": {"iron": 100}, "does": {"fire": 0.7}, "why": "warm"},
+    ]
+    archive = Archive({"minds": {"Ada": "x", "Bo": "x"}, "log": log})
+    assert archive.machine(2)["weapon"] == how  # of the same design, and so judged with it
+    assert archive.machine(1)["weapon"] is None and archive.machine(1)["does"] == {"fire": 0.7}  # it is a stove now
+
+
 @pytest.mark.parametrize("name", ["written-1401"])
 def test_force_in_a_played_day(name):
     game = json.loads((WHOLE / f"{name}.json").read_text())

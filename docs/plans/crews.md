@@ -161,3 +161,18 @@ Until now force was settled in the night, when everybody had acted. On day 11 Cr
 - Guard adds up, and force against it wears it away, whoever it comes from. Before, all force of one day was added up.
 - "hold" keeps from moving for 24 hours from the blow on, and no longer until the end of the next day.
 - How much force takes, wounds or breaks is as it was. Against somebody without guard, robbing still pays double; against a guard as big as the force, the robber loses what was spent.
+
+## Weapons differ, in worlds after 1650
+
+Until now every weapon worked alike: it made force up to twice as strong, against everything, at arm's length. Marek asked whether there should be classes of weapons, and chose against classes and for letting weapons differ by what they are.
+
+- When the engineer finds a machine good for force, or a thing to hold helps with force, the engineer is asked a second question: how far it reaches (1 to 4 tiles, and no further than one can see), and how it does against beings, against machines and against guard. Three answers, and the middle one counts. The first question is as it was, so nothing else is judged differently.
+- What a weapon does most against gets all that it adds to force; the rest gets a part of that. So a weapon still makes force twice as strong at the most.
+- Reach counts from whoever uses the weapon. A machine with less than 24 of matter reaches less far, as it does less of everything.
+- From afar one can wound a being or break a machine, and wear off a guard. To take something or to hold somebody one has to be within 1 tile.
+- Of several weapons at hand, the one is used that does most in this blow. One that adds nothing is not used up.
+- The agents are told that such differences follow from what a weapon is and what it is made of. No weapon is named to them.
+
+**The test of the second question,** fixed before any model is asked (`weapons.py`): 16 designs, held and standing, with fitting matter, with matter that cannot work, and one that is only praise; each judged twice over, as in a world. It passes if at least 90% are in the range written down beforehand, and the reach is the same twice, within one tile, for at least 90%. If it fails, the question is mended before a world is played with it.
+
+In none of the 17 worlds so far did an agent build a machine that was a weapon, so this may stay unused. That would be a finding about the agents, and no longer one about the rules.

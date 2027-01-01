@@ -49,6 +49,7 @@ export class MachinePanel {
       <div class="words">${esc(about?.about || m.about) || DASH}</div>
       ${about?.why ? `<div class="dim">The engineer said: ${esc(about.why)}</div>` : ''}
       ${does ? `<p class="sums"><b>It can</b> ${does} <span class="dim">(from 0 to 1)</span></p>` : ''}
+      ${about?.weapon ? `<p class="sums"><b>As a weapon</b> it reaches up to <b>${num(about.weapon.reach)}</b> tiles. Against beings <b>${num(about.weapon.beings, 2)}</b>, machines <b>${num(about.weapon.machines, 2)}</b>, guard <b>${num(about.weapon.guard, 2)}</b> <span class="dim">(1 is what it is best against)</span></p>${about.weapon.why ? `<div class="dim">${esc(about.weapon.why)}</div>` : ''}` : ''}
       ${this._orders(m, about, day)}
       ${this._today(m, day, now)}
       <h3>Who built it</h3>
