@@ -617,6 +617,8 @@ class WorldLabApp {
       s.hour = Math.min(end, s.hour + (dt * s.speed * 24) / SECONDS_A_DAY);
       this._showHour();
       if (s.hour < end) return;
+      // However slowly the globe is drawn, it has to show midnight before the next day: nobody may jump.
+      if (!isLast && !this.reader.isOpen && this._midnightOf !== this.currentFrame.day) return;
     }
     if (!isLast) this.goTo(s.replayIdx + 1, 0);
     else if (s.mode === 'tail') {
@@ -925,8 +927,10 @@ class WorldLabApp {
       talk: (d) => this.reader.open({ v: 'talk', who: d.who, other: d.other || undefined, ...(d.i ? { i: Number(d.i) } : {}) }),
       page: (d) => this.reader.open({ v: 'pages', page: Number(d.page), ...(d.i ? { i: Number(d.i) } : {}) }),
       day: (d) => {
+        const who = this.reader.view?.who;
         this.reader.close();
         this.goToDay(d.day);
+        if (who) this.select({ type: 'agent', id: who }, true); // whose words were read is who is looked at
         this.toast(`The replay stands on day ${this.currentFrame?.day}.`);
       },
       act: (d) => this.openAct(this.feed.act(Number(d.k))),
@@ -1402,6 +1406,7 @@ class WorldLabApp {
         // While the acts of a day are on their way the globe stays at the midnight before it.
         this.planet.setHour(this._loading && this.state.replayIdx > 0 ? 24 : Math.min(24, this.state.hour));
         this.planet.render(step, now / 1000, frame, this.state.selection || this.state.shown);
+        this._midnightOf = this.planet.hour >= 24 ? frame.day : null;
         this.hud.renderMinimap(this.planet, frame, now / 1000);
         if (this._lookLater && !this._loading) {
           const [sel, alt] = this._lookLater;

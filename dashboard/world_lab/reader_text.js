@@ -130,6 +130,7 @@ export function actWords(a) {
     case 'gather':
       return say(`${machine === null ? 'digs' : 'brings up'} ${stuff}${place(a.at)}`);
     case 'move':
+      if (a.till !== undefined && a.till <= a.hour) return say(`stays at ${Array.isArray(a.at) ? a.at.join(',') : 'their place'}`);
       return say(`walks to ${Array.isArray(a.at) ? a.at.join(',') : 'another place'}`);
     case 'give':
       return machineNumber(first) === null ? say(`gives ${actTo(a)} ${stuff}`, a.text) : say(`puts ${stuff} into ${partyName(first)}`, a.text);
