@@ -1,14 +1,21 @@
 # World Lab  /  Agentworld
 
-**Last checked 31 December 2026 · 20:37 UTC**
+**Last checked 1 January 2027 · 10:33 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
+| [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/plans/crews_1751_review.md) | Stopped after 3 days. 50/50 awake. Daily refusals 24, 30, 32. Maps 1752 and 1753 held. |
 | [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 completed 100 days. Zero wells met the continuity criterion. Maps 1601 and 1603 paused after days 85 and 92 and remain unscored. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 1 January 2027 · Crews
+
+**Model decisions.** All 669 answers readable. Twelve swaps, one recurring supplier pair, one single-supplier production hub. Too early for a persistence claim. The daily refusal check failed. Preserve morning 4 and review [issue 53](https://github.com/mpoliks/agentworld/issues/53) before any further runs.
+
+**Scripted simulations — no LLM decisions.** In [48 runs across 16 matched maps](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/plans/crews_capital_freeze.md), lower thinking fees left construction unchanged. The live token charge differs from this fixed fee.
 
 ## 31 December 2026 · 20:37 UTC
 
