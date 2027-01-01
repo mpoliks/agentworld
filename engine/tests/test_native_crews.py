@@ -731,9 +731,11 @@ def test_a_way_is_gone_tile_by_tile_with_what_is_carried():
         w.hour = begun + (done - begun) * i / 49
         assert z.at == a.at and b.at == (4, 2)
         seen.append(a.at[1])
-    assert seen == sorted(seen) and set(seen) == set(range(2, 9)) and a.trip is None
-    w.hour = 1.0  # what happens elsewhere a little earlier brings nobody back
-    assert a.at == (2, 8)
+    assert seen == sorted(seen) and set(seen) == set(range(2, 9))
+    w.hour = begun + 1.5 * (done - begun) / 6  # what happened a little earlier elsewhere finds everybody where they were then
+    assert a.at == z.at == (2, 3)
+    w.end_day()
+    assert a.at == z.at == (2, 8) and a.trip is None
 
 
 def test_who_is_struck_on_the_way_is_asked_at_once_and_then_goes_on():
@@ -756,6 +758,22 @@ def test_who_is_struck_on_the_way_is_asked_at_once_and_then_goes_on():
     page = [t for n, t in minds.asked if n == b.name][1]
     assert "You are on the way to 3,8 and get there at hour" in page and "Still to come, from hour" in page and "3. say" in page and f"{a.name} used force against you" in page
     assert [(e["text"], e["hour"]) for e in told_to(w, a.name)][1:] == [("I am there", way["till"]), ("why?", way["till"])] and b.at == (3, 8)
+
+
+def test_orders_go_on_from_where_the_way_ended():
+    w, a, _b = world(Crews)
+    w.bring(a, E, 2000)
+    w.act(a.name, act("move", "2 5"))
+    done = a.own
+    w.act(a.name, act("orders", "self", text="go to 2 9; wait 24 hours"))
+    for i in range(1, 97):
+        w.pass_time(i / 4)
+        w.hour = i / 4
+        if i / 4 < done:
+            assert a.at[1] <= 5
+    assert a.at == (2, 9)
+    w.hour = float(int(done) + 1)
+    assert a.at == (2, 9)  # the way on foot is over and does not count any more
 
 
 def test_who_is_held_on_the_way_gets_no_further():

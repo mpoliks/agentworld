@@ -242,3 +242,19 @@ Left as it is: what is dug, and a machine that is built, are there from the begi
 The free checks with scripted agents, and all worlds before, keep the old way of counting.
 
 **The replay, fixed before it is played:** the three days on map 1752 once more, at both prices of thinking, kept apart as 1752b. The gate is the same as the first time (`coase_compare.py`, in `phase2_coase.md`). The first recordings stay where they are. Besides the walking, one thing is new: if a model's host is overloaded, a second host with the same model at the same precision is asked. Three days on one map say whether the world runs as it should, and nothing yet about what the price of thinking does.
+
+**What the replay shows.** Both worlds passed the gate: three days, no answer lost or unread, 50 of 50 awake on the fourth morning, 216 to 230 looks a day, and at most 5.7 refusals for form in 100 looks.
+
+| First three days on map 1752 | usual price, first | usual price, replay | a quarter, first | a quarter, replay |
+|---|---|---|---|---|
+| handovers out of reach, one of the two still on a way | 3 | 0 | 0 | 1, by one tile |
+| force used | 1 | 0 | 0 | 0 |
+| handovers between beings | 41 | 16 | 13 | 76 |
+| pairs who swapped energy for matter | 5 | 2 | 1 | 9 |
+| deliveries to relays | 3 | 0 | 2 | 1 |
+| mixes completed | 1 | 0 | 0 | 0 |
+| energy held at the end | 980 | 1015 | 1062 | 1115 |
+
+- The fault is gone. The one handover out of reach came from a rest of it: whoever walks could be shown up to a few hours further on than the hour at which something happened elsewhere, as the agents are not all asked at the same hour. That is mended too, after the replay and for the worlds after it. In the two replays, all other handovers by hand (90) were within reach, going by where both stood at that hour.
+- **The same start and the same rules gave very different days.** At a quarter of the price there was one swapping pair the first time and nine the second time; at the usual price it was five and two. So these worlds say nothing yet about what the price of thinking does. That needs several maps at each price.
+- In the replay at a quarter of the price, seven of the nine swapping pairs have Gild in them, who put up a standing price on the first day (2 energy for 1 fibre), took in fibre from seven others, and on the last evening owed 48 energy with 25 in hand, by their own books.

@@ -164,6 +164,8 @@ class Crew:
                     at = job, *z.at
                     self.crowd[at] = self.crowd.get(at, 0) + z.does[job] * z.size()
         self.helpers = [z for z in machines if any(z.does.get(k) for k in HELPS)]
+        for p in bodies:  # a way on foot is over when orders go on, and no earlier hour comes up again
+            p.trip = None
         for p in [*bodies, *machines]:
             if p.later and p.later[0] <= self.clock + 1:
                 self.start(p, *p.later[1:])
@@ -965,6 +967,8 @@ class Crew:
     def end_day(self):
         self.pass_time(DAY)
         self.hour = float(DAY)
+        for p in self.people.values():  # everybody has come where they went
+            p.trip = None
         for name in self.designs:
             self.learn_held(name)
         for (kind, by, *key), row in self.tally.items():
@@ -1030,13 +1034,14 @@ class Crews(Crew, BareHands):
                 self.get_on(p)
 
     def get_on(self, p):
-        """Tile by tile, and never back, also when what happens next elsewhere happened a little earlier."""
+        """Tile by tile, and just as far as at this hour: what happens next elsewhere may have happened a little earlier."""
         old, to, begun, done = p.trip
         far = dist(old, to)
-        n = far if self.hour > done - 1e-6 else max(dist(old, p.at), math.floor(far * max(0, self.hour - begun) / (done - begun) + 1e-9))
+        n = math.floor(far * max(0, self.hour - begun) / (done - begun) + 1e-9) if self.on_way(p) else far
         self.be_at(p, tuple(a + max(-n, min(n, b - a)) for a, b in zip(old, to, strict=True)))
-        if n == far:
-            p.trip = None
+
+    def on_way(self, p):
+        return bool(p.trip) and self.hour < p.trip[3] - 1e-6
 
     def be_at(self, p, at):
         p.at = at
@@ -1057,7 +1062,7 @@ class Crews(Crew, BareHands):
     def do_force(self, p, x):
         said = super().do_force(p, x)
         for z in self.people.values():
-            if z.trip and z.held and self.bound(z):  # it gets no further
+            if self.on_way(z) and z.held and self.bound(z):  # it gets no further
                 self.tell(z, f"So you got no further than {z.at[0]},{z.at[1]}.")
                 self.note("stopped", by=z.name, at=list(z.at))
                 z.trip, z.until, z.own = None, min(z.until, self.hour), min(z.own, self.hour)
@@ -1174,7 +1179,7 @@ class Crews(Crew, BareHands):
         brought, knows = p.brought, getattr(p, "knows", None) or {}
         text = super().glance(name)  # it makes the whole page and keeps two lines of it
         p.brought, p.knows = brought, knows
-        if p.trip:
+        if self.on_way(p):
             text += f"\nYou are on the way to {p.trip[1][0]},{p.trip[1][1]} and get there at hour {p.trip[3]:.1f}."
         lines = self.reports(name, 12)
         self.has_looked(p, 12)

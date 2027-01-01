@@ -37,3 +37,5 @@ To watch it: `python -m scripts.swarm.native.console`, and choose it under "Worl
 `relays-crews-bare-free-live-shared-1752.json` and `relays-crews-bare-free-live-shared-1752-think25.json` are the three-day trial on map 1752: 50 beings, the same start, and thinking at its usual price or at a quarter of it (`think_scale` in the second). What was fixed beforehand is in [the plan](../../../docs/plans/relays.md), and what came out is on [issue 55](https://github.com/mpoliks/agentworld/issues/55).
 
 To be read with one fault of the engine in mind: a body that walks by itself stands at its goal as soon as it sets out, while its being thinks again only when the way is over. So on day 3 Ossa paid Opal, and then used force against them, hours before Opal had arrived and could answer.
+
+`relays-crews-bare-free-live-shared-1752b.json` and `relays-crews-bare-free-live-shared-1752b-think25.json` are the same three days played again, after that fault was mended. What changed and how the four compare is at the end of [the plan for crews](../../../docs/plans/crews.md).
