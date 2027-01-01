@@ -6,7 +6,6 @@ body while its mind rests. What hands and machines bring in a day is about what 
 """
 
 import math
-import random
 import re
 from collections import Counter
 
@@ -25,7 +24,6 @@ from scripts.swarm.native.sandbox import (
     RUB,
     SEE,
     STEP,
-    TEXT,
     WEAR,
     E,
     Ground,
@@ -50,65 +48,7 @@ LEAKS = "most of what it brings up leaks away"
 ALIKE = 10  # machines that one act can build alike
 BY_HAND = 0.3  # what part of the most hands get of energy. Springs are richer here, and hands work all day; with this they lay by about what they did in the last world
 SPRINGS, FILLS = 8, 90000  # how deep a store lies when its springs are dry; what would flow into all stores in a day if they were empty, for 50 beings
-RELAY_TIER1 = (
-    ({"ore": 400, "salt": 400}, 2400),
-    ({"copper": 400, "sand": 400}, 2400),
-    ({"coal": 400, "clay": 400}, 2400),
-    ({"copper": 400, "fibre": 400}, 2400),
-    ({"ore": 400, "stone": 400}, 2400),
-    ({"sand": 400, "salt": 400}, 2400),
-)
-RELAY_TIER2 = (
-    ({"iron": 300, "salt": 400}, 4800),
-    ({"glass": 300, "copper": 400}, 4800),
-    ({"iron": 300, "coal": 400}, 4800),
-    ({"glass": 300, "clay": 400}, 4800),
-)
-V2_DEFAULTS = {
-    "leak_rate": 0.03,
-    "being_buffer": 1000,
-    "machine_buffer": 500,
-    "ground_buffer": 0,
-    "spring_depth": 6,
-    "fills": 90000,
-    "n_relays": 4,
-    "relay_rotate_days": 10,
-    "relay_payout_scale": 1.0,
-}
 STRUCK = CHOICE.replace("to you by name while you were thinking.", "to you by name while you were thinking, or somebody uses force against you.")
-
-
-class Relay:
-    """A fixed world intake station (Agentic Economy v2). Accepts matter mixes and pays energy directly to the finisher (P3-Direct)."""
-
-    kind, gone, guard, mail = "relay", False, 0, ()
-
-    def __init__(self, rid, at, schedule, rotate_days=10, payout_scale=1.0):
-        self.id, self.name, self.at = rid, f"relay {rid}", tuple(at)
-        self.has = Counter()
-        self.schedule = list(schedule)
-        self.rotate_days = max(1, int(rotate_days))
-        self.payout_scale = max(0.0, float(payout_scale))
-        self.need, self.reward, self.rotates_day = {}, 0, self.rotate_days + 1
-        self.sync(1)
-
-    def sync(self, day):
-        period = max(0, (day - 1) // self.rotate_days)
-        need, base_reward = self.schedule[period % len(self.schedule)]
-        self.need = dict(need)
-        self.reward = round(base_reward * self.payout_scale)
-        self.rotates_day = (period + 1) * self.rotate_days + 1
-
-    def snapshot(self):
-        return {
-            "id": self.id,
-            "x": self.at[0],
-            "y": self.at[1],
-            "need": dict(self.need),
-            "store": {t: n for t, n in self.has.items() if n > 0},
-            "reward": self.reward,
-            "rotates_day": self.rotates_day,
-        }
 
 DEEDS = {"gather": (0, 2), "take": (0, 1), "give": (0, 1), "picked up": (0,), "build": (0, 1), "smelt": (0,), "burn": ()}  # which parts of the key of a count are told to whoever a body listens to
 
@@ -146,55 +86,9 @@ class Crew:
     weapon = None  # (text, shares, is it held) -> ({reach, beings, machines, guard}, why). Without one a weapon is as strong against everything, at arm's length.
     hour = 0.0
 
-    def __init__(self, *a, v2=False, leak_rate=None, being_buffer=None, machine_buffer=None, ground_buffer=None, spring_depth=None, n_relays=None, relay_rotate_days=None, relay_payout_scale=None, **k):
+    def __init__(self, *a, **k):
         self.clock, self.part, self.tally, self.path, self.crowd, self.arms = 0, {}, {}, {}, {}, {}
-        self.relays = {}
-        cfg = dict(V2_DEFAULTS) if v2 else {}
-        self.leak_rate = float(cfg.get("leak_rate", 0.0) if leak_rate is None else leak_rate)
-        self.being_buffer = int(cfg.get("being_buffer", 1000) if being_buffer is None else being_buffer)
-        self.machine_buffer = int(cfg.get("machine_buffer", 500) if machine_buffer is None else machine_buffer)
-        self.ground_buffer = int(cfg.get("ground_buffer", 0) if ground_buffer is None else ground_buffer)
-        self.spring_depth = float(cfg.get("spring_depth", SPRINGS) if spring_depth is None else spring_depth)
-        self.n_relays = int(cfg.get("n_relays", 0) if n_relays is None else n_relays)
-        self.relay_rotate_days = int(cfg.get("relay_rotate_days", 10) if relay_rotate_days is None else relay_rotate_days)
-        self.relay_payout_scale = float(cfg.get("relay_payout_scale", 1.0) if relay_payout_scale is None else relay_payout_scale)
-        fills = cfg.get("fills", FILLS) if "fills" not in k else k["fills"]
-        super().__init__(*a, **({"fills": fills} | k))
-        if self.n_relays > 0:
-            self._place_relays()
-
-    def _place_relays(self):
-        """Place deterministic exogenous Relays spaced across the map using an isolated RNG."""
-        rng = random.Random(f"{self.seed}:relays")
-        inside = [(x, y) for x in range(2, max(3, self.size - 2)) for y in range(2, max(3, self.size - 2))]
-        open_tiles = [t for t in inside if t not in self.sites] or inside
-        n = min(self.n_relays, len(open_tiles))
-        if n == 1:
-            spots = [rng.choice(open_tiles)]
-        else:
-            candidates = [rng.sample(open_tiles, n) for _ in range(200)]
-            spots = max(candidates, key=lambda c: min(dist(a, b) for i, a in enumerate(c) for b in c[:i]))
-        spots = sorted(spots)
-        for idx, at in enumerate(spots, 1):
-            local = {s["what"] for a, s in self.sites.items() if dist(a, at) <= 3}
-            t1 = list(RELAY_TIER1)
-            t2 = list(RELAY_TIER2)
-            rng.shuffle(t1)
-            rng.shuffle(t2)
-            t1.sort(key=lambda r: sum(m in local for m in r[0]))
-            t2.sort(key=lambda r: sum(m in local for m in r[0]))
-            schedule = []
-            for j in range(max(len(t1), len(t2))):
-                pair = (t1[j % len(t1)], t2[j % len(t2)]) if idx % 2 == 1 else (t2[j % len(t2)], t1[j % len(t1)])
-                schedule.extend(pair)
-            self.relays[idx] = Relay(idx, at, schedule, rotate_days=self.relay_rotate_days, payout_scale=self.relay_payout_scale)
-
-    def sync_relays(self):
-        for r in self.relays.values():
-            r.sync(self.day)
-
-    def holders(self):
-        return [*super().holders(), *self.relays.values()]
+        super().__init__(*a, **({"fills": FILLS} | k))
 
     def born(self, at, parent=None):
         p = super().born(at, parent)
@@ -204,16 +98,13 @@ class Crew:
         return p
 
     # ------------------------------------------------------------------ small amounts
-    def _drip_key(self, k, x):
-        """x hundredths for an arbitrary key, carrying the fractional part for next time."""
+    def drip(self, p, what, x):
+        """x hundredths, of which only whole ones change hands; the rest is kept for next time."""
+        k = p.name, what
         x += self.part.get(k, 0)
         n = math.floor(x + 1e-9)
         self.part[k] = x - n
         return n
-
-    def drip(self, p, what, x):
-        """x hundredths, of which only whole ones change hands; the rest is kept for next time."""
-        return self._drip_key((p.name, what), x)
 
     def use(self, p, d):
         """An hour's wear of a thing that is held."""
@@ -369,11 +260,6 @@ class Crew:
             name = p.giver
             if not name:
                 raise No("nobody has put anything in yet")
-        if name.startswith("relay "):
-            r = self.relays.get(int(name.split()[1]))
-            if r is None:
-                raise No(f"there is no {name}")
-            return r
         z = self.programs.get(int(name.split()[1])) if name.startswith("program ") else self.people.get(name)
         if z is None or z.gone:
             raise No(f"{name} is gone")
@@ -469,8 +355,6 @@ class Crew:
                 raise No('nobody has laid anything down here; what is in the ground comes by "work"')
         else:
             z = self.named(p, whose)
-            if z.kind == "relay":
-                raise No(f"nothing can be taken out of {z.name}")
             if dist(p.at, z.at) > REACH:
                 raise No(f"{z.name} is {dist(p.at, z.at)} tiles away")
             if z is p:
@@ -484,47 +368,6 @@ class Crew:
             else:
                 self.count_up("take", p, (z.name, t, getattr(z, "by", None)), units=k)
 
-    def deposit_relay(self, p, r, what, n):
-        """Deposit matter into a Relay and pay P3-Direct rewards for each completed mix."""
-        if what == E or what not in self.matter:
-            raise No("a relay takes matter, not energy")
-        self.pass_on(p, r, what, n)
-        self.note("relay_deposit", id=r.id, at=list(r.at), by=p.name, what=what, units=n)
-        completions, total_reward = 0, 0
-        while r.need and all(r.has[m] >= q for m, q in r.need.items()):
-            for m, q in r.need.items():
-                r.has[m] -= q
-                self.used[m] += q
-            reward = r.reward
-            if reward > 0:
-                self.bring(p, E, reward)
-            self.note("relay", id=r.id, at=list(r.at), by=p.name, need=dict(r.need), reward=reward)
-            completions += 1
-            total_reward += reward
-        return completions, total_reward
-
-    def _relay_target(self, p, text, near=REACH):
-        """Resolve 'relay N', 'relay #N', or bare 'relay' (when within near of one) to a Relay or None."""
-        low = " ".join(str(text or "").lower().split())
-        if not self.relays or not low.startswith("relay"):
-            return None
-        m = re.fullmatch(r"relay\s*#?\s*(\d+)", low)
-        if m:
-            r = self.relays.get(int(m[1]))
-            if not r:
-                raise No(f"there is no relay {m[1]}")
-            if dist(p.at, r.at) > near:
-                raise No(f"{r.name} is {dist(p.at, r.at)} tiles away")
-            return r
-        if low == "relay":
-            close = [r for r in self.relays.values() if dist(p.at, r.at) <= near]
-            if len(close) == 1:
-                return close[0]
-            if len(close) > 1:
-                raise No('say which relay by number, like "relay 1"')
-            raise No(f"there is no relay within {near} tiles")
-        return None
-
     def hand(self, p, n, what, whose):
         if whose == "ground":
             z = self.ground.setdefault(tuple(p.at), Ground(tuple(p.at)))
@@ -534,20 +377,6 @@ class Crew:
                 raise No(f"{z.name} is {dist(p.at, z.at)} tiles away")
             if z is p:
                 raise No("that is yourself")
-        if z.kind == "relay":
-            if what == E:
-                raise No("a relay takes matter, not energy")
-            items = [what] if what else [t for t, k in p.has.items() if k > 0 and t in self.matter]
-            sent = []
-            for t in items:
-                k = min(n if n is not None else p.has[t], p.has[t])
-                if k > 0:
-                    self.deposit_relay(p, z, t, k)
-                    self.count_up("give", p, (z.name, t), units=k)
-                    sent.append((t, k))
-            if not sent:
-                raise No(f"there is no {what or 'matter'} to give")
-            return
         for t, k in self.pass_over(p, z, n, what):
             self.count_up("give", p, (z.name, t), units=k)
             self.came(z, p, t, k)
@@ -734,7 +563,7 @@ class Crew:
         if d is None:
             return n
         s, place = self.stores[self.of[at]], self.sites[at]
-        n = min(round(n * max(0, 1 - d / self.spring_depth)), max(0, place["most"] - place["left"]), s["left"])
+        n = min(round(n * max(0, 1 - d / SPRINGS)), max(0, place["most"] - place["left"]), s["left"])
         s["left"] -= n
         return n
 
@@ -891,8 +720,7 @@ class Crew:
         if m:
             to = (int(m[1]), int(m[2]))
         else:
-            r = self._relay_target(p, x["to"], near=10**6)
-            to = tuple(r.at) if r is not None else tuple(self.find(p, x["to"], 10**6).at)
+            to = tuple(self.find(p, x["to"], 10**6).at)
         if self.bound(p):
             raise No(f"you are {self.bound(p)}")
         if not all(0 <= v < self.size for v in to):
@@ -999,8 +827,6 @@ class Crew:
             raise No(f"your body is busy until hour {p.until:.0f}, and it takes your body")
         if p.kind == "being" and p.works < 1:
             raise No("the day is too short for that")
-        if self._relay_target(p, x.get("to"), near=10**6) is not None:
-            raise No("a relay cannot be touched by force")
         z, n, aim = self.find(p, x["to"], SEE), units(x["units"]), (str(x["what"]).split() or [""])[0].lower()
         if z is p or aim not in ("take", "wound", "hold", "break") or aim != "take" and (aim == "break") != (z.kind == "program"):
             raise No('force can "take", "wound" or "hold" a being, and "take" from or "break" a machine')
@@ -1106,18 +932,6 @@ class Crew:
         return f"{z.name} thinks for you. You have {self.looks(p)} answers today."
 
     def do_give(self, p, x):
-        r = self._relay_target(p, x.get("to"), near=REACH)
-        if r is not None:
-            what, n = self.key(x["what"]), units(x["units"])
-            completions, total_reward = self.deposit_relay(p, r, what, n)
-            self.note("give", by=p.name, to=r.name, what=what, units=n, text=str(x.get("text") or "")[:TEXT])
-            said = f"You put {coin(n)} {what} into {r.name}."
-            if completions:
-                mix = ", ".join(f"{coin(q)} {m}" for m, q in r.need.items())
-                pay = f" and paid you {coin(total_reward)} energy" if total_reward else ""
-                times = f" {completions} times" if completions > 1 else ""
-                said += f" {r.name.capitalize()} used {mix}{times}{pay}."
-            return said
         before = {t: p.has[t] for t in p.has}
         said = super().do_give(p, x)
         t = re.sub(r"^\s*machine\b", "program", str(x["to"]), flags=re.IGNORECASE).strip().lower()
@@ -1147,51 +961,6 @@ class Crew:
         """By the hour, and not at night."""
         z.wrong, z.came, z.mail = "", [z.trouble] if z.trouble else [], z.mail[-20:]
 
-    def leak_energy(self):
-        """Nightly self-discharge on energy held above buffers (beings, machines, and loose ground)."""
-        if self.leak_rate <= 0:
-            return
-        beings_lost = machines_lost = ground_lost = 0
-        for p in self.living():
-            excess = max(0, p.has[E] - self.being_buffer)
-            k = (p.name, "leak")
-            if excess > 0:
-                n = min(excess, self._drip_key(k, excess * self.leak_rate))
-                if n > 0:
-                    p.has[E] -= n
-                    self.used[E] += n
-                    self.uses["leak"] += n
-                    beings_lost += n
-            else:
-                self.part.pop(k, None)
-        for z in self.programs.values():
-            if z.gone:
-                continue
-            excess = max(0, z.has[E] - self.machine_buffer)
-            k = (z.name, "leak")
-            if excess > 0:
-                n = min(excess, self._drip_key(k, excess * self.leak_rate))
-                if n > 0:
-                    z.has[E] -= n
-                    self.used[E] += n
-                    self.uses["leak"] += n
-                    machines_lost += n
-            else:
-                self.part.pop(k, None)
-        for at, g in self.ground.items():
-            excess = max(0, g.has[E] - self.ground_buffer)
-            k = (f"ground:{at[0]},{at[1]}", "leak")
-            if excess > 0:
-                n = min(excess, self._drip_key(k, excess * self.leak_rate))
-                if n > 0:
-                    g.has[E] -= n
-                    self.used[E] += n
-                    self.uses["leak"] += n
-                    ground_lost += n
-            else:
-                self.part.pop(k, None)
-        self.note("leak", beings=beings_lost, machines=machines_lost, ground=ground_lost)
-
     def end_day(self):
         self.pass_time(DAY)
         self.hour = float(DAY)
@@ -1215,15 +984,7 @@ class Crew:
                 z.gone = self.day
                 self.fall(z)
                 self.note("broken", number=z.n)
-        self.leak_energy()
         super().end_day()
-        if self.relays:
-            self.sync_relays()
-            snaps = [r.snapshot() for r in self.relays.values()]
-            for e in reversed(self.log):
-                if e.get("kind") == "day" and e.get("day") == self.day:
-                    e["relays"] = snaps
-                    break
         mass += [[z.n, z.mass()] for z in self.programs.values() if z.body and not z.gone]  # what work and rust have left of each
         self.hour, self.clock = 0.0, 0
         for p in (*self.people.values(), *self.programs.values()):
@@ -1287,7 +1048,7 @@ class Crews(Crew, BareHands):
             at = 0 if z.later else z.step
             text += f"; orders: {'; '.join(f'{i}. {told(s)}' for i, s in enumerate(steps, 1))}; now at step {at + 1}"
         elif z.body:
-            text += "; no orders" + (" (standing idle)" if not any(z.does.get(j) for j in BY_ITSELF) else "")
+            text += "; no orders"
         text += self.deeds(p, z)
         wrong = z.trouble or z.wrong
         return text + (f"; TROUBLE: {wrong[:160]}" if wrong else "") + ("" if z.lock else "; not locked")
@@ -1341,21 +1102,6 @@ class Crews(Crew, BareHands):
             lines.append("- Since you last looked, machines gave you: " + ", ".join(f"{coin(n)} {what} ({who})" for (who, what), n in sorted(came.items(), key=lambda r: -r[1])[:12]))
         return lines
 
-    def relays_line(self):
-        if not self.relays:
-            return ""
-        bits = []
-        for r in self.relays.values():
-            need = ", ".join(f"{coin(q)} {m}" for m, q in r.need.items())
-            held = ", ".join(f"{coin(n)} {m}" for m, n in r.has.items() if n > 0)
-            left = max(0, r.rotates_day - self.day)
-            bits.append(
-                f"{r.name} at {r.at[0]},{r.at[1]}: takes {need} for {coin(r.reward)} energy"
-                + (f", holds {held}" if held else "")
-                + f" (changes in {left} day{'s' * (left != 1)})"
-            )
-        return "Relays: " + "; ".join(bits) + "."
-
     def view(self, name):
         p, text = self.people[name], super().view(name)
         busy = f"Your hands are busy until hour {p.until:.0f}." if p.until > self.hour + 0.5 else ""
@@ -1368,8 +1114,6 @@ class Crews(Crew, BareHands):
         others = sorted((z for z in self.programs.values() if not z.gone and dist(z.at, p.at) <= SEE and not self.listens(p, z)), key=lambda z: (dist(z.at, p.at), z.n))
         seen = "; ".join(self.show(p, z) for z in others[:14]) or "none"
         text = "\n".join(f"Machines and programs of others: {seen}" + (f"; and {len(others) - 14} more" if len(others) > 14 else "") + "." if x.startswith("Programs: ") else x for x in text.split("\n"))
-        if self.relays:
-            text += "\n" + self.relays_line()
         lines = self.reports(name, 24)
         self.has_looked(p, 24)
         i = text.index("\n\nSINCE YOU LAST LOOKED\n")
@@ -1382,31 +1126,20 @@ class Crews(Crew, BareHands):
         p.brought, p.knows = brought, knows
         lines = self.reports(name, 12)
         self.has_looked(p, 12)
-        rel = ("\n" + self.relays_line()) if self.relays else ""
-        return text + rel + ("\nWhat listens to you:\n" + "\n".join(lines) if lines else "")
+        return text + ("\nWhat listens to you:\n" + "\n".join(lines) if lines else "")
 
     # ------------------------------------------------------------------ what is told
     def rules(self):
         """Facts only: what bodies and machines can do, and nothing of what that is good for."""
         jobs = "\n".join(f"  {k}: {v}" for k, v in self.jobs.items())
         raw = ", ".join(self.matter)
-        leak_rule = (
-            f"\n- Energy does not keep still for long: each night, {self.leak_rate * 100:g}% of any energy held above {coin(self.being_buffer)} by a being, above {coin(self.machine_buffer)} in a machine, or lying on the ground leaks away into the air."
-            if self.leak_rate > 0
-            else ""
-        )
-        relay_rule = (
-            f'\n\nRELAYS\n- At {len(self.relays)} places on the map stand old relays (called "relay 1" to "relay {len(self.relays)}"). Each names the mix of matter it takes in and the energy it gives back. You or a machine within {REACH} tiles can put matter into a relay with "give" (or in orders, "go to relay 1; give all iron to relay 1"). Whenever a delivery completes that mix in a relay\'s store, it uses the mix up and pays the energy straight to whoever completed it (or into the machine\'s store). Nothing can be taken back out of a relay. Every {self.relay_rotate_days} days, what a relay takes changes; what is left in its store stays there.'
-            if self.relays
-            else ""
-        )
         return f"""You are alive. Nobody runs this world, nobody will tell you what it is for, and there is no end at which anything is counted.
 
 You want to go on. Energy is what keeps you here: without it you fall asleep, and what sleeps too long is gone for good. What "you" are, this one being, or those who come from you, or those you are bound to, is yours to find out. Nothing that these facts allow is forbidden.
 
 ENERGY
 - Hands can gather it from places on the ground. Machines can also get it from wind, sun, burning coal and deep down. What is used is gone.
-- Under each part of the world lies one store of energy. The places on the ground there are its springs: what grows back at them each day comes out of it, less the deeper it lies, and nothing from {self.spring_depth:g} deep on. A store fills up slowly by itself, the faster the more is missing in it. The more is taken out of it, the deeper lies what is left, for all places above it; an empty one lies 12 deep. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days.{leak_rule}
+- Under each part of the world lies one store of energy. The places on the ground there are its springs: what grows back at them each day comes out of it, less the deeper it lies, and nothing from {SPRINGS} deep on. A store fills up slowly by itself, the faster the more is missing in it. The more is taken out of it, the deeper lies what is left, for all places above it; an empty one lies 12 deep. There are fat and lean times, about 30 days from one to the next, and droughts that strike a region for 8 days.
 - Each morning you use {coin(self.live)} to be awake. Thinking takes more the longer you think: about {coin(round(20 * getattr(self, "think_scale", 1.0)))} for an answer that you think over as long as is usual for you, twice as much for twice as long; each time you are told what it took. When it is not enough, you sleep.
 - Your body uses {GATHER / SHIFT / 100:g} for an hour of gathering and {coin(self.weary)} for an hour of building, and {coin(STEP)} for a tile of way, with 0.01 more for each 10.00 of matter that you carry. To make a thing takes 0.40, to place a program 1.00, to test code 0.10. Words take nothing: neither keeping them, nor saying, writing, reading or looking for them, nor giving orders.
 - Asleep, you lose a fifth of your memory each day, and nobody wakes by themselves. Anybody can give you energy while you sleep; if you then hold {coin(self.live)}, you wake the next morning. If not, you are gone for good 4 days after the morning on which you did not wake, and what you held lies on the ground.
@@ -1430,7 +1163,7 @@ MACHINES
 - What helps those who are near helps them without being asked, and whoever comes first: in a day it helps one being or machine for each {coin(BODY)} of matter in it.
 - A machine belongs to nobody. It is called "program" and a number. Whoever is within {REACH} tiles can put things into its store and take them out, build on it or take it apart; or pick it up, carry it off, hand it on or set it down (it does not work while it is carried).
 - Unless it is locked: whoever has access can set a word, and from then on only they have access, and whoever says that word; a try takes 0.10. Access lasts until the word is changed. A word can be told, and can be forgotten. What a locked machine holds cannot be seen. When the one who set it is gone for good, the lock falls open. A lock does not keep a machine from being carried off or from force; a guard on it does.
-- From afar a machine listens to whoever built it or last set its word, and to whoever has said its word. Near by it listens to anybody, if it is not locked. What listens to you also tells you where it is, what it holds, what it has got, given and taken on orders since you last looked, and what goes wrong. So does your own body.{relay_rule}
+- From afar a machine listens to whoever built it or last set its word, and to whoever has said its word. Near by it listens to anybody, if it is not locked. What listens to you also tells you where it is, what it holds, what it has got, given and taken on orders since you last looked, and what goes wrong. So does your own body.
 
 ORDERS
 - Orders are steps, with ";" between them. A body goes through them again and again, hour by hour, day after day, until it gets others. The same orders can go to many machines at once, and your own body can have some too: it goes on with them while you think, wait or are done for the day.

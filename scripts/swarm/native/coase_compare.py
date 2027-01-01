@@ -271,7 +271,9 @@ def summarize_run(game: dict) -> dict:
     relay_dep_evs = [e for e in log if e.get("kind") == "relay_deposit"]
     relay_energy = round(sum(float(e.get("reward") or 0) for e in relay_evs) / 100, 2)
     relay_deliverers = len({e.get("by") for e in relay_evs if e.get("by")})
-    relay_depositors = len({e.get("by") for e in relay_dep_evs if e.get("by")})
+    brought_names = {who for e in relay_evs for who in (e.get("brought") or {})}
+    relay_depositors = len(brought_names | {e.get("by") for e in relay_dep_evs if e.get("by")})
+    multi_contributor_relays = sum(len(e.get("brought") or {}) >= 2 for e in relay_evs)
     machine_freight = sum(
         1 for e in log if e.get("kind") == "give" and crews_counts.machine(e.get("by")) is not None and e.get("what") and e.get("what") != E
     )
@@ -323,6 +325,7 @@ def summarize_run(game: dict) -> dict:
         "relay_energy_paid": relay_energy,
         "relay_deliverers_distinct": relay_deliverers,
         "relay_depositors_distinct": relay_depositors,
+        "multi_contributor_relays": multi_contributor_relays,
         "machine_freight_deliveries": machine_freight,
         "energy_leaked_beings": leaked_beings,
         "energy_leaked_machines": leaked_machines,

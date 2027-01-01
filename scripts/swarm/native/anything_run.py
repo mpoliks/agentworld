@@ -35,7 +35,6 @@ def main():
     parser.add_argument("--words", choices=("free",), help="with --ground shared --live: words cost nothing and reach everywhere; the plan is docs/plans/free_words.md")
     parser.add_argument("--hands", choices=("bare",), help="with --words free: hands gather less energy, and no rule counts how many are there; the plan is docs/plans/bare_hands.md")
     parser.add_argument("--crews", action="store_true", help="with --hands bare: every body works by the hour, machines can walk and take orders; the plan is docs/plans/crews.md")
-    parser.add_argument("--v2", action="store_true", help="with --crews: enable Agentic Economy v2 (storage decay, tighter springs, multi-region P3-Direct relays; docs/plans/agentic_economy_v2.md)")
     parser.add_argument("--legend", action="store_true", help="with --crews: add the neutral transfer-field legend and uniform factual machine store rows (see docs/plans/phase2_coase.md)")
     parser.add_argument("--think-scale", type=float, default=1.0, help="multiplier on thinking energy cost (default 1.0; e.g. 0.25 for the low-transaction-cost Coasean arm)")
     parser.add_argument("--spend-approved", action="store_true")
@@ -56,16 +55,13 @@ def main():
         raise SystemExit("--crews goes with --hands bare")
     if a.legend and not a.crews:
         raise SystemExit("--legend goes with --crews")
-    if a.v2 and not a.crews:
-        raise SystemExit("--v2 goes with --crews")
     if a.think_scale <= 0:
         raise SystemExit("--think-scale must be positive")
     think_tag = "" if a.think_scale == 1.0 else f"-think{round(a.think_scale * 100)}"
-    name = f"{'v2-' if a.v2 else ''}{'legend-' if a.legend else ''}{'crews-' if a.crews else ''}{'bare-' if a.hands else ''}{'free-' if a.words else ''}{'live-' if a.live else ''}{a.ground or 'written' if a.ground or a.written else 'recorded' if a.recorded else 'anything'}-{a.seed}{a.again}{think_tag}{f'-of-{a.people}' if a.people != handover.PEOPLE else ''}"
+    name = f"{'legend-' if a.legend else ''}{'crews-' if a.crews else ''}{'bare-' if a.hands else ''}{'free-' if a.words else ''}{'live-' if a.live else ''}{a.ground or 'written' if a.ground or a.written else 'recorded' if a.recorded else 'anything'}-{a.seed}{a.again}{think_tag}{f'-of-{a.people}' if a.people != handover.PEOPLE else ''}"
     deal = handover.seats(a.seed, False, a.people)
     world_cls = (LegendCrews if a.legend else Crews) if a.crews else BareHands if a.hands else FreeWords if a.words else {("shared", True): Live, ("apart", True): LiveApart, ("shared", False): Shared, ("apart", False): Apart}[a.ground, a.live] if a.ground else Recorded if a.recorded else Written if a.written else Anything
-    world_kwargs = {"v2": True} if a.v2 else None
-    sandbox_run.play(name, days=a.days, people=a.people, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=world_cls, think_scale=a.think_scale, world_kwargs=world_kwargs)
+    sandbox_run.play(name, days=a.days, people=a.people, seed=a.seed, panel=handover.PANEL, judge=handover.JUDGE, cap=a.cap, deal=deal, whole=handover.AGAIN, world=world_cls, think_scale=a.think_scale)
     handover.ended(name, a.days + 1)
 
 

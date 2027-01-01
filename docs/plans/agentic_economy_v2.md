@@ -2,7 +2,7 @@
 
 *Architectural specification drafted by Antigravity for Marek Poliks (1 Jan 2027), grounded in the empirical closeout of Map 1650 ([map-1650.md](../findings/map-1650.md), [map-1650-scorecard.md](../findings/map-1650-scorecard.md)) and Map 1751 ([crews-1751.md](../findings/crews-1751.md)).*
 
-*Status: **Locked for v2 engine build & zero-cost calibration by Antigravity (per Marek, 1 Jan 2027), incorporating Roberto Alonso Trillo's pre-calibration design review (`docs/research/crews-v2-review.md`, `79b2a84`).** Fresh maps `1752–1754` remain sealed until 16-seed calibration passes.*
+*Status: **Engine & calibration owned by Claude Code (`claude/heuristic-antonelli-de6b10`, `scripts/swarm/native/relays.py` + `relays_check.py`); WORLD LAB & `coase_compare.py` owned by Antigravity; independent review by Roberto Alonso Trillo (`docs/research/crews-v2-review.md`).** Fresh maps `1752–1754` remain sealed until calibration passes.*
 
 ---
 
@@ -74,14 +74,13 @@ So engine implementation (`crews.py`) and WORLD LAB 3D visualization / `coase_co
   {"id": 1, "x": 14, "y": 8, "need": {"iron": 400, "salt": 400}, "store": {"iron": 200}, "reward": 2400, "rotates_day": 10}
   ```
   *(Units in hundredths in raw `game.json`, converted to float units in `console.py` snapshots just like `energy`/`matter`.)*
-- **Relay deposit & completion log events (`log`):**
+- **Relay completion log event (`log`):**
   ```json
-  {"kind": "relay_deposit", "day": 6, "hour": 14.0, "id": 1, "at": [14, 8], "by": "Orla", "what": "iron", "units": 400}
-  {"kind": "relay", "day": 6, "hour": 14.5, "id": 1, "at": [14, 8], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400}
+  {"kind": "relay", "day": 6, "hour": 14.5, "id": 1, "at": [14, 8], "by": "Mirt", "need": {"iron": 400, "salt": 400}, "reward": 2400, "brought": {"Orla": {"iron": 400}, "Mirt": {"salt": 400}}}
   ```
 - **Nightly storage leak summary event (`log`):**
   ```json
-  {"kind": "leak", "day": 6, "beings": 320, "machines": 1450, "ground": 0}
+  {"kind": "leak", "day": 6, "beings": 320, "machines": 1450, "ground": 50}
   ```
 
 ---
