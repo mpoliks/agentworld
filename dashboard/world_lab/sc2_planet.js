@@ -677,13 +677,40 @@ export class UnifiedPlanetEngine {
     this.buildings = Object.fromEntries(KINDS.map((k) => [k, figure(`${base}/buildings/${k}.png`, { anchor: [0.5, 0.09] })]));
     this.units = Object.fromEntries(['deepseek41', 'qwen4', 'inkling2mini', 'gptoss120b', 'gemma4', 'kimi31pro'].map((k) => [k, figure(`${base}/units/${k}.png`, { anchor: [0.5, 0.07] })]));
     this.pods = figure(`${base}/units/stasis.png`, { anchor: [0.5, 0.2] });
-    this.crystals = figure(`${base}/resources/salt.png`, { anchor: [0.5, 0.14], stainLightOnly: true, room: 256 });
+    // Varied 3D-CGI geological & organic deposit sprites (no single recycled crystal for all materials)
+    this.resSprites = {
+      mineral: figure(`${base}/resources/mineral.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 256 }),
+      deep: figure(`${base}/resources/deep.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 128 }),
+      salt: figure(`${base}/resources/salt.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 256 }),
+      ore_rock: figure(`${base}/resources/ore_rock.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 512 }),
+      coal_vent: figure(`${base}/resources/coal_vent.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 256 }),
+      timber_scrub: figure(`${base}/resources/timber_scrub.png`, { anchor: [0.5, 0.14], stainLightOnly: true, room: 512 }),
+      clay_mesa: figure(`${base}/resources/clay_mesa.png`, { anchor: [0.5, 0.12], stainLightOnly: true, room: 256 }),
+    };
+    this.crystals = this.resSprites.salt;
+    // Four bespoke 3D-CGI Frontier Anomaly monument landmarks
+    this.anomSprites = {
+      vitrified_ring: figure(`${base}/resources/anom_ring.png`, { anchor: [0.5, 0.12], room: 32 }),
+      pitch_dome: figure(`${base}/resources/anom_dome.png`, { anchor: [0.5, 0.12], room: 32 }),
+      grooved_monolith: figure(`${base}/resources/anom_monolith.png`, { anchor: [0.5, 0.10], room: 32 }),
+      luminescent_sink: figure(`${base}/resources/anom_sink.png`, { anchor: [0.5, 0.12], room: 32 }),
+    };
     this.signs = new FigureBatch(makeSignSheet(), this.shared, { cells: 4, anchor: [0.5, 0.1], solid: false });
-    this.onGround = new SoftBatch(2, 1024);
+    this.onGround = new SoftBatch(2, 2048);
     this.inAir = new SoftBatch(6, 512);
     this.ribbons = new RibbonBatch(1024);
     this.scene.add(this.signs.mesh, this.onGround.mesh, this.inAir.mesh, this.ribbons.mesh);
-    this.batches = [...Object.values(this.buildings), ...Object.values(this.units), this.pods, this.crystals, this.signs, this.onGround, this.inAir, this.ribbons];
+    this.batches = [
+      ...Object.values(this.buildings),
+      ...Object.values(this.units),
+      this.pods,
+      ...Object.values(this.resSprites),
+      ...Object.values(this.anomSprites),
+      this.signs,
+      this.onGround,
+      this.inAir,
+      this.ribbons,
+    ];
 
     // close-up detail: first without, then with the pictures of sand and rock
     const [tile, slopes] = makeDetailTile();
@@ -1376,13 +1403,51 @@ export class UnifiedPlanetEngine {
   }
 
   // ------------------------------------------------------------------ what lies on the ground
+  // Map every raw material to its bespoke 3D geological/organic silhouette, aspect ratio, and subtle tint weight.
+  _resourceVisual(key, deep) {
+    if (key === 'energy') {
+      return deep
+        ? { sprite: 'deep', sx: 0.48, sy: 0.52, stain: 0.08, glow: 0.22 }
+        : { sprite: 'mineral', sx: 0.42, sy: 0.46, stain: 0.12, glow: 0.16 };
+    }
+    if (key === 'quartz') return { sprite: 'salt', sx: 0.44, sy: 0.50, stain: 0.28, glow: 0.16 };
+    if (key === 'salt') return { sprite: 'salt', sx: 0.56, sy: 0.34, stain: 0.14, glow: 0.08 };
+    if (key === 'ore') return { sprite: 'ore_rock', sx: 0.54, sy: 0.48, stain: 0.0, glow: 0.06 };
+    if (key === 'copper') return { sprite: 'ore_rock', sx: 0.52, sy: 0.44, stain: 0.46, glow: 0.10 };
+    if (key === 'stone') return { sprite: 'ore_rock', sx: 0.58, sy: 0.40, stain: 0.42, glow: 0.04 };
+    if (key === 'obsidian') return { sprite: 'ore_rock', sx: 0.46, sy: 0.52, stain: 0.56, glow: 0.08 };
+    if (key === 'sulfur') return { sprite: 'coal_vent', sx: 0.54, sy: 0.46, stain: 0.0, glow: 0.12 };
+    if (key === 'coal') return { sprite: 'coal_vent', sx: 0.56, sy: 0.42, stain: 0.42, glow: 0.05 };
+    if (key === 'timber') return { sprite: 'timber_scrub', sx: 0.58, sy: 0.52, stain: 0.0, glow: 0.04 };
+    if (key === 'fibre') return { sprite: 'timber_scrub', sx: 0.54, sy: 0.42, stain: 0.32, glow: 0.05 };
+    if (key === 'herbs') return { sprite: 'timber_scrub', sx: 0.50, sy: 0.40, stain: 0.44, glow: 0.08 };
+    if (key === 'resin') return { sprite: 'timber_scrub', sx: 0.52, sy: 0.48, stain: 0.34, glow: 0.10 };
+    if (key === 'clay') return { sprite: 'clay_mesa', sx: 0.60, sy: 0.44, stain: 0.0, glow: 0.05 };
+    if (key === 'sand') return { sprite: 'clay_mesa', sx: 0.64, sy: 0.36, stain: 0.46, glow: 0.05 };
+    return { sprite: 'ore_rock', sx: 0.50, sy: 0.44, stain: 0.30, glow: 0.06 };
+  }
+
   _drawCrystals(snapshot) {
     const sites = snapshot.terrain?.sites || []; const unit = this._unit;
     if (sites !== this._sitesOf) {
       this._sitesOf = sites;
       this._crystals = sites.filter((s) => (s.left || 0) > 0.1).map((s) => {
         const { u, v } = this.gridToUV(s.x, s.y); const n = this._uvToNormal(u, v);
-        return { x: s.x, y: s.y, n, pos: n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v)), color: crystalColor(s.what), key: materialKey(s.what), full: clamp((s.left || 0) / Math.max(1, s.most || 50), 0.15, 1), deep: (s.deep || 0) > 0, flip: hash(`${s.x},${s.y}`) > 0.5 ? 1 : -1, what: s.what };
+        const key = materialKey(s.what);
+        const deep = (s.deep || 0) > 0;
+        const vis = this._resourceVisual(key, deep);
+        const h = hash(`${s.x},${s.y}`);
+        return {
+          x: s.x, y: s.y, n,
+          pos: n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v)),
+          color: crystalColor(s.what),
+          key, vis,
+          full: clamp((s.left || 0) / Math.max(1, s.most || 50), 0.18, 1),
+          deep,
+          flip: h > 0.5 ? 1 : -1,
+          jitter: 0.90 + 0.22 * fract(h * 13.7),
+          what: s.what,
+        };
       });
     }
     const covered = new Set();
@@ -1390,11 +1455,16 @@ export class UnifiedPlanetEngine {
     for (const c of this._crystals) {
       c.shown = !covered.has(`${c.x},${c.y}`);
       if (!c.shown) continue;
-      const size = unit * (c.key === 'energy' ? 0.36 : 0.46) * (0.62 + 0.38 * Math.sqrt(c.full));
-      c.size = size;
-      this.crystals.add(c.pos, size * c.flip, size, { tint: c.color, stain: c.key === 'salt' ? 0.35 : 0.9 });
-      this.onGround.add(c.pos, c.n, size * 0.52, BLACK, 0.62, 1);
-      this.onGround.add(c.pos, c.n, size * 0.85, c.color, 0.10 + (c.deep ? 0.10 : 0), 0);
+      const scale = (0.64 + 0.36 * Math.sqrt(c.full)) * c.jitter;
+      const w = unit * c.vis.sx * scale;
+      const h = unit * c.vis.sy * scale;
+      c.size = Math.max(w, h);
+      const batch = this.resSprites[c.vis.sprite] || this.resSprites.ore_rock;
+      batch.add(c.pos, w * c.flip, h, c.vis.stain > 0 ? { tint: c.color, stain: c.vis.stain } : {});
+      this.onGround.add(c.pos, c.n, w * 0.56, BLACK, 0.58, 1);
+      if (c.vis.glow > 0.05 || c.deep) {
+        this.onGround.add(c.pos, c.n, w * 0.88, c.color, c.vis.glow + (c.deep ? 0.08 : 0), 0);
+      }
     }
   }
 
@@ -1443,17 +1513,25 @@ export class UnifiedPlanetEngine {
       const { u, v } = this.gridToUV(a.x, a.y);
       const n = this._uvToNormal(u, v);
       const pos = n.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
-      const size = unit * (a.active ? 1.08 : 0.82);
+      const baseScale = a.active ? 1.24 : 1.06;
+      const aspect = a.archetype === 'grooved_monolith' ? [1.02, 1.26]
+        : a.archetype === 'luminescent_sink' ? [1.18, 1.02]
+          : a.archetype === 'pitch_dome' ? [1.12, 1.02]
+            : [1.14, 1.12];
+      const w = unit * baseScale * aspect[0];
+      const h = unit * baseScale * aspect[1];
+      const size = Math.max(w, h);
       const col = this._anomColors[a.archetype] || this._anomDefault;
       const pulse = 0.88 + 0.12 * Math.sin(now * (a.active ? 3.2 : 1.5) + (a.id || 0));
-      this.crystals.add(pos, size * 0.72, size * 1.15, { tint: col, stain: a.active ? 0.95 : 0.55 });
-      this.onGround.add(pos, n, size * 0.64, BLACK, 0.70, 1);
-      this.onGround.add(pos, n, size * (a.active ? 1.35 : 0.95) * pulse, col, a.active ? 0.85 : 0.52, 0, 1, 0.88, 0.048);
+      const batch = this.anomSprites[a.archetype] || this.anomSprites.vitrified_ring;
+      batch.add(pos, w, h, { bright: a.active ? 0.28 : 0.04 });
+      this.onGround.add(pos, n, w * 0.58, BLACK, 0.72, 1);
+      this.onGround.add(pos, n, w * (a.active ? 1.18 : 0.86) * pulse, col, a.active ? 0.78 : 0.42, 0, 1, 0.88, 0.048);
       if (a.active || a.discovered) {
-        const top = this._tmp[6].copy(pos).addScaledVector(n, size * (a.active ? 2.2 : 1.1));
-        this.ribbons.add(pos, top, col, (a.active ? 0.75 : 0.35) * pulse, 0, Math.max(2, size * 0.14 * this._pixelsAt(pos)));
+        const top = this._tmp[6].copy(pos).addScaledVector(n, h * (a.active ? 1.9 : 1.05));
+        this.ribbons.add(pos, top, col, (a.active ? 0.72 : 0.32) * pulse, 0, Math.max(2, size * 0.12 * this._pixelsAt(pos)));
       }
-      this._anomalies.push({ id: a.id, x: a.x, y: a.y, pos, n, size, height: size * 1.15, title: a.title || `Anomaly #${a.id}`, active: Boolean(a.active), discovered: Boolean(a.discovered), col });
+      this._anomalies.push({ id: a.id, x: a.x, y: a.y, pos, n, size, height: h, title: a.title || `Anomaly #${a.id}`, active: Boolean(a.active), discovered: Boolean(a.discovered), col });
     }
     for (const st of steles) {
       if (!Number.isFinite(st.x) || !Number.isFinite(st.y)) continue;

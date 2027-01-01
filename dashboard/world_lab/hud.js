@@ -404,8 +404,23 @@ export class WorldLabHUD {
       const relay = (snap?.relays || snap?.terrain?.relays || []).find((r) => r.x === site.x && r.y === site.y);
       const anom = (snap?.anomalies || []).find((a) => a.x === site.x && a.y === site.y);
       const stele = (snap?.steles || []).find((st) => st.x === site.x && st.y === site.y);
-      const pic = relay || anom ? 'deep' : (site.deep || 0) > 20 ? 'deep' : /copper/.test(site.what || '') ? 'copper' : /salt/.test(site.what || '') ? 'salt' : 'mineral';
-      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/${relay || anom ? 'buildings/mind' : `resources/${pic}`}.png" alt=""></div>${tag(anom ? `anomaly ${anom.id}` : relay ? `relay ${relay.id}` : stele ? `stele ${stele.id}` : `${site.x},${site.y}`, anom ? '#d7a8ff' : '#7ff2ff')}`);
+      const anomPic = {
+        vitrified_ring: 'resources/anom_ring',
+        pitch_dome: 'resources/anom_dome',
+        grooved_monolith: 'resources/anom_monolith',
+        luminescent_sink: 'resources/anom_sink',
+      };
+      const wLow = String(site.what || '').toLowerCase();
+      const resPic = (site.deep || 0) > 20 ? 'resources/deep'
+        : /energy/.test(wLow) ? 'resources/mineral'
+          : /salt|quartz/.test(wLow) ? 'resources/salt'
+            : /coal|sulfur/.test(wLow) ? 'resources/coal_vent'
+              : /timber|fibre|fiber|herb|resin|wood/.test(wLow) ? 'resources/timber_scrub'
+                : /clay|sand/.test(wLow) ? 'resources/clay_mesa'
+                  : /ore|copper|stone|obsidian|iron/.test(wLow) ? 'resources/ore_rock'
+                    : 'resources/mineral';
+      const picPath = anom ? (anomPic[anom.archetype] || 'resources/anom_ring') : relay ? 'buildings/mind' : resPic;
+      put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/${picPath}.png" alt=""></div>${tag(anom ? `anomaly ${anom.id}` : relay ? `relay ${relay.id}` : stele ? `stele ${stele.id}` : `${site.x},${site.y}`, anom ? '#d7a8ff' : '#7ff2ff')}`);
       const here = (snap?.people || []).filter((p) => p.alive && p.x === site.x && p.y === site.y);
       const relayNeed = relay ? Object.entries(relay.need || {}).map(([k, v]) => `<b>${num(v, 1)}</b> ${esc(k)}`).join(', ') : '';
       const relayStore = relay ? Object.entries(relay.store || {}).filter(([, v]) => Number(v) > 0).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ') : '';

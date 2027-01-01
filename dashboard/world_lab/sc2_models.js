@@ -251,10 +251,16 @@ const MATERIALS = {
   clay: 0xdd9450,
   stone: 0xb4bbc0,
   fibre: 0xa6d463,
+  timber: 0xc2935b,
+  sulfur: 0xebd346,
+  quartz: 0xc8deff,
+  herbs: 0x6dd68c,
+  resin: 0xf5aa36,
+  obsidian: 0x5c517a,
   iron: 0x9fb6cc,
   glass: 0xb6f2e2,
 };
-const OTHER_NAMES = { metal: 'ore', rust: 'ore', wood: 'fibre', fiber: 'fibre', plant: 'fibre', rock: 'stone', chalk: 'salt', amber: 'energy' };
+const OTHER_NAMES = { metal: 'ore', rust: 'ore', wood: 'timber', fiber: 'fibre', plant: 'herbs', rock: 'stone', chalk: 'salt', amber: 'resin' };
 
 export function materialKey(what) {
   const w = String(what || '').toLowerCase();
@@ -271,7 +277,13 @@ export function materialColor(what) {
 // Crystals are seen against the ground and not as light against the dark: coal and stone are darker there.
 export function crystalColor(what) {
   const k = materialKey(what);
-  return new THREE.Color(k === 'coal' ? 0x3a3d4e : k === 'stone' ? 0x848c92 : k === 'energy' ? 0xffc230 : MATERIALS[k]);
+  return new THREE.Color(
+    k === 'coal' ? 0x3a3d4e
+      : k === 'stone' ? 0x9aa4ac
+        : k === 'obsidian' ? 0x3d3556
+          : k === 'energy' ? 0x5ce8ff
+            : MATERIALS[k],
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -294,7 +306,15 @@ const STONE = 7;
 const FIBRE = 8;
 const KINDS = 9;
 const GROUND_OF = {
-  coal: COAL, salt: SALT, copper: COPPER, ore: ORE, iron: ORE, sand: SAND, glass: SAND, clay: CLAY, stone: STONE, fibre: FIBRE, energy: PLAIN,
+  coal: COAL, sulfur: COAL, obsidian: COAL,
+  salt: SALT, quartz: SALT,
+  copper: COPPER,
+  ore: ORE, iron: ORE,
+  sand: SAND, glass: SAND,
+  clay: CLAY,
+  stone: STONE,
+  fibre: FIBRE, timber: FIBRE, herbs: FIBRE, resin: FIBRE,
+  energy: PLAIN,
 };
 
 // Three tones for each kind of ground (dark, middle, light), in sRGB from 0 to 1.
