@@ -152,6 +152,22 @@ Nothing is added to the list afterwards without saying so.
 
 **Orders that never began, found on day 15.** A being whose body had no orders yet gave it some, at an hour that the others had not all got to. The order was taken down, stood on its page, and never began. At least nine beings lost some or many of their orders this way; Veda gave them anew on every day from day 6 on. What the page promised did not happen, so this is mended in the copy that plays this world too. It counts from the day on which the next stretch begins (day 21, or earlier if the machine starts again before that). What the world moved until then is somewhat too little.
 
+### What day 20 shows
+
+One map, with the orders fault in it until day 20. Counted from the log; the deals were read.
+
+1. **Machines do not pay yet, and the reserves are nearly used up.** Beings held 1,250 energy on the first morning and 334 on the evening of day 20; 39 of the 48 who live are awake, and three have died (Vole, Arlo, Aldo). Hands brought in 49 on day 20 and machines 15 (33 and 16 on day 1, 40 and 21 on day 10). Income of about 63 a day is nearly what is used, and so the fall has slowed from about 100 a day in the first days to about 11. Of all energy used, 47% went into thinking, 24% into staying awake, 18% into gathering and 10% into moving. The ten richest hold 69% of it; the ten richest of each day have held 230 to 300 between them all along, while everybody else went from 925 on the second morning to 105.
+2. **It does not move more as it goes on.** About 1,000 things a day from day 5 on. What bodies and machines do by order has grown (from 269 on day 4 to 634), what is done by hand has shrunk (from 581 to 355). Eleven of 23 machines did something on day 20. Scripted owners had 229 machines and did 6,651 things on day 12.
+3. **The mended answers did not lessen the refusals:** 31 a day over the last ten days. Want of energy is the commonest reason. About 50 clay and 16 clay lie unused in the two machines at 5,14, neither of which was ever finished.
+4. **Trade is real.** 52 pairs swapped energy for matter. Gord buys clay from Nero at 1 energy a unit, has paid for it on fourteen days, and sold it on to Wold at 1.5 and back to Nero at 1.25, some of it against what Gord owed Nero for clay. Vint supplies Wisp with clay and stone on order, with an advance, part payments and a settled balance.
+5. **One business that runs.** Mirt's firebox has burnt coal on each of the last 16 days, 99 energy in all, with coal from eight others and a standing rate of 3 coal for 2 energy. Nobody was found who works for a wage. The five owners with most matter in machines have 53% of it.
+
+**Energy that nobody uses.** Hode's furnace holds 42.5 energy, and Hode, who owns it and stands two tiles away, asked others for half an energy again and again and fell asleep. It stands on Hode's page, and Hode wrote it down ("plenty of energy"), and never took any of it. In all 155 energy lie in machines, nearly half as much as all beings hold.
+
+**A share in nothing.** Kern gave 41 stone, 8 salt and 5 fibre for two fifths of what Aldo's deep machine at 25,22 would lift. The page said from the first day that the store there "cannot be reached from here". Both repeated how deep it lies and left that out. Aldo noted on day 11 that the machine was stuck, put the shares in writing on day 12, and died on the evening of day 20. The machine never lifted anything.
+
+**Stopped by the machine on day 23.** The computer that runs this world started again. Day 23 is carried on from its morning with the answers already given. The mended orders count from day 21.
+
 ## Force lands at once, in worlds after 1650
 
 Until now force was settled in the night, when everybody had acted. On day 11 Crue asked Pram for 4 energy that had been owed for a day, said that they would otherwise collect it by force, and did. Neither could see that day what came of it, and Pram went on to look for Crue in order to pay. Marek decided that force is to act at once.
