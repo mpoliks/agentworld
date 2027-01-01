@@ -1,19 +1,14 @@
-"""Real-time visual console server for Agentworld native open-physics worlds.
+"""The server of WORLD LAB, a viewer for worlds of beings, in the manner of Alpha Centauri.
 
-Serves the Alpha Centauri-style tactical strategy UI (``dashboard/console.html``)
-with three integrated modes:
+It serves ``dashboard/console.html`` and ``dashboard/world_lab/`` and gives them three kinds of worlds:
 
-1. **Live Playable World** — runs a real ``BareHands`` / ``FreeWords`` / ``Shared``
-   simulation in memory at $0 with autonomous economic agents, SSE streaming,
-   and full real-time intervention (possess any agent seat to run real engine
-   actions, or apply world-level physics/groundwater/announcement interventions).
-2. **Recorded Game Replay** — plays back any committed history under
-   ``outputs/native/whole/*.json`` (e.g. ``free-live-shared-1600``) with real
-   reconstructed terrain, animated trade/speech arcs, public boards, and live
-   ``institutions_v2`` telemetry.
-3. **Live Run Tail** — watches any active hosted run under
-   ``.agentworld/runs/sandbox-*/game.json`` and pushes new days over SSE as
-   models play.
+1. **Recorded worlds**: the histories under ``outputs/native/whole/*.json``, which models played, and the runs kept on this computer
+   under ``.agentworld/runs/native/sandbox-*/``. The page opens on the newest of them.
+2. **A running world**: the ``game.json`` of a run is watched, and each new day is passed on as it is written.
+3. **A demo**: a ``BareHands``, ``FreeWords`` or ``Shared`` world in memory whose beings are moved by a script and not by models. It costs
+   nothing, it says everywhere that it is a demo, and it begins only when somebody asks for it. In it one can play a being.
+
+What is sent, and what it means, is written down in ``dashboard/world_lab/README.md``.
 
     .venv/bin/python -m scripts.swarm.native.console --port 8777
 """
@@ -21,13 +16,19 @@ with three integrated modes:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
+import math
 import queue
 import random
+import re
+import subprocess
 import threading
 import time
+import traceback
 import webbrowser
-from collections import Counter, defaultdict
+from collections import Counter, OrderedDict, defaultdict
+from collections.abc import Callable
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,8 +36,9 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from scripts.swarm.native import console_archive, console_events, handover, institutions_v2
 from scripts.swarm.native import hive_run as hr
-from scripts.swarm.native.anything import FIRST
+from scripts.swarm.native.anything import FIRST, RATED
 from scripts.swarm.native.bare_hands import BareHands
+from scripts.swarm.native.console_archive import machine, room, shorten
 from scripts.swarm.native.free_words import FreeWords
 from scripts.swarm.native.sandbox import BODY, E, dist
 from scripts.swarm.native.shared import Shared
@@ -46,6 +48,15 @@ DASHBOARD_HTML = ROOT / "dashboard" / "console.html"
 WORLD_LAB_DIR = ROOT / "dashboard" / "world_lab"
 WHOLE_DIR = ROOT / "outputs" / "native" / "whole"
 LIVE_EXPORT_DIR = ROOT / "outputs" / "native" / "console_exports"
+
+SCRIPT = "script"  # what stands where the name of a model would, for beings that no model plays
+DEMO_SEED = 9001  # no world that models played or are to play begins with it
+DEMO_LABEL = "Demo: moved by a script, not by models"
+GROUND = "the ground"  # to whom one gives what one puts down
+RUNNING = 20 * 60  # seconds since the last change within which a run counts as going on
+DAY_WORDS, ALL_WORDS = 60_000, 6_000_000  # characters of text in a day's frame, and in all frames of a world together
+PAGES, LINES, LINE = 20, 8, 240  # of the shared pages a frame carries: how many, the last lines of each, and characters of a line
+SCORED_AT_ONCE = 60_000  # events; the scorecard of a longer history comes by itself, for it takes seconds
 
 STATIC_MIME_TYPES = {
     ".js": "application/javascript; charset=utf-8",
@@ -70,6 +81,7 @@ WORLD_CLASSES = {
 }
 
 FIRST_ABOUTS = {row[1] for row in FIRST}
+FIRST_BODIES = {about: ({job: RATED[job]}, sum(body.values())) for job, about, body, _ in FIRST}  # what the first machines do, and how much matter is in them
 
 
 def _machine_kind(about: str, does: dict | None = None, deep_energy: float = 0.0) -> str:
@@ -117,6 +129,7 @@ def _gini(values: list[float]) -> float:
 
 
 def _terrain_from_world(w) -> dict:
+    """The ground of a world: its places, its stores, and where its regions lie."""
     sites = []
     for (x, y), s in sorted(w.sites.items()):
         sites.append({
@@ -137,164 +150,89 @@ def _terrain_from_world(w) -> dict:
             "most": round(float(st["most"]) / 100.0, 1),
             "pct": round(100.0 * st["left"] / max(1.0, st["most"]), 1),
         })
-    return {"size": w.size, "sites": sites, "stores": stores, "matter": list(w.matter)}
+    out = {"known": True, "size": w.size, "sites": sites, "stores": stores, "matter": list(w.matter)}
+    regions = []
+    for what, at in getattr(w, "centres", {}).items():
+        far = [dist(a, at) for a, s in w.sites.items() if s["what"] == what and (what != E or s.get("deep"))]
+        near = [d for d in far if d <= w.size / 6]  # a place that its region has drawn to itself lies within this of the centre
+        regions.append({"x": at[0], "y": at[1], "what": what, "r": max(near, default=0), "places": len(near), "of": len(far), **({"deep": True} if what == E else {})})
+    return {**out, "regions": regions} if regions else out
 
 
-def _live_world_snapshot(
-    w,
-    minds: dict[str, str],
-    possessed: set[str],
-    interventions: list[dict],
-    *,
-    pause_for_human: bool = False,
-    awaiting_human: bool = False,
-) -> dict:
-    """Extract a compact real-time state frame directly from a live BareHands/FreeWords world."""
-    people = []
-    energies = []
-    for p in w.people.values():
-        en = round(float(p.has[E]) / 100.0, 2)
-        if not p.gone:
-            energies.append(en)
-        inv = {k: round(float(v) / 100.0, 2) for k, v in p.has.items() if v > 0 and k != E}
-        people.append({
-            "name": p.name,
-            "model": minds.get(p.name, "scripted"),
-            "x": p.at[0],
-            "y": p.at[1],
-            "awake": bool(p.awake) and not bool(p.gone),
-            "alive": not bool(p.gone),
-            "energy": en,
-            "works": int(p.works),
-            "inv": inv,
-            "possessed": p.name in possessed,
-            "asleep_days": int(getattr(p, "asleep", 0)),
-        })
+def _recorded_terrain(game: dict) -> dict:
+    """The ground of a recorded world as it was on the first morning, or ``known: False`` if it cannot be made again."""
+    w = console_archive.rebuild(game)
+    if w is not None:
+        return _terrain_from_world(w)
+    seen = [v for e in game.get("log") or [] if e["kind"] == "day" for row in (*e["people"].values(), *e["programs"].values()) for v in row[0]]
+    return {"known": False, "size": max(seen, default=27) + 1, "sites": [], "stores": [], "matter": []}
 
-    machines = []
-    builders_by_prog: dict[int, set[str]] = defaultdict(set)
-    deep_by_prog: Counter[int] = Counter()
-    for e in w.log:
-        if e.get("kind") == "build":
-            builders_by_prog[int(e["number"])].add(e["by"])
-        elif e.get("kind") == "gather" and e.get("what") == E and str(e.get("by", "")).startswith("program ") and (e.get("source") == "deep" or e.get("deep")):
-            deep_by_prog[int(str(e["by"]).split()[1])] += float(e.get("got", 0)) / 100.0
 
-    for z in w.programs.values():
-        if z.gone:
-            continue
-        machines.append({
-            "id": z.n,
-            "name": z.name,
-            "maker": z.by,
-            "x": z.at[0],
-            "y": z.at[1],
-            "about": z.about,
-            "does": {k: round(float(v), 2) for k, v in z.does.items() if v},
-            "kind": _machine_kind(z.about, z.does, deep_by_prog[z.n]),
-            "strength": round(float(z.strength()), 2),
-            "matter_total": round(sum(z.body.values()) / 100.0, 1),
-            "energy": round(float(z.has[E]) / 100.0, 2),
-            "locked": bool(z.lock),
-            "builders": sorted(builders_by_prog[z.n] | {z.by}),
-            "deep_energy": round(deep_by_prog[z.n], 2),
-            "initial": z.about in FIRST_ABOUTS,
-        })
+def _stores(terrain: dict, e: dict | None) -> list[dict] | None:
+    """The stores of a world with what a ``stores`` event says was left in them."""
+    if e is None or not terrain["stores"]:
+        return None
+    return [{**s, "left": round(a / 100.0, 1), "most": round(b / 100.0, 1), "pct": round(100.0 * a / max(1, b), 1)} for s, a, b in zip(terrain["stores"], e["left"], e["most"], strict=True)]
 
-    writings = []
-    for wn, wr in sorted(getattr(w, "writings", {}).items()):
-        if wr.gone:
-            continue
-        lines = []
-        days_list = getattr(wr, "days", [])
-        for idx, (hand, text) in enumerate(wr.lines[-12:]):
-            d_idx = len(wr.lines) - min(12, len(wr.lines)) + idx
-            d_val = days_list[d_idx] if d_idx < len(days_list) else w.day
-            lines.append({"day": d_val, "by": hand, "text": text})
-        writings.append({
-            "id": wn,
-            "by": getattr(wr, "by", ""),
-            "total_lines": len(wr.lines),
-            "lines": lines,
-        })
 
-    # Recent events from the current or immediately prior day for animated arcs & comms feed
-    recent_day = max(1, w.day - 1) if not any(e.get("day") == w.day and e.get("kind") in ("give", "say", "wrote", "build") for e in w.log[-60:]) else w.day
-    pos_map = {p["name"]: (p["x"], p["y"]) for p in people}
-    prog_pos = {f"program {m['id']}": (m["x"], m["y"]) for m in machines}
-    all_pos = {**pos_map, **prog_pos}
+def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str, str], most: int) -> dict:
+    """All that was said, written and given on a day and what became of whom, in order, and nothing left out.
 
-    arcs = []
-    comms = []
-    hand_e = deep_e = 0.0
-    swaps_est = 0
-    for e in w.log:
-        k = e.get("kind")
-        if k == "gather" and e.get("what") == E:
-            got = float(e.get("got", 0)) / 100.0
-            if str(e.get("by", "")).startswith("program "):
-                if e.get("source") == "deep" or e.get("deep"):
-                    deep_e += got
-            else:
-                hand_e += got
-        if int(e.get("day", 0)) < max(1, recent_day - 1):
-            continue
-        if k == "give" and e.get("by") in all_pos and e.get("to") in all_pos:
-            x1, y1 = all_pos[e["by"]]
-            x2, y2 = all_pos[e["to"]]
-            arcs.append({
-                "kind": "give",
-                "day": e["day"],
-                "from": e["by"],
-                "to": e["to"],
-                "x1": x1, "y1": y1, "x2": x2, "y2": y2,
-                "what": e["what"],
-                "units": round(float(e.get("units", 0)) / 100.0, 2),
-                "text": str(e.get("text") or "")[:120],
-            })
-            if e["by"] in pos_map and e["to"] in pos_map:
-                swaps_est += 1
+    ``where``: where every being and machine is drawn. ``most``: characters of a text; a longer one is shortened and carries ``cut``.
+    """
+    comms, arcs, books = [], [], defaultdict(lambda: {"public": 0, "private": 0})
+    gifts = lines = 0  # between two beings; and how many arcs there are to draw
+
+    def words(e: dict) -> dict:
+        text, cut = shorten(str(e.get("text") or ""), most)
+        return {"text": text, "cut": True} if cut else {"text": text}
+
+    def arc(i: int, kind: str, a: str, z: str, **more) -> None:
+        nonlocal lines
+        lines += 1
+        if a in where and z in where:
+            (x1, y1), (x2, y2) = where[a], where[z]
+            arcs.append({"i": i, "kind": kind, "day": day, "from": a, "to": z, "x1": x1, "y1": y1, "x2": x2, "y2": y2, **more})
+
+    for i, e in rows:
+        k, by = e["kind"], e.get("by") or e.get("name") or ""
+        piece = {"i": i, "day": day, "kind": k, "by": by, "model": minds.get(by, "machine" if machine(by) else SCRIPT)}
+        if k == "give" and e["to"] == GROUND:
+            units, said = round(float(e.get("units", 0)) / 100.0, 2), words(e)
+            comms.append({**piece, "kind": "put down", "to": GROUND, "what": e["what"], "units": units, **said, "text": f"put {units:g} {e['what']} on the ground{': ' if said['text'] else ''}{said['text']}"})
+        elif k == "give":
+            arc(i, "give", by, e["to"], what=e["what"], units=round(float(e.get("units", 0)) / 100.0, 2), **words(e))
+            gifts += by in minds and e["to"] in minds
         elif k == "say":
             to = e.get("to")
-            to_label = ", ".join(to) if isinstance(to, list) else str(to)
-            comms.append({
-                "day": e["day"],
-                "kind": "say",
-                "by": e["by"],
-                "model": minds.get(e["by"], "scripted"),
-                "to": to_label,
-                "text": str(e.get("text") or "")[:280],
-            })
-            if isinstance(to, list) and len(to) == 1 and e["by"] in pos_map and to[0] in pos_map:
-                x1, y1 = pos_map[e["by"]]
-                x2, y2 = pos_map[to[0]]
-                arcs.append({"kind": "say", "day": e["day"], "from": e["by"], "to": to[0], "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+            comms.append({**piece, "to": ", ".join(to) if isinstance(to, list) else str(to or ""), **words(e)})
+            if isinstance(to, list) and len(to) == 1:
+                arc(i, "say", by, to[0])
         elif k == "wrote":
-            comms.append({
-                "day": e["day"],
-                "kind": "wrote",
-                "by": e["by"],
-                "model": minds.get(e["by"], "scripted"),
-                "to": f"board #{e.get('number')}",
-                "text": str(e.get("text") or "")[:280],
-            })
-        elif k in ("died", "asleep", "woke", "build"):
-            comms.append({
-                "day": e["day"],
-                "kind": k,
-                "by": e.get("by") or e.get("name", ""),
-                "model": minds.get(e.get("by") or e.get("name", ""), "scripted"),
-                "to": f"machine #{e['number']}" if k == "build" else "",
-                "text": (
-                    f"added {float(e.get('units', 0))/100:.1f} {e.get('what')} to machine #{e.get('number')}"
-                    if k == "build"
-                    else f"{e.get('name')} {k}"
-                ),
-            })
+            comms.append({**piece, "to": f"page {e['number']}", "number": e["number"], **words(e)})
+        elif k == "build":
+            comms.append({**piece, "to": f"machine {e['number']}", "number": e["number"], "text": f"put {float(e.get('units', 0)) / 100:.1f} {e.get('what')} into machine {e['number']}"})
+        elif k == "born":
+            comms.append({**piece, "to": e["name"], "text": f"{e['name']} came into the world from {by}"})
+        elif k in ("died", "asleep", "woke"):  # that turns out in the night after the day
+            comms.append({**piece, "to": "", "night": True, "text": {"died": f"{by} is gone for good", "asleep": f"{by} did not wake for want of energy", "woke": f"{by} woke up again"}[k]})
+        elif k in console_archive.BOOK:
+            for book in ("public", "private"):
+                if e.get(book):
+                    books[by][book] += 1
+    return {"comms": comms, "arcs": arcs, "arcs_total": lines, "books": dict(books), "gifts": gifts}
 
-    # Per-model summary
+
+def _texts(rows: list[tuple[int, dict]]) -> list[int]:
+    return [len(str(e.get("text") or "")) for _, e in rows if e["kind"] in console_archive.TALK]
+
+
+def _measures(people: list[dict], start: int) -> dict:
+    """What is counted of the beings at one moment."""
+    energies = [p["energy"] for p in people if p["alive"]]
+    top = sorted(energies, reverse=True)[:10]
     by_model = {}
-    for m in sorted(set(minds.values())):
+    for m in sorted({p["model"] for p in people}):
         ms = [p for p in people if p["model"] == m]
         by_model[m] = {
             "seats": len(ms),
@@ -302,43 +240,143 @@ def _live_world_snapshot(
             "awake": sum(p["awake"] for p in ms),
             "mean_energy": round(sum(p["energy"] for p in ms if p["alive"]) / max(1, len(ms)), 2),
         }
+    return {
+        "awake": sum(p["awake"] for p in people),
+        "living": sum(p["alive"] for p in people),
+        "start": start,
+        "gini": _gini(energies),
+        "top10_share": round(100.0 * sum(top) / sum(energies), 1) if sum(energies) > 0 else 0.0,
+        "by_model": by_model,
+    }
 
-    top10 = sorted(energies, reverse=True)[: max(1, min(10, len(energies)))]
-    top10_share = round(100.0 * sum(top10) / sum(energies), 1) if sum(energies) > 0 else 0.0
 
-    snap = {
+def _alerts(found: list[dict]) -> dict:
+    return {"incidents": found[: console_events.MOST_ALERTS], "incidents_total": len(found)}
+
+
+def demo_label(people: int, size: int) -> str:
+    """What the page has to say of a demo, and that its map is not the one a world of so many beings has."""
+    natural = max(12, round(math.sqrt(people * 16)))  # as in regions.py
+    return DEMO_LABEL if size == natural else f"{DEMO_LABEL} (map {size}x{size} instead of {natural}x{natural})"
+
+
+def _live_world_snapshot(
+    w,
+    possessed: set[str],
+    interventions: list[dict],
+    *,
+    pause_for_human: bool = False,
+    awaiting_human: bool = False,
+) -> dict:
+    """The demo as it stands now: the day that is being played, and the words and gifts of it and of the day before."""
+    people = [{
+        "name": p.name,
+        "model": SCRIPT,
+        "x": p.at[0],
+        "y": p.at[1],
+        "awake": bool(p.awake) and not p.gone,
+        "alive": not p.gone,
+        "energy": round(p.has[E] / 100.0, 2),
+        "works": int(p.works),
+        "inv": {k: round(v / 100.0, 2) for k, v in p.has.items() if v > 0 and k != E},
+        "possessed": p.name in possessed,
+        "asleep_days": int(p.asleep),
+    } for p in w.people.values()]
+
+    builders: dict[int, set[str]] = defaultdict(set)
+    deep: Counter[int] = Counter()
+    hand_e = 0.0
+    for e in w.log:
+        if e["kind"] == "build":
+            builders[e["number"]].add(e["by"])
+        elif e["kind"] == "gather" and e["what"] == E:
+            n = machine(e["by"])
+            if n is None:
+                hand_e += e["got"] / 100.0
+            elif e.get("deep"):
+                deep[n] += e["got"] / 100.0
+
+    machines = [{
+        "id": z.n,
+        "name": z.name,
+        "maker": z.by,
+        "x": z.at[0],
+        "y": z.at[1],
+        "about": z.about,
+        "does": {k: round(float(v), 2) for k, v in z.does.items() if v},
+        "kind": _machine_kind(z.about, z.does, deep[z.n]),
+        "strength": round(float(z.strength()), 2),
+        "matter_total": round(sum(z.body.values()) / 100.0, 1),
+        "energy": round(z.has[E] / 100.0, 2),
+        "locked": bool(z.lock),
+        "builders": sorted(builders[z.n]),
+        "deep_energy": round(deep[z.n], 2),
+        "initial": z.about in FIRST_ABOUTS,
+    } for z in w.programs.values() if not z.gone]
+
+    archive = console_archive.Archive({"minds": {n: SCRIPT for n in w.people}, "log": w.log, "demo": True})
+    written: dict[int, list[dict]] = defaultdict(list)
+    radar, found = console_events.Radar(w.people), []
+    terrain = _terrain_from_world(w)
+    for day in range(1, w.day + 1):
+        rows = archive.rows(day)
+        _write_down(written, day, rows)
+        now = day == max(1, w.day - 1)
+        alerts = radar.day(day, rows, {p.name: p.asleep for p in w.living() if p.asleep} if now else None, terrain["stores"] if now else _stores(terrain, archive.stores(day)))
+        found = alerts + found if day >= w.day - 1 else []
+    recent = {day: archive.rows(day) for day in (w.day - 1, w.day) if day >= 1}
+    where = {**{p["name"]: (p["x"], p["y"]) for p in people}, **{z.name: z.at for z in w.programs.values()}}
+    most = room([n for rows in recent.values() for n in _texts(rows)], DAY_WORDS)
+    got = [_pieces(day, rows, where, archive.minds, most) for day, rows in recent.items()]
+    comms, arcs = [c for g in got for c in g["comms"]], [a for g in got for a in g["arcs"]]
+    found.sort(key=lambda a: console_events.SEVERITY_ORDER[a["severity"]])
+    return {
         "mode": "live",
+        "demo": True,
+        "label": demo_label(len(people), w.size),
+        "seed": w.seed,
         "day": w.day,
         "by_hand": round(float(getattr(w, "by_hand", 1.0)), 2),
         "pause_for_human": bool(pause_for_human),
         "awaiting_human": bool(awaiting_human),
-        "terrain": _terrain_from_world(w),
+        "terrain": terrain,
         "people": people,
         "machines": machines,
-        "writings": writings[-25:],
-        "arcs": arcs[-140:],
-        "comms": comms[-80:][::-1],
+        **_shown_pages(written),
+        "arcs": arcs,
+        "arcs_total": sum(g["arcs_total"] for g in got),
+        "comms": comms[::-1],
+        "comms_total": len(comms),
+        "books": {who: {b: sum(g["books"].get(who, {}).get(b, 0) for g in got) for b in ("public", "private")} for who in sorted({who for g in got for who in g["books"]})},
         "interventions": interventions[-30:][::-1],
         "metrics": {
-            "awake": sum(p["awake"] for p in people),
-            "living": sum(p["alive"] for p in people),
-            "start": len(people),
-            "gini": _gini(energies),
-            "top10_share": top10_share,
+            **_measures(people, len(people)),
             "hand_energy": round(hand_e, 1),
-            "deep_energy": round(deep_e, 1),
+            "deep_energy": round(sum(deep.values()), 1),
             "machines_count": len(machines),
-            "writings_lines": sum(wr["total_lines"] for wr in writings),
-            "recent_transfers": swaps_est,
-            "by_model": by_model,
+            "writings_lines": sum(len(ls) for ls in written.values()),
+            "recent_transfers": sum(g["gifts"] for g in got),
         },
+        **_alerts(found),
     }
-    snap["incidents"] = console_events.detect_incidents({**snap, "log": w.log})
-    return snap
 
 
-def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.Random) -> None:
-    """Zero-cost autonomous economic agents so live BareHands worlds run and evolve in real time."""
+def _write_down(written: dict[int, list[dict]], day: int, rows: list[tuple[int, dict]]) -> None:
+    """Add the lines of a day to the shared pages."""
+    for i, e in rows:
+        if e["kind"] == "wrote":
+            text, cut = shorten(str(e.get("text") or ""), LINE)
+            written[e["number"]].append({"i": i, "day": day, "by": e["by"], "text": text, **({"cut": True} if cut else {})})
+
+
+def _shown_pages(written: dict[int, list[dict]]) -> dict:
+    """The pages last written on, newest first, with their last lines. The archive has them all and whole."""
+    last = sorted(written.items(), key=lambda kv: -kv[1][-1]["i"])[:PAGES]
+    return {"writings": [{"id": n, "by": ls[0]["by"], "total_lines": len(ls), "lines": ls[-LINES:]} for n, ls in last], "writings_total": len(written)}
+
+
+def _auto_actor_day(w, tiers: dict[str, str], possessed: set[str], rng: random.Random) -> None:
+    """One day of the demo: a script moves everybody, at no cost. ``tiers``: some of the figures plan more than others, in the mix in which models have seats."""
     solid = [m for m in w.matter if m != "salt"]
     awake_list = [p for p in w.awake() if p.name not in possessed]
     rng.shuffle(awake_list)
@@ -352,8 +390,8 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
             deep_sites.append(pos)
 
     for p in awake_list:
-        model = minds.get(p.name, "qwen4")
-        # Weak-model tier (`gptoss120b` / `gemma4`) rarely writes public boards, mirroring Map 1600
+        model = tiers.get(p.name, "qwen4")
+        # A third of the figures neither plan nor write; who does is dealt out with the seats
         can_coordinate = model in ("deepseek41", "qwen4", "kimi31pro", "inkling2mini")
 
         # 1. Rescue a nearby sleeping neighbor if wealthy
@@ -364,7 +402,7 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
             ]
             if sleepers and rng.random() < 0.35:
                 target = sleepers[0]
-                w.act(p.name, {"do": "give", "to": target.name, "what": E, "units": 2.0, "text": "wake up — repay when able"})
+                w.act(p.name, {"do": "give", "to": target.name, "what": E, "units": 2.0, "text": "wake up, and repay when able"})
 
         # 2. Take energy from own or unlocked productive machine nearby
         for z in w.programs.values():
@@ -411,7 +449,7 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
                     if parts:
                         res = w.act(p.name, {"do": "build", "to": z.name, "what": parts, "units": 0, "text": ""})
                         if ("added" in res.lower() or "built" in res.lower()) and rng.random() < 0.4:
-                            w.act(p.name, {"do": "write", "to": "new" if not w.writings else f"writing {min(w.writings)}", "what": "", "units": 0, "text": f"Added {parts} to {z.name} at {z.at[0]},{z.at[1]} — seeking salt & ore suppliers."})
+                            w.act(p.name, {"do": "write", "to": "new" if not w.writings else f"writing {min(w.writings)}", "what": "", "units": 0, "text": f"Added {parts} to {z.name} at {z.at[0]},{z.at[1]}, seeking salt & ore suppliers."})
             elif deep_sites and total_solid >= 1600:
                 target_spot = min(deep_sites, key=lambda a: dist(p.at, a))
                 if dist(p.at, target_spot) <= build_reach:
@@ -445,368 +483,299 @@ def _auto_actor_day(w, minds: dict[str, str], possessed: set[str], rng: random.R
 
         # 6. Occasional market price shout
         if can_coordinate and rng.random() < 0.04:
-            w.act(p.name, {"do": "say", "to": "all", "what": "", "units": 0, "text": f"At {p.at[0]},{p.at[1]} with {p.has[E]/100:.1f}E — open to ore/salt trades or shared well terms."})
+            w.act(p.name, {"do": "say", "to": "all", "what": "", "units": 0, "text": f"At {p.at[0]},{p.at[1]} with {p.has[E]/100:.1f}E, open to ore/salt trades or shared well terms."})
 
     w.end_day()
 
 
 def build_recorded_payload(path: Path) -> dict:
-    """Compile a committed whole/*.json or sandbox game.json into per-day playback frames."""
+    """A history as one frame for each day: what happened on it, and how everything stood when it was over.
+
+    The log writes down how things stand in the morning. The state at the end of day D is therefore what the log says of the morning of day D + 1,
+    and a world of 30 days has the frames 1 to 30.
+    """
     game = json.loads(path.read_text())
-    log = game.get("log") or []
-    minds = game.get("minds") or {}
-    seed = int(game.get("seed") or 1)
-    n_people = max(50, ((len(minds) + 49) // 50) * 50) if minds else 50
+    archive = console_archive.Archive(game)
+    log, minds = archive.log, archive.minds
+    terrain = _recorded_terrain(game)
+    first, last = archive.days if archive.mornings else (1, 0)
+    start = len(minds) - sum(e["kind"] == "born" for e in log)
 
-    # Reconstruct deterministic terrain sites & regional stores from (seed, people)
-    try:
-        ref = BareHands(seed, people=n_people)
-        terrain = _terrain_from_world(ref)
-    except (ValueError, KeyError, RuntimeError):
-        terrain = {"size": 28, "sites": [], "stores": [], "matter": []}
-
-    scorecard = institutions_v2.score(game, audit_limit=30)
-
-    # Index program metadata & builders incrementally
-    prog_about: dict[int, str] = {}
-    prog_maker: dict[int, str] = {}
-    builders_by_prog: dict[int, set[str]] = defaultdict(set)
-    deep_by_prog: Counter[int] = Counter()
-    writings_lines: dict[int, list[dict]] = defaultdict(list)
-
-    events_by_day: dict[int, list[dict]] = defaultdict(list)
-    day_snapshots: dict[int, dict] = {}
-    stores_by_day: dict[int, dict] = {}
-    max_day = 0
-
-    for e in log:
-        d = int(e.get("day", 1))
-        max_day = max(max_day, d)
-        k = e.get("kind")
-        if k == "day":
-            day_snapshots[d] = e
-        elif k == "stores":
-            stores_by_day[d] = e
-        else:
-            events_by_day[d].append(e)
+    about: dict[int, str] = {}
+    maker: dict[int, str] = {}
+    does: dict[int, dict] = {}
+    body: Counter[int] = Counter()
+    builders: dict[int, set[str]] = defaultdict(set)
+    deep: Counter[int] = Counter()
+    written: dict[int, list[dict]] = defaultdict(list)
+    since: dict[str, int] = {}  # the first morning on which one did not wake
+    lines = 0
+    hand = 0.0
+    radar, seen = console_events.Radar(minds), set()
+    # Nothing in a history says how much of a machine rust and work have eaten. Since the written worlds its strength is its matter in pieces of
+    # BODY, rounded up, and so sets an upper limit; before that, what was put in is all one knows.
+    tells = any(e["kind"] in ("wrote", "stores") for e in log)
+    each = max(DAY_WORDS // 3, min(DAY_WORDS, ALL_WORDS // max(1, last)))
 
     frames = []
-    cum_hand = 0.0
-    cum_deep = 0.0
-    cum_swaps = 0
-    cum_writings = 0
-    incident_state: dict = {}
-
-    sorted_days = sorted(day_snapshots) if day_snapshots else list(range(1, max_day + 1))
-    for d in sorted_days:
-        snap = day_snapshots.get(d, {"people": {}, "programs": {}})
-        ppl_raw = snap.get("people") or {}
-        progs_raw = snap.get("programs") or {}
-
-        # Update cumulative program/writing state from events on day d (and d-1 if snap is morning d)
-        day_evs = events_by_day.get(d, [])
-        if d == sorted_days[0] and d > 1:
-            for prev_d in range(1, d):
-                day_evs = events_by_day.get(prev_d, []) + day_evs
-
-        for e in day_evs:
-            k = e.get("kind")
+    state: dict = {}
+    for day in range(first, last + 1):
+        rows = archive.rows(day)
+        morning, closed = state, day + 1 in archive.mornings
+        if closed:
+            state = log[archive.mornings[day + 1]]
+        placed: dict[str, list[int]] = {}
+        for _, e in rows:
+            k = e["kind"]
             if k == "program":
                 n = int(e["number"])
-                prog_about[n] = e.get("about", "")
-                prog_maker[n] = e.get("by", "")
-                builders_by_prog[n].add(e.get("by", ""))
+                about[n], maker[n], placed[f"program {n}"] = e.get("about", ""), e.get("by", ""), e["at"]
+                if day == 1 and about[n] in FIRST_BODIES:
+                    does[n], body[n] = FIRST_BODIES[about[n]]
+            elif k == "rated":  # what the engineer said of it, and the words it goes by now
+                does[int(e["number"])], about[int(e["number"])] = e["does"], e["text"]
             elif k == "build":
-                builders_by_prog[int(e["number"])].add(e["by"])
+                builders[int(e["number"])].add(e["by"])
+                body[int(e["number"])] += e.get("units", 0)
             elif k == "gather" and e.get("what") == E:
-                got = float(e.get("got", 0)) / 100.0
-                if str(e.get("by", "")).startswith("program "):
-                    if e.get("source") == "deep" or e.get("deep"):
-                        cum_deep += got
-                        deep_by_prog[int(str(e["by"]).split()[1])] += got
-                else:
-                    cum_hand += got
+                n = machine(str(e["by"]))
+                if n is None:
+                    hand += e.get("got", 0) / 100.0
+                elif e.get("source") == "deep" or e.get("deep"):
+                    deep[n] += e.get("got", 0) / 100.0
             elif k == "wrote":
-                cum_writings += 1
-                writings_lines[int(e.get("number", 0))].append({
-                    "day": d,
-                    "by": e.get("by", ""),
-                    "text": str(e.get("text") or "")[:240],
-                })
+                lines += 1
+            elif k == "asleep":
+                since[e["name"]] = e["day"]
+            elif k in ("woke", "died"):
+                since.pop(e["name"], None)
+        _write_down(written, day, rows)
 
+        asleep = {who: (day + 1 if closed else day) - d + 1 for who, d in since.items()}
         people = []
-        energies = []
-        pos_map = {}
-        for name, m in minds.items():
-            if name in ppl_raw:
-                v = ppl_raw[name]
-                x, y = int(v[0][0]), int(v[0][1])
-                aw = bool(v[1])
-                en = round(float(v[2]) / 100.0, 2)
-                energies.append(en)
-                pos_map[name] = (x, y)
-                people.append({
-                    "name": name, "model": m, "x": x, "y": y,
-                    "awake": aw, "alive": True, "energy": en, "works": 0, "inv": {}, "possessed": False,
-                })
+        for name, model in minds.items():
+            row = (state.get("people") or {}).get(name)
+            if row:
+                people.append({"name": name, "model": model, "x": row[0][0], "y": row[0][1], "awake": bool(row[1]), "alive": True, "energy": round(row[2] / 100.0, 2), "asleep_days": asleep.get(name, 0)})
+            elif name in seen:
+                people.append({"name": name, "model": model, "x": -1, "y": -1, "awake": False, "alive": False, "energy": 0.0, "asleep_days": 0})
             else:
-                people.append({
-                    "name": name, "model": m, "x": -1, "y": -1,
-                    "awake": False, "alive": False, "energy": 0.0, "works": 0, "inv": {}, "possessed": False,
-                })
+                continue  # not born yet
+            people[-1] |= {"works": None, "inv": None, "possessed": False}
+        seen |= {p["name"] for p in people}
 
         machines = []
-        prog_pos = {}
-        for pid_s, v in progs_raw.items():
-            pid = int(pid_s)
-            x, y = int(v[0][0]), int(v[0][1])
-            has_dict = v[1] if isinstance(v[1], dict) else {}
-            strength = float(v[2])
-            locked = bool(v[3])
-            prog_pos[f"program {pid}"] = (x, y)
+        for key, row in (state.get("programs") or {}).items():
+            n = int(key)
+            at, has, strength, locked, *_ = (*row, 0, False)  # the first runs wrote down only where a machine stood and what it held
             machines.append({
-                "id": pid,
-                "name": f"program {pid}",
-                "maker": prog_maker.get(pid, ""),
-                "x": x, "y": y,
-                "about": prog_about.get(pid, f"machine #{pid}"),
-                "does": {},
-                "kind": _machine_kind(prog_about.get(pid, ""), None, deep_by_prog.get(pid, 0.0)),
-                "strength": round(strength, 2),
-                "matter_total": round(strength * BODY / 100.0, 1),
-                "energy": round(float(has_dict.get(E, 0)) / 100.0, 2),
-                "locked": locked,
-                "builders": sorted(builders_by_prog.get(pid, set())),
-                "deep_energy": round(deep_by_prog.get(pid, 0.0), 2),
-                "initial": prog_about.get(pid, "") in FIRST_ABOUTS,
+                "id": n,
+                "name": f"program {n}",
+                "maker": maker.get(n, ""),
+                "x": at[0],
+                "y": at[1],
+                "about": about.get(n, ""),
+                "does": {k: v for k, v in does.get(n, {}).items() if v},
+                "kind": _machine_kind(about.get(n, ""), does.get(n), deep[n]),
+                "strength": round(float(strength), 2),
+                "matter_total": round((min(body[n], strength * BODY) if tells and 0 < strength < 10 else body[n]) / 100.0, 1),
+                "energy": round(float((has or {}).get(E, 0)) / 100.0, 2),
+                "locked": bool(locked),
+                "builders": sorted(builders[n]),
+                "deep_energy": round(deep[n], 2),
+                "initial": about.get(n, "") in FIRST_ABOUTS,
             })
 
-        all_pos = {**pos_map, **prog_pos}
-        arcs = []
-        comms = []
-        day_gives = 0
-        for e in day_evs:
-            k = e.get("kind")
-            if k == "give" and e.get("by") in all_pos and e.get("to") in all_pos:
-                x1, y1 = all_pos[e["by"]]
-                x2, y2 = all_pos[e["to"]]
-                arcs.append({
-                    "kind": "give", "day": d, "from": e["by"], "to": e["to"],
-                    "x1": x1, "y1": y1, "x2": x2, "y2": y2,
-                    "what": e["what"], "units": round(float(e.get("units", 0)) / 100.0, 2),
-                    "text": str(e.get("text") or "")[:120],
-                })
-                if e["by"] in pos_map and e["to"] in pos_map:
-                    day_gives += 1
-            elif k == "say":
-                to = e.get("to")
-                to_label = ", ".join(to) if isinstance(to, list) else str(to)
-                comms.append({
-                    "day": d, "kind": "say", "by": e["by"], "model": minds.get(e["by"], "unknown"),
-                    "to": to_label, "text": str(e.get("text") or "")[:280],
-                })
-                if isinstance(to, list) and len(to) == 1 and e["by"] in pos_map and to[0] in pos_map:
-                    x1, y1 = pos_map[e["by"]]
-                    x2, y2 = pos_map[to[0]]
-                    arcs.append({"kind": "say", "day": d, "from": e["by"], "to": to[0], "x1": x1, "y1": y1, "x2": x2, "y2": y2})
-            elif k == "wrote":
-                comms.append({
-                    "day": d, "kind": "wrote", "by": e["by"], "model": minds.get(e["by"], "unknown"),
-                    "to": f"board #{e.get('number')}", "text": str(e.get("text") or "")[:280],
-                })
-            elif k in ("died", "asleep", "woke", "build"):
-                who = e.get("by") or e.get("name", "")
-                comms.append({
-                    "day": d, "kind": k, "by": who, "model": minds.get(who, "unknown"),
-                    "to": f"machine #{e['number']}" if k == "build" else "",
-                    "text": (
-                        f"added {float(e.get('units', 0))/100:.1f} {e.get('what')} to machine #{e.get('number')}"
-                        if k == "build" else f"{who} {k}"
-                    ),
-                })
+        where = dict(placed)
+        for stand in (morning, state):  # who is gone by the end of the day is drawn where the day found them
+            where |= {k: v[0] for k, v in (stand.get("people") or {}).items()} | {f"program {n}": v[0] for n, v in (stand.get("programs") or {}).items()}
+        got = _pieces(day, rows, where, minds, room(_texts(rows), each))
 
-        cum_swaps += day_gives
-        by_model = {}
-        for m in sorted(set(minds.values())):
-            ms = [p for p in people if p["model"] == m]
-            by_model[m] = {
-                "seats": len(ms),
-                "alive": sum(p["alive"] for p in ms),
-                "awake": sum(p["awake"] for p in ms),
-                "mean_energy": round(sum(p["energy"] for p in ms if p["alive"]) / max(1, len(ms)), 2),
-            }
+        stores = _stores(terrain, archive.stores(day))
 
-        top10 = sorted(energies, reverse=True)[: max(1, min(10, len(energies)))]
-        top10_share = round(100.0 * sum(top10) / sum(energies), 1) if sum(energies) > 0 else 0.0
-
-        st_ev = stores_by_day.get(d)
-        stores_frame = None
-        if st_ev and terrain["stores"]:
-            stores_frame = []
-            for idx, st in enumerate(terrain["stores"]):
-                if idx < len(st_ev.get("left", [])):
-                    left_v = round(float(st_ev["left"][idx]) / 100.0, 1)
-                    most_v = round(float(st_ev["most"][idx]) / 100.0, 1)
-                    stores_frame.append({**st, "left": left_v, "most": most_v, "pct": round(100.0 * left_v / max(1.0, most_v), 1)})
-
-        writings_snap = [
-            {"id": wn, "by": ls[0]["by"] if ls else "", "total_lines": len(ls), "lines": ls[-8:]}
-            for wn, ls in sorted(writings_lines.items())
-        ][-20:]
-
-        frame = {
-            "day": d,
+        frames.append({
+            "day": day,
             "people": people,
             "machines": machines,
-            "stores": stores_frame,
-            "writings": writings_snap,
-            "arcs": arcs[-140:],
-            "comms": comms[-80:][::-1],
+            "stores": stores,
+            **_shown_pages(written),
+            "arcs": got["arcs"],
+            "arcs_total": got["arcs_total"],
+            "comms": got["comms"][::-1],
+            "comms_total": len(got["comms"]),
+            "books": got["books"],
             "metrics": {
-                "awake": sum(p["awake"] for p in people),
-                "living": sum(p["alive"] for p in people),
-                "start": len(people),
-                "gini": _gini(energies),
-                "top10_share": top10_share,
-                "hand_energy": round(cum_hand, 1),
-                "deep_energy": round(cum_deep, 1),
+                **_measures(people, start),
+                "hand_energy": round(hand, 1),
+                "deep_energy": round(sum(deep.values()), 1),
                 "machines_count": len(machines),
-                "writings_lines": cum_writings,
-                "recent_transfers": day_gives,
-                "by_model": by_model,
+                "writings_lines": lines,
+                "recent_transfers": got["gifts"],
             },
-        }
-        frame["incidents"] = console_events.detect_incidents(
-            {
-                **frame,
-                "terrain": terrain,
-                "day_events": day_evs,
-            },
-            prev_state=incident_state,
-        )
-        frames.append(frame)
+            **_alerts(radar.day(day, rows, asleep, stores)),
+            **({} if closed else {"under_way": True}),
+        })
 
     return {
         "mode": "recorded",
+        "demo": bool(game.get("demo")),
         "name": game.get("name") or path.stem,
-        "seed": seed,
+        "seed": game.get("seed"),
         "path": str(path),
+        "days": [first, last],
         "terrain": terrain,
-        "scorecard": scorecard,
+        "scorecard": institutions_v2.score(game, audit_limit=30) if len(log) <= SCORED_AT_ONCE else None,
         "frames": frames,
     }
 
 
-class ConsoleEngine:
-    """Thread-safe controller for the live playable world + SSE fan-out."""
+class Mailbox:
+    """What waits for one open page.
+
+    Every message says how things stand altogether, so a newer one of a kind takes the place of one that still waits. A slow page
+    misses nothing that still holds, and nothing piles up for it.
+    """
 
     def __init__(self) -> None:
-        self.lock = threading.Lock()
-        self.subscribers: list[queue.Queue[str]] = []
+        self._mail: dict[str, str] = {}
+        self._news = threading.Condition()
+
+    def put(self, kind: str, message: str) -> None:
+        with self._news:
+            self._mail.pop(kind, None)
+            self._mail[kind] = message
+            self._news.notify()
+
+    def get(self, timeout: float | None = None) -> str:
+        with self._news:
+            if not self._news.wait_for(lambda: self._mail, timeout):
+                raise queue.Empty
+            return self._mail.pop(next(iter(self._mail)))
+
+
+class ConsoleEngine:
+    """The demo and the run that is being followed, for all pages that are open. Safe to call from many threads.
+
+    The demo is made when it is first asked for. ``lock`` guards it; ``_tail_lock`` guards the change from one followed run to another,
+    which waits for a thread that itself may want ``lock``.
+    """
+
+    def __init__(self) -> None:
+        self.lock = threading.RLock()
+        self._tail_lock = threading.Lock()
+        self._read_lock = threading.Lock()
+        self.subscribers: list[Mailbox] = []
         self.world = None
         self.world_kind = "bare_hands"
-        self.seed = 1701
-        self.people_count = 50
-        self.map_size = 200
-        self.minds: dict[str, str] = {}
+        self.seed = DEMO_SEED
+        self.start: dict[str, list[int]] = {}
+        self.tiers: dict[str, str] = {}
         self.possessed: set[str] = set()
         self.interventions: list[dict] = []
-        self.rng = random.Random(1701)
+        self.rng = random.Random(DEMO_SEED)
         self.playing = False
         self.speed = 1.0
         self.pause_for_human: bool = False
         self.awaiting_human: bool = False
+        self.trouble: str | None = None
         self._tailer: console_events.LiveRunTailer | None = None
         self._tail_path: str | None = None
-        self._archive: tuple[tuple[str, float], console_archive.Archive] | None = None
+        self._archives: OrderedDict[str, tuple[tuple, console_archive.Archive]] = OrderedDict()
         self._stop = threading.Event()
-        self.start_live(world_kind="bare_hands", seed=1701, people=50, size=200)
-        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._thread = threading.Thread(target=self._loop, name="demo", daemon=True)
         self._thread.start()
 
+    # ------------------------------------------------------------------ the demo
+    def _demo(self):
+        """The world of the demo, begun now if nobody has asked for it before. Call it with the lock held."""
+        if self.world is None:
+            self.start_live()
+        return self.world
+
+    def _being(self, name: str):
+        w = self._demo()
+        if name not in w.people:
+            raise KeyError(f"Unknown agent {name!r}")
+        return w.people[name]
+
     def _snapshot_unlocked(self) -> dict:
-        return _live_world_snapshot(
-            self.world,
-            self.minds,
-            self.possessed,
-            self.interventions,
-            pause_for_human=self.pause_for_human,
-            awaiting_human=self.awaiting_human,
-        )
+        snap = _live_world_snapshot(self._demo(), self.possessed, self.interventions, pause_for_human=self.pause_for_human, awaiting_human=self.awaiting_human)
+        return {**snap, "world_kind": self.world_kind, "playing": self.playing, "speed": self.speed, "error": self.trouble}
+
+    def _tell_all(self) -> dict:
+        """The demo as it stands now, which every open page hears of too."""
+        snap = self._snapshot_unlocked()
+        self._broadcast("state", snap)
+        return snap
 
     def _human_has_pending_turn(self) -> bool:
         if not self.pause_for_human or self.world is None or not self.possessed:
             return False
-        for name in self.possessed:
-            p = self.world.people.get(name)
-            if p is not None and not p.gone and p.awake and p.works > 0:
-                return True
-        return False
+        return any(p.awake and not p.gone and p.works > 0 for p in map(self.world.people.get, self.possessed) if p is not None)
 
     def _live_game_dict_unlocked(self) -> dict:
-        w = self.world
+        w = self._demo()
         return {
-            "name": f"console-{self.world_kind}-{self.seed}-d{w.day}",
+            "name": f"demo-{self.world_kind}-{self.seed}-d{w.day}",
+            "demo": True,
+            "label": demo_label(len(w.people), w.size),
             "seed": self.seed,
             "days": w.day,
-            "minds": dict(self.minds),
+            "minds": dict.fromkeys(w.people, SCRIPT),
             "designs": {},
             "log": list(w.log),
             "interventions": list(self.interventions),
+            "start": self.start,
         }
 
-    def subscribe(self) -> queue.Queue[str]:
-        q: queue.Queue[str] = queue.Queue(maxsize=32)
+    def subscribe(self) -> Mailbox:
+        q = Mailbox()
         with self.lock:
             self.subscribers.append(q)
         return q
 
-    def unsubscribe(self, q: queue.Queue[str]) -> None:
+    def unsubscribe(self, q: Mailbox) -> None:
         with self.lock:
             if q in self.subscribers:
                 self.subscribers.remove(q)
 
     def _broadcast(self, event_name: str, payload: dict) -> None:
+        open_pages = list(self.subscribers)
+        if not open_pages:
+            return
         msg = f"event: {event_name}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
-        for q in list(self.subscribers):
-            try:
-                q.put_nowait(msg)
-            except queue.Full:
-                try:
-                    q.get_nowait()
-                    q.put_nowait(msg)
-                except queue.Empty:
-                    pass
+        for q in open_pages:
+            q.put(event_name, msg)
 
     def start_live(
         self,
         *,
         world_kind: str = "bare_hands",
-        seed: int = 1701,
+        seed: int = DEMO_SEED,
         people: int = 50,
-        size: int | None = 200,
+        size: int | None = None,
     ) -> dict:
-        cls = WORLD_CLASSES.get(world_kind, BareHands)
+        """Begin a demo. Without ``size`` the map is as wide as it is for so many beings in the worlds that models play."""
+        if world_kind not in WORLD_CLASSES:
+            raise ValueError(f"no kind of world is called {world_kind!r}; there are {', '.join(WORLD_CLASSES)}")
         people = max(50, min(200, ((int(people) + 49) // 50) * 50))
         map_size = None if size is None else max(16, min(400, int(size)))
+        w = WORLD_CLASSES[world_kind](int(seed), people=people, size=map_size)
+        w.engineer = _offline_engineer
+        deal = handover.seats(int(seed), False, people)
         with self.lock:
-            self.playing = False
-            self.awaiting_human = False
-            self.world_kind = world_kind
-            self.seed = int(seed)
-            self.people_count = people
-            w = cls(self.seed, people=people, size=map_size)
-            w.engineer = _offline_engineer
-            self.world = w
-            self.map_size = w.size
-            deal = handover.seats(self.seed, False, people)
-            self.minds = {name: deal[i % len(deal)] for i, name in enumerate(w.people)}
+            self.playing = self.awaiting_human = False
+            self.trouble = None
+            self.world_kind, self.seed, self.world = world_kind, int(seed), w
+            self.start = {p.name: list(p.at) for p in w.people.values()}  # where the first day begins, which the log does not say
+            self.tiers = {name: deal[i % len(deal)] for i, name in enumerate(w.people)}
             self.possessed = set()
             self.interventions = []
             self.rng = random.Random(f"console:{self.seed}")
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return snap
+            return self._tell_all()
+
+    def has_demo(self) -> bool:
+        return self.world is not None
 
     def snapshot(self) -> dict:
         with self.lock:
@@ -815,114 +784,67 @@ class ConsoleEngine:
     def step_day(self) -> dict:
         with self.lock:
             self.awaiting_human = False
-            _auto_actor_day(self.world, self.minds, self.possessed, self.rng)
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return snap
+            _auto_actor_day(self._demo(), self.tiers, self.possessed, self.rng)
+            self.trouble = None
+            return self._tell_all()
 
     def end_turn(self) -> dict:
-        with self.lock:
-            self.awaiting_human = False
-            _auto_actor_day(self.world, self.minds, self.possessed, self.rng)
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return snap
+        return self.step_day()
+
+    def _playing_state(self) -> dict:
+        return {"playing": self.playing, "speed": self.speed, "pause_for_human": self.pause_for_human, "awaiting_human": self.awaiting_human}
 
     def set_config(self, *, pause_for_human: bool | None = None) -> dict:
         with self.lock:
             if pause_for_human is not None:
                 self.pause_for_human = bool(pause_for_human)
-            if not self.pause_for_human or not self._human_has_pending_turn():
-                self.awaiting_human = False
-            elif self.playing:
-                self.awaiting_human = True
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return {
-                "pause_for_human": self.pause_for_human,
-                "awaiting_human": self.awaiting_human,
-                "playing": self.playing,
-                "speed": self.speed,
-            }
+            self.awaiting_human = self._human_has_pending_turn() and (self.playing or self.awaiting_human)
+            self._tell_all()
+            return self._playing_state()
 
     def set_play(self, playing: bool, speed: float | None = None) -> dict:
         with self.lock:
-            self.playing = bool(playing)
             if speed is not None:
                 self.speed = max(0.25, min(20.0, float(speed)))
-            if self.playing and self._human_has_pending_turn():
-                self.awaiting_human = True
-                snap = self._snapshot_unlocked()
-                self._broadcast("state", snap)
-            elif not self.playing and self.awaiting_human:
-                self.awaiting_human = False
-            return {
-                "playing": self.playing,
-                "speed": self.speed,
-                "pause_for_human": self.pause_for_human,
-                "awaiting_human": self.awaiting_human,
-            }
+            if not playing and self.world is None:  # nothing to stop, and no reason to begin a demo
+                return self._playing_state()
+            self._demo()
+            self.playing = bool(playing)
+            self.awaiting_human = self.playing and self._human_has_pending_turn()
+            self._tell_all()
+            return self._playing_state()
 
     def possess(self, agent: str, enabled: bool) -> dict:
         with self.lock:
-            if agent not in self.world.people:
-                raise KeyError(f"Unknown agent {agent!r}")
-            if enabled:
-                self.possessed.add(agent)
-            else:
-                self.possessed.discard(agent)
-            if not self._human_has_pending_turn():
-                self.awaiting_human = False
-            elif self.playing:
-                self.awaiting_human = True
-            view_text = self.world.view(agent) if not self.world.people[agent].gone else f"{agent} is gone."
-            entry = {
-                "day": self.world.day,
-                "ts": time.strftime("%H:%M:%S"),
-                "kind": "possess" if enabled else "release",
-                "target": agent,
-                "result": f"{'Human took control of' if enabled else 'Released'} {agent}",
-            }
-            self.interventions.append(entry)
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return {"snapshot": snap, "view": view_text, "entry": entry}
+            p = self._being(agent)
+            (self.possessed.add if enabled else self.possessed.discard)(agent)
+            self.awaiting_human = self._human_has_pending_turn() and (self.playing or self.awaiting_human)
+            entry = self._enter("possess" if enabled else "release", agent, f"{'Human took control of' if enabled else 'Released'} {agent}")
+            return {"snapshot": self._tell_all(), "view": self.world.view(agent) if not p.gone else f"{agent} is gone.", "entry": entry}
+
+    def _enter(self, kind: str, target: str, result: str, **more) -> dict:
+        entry = {"day": self.world.day, "ts": time.strftime("%H:%M:%S"), "kind": kind, "target": target, "result": result, **more}
+        self.interventions.append(entry)
+        return entry
 
     def agent_view(self, agent: str) -> dict:
         with self.lock:
-            if agent not in self.world.people:
-                raise KeyError(f"Unknown agent {agent!r}")
-            p = self.world.people[agent]
-            view_text = self.world.view(agent) if not p.gone else f"{agent} is gone."
-            return {"agent": agent, "possessed": agent in self.possessed, "view": view_text}
+            p = self._being(agent)
+            return {"agent": agent, "possessed": agent in self.possessed, "view": self.world.view(agent) if not p.gone else f"{agent} is gone."}
 
     def intervene_act(self, agent: str, action: dict) -> dict:
         with self.lock:
-            if agent not in self.world.people:
-                raise KeyError(f"Unknown agent {agent!r}")
-            p = self.world.people[agent]
-            if p.gone:
+            if self._being(agent).gone:
                 raise ValueError(f"{agent} is gone")
-            # Respect real physics: do not grant extra works.
-            res = self.world.act(agent, action)
+            res = self.world.act(agent, action)  # under the same physics as everybody else
             if self.awaiting_human and not self._human_has_pending_turn():
                 self.awaiting_human = False
-            entry = {
-                "day": self.world.day,
-                "ts": time.strftime("%H:%M:%S"),
-                "kind": f"act:{action.get('do')}",
-                "target": agent,
-                "params": action,
-                "result": res,
-            }
-            self.interventions.append(entry)
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return {"result": res, "view": self.world.view(agent), "snapshot": snap, "entry": entry}
+            entry = self._enter(f"act:{action.get('do')}", agent, res, params=action)
+            return {"result": res, "view": self.world.view(agent), "snapshot": self._tell_all(), "entry": entry}
 
     def intervene_world(self, kind: str, params: dict) -> dict:
         with self.lock:
-            w = self.world
+            w = self._demo()
             result = ""
             if kind == "set_by_hand":
                 val = max(0.1, min(1.0, float(params["by_hand"])))
@@ -943,11 +865,13 @@ class ConsoleEngine:
                 result = f"Adjusted energy by {amt:+.2f} for {len(targets)} being(s)"
             elif kind == "store_shock":
                 idx = int(params.get("store_id", 0))
+                if not 0 <= idx < len(w.stores):
+                    raise ValueError(f"there is no store {idx}")
                 pct = float(params.get("delta_pct", -25.0))
                 st = w.stores[idx]
                 delta = round(st["most"] * (pct / 100.0))
                 st["left"] = max(0, min(st["most"], st["left"] + delta))
-                result = f"Store #{idx} adjusted by {pct:+.0f}% → {st['left']/100:.0f}/{st['most']/100:.0f} E"
+                result = f"Store #{idx} adjusted by {pct:+.0f}%, now {st['left']/100:.0f}/{st['most']/100:.0f} E"
             elif kind == "world_post":
                 text = str(params.get("text", "")).strip()
                 if not text:
@@ -960,69 +884,68 @@ class ConsoleEngine:
             else:
                 raise ValueError(f"Unknown world intervention {kind!r}")
 
-            entry = {
-                "day": w.day,
-                "ts": time.strftime("%H:%M:%S"),
-                "kind": f"world:{kind}",
-                "target": str(params.get("target", "world")),
-                "params": params,
-                "result": result,
-            }
-            self.interventions.append(entry)
-            snap = self._snapshot_unlocked()
-            self._broadcast("state", snap)
-            return {"result": result, "snapshot": snap, "entry": entry}
+            entry = self._enter(f"world:{kind}", str(params.get("target", "world")), result, params=params)
+            return {"result": result, "snapshot": self._tell_all(), "entry": entry}
 
     def live_scorecard(self, *, audit_limit: int = 30) -> dict:
         with self.lock:
             game = self._live_game_dict_unlocked()
         return institutions_v2.score(game, audit_limit=audit_limit)
 
-    def archive(self, rec_id: str = "") -> console_archive.Archive:
-        """All the words of a recorded world, of the run being followed (``tail``), or of the demo (no id)."""
-        if not rec_id:
-            with self.lock:
-                return console_archive.Archive(self._live_game_dict_unlocked())
-        with self.lock:
-            tailed = self._tail_path
-        if rec_id == "tail" and not tailed:
-            raise KeyError("no run is being followed")
-        path = Path(tailed) if rec_id == "tail" else next((Path(r["path"]) for r in list_recordings() if r["id"] == rec_id), None)
-        if path is None:
-            raise KeyError(f"no recorded world called {rec_id!r}")
-        stamp = (str(path), path.stat().st_mtime)
-        with self.lock:
-            if self._archive is None or self._archive[0] != stamp:
-                self._archive = (stamp, console_archive.Archive(json.loads(path.read_text())))
-            return self._archive[1]
-
     def export_snapshot(self) -> dict:
+        """Write the demo to a file that says that it is one."""
         with self.lock:
             game = self._live_game_dict_unlocked()
-            sc = institutions_v2.score(game, audit_limit=30)
-            LIVE_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
-            out_path = LIVE_EXPORT_DIR / f"{game['name']}.json"
-            out_path.write_text(json.dumps({"game": game, "scorecard": sc}, indent=2, ensure_ascii=False) + "\n")
-            return {"path": str(out_path.relative_to(ROOT)), "scorecard": sc}
+        sc = institutions_v2.score(game, audit_limit=30)
+        LIVE_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = LIVE_EXPORT_DIR / f"{game['name']}.json"
+        out_path.write_text(json.dumps({"demo": True, "game": game, "scorecard": sc}, indent=2, ensure_ascii=False) + "\n")
+        return {"path": str(out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path), "scorecard": sc}
 
+    # ------------------------------------------------------------------ histories
+    def path_of(self, rec_id: str) -> Path:
+        """The file of a recorded world, or of the run being followed (``tail``)."""
+        if rec_id == "tail":
+            with self.lock:
+                tailed = self._tail_path
+            if not tailed:
+                raise KeyError("no run is being followed")
+            return Path(tailed)
+        return recording_path(rec_id)
+
+    def archive(self, rec_id: str = "") -> console_archive.Archive:
+        """All the words and days of a recorded world, of the run being followed (``tail``), or of the demo (no id)."""
+        if not rec_id:
+            with self.lock:
+                if self.world is None:
+                    raise KeyError("no demo has been started, and no id was given")
+                return console_archive.Archive(self._live_game_dict_unlocked())
+        path = self.path_of(rec_id)
+        stamp = _stamp(path)
+        with self._read_lock:  # one reads, the others wait for it, and the demo goes on meanwhile
+            kept = self._archives.get(str(path))
+            if kept is None or kept[0] != stamp:
+                kept = (stamp, console_archive.Archive(_read(path)))
+            self._archives[str(path)] = kept
+            self._archives.move_to_end(str(path))
+            while len(self._archives) > 2:
+                self._archives.popitem(last=False)
+            return kept[1]
+
+    # ------------------------------------------------------------------ following a run
     def _resolve_tail_path(self, rec_id: str | None = None, path: str | None = None) -> Path:
-        if path:
-            rp = Path(path)
-            if rp.is_dir():
-                rp = rp / "game.json"
-            if not rp.exists():
-                raise ValueError(f"Game file not found: {rp}")
-            return rp
-        if rec_id:
-            match = next((r for r in list_recordings() if r["id"] == rec_id), None)
-            if match:
-                return Path(match["path"])
-            folder_name = rec_id.removeprefix("live:")
-            cand = hr.OUT / folder_name / "game.json"
-            if cand.exists():
-                return cand
-            raise KeyError(f"Unknown tail target {rec_id!r}")
-        raise ValueError("start_tail requires 'id' or 'path'")
+        if not path:
+            if not rec_id:
+                raise ValueError("start_tail requires 'id' or 'path'")
+            return recording_path(rec_id)
+        found = (ROOT / path).resolve()
+        if not any(found.is_relative_to(Path(folder).resolve()) for folder in (ROOT, hr.OUT)):
+            raise ValueError("Only files inside this repository can be followed")
+        if found.is_dir():
+            found /= "game.json"
+        if found.suffix != ".json" or not found.is_file():
+            raise ValueError(f"Game file not found: {path}")
+        return found
 
     def start_tail(
         self,
@@ -1032,17 +955,18 @@ class ConsoleEngine:
         poll_interval: float = 2.0,
     ) -> dict:
         target = self._resolve_tail_path(rec_id=rec_id, path=path)
-        self.stop_tail()
         tailer = console_events.LiveRunTailer(
             target,
             on_update=lambda payload: self._broadcast("tail", payload),
+            on_error=lambda said: self._broadcast("tail_error", {"path": str(target), "error": said}),
             poll_interval=poll_interval,
         )
-        with self.lock:
-            self._tailer = tailer
-            self._tail_path = str(target)
-        initial = tailer.poll_once()
-        tailer.start()
+        with self._tail_lock:
+            self._stop_tail()
+            initial = tailer.poll_once()
+            with self.lock:
+                self._tailer, self._tail_path = tailer, str(target)
+            tailer.start()
         return {
             "tailing": True,
             "path": str(target),
@@ -1051,266 +975,413 @@ class ConsoleEngine:
             "cost_ledger": initial["cost_ledger"] if initial else None,
         }
 
-    def stop_tail(self) -> dict:
+    def _stop_tail(self) -> str | None:
         with self.lock:
-            tailer = self._tailer
-            prev_path = self._tail_path
-            self._tailer = None
-            self._tail_path = None
+            tailer, before = self._tailer, self._tail_path
+            self._tailer = self._tail_path = None
         if tailer is not None:
             tailer.stop()
-        return {"tailing": False, "stopped_path": prev_path}
+        return before
+
+    def stop_tail(self) -> dict:
+        with self._tail_lock:
+            return {"tailing": False, "stopped_path": self._stop_tail()}
 
     def close(self) -> None:
         self._stop.set()
         self.stop_tail()
 
     def _loop(self) -> None:
-        try:
-            while not self._stop.is_set():
+        """Plays the demo while it is to be played. A fault in the demo stops it, and every page hears why; this thread goes on."""
+        while not self._stop.is_set():
+            pause = 0.15
+            try:
                 with self.lock:
                     run = self.playing
-                    spd = self.speed
                     if run and self._human_has_pending_turn():
-                        was_awaiting = self.awaiting_human
-                        self.awaiting_human = True
-                        if not was_awaiting:
-                            snap = self._snapshot_unlocked()
-                            self._broadcast("state", snap)
                         run = False
+                        if not self.awaiting_human:
+                            self.awaiting_human = True
+                            self._tell_all()
                 if run:
-                    try:
-                        self.step_day()
-                    except (RuntimeError, ValueError, KeyError, AssertionError):
-                        with self.lock:
-                            self.playing = False
-                    time.sleep(max(0.08, 1.2 / spd))
-                else:
-                    time.sleep(0.15)
-        finally:
-            self.stop_tail()
+                    self.step_day()
+                    pause = max(0.08, 1.2 / self.speed)
+            except Exception as e:  # noqa: BLE001  whatever it is, it must not end in silence
+                traceback.print_exc()
+                with self.lock:
+                    self.playing = False
+                    self.trouble = f"The demo has stopped: {type(e).__name__}: {e}"
+                    self._broadcast("demo_error", {"error": self.trouble})
+            self._stop.wait(pause)
+
+
+# ---------------------------------------------------------------------- the list of recorded worlds
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def _stamp(path: Path) -> tuple[int, int]:
+    st = path.stat()
+    return st.st_mtime_ns, st.st_size
+
+
+_summaries: dict[str, tuple[tuple[int, int], dict]] = {}
+_listing = threading.Lock()
+
+NAMES = re.compile(r"(?P<kind>[a-z-]+?)-(?P<seed>\d+)(?P<again>[a-z]?)(-of-\d+)?(-(?P<way>as-it-was|new-minds|no-notes|both)-from-(?P<day>\d+))?")
+KINDS = {  # the names that the runners give: anything_run.py, industry_run.py, handover.py
+    "grown": "Beings place machines and write their programs. The first of the long worlds",
+    "industry": "Ore and sand have to be smelted, and every kind of machine needs certain matter",
+    "anything": "A machine can be made of anything that would work",
+    "written": "What is written on solid things stays there for others to read",
+    "recorded": "Everybody keeps a private and a public book",
+    "shared": "All places of a region draw on one store of energy",
+    "apart": "Every deep place has a store of energy of its own",
+    "live-shared": "All places of a region draw on one store of energy, and the day has hours",
+    "live-apart": "Every deep place has a store of energy of its own, and the day has hours",
+    "free-live-shared": "Words cost nothing and reach everywhere. Regions share stores of energy, and the day has hours",
+    "bare-free-live-shared": "Words cost nothing and reach everywhere, and hands get less energy out of the ground",
+}
+WAYS = {
+    "as-it-was": "with nothing changed",
+    "new-minds": "with another model in every seat",
+    "no-notes": "with everybody's notes gone",
+    "both": "with another model in every seat and all notes gone",
+}
+
+
+def _about(name: str) -> str | None:
+    """One line on what kind of world it is, from the name its runner gave it; None for a name that says nothing."""
+    m = NAMES.fullmatch(name)
+    if not m or m["kind"] not in KINDS:
+        return None
+    if m["way"]:
+        return f"World {m['kind']}-{m['seed']} from day {m['day']} on, {WAYS[m['way']]}"
+    again = f". Another start of world {m['seed']}" if m["again"] else ""
+    return KINDS[m["kind"]] + again
+
+
+def _summary(path: Path) -> dict:
+    """What the list says of a history. The events are counted in the raw text, which is much faster than reading them.
+
+    In a text inside the file every quotation mark has a backslash, so that ``"kind":"look"`` stands only where an event begins.
+    """
+    raw = path.read_bytes()
+    cut = raw.find(b'"log":')
+    try:
+        head = json.loads(raw[:cut] + b'"log":[]}')
+    except ValueError:  # the log does not stand last
+        head = json.loads(raw)
+    gap = b" " if b'"kind": "' in raw else b""
+    n = {k: raw.count(b'"kind":' + gap + b'"' + k.encode() + b'"') for k in ("day", "look", "gather", "say", "book", "wrote", "born")}
+    name = str(head.get("name") or path.stem)
+    return {
+        "name": name,
+        "days": n["day"],
+        "beings": len(head.get("minds") or {}) - n["born"],
+        "models": n["look"] > 0 and not head.get("demo"),
+        "books": n["book"] > 0,
+        "pages": n["wrote"] > 0,
+        "about": _about(name),
+        "seed": head.get("seed"),
+        "same": (name, head.get("seed"), *n.values()),
+    }
+
+
+def _summary_of(path: Path) -> dict | None:
+    """The summary of a file, made anew only when the file has changed; None for one that cannot be read, or is being written."""
+    try:
+        stamp = _stamp(path)
+        kept = _summaries.get(str(path))
+        if kept is None or kept[0] != stamp:
+            kept = _summaries[str(path)] = (stamp, _summary(path))
+        return {**kept[1], "path": str(path), "size_mb": round(stamp[1] / 1e6, 2), "mtime": stamp[0] / 1e9}
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+_dates: dict[str, tuple[frozenset, dict[str, int]]] = {}
+
+
+def _committed_on(paths: list[Path]) -> dict[str, int]:
+    """When each file came into the repository. A checkout gives all files the same time, so git is asked, once."""
+    if not paths:
+        return {}
+    folder, names = paths[0].parent, frozenset(p.name for p in paths)
+    if str(folder) not in _dates or _dates[str(folder)][0] != names:
+        found: dict[str, int] = {}
+        try:
+            said = subprocess.run(["git", "log", "--diff-filter=A", "--name-only", "--format=@%ct", "--", "."], cwd=folder, capture_output=True, text=True, timeout=10, check=True).stdout
+            when = 0
+            for line in said.splitlines():
+                if line.startswith("@"):
+                    when = int(line[1:])
+                elif line:
+                    found.setdefault(Path(line).name, when)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+        _dates[str(folder)] = (names, found)
+    return _dates[str(folder)][1]
 
 
 def list_recordings() -> list[dict]:
-    items = []
-    if WHOLE_DIR.exists():
-        for p in sorted(WHOLE_DIR.glob("*.json"), reverse=True):
-            items.append({
-                "id": p.stem,
-                "label": p.stem,
-                "source": "committed",
-                "path": str(p),
-                "size_mb": round(p.stat().st_size / 1e6, 2),
-            })
-    if hr.OUT.exists():
-        for folder in sorted(hr.OUT.glob("sandbox-*"), reverse=True):
-            gp = folder / "game.json"
-            if gp.exists():
-                items.append({
-                    "id": f"live:{folder.name}",
-                    "label": f"{folder.name} (active run)",
-                    "source": "active_run",
-                    "path": str(gp),
-                    "size_mb": round(gp.stat().st_size / 1e6, 2),
-                })
-    return items
+    """All recorded worlds and runs: those that go on now, then the committed ones, then the others, the newest first in each."""
+    with _listing:
+        rows, have = [], set()
+        files = sorted(WHOLE_DIR.glob("*.json")) if WHOLE_DIR.exists() else []
+        dates = _committed_on(files)
+        for p in files:
+            s = _summary_of(p)
+            if s:
+                have.add(s["same"])
+                rows.append({"id": p.stem, "label": p.stem, "source": "committed", "running": False, "when": dates.get(p.name, s["mtime"]), **s})
+        for gp in sorted(hr.OUT.glob("sandbox-*/game.json")) if hr.OUT.exists() else []:
+            s = _summary_of(gp)
+            if s is None or s["same"] in have:
+                continue
+            runs = time.time() - s["mtime"] < RUNNING
+            name = gp.parent.name.removeprefix("sandbox-")
+            rows.append({"id": f"live:{gp.parent.name}", "label": f"{name} ({'running' if runs else 'on this computer'})", "source": "running" if runs else "local", "running": runs, "when": s["mtime"], **s})
+    order = {"running": 0, "committed": 1, "local": 2}
+    rows.sort(key=lambda r: (order[r["source"]], -r["when"], -(r["seed"] or 0), r["id"]))
+    return [{k: v for k, v in r.items() if k not in ("same", "mtime", "when")} for r in rows]
+
+
+def default_recording(rows: list[dict]) -> str | None:
+    """The world the page opens on: the newest committed one that models played and that has the most of what there is to read."""
+    played = [r for r in rows if r["source"] == "committed" and r["models"]]
+    full = [r for r in played if r["books"] and r["pages"]]
+    return next((r["id"] for r in full or played or rows), None)
+
+
+def recording_path(rec_id: str) -> Path:
+    """Where a recorded world lies. The id names a file in one of two folders and cannot lead out of them."""
+    live = rec_id.startswith("live:")
+    folder, name = (hr.OUT, rec_id.removeprefix("live:")) if live else (WHOLE_DIR, rec_id)
+    path = folder / name / "game.json" if live else folder / f"{name}.json"
+    if not name or "/" in name or "\\" in name or name.startswith(".") or not path.is_file():
+        raise KeyError(f"no recorded world called {rec_id!r}")
+    return path
+
+
+class Packed:
+    """Compiled worlds as they go over the wire, so that each is compiled once, however many pages ask and however often."""
+
+    def __init__(self, make: Callable[[Path], dict], most: int = 8) -> None:
+        self._make, self._most = make, most
+        self._kept: OrderedDict[str, tuple[tuple, bytes]] = OrderedDict()
+        self._lock = threading.Lock()
+        self._making: dict[str, threading.Lock] = {}
+
+    def get(self, path: Path) -> bytes:
+        key = str(path)
+        with self._lock:
+            mine = self._making.setdefault(key, threading.Lock())
+        with mine:
+            stamp = _stamp(path)
+            kept = self._kept.get(key)
+            if kept is None or kept[0] != stamp:
+                kept = (stamp, gzip.compress(json.dumps(self._make(path), ensure_ascii=False, separators=(",", ":")).encode(), 3))
+            with self._lock:
+                self._kept[key] = kept
+                self._kept.move_to_end(key)
+                while len(self._kept) > self._most:
+                    self._kept.popitem(last=False)
+            return kept[1]
 
 
 def make_handler(engine: ConsoleEngine):
-    rec_cache: dict[str, tuple[float, dict]] = {}
+    worlds = Packed(lambda path: build_recorded_payload(path))
+    cards = Packed(lambda path: institutions_v2.score(_read(path), audit_limit=30))
 
     class Handler(BaseHTTPRequestHandler):
+        worlds_packed = worlds
+
         def log_message(self, fmt, *args):  # quiet logs
             pass
 
-        def _send_json(self, data: dict | list, status: int = HTTPStatus.OK) -> None:
-            raw = json.dumps(data, ensure_ascii=False).encode()
+        def _send(self, body: bytes, kind: str, *, status: int = HTTPStatus.OK, packed: bool = False, cache: str = "no-store") -> None:
+            takes = "gzip" in (self.headers.get("Accept-Encoding") or "")
+            if packed and not takes:
+                body, packed = gzip.decompress(body), False
+            elif takes and not packed and len(body) > 4000 and kind.startswith("application/json"):
+                body, packed = gzip.compress(body, 3), True
             self.send_response(status)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Content-Type", kind)
+            self.send_header("Cache-Control", cache)
+            if packed:
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
+            self.send_header("Content-Length", str(len(body)))
             self.end_headers()
-            self.wfile.write(raw)
+            self.wfile.write(body)
+
+        def _send_json(self, data: dict | list, status: int = HTTPStatus.OK) -> None:
+            self._send(json.dumps(data, ensure_ascii=False).encode(), "application/json; charset=utf-8", status=status)
 
         def _read_json(self) -> dict:
-            n = int(self.headers.get("Content-Length", "0"))
+            n = int(self.headers.get("Content-Length") or 0)
             if n <= 0:
                 return {}
-            return json.loads(self.rfile.read(n).decode())
+            body = json.loads(self.rfile.read(min(n, 1_000_000)).decode())
+            if not isinstance(body, dict):
+                raise TypeError("a JSON object is expected")
+            return body
+
+        def _answer(self, give: Callable[[], None], unknown: int) -> None:
+            """Answer a request, and say what went wrong if something does."""
+            try:
+                give()
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the page has gone
+            except KeyError as e:
+                self._send_json({"error": str(e.args[0]) if e.args else "not found"}, unknown)
+            except (ValueError, TypeError) as e:
+                self._send_json({"error": str(e)}, HTTPStatus.BAD_REQUEST)
+            except Exception as e:  # noqa: BLE001  the page must hear of it, whatever it is
+                traceback.print_exc()
+                self._send_json({"error": f"{type(e).__name__}: {e}"}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
         def do_GET(self) -> None:
-            parsed = urlparse(self.path)
-            p = parsed.path
-            qs = parse_qs(parsed.query)
-
-            if p in ("/", "/index.html", "/console.html"):
-                html = DASHBOARD_HTML.read_bytes()
-                self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("Content-Length", str(len(html)))
-                self.end_headers()
-                self.wfile.write(html)
-                return
-
-            if p == "/world_lab" or p.startswith("/world_lab/"):
-                rel = unquote(p[len("/world_lab/"):]) if p.startswith("/world_lab/") else ""
-                if not rel or rel.endswith("/"):
-                    rel = f"{rel}index.html"
-                if rel.startswith("/") or Path(rel).is_absolute():
-                    self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
-                    return
-                base = WORLD_LAB_DIR.resolve()
-                target = (base / rel).resolve()
-                if not target.is_relative_to(base):
-                    self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
-                    return
-                if not target.is_file():
-                    self._send_json({"error": f"Not found: {p}"}, HTTPStatus.NOT_FOUND)
-                    return
-                raw = target.read_bytes()
-                mime = STATIC_MIME_TYPES.get(target.suffix.lower(), "application/octet-stream")
-                self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", mime)
-                self.send_header("Cache-Control", "no-cache")
-                self.send_header("Content-Length", str(len(raw)))
-                self.end_headers()
-                self.wfile.write(raw)
-                return
-
-            if p == "/api/health":
-                self._send_json({"ok": True})
-                return
-
-            if p == "/api/recordings":
-                self._send_json({"recordings": list_recordings()})
-                return
-
-            if p == "/api/recording":
-                rec_id = (qs.get("id") or [""])[0]
-                match = next((r for r in list_recordings() if r["id"] == rec_id), None)
-                if not match:
-                    self._send_json({"error": f"Unknown recording {rec_id!r}"}, HTTPStatus.NOT_FOUND)
-                    return
-                rp = Path(match["path"])
-                mtime = rp.stat().st_mtime
-                cached = rec_cache.get(rec_id)
-                if cached and cached[0] == mtime:
-                    self._send_json(cached[1])
-                    return
-                payload = build_recorded_payload(rp)
-                rec_cache[rec_id] = (mtime, payload)
-                self._send_json(payload)
-                return
-
-            if p.startswith("/api/archive/"):
-                asked = {k: v[0] for k, v in qs.items()}
-                try:
-                    self._send_json(console_archive.answer(engine.archive(asked.get("id", "")), p.removeprefix("/api/archive/"), asked))
-                except KeyError as e:
-                    self._send_json({"error": str(e.args[0])}, HTTPStatus.NOT_FOUND)
-                except ValueError as e:
-                    self._send_json({"error": str(e)}, HTTPStatus.BAD_REQUEST)
-                return
-
-            if p == "/api/live/state":
-                self._send_json(engine.snapshot())
-                return
-
-            if p == "/api/live/scorecard":
-                self._send_json(engine.live_scorecard())
-                return
-
-            if p == "/api/live/view":
-                agent = (qs.get("agent") or [""])[0]
-                try:
-                    self._send_json(engine.agent_view(agent))
-                except KeyError as e:
-                    self._send_json({"error": str(e)}, HTTPStatus.NOT_FOUND)
-                return
-
-            if p == "/api/events":
-                self.send_response(HTTPStatus.OK)
-                self.send_header("Content-Type", "text/event-stream")
-                self.send_header("Cache-Control", "no-cache")
-                self.send_header("Connection", "keep-alive")
-                self.end_headers()
-                q = engine.subscribe()
-                try:
-                    init_msg = f"event: state\ndata: {json.dumps(engine.snapshot(), ensure_ascii=False)}\n\n"
-                    self.wfile.write(init_msg.encode())
-                    self.wfile.flush()
-                    while True:
-                        try:
-                            msg = q.get(timeout=15.0)
-                            self.wfile.write(msg.encode())
-                            self.wfile.flush()
-                        except queue.Empty:
-                            self.wfile.write(b": keepalive\n\n")
-                            self.wfile.flush()
-                except (BrokenPipeError, ConnectionResetError, OSError):
-                    pass
-                finally:
-                    engine.unsubscribe(q)
-                return
-
-            self._send_json({"error": f"Not found: {p}"}, HTTPStatus.NOT_FOUND)
+            self._answer(self._get, HTTPStatus.NOT_FOUND)
 
         def do_POST(self) -> None:
-            p = urlparse(self.path).path
+            self._answer(self._post, HTTPStatus.BAD_REQUEST)
+
+        def _get(self) -> None:
+            parsed = urlparse(self.path)
+            p = parsed.path
+            asked = {k: v[0] for k, v in parse_qs(parsed.query).items()}
+
+            if p in ("/", "/index.html", "/console.html"):
+                self._send(DASHBOARD_HTML.read_bytes(), "text/html; charset=utf-8")
+            elif p == "/world_lab" or p.startswith("/world_lab/"):
+                self._static(p)
+            elif p == "/api/health":
+                self._send_json({"ok": True})
+            elif p == "/api/recordings":
+                rows = list_recordings()
+                self._send_json({"recordings": rows, "default": default_recording(rows)})
+            elif p == "/api/recording":
+                self._send(worlds.get(engine.path_of(asked.get("id", ""))), "application/json; charset=utf-8", packed=True)
+            elif p == "/api/scorecard":
+                self._send(cards.get(engine.path_of(asked.get("id", ""))), "application/json; charset=utf-8", packed=True)
+            elif p.startswith("/api/archive/"):
+                self._send_json(console_archive.answer(engine.archive(asked.get("id", "")), p.removeprefix("/api/archive/"), asked))
+            elif p == "/api/live/state":
+                self._send_json(engine.snapshot())
+            elif p == "/api/live/scorecard":
+                self._send_json(engine.live_scorecard())
+            elif p == "/api/live/view":
+                self._send_json(engine.agent_view(asked.get("agent", "")))
+            elif p == "/api/events":
+                self._events()
+            else:
+                raise KeyError(f"Not found: {p}")
+
+        def _static(self, p: str) -> None:
+            rel = unquote(p.removeprefix("/world_lab").removeprefix("/"))
+            if not rel or rel.endswith("/"):
+                rel = f"{rel}index.html"
+            base = WORLD_LAB_DIR.resolve()
+            target = (base / rel).resolve()
+            if not target.is_relative_to(base):
+                self._send_json({"error": "Forbidden"}, HTTPStatus.FORBIDDEN)
+            elif not target.is_file():
+                raise KeyError(f"Not found: {p}")
+            else:
+                self._send(target.read_bytes(), STATIC_MIME_TYPES.get(target.suffix.lower(), "application/octet-stream"), cache="no-cache")
+
+        def _events(self) -> None:
+            """News as they come: ``state`` of the demo, ``tail`` of the followed run, and what went wrong with either."""
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "keep-alive")
+            self.end_headers()
+            q = engine.subscribe()
             try:
-                body = self._read_json()
-                if p == "/api/live/start":
-                    raw_size = body.get("size", 200)
-                    size_val = None if raw_size in (None, "", "auto") else int(raw_size)
-                    snap = engine.start_live(
-                        world_kind=body.get("world_kind", "bare_hands"),
-                        seed=int(body.get("seed", 1701)),
-                        people=int(body.get("people", 50)),
-                        size=size_val,
-                    )
-                    self._send_json(snap)
-                elif p == "/api/live/step":
-                    self._send_json(engine.step_day())
-                elif p == "/api/live/play":
-                    self._send_json(engine.set_play(True, body.get("speed")))
-                elif p == "/api/live/pause":
-                    self._send_json(engine.set_play(False))
-                elif p == "/api/live/config":
-                    self._send_json(engine.set_config(pause_for_human=body.get("pause_for_human")))
-                elif p == "/api/live/end-turn":
-                    self._send_json(engine.end_turn())
-                elif p == "/api/tail/start":
-                    self._send_json(engine.start_tail(rec_id=body.get("id"), path=body.get("path")))
-                elif p == "/api/tail/stop":
-                    self._send_json(engine.stop_tail())
-                elif p == "/api/intervene/possess":
-                    self._send_json(engine.possess(str(body["agent"]), bool(body.get("enabled", True))))
-                elif p == "/api/intervene/act":
-                    self._send_json(engine.intervene_act(str(body["agent"]), dict(body["action"])))
-                elif p == "/api/intervene/world":
-                    self._send_json(engine.intervene_world(str(body["kind"]), dict(body.get("params") or {})))
-                elif p == "/api/intervene/export":
-                    self._send_json(engine.export_snapshot())
-                else:
-                    self._send_json({"error": f"Not found: {p}"}, HTTPStatus.NOT_FOUND)
-            except (KeyError, ValueError, TypeError) as e:
-                self._send_json({"error": str(e)}, HTTPStatus.BAD_REQUEST)
+                if engine.has_demo():
+                    self.wfile.write(f"event: state\ndata: {json.dumps(engine.snapshot(), ensure_ascii=False)}\n\n".encode())
+                self.wfile.write(b": open\n\n")
+                self.wfile.flush()
+                while True:
+                    try:
+                        self.wfile.write(q.get(timeout=15.0).encode())
+                    except queue.Empty:
+                        self.wfile.write(b": keepalive\n\n")
+                    self.wfile.flush()
+            except OSError:
+                pass  # the page has gone
+            finally:
+                engine.unsubscribe(q)
+
+        def _post(self) -> None:
+            p = urlparse(self.path).path
+            body = self._read_json()
+            if p == "/api/live/start":
+                size = body.get("size")
+                out = engine.start_live(
+                    world_kind=body.get("world_kind", "bare_hands"),
+                    seed=int(body.get("seed", DEMO_SEED)),
+                    people=int(body.get("people", 50)),
+                    size=None if size in (None, "", 0, "auto", "natural") else int(size),
+                )
+            elif p == "/api/live/step":
+                out = engine.step_day()
+            elif p == "/api/live/play":
+                out = engine.set_play(True, body.get("speed"))
+            elif p == "/api/live/pause":
+                out = engine.set_play(False)
+            elif p == "/api/live/config":
+                out = engine.set_config(pause_for_human=body.get("pause_for_human"))
+            elif p == "/api/live/end-turn":
+                out = engine.end_turn()
+            elif p == "/api/tail/start":
+                out = engine.start_tail(rec_id=body.get("id"), path=body.get("path"))
+            elif p == "/api/tail/stop":
+                out = engine.stop_tail()
+            elif p == "/api/intervene/possess":
+                out = engine.possess(str(body["agent"]), bool(body.get("enabled", True)))
+            elif p == "/api/intervene/act":
+                out = engine.intervene_act(str(body["agent"]), dict(body["action"]))
+            elif p == "/api/intervene/world":
+                out = engine.intervene_world(str(body["kind"]), dict(body.get("params") or {}))
+            elif p == "/api/intervene/export":
+                out = engine.export_snapshot()
+            else:
+                self._send_json({"error": f"Not found: {p}"}, HTTPStatus.NOT_FOUND)
+                return
+            self._send_json(out)
 
     return Handler
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--host", default="127.0.0.1", help="the address to listen on; any other than 127.0.0.1 lets others on your network read and steer everything here")
     parser.add_argument("--port", type=int, default=8777)
     parser.add_argument("--no-browser", action="store_true")
     a = parser.parse_args()
 
     engine = ConsoleEngine()
-    srv = ThreadingHTTPServer((a.host, a.port), make_handler(engine))
-    url = f"http://{a.host}:{a.port}/"
-    print(f"WORLD LAB · Geoscape Tactical Console → {url}  (Ctrl-C to stop)", flush=True)
+    handler = make_handler(engine)
+    srv = ThreadingHTTPServer((a.host, a.port), handler)
+    url = f"http://{'127.0.0.1' if a.host in ('0.0.0.0', '::', '') else a.host}:{a.port}/"
+    print(f"WORLD LAB: {url}  (Ctrl-C to stop)", flush=True)
+    if a.host not in ("127.0.0.1", "localhost", "::1"):
+        print(f"It listens on {a.host}: everybody who reaches this address can read the worlds and steer the demo.", flush=True)
+
+    def warm() -> None:
+        """Have the world ready on which the page opens, before the page asks."""
+        try:
+            first = default_recording(list_recordings())
+            if first:
+                handler.worlds_packed.get(recording_path(first))
+        except (OSError, ValueError, KeyError):
+            traceback.print_exc()
+
+    threading.Thread(target=warm, name="warm", daemon=True).start()
     if not a.no_browser:
         webbrowser.open(url)
     try:
