@@ -343,7 +343,7 @@ export class Reader {
       ? `<span class="dim">gives</span> ${to} <b class="amount ${t.what === 'energy' ? 'en' : 'mat'}">${num(t.units, 2)} ${esc(t.what)}</b>`
       : t.kind === 'wrote'
         ? `<button type="button" class="link" data-do="page" data-page="${esc(t.page)}" data-i="${t.i}">on shared page ${esc(t.page)}</button>`
-        : `<span class="dim">to</span> ${to}${t.far ? '<span class="dim">, sent far</span>' : ''}`;
+        : `<span class="dim">to</span> ${to}${t.far ? '<span class="dim">(sent far)</span>' : ''}`;
     return `<article class="msg ${t.by === left ? 'left' : 'right'} k-${esc(t.kind)}" data-i="${t.i}" style="--c:${modelColor(t.model)}">
       <div class="msg-head">${nameTag(t.by, t.model)} ${what}<span class="msg-day">day ${esc(t.day)}</span></div>
       ${t.text ? `<div class="words">${esc(t.text)}</div>` : t.kind === 'give' ? '' : '<div class="none">No words.</div>'}
@@ -435,7 +435,7 @@ export class Reader {
     if (!this.main.querySelector('table')) this._wait('the list');
     const agents = await this.host.words.agents();
     if (turn !== this._turn) return;
-    this.tools.innerHTML = `<span class="dim">${plural(agents.length, 'being')}. Click a name to see them on the globe.</span>`;
+    this.tools.innerHTML = `<span class="dim">${plural(agents.length, 'being')}. Click a name to see them on the globe. Counts are for the whole history.</span>`;
     const now = new Map((this.host.frame()?.people || []).map((p) => [p.name, p]));
     const rows = agents.map((a) => {
       const p = now.get(a.name);
@@ -452,7 +452,7 @@ export class Reader {
     const top = this.main.scrollTop;
     this.main.innerHTML = `<table class="roster"><thead><tr>${heads.map(([k, t]) => `<th aria-sort="${key === k ? (down ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${t}${key === k ? (down ? ' ▼' : ' ▲') : ''}</button></th>`).join('')}<th></th></tr></thead>
       <tbody>${rows.map((a) => `<tr class="is-${a.state}">
-        <td>${nameTag(a.name, a.model)}</td><td>${esc(a.model)}</td><td>${a.state === 'dead' && a.died ? `dead since day ${esc(a.died)}` : a.state}</td><td class="n">${num(a.energy, 2)}</td>
+        <td>${nameTag(a.name, a.model)}</td><td>${esc(a.model)}</td><td>${a.state === 'dead' && a.died ? `dead since the night of day ${esc(a.died)}` : a.state}</td><td class="n">${num(a.energy, 2)}</td>
         <td class="n">${count(a.public)}</td><td class="n">${count(a.private)}</td><td class="n">${count(a.say)}</td><td class="n">${count(a.wrote)}</td><td class="n">${count(a.give)}</td>
         <td><button type="button" class="xbtn" data-do="books" data-who="${esc(a.name)}">Books</button> <button type="button" class="xbtn" data-do="talk" data-who="${esc(a.name)}">Conversations</button></td></tr>`).join('')}</tbody></table>`;
     this.main.scrollTop = v.top ?? top;

@@ -50,6 +50,9 @@ class WorldLabApp {
       replayPlaying: false,
       waiting: false,
       costLedger: null,
+      byModels: true,
+      longScorecard: null,
+      trouble: '', // what went wrong with the demo or the followed run
       // the day shown
       acts: [],
       timed: false,
@@ -78,10 +81,11 @@ class WorldLabApp {
       day: () => this.currentFrame?.day ?? 1,
       mode: () => this.state.mode,
       track: (name) => this._track(name),
+      where: (name) => this._where({ type: 'agent', id: name }),
       goneMachines: () => this._goneMachines(),
       portrait: (model) => sprites.getPortraitUrl(model),
       hasMaterials: () => this.state.mode === 'live' || (this._materials ??= this.state.frames.some((f) => (f.people || []).some((p) => Object.keys(p.inv || {}).length))),
-      atEnd: () => this._stateAtEnd,
+      morning: () => this._morning,
       isPast: (i) => !this.state.timed || (this.state.acts.find((a) => a.i === i)?.t ?? 0) <= this.state.hour,
       refresh: (name) => { if (this.state.selection?.id === name) this.hud.renderDrawer(this.hudState); },
     });
@@ -114,11 +118,27 @@ class WorldLabApp {
     if (s.mode === 'live') return s.liveSnap;
     const f = s.frames[s.replayIdx];
     if (!f) return null;
-    if (this._frameOf !== f) {
+    const morning = this._morning;
+    if (this._frameOf !== f || this._frameMorning !== morning) {
       this._frameOf = f;
-      this._frame = { ...f, mode: s.mode, seed: s.recording?.seed, terrain: s.recording?.terrain };
+      this._frameMorning = morning;
+      this._frame = { ...f, ...(morning ? this._asInTheMorning(f, s.frames[s.replayIdx - 1]) : {}), mode: s.mode, seed: s.recording?.seed, terrain: s.recording?.terrain };
+      this.planet._syncKey = ''; // figures that fall asleep or die in the night have to be drawn anew
     }
     return this._frame;
+  }
+
+  /** A frame tells how things stood when its day was over. Until the night, the evening before still holds. */
+  get _morning() {
+    const s = this.state;
+    return s.mode !== 'live' && (s.timed || (this._loading && !this.words.noActs)) && s.hour < 24 && s.replayIdx > 0;
+  }
+
+  _asInTheMorning(f, before) {
+    const was = new Map((before.people || []).map((p) => [p.name, p]));
+    const now = (p, w) => (w ? { ...p, energy: w.energy, awake: w.awake, alive: w.alive, asleep_days: w.asleep_days, inv: w.inv } : p);
+    const { machines_count: machines } = f.metrics || {};
+    return { people: (f.people || []).map((p) => now(p, was.get(p.name))), metrics: { ...before.metrics, machines_count: machines } };
   }
 
   get hudState() {
@@ -127,6 +147,8 @@ class WorldLabApp {
       ...s,
       currentFrame: this.currentFrame,
       lastDay: s.mode === 'live' ? null : s.frames[s.frames.length - 1]?.day,
+      morning: this._morning,
+      trouble: s.trouble || (s.mode === 'live' ? s.liveSnap?.error : '') || '',
       viewMode: this.planet.isGroundMode() ? 'ground' : 'orbit',
       altitudeLabel: this.planet.getAltitudeLabel(),
       autoSpin: this.planet.autoSpin,
@@ -154,7 +176,6 @@ class WorldLabApp {
     if (this.state.mode === 'live') return null;
     if (!this._tracks.size) {
       for (const f of this.state.frames) {
-        if (f.added) continue;
         for (const p of f.people || []) {
           if (!this._tracks.has(p.name)) this._tracks.set(p.name, []);
           this._tracks.get(p.name).push({ day: f.day, energy: p.energy, awake: p.awake, alive: p.alive });
@@ -185,8 +206,7 @@ class WorldLabApp {
     try {
       const res = await apiJson('/api/recordings');
       this.state.recordings = res.recordings || [];
-      const named = typeof res.default === 'string' ? res.default : this.state.recordings.find((r) => r.default)?.id;
-      this._default = named || this.state.recordings.find((r) => r.id === FIRST_CHOICE)?.id || this.state.recordings[0]?.id || null;
+      this._default = res.default || this.state.recordings.find((r) => r.id === FIRST_CHOICE)?.id || this.state.recordings[0]?.id || null;
     } catch (err) {
       this.toast(`The list of worlds could not be read: ${err.message}`, 'warn');
     }
@@ -200,7 +220,7 @@ class WorldLabApp {
     const world = q.get('world') || this._default;
     const at = { day: q.has('day') ? Number(q.get('day')) : undefined, hour: Number(q.get('hour')) || 0, being: q.get('being') || undefined };
     if (!world || world === 'demo') await this.openDemo();
-    else if (q.get('follow')) await this.startTail({ id: world });
+    else if (q.get('follow')) await this.startTail(world.includes('/') ? { path: world } : { id: world });
     else if (this.state.mode === 'recorded' && this.state.worldId === world) {
       if (at.day !== undefined) this.goToDay(at.day, at.hour);
       if (at.being) this.showBeing(at.being);
@@ -239,7 +259,10 @@ class WorldLabApp {
   _newWorld(mode, id) {
     const s = this.state;
     this.reader.reset();
-    Object.assign(s, { mode, worldId: id, selection: null, shown: null, recording: null, frames: [], replayIdx: 0, hour: 0, replayPlaying: false, playing: false, waiting: false, costLedger: null, acts: [], timed: false, guessed: false, dayWords: null });
+    this.hud.closeDrawer();
+    this.hud.markNav();
+    document.body.classList.toggle('demo', mode === 'live');
+    Object.assign(s, { mode, worldId: id, selection: null, shown: null, recording: null, frames: [], replayIdx: 0, hour: 0, replayPlaying: false, playing: false, waiting: false, costLedger: null, longScorecard: null, trouble: '', byModels: this.state.recordings.find((r) => r.id === id)?.models !== false, acts: [], timed: false, guessed: false, dayWords: null });
     this.words.open(mode === 'live' ? '' : mode === 'tail' ? 'tail' : id);
     this._tracks.clear();
     this._materials = undefined;
@@ -253,7 +276,7 @@ class WorldLabApp {
 
   async openWorld(id, { day, hour = 0, being, play = true } = {}) {
     const turn = ++this._turn;
-    this.toast('Opening the world…');
+    this.toast('Opening the world. A long one takes some seconds…', 'info', true);
     try {
       await post('/api/live/pause').catch(() => {});
       await post('/api/tail/stop').catch(() => {});
@@ -263,43 +286,18 @@ class WorldLabApp {
       this._newWorld('recorded', id);
       this.state.recording = rec;
       this.state.title = this.state.recordings.find((r) => r.id === id)?.label || rec.label || rec.name || id;
-      const frames = await this._withFirstDay(rec.frames);
-      if (turn !== this._turn) return;
+      const { frames } = rec;
       this.state.frames = frames;
-      this._learnModels(frames[0].people);
+      for (const f of frames) this._learnModels(f.people); // children come later
       this.goTo(day === undefined ? 0 : this._indexOf(day), hour);
       if (being) this.showBeing(being);
       this.state.replayPlaying = play;
       if (play && this.planet.camAlt > 90) this.planet.targetAlt = 78;
       this.refresh();
-      this.toast(play ? `${this.state.title}: day 1 of ${frames[frames.length - 1].day}` : `${this.state.title}, day ${this.currentFrame.day}. Space plays on.`, 'ok');
+      this.toast(play ? `${this.state.title}: day ${this.currentFrame.day} of ${frames[frames.length - 1].day}` : `${this.state.title}, day ${this.currentFrame.day}. Space plays on.`, 'ok');
     } catch (err) {
       if (turn === this._turn) this.toast(`This world could not be opened: ${err.message}`, 'warn');
     }
-  }
-
-  /**
-   * Older frames begin with the morning of day 2 and carry the events of day 1 as well. When the
-   * archive can play day 1, it gets a frame of its own, with the state of that first count.
-   */
-  async _withFirstDay(frames) {
-    const first = await this.words.day(1); // also tells whether this server plays days by the hour
-    this._stateAtEnd = frames[0]?.day === 1; // newer frames hold the evening of their day, older ones the morning
-    if (frames[0]?.day !== 2 || !first?.acts.length) return frames;
-    const [f, ...rest] = frames;
-    const until = (list, day) => (list || []).filter((e) => (e.day ?? 2) === day);
-    const one = {
-      ...f,
-      day: 1,
-      added: true,
-      energyOf: 'on the morning of day 2, the first count there is',
-      arcs: [],
-      comms: [],
-      comms_total: undefined,
-      incidents: until(f.incidents, 1),
-      metrics: { ...f.metrics, deep_energy: null, hand_energy: null },
-    };
-    return [one, { ...f, incidents: until(f.incidents, 2) }, ...rest];
   }
 
   _learnModels(people) {
@@ -313,11 +311,11 @@ class WorldLabApp {
       const snap = cfg ? await post('/api/live/start', cfg) : await apiJson('/api/live/state');
       if (turn !== this._turn) return;
       this._newWorld('live', 'demo');
-      this.state.title = DEMO_LINE;
+      this.state.title = snap.label || DEMO_LINE;
       this.state.liveScorecard = null;
       this._applyLive(snap);
       this._writeLink();
-      this.toast(`${DEMO_LINE}.`, 'warn');
+      this.toast(`${snap.label || DEMO_LINE}.`, 'warn');
     } catch (err) {
       this.toast(`The demo could not be opened: ${err.message}`, 'warn');
     }
@@ -340,25 +338,23 @@ class WorldLabApp {
   }
 
   /** The run that is being followed has grown. */
-  async _onTail(payload) {
+  _onTail(payload) {
     if (this.state.mode !== 'tail') return;
     const s = this.state;
-    const turn = this._turn;
     const fresh = !s.frames.length;
     const atEnd = s.replayIdx >= s.frames.length - 1;
-    const given = payload.frames?.length ? payload.frames : payload.latest_frame ? [...s.frames.filter((f) => f.day < payload.latest_frame.day && !f.added), payload.latest_frame] : [];
+    const given = payload.frames?.length ? payload.frames : payload.latest_frame ? [...s.frames.filter((f) => f.day < payload.latest_frame.day), payload.latest_frame] : [];
     if (!given.length) return;
     this.words.forget();
-    const frames = await this._withFirstDay(given);
-    if (turn !== this._turn) return;
     const day = this.currentFrame?.day;
     s.recording = payload;
-    s.frames = frames;
+    s.frames = given;
+    s.trouble = '';
     s.costLedger = payload.cost_ledger || s.costLedger;
     this._tracks.clear();
-    this._learnModels(frames[0].people);
+    for (const f of given) this._learnModels(f.people); // children come later
     if (fresh) {
-      this.goTo(frames.length - 1, 0);
+      this.goTo(given.length - 1, 0);
       s.replayPlaying = true;
     } else this.goTo(this._indexOf(day), s.hour);
     s.waiting = false;
@@ -382,6 +378,15 @@ class WorldLabApp {
       if (this.state.mode === 'live') this._applyLive(snap);
     });
     es.addEventListener('tail', (ev) => this._onTail(JSON.parse(ev.data)));
+    const trouble = (mode) => (ev) => {
+      if (this.state.mode !== mode) return;
+      this.state.trouble = String(JSON.parse(ev.data).error || 'Something went wrong');
+      if (mode === 'live') this.state.playing = false;
+      this.toast(this.state.trouble, 'warn');
+      this.refresh();
+    };
+    es.addEventListener('demo_error', trouble('live'));
+    es.addEventListener('tail_error', trouble('tail'));
   }
 
   _applyLive(snap) {
@@ -390,6 +395,8 @@ class WorldLabApp {
     const newDay = s.liveSnap?.day !== snap.day;
     const first = s.liveSnap === null;
     s.liveSnap = snap;
+    s.playing = Boolean(snap.playing);
+    s.trouble = '';
     this._learnModels(snap.people);
     if (newDay || first) this.words.forget();
     this._ping(snap.incidents, first);
@@ -405,6 +412,7 @@ class WorldLabApp {
     const acts = got?.acts.length ? got.acts : this._actsOfFrame(snap);
     this.state.acts = timeActs(acts);
     this.feed.setDay(this.state.acts, false);
+    this.feed.show(Infinity);
     this._loadDayWords();
     if (this.hud.activeDrawer) this.hud.renderDrawer(this.hudState);
   }
@@ -446,6 +454,7 @@ class WorldLabApp {
     this._wholeDay = 0;
     this._nextShot = 0;
     s.shown = null;
+    this._hideCaption();
     const day = this.currentFrame.day;
     const had = this.words.peek(`day:${day}`);
     if (had) this._setActs(day, had);
@@ -473,11 +482,8 @@ class WorldLabApp {
     this.feed.setDay(s.acts, s.timed);
     this.feed.show(s.hour);
     this.planet.setDayActs?.(got?.start ? got : null);
-    const last = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
-    const isLast = s.replayIdx === s.frames.length - 1;
-    // The last frame of an older recording is only the morning after: nobody acts in it.
-    this._dayEnd = isLast && !s.acts.some((a) => a.hour > 0 && a.hour < 24) ? 1 : last >= 24 ? NIGHT_END : 24;
-    this._dayLast = last;
+    this._dayLast = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
+    this._dayEnd = NIGHT_END;
     s.hour = Math.min(s.hour, this._dayEnd);
     this.refresh();
   }
@@ -489,8 +495,8 @@ class WorldLabApp {
     for (const c of [...(f.comms || [])].reverse()) {
       const a = { i: c.i ?? -1, hour: 0, kind: c.kind, by: c.by, at: at.get(c.by), to: [], label: c.to, text: c.text, cut: c.cut };
       if (c.kind === 'say') a.to = String(c.to ?? '').split(', ').filter((n) => at.has(n));
-      else if (c.kind === 'wrote') a.number = Number(/#(\d+)|page (\d+)/.exec(c.to ?? '')?.slice(1).find(Boolean));
-      else if (c.kind === 'build') a.plain = c.text;
+      else if (c.kind === 'wrote') a.number = c.number;
+      else if (c.kind === 'build' || c.kind === 'put down') a.plain = c.text;
       acts.push(a);
     }
     for (const r of f.arcs || []) {
@@ -505,26 +511,22 @@ class WorldLabApp {
     if (!f) return;
     const s = this.state;
     const day = s.mode === 'live' ? Math.max(1, f.day - 1) : f.day;
-    const people = new Set((f.people || []).map((p) => p.name));
     const model = (by) => this._models.get(by);
+    // What the frame has is there at once; the archive adds the gifts and everything that was cut.
     const early = this._actsOfFrame(f).filter((a) => a.kind !== 'give').map((a) => ({ ...a, hour: null, day: f.day, model: model(a.by), page: a.number }));
     s.dayWords = { label: day, items: early, total: f.comms_total ?? early.length, whole: false };
     if (this.hud.activeDrawer !== 'words') return;
     const mine = s.dayWords;
     try {
-      // An older frame of day 2 stands for day 1 as well when day 1 has no frame.
-      const days = s.mode !== 'live' && s.replayIdx === 0 && day > 1 ? Array.from({ length: day }, (_, k) => k + 1) : [day];
-      const got = await Promise.all(days.map(async (d) => ({ talk: await this.words.talk({ day: d }), acts: await this.words.day(d) })));
+      const [talk, acts] = await Promise.all([this.words.talk({ day }), this.words.day(day)]);
       if (s.dayWords !== mine) return;
-      const items = [];
-      for (const { talk, acts } of got) {
-        const hours = acts?.acts.length ? new Map(acts.acts.map((a) => [a.i, a.hour])) : null;
-        items.push(...talk.map((t) => ({ ...t, hour: hours?.get(t.i) })));
-        const events = acts?.acts.length ? acts.acts.map((a) => ({ ...a, day: acts.day, model: model(a.by) })) : early;
-        items.push(...events.filter((a) => ['program', 'removed', 'asleep', 'woke', 'died', 'born'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')));
-      }
-      items.sort((a, b) => a.day - b.day || (a.hour ?? 0) - (b.hour ?? 0) || a.i - b.i);
-      s.dayWords = { label: days.length > 1 ? `1 to ${day}` : day, items, total: items.length, whole: true, people };
+      const hours = new Map((acts?.acts || []).map((a) => [a.i, a.hour]));
+      const events = acts?.acts.length ? acts.acts.map((a) => ({ ...a, day, model: model(a.by) })) : early;
+      const items = [
+        ...talk.map((t) => ({ ...t, hour: hours.get(t.i) })),
+        ...events.filter((a) => ['program', 'removed', 'put down', 'asleep', 'woke', 'died', 'born'].includes(a.kind) || (!acts?.acts.length && a.kind === 'build')),
+      ].sort((a, b) => (a.hour ?? 0) - (b.hour ?? 0) || a.i - b.i);
+      s.dayWords = { label: day, items, total: items.length, whole: true };
     } catch (err) {
       s.dayWords = { ...mine, whole: true };
       this.toast(`The words of this day could not be read whole: ${err.message}`, 'warn');
@@ -543,6 +545,7 @@ class WorldLabApp {
     this._nextShot = 0;
     this._showHour();
     this.hud.renderCommandBridge(this.hudState, sprites);
+    if (this.hud.activeDrawer === 'thing') this.hud.renderDrawer(this.hudState);
     if (!s.replayPlaying) this._writeLinkSoon();
   }
 
@@ -553,6 +556,11 @@ class WorldLabApp {
 
   _showHour() {
     if (this.state.timed) this.feed.show(this.state.hour);
+    if (this._shownMorning !== this._morning) {
+      this._shownMorning = this._morning;
+      this.refresh();
+      if (this.reader.view?.v === 'beings') this.reader.onDay();
+    }
     const hs = this.hudState;
     this.hud.tickTopBar(hs);
     this.hud.tickTransport(hs);
@@ -567,7 +575,7 @@ class WorldLabApp {
       this._wholeDay += (dt * s.speed) / SECONDS_A_DAY_WHOLE;
       if (this._wholeDay < 1) return;
     } else {
-      const end = s.mode === 'tail' && isLast ? Math.min(this._dayEnd, this._dayLast + 0.05) : this._dayEnd;
+      const end = s.mode === 'tail' && this.currentFrame.under_way ? Math.min(this._dayEnd, this._dayLast + 0.05) : this._dayEnd;
       s.hour = Math.min(end, s.hour + (dt * s.speed * 24) / SECONDS_A_DAY);
       this._showHour();
       if (s.hour < end) return;
@@ -604,6 +612,11 @@ class WorldLabApp {
   /** Every few seconds the camera goes to the act most worth seeing among those that come next. */
   _direct(nowSec) {
     const s = this.state;
+    // The camera leaves for an act a little before its hour; what is said there is shown at its hour.
+    if (this._coming && (!s.timed || s.hour >= this._coming.t)) {
+      this._caption(this._coming);
+      this._coming = null;
+    }
     if (!s.follow || !s.replayPlaying || this._loading || this.reader.isOpen || nowSec < this._nextShot || !s.acts.length) return;
     const only = s.selection?.type === 'agent' ? s.selection.id : null;
     let pool;
@@ -632,7 +645,7 @@ class WorldLabApp {
     this.planet.slewTo(best.at[0], best.at[1]);
     const m = machineNumber(best.by);
     s.shown = m === null ? { type: 'agent', id: best.by } : { type: 'machine', id: m };
-    this._caption(best);
+    this._coming = best;
     this.hud.renderCommandBridge(this.hudState, sprites);
   }
 
@@ -646,10 +659,11 @@ class WorldLabApp {
     this._captionAct = a;
     el.innerHTML = `${model ? `<img src="${esc(sprites.getPortraitUrl(model))}" alt="">` : ''}<span><span class="cap-line">${this.state.timed ? `<span class="dim">${clock(a.hour)}</span> ` : ''}<b style="color:${modelColor(model)}">${esc(w.who)}</b> ${esc(w.rest)}</span>${quote ? `<span class="cap-quote">“${esc(quote.replace(/\s+/g, ' ').trim())}”</span>` : ''}</span>`;
     clearTimeout(this._captionTimer);
-    this._captionTimer = setTimeout(() => { if (this.state.replayPlaying) this._hideCaption(); }, 7000);
+    this._captionTimer = setTimeout(() => { if (this.state.replayPlaying) el.classList.remove('show'); }, 7000);
   }
 
   _hideCaption() {
+    this._coming = null;
     document.getElementById('wl-caption').classList.remove('show');
   }
 
@@ -684,16 +698,17 @@ class WorldLabApp {
     this._writeLink();
   }
 
-  toast(msg, tone = 'info') {
+  toast(msg, tone = 'info', stays = false) {
     const el = document.getElementById('wl-toast');
     el.textContent = msg;
     el.className = `wl-toast show tone-${tone}`;
     clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+    if (!stays) this._toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
   }
 
   select(sel, look = false) {
     this.state.selection = sel;
+    if (!sel && this.hud.activeDrawer === 'thing') this.hud.closeDrawer();
     this.hud.moveArmed = false;
     this.hud.inlineForm = null;
     this.hud.renderInlineOrderBar(this.hudState);
@@ -767,11 +782,8 @@ class WorldLabApp {
 
   openIncident(inc) {
     if (!inc) return;
-    const acts = this.state.acts.filter((a) => a.by === String(inc.target_id));
-    const squash = (t) => String(t || '').split(/\s+/).join(' ').trim();
-    const part = squash(inc.sub).replace(/^\.\.\.|\.\.\.$/g, '');
-    const same = part.length > 12 ? acts.find((a) => squash(a.text).includes(part)) : null;
-    if (same) this.openAct(same);
+    const act = ['board_post', 'setoff_mention'].includes(inc.kind) ? this.state.acts.find((a) => a.i === inc.i) : null;
+    if (act) this.openAct(act);
     else if (inc.target_type === 'agent') this.showBeing(String(inc.target_id));
     else if (inc.target_type === 'machine') this.showMachine(inc.target_id);
     else {
@@ -779,6 +791,37 @@ class WorldLabApp {
       const st = (f.stores || f.terrain?.stores || []).find((x) => Number(x.id) === Number(inc.target_id));
       if (st) this.select({ type: 'site', x: st.x, y: st.y }, true);
     }
+  }
+
+  /** Opens the text that the scorecard points to, by its place in the history. */
+  async openLead({ i, who, kind }) {
+    if (kind === 'book' || kind === 'added to book') {
+      this.reader.open({ v: 'books', who, i });
+      return;
+    }
+    try {
+      const t = (await this.words.talk({ agent: who })).find((x) => x.i === i);
+      if (t) this.openAct(t);
+      else this.toast('This text is not in the archive.', 'warn');
+    } catch (err) {
+      this.toast(`The text could not be read: ${err.message}`, 'warn');
+    }
+  }
+
+  /** The scorecard of a long history takes the server some seconds, so it is asked for only when somebody looks. */
+  async _longScorecard() {
+    const s = this.state;
+    if (s.mode === 'live' || s.recording?.scorecard || s.longScorecard || s.loadingScorecard) return;
+    const id = s.mode === 'tail' ? 'tail' : s.worldId;
+    s.loadingScorecard = true;
+    try {
+      const sc = await apiJson(`/api/scorecard?id=${encodeURIComponent(id)}`);
+      if (id === (s.mode === 'tail' ? 'tail' : s.worldId)) s.longScorecard = sc;
+    } catch (err) {
+      this.toast(`The scorecard could not be counted: ${err.message}`, 'warn');
+    }
+    s.loadingScorecard = false;
+    this.refresh();
   }
 
   /** While somebody reads, the replay waits, unless they let it run. */
@@ -807,6 +850,7 @@ class WorldLabApp {
       this.reader.close();
       this.hud.setDrawer(to);
       if (to === 'words' && this.hud.activeDrawer) this._loadDayWords();
+      if (to === 'scorecard' && this.hud.activeDrawer) this._longScorecard();
       this.refresh();
       this.hud.markNav();
     } else if (this.reader.view?.v === to) this.reader.close();
@@ -837,6 +881,7 @@ class WorldLabApp {
       caption: () => this.openAct(this._captionAct),
       piece: (d) => { if (!String(getSelection())) this.openAct(this.state.dayWords?.items.find((t) => t.i === Number(d.i))); },
       incident: (d) => this.openIncident(this.currentFrame?.incidents?.[Number(d.k)]),
+      lead: (d) => this.openLead({ i: Number(d.i), who: d.who, kind: d.kind }),
       whole: (d, el) => {
         const box = el.closest('.fold');
         const full = box.querySelector('.fold-full');
@@ -860,7 +905,8 @@ class WorldLabApp {
       demo: () => this.openDemo(),
       'new-demo': () => {
         const v = (id) => document.getElementById(id).value;
-        this.openDemo({ world_kind: v('m-kind'), seed: Number(v('m-seed')) || 1701, people: Number(v('m-people')), size: Number(v('m-size')) });
+        // Without a size the map has the width such a world has by itself.
+        this.openDemo({ world_kind: v('m-kind'), people: Number(v('m-people')), ...(v('m-seed') ? { seed: Number(v('m-seed')) } : {}), ...(v('m-size') ? { size: Number(v('m-size')) } : {}) });
       },
       order: (d) => this.handleCommand(d.cmd),
       shock: (d) => this.applyWorldShock(d.kind, JSON.parse(d.params)),

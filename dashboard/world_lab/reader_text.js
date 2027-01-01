@@ -190,6 +190,10 @@ export function groupActs(acts) {
       last.n += 1;
       continue;
     }
+    if (last && a.kind === 'ran' && !a.text && last.by === a.by && last.hour === a.hour) {
+      last.n += 1; // what the machine did in its night is said already
+      continue;
+    }
     out.push({ ...a, amounts: [a.units], n: 1 });
   }
   return out;
@@ -203,8 +207,7 @@ export function foldable(text, limit = 300, words = '') {
   const s = String(text ?? '');
   const short = shorten(s, limit);
   if (short === null) return `<div class="words">${marked(s, words)}</div>`;
-  return `<div class="words fold"><span class="fold-short">${marked(short, words)} …</span><span class="fold-full" hidden>${marked(s, words)}</span>
-    <button type="button" class="link" data-do="whole">Show the whole text (${count(s.length)} characters)</button></div>`;
+  return `<div class="words fold"><span class="fold-short">${marked(short, words)} …</span><span class="fold-full" hidden>${marked(s, words)}</span><button type="button" class="link" data-do="whole">Show the whole text (${count(s.length)} characters)</button></div>`;
 }
 
 /** The element that has the focus by the keyboard. After a click with the mouse there is none to go back to. */

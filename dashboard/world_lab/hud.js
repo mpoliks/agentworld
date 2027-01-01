@@ -28,8 +28,8 @@ function text(id, value) {
 
 /** What an incident says, in the words this page uses for things. */
 export function incidentTitle(inc) {
-  const page = /^Board #(\d+) post by (.+)$/.exec(String(inc.title ?? ''));
-  return page ? `${page[2]} writes on shared page ${page[1]}` : String(inc.title ?? '');
+  const t = String(inc.title ?? '');
+  return inc.kind === 'setoff_mention' ? `${t} (not checked)` : t.replace(/ on page (\d+)$/, ' on shared page $1');
 }
 
 export class WorldLabHUD {
@@ -93,23 +93,26 @@ export class WorldLabHUD {
     const badge = document.getElementById('wl-mode-badge');
     const [kind, words] = state.mode === 'tail'
       ? ['tail', state.waiting ? 'Following: waiting for more' : 'Following a run']
-      : state.mode === 'recorded' ? ['replay', 'Recorded, played by models'] : ['demo', DEMO_LINE];
+      : state.mode === 'recorded' ? ['replay', state.byModels ? 'Recorded, played by models' : 'Recorded, not played by models'] : ['demo', snap?.label || DEMO_LINE];
     badge.className = `wl-badge badge-${kind}`;
     text('wl-mode-badge', words);
-    text('wl-world', state.mode === 'live' ? (snap?.awaiting_human ? 'Waiting for your orders' : '') : state.title);
-    document.getElementById('wl-world').title = state.title;
+    const name = document.getElementById('wl-world');
+    text('wl-world', state.trouble || (state.mode === 'live' ? (snap?.awaiting_human ? 'Waiting for your orders' : '') : state.title));
+    name.title = state.trouble || state.title;
+    name.classList.toggle('trouble', Boolean(state.trouble));
     document.getElementById('nav-shocks').hidden = state.mode !== 'live';
 
     const m = snap?.metrics || {};
     const pill = (id, name, value, cls = '', title = '') => `<div class="lcd-pill ${cls}" ${id ? `id="${id}"` : ''} title="${esc(title)}"><span>${name}</span><b>${value}</b></div>`;
     const spend = state.costLedger?.total_usd;
+    const when = state.morning ? 'in the morning of this day' : snap?.under_way ? 'now' : 'at the end of this day';
     put(document.getElementById('wl-top-stats'), [
-      pill('', 'Day', snap ? `${esc(snap.day)}${state.lastDay ? ` / ${esc(state.lastDay)}` : ''}` : DASH, 'amber'),
+      pill('', 'Day', snap ? `${esc(snap.day)}${state.lastDay ? ` / ${esc(state.lastDay)}` : ''}` : DASH, 'amber', snap?.under_way ? 'This day is still being played' : ''),
       state.timed ? pill('st-clock', 'Hour', '', 'amber', state.guessed ? 'This world kept no clock: the hours are guessed from the order of the acts' : 'The hour of the day') : '',
       state.mode === 'live' ? '' : pill('st-acts', 'Acts', '', 'cyan', 'Acts of this day so far, and in the whole day'),
-      pill('', 'Awake', m.living === undefined ? DASH : `${count(m.awake)} of ${count(m.living)}`, '', 'Beings awake, of those alive'),
-      `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count))}</span>`,
-      pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', 'Energy brought up by machines from deep stores, since day 1'),
+      pill('', 'Awake', m.living === undefined ? DASH : `${count(m.awake)} of ${count(m.living)}`, '', `Beings awake, of those alive, ${when}`),
+      `<span class="opt">${pill('', 'Machines', m.machines_count === undefined ? DASH : count(m.machines_count), '', 'Machines that stand at the end of this day')}</span>`,
+      pill('', 'Deep energy', num(m.deep_energy, 1), 'cyan', `Energy brought up by machines from the deep since day 1, ${when}`),
       `<span class="opt">${pill('st-alt', 'Height', '')}</span>`,
       typeof spend === 'number' ? pill('', 'Spent', `$${spend.toFixed(2)}`, 'amber') : '',
     ].join(''));
@@ -197,8 +200,11 @@ export class WorldLabHUD {
     put(svg, marks);
     const busy = new Array(48).fill(0);
     for (const a of state.acts || []) busy[Math.min(47, Math.floor((a.hour || 0) * 2))] += a.n;
-    const most = Math.max(1, ...busy);
-    put(el.querySelector('#tp-busy'), busy.map((b, k) => (b ? `<rect x="${k + 0.1}" y="${(20 - (20 * b) / most).toFixed(1)}" width="0.8" height="${((20 * b) / most).toFixed(1)}"/>` : '')).join(''));
+    const most = Math.max(1, ...busy.slice(0, 47)); // the night, with all machines at once, would dwarf the day
+    put(el.querySelector('#tp-busy'), busy.map((b, k) => {
+      const h = Math.min(20, (20 * b) / most).toFixed(1);
+      return b ? `<rect x="${k + 0.1}" y="${(20 - h).toFixed(1)}" width="0.8" height="${h}"/>` : '';
+    }).join(''));
     this.tickTransport(state);
   }
 
@@ -219,7 +225,7 @@ export class WorldLabHUD {
       <button type="button" class="xbtn ${state.playing ? 'active' : ''}" id="tp-play">${state.playing ? '❚❚ Pause' : '▶ Play'}</button>
       <button type="button" class="xbtn" id="tp-step">One day more</button>
       <span class="seg" role="group" aria-label="Speed">${[1, 2, 4].map((s) => `<button type="button" class="xbtn ${state.speed === s ? 'active' : ''}" data-spd="${s}">${s}×</button>`).join('')}</span>
-      <span class="tp-note"><b>${DEMO_LINE}.</b> <span class="opt-col">Recorded worlds are under Worlds.</span></span>
+      <span class="tp-note"><b>${esc(snap?.label || DEMO_LINE)}.</b> <span class="opt-col">Recorded worlds are under Worlds.</span></span>
       <span class="gap"></span>
       <button type="button" class="xbtn ${gate ? 'active' : ''}" id="tp-gate" title="Stop every morning until you have given orders to the beings you command">Wait for my orders: ${gate ? 'yes' : 'no'}</button>
       ${gate ? `<button type="button" class="xbtn amber ${waiting ? 'pulse' : ''}" id="tp-end">End my turn ▶</button>` : ''}`);
@@ -251,14 +257,15 @@ export class WorldLabHUD {
     }
     const incs = state.currentFrame?.incidents || [];
     const tab = document.querySelector('[data-rail="notable"]');
-    const name = `Notable (${incs.length})`;
+    const all = Math.max(incs.length, state.currentFrame?.incidents_total || 0);
+    const name = `Notable (${count(all)})`;
     if (tab.textContent !== name) tab.textContent = name;
     put(document.getElementById('wl-incidents'), incs.map((inc, k) => `
       <button type="button" class="inc-row sev-${esc(inc.severity)}" data-do="incident" data-k="${k}">
-        <span class="inc-tag">${SEVERITY[inc.severity] || 'News'}, day ${esc(inc.day)}</span>
+        <span class="inc-tag">${SEVERITY[inc.severity] || 'News'}, ${inc.day !== state.currentFrame.day ? 'since ' : ''}day ${esc(inc.day)}</span>
         <div class="inc-title">${esc(incidentTitle(inc))}</div>
         <div class="inc-sub">${esc(inc.sub)}</div>
-      </button>`).join('') || '<p class="empty">Nothing of note on this day.</p>');
+      </button>`).join('') + (all > incs.length ? `<p class="empty">The ${count(incs.length)} most serious of ${count(all)}.</p>` : '') || '<p class="empty">Nothing of note on this day.</p>');
   }
 
   // --- the one in view --------------------------------------------------------------------
@@ -287,8 +294,8 @@ export class WorldLabHUD {
       const inv = Object.entries(agent.inv || {}).map(([k, v]) => `${num(v, 1)} ${esc(k)}`).join(', ');
       put(info, `
         <div class="unit-head"><span class="unit-name">${esc(agent.name)}</span><span class="unit-model">${esc(agent.model)}</span>${pill}</div>
-        <div class="unit-line"><div class="ebar-wrap" title="The bar is full at 50 energy"><div class="ebar-fill ${pct < 28 ? 'low' : pct < 55 ? 'mid' : ''}" style="width:${pct.toFixed(0)}%"></div></div><span><b>${agent.alive ? num(agent.energy, 2) : DASH}</b> energy${state.mode === 'live' ? `, <b>${esc(agent.works ?? 0)}</b> pieces of work left` : ''}</span>${inv ? `<span class="unit-model">${inv}</span>` : ''}</div>
-        ${last ? `<button type="button" class="unit-say" data-do="acti" data-i="${esc(last.i)}">${state.timed ? `${clock(last.hour)} ` : ''}${esc(`${w.rest}${w.quote ? `: “${w.quote}”` : ''}${w.secret ? ` (private) “${w.secret}”` : ''}`)}</button>`
+        <div class="unit-line"><div class="ebar-wrap" title="The bar is full at 50 energy"><div class="ebar-fill ${pct < 28 ? 'low' : pct < 55 ? 'mid' : ''}" style="width:${pct.toFixed(0)}%"></div></div><span><b>${agent.alive ? num(agent.energy, 2) : DASH}</b> energy${!agent.alive ? '' : state.mode === 'live' || state.currentFrame.under_way ? '' : state.morning ? ' this morning' : ' at the day\'s end'}${state.mode === 'live' ? `, <b>${esc(agent.works ?? 0)}</b> pieces of work left` : ''}</span>${inv ? `<span class="unit-model">${inv}</span>` : ''}</div>
+        ${last ? `<button type="button" class="unit-say" data-do="acti" data-i="${esc(last.i)}">${state.timed ? `<span class="dim">${clock(last.hour)}</span> ` : ''}${esc(`${w.rest}${w.quote ? `: “${w.quote}”` : ''}${w.secret ? ` (private) “${w.secret}”` : ''}`)}</button>`
     : `<div class="unit-help">${state.mode === 'live' ? 'Take command of them, or press a key of an order. Right click on the globe sends them there.' : agent.alive ? 'They have done nothing yet today.' : 'They died before this day. Their books and words remain.'}</div>`}`);
     } else if (machine) {
       const weak = (machine.strength || 0) < 0.4;
@@ -415,17 +422,18 @@ export class WorldLabHUD {
   _worlds(state) {
     const rows = [...(state.recordings || [])].sort((a, b) => (b.id === state.worldId) - (a.id === state.worldId));
     const row = (r) => {
-      const running = r.running ?? r.source === 'active_run';
+      const running = r.running === true;
       const bits = [
-        r.days !== undefined && plural(r.days, 'day'),
-        r.beings !== undefined && plural(r.beings, 'being'),
-        typeof r.books === 'number' ? (r.books ? plural(r.books, 'book entry', 'book entries') : 'no books') : r.books === true ? 'with books' : r.books === false ? 'no books' : false,
-        r.size_mb !== undefined && `${num(r.size_mb, 1)} MB`,
+        Number.isFinite(r.days) && plural(r.days, 'day'),
+        Number.isFinite(r.beings) && plural(r.beings, 'being'),
+        r.books === true ? 'books' : r.books === false ? 'no books' : false,
+        r.pages === true ? 'shared pages' : r.pages === false ? 'no shared pages' : false,
+        r.models === false && 'not played by models',
       ].filter(Boolean);
       const here = state.worldId === r.id;
       return `<div class="rec-row ${here ? 'here' : ''}"><div class="rec-info">
           <div class="rec-name">${esc(r.label || r.name || r.id)}</div>
-          <div class="rec-meta">${running ? '<span class="run">running now</span>, ' : ''}${esc(bits.join(', '))}${here ? ', open now' : ''}</div></div>
+          <div class="rec-meta">${running ? '<span class="run">running now</span>, ' : ''}${esc(bits.join(', '))}${here ? ', open now' : ''}</div>${r.about ? `<div class="rec-about">${esc(r.about)}.</div>` : ''}</div>
         ${running ? `<button type="button" class="xbtn amber" data-do="follow-run" data-id="${esc(r.id)}" title="Stay with its newest day">Follow</button>` : ''}
         <button type="button" class="xbtn ${here ? 'active' : ''}" data-do="world" data-id="${esc(r.id)}" title="From day 1">Watch</button></div>`;
     };
@@ -440,9 +448,9 @@ export class WorldLabHUD {
         <p class="explain"><b>${DEMO_LINE}.</b> In it you can command a being and change the world. Nothing in it is a result.</p>
         <div class="form-grid">
           <label>World<select id="m-kind" class="wl-input"><option value="bare_hands">Bare hands</option><option value="free_words">Free words</option></select></label>
-          <label>Seed<input id="m-seed" type="number" class="wl-input" value="1701"></label>
+          <label>Seed<input id="m-seed" type="number" class="wl-input" placeholder="as it is"></label>
           <label>Beings<select id="m-people" class="wl-input"><option>50</option><option>100</option><option>200</option></select></label>
-          <label>Map<select id="m-size" class="wl-input"><option value="200">200 by 200</option><option value="300">300 by 300</option><option value="400">400 by 400</option><option value="64">64 by 64</option><option value="20">20 by 20</option></select></label>
+          <label>Map<select id="m-size" class="wl-input"><option value="">Natural size</option><option value="20">20 by 20</option><option value="64">64 by 64</option><option value="200">200 by 200</option></select></label>
         </div>
         <div class="btn-row"><button type="button" class="xbtn" data-do="demo">Open the demo as it stands</button><button type="button" class="xbtn amber" data-do="new-demo">Start a new demo</button></div>`,
     };
@@ -512,14 +520,14 @@ export class WorldLabHUD {
       <div class="words">${esc(m.about)}</div>
       <h3>Who built it</h3>
       <div>${[...new Set([m.maker, ...(m.builders || [])])].filter(Boolean).map((b) => `${nameTag(b, models[b])}${b === m.maker ? ' <span class="dim">began it</span>' : ''}`).join('<br>') || DASH}</div>
-      <h3>Today</h3>
-      <dl class="facts"><dt>Deep energy</dt><dd><b>${num(m.deep_energy, 2)}</b> brought up so far</dd><dt>In store</dt><dd><b>${num(m.energy, 2)}</b> energy</dd><dt>Body</dt><dd><b>${num(m.matter_total, 1)}</b> of material, strength ${num(m.strength, 2)}</dd>${does ? `<dt>Does</dt><dd>${does}</dd>` : ''}</dl>`;
+      <h3>${state.mode === 'live' || state.currentFrame.under_way ? 'Now' : 'At the end of this day'}</h3>
+      <dl class="facts"><dt>Deep energy</dt><dd><b>${num(m.deep_energy, 2)}</b> brought up so far</dd><dt>In store</dt><dd><b>${num(m.energy, 2)}</b> energy</dd><dt>Body</dt><dd>${state.mode === 'live' ? '' : 'at most '}<b>${num(m.matter_total, 1)}</b> of material, strength ${num(m.strength, 2)}</dd>${does ? `<dt>Does</dt><dd>${does}</dd>` : ''}</dl>`;
   }
 
   // --- scorecard -------------------------------------------------------------------------------
 
   _scorecard(state) {
-    const sc = state.mode === 'live' ? state.liveScorecard : state.recording?.scorecard;
+    const sc = state.mode === 'live' ? state.liveScorecard : state.recording?.scorecard || state.longScorecard;
     const byModel = Object.entries(state.currentFrame?.metrics?.by_model || {});
     return {
       title: 'Scorecard',
@@ -527,14 +535,14 @@ export class WorldLabHUD {
       tools: state.mode === 'live' ? `<button type="button" class="xbtn active" data-do="count-now">${state.loadingScorecard ? 'Counting…' : 'Count the demo now'}</button>` : '',
       body: `
         ${this._renderScorecardBlock(sc, state)}
-        <h3>Models <small>on day ${esc(state.currentFrame?.day ?? DASH)}</small></h3>
+        <h3>Models <small>${state.morning ? 'in the morning of' : 'at the end of'} day ${esc(state.currentFrame?.day ?? DASH)}</small></h3>
         <table class="nums models"><tr><th>Model</th><th>awake</th><th>alive</th><th>energy each</th></tr>${byModel.map(([model, st]) => `<tr><td><i style="--c:${getFactionSkin(model).color}"></i>${esc(model)}</td><td>${count(st.awake)}</td><td>${count(st.alive)} of ${count(st.seats)}</td><td>${num(st.mean_energy, 1)}</td></tr>`).join('')}</table>`,
     };
   }
 
   /** Shows what the scorecard holds. A key that is missing gives a dash, never a zero. */
   _renderScorecardBlock(sc, state) {
-    if (!sc) return `<p class="empty">${state.mode === 'live' ? 'Nothing has been counted yet.' : 'This recording has no scorecard.'}</p>`;
+    if (!sc) return `<p class="empty">${state.mode === 'live' ? 'Nothing has been counted yet.' : state.loadingScorecard ? 'Counting. This is a long history and takes some seconds…' : 'This recording has no scorecard.'}</p>`;
     const used = new Set();
     const get = (path) => {
       used.add(path);
@@ -546,42 +554,54 @@ export class WorldLabHUD {
       return `<tr><td>${label}</td><td>${Number.isFinite(v) ? `${num(100 * v, 1)}%` : DASH}</td></tr>`;
     };
     const table = (...rows) => `<table class="nums">${rows.join('')}</table>`;
-    const bars = (data, digits, unit = '') => {
+    const bars = (data, digits, unit = () => '') => {
       const list = Object.entries(data || {}).filter(([, v]) => Number.isFinite(Number(v))).sort((a, b) => b[1] - a[1]);
       if (!list.length) return `<p class="dim">${DASH} not counted in this scorecard</p>`;
       const sum = list.reduce((a, [, v]) => a + Number(v), 0);
       const most = Math.max(...list.map(([, v]) => Number(v)), 1e-9);
-      return `<div class="bars sources">${list.map(([k, v]) => `<div class="bar-row"><span class="bar-name">${esc(k.replace(/_/g, ' '))}</span><span class="bar-track"><i style="width:${Math.max(0, (100 * v) / most).toFixed(1)}%"></i></span><span class="bar-n">${num(v, digits)}${unit}${digits && sum > 0 ? ` (${num((100 * v) / sum, 1)}%)` : ''}</span></div>`).join('')}</div>`;
+      return `<div class="bars sources">${list.map(([k, v]) => `<div class="bar-row"><span class="bar-name">${esc(k.replace(/_/g, ' '))}</span><span class="bar-track"><i style="width:${Math.max(0, (100 * v) / most).toFixed(1)}%"></i></span><span class="bar-n">${num(v, digits)}${unit(k)}${digits && sum > 0 ? ` (${num((100 * v) / sum, 1)}%)` : ''}</span></div>`).join('')}</div>`;
     };
-    const days = get('overview.days_in_log');
     const sources = get('overview.energy_by_source');
-    const lift = get('lift.counts_by_category');
+    const first = (...paths) => paths.find((p) => get(p) !== undefined) || paths[0];
+    const tested = get('continuity.eligible_10d_window');
+    const reading = get('continuity.strict_rule.reading');
+    const prices = Object.entries(get('firms.price_dispersion_by_matter') || {}).filter(([, v]) => v?.n_swaps).sort((x, y) => y[1].n_swaps - x[1].n_swaps);
+    const days = get('overview.days_completed') ?? get('overview.days_in_log');
+    const kinds = get('lift.counts_by_category');
+    const different = get('lift.distinct_by_category') || {};
+    const leads = [...(get('credit.setoff_and_deposit_candidates') || []), ...(get('lift.candidates') || [])];
     const body = `
-      <p class="explain">Counted over the whole recording${Number.isFinite(days) ? ` (day 1 to ${count(days)})` : ''}, not for the day shown.</p>
+      <p class="explain">Counted over the whole history${Number.isFinite(days) ? ` (${plural(days, 'day')})` : ''}, not for the day shown.</p>
       <h3>Where the energy came from</h3>${bars(sources, 1)}
       <h3>The end</h3>${table(
-    `<tr><td>Beings alive</td><td>${num(get('overview.living_end'), 0)} of ${num(get('overview.beings_start'), 0)}</td></tr>`,
+    `<tr><td>Beings alive</td><td>${num(get('overview.living_end'), 0)} of ${num(get(first('overview.beings_ever', 'overview.beings_start')), 0)}</td></tr>`,
     row('Awake', 'overview.awake_end'), row('Deaths', 'overview.deaths'),
-    row('Energy held by all', 'overview.energy_held_end', 1), share('Held by the ten richest', 'overview.top10_energy_share_end'),
-    row('Inequality of energy (Gini, 0 to 1)', 'overview.energy_gini_end', 2),
+    row('Energy held by all', 'overview.energy_held_end', 1), share('Held by the richest tenth', 'overview.richest_tenth_energy_share_end'),
+    share('Held by the ten richest', 'overview.top10_energy_share_end'), row('Inequality of energy (Gini, 0 to 1)', 'overview.energy_gini_end', 2),
   )}
       <h3>Machines</h3>${table(
     row('New machines begun', 'firms.new_machines_begun'), row('New machines that gave something', 'firms.new_machines_productive'),
-    row('Machines built by several', 'firms.multi_builder_machines_count'), row('Machines whose lock was shared', 'firms.lock_shared_machines_count'),
+    row('Machines built by several', 'firms.multi_builder_machines_count'), row('New machines whose lock was shared', first('firms.lock_shared_new_machines_count', 'firms.lock_shared_machines_count')),
     row('New deep wells that gave energy', 'continuity.productive_new_deep_wells'), row('Of these, built by several', 'continuity.multi_builder_deep_wells'),
-    row('Wells that went on 10 days after a builder was lost', 'continuity.persisted_production_10d'),
-  )}
+    row('Wells that lost a builder and could be watched for 10 more days', 'continuity.eligible_10d_window'),
+    `<tr><td>Of these, wells that went on giving energy</td><td>${tested ? num(get('continuity.persisted_production_10d'), 0) : DASH}</td></tr>`,
+  )}${reading ? `<p class="explain">${esc(String(reading).replace(/^(.)/, (c) => c.toUpperCase()))}.</p>` : ''}
       <h3>Trade</h3>${table(
     row('Swaps', 'firms.total_swaps'), row('Of these, material for energy', 'firms.matter_for_energy_swaps'), row('Beings who swapped', 'firms.beings_who_swapped'),
-    row('Pairs that traded again and again', 'firms.recurring_supplier_pairs_count'), row('Machine owners with several suppliers', 'firms.enterprise_hubs_count'),
-  )}
-      <h3>Mentions <small>a person has to check them</small></h3>
-      <p class="explain">These count words in messages and on shared pages. They do not show that such a thing existed.</p>
+    row('Pairs that traded again and again', 'firms.recurring_supplier_pairs_count'), row('Owners whose new machine gave something and who bought material', 'firms.enterprise_hubs_count'),
+    row('Goods handed on by one who had none of their own', 'firms.goods_handed_on.times_without_a_source_of_their_own'),
+  )}${prices.length ? `<table class="nums models"><tr><th>Energy for one unit</th><th>swaps</th><th>lowest</th><th>highest</th><th>middle</th></tr>${prices.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v.n_swaps, 0)}</td><td>${v.min > 0 && v.min < 0.005 ? 'under 0.01' : num(v.min, 2)}</td><td>${num(v.max, 2)}</td><td>${num(v.median, 2)}</td></tr>`).join('')}</table>` : ''}
+      <h3>Mentions <small>leads to read, no proof</small></h3>
+      <p class="explain">These count words that beings said or wrote. A person has to read them: they do not show that such a thing existed.</p>
       ${table(
-    row('Mentions of set-off or deposit', 'credit.setoff_and_deposit_candidates_count'), row('Lines that mention a debt on shared pages', 'credit.written_debt_lines'),
-    row('Pairs of beings where one spoke or wrote of a debt', 'credit.debt_pairs_total'), row('Of these, material went one way and energy came back later', 'credit.pairs_with_matter_then_energy'),
-    row('Mentions of shares, brokers, claims or later delivery', 'lift.total_candidate_mentions'),
-  )}${lift ? bars(lift, 0, ' mentions') : ''}`;
+    row('Mentions of set-off or deposit', 'credit.setoff_and_deposit_candidates_count'), row('Of these, different ones', 'credit.setoff_and_deposit_distinct'),
+    row('Lines that speak of a debt on shared pages', 'credit.written_debt_lines'),
+    row('Pairs of beings where one spoke of a debt', 'credit.debt_pairs_total'), row('Of these, material went one way and energy came back later', 'credit.pairs_with_matter_then_energy'),
+    row('Gifts that the giver called the payment of a debt', 'credit.handovers_by_what_the_giver_called_them.payment_of_a_debt.handovers'),
+    row('Gifts that the giver called a loan', 'credit.handovers_by_what_the_giver_called_them.loan.handovers'),
+    row('Mentions of shares, claims, later delivery or go-betweens', 'lift.total_candidate_mentions'),
+  )}${kinds ? bars(kinds, 0, (k) => (different[k] === undefined ? ' mentions' : ` (${num(different[k], 0)} different)`)) : ''}
+      ${leads.length ? `<details class="leads"><summary>Read ${plural(leads.length, 'of these', 'of these')}</summary>${leads.map((l) => `<button type="button" class="lead" data-do="lead" data-i="${esc(l.event)}" data-who="${esc(l.by)}" data-kind="${esc(l.kind)}"><span class="dim">${esc(String(l.category ?? '').replace('setoff', 'set-off').replace(/_/g, ' '))}, day ${esc(l.day)}</span><b>${esc(l.by)}</b> “… ${esc(l.excerpt)} …”</button>`).join('')}</details>` : ''}`;
     used.add('schema_version').add('overview.name').add('overview.seed').add('panel_diagnostics');
     const more = [];
     const walk = (o, path, depth) => {
@@ -606,7 +626,7 @@ export class WorldLabHUD {
     return {
       title: 'Change the demo',
       key: 'shocks',
-      body: `<p class="explain"><b>${DEMO_LINE}.</b></p>
+      body: `<p class="explain"><b>${esc(snap?.label || DEMO_LINE)}.</b></p>
         <h3>Digging by hand <small>now ${num(100 * (snap?.by_hand ?? 1), 0)}%</small></h3>
         <div class="btn-row">${btn('100%', 'set_by_hand', { by_hand: 1 })}${btn('60%', 'set_by_hand', { by_hand: 0.6 })}${btn('25%', 'set_by_hand', { by_hand: 0.25 }, 'danger')}</div>
         <h3>Deep stores <small>${plural(stores.length, 'store')}</small></h3>

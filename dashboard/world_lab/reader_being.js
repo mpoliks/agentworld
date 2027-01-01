@@ -10,7 +10,7 @@ const TOP = 6;
 const BOTTOM = 58;
 
 export class BeingPanel {
-  /** host: { words, frame(), day(), track(name), goneMachines(), portrait(model), mode(), hasMaterials(), atEnd(), isPast(i), refresh(name) } */
+  /** host: { words, frame(), day(), track(name), where(name), goneMachines(), portrait(model), mode(), hasMaterials(), morning(), isPast(i), refresh(name) } */
   constructor(host) {
     this.host = host;
     this._asked = '';
@@ -40,6 +40,7 @@ export class BeingPanel {
     const { agents, book, talk } = this._archive(name);
     const row = agents?.find((a) => a.name === name);
     const track = host.track(name);
+    const place = host.where(name);
     return `
       <div class="being-top" style="--c:${modelColor(p.model)}">
         <img src="${esc(host.portrait(p.model))}" alt="">
@@ -55,9 +56,9 @@ export class BeingPanel {
         ${p.alive ? `<button type="button" class="xbtn" data-do="look" data-who="${esc(name)}">Look at them</button>` : ''}
       </div>
       <dl class="facts">
-        <dt>Energy</dt><dd><b>${p.alive ? num(p.energy, 2) : DASH}</b> ${!p.alive ? '' : host.mode() === 'live' ? 'now' : esc(frame.energyOf || (host.atEnd() ? `at the end of day ${day}` : `on the morning of day ${day}`))}</dd>
+        <dt>Energy</dt><dd>${this._energyToday(p, track, frame, day)}</dd>
         <dt>Materials</dt><dd>${this._materials(p)}</dd>
-        <dt>Place</dt><dd>${p.alive ? `${esc(p.x)},${esc(p.y)}` : DASH}</dd>
+        <dt>Place</dt><dd>${place ? `${esc(place.x)},${esc(place.y)}` : DASH}</dd>
       </dl>
       ${this._energy(track, day)}
       <h3>Latest private note</h3>
@@ -69,16 +70,24 @@ export class BeingPanel {
   }
 
   _state(p, track, row, day) {
-    if (!p.alive) return `<span class="st-pill dead">Dead${row?.died ? ` since day ${esc(row.died)}` : ''}</span>`;
+    if (!p.alive) return `<span class="st-pill dead">Dead${row?.died ? ` since the night of day ${esc(row.died)}` : ''}</span>`;
     if (p.awake) return '<span class="st-pill ok">Awake</span>';
     let since = null;
     if (track) {
       for (const t of track) {
-        if (t.day > day) break;
+        if (t.day > (this.host.morning() ? day - 1 : day)) break;
         since = t.alive && !t.awake ? since ?? t.day : null;
       }
     }
-    return `<span class="st-pill warn">Asleep${since !== null ? ` since day ${esc(since)}` : p.asleep_days ? `, ${plural(p.asleep_days, 'day')}` : ''}</span>`;
+    return `<span class="st-pill warn">Asleep${since !== null ? ` since the night of day ${esc(since)}` : p.asleep_days ? `, ${plural(p.asleep_days, 'day')}` : ''}</span>`;
+  }
+
+  _energyToday(p, track, frame, day) {
+    if (!p.alive) return DASH;
+    if (this.host.mode() === 'live' || frame.under_way) return `<b>${num(p.energy, 2)}</b> now`;
+    if (!this.host.morning()) return `<b>${num(p.energy, 2)}</b> at the end of day ${esc(day)}`;
+    const end = track?.find((t) => t.day === day);
+    return `<b>${num(p.energy, 2)}</b> this morning, <b>${end?.alive ? num(end.energy, 2) : DASH}</b> at the end of day ${esc(day)}`;
   }
 
   _materials(p) {
@@ -102,7 +111,7 @@ export class BeingPanel {
     const naps = pts.filter((t) => !t.awake).map((t) => `<rect x="${(x(t.day) - half).toFixed(1)}" y="${TOP}" width="${(half * 2).toFixed(1)}" height="${BOTTOM - TOP}" class="nap"/>`).join('');
     const now = pts.find((t) => t.day === day);
     const here = day >= d0 && day <= d1 ? `<line x1="${x(day)}" x2="${x(day)}" y1="${TOP}" y2="${BOTTOM}" class="at"/>${now ? `<circle cx="${x(day)}" cy="${y(now.energy)}" r="4" class="dot"/>` : ''}` : '';
-    return `<h3>Energy day by day <small>${naps ? 'shaded: asleep' : ''}</small></h3>
+    return `<h3>Energy at the end of each day <small>${naps ? 'shaded: asleep' : ''}</small></h3>
       <div class="energy" data-do="energy" data-d0="${d0}" data-d1="${d1}">
         <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Energy from day ${d0} to day ${d1}, highest ${num(max, 1)}`)}">
           ${naps}<line x1="4" x2="${W - 4}" y1="${BOTTOM}" y2="${BOTTOM}" class="base"/><path d="${line}" class="run"/>${here}
