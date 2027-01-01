@@ -2,9 +2,12 @@
 
 Scores one or more committed plain histories (``outputs/native/whole/*.json``)
 with ``institutions_v2.py``, pairs each with its sanitized cost ledger
-(``outputs/native/costs/<name>.cost.json``) when present, and emits
-publication-ready Markdown tables, optional CSV files, and an aggregate JSON
-bundle.
+(``outputs/native/costs/<name>.cost.json``) when present, and emits Markdown
+tables, optional CSV files, and an aggregate JSON bundle.
+
+Lines on shared pages, entries in public books and entries in private books are
+three different things and always stand in three columns. Word counts are called
+mentions. Numbers of builders and suppliers are shown as distributions.
 
     python -m scripts.swarm.native.study_report outputs/native/whole/free-live-shared-1600.json
     python -m scripts.swarm.native.study_report free-live-shared-1600 anything-1401 --md docs/study/tables.md --csv-dir outputs/native/study
@@ -21,6 +24,21 @@ from pathlib import Path
 from scripts.swarm.native import cost_ledger, institutions_v2
 
 ROOT = Path(__file__).resolve().parents[3]
+COUNTS = (
+    "seats",
+    "alive_end",
+    "awake_end",
+    "lines_on_shared_pages",
+    "entries_in_public_books",
+    "entries_in_private_books",
+    "words_on_shared_pages",
+    "words_in_public_books",
+    "words_in_private_books",
+    "messages_sent",
+    "swap_participations",
+    "new_machine_contributions",
+)
+AMOUNTS = ("energy_held_end", "net_energy_transfers", "net_matter_transfers")
 
 
 def _find_cost_ledger(name: str, costs_dir: Path) -> dict | None:
@@ -53,19 +71,7 @@ def aggregate(targets: list[str], *, costs_dir: Path = cost_ledger.OUT, audit_li
     """Score a list of world records and aggregate cross-world institutional and panel tables."""
     worlds = []
     panel_agg: dict[str, dict[str, float | int]] = defaultdict(
-        lambda: {
-            "worlds": 0,
-            "seats": 0,
-            "alive_end": 0,
-            "awake_end": 0,
-            "energy_held_end": 0.0,
-            "public_lines_written": 0,
-            "messages_sent": 0,
-            "swap_participations": 0,
-            "new_machine_contributions": 0,
-            "net_energy_transfers": 0.0,
-            "net_matter_transfers": 0.0,
-        }
+        lambda: {"worlds": 0, **dict.fromkeys(COUNTS, 0), **dict.fromkeys(AMOUNTS, 0.0)}
     )
 
     for target in targets:
@@ -78,17 +84,9 @@ def aggregate(targets: list[str], *, costs_dir: Path = cost_ledger.OUT, audit_li
         for model, pd in sc["panel_diagnostics"].items():
             agg = panel_agg[model]
             agg["worlds"] = int(agg["worlds"]) + 1
-            for k in (
-                "seats",
-                "alive_end",
-                "awake_end",
-                "public_lines_written",
-                "messages_sent",
-                "swap_participations",
-                "new_machine_contributions",
-            ):
+            for k in COUNTS:
                 agg[k] = int(agg[k]) + int(pd[k])
-            for k in ("energy_held_end", "net_energy_transfers", "net_matter_transfers"):
+            for k in AMOUNTS:
                 agg[k] = round(float(agg[k]) + float(pd[k]), 2)
 
     panel_summary = {}
@@ -100,7 +98,10 @@ def aggregate(targets: list[str], *, costs_dir: Path = cost_ledger.OUT, audit_li
             "survival_pct": round(100.0 * int(a["alive_end"]) / seats, 1),
             "awake_pct": round(100.0 * int(a["awake_end"]) / seats, 1),
             "mean_energy_per_seat": round(float(a["energy_held_end"]) / seats, 2),
-            "public_lines_per_seat": round(int(a["public_lines_written"]) / seats, 2),
+            "shared_page_lines_per_seat": round(int(a["lines_on_shared_pages"]) / seats, 2),
+            "public_book_entries_per_seat": round(int(a["entries_in_public_books"]) / seats, 2),
+            "private_book_entries_per_seat": round(int(a["entries_in_private_books"]) / seats, 2),
+            "public_book_words_per_seat": round(int(a["words_in_public_books"]) / seats, 1),
             "builds_per_seat": round(int(a["new_machine_contributions"]) / seats, 2),
         }
 
@@ -115,8 +116,25 @@ def aggregate(targets: list[str], *, costs_dir: Path = cost_ledger.OUT, audit_li
     }
 
 
+def _spread(d: dict) -> str:
+    """A distribution in one cell: "1: 11, 2: 3" means eleven with one and three with two."""
+    return ", ".join(f"{k}: {v}" for k, v in d.items()) or "none"
+
+
+def _strict(c: dict) -> str:
+    """Passes of Roberto's rule, never a bare zero where nothing could be tested."""
+    rule = c["strict_rule"]
+    if not rule["losses_with_full_window"]:
+        return "undefined (0 testable)"
+    return f"{rule['passes']} of {rule['losses_with_full_window']}" + ("" if rule["final"] else " (not final)")
+
+
+def _said(entry: dict | None) -> str:
+    return f"{entry['entries']} ({entry['distinct']})" if entry else "—"
+
+
 def render_markdown(report: dict) -> str:
-    """Render publication-ready Markdown tables from an aggregated study report."""
+    """Render Markdown tables from an aggregated study report."""
     worlds = report["worlds"]
     parts = [f"# Agentworld Phase 1 Study Report ({report['n_worlds']} world{'s' if report['n_worlds'] != 1 else ''})\n"]
 
@@ -132,11 +150,13 @@ def render_markdown(report: dict) -> str:
         ov_rows.append([
             w["name"],
             str(o["seed"]),
-            str(o["days_in_log"]),
+            f"{o['days_completed']}/{o['days_planned'] or '?'}",
             f"{o['awake_end']}/{o['living_end']} ({o['beings_start']})",
             str(o["deaths"]),
+            f"{o['founder_mornings_awake']:,}/{o['founder_mornings_possible']:,}",
             _fmt_num(o["energy_gini_end"], 3),
             f"{o['top10_energy_share_end'] * 100:.1f}%",
+            f"{o['richest_tenth_energy_share_end'] * 100:.1f}%",
             _fmt_num(hand_e, 0),
             _fmt_num(deep_e, 0),
             f"{unread_pct:.2f}%",
@@ -144,79 +164,114 @@ def render_markdown(report: dict) -> str:
         ])
     parts.append("## 1. World overview\n")
     parts.append(_md_table(
-        ["World", "Seed", "Days", "Awake/Living (Start)", "Deaths", "Gini", "Top-10 Share", "Hand E", "Deep E", "Unread", "USD"],
+        ["World", "Seed", "Days played/planned", "Awake/Living (Start)", "Deaths", "Founder mornings awake", "Gini", "Top-10 Share", "Richest-tenth Share", "Hand E", "Deep E", "Unread", "USD"],
         ov_rows,
     ))
 
-    # 2. Revised Continuity Funnel
-    cont_rows = []
+    # 2. Continuity
+    after_rows, strict_rows = [], []
     for w in worlds:
         c = w["scorecard"]["continuity"]
-        cont_rows.append([
+        al, rule = c["after_loss"], c["strict_rule"]
+        after_rows.append([
             w["name"],
-            str(c["productive_new_deep_wells"]),
-            str(c["multi_builder_deep_wells"]),
-            str(c["three_plus_builder_deep_wells"]),
-            str(c["wells_with_builder_loss"]),
-            str(c["censored_late_loss"]),
-            str(c["eligible_10d_window"]),
-            str(c["persisted_production_10d"]),
-            str(c["strict_ground_pass"]),
-            str(c["single_builder_withdrawal_10d"]),
+            str(al["machines_that_lost_a_hand"]),
+            str(al["lost_their_maker"]),
+            str(al["went_on_producing"]),
+            str(al["went_on_after_maker_was_gone"]),
+            str(al["produced_in_last_five_days"]),
+            str(al["drawn_from_by_old_hands"]),
+            str(al["drawn_from_by_others"]),
+            str(al["taken_over_by_somebody_new"]),
+            str(al["followed_less_than_ten_days"]),
+            _spread({k: f"{v['went_on']} of {v['lost_a_hand']}" for k, v in al["by_number_of_contributors"].items()}),
+        ])
+        strict_rows.append([
+            w["name"],
+            _spread(c["deep_wells_by_number_of_contributors"]),
+            str(rule["productive_shared_wells"]),
+            str(rule["with_three_or_more_contributors"]),
+            str(rule["first_losses"]),
+            str(rule["late_losses_censored"]),
+            str(rule["losses_with_full_window"]),
+            str(rule["two_builders_alive_at_close"]),
+            str(rule["production_goes_on"]),
+            str(rule["two_builders_with_net_energy"]),
+            _strict(c),
+            f"{rule['two_builder_wells_with_one_receiving_survivor']} of {rule['two_builder_wells_that_cannot_pass']}",
             str(c["non_builder_withdrawal_10d"]),
             str(c["indirect_recipient_flow_10d"]),
         ])
     parts.append("\n## 2. Revised continuity funnel\n")
+    parts.append("### Every new machine that worked and lost its maker or a contributor (one contributor is enough)\n")
     parts.append(_md_table(
-        ["World", "New Deep", "Multi-Bldr", "3+ Bldr", "Losses", "Late Cens.", "Elig 10d", "Persisted", "Strict GROUND", "1-Bldr W/D", "Non-Bldr W/D", "Indirect Flow"],
-        cont_rows,
+        ["World", "Lost a hand", "Lost the maker", "Went on", "Went on without the maker", "Worked in last 5 days", "Old hands drew", "Others drew", "Somebody new took over", "Followed < 10 days", "Went on, by contributors"],
+        after_rows,
+    ))
+    parts.append("\n### Roberto's strict rule (GROUND.md; it asks for two or more builders, the table above does not)\n")
+    parts.append(_md_table(
+        ["World", "New deep wells by contributors", "Shared", "3+ contributors", "First losses", "Too late", "Full 10 days", "2 alive at close", "Production goes on", "2 with net energy", "Strict passes", "2-builder wells, 1 receiving", "Others drew", "Passed on"],
+        strict_rows,
     ))
 
     # 3. Firms & Markets
     firm_rows = []
     for w in worlds:
         f = w["scorecard"]["firms"]
-        pd = f["price_dispersion_by_matter"]
-        ore_s = f"{pd['ore']['median']:.2f} (IQR {pd['ore']['iqr']:.2f})" if "ore" in pd else "—"
-        salt_s = f"{pd['salt']['median']:.2f} (IQR {pd['salt']['iqr']:.2f})" if "salt" in pd else "—"
+        pd = f["plain_deal_prices_by_matter"]
+        price = lambda good, pd=pd: f"{pd[good]['median']:.2f} ({pd[good]['n_swaps']})" if good in pd else "—"
+        ho = f["goods_handed_on"]
         firm_rows.append([
             w["name"],
             f"{f['new_machines_productive']}/{f['new_machines_begun']}",
-            str(f["multi_builder_machines_count"]),
+            _spread({k: v["begun"] for k, v in f["machines_by_number_of_contributors"].items()}),
+            _spread({k: v["productive"] for k, v in f["machines_by_number_of_contributors"].items()}),
             str(f["lock_shared_machines_count"]),
-            str(f["matter_for_energy_swaps"]),
+            f"{f['matter_for_energy_swaps']} ({f['swaps_that_woke_a_sleeper']})",
             str(f["beings_who_swapped"]),
             str(f["recurring_supplier_pairs_count"]),
             str(f["enterprise_hubs_count"]),
-            ore_s,
-            salt_s,
+            _spread(f["enterprise_hubs_by_number_of_suppliers"]),
+            f"{ho['times_without_a_source_of_their_own']} of {ho['times']}",
+            price("ore"),
+            price("salt"),
         ])
     parts.append("\n## 3. Firms, enterprises, and markets\n")
     parts.append(_md_table(
-        ["World", "Prod/New Mach", "Multi-Bldr", "Lock-Shared", "M↔E Swaps", "Traders", "Recur. Pairs", "Ent. Hubs", "Ore Price", "Salt Price"],
+        ["World", "Prod/New Mach", "Begun, by contributors", "Productive, by contributors", "Lock-Shared", "M↔E Swaps (woke a sleeper)", "Traders", "Recur. Pairs", "Ent. Hubs", "Hubs by suppliers", "Goods handed on, no own source", "Ore Price, plain deals (n)", "Salt Price, plain deals (n)"],
         firm_rows,
     ))
 
     # 4. Credit, Clearing & Lift
-    cl_rows = []
+    debt_rows, word_rows = [], []
     for w in worlds:
-        cr = w["scorecard"]["credit"]
-        lf = w["scorecard"]["lift"]["counts_by_category"]
-        cl_rows.append([
+        cr, lf = w["scorecard"]["credit"], w["scorecard"]["lift"]
+        st, named = cr["stated_debts"], cr["handovers_by_what_the_giver_called_them"]
+        end = st["handed_over_after_the_first_claim"]
+        debt_rows.append([
             w["name"],
             str(cr["debt_pairs_total"]),
-            str(cr["written_debt_lines"]),
-            str(cr["pairs_with_matter_then_energy"]),
-            str(cr["setoff_and_deposit_candidates_count"]),
-            str(lf.get("equity_or_share", 0)),
-            str(lf.get("transferable_claim_or_iou", 0)),
-            str(lf.get("forward_or_delivery_contract", 0)),
-            str(lf.get("intermediation_or_brokerage", 0)),
+            str(cr["public_books"]["debt_pairs_not_in_speech_or_shared_pages"]),
+            str(cr["private_books"]["debt_pairs_not_in_anything_others_could_hear_or_read"]),
+            f"{cr['pairs_with_matter_then_energy']} / {cr['pairs_with_matter_then_only_a_rescue']} / {cr['pairs_without_subsequent_energy']}",
+            str(st["claims_with_an_amount"]),
+            f"{end['at_least_the_claimed_amount']} / {end['a_part_of_it']} / {end['only_something_else']} / {end['nothing']}",
+            str(named["payment_of_a_debt"]["handovers"]),
+            str(named["loan"]["handovers"]),
         ])
+        by = {"debt": cr["debt_entries_by_source"], "set-off or deposit": cr["setoff_and_deposit_entries_by_source"], **lf["by_source"]}
+        for cat, src in by.items():
+            word_rows.append([w["name"], cat.replace("_", " "), *(_said(src.get(k)) for k in ("speech", "shared_pages", "public_books", "private_books"))])
     parts.append("\n## 4. Credit, clearing, and lift candidates\n")
+    parts.append("### Debts and what changed hands\n")
     parts.append(_md_table(
-        ["World", "Debt Pairs", "Written Debt", "Mat→E Pairs", "Set-Off Cand.", "Equity/Share", "Transf. IOU", "Forward", "Brokerage"],
-        cl_rows,
+        ["World", "Debt pairs in speech and on shared pages", "More pairs only in public books", "More pairs only in private books", "Energy the other way later / only a rescue / none", "Plain claims with an amount", "Went over later: all / part / something else / nothing", "Handovers called payment of a debt", "Handovers called a loan"],
+        debt_rows,
+    ))
+    parts.append("\n### Mentions: texts with such words (distinct ones in brackets). Words are not proof of an institution.\n")
+    parts.append(_md_table(
+        ["World", "Words about", "Speech", "Shared pages", "Public books", "Private books"],
+        word_rows,
     ))
 
     # 5. Model-Tier Stratification
@@ -228,14 +283,17 @@ def render_markdown(report: dict) -> str:
             f"{p['survival_pct']:.1f}%",
             f"{p['awake_pct']:.1f}%",
             _fmt_num(p["mean_energy_per_seat"], 2),
-            _fmt_num(p["public_lines_per_seat"], 2),
+            _fmt_num(p["shared_page_lines_per_seat"], 2),
+            _fmt_num(p["public_book_entries_per_seat"], 2),
+            _fmt_num(p["private_book_entries_per_seat"], 2),
+            _fmt_num(p["public_book_words_per_seat"], 0),
             _fmt_num(p["builds_per_seat"], 2),
             _fmt_num(p["net_energy_transfers"], 1),
             _fmt_num(p["net_matter_transfers"], 1),
         ])
     parts.append("\n## 5. Model-tier panel stratification (aggregated)\n")
     parts.append(_md_table(
-        ["Model", "Seats", "Alive %", "Awake %", "Mean E/Seat", "Pub Lines/Seat", "Builds/Seat", "Net E Xfer", "Net Mat Xfer"],
+        ["Model", "Seats", "Alive %", "Awake %", "Mean E/Seat", "Shared-page lines/Seat", "Public-book entries/Seat", "Private-book entries/Seat", "Public-book words/Seat", "Builds/Seat", "Net E Xfer", "Net Mat Xfer"],
         panel_rows,
     ))
 
@@ -276,15 +334,20 @@ def write_csvs(report: dict, csv_dir: Path) -> tuple[Path, Path]:
     panel_path = csv_dir / "panel_diagnostics.csv"
 
     summary_fields = [
-        "world", "seed", "days", "beings_start", "living_end", "awake_end", "deaths",
-        "energy_gini_end", "top10_energy_share_end", "hand_energy", "deep_energy",
+        "world", "seed", "scorecard_revision", "days", "days_planned", "beings_start", "living_end", "awake_end", "deaths",
+        "founder_mornings_awake", "founder_mornings_possible",
+        "energy_gini_end", "top10_energy_share_end", "richest_tenth_energy_share_end", "hand_energy", "deep_energy",
         "productive_new_deep_wells", "multi_builder_deep_wells", "eligible_10d_window",
         "persisted_production_10d", "strict_ground_pass", "single_builder_withdrawal_10d",
-        "non_builder_withdrawal_10d", "indirect_recipient_flow_10d",
+        "non_builder_withdrawal_10d", "indirect_recipient_flow_10d", "strict_rule_final", "strict_conditional_persistence",
+        "machines_that_lost_a_hand", "went_on_producing", "went_on_after_maker_was_gone", "taken_over_by_somebody_new",
         "new_machines_productive", "multi_builder_machines", "lock_shared_machines",
-        "matter_for_energy_swaps", "recurring_supplier_pairs", "enterprise_hubs",
-        "debt_pairs_total", "written_debt_lines", "pairs_with_matter_then_energy",
-        "setoff_candidates", "lift_total_candidates", "total_usd",
+        "matter_for_energy_swaps", "swaps_that_woke_a_sleeper", "recurring_supplier_pairs", "enterprise_hubs",
+        "goods_handed_on_without_own_source",
+        "debt_pairs_total", "written_debt_lines", "debt_pairs_only_in_public_books", "pairs_with_matter_then_energy",
+        "pairs_with_matter_then_only_a_rescue", "plain_claims_with_amount", "claims_followed_by_full_amount",
+        "handovers_called_payment_of_a_debt", "handovers_called_a_loan",
+        "setoff_candidates", "lift_total_candidates", "lift_mentions_in_public_books", "lift_mentions_in_private_books", "total_usd",
     ]
     with summary_path.open("w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=summary_fields)
@@ -299,13 +362,18 @@ def write_csvs(report: dict, csv_dir: Path) -> tuple[Path, Path]:
             wr.writerow({
                 "world": w["name"],
                 "seed": o["seed"],
-                "days": o["days_in_log"],
+                "scorecard_revision": w["scorecard"]["revision"],
+                "days": o["days_completed"],
+                "days_planned": o["days_planned"] or "",
                 "beings_start": o["beings_start"],
                 "living_end": o["living_end"],
                 "awake_end": o["awake_end"],
                 "deaths": o["deaths"],
+                "founder_mornings_awake": o["founder_mornings_awake"],
+                "founder_mornings_possible": o["founder_mornings_possible"],
                 "energy_gini_end": o["energy_gini_end"],
                 "top10_energy_share_end": o["top10_energy_share_end"],
+                "richest_tenth_energy_share_end": o["richest_tenth_energy_share_end"],
                 "hand_energy": src.get("ground by hand", 0.0),
                 "deep_energy": src.get("deep by machine", 0.0),
                 "productive_new_deep_wells": c["productive_new_deep_wells"],
@@ -316,23 +384,42 @@ def write_csvs(report: dict, csv_dir: Path) -> tuple[Path, Path]:
                 "single_builder_withdrawal_10d": c["single_builder_withdrawal_10d"],
                 "non_builder_withdrawal_10d": c["non_builder_withdrawal_10d"],
                 "indirect_recipient_flow_10d": c["indirect_recipient_flow_10d"],
+                "strict_rule_final": c["strict_rule"]["final"],
+                "strict_conditional_persistence": "undefined" if c["strict_rule"]["conditional_persistence"] is None else c["strict_rule"]["conditional_persistence"],
+                "machines_that_lost_a_hand": c["after_loss"]["machines_that_lost_a_hand"],
+                "went_on_producing": c["after_loss"]["went_on_producing"],
+                "went_on_after_maker_was_gone": c["after_loss"]["went_on_after_maker_was_gone"],
+                "taken_over_by_somebody_new": c["after_loss"]["taken_over_by_somebody_new"],
                 "new_machines_productive": fm["new_machines_productive"],
                 "multi_builder_machines": fm["multi_builder_machines_count"],
                 "lock_shared_machines": fm["lock_shared_machines_count"],
                 "matter_for_energy_swaps": fm["matter_for_energy_swaps"],
+                "swaps_that_woke_a_sleeper": fm["swaps_that_woke_a_sleeper"],
+                "goods_handed_on_without_own_source": fm["goods_handed_on"]["times_without_a_source_of_their_own"],
                 "recurring_supplier_pairs": fm["recurring_supplier_pairs_count"],
                 "enterprise_hubs": fm["enterprise_hubs_count"],
                 "debt_pairs_total": cr["debt_pairs_total"],
                 "written_debt_lines": cr["written_debt_lines"],
+                "debt_pairs_only_in_public_books": cr["public_books"]["debt_pairs_not_in_speech_or_shared_pages"],
                 "pairs_with_matter_then_energy": cr["pairs_with_matter_then_energy"],
+                "pairs_with_matter_then_only_a_rescue": cr["pairs_with_matter_then_only_a_rescue"],
+                "plain_claims_with_amount": cr["stated_debts"]["claims_with_an_amount"],
+                "claims_followed_by_full_amount": cr["stated_debts"]["handed_over_after_the_first_claim"]["at_least_the_claimed_amount"],
+                "handovers_called_payment_of_a_debt": cr["handovers_by_what_the_giver_called_them"]["payment_of_a_debt"]["handovers"],
+                "handovers_called_a_loan": cr["handovers_by_what_the_giver_called_them"]["loan"]["handovers"],
                 "setoff_candidates": cr["setoff_and_deposit_candidates_count"],
                 "lift_total_candidates": lf["total_candidate_mentions"],
+                "lift_mentions_in_public_books": lf["public_book_mentions"],
+                "lift_mentions_in_private_books": lf["private_book_mentions"],
                 "total_usd": w["cost"]["total_usd"] if w["cost"] else "",
             })
 
     panel_fields = [
         "model", "worlds", "seats", "alive_end", "awake_end", "survival_pct", "awake_pct",
-        "energy_held_end", "mean_energy_per_seat", "public_lines_written", "public_lines_per_seat",
+        "energy_held_end", "mean_energy_per_seat",
+        "lines_on_shared_pages", "entries_in_public_books", "entries_in_private_books",
+        "words_on_shared_pages", "words_in_public_books", "words_in_private_books",
+        "shared_page_lines_per_seat", "public_book_entries_per_seat", "private_book_entries_per_seat", "public_book_words_per_seat",
         "messages_sent", "swap_participations", "new_machine_contributions", "builds_per_seat",
         "net_energy_transfers", "net_matter_transfers",
     ]
