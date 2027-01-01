@@ -173,8 +173,8 @@
   .sev-inst .inc-tag { color: var(--amber); }
   .inc-title { font-family: var(--read); font-weight: 700; }
   .inc-sub { font-family: var(--read); color: var(--soft); overflow-wrap: anywhere; }
-  .layer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-  .layer-grid .xbtn, .zoom-row .xbtn { font-size: 12px; padding: 4px 3px; }
+  .layer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+  .layer-grid .xbtn, .zoom-row .xbtn { font-size: 11px; padding: 4px 2px; }
   .zoom-row { display: flex; gap: 3px; }
   .zoom-row .xbtn:first-child { flex: 1; }
 
@@ -439,6 +439,31 @@
   .wl-toast.tone-ok { border-color: var(--green); }
   .wl-toast.tone-warn { border-color: var(--amber); color: #ffe7a3; }
 
+  /* ---- watch mode: clear the side panels for full-globe spectating ---- */
+  .watch-only { display: none; padding: 2px 7px; font-size: 11px; }
+  body.cinema { --top: 32px; }
+  body.cinema #wl-top {
+    height: var(--top);
+    background: rgba(8, 16, 22, 0.76);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom-color: rgba(92, 238, 255, 0.24);
+  }
+  body.cinema #wl-top .top-row:first-child { display: none; }
+  body.cinema #wl-top .top-row + .top-row { height: 32px; border-top: 0; background: transparent; gap: 6px; }
+  body.cinema #wl-top-stats { min-width: 0; overflow: hidden; flex-shrink: 1; }
+  body.cinema .watch-only { display: inline-flex; align-items: center; flex-shrink: 0; }
+  @media (max-width: 1120px) { body.cinema #wl-mode-badge { display: none; } }
+  body.cinema #wl-rail, body.cinema #wl-drawer, body.cinema #wl-reader, body.cinema #wl-bridge { display: none !important; }
+  body.cinema #wl-transport {
+    background: rgba(9, 17, 23, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  body.cinema #wl-caption { left: 16px; right: 16px; bottom: calc(var(--bottom) + 12px); }
+  body.cinema #wl-order-bar { left: 16px; right: 16px; bottom: calc(var(--bottom) + 12px); }
+  body.cinema .wl-toast { top: 40px; right: 16px; }
+
   ::-webkit-scrollbar { width: 9px; height: 9px; }
   ::-webkit-scrollbar-track { background: #071015; }
   ::-webkit-scrollbar-thumb { background: #3a5b6b; }
@@ -462,6 +487,7 @@
       <button class="xbtn" data-nav="scorecard">Scorecard</button>
       <button class="xbtn amber" data-nav="shocks" id="nav-shocks" hidden>Change the demo</button>
       <span class="gap"></span>
+      <button class="xbtn" id="btn-watch" title="Hide side panels to watch the globe (V)">Watch</button>
       <button class="xbtn" id="btn-share" title="Copy a link to this world, day and being">Copy link</button>
       <button class="xbtn" id="btn-sfx">Sound: off</button>
       <button class="xbtn" id="btn-help" title="Keys (?)">?</button>
@@ -470,6 +496,8 @@
       <span id="wl-mode-badge" class="wl-badge badge-replay">Opening</span>
       <span id="wl-world"></span>
       <div id="wl-top-stats"></div>
+      <button class="xbtn watch-only" id="btn-watch-talk" title="Brief speech and deal tags on the globe">Talk</button>
+      <button class="xbtn active watch-only" id="btn-watch-exit" title="Show side panels again (V or Esc)">Exit watch</button>
     </div>
   </header>
 
@@ -488,7 +516,9 @@
       <div class="layer-grid">
         <button class="xbtn" data-layer="arcs" title="Lines for gifts, trades and words">Trades</button>
         <button class="xbtn" data-layer="resources" title="Places where something can be dug">Places</button>
-        <button class="xbtn" data-layer="labels">Names</button>
+        <button class="xbtn" data-layer="labels" title="Names of beings and machines">Names</button>
+        <button class="xbtn" data-layer="callouts" title="Brief speech and deal tags on the globe">Talk</button>
+        <button class="xbtn" data-layer="trails" title="Worn footpaths and work pads on the ground">Paths</button>
         <button class="xbtn" data-layer="grid">Grid</button>
         <button class="xbtn" data-layer="clouds">Clouds</button>
         <button class="xbtn" data-layer="spin" title="Turn the globe slowly">Spin</button>

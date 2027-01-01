@@ -19,6 +19,9 @@ const MESH_U = 384;
 const MESH_V = 192;
 const SPEECH = new THREE.Color(0xa9ffd2);
 const DUST = new THREE.Color(0xa08a72);
+const TRAIL_DUST = new THREE.Color(0x9a846b);
+const PAD_SOIL = new THREE.Color(0x28211a);
+const PAD_RIM = new THREE.Color(0x7c6954);
 const GOLD = new THREE.Color(0xffcf4a);
 const FLAME = new THREE.Color(0xff8a3c);
 const WHITE = new THREE.Color(0xffffff);
@@ -41,13 +44,32 @@ function hash(text) {
 }
 
 // Places within a square, as parts of it. What stands at the middle is the site or the machine; beings stand in
-// front of it and beside it, so that none is hidden behind it and each can be clicked.
+// front of it and beside it, so that none is hidden behind it and each can be clicked. When zoomed in on a busy
+// industrial hub, these offsets fan out gently so clustered machines and crews read like a real base.
 const PLACES = [
-  ...[0, 0.13, -0.13, 0.26, -0.26, 0.39, -0.39].map((x) => [x, 0.25]),
-  ...[0.065, -0.065, 0.195, -0.195, 0.325, -0.325, 0.45, -0.45].map((x) => [x, 0.42]),
-  ...[0.36, -0.36, 0.45, -0.45].map((x) => [x, 0.08]),
+  ...[0, 0.18, -0.18, 0.36, -0.36, 0.52, -0.52].map((x) => [x, 0.30]),
+  ...[0.09, -0.09, 0.27, -0.27, 0.44, -0.44, 0.58, -0.58].map((x) => [x, 0.48]),
+  ...[0.42, -0.42, 0.56, -0.56].map((x) => [x, 0.10]),
 ];
-const MACHINE_PLACES = [[0, -0.08], [0.33, -0.10], [-0.33, -0.10], [0.17, -0.36], [-0.17, -0.36], [0.42, -0.34], [-0.42, -0.34], [0.17, 0.10], [-0.17, 0.10], [0, -0.24], [0.30, -0.22], [-0.30, -0.22], [0.45, 0.04], [-0.45, 0.04], [0, -0.46]];
+const MACHINE_PLACES = [
+  [0, -0.10], [0.40, -0.12], [-0.40, -0.12], [0.22, -0.42], [-0.22, -0.42],
+  [0.54, -0.38], [-0.54, -0.38], [0.24, 0.14], [-0.24, 0.14], [0, -0.32],
+  [0.42, -0.28], [-0.42, -0.28], [0.56, 0.06], [-0.56, 0.06], [0, -0.54],
+];
+
+function clipCallout(text, max = 44) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const sp = cut.lastIndexOf(' ');
+  return `${(sp > max * 0.55 ? cut.slice(0, sp) : cut).replace(/[.,;:!?-]+$/, '')}…`;
+}
+
+function shortActor(name) {
+  const n = programNumber(name);
+  return n !== null ? `#${n}` : String(name || '');
+}
 
 // What has no figure of its own is drawn as a digger, but is called by what it does best.
 const CALLED = { live: 'SHELTER', grow: 'GROW', go: 'CART', build: 'BUILDER', wire: 'LINE', guard: 'GUARD', force: 'FORCE', move: 'ROAD' };
@@ -366,15 +388,18 @@ export function planDay(snapshot, day, before = null) {
         to = [...people.values()].filter((p) => p.name !== a.by && p.placed).map((p) => { const q = p.squareAt(t); return [Math.max(Math.abs(q[0] - x), Math.abs(q[1] - y)), p.name]; })
           .filter((q) => q[0] <= HEARD).sort((p, q) => p[0] - q[0] || (p[1] < q[1] ? -1 : 1)).slice(0, Number(many[1])).map((q) => q[1]);
       }
-      fx.push({ sort: 'say', t0: t, t1: t + 1.5, who: a.by, to, near });
+      fx.push({ sort: 'say', t0: t, t1: t + 1.5, callEnd: Math.min(24, t + 2.35), who: a.by, to, near, text: clipCallout(a.text, 44) });
     } else if (kind === 'give' || kind === 'take') {
       const other = a.to?.[0];
       if (other && a.by_orders && a.till > a.hour) {
         const who = kind === 'give' ? a.by : other; const to = kind === 'give' ? other : a.by;
         const at = handovers(a, mover(who), mover(to));
-        for (const h of at) fx.push({ sort: 'give', flight: 0.7, t0: Math.max(0, h - 0.35), t1: Math.min(24, h + 0.85), who, to, what: a.what, units: Number(((a.units || 0) / at.length).toFixed(2)), color: materialColor(a.what) });
+        for (const h of at) {
+          const t0 = Math.max(0, h - 0.35);
+          fx.push({ sort: 'give', flight: 0.7, t0, t1: Math.min(24, h + 0.85), callEnd: Math.min(24, t0 + 1.9), who, to, what: a.what, units: Number(((a.units || 0) / at.length).toFixed(2)), color: materialColor(a.what) });
+        }
       } else if (other) {
-        const e = { sort: 'give', t0: t, t1: t + 3.0, who: kind === 'give' ? a.by : other, to: kind === 'give' ? other : a.by, what: a.what, units: a.units || 0, color: materialColor(a.what) };
+        const e = { sort: 'give', t0: t, t1: t + 3.0, callEnd: Math.min(24, t + 2.4), who: kind === 'give' ? a.by : other, to: kind === 'give' ? other : a.by, what: a.what, units: a.units || 0, color: materialColor(a.what) };
         if (night) e.t1 = Math.min(24, e.t1);
         fx.push(e);
       }
@@ -407,7 +432,7 @@ export function planDay(snapshot, day, before = null) {
       if (m.placed) { m.leaves = Math.min(t, 22.7); m.until = m.leaves + 1.2; if (!m.data) { m.data = { id: number, kind: 'dig', strength: 0 }; m.strength = 0; m.per = 24; m.sort = 'dig'; } }
     } else if (kind === 'orders') {
       const to = (a.to || []).filter((n) => n !== a.by);
-      if (to.length) fx.push({ sort: 'say', t0: t, t1: t + 1.5, who: a.by, to, near: to.length > 6, color: AMBER }); else sign(a.by, t, SIGNS.tool);
+      if (to.length) fx.push({ sort: 'say', t0: t, t1: t + 1.5, callEnd: Math.min(24, t + 2.1), who: a.by, to, near: to.length > 6, color: AMBER, isOrder: true, text: clipCallout(a.text, 38) }); else sign(a.by, t, SIGNS.tool);
     } else if (kind === 'asleep' || kind === 'woke' || kind === 'died') {
       const who = a.by || a.name;
       turnOf(who, kind, t, d ?? 1);
@@ -468,7 +493,43 @@ export function planDay(snapshot, day, before = null) {
   }
   for (const m of [...people.values(), ...machines.values()]) if (!m.placed) (m.kind === 'agent' ? people : machines).delete(m.kind === 'agent' ? m.name : m.id);
   fx.sort((a, b) => a.t0 - b.t0);
-  return { people, machines, fx, dusk, find: (name) => { const n = programNumber(name); return n === null ? people.get(name) : machines.get(n); } };
+
+  // Worn footpaths: aggregate frequent walking segments from ways/walks (machines pack dirt heavier than feet).
+  const trailMap = new Map();
+  const addSeg = (ax, ay, bx, by, w) => {
+    const dist = Math.hypot(bx - ax, by - ay);
+    if (dist < 0.1 || dist > 18) return;
+    const fwd = ax < bx || (ax === bx && ay <= by);
+    const x0 = fwd ? ax : bx; const y0 = fwd ? ay : by;
+    const x1 = fwd ? bx : ax; const y1 = fwd ? by : ay;
+    const k = `${x0},${y0}:${x1},${y1}`;
+    const cur = trailMap.get(k);
+    if (cur) cur.w += w;
+    else trailMap.set(k, { x0, y0, x1, y1, w });
+  };
+  for (const m of [...people.values(), ...machines.values()]) {
+    const w = m.kind === 'machine' ? 1.8 : 1.0;
+    for (const walk of m.walks) {
+      if (walk.path && walk.path.length > 1) {
+        for (let i = 1; i < walk.path.length; i++) {
+          addSeg(walk.path[i - 1].x, walk.path[i - 1].y, walk.path[i].x, walk.path[i].y, w);
+        }
+      } else {
+        addSeg(walk.x0, walk.y0, walk.x1, walk.y1, w);
+      }
+    }
+  }
+  if (!trailMap.size) {
+    for (const e of fx) {
+      if (e.sort !== 'give') continue;
+      const a = people.get(e.who) || machines.get(programNumber(e.who));
+      const b = people.get(e.to) || machines.get(programNumber(e.to));
+      if (a && b && Math.hypot(a.x - b.x, a.y - b.y) <= 6) addSeg(a.x, a.y, b.x, b.y, 0.8);
+    }
+  }
+  const trails = [...trailMap.values()].sort((a, b) => b.w - a.w).slice(0, 140);
+
+  return { people, machines, fx, dusk, trails, find: (name) => { const n = programNumber(name); return n === null ? people.get(name) : machines.get(n); } };
 }
 
 // ---------------------------------------------------------------------------
@@ -496,7 +557,7 @@ export class UnifiedPlanetEngine {
     this.keys = new Set();
     this.followed = null;
 
-    this.layers = { arcs: true, resources: true, grid: true, labels: true, aquifers: true, clouds: true };
+    this.layers = { arcs: true, resources: true, grid: true, labels: true, callouts: true, trails: true, aquifers: true, clouds: true };
 
     this.dayActs = null; this.dayBefore = null;
     this.hour = null;
@@ -504,6 +565,9 @@ export class UnifiedPlanetEngine {
     this.figures = []; // beings and machines as they were drawn last, for clicks, labels and the minimap
     this._beacons = [];
     this._planOf = [];
+    this._tileCrowd = new Map();
+    this._trailStamps = [];
+    this._trailsOf = null;
     this._labelSpots = new Map();
     this._textWidth = new Map();
     this._tmp = Array.from({ length: 8 }, () => new THREE.Vector3());
@@ -713,6 +777,7 @@ export class UnifiedPlanetEngine {
     this.landMat.dispose();
     this.rocks.geometry.dispose(); this.rocks.material.dispose(); this.rocks.dispose();
     this.landMesh = this.landMat = this.rocks = null;
+    this._tileCrowd.clear(); this._trailStamps = []; this._trailsOf = null;
     this._labelSpots.clear(); this._textWidth.clear();
   }
 
@@ -895,6 +960,57 @@ export class UnifiedPlanetEngine {
     this.stats.planMs = Math.round((performance.now() - t) * 10) / 10;
   }
 
+  // Zoom-aware hub fan-out so multi-machine / multi-being tiles spread cleanly up close while staying true from orbit.
+  _crowdSpread(kind, gx, gy) {
+    const c = this._tileCrowd.get(`${Math.round(gx)},${Math.round(gy)}`);
+    if (!c) return { sx: 1, sy: 1, dy: 0, scale: 1 };
+    const near = ease((68 - this.camAlt) / 50);
+    if (near <= 0.001) return { sx: 1, sy: 1, dy: 0, scale: 1 };
+    if (kind === 'machine') {
+      if (c.m <= 1) return { sx: 1, sy: 1, dy: 0, scale: 1 };
+      const boost = near * Math.min(0.88, 0.42 * (c.m - 1));
+      return {
+        sx: 1 + boost,
+        sy: 1 + boost * 0.92,
+        dy: -0.05 * near,
+        scale: 1 - near * Math.min(0.18, 0.055 * (c.m - 1)),
+      };
+    }
+    const total = c.p + c.m;
+    if (total <= 1) return { sx: 1, sy: 1, dy: 0, scale: 1 };
+    const boost = near * Math.min(0.76, 0.22 * (total - 1));
+    const push = c.m >= 1 ? (0.17 + Math.min(0.16, 0.055 * (c.m - 1))) * near : 0;
+    return { sx: 1 + boost, sy: 1 + boost * 0.72, dy: push, scale: 1 };
+  }
+
+  _updateTileCrowd(h) {
+    this._tileCrowd.clear();
+    if (!this.plan) return;
+    const bump = (x, y, field) => {
+      const k = `${Math.round(x)},${Math.round(y)}`;
+      let c = this._tileCrowd.get(k);
+      if (!c) { c = { m: 0, p: 0, x: Math.round(x), y: Math.round(y) }; this._tileCrowd.set(k, c); }
+      c[field] += 1;
+    };
+    for (const m of this.plan.machines.values()) {
+      if (h < m.from || h >= m.until) continue;
+      let walk = null;
+      for (let i = m.walks.length - 1; i >= 0; i--) if (h >= m.walks[i].t0) { walk = m.walks[i]; break; }
+      if (walk && h < walk.t1) continue;
+      bump(walk ? walk.x1 : m.x, walk ? walk.y1 : m.y, 'm');
+    }
+    for (const m of this.plan.people.values()) {
+      if (h < m.from) continue;
+      let dead = false;
+      for (const q of m.turns) { if (h < q.t0) break; if (q.sort === 'died' && h >= q.t1) dead = true; }
+      if (dead) continue;
+      let walk = null;
+      for (let i = m.walks.length - 1; i >= 0; i--) if (h >= m.walks[i].t0) { walk = m.walks[i]; break; }
+      if (walk && h < walk.t1) continue;
+      bump(walk ? walk.x1 : m.x, walk ? walk.y1 : m.y, 'p');
+    }
+  }
+
   // Where a mover is at an hour: fills in its place on the globe.
   _place(m, h) {
     const places = m.kind === 'agent' ? PLACES : MACHINE_PLACES;
@@ -903,19 +1019,82 @@ export class UnifiedPlanetEngine {
     let x = m.x; let y = m.y; let p = places[m.place];
     let ox = p[0]; let oy = p[1];
     m.walking = null;
+    let spread = null;
     if (walk) {
       const b = places[walk.p1];
-      if (h >= walk.t1) { x = walk.x1; y = walk.y1; ox = b[0]; oy = b[1]; } else {
+      if (h >= walk.t1) {
+        x = walk.x1; y = walk.y1; ox = b[0]; oy = b[1];
+        spread = this._crowdSpread(m.kind, x, y);
+      } else {
         ({ x, y, ox, oy, dx: m.dx, dy: m.dy, steps: m.steps } = wayAt(walk, h, places));
         m.walking = walk;
+        const f = clamp((h - walk.t0) / Math.max(0.01, walk.t1 - walk.t0), 0, 1);
+        const s0 = this._crowdSpread(m.kind, walk.x0, walk.y0);
+        const s1 = this._crowdSpread(m.kind, walk.x1, walk.y1);
+        const edge = f < 0.25 ? 1 - ease(f / 0.25) : f > 0.75 ? ease((f - 0.75) / 0.25) : 0;
+        const ref = f < 0.5 ? s0 : s1;
+        spread = { sx: 1 + (ref.sx - 1) * edge, sy: 1 + (ref.sy - 1) * edge, dy: ref.dy * edge, scale: 1 };
       }
+    } else {
+      spread = this._crowdSpread(m.kind, x, y);
     }
+    ox = ox * spread.sx;
+    oy = oy * spread.sy + spread.dy;
+    m.hubScale = spread.scale;
     m.gx = x; m.gy = y;
     const size = this.worldSize;
     m.u = MAP.u0 + ((x + 0.5 + ox) / size) * (MAP.u1 - MAP.u0);
     m.v = MAP.v0 + ((y + 0.5 + oy) / size) * (MAP.v1 - MAP.v0);
     this._uvToNormal(m.u, m.v, m.nrm);
     m.pos.copy(m.nrm).multiplyScalar(PLANET_R + this._sampleHeightUV(m.u, m.v));
+  }
+
+  _syncTrailStamps() {
+    if (!this.plan || this.plan === this._trailsOf) return;
+    this._trailsOf = this.plan;
+    this._trailStamps = [];
+    const trails = this.plan.trails || [];
+    const maxW = Math.max(1, ...trails.map((tr) => tr.w));
+    const size = Math.max(1, this.worldSize);
+    for (const tr of trails) {
+      const dist = Math.hypot(tr.x1 - tr.x0, tr.y1 - tr.y0);
+      const steps = clamp(Math.ceil(dist * 2.6), 2, 18);
+      const intensity = clamp(Math.sqrt(tr.w / maxW), 0.28, 1);
+      for (let i = 0; i <= steps; i++) {
+        const f = i / steps;
+        const gx = tr.x0 + (tr.x1 - tr.x0) * f;
+        const gy = tr.y0 + (tr.y1 - tr.y0) * f;
+        const jitter = (hash(`${tr.x0},${tr.y0},${tr.x1},${tr.y1},${i}`) - 0.5) * 0.08;
+        const u = MAP.u0 + ((gx + 0.5 + jitter) / size) * (MAP.u1 - MAP.u0);
+        const v = MAP.v0 + ((gy + 0.5 - jitter) / size) * (MAP.v1 - MAP.v0);
+        const nrm = this._uvToNormal(u, v);
+        const pos = nrm.clone().multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+        this._trailStamps.push({ pos, nrm, intensity, rScale: 0.24 + 0.14 * intensity });
+      }
+    }
+  }
+
+  _drawTrails() {
+    if (!this.layers.trails || this.camAlt > 118) return;
+    this._syncTrailStamps();
+    const fade = ease((118 - this.camAlt) / 48);
+    const unit = this._unit;
+    for (const st of this._trailStamps) {
+      this.onGround.add(st.pos, st.nrm, unit * st.rScale, TRAIL_DUST, (0.06 + 0.12 * st.intensity) * fade, 0.44);
+    }
+    // Graded compacted-earth work pads beneath active machine hubs so bases sit firmly on the crust
+    const padFade = ease((96 - this.camAlt) / 42);
+    if (padFade > 0.01) {
+      for (const c of this._tileCrowd.values()) {
+        if (c.m <= 0) continue;
+        const { u, v } = this.gridToUV(c.x, c.y);
+        const n = this._uvToNormal(u, v, this._tmp[1]);
+        const pos = this._tmp[2].copy(n).multiplyScalar(PLANET_R + this._sampleHeightUV(u, v));
+        const rad = unit * (c.m >= 2 ? 0.85 + Math.min(0.55, 0.18 * (c.m - 1)) : 0.60);
+        this.onGround.add(pos, n, rad * 1.18, PAD_RIM, 0.15 * padFade, 0.35);
+        this.onGround.add(pos, n, rad, PAD_SOIL, (c.m >= 2 ? 0.34 : 0.24) * padFade, 0.62);
+      }
+    }
   }
 
   // ------------------------------------------------------------------ one frame
@@ -951,6 +1130,8 @@ export class UnifiedPlanetEngine {
     // from orbit figures are drawn larger than life, or they could not be seen; their feet stay where they are
     this._unit = this.tile.unit * (1 + 0.75 * ease((this.camAlt - 34) / 90) * clamp(6 / this.tile.unit, 1, 1.6));
     if (this.plan) {
+      this._updateTileCrowd(hour);
+      this._drawTrails();
       this._drawFigures(hour, nowSec, still);
       if (this.layers.resources) this._drawCrystals(snapshot);
       this._drawHappenings(hour, nowSec);
@@ -1055,7 +1236,7 @@ export class UnifiedPlanetEngine {
       m.work = work;
       const rise = m.from > 0 ? ease((h - m.from) / 0.8) : 1; const fall = m.leaves !== undefined && h > m.leaves ? ease((h - m.leaves) / 1.2) : 0;
       const grown = 0.58 + 0.27 * Math.log(1 + 1.7 * Math.max(0, strong));
-      const size = unit * (many && m.sort === 'dig' ? 0.52 : 0.74) * Math.min(1.5, grown) * (0.35 + 0.65 * rise) * (1 - 0.35 * fall) * (1 + 0.025 * building * Math.sin(h * 40));
+      const size = unit * (many && m.sort === 'dig' ? 0.52 : 0.74) * Math.min(1.5, grown) * (m.hubScale || 1) * (0.35 + 0.65 * rise) * (1 - 0.35 * fall) * (1 + 0.025 * building * Math.sin(h * 40));
       m.size = size; m.height = size * 0.86; m.strong = strong;
       const dark = this._dark(m.nrm);
       let roll = 0; let feet = m.pos;
@@ -1525,18 +1706,38 @@ export class UnifiedPlanetEngine {
       if (tw === undefined) { tw = ctx.measureText(q.text).width; if (this._textWidth.size > 3000) this._textWidth.clear(); this._textWidth.set(font + q.text, tw); }
       const bar = q.m.kind === 'agent' && (q.tall > 34 || q.picked); const high = bar ? 17 : 13;
       // above the head, below the feet, or beside it: where there is room. The spot of the last frame comes first, so that names do not jump about.
-      const spots = [[0, -q.tall - 5], [0, high + 3], [tw / 2 + q.tall * 0.28 + 4, -q.tall * 0.45], [-tw / 2 - q.tall * 0.28 - 4, -q.tall * 0.45], [0, -q.tall - 5 - high], [0, 2 * high + 3]];
+      const spots = [
+        [0, -q.tall - 7],
+        [0, high + 5],
+        [tw / 2 + q.tall * 0.32 + 6, -q.tall * 0.50],
+        [-tw / 2 - q.tall * 0.32 - 6, -q.tall * 0.50],
+        [0, -q.tall - 8 - high],
+        [0, 2 * high + 6],
+      ];
       const last = this._labelSpots.get(q.m.name); const order = !last ? [0, 1, 2, 3, 4, 5] : [0, last, ...[1, 2, 3, 4, 5].filter((i) => i !== last)];
       let done = null;
       for (const i of order) {
         const cx = q.x + spots[i][0]; const y1 = q.y + spots[i][1];
-        const b = { x0: cx - tw / 2 - 3, x1: cx + tw / 2 + 3, y0: y1 - high, y1: y1 + 1, cx, i };
+        const b = { x0: cx - tw / 2 - 4, x1: cx + tw / 2 + 4, y0: y1 - high - 1, y1: y1 + 1, cx, i };
         if (free(b)) { done = b; break; }
       }
-      if (!done && q.picked) done = { x0: q.x - tw / 2 - 3, x1: q.x + tw / 2 + 3, y0: q.y - q.tall - 5 - high, y1: q.y - q.tall - 4, cx: q.x, i: 0 };
+      if (!done && q.picked) done = { x0: q.x - tw / 2 - 4, x1: q.x + tw / 2 + 4, y0: q.y - q.tall - 7 - high, y1: q.y - q.tall - 6, cx: q.x, i: 0 };
       if (!done) { this._labelSpots.delete(q.m.name); continue; }
       this._labelSpots.set(q.m.name, done.i);
       boxes.push(done);
+      // subtle hairline leader when a label is shifted aside in a busy hub
+      if (done.i >= 2 && q.tall > 22) {
+        const ly = (done.y0 + done.y1) * 0.5;
+        const lx = done.cx > q.x + 6 ? done.x0 - 1 : done.cx < q.x - 6 ? done.x1 + 1 : done.cx;
+        ctx.save();
+        ctx.strokeStyle = q.picked ? 'rgba(141,255,176,0.55)' : 'rgba(165,228,245,0.34)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(q.x, q.y - q.tall * 0.62);
+        ctx.lineTo(lx, ly);
+        ctx.stroke();
+        ctx.restore();
+      }
       const base = done.y1 - (bar ? 7 : 3);
       this._write(ctx, q.text, done.cx, base, q.color);
       if (bar) {
@@ -1544,6 +1745,11 @@ export class UnifiedPlanetEngine {
         ctx.fillStyle = 'rgba(5,8,12,0.7)'; ctx.fillRect(x - 1, y - 1, bw + 2, 4);
         ctx.fillStyle = full > 0.5 ? '#58e07f' : full > 0.2 ? '#ffca44' : '#ff6257'; ctx.fillRect(x, y, Math.max(1, bw * full), 2);
       }
+    }
+
+    // optional on-globe deal & speech micro-callouts during hour-by-hour playback
+    if (this.layers.callouts && this.plan && !this.plan.still && this.camAlt < 112) {
+      this._drawCallouts(ctx, w, h, hour, chosen, boxes, free);
     }
 
     // what is being carried, when one is near enough to read it
@@ -1559,6 +1765,93 @@ export class UnifiedPlanetEngine {
         boxes.push(b);
         this._write(ctx, text, s.x + 9 + tw / 2, s.y + 2, `#${e.color.getHexString()}`);
       }
+    }
+  }
+
+  _drawCallouts(ctx, w, h, hour, chosen, boxes, free) {
+    const byActor = new Map();
+    const s = {};
+    for (const e of this.plan.fx) {
+      if (e.t0 > hour) break;
+      const end = e.callEnd || e.t1;
+      if (hour >= end) continue;
+      if (e.sort === 'say' && !e.text) continue;
+      if (e.sort === 'give' && !(e.units > 0)) continue;
+      if (e.sort !== 'say' && e.sort !== 'give') continue;
+      const m = this.plan.find(e.who);
+      if (!m || !m.seen || this._hidden(m.nrm)) continue;
+      this._project(m.pos, s);
+      if (s.z > 1 || s.x < 40 || s.x > w - 40 || s.y < 36 || s.y > h - 36) continue;
+      const prev = byActor.get(e.who);
+      if (!prev || e.t0 >= prev.e.t0) {
+        const picked = m === chosen || (chosen && (e.to === chosen.name || (Array.isArray(e.to) && e.to.includes(chosen.name))));
+        const mid = Math.hypot(s.x - w * 0.5, s.y - h * 0.5) / Math.max(1, w);
+        const score = (picked ? 100 : 0) + (e.sort === 'give' ? 14 : 8) - mid * 18 + (hour - e.t0 < 0.8 ? 4 : 0);
+        byActor.set(e.who, { e, m, x: s.x, y: s.y, tall: m.height * this._pixelsAt(m.pos), score, end });
+      }
+    }
+    const items = [...byActor.values()].sort((a, b) => b.score - a.score).slice(0, 5);
+    for (const it of items) {
+      const { e, x, y, tall, end } = it;
+      const alpha = ease((hour - e.t0) / 0.16) * ease((end - hour) / 0.42);
+      if (alpha <= 0.04) continue;
+      const isGive = e.sort === 'give';
+      const uVal = Number(e.units);
+      const uTxt = uVal < 1 ? uVal.toFixed(2).replace(/\.?0+$/, '') : uVal % 1 ? uVal.toFixed(1) : String(Math.round(uVal));
+      const label = isGive
+        ? `${uTxt} ${e.what} → ${shortActor(e.to)}`
+        : `“${e.text}”`;
+      const accent = isGive ? `#${e.color.getHexString()}` : e.isOrder ? '#ffbf54' : '#74f5b4';
+      const font = isGive
+        ? '600 10.5px "JetBrains Mono", Menlo, monospace'
+        : '11.5px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+      ctx.font = font;
+      const tw = ctx.measureText(label).width;
+      const padX = 8; const pw = Math.min(248, tw + padX * 2 + 4); const ph = 20;
+      const tries = [
+        [x, y - tall - 29, true],
+        [x + pw * 0.5 + 14, y - tall * 0.72 - 12, false],
+        [x - pw * 0.5 - 14, y - tall * 0.72 - 12, false],
+        [x, y - tall - 52, true],
+      ];
+      let spot = null;
+      for (const [cx, cy, pointer] of tries) {
+        const clampedX = clamp(cx, pw * 0.5 + 8, w - pw * 0.5 - 8);
+        const b = { x0: clampedX - pw * 0.5 - 2, x1: clampedX + pw * 0.5 + 2, y0: cy - ph - 2, y1: cy + 3, cx: clampedX, cy, pointer };
+        if (b.y0 < 38 || b.y1 > h - 64) continue;
+        if (free(b)) { spot = b; break; }
+      }
+      if (!spot) continue;
+      boxes.push(spot);
+      const rx = spot.cx - pw * 0.5;
+      const ry = spot.cy - ph;
+      ctx.save();
+      ctx.globalAlpha = 0.94 * alpha;
+      ctx.fillStyle = 'rgba(6, 14, 21, 0.86)';
+      ctx.strokeStyle = 'rgba(116, 186, 212, 0.36)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(rx, ry, pw, ph, 3); else ctx.rect(rx, ry, pw, ph);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.fillRect(rx, ry + 1, 3, ph - 2);
+      if (spot.pointer) {
+        const tipX = clamp(x, rx + 10, rx + pw - 10);
+        ctx.fillStyle = 'rgba(6, 14, 21, 0.86)';
+        ctx.beginPath();
+        ctx.moveTo(tipX - 4, spot.cy);
+        ctx.lineTo(tipX + 4, spot.cy);
+        ctx.lineTo(tipX, spot.cy + 5);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.font = font;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isGive ? accent : '#eaf7ff';
+      ctx.fillText(label, rx + padX + 2, ry + ph * 0.5 + 0.5, pw - padX * 2 - 2);
+      ctx.restore();
     }
   }
 

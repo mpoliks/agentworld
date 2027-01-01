@@ -11,7 +11,7 @@ const LIST_PART = 80; // pieces of the day's words shown before somebody asks fo
 const SPEEDS = [1, 2, 4, 8];
 const WORD_KINDS = [['all', 'All'], ['say', 'Messages'], ['wrote', 'Shared pages'], ['give', 'Gifts'], ['event', 'Events']];
 const SEVERITY = { crit: 'Alarm', inst: 'Institution', info: 'News' };
-const LAYER_KEYS = ['arcs', 'resources', 'labels', 'grid', 'clouds', 'spin'];
+const LAYER_KEYS = ['arcs', 'resources', 'labels', 'callouts', 'trails', 'grid', 'clouds', 'spin'];
 
 /** Writes to the page only when something changed, so that scrolling, typing and focus survive. */
 function put(el, html) {
@@ -122,6 +122,8 @@ export class WorldLabHUD {
     ground.classList.toggle('active', state.viewMode === 'ground');
     text('btn-view-mode', state.viewMode === 'ground' ? 'Back up to orbit' : 'Go down to the ground');
     text('btn-sfx', state.sfxOn ? 'Sound: on' : 'Sound: off');
+    document.getElementById('btn-watch')?.classList.toggle('active', Boolean(state.cinema));
+    document.getElementById('btn-watch-talk')?.classList.toggle('active', Boolean(state.layers?.callouts));
   }
 
   /** The parts that move with the clock. */
