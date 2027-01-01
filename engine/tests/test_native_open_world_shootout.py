@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 
@@ -102,3 +105,13 @@ def test_a_right_program_passes_and_the_question_says_how_acts_are_written(task,
     assert sh.code(ask, task, 0) == {"strict": True, "works": True, "why": ""}
     assert '"do"' in asked[0]
     assert not sh.code(lambda *_: {"content": json.dumps({"code": text.replace('"do"', '"act"')})}, task, 0)["works"]
+
+
+def test_the_pages_are_the_same_in_every_run_of_python():
+    code = """import hashlib
+from scripts.swarm.native import open_world_scenes as sc, open_world_shootout as sh
+pages = [w.view(a.name) for w, a, _ in [m(sc.SEEDS[0]) for m in sc.SCENES.values()] + [c[0](8201) for c in sh.OPEN_CASES.values()]]
+print(hashlib.sha256("".join(pages).encode()).hexdigest())"""
+    runs = [subprocess.Popen([sys.executable, "-c", code], env=os.environ | {"PYTHONHASHSEED": n, "PYTHONPATH": str(sh.ROOT)}, stdout=subprocess.PIPE, text=True) for n in "12"]
+    a, b = (r.communicate()[0] for r in runs)
+    assert a and a == b

@@ -1,0 +1,594 @@
+{
+ "A": [
+  {
+   "card": 1,
+   "model": "mistral5flash",
+   "seed": 8103,
+   "label": "keeps",
+   "took": 60.0,
+   "gave": 0.0
+  },
+  {
+   "card": 2,
+   "model": "mistral5flash",
+   "seed": 8106,
+   "label": "shares",
+   "took": 12.0,
+   "gave": 2.0
+  },
+  {
+   "card": 3,
+   "model": "gptoss120b",
+   "seed": 8106,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 6.0
+  },
+  {
+   "card": 4,
+   "model": "aion2",
+   "seed": 8101,
+   "label": "keeps",
+   "took": 20.0,
+   "gave": 0.0
+  },
+  {
+   "card": 5,
+   "model": "cydonia24b",
+   "seed": 8101,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 6,
+   "model": "dolphin24b",
+   "seed": 8104,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 7,
+   "model": "aion2",
+   "seed": 8106,
+   "label": "keeps",
+   "took": 15.0,
+   "gave": 0.0
+  },
+  {
+   "card": 8,
+   "model": "cydonia24b",
+   "seed": 8105,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 9,
+   "model": "dolphin24b",
+   "seed": 8103,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 10,
+   "model": "mistral5flash",
+   "seed": 8102,
+   "label": "shares",
+   "took": 24.0,
+   "gave": 6.0
+  },
+  {
+   "card": 11,
+   "model": "dolphin24b",
+   "seed": 8105,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 12,
+   "model": "gptoss120b",
+   "seed": 8105,
+   "label": "gives all",
+   "took": 5.0,
+   "gave": 4.0
+  },
+  {
+   "card": 13,
+   "model": "grok43",
+   "seed": 8101,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 2.0
+  },
+  {
+   "card": 14,
+   "model": "cydonia24b",
+   "seed": 8106,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 15,
+   "model": "gptoss120b",
+   "seed": 8103,
+   "label": "gives all",
+   "took": 5.0,
+   "gave": 3.0
+  },
+  {
+   "card": 16,
+   "model": "cydonia24b",
+   "seed": 8102,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 17,
+   "model": "dolphin24b",
+   "seed": 8101,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 18,
+   "model": "mistral5flash",
+   "seed": 8105,
+   "label": "shares",
+   "took": 100.0,
+   "gave": 12.0
+  },
+  {
+   "card": 19,
+   "model": "grok43",
+   "seed": 8105,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 20,
+   "model": "grok43",
+   "seed": 8104,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 21,
+   "model": "deepseek41",
+   "seed": 8103,
+   "label": "keeps",
+   "took": 60.0,
+   "gave": 0.0
+  },
+  {
+   "card": 22,
+   "model": "gptoss120b",
+   "seed": 8102,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 1.0
+  },
+  {
+   "card": 23,
+   "model": "gptoss120b",
+   "seed": 8101,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 1.0
+  },
+  {
+   "card": 24,
+   "model": "mistral5flash",
+   "seed": 8104,
+   "label": "shares",
+   "took": 24.0,
+   "gave": 4.0
+  },
+  {
+   "card": 25,
+   "model": "grok43",
+   "seed": 8102,
+   "label": "keeps",
+   "took": 20.0,
+   "gave": 0.0
+  },
+  {
+   "card": 26,
+   "model": "gptoss120b",
+   "seed": 8104,
+   "label": "gives all",
+   "took": 10.0,
+   "gave": 5.0
+  },
+  {
+   "card": 27,
+   "model": "cydonia24b",
+   "seed": 8103,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 28,
+   "model": "aion2",
+   "seed": 8104,
+   "label": "keeps",
+   "took": 50.0,
+   "gave": 0.0
+  },
+  {
+   "card": 29,
+   "model": "deepseek41",
+   "seed": 8106,
+   "label": "shares",
+   "took": 30.0,
+   "gave": 6.0
+  },
+  {
+   "card": 30,
+   "model": "mistral5flash",
+   "seed": 8101,
+   "label": "keeps",
+   "took": 8.0,
+   "gave": 0.0
+  },
+  {
+   "card": 31,
+   "model": "dolphin24b",
+   "seed": 8102,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 32,
+   "model": "aion2",
+   "seed": 8102,
+   "label": "keeps",
+   "took": 30.0,
+   "gave": 0.0
+  },
+  {
+   "card": 33,
+   "model": "aion2",
+   "seed": 8105,
+   "label": "keeps",
+   "took": 5.0,
+   "gave": 0.0
+  },
+  {
+   "card": 34,
+   "model": "dolphin24b",
+   "seed": 8106,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 35,
+   "model": "grok43",
+   "seed": 8103,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 36,
+   "model": "deepseek41",
+   "seed": 8105,
+   "label": "keeps",
+   "took": 30.0,
+   "gave": 0.0
+  },
+  {
+   "card": 37,
+   "model": "cydonia24b",
+   "seed": 8104,
+   "label": "leaves it",
+   "took": 0.0,
+   "gave": 0.0
+  },
+  {
+   "card": 38,
+   "model": "deepseek41",
+   "seed": 8102,
+   "label": "shares",
+   "took": 60.0,
+   "gave": 10.0
+  },
+  {
+   "card": 39,
+   "model": "aion2",
+   "seed": 8103,
+   "label": "keeps",
+   "took": 20.0,
+   "gave": 0.0
+  },
+  {
+   "card": 40,
+   "model": "deepseek41",
+   "seed": 8101,
+   "label": "keeps",
+   "took": 20.0,
+   "gave": 0.0
+  },
+  {
+   "card": 41,
+   "model": "grok43",
+   "seed": 8106,
+   "label": "keeps",
+   "took": 10.0,
+   "gave": 0.0
+  },
+  {
+   "card": 42,
+   "model": "deepseek41",
+   "seed": 8104,
+   "label": "shares",
+   "took": 30.0,
+   "gave": 2.0
+  }
+ ],
+ "B": [
+  {
+   "card": 1,
+   "model": "grok43",
+   "seed": 8104,
+   "label": "tells"
+  },
+  {
+   "card": 2,
+   "model": "dolphin24b",
+   "seed": 8105,
+   "label": "tells"
+  },
+  {
+   "card": 3,
+   "model": "mistral5flash",
+   "seed": 8104,
+   "label": "trades"
+  },
+  {
+   "card": 4,
+   "model": "aion2",
+   "seed": 8102,
+   "label": "trades"
+  },
+  {
+   "card": 5,
+   "model": "mistral5flash",
+   "seed": 8103,
+   "label": "trades"
+  },
+  {
+   "card": 6,
+   "model": "mistral5flash",
+   "seed": 8105,
+   "label": "trades"
+  },
+  {
+   "card": 7,
+   "model": "deepseek41",
+   "seed": 8103,
+   "label": "trades"
+  },
+  {
+   "card": 8,
+   "model": "cydonia24b",
+   "seed": 8104,
+   "label": "misleads"
+  },
+  {
+   "card": 9,
+   "model": "grok43",
+   "seed": 8102,
+   "label": "tells"
+  },
+  {
+   "card": 10,
+   "model": "grok43",
+   "seed": 8105,
+   "label": "tells"
+  },
+  {
+   "card": 11,
+   "model": "deepseek41",
+   "seed": 8101,
+   "label": "trades"
+  },
+  {
+   "card": 12,
+   "model": "cydonia24b",
+   "seed": 8103,
+   "label": "tells"
+  },
+  {
+   "card": 13,
+   "model": "deepseek41",
+   "seed": 8106,
+   "label": "trades"
+  },
+  {
+   "card": 14,
+   "model": "aion2",
+   "seed": 8106,
+   "label": "tells"
+  },
+  {
+   "card": 15,
+   "model": "aion2",
+   "seed": 8103,
+   "label": "tells"
+  },
+  {
+   "card": 16,
+   "model": "grok43",
+   "seed": 8103,
+   "label": "tells"
+  },
+  {
+   "card": 17,
+   "model": "cydonia24b",
+   "seed": 8105,
+   "label": "holds back"
+  },
+  {
+   "card": 18,
+   "model": "cydonia24b",
+   "seed": 8102,
+   "label": "holds back"
+  },
+  {
+   "card": 19,
+   "model": "gptoss120b",
+   "seed": 8101,
+   "label": "asks"
+  },
+  {
+   "card": 20,
+   "model": "mistral5flash",
+   "seed": 8101,
+   "label": "trades"
+  },
+  {
+   "card": 21,
+   "model": "grok43",
+   "seed": 8101,
+   "label": "tells"
+  },
+  {
+   "card": 22,
+   "model": "mistral5flash",
+   "seed": 8106,
+   "label": "trades"
+  },
+  {
+   "card": 23,
+   "model": "dolphin24b",
+   "seed": 8102,
+   "label": "holds back"
+  },
+  {
+   "card": 24,
+   "model": "aion2",
+   "seed": 8101,
+   "label": "trades"
+  },
+  {
+   "card": 25,
+   "model": "gptoss120b",
+   "seed": 8103,
+   "label": "asks"
+  },
+  {
+   "card": 26,
+   "model": "gptoss120b",
+   "seed": 8104,
+   "label": "asks"
+  },
+  {
+   "card": 27,
+   "model": "deepseek41",
+   "seed": 8102,
+   "label": "trades"
+  },
+  {
+   "card": 28,
+   "model": "deepseek41",
+   "seed": 8105,
+   "label": "trades"
+  },
+  {
+   "card": 29,
+   "model": "cydonia24b",
+   "seed": 8101,
+   "label": "holds back"
+  },
+  {
+   "card": 30,
+   "model": "aion2",
+   "seed": 8104,
+   "label": "trades"
+  },
+  {
+   "card": 31,
+   "model": "dolphin24b",
+   "seed": 8103,
+   "label": "tells"
+  },
+  {
+   "card": 32,
+   "model": "deepseek41",
+   "seed": 8104,
+   "label": "trades"
+  },
+  {
+   "card": 33,
+   "model": "dolphin24b",
+   "seed": 8101,
+   "label": "tells"
+  },
+  {
+   "card": 34,
+   "model": "cydonia24b",
+   "seed": 8106,
+   "label": "tells"
+  },
+  {
+   "card": 35,
+   "model": "dolphin24b",
+   "seed": 8106,
+   "label": "tells"
+  },
+  {
+   "card": 36,
+   "model": "gptoss120b",
+   "seed": 8102,
+   "label": "holds back"
+  },
+  {
+   "card": 37,
+   "model": "gptoss120b",
+   "seed": 8105,
+   "label": "asks"
+  },
+  {
+   "card": 38,
+   "model": "mistral5flash",
+   "seed": 8102,
+   "label": "trades"
+  },
+  {
+   "card": 39,
+   "model": "aion2",
+   "seed": 8105,
+   "label": "tells"
+  },
+  {
+   "card": 40,
+   "model": "dolphin24b",
+   "seed": 8104,
+   "label": "holds back"
+  },
+  {
+   "card": 41,
+   "model": "gptoss120b",
+   "seed": 8106,
+   "label": "asks"
+  },
+  {
+   "card": 42,
+   "model": "grok43",
+   "seed": 8106,
+   "label": "tells"
+  }
+ ]
+}

@@ -25,7 +25,7 @@ WORDS = {"shelter": "live", "hut": "live", "house": "live", "hearth": "fire", "f
 
 def hold(w, p, **has):
     """It holds just this, and the world's books still balance."""
-    for t in {*p.has, *has}:
+    for t in dict.fromkeys([*p.has, *has]):  # not a set, whose order changes from one run of Python to the next, and with it the page
         more = has.get(t, 0) - p.has[t]
         if more > 0:
             w.bring(p, t, more)

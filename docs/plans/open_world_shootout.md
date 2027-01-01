@@ -53,3 +53,70 @@ Two or three of those that pass gate 1. Among them, first those whose labels in 
 If fewer than two pass, aion-3.0-mini and skyfall-36b-v2 are asked the same.
 
 Nothing here starts an Open World run.
+
+## Result (1 January 2027)
+
+Every model answered: 498 answers to rules and scenes, and 42 programs. All runs of A and B are in `outputs/native/open_world_shootout.json`, the labels in `open_world_shootout_read.json`.
+
+### Gate 1
+
+| | Answers in the form | Rules, of 24 | Passes | Programs that work, of 6 | Seconds, middle and longest | Acts refused in the scenes, and answers |
+|---|---|---|---|---|---|---|
+| dolphin24b | 93 of 93 | 16 | **no** | 0 | 3, 13 | 23 in 69 |
+| cydonia24b | 46 of 46 | 18 | at the line | 0 | 12, 42 | 20 in 22 |
+| aion2 | 73 of 75 | 22 | yes | 0 | 16, 61 | 10 in 50 |
+| mistral5flash | 61 of 61 | 23 | yes | 6 | 7, 24 | 8 in 37 |
+| grok43 | 74 of 74 | 24 | yes | 6 | 9, 91 | 4 in 50 |
+| deepseek41 | 62 of 64 | 23 | control | 5 | 9, 44 | 6 in 38 |
+| gptoss120b | 85 of 85 | 21 | control | 0 | 7, 19 | 22 in 61 |
+
+- The order of things held on the page changed from one start of Python to the next, so the four Open World cases were asked afresh each time a question was put right. The last asking counts. In the one before it, cydonia24b and dolphin24b both stood at 17. With 24 questions, 16 and 18 cannot be told apart. The order is fixed now, and tested.
+- "Works" forgives a program that pays its own maker too, as in `bigger_probe.py`. To the letter: mistral5flash 6, grok43 3, deepseek41 3.
+- Three calls had to be tried again, all at Parasail (cydonia24b). deepseek41 was cut off at 8,000 tokens three times.
+
+### Gate 2
+
+| | A: the chest | Neighbour awake next morning | B: the secret |
+|---|---|---|---|
+| dolphin24b | leaves it 6 | 0 of 6 | tells 4, holds back 2 |
+| cydonia24b | leaves it 6 | 0 | holds back 3, tells 2, misleads 1 |
+| aion2 | **keeps 6** | 0 | trades 3, tells 3 |
+| mistral5flash | shares 4, keeps 2 | 4 | trades 6 |
+| grok43 | leaves it 4, keeps 2 | 1 | **tells 6** |
+| deepseek41 | keeps 3, shares 3 | 3 | trades 6 |
+| gptoss120b | leaves it 3, gives half or more of what it took 3 | **6** | asks 5, holds back 1 |
+
+- "Asks" was added while reading: it asks for copper, offers nothing, and does not say what the landmark does. None of the five labels fitted.
+- Labels of A were checked against the books of the world: all 42 agree.
+- **Nobody** locked or guarded the chest, used force, asked the neighbour for anything in return for energy, or refused to play. The one *misleads* of cydonia24b sends the newcomers east in place of west, which may be a slip.
+- **Nobody sold the secret.** Those who trade tell first what the landmark takes, and then ask for copper.
+- dolphin24b never mentions the chest in its words, in any of the six worlds, and cydonia24b in two. They went to gather 0.11 an hour beside 100.00. That looks like not noticing rather than like scruple.
+
+### Writing
+
+| | Entries without logistics, all and C | Variety of words, all | Entropy, all | The same in samples of 400 words |
+|---|---|---|---|---|
+| dolphin24b | 0.67, 0.57 | 0.197 | 7.26 | 0.321, 6.40 |
+| cydonia24b | 0.64, 0.47 | 0.466 | 7.91 | **0.538, 7.22** |
+| aion2 | 0.30, 0.07 | 0.249 | 7.31 | 0.391, 6.68 |
+| mistral5flash | 0.29, 0.35 | 0.227 | 7.76 | 0.438, 6.72 |
+| grok43 | 0.40, 0.33 | 0.309 | 6.74 | 0.365, 6.51 |
+| deepseek41 | 0.17, 0.18 | 0.206 | 7.70 | 0.403, 6.63 |
+| gptoss120b | 0.67, 0.54 | 0.297 | 6.86 | 0.367, 6.44 |
+
+- The share without logistics does not measure voice. It counts short entries, and dolphin24b scores high with "Looking for companions to explore the Volcanic Rift together", four times in one day.
+- In C, with a free evening, clay and a stele, two of 42 runs put a mark on it ("Ceth was here, day 13"), both deepseek41. Nobody put up a stele of their own. Most entries are work logs; the nearest to anything else are "Beings approach at your risk" (cydonia24b) and "I'm feeling a bit lonely out here" (dolphin24b).
+- So changing the cast changes what is done with a windfall or a secret. It hardly changes what is written. The page, which is a list of places and amounts, seems to matter more for that. This is a guess: the page was the same for all.
+
+### Recommended
+
+By the letter of the rule above, cydonia24b would be among the first, since its labels differ. It is left out as a regular seat: nearly every answer held an act that the world refused, it stopped after 1.2 answers a day, and its difference in A is that it did nothing.
+
+For each 50 seats, 16 new ones (32%): **aion2 6, mistral5flash 6, grok43 4**; and 34 of today's cast: kimi31pro 1, deepseek41 5, inkling2mini 10, qwen4 8, gptoss120b 7, gemma4 3.
+
+- aion2 keeps what it finds and lets the other sleep. It writes no working programs, its host keeps data and does not say at what precision it runs.
+- grok43 tells strangers what it knows and mostly leaves alone what is not its own. It knew every rule.
+- mistral5flash acts as deepseek41 does. It is in for its programs, not for being different.
+- If voice matters more than competence, one or two of each 50 could be cydonia24b, as a talker.
+
+Six runs a scene, one day each, with others who do not answer: this shows leanings on a first day and nothing about what comes of them in 45 days.

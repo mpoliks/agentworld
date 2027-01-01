@@ -263,7 +263,7 @@ def main():
             print("\n\n".join(c["text"] for c in cards(got, a.cards)))
         else:
             rows = table(got)
-            write_json(OUT, rows | {"rules": {m: g["rules"] for m, g in got.items()}, "code": {m: g["code"] for m, g in got.items()}, "scenes": {m: g["scenes"] for m, g in got.items()}})
+            write_json(OUT, rows | {"rules": {m: g["rules"] for m, g in got.items()}, "code": {m: g["code"] for m, g in got.items()}, "scenes": {m: [d | {"log": [{k: v for k, v in e.items() if k != "tokens"} for e in d["log"]]} for d in g["scenes"]] for m, g in got.items()}})
             print(json.dumps(rows, indent=1))
         return
     if not a.spend_approved:
