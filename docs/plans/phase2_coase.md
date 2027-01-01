@@ -24,11 +24,11 @@ Accordingly, Phase 2 estimates the **total effect of cheaper thinking** (`think_
 
 ---
 
-## 3. Pre-`1752` Engine Prerequisite (Owned by Claude Code)
+## 3. Pre-`1752` Engine Prerequisite (Completed on `main` at `04aa306`)
 
-Before launching `1752`:
-1. Add a purely factual idle-machine notice on the page (stating when a machine has stood still, since when, and that waiting machines do no work — zero advice; applies identically to both arms).
-2. Update `crews_check.py` with a realistic Map-1650-calibrated engineer and mistake-prone scripted owners to sanity-check the 50-day horizon at zero LLM cost.
+Completed before launching `1752` (see [relays.md](relays.md) and [relays-check.md](../findings/relays-check.md)):
+1. Built `scripts/swarm/native/relays.py` (`--relays` on top of `--crews`): `3%` nightly energy leak above `10.00E` (beings) / `5.00E` per `24.00` matter (machines) / `0.00E` (ground), `4` multi-region demand relays (`1 mix/day`, `10`-day rotation, `16 / 24 / 48E`, P3-Direct settlement), springs unchanged at depth `8`, plus the purely factual idle-machine notice (`after 8 hours`).
+2. Passed all six pre-registered zero-cost calibration rules on 16 unseen maps (`5301–5316`, 50 days) using the realistic Map-1650-calibrated `relays_check.py`.
 
 ---
 
@@ -42,21 +42,21 @@ Before launching `1752`:
   - **Arm B — Low Thinking Cost (`--think-scale 0.25`):** `0.05` energy per usual answer (`rules()` states `0.05` honestly).
   - Every other rule, prompt (`current` wording), model mix, and seed map stays identical within each pair.
 
-### Staged Launch Commands (Always Stage Day 3 Gate First!)
+### Staged Launch Commands (Always Stage Day 3 Gate First, Inside Docker!)
 
 ```bash
-# Step 1: Stage Days 1-3 for Arm A (Baseline) and Arm B (Low-think) on seed 1752
-python -m scripts.swarm.native.anything_run \
-  --ground shared --live --words free --hands bare --crews \
+# Step 1: Stage Days 1-3 for Arm A (Baseline) and Arm B (Low-think) on seed 1752 with --relays
+scripts/in_docker.sh python -m scripts.swarm.native.anything_run \
+  --ground shared --live --words free --hands bare --crews --relays \
   --seed 1752 --days 3 --think-scale 1.0 --cap <approved_cap> --spend-approved
 
-python -m scripts.swarm.native.anything_run \
-  --ground shared --live --words free --hands bare --crews \
+scripts/in_docker.sh python -m scripts.swarm.native.anything_run \
+  --ground shared --live --words free --hands bare --crews --relays \
   --seed 1752 --days 3 --think-scale 0.25 --cap <approved_cap> --spend-approved
 
 # Step 2: Run split Day-3 gate (exits non-zero if failed; do NOT resume on fail)
-python -m scripts.swarm.native.coase_compare --gate outputs/native/sandbox-crews-bare-free-live-shared-1752/game.json
-python -m scripts.swarm.native.coase_compare --gate outputs/native/sandbox-crews-bare-free-live-shared-1752-think25/game.json
+python -m scripts.swarm.native.coase_compare --gate outputs/native/sandbox-relays-crews-bare-free-live-shared-1752/game.json
+python -m scripts.swarm.native.coase_compare --gate outputs/native/sandbox-relays-crews-bare-free-live-shared-1752-think25/game.json
 
 # Step 3: Only if both pass, resume the exact saved morning 4 to --days 50 (no replay)
 ```

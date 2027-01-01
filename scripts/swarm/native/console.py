@@ -53,6 +53,7 @@ from scripts.swarm.native.crews_check import Player
 from scripts.swarm.native.free_words import FreeWords
 from scripts.swarm.native.industry import FROM
 from scripts.swarm.native.institutions_v2 import Followers
+from scripts.swarm.native.relays import Relays
 from scripts.swarm.native.sandbox import BODY, E, dist
 from scripts.swarm.native.shared import Shared
 
@@ -93,13 +94,16 @@ WORLD_CLASSES = {
     "free_words": FreeWords,
     "shared": Shared,
     "crews": Crews,
+    "relays": Relays,
 }
 CREWS = "Crews: machines walk and take orders"
+RELAYS = "Relays: crews by the hour, nightly energy leak, and four demand relays"
 WORLD_LABELS = {  # the same in words, for whoever starts a demo
     "bare_hands": "Bare hands: words reach everywhere, and hands get less energy out of the ground",
     "free_words": "Free words: words cost nothing and reach everywhere",
     "shared": "Shared stores: all places of a region draw on one store of energy",
     "crews": CREWS,
+    "relays": RELAYS,
 }
 
 FIRST_ABOUTS = {row[1] for row in FIRST}
@@ -1253,7 +1257,7 @@ def _stamp(path: Path) -> tuple[int, int]:
 _summaries: dict[str, tuple[tuple[int, int], dict]] = {}
 _listing = threading.Lock()
 
-NAMES = re.compile(r"(?P<kind>[a-z-]+?)-(?P<seed>\d+)(?P<again>[a-z]?)(-of-\d+)?(-(?P<way>as-it-was|new-minds|no-notes|both)-from-(?P<day>\d+))?")
+NAMES = re.compile(r"(?P<kind>[a-z-]+?)-(?P<seed>\d+)(?P<again>[a-z]?)(-think(?P<think>\d+))?(-of-\d+)?(-(?P<way>as-it-was|new-minds|no-notes|both)-from-(?P<day>\d+))?")
 KINDS = {  # the names that the runners give: anything_run.py, industry_run.py, handover.py
     "grown": "Beings place machines and write their programs. The first of the long worlds",
     "industry": "Ore and sand have to be smelted, and every kind of machine needs certain matter",
@@ -1267,6 +1271,7 @@ KINDS = {  # the names that the runners give: anything_run.py, industry_run.py, 
     "free-live-shared": "Words cost nothing and reach everywhere. Regions share stores of energy, and the day has hours",
     "bare-free-live-shared": "Words cost nothing and reach everywhere, and hands get less energy out of the ground",
     "crews-bare-free-live-shared": CREWS,
+    "relays-crews-bare-free-live-shared": RELAYS,
 }
 WAYS = {
     "as-it-was": "with nothing changed",
@@ -1284,7 +1289,8 @@ def _about(name: str) -> str | None:
     if m["way"]:
         return f"World {m['kind']}-{m['seed']} from day {m['day']} on, {WAYS[m['way']]}"
     again = f". Another start of world {m['seed']}" if m["again"] else ""
-    return KINDS[m["kind"]] + again
+    think = f". Thinking cost {int(m['think'])}%" if m["think"] else ""
+    return KINDS[m["kind"]] + again + think
 
 
 def _summary(path: Path) -> dict:

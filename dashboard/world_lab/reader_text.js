@@ -218,7 +218,9 @@ export function actWords(a) {
     case 'relay': {
       const rid = a.id === null || a.id === undefined ? '' : ` #${a.id}`;
       const pay = a.reward ? ` for ${num(a.reward, 1)} energy` : '';
-      return say(`completes relay${rid}${pay}${place(a.at)}`);
+      const team = a.brought && typeof a.brought === 'object' ? Object.keys(a.brought).map(partyName) : [];
+      const withWho = team.length >= 2 ? ` (brought by ${team.join(', ')})` : '';
+      return say(`completes relay${rid}${pay}${place(a.at)}${withWho}`);
     }
     default: {
       const bits = [String(a.kind ?? 'acts'), stuff, first ? `(${actTo(a)})` : '', a.number ? `(${mach})` : ''];

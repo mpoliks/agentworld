@@ -178,3 +178,50 @@ def test_static_export_preserves_v2_relays_and_passes_hygiene(tmp_path: Path):
     for f in (out / "data").rglob("*.json"):
         assert not re.search(r'"(cost|think|reasoning|cost_ledger|provider)":', f.read_text()), f.name
     assert not re.search(r"['\"`(]/world_lab/", (out / "index.html").read_text())
+
+
+def test_console_recognizes_relays_run_names_and_real_relays_engine(tmp_path: Path):
+    from scripts.swarm.native.relays import RelaysGround
+    from scripts.swarm.native.sandbox import E
+
+    assert "Relays:" in (console._about("relays-crews-bare-free-live-shared-1752") or "")
+    think25 = console._about("relays-crews-bare-free-live-shared-1752-think25") or ""
+    assert "Relays:" in think25 and "25%" in think25
+
+    w = RelaysGround(801, people=12)
+    r = w.relays[1]
+    need = dict(r.need)
+    names = list(w.people)[:2]
+    a, b = w.people[names[0]], w.people[names[1]]
+    a.at = b.at = r.at
+    items = list(need.items())
+    w.bring(a, items[0][0], items[0][1])
+    w.bring(b, items[1][0], items[1][1])
+    w.act(a.name, {"do": "give", "to": r.name, "what": items[0][0], "units": items[0][1] / 100, "text": ""})
+    w.act(b.name, {"do": "give", "to": r.name, "what": items[1][0], "units": items[1][1] / 100, "text": ""})
+    w.bring(a, E, 2000)
+    w.end_day()
+    w.end_day()
+
+    game = {
+        "name": "relays-crews-bare-free-live-shared-801-think25",
+        "seed": 801,
+        "size": w.size,
+        "think_scale": 0.25,
+        "minds": {p.name: "script" for p in w.people.values()},
+        "sites": {f"{at[0]},{at[1]}": {"what": s["what"], "rich": 1.0} for at, s in w.sites.items()},
+        "log": w.log,
+    }
+    path = tmp_path / "relays-crews-bare-free-live-shared-801-think25.json"
+    path.write_text(json.dumps(game))
+
+    payload = console.build_recorded_payload(path)
+    assert "Relays:" in (payload["about"] or "") and "25%" in (payload["about"] or "")
+    assert payload["think_scale"] == 0.25
+    assert payload["frames"][0]["relays"]
+    assert payload["frames"][0]["metrics"]["relays_completed"] == 1
+    assert payload["frames"][0]["metrics"]["energy_leaked"] > 0
+    relay_acts = [act for act in console_archive.Archive(game).day(1)["acts"] if act["kind"] == "relay"]
+    assert len(relay_acts) == 1
+    assert set(relay_acts[0]["brought"]) == {a.name, b.name}
+
