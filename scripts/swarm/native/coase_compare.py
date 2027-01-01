@@ -268,14 +268,17 @@ def summarize_run(game: dict) -> dict:
     guard_events = sum(e.get("kind") == "guard" for e in log)
     # Agentic Economy v2 metrics (gracefully 0 on v1 recordings without relays/leaks)
     relay_evs = [e for e in log if e.get("kind") == "relay"]
+    relay_dep_evs = [e for e in log if e.get("kind") == "relay_deposit"]
     relay_energy = round(sum(float(e.get("reward") or 0) for e in relay_evs) / 100, 2)
     relay_deliverers = len({e.get("by") for e in relay_evs if e.get("by")})
+    relay_depositors = len({e.get("by") for e in relay_dep_evs if e.get("by")})
     machine_freight = sum(
         1 for e in log if e.get("kind") == "give" and crews_counts.machine(e.get("by")) is not None and e.get("what") and e.get("what") != E
     )
     leak_evs = [e for e in log if e.get("kind") == "leak"]
     leaked_beings = round(sum(float(e.get("beings") or 0) for e in leak_evs) / 100, 2)
     leaked_machines = round(sum(float(e.get("machines") or 0) for e in leak_evs) / 100, 2)
+    leaked_ground = round(sum(float(e.get("ground") or 0) for e in leak_evs) / 100, 2)
     handover_labels = credit.get("handovers_by_what_the_giver_called_them") or {}
 
     return {
@@ -319,10 +322,12 @@ def summarize_run(game: dict) -> dict:
         "relay_completions": len(relay_evs),
         "relay_energy_paid": relay_energy,
         "relay_deliverers_distinct": relay_deliverers,
+        "relay_depositors_distinct": relay_depositors,
         "machine_freight_deliveries": machine_freight,
         "energy_leaked_beings": leaked_beings,
         "energy_leaked_machines": leaked_machines,
-        "energy_leaked_total": round(leaked_beings + leaked_machines, 2),
+        "energy_leaked_ground": leaked_ground,
+        "energy_leaked_total": round(leaked_beings + leaked_machines + leaked_ground, 2),
         "format_refusals": fmt_ref,
         "state_refusals": st_ref,
         "unclassified_refusals": uncl_ref,

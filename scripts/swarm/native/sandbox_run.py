@@ -199,7 +199,7 @@ def one_day(w, minds, pool, whole=False):
     w.end_day()
 
 
-def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=Sandbox, think_scale=1.0):
+def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=Sandbox, think_scale=1.0, world_kwargs=None):
     """world: which kind of world it is. deal: which model each seat thinks with, if not by the seed. whole: how often a day is begun again when an answer never came;
     nothing of such a day is kept, and what was answered is not asked twice. At 0 a lost answer is a being that does nothing."""
     folder = hr.OUT / f"sandbox-{name}"
@@ -214,7 +214,7 @@ def play(name, days, people, seed, panel, judge, cap, deal=None, whole=0, world=
 
         def morning():
             last = hr.last_morning(folder)
-            w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people)  # our own files only
+            w = pickle.loads((folder / "days" / f"{last}.pkl").read_bytes()) if last else world(seed, people=people, **(world_kwargs or {}))  # our own files only
             if hasattr(world, "take_over") and type(w) is not world:  # a world that began without what this kind has
                 w = world.take_over(w)
             if think_scale != 1.0 or hasattr(w, "think_scale"):

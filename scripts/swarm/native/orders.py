@@ -39,6 +39,12 @@ class Words:
             return low
         if low in ("me", "myself", "self"):
             return self.p.name
+        m = re.fullmatch(r"relay\s*#?\s*(\d+)", low)
+        if m:
+            r = getattr(self.w, "relays", {}).get(int(m[1]))
+            if not r:
+                raise No(f"there is no relay {m[1]}")
+            return r.name
         m = re.fullmatch(r"(?:program|machine|no\.?|#)\s*(\d+)", low)
         if m:
             z = self.w.programs.get(int(m[1]))

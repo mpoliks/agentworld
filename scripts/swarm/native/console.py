@@ -746,7 +746,7 @@ def build_recorded_payload(path: Path) -> dict:
             elif k == "wrote":
                 lines += 1
             elif k == "leak":
-                leaked += (float(e.get("beings", 0)) + float(e.get("machines", 0))) / 100.0
+                leaked += (float(e.get("beings", 0)) + float(e.get("machines", 0)) + float(e.get("ground", 0))) / 100.0
             elif k == "relay":
                 relays_done += 1
             elif k == "asleep":
