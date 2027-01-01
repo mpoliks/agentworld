@@ -1,10 +1,10 @@
 # World Lab  /  Agentworld
 
-**Last checked 1 January 2027 · 16:28 UTC**
+**Last checked 1 January 2027 · 17:29 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
-| [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/plans/crews_1751_review.md) | Day 15/30 complete. 45 of 49 living participants awake, 18 machines, 397 energy held by participants, 28 refused actions that day. The original gate failed. [Exploratory extension](https://github.com/mpoliks/agentworld/blob/a76f415/docs/plans/crews_1751_extension.md) live. Maps 1752–1754 held. |
+| [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/findings/crews-1751.md) | Day 30 complete. 34 of 47 survivors awake. 5,232 readable looks, 101 swaps, 20 recurring supplier pairs. Exploratory extension after the failed day-three gate. Maps 1752–1754 held. |
 | Six-model comprehension | 96/96 complete. Current wording vs legend yielded 45/48 readable each, 4 vs 3 format refusals and 16 vs 15 transfer passes out of 18. All six unreadable replies came from Gemma. No clear transfer improvement. [Scoring caveats](https://github.com/mpoliks/agentworld/blob/e32ef12/docs/plans/phase2_review_roberto.md). |
 | [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 completed 100 days. Zero wells met the continuity criterion. Maps 1601 and 1603 paused after days 85 and 92 and remain unscored. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
@@ -12,7 +12,13 @@
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
 
-## 1 January 2027 · Crews
+## 1 January 2027 · Crews at day 30
+
+Gross construction fell from 386.92 to 121.12 to 30.84 matter across ten-day windows. Machine 10 ended with 443.14 energy, more than the 335.27 held by all surviving participants. Three participants withdrew 43 energy from it in the final window. The stock was still in use.
+
+[Daily refusal counts and rates](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/findings/crews-1751-daily.json) show fewer format errors per look but more state constraints over the extension. The panel did not establish a transfer benefit from the new legend.
+
+## 1 January 2027 · Crews at day 3
 
 **Model decisions.** All 669 answers readable. Twelve swaps, one recurring supplier pair, one single-supplier production hub. Too early for a persistence claim. The daily refusal check failed. Preserve morning 4 and review [issue 53](https://github.com/mpoliks/agentworld/issues/53) before any further runs.
 
