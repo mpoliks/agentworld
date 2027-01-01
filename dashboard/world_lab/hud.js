@@ -642,55 +642,54 @@ export class WorldLabHUD {
     };
   }
 
+  // The map of the beings from edge to edge, with the same ground as the globe. Its full width is the width of the
+  // map; above and below it a little of the barren land is seen, as on the globe.
   renderMinimap(planet, snap, nowSec) {
     const ctx = this._minimapCtx;
     const canvas = this._minimapCanvas;
     if (!ctx || !canvas) return;
     const w = canvas.width;
     const h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    if (planet.minimapAlbedo && planet.minimapAlbedo.complete && planet.minimapAlbedo.naturalWidth > 0) {
-      ctx.drawImage(planet.minimapAlbedo, 0, 0, w, h);
+    const ground = planet.minimapAlbedo;
+    if (ground && ground.complete && ground.naturalWidth > 0) {
+      ctx.drawImage(ground, 0, 0, w, h);
+      ctx.fillStyle = 'rgba(4, 10, 16, 0.22)';
     } else {
-      ctx.fillStyle = '#06151c';
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#15120f';
     }
-
-    ctx.fillStyle = 'rgba(4, 24, 28, 0.36)';
     ctx.fillRect(0, 0, w, h);
 
-    const gSize = Math.max(1, planet.worldSize || 200);
+    // the map's own corners on the globe, so that both always agree
+    const size = Math.max(1, planet.worldSize || 200);
+    const a = planet.gridToUV(-0.5, -0.5);
+    const b = planet.gridToUV(size - 0.5, size - 0.5);
+    const px = (u) => ((u - a.u) / (b.u - a.u)) * w;
+    ctx.strokeStyle = 'rgba(150, 220, 235, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, a.v * h, w - 1, (b.v - a.v) * h);
+
     if (snap) {
-      ctx.fillStyle = '#7ff2ff';
-      for (const m of (snap.machines || [])) {
-        const mx = ((m.x + 0.5) / gSize) * w;
-        const my = (0.11 + ((m.y + 0.5) / gSize) * 0.78) * h;
-        ctx.fillRect(mx - 1.5, my - 1.5, 3, 3);
+      // where everybody is at this hour, as on the globe
+      const s = Math.max(1, w / 128);
+      for (const m of planet.figures || []) {
+        if (m.kind !== 'machine') continue;
+        ctx.fillStyle = '#05080c';
+        ctx.fillRect(px(m.u) - 2.3 * s, m.v * h - 2.3 * s, 4.6 * s, 4.6 * s);
+        ctx.fillStyle = m.work > 0.1 ? '#ffe9a0' : '#8fe6f5';
+        ctx.fillRect(px(m.u) - 1.5 * s, m.v * h - 1.5 * s, 3 * s, 3 * s);
       }
-      for (const p of (snap.people || [])) {
-        if (!p.alive) continue;
-        const mx = ((p.x + 0.5) / gSize) * w;
-        const my = (0.11 + ((p.y + 0.5) / gSize) * 0.78) * h;
-        ctx.fillStyle = p.possessed ? '#ffe066' : !p.awake ? '#ff9f43' : getFactionSkin(p.model).color;
-        ctx.fillRect(mx - 1, my - 1, 2.2, 2.2);
+      for (const p of planet.figures || []) {
+        if (p.kind !== 'agent') continue;
+        ctx.fillStyle = p.data.possessed ? '#ffe066' : p.sleep > 0.5 ? '#ff9f43' : getFactionSkin(p.data.model).color;
+        ctx.fillRect(px(p.u) - 1.1 * s, p.v * h - 1.1 * s, 2.2 * s, 2.2 * s);
       }
     }
 
-    const sweepX = ((nowSec * 0.25) % 1) * w;
-    const sg = ctx.createLinearGradient(sweepX - 18, 0, sweepX, 0);
-    sg.addColorStop(0, 'rgba(78, 245, 123, 0)');
-    sg.addColorStop(1, 'rgba(78, 245, 123, 0.36)');
-    ctx.fillStyle = sg;
-    ctx.fillRect(sweepX - 18, 0, 18, h);
-
-    // Unified camera reticle scaling smoothly with altitude!
-    const uCam = (((planet.camLon / (Math.PI * 2)) % 1) + 1) % 1;
-    const vCam = Math.max(0.06, Math.min(0.94, 0.5 - planet.camLat / Math.PI));
-    const cx = uCam * w;
-    const cy = vCam * h;
-    const boxW = Math.max(8, Math.min(44, (planet.camAlt / 140) * 38));
-    const boxH = boxW * 0.68;
+    // what the camera sees
+    const cx = px((((planet.camLon / (Math.PI * 2)) % 1) + 1) % 1);
+    const cy = (0.5 - planet.camLat / Math.PI) * h;
+    const boxH = Math.max(7, Math.min(0.62, planet.camAlt / 215) * h);
+    const boxW = boxH * 1.2;
     ctx.strokeStyle = '#6eff9a';
     ctx.lineWidth = 1.3;
     ctx.strokeRect(cx - boxW * 0.5, cy - boxH * 0.5, boxW, boxH);
