@@ -172,6 +172,18 @@ One map, with the orders fault in it until day 20. Counted from the log; the dea
 
 **Stopped by the machine on day 23.** The computer that runs this world started again. Day 23 is carried on from its morning with the answers already given. The mended orders count from day 21.
 
+## What day 30 shows
+
+Read against the five points of "On to day 30". The stories and the numbers are in `docs/findings/map-1650.md`.
+
+1. **Do machines pay before the reserves are gone? Just about, for those who are left.** Awake: 50 on day 3, 39 on day 20, 34 on day 30, with six dead. So 16 of 50 are not awake, a little under a third: the line drawn beforehand is not crossed, but it is close. Energy held: 1,009, 334 and 364. In the last ten days hands brought 47 a day and machines 20. The fall stopped because they think half as much as before.
+2. **Does it move more as it goes on? No.** Things done by hand fell from about 700 a day to about 300, by standing orders stayed at about 300, and by machines at about 260. Matter built: 377, 236 and 64 in the three stretches of ten days. 25 machines stand, and nine of them did something on day 30.
+3. **Did the four mended answers help? Little.** 31 refused acts a day on days 11 to 20 and 24 on days 21 to 30, against 27 before. The machine at 5,14 was finished by fifteen beings and then not used.
+4. **Trade: yes.** 65 pairs. Gord buys clay to sell it and is left sitting on it. Clay is still named at 1 to 1.5 energy, as in the first days.
+5. **Does anybody work for somebody else? Nearly.** Zane had two thirds of all energy received from Mirt, for coal. Nobody is paid for time. One company with shares failed on its books, one in halves works. The five largest owners have 53% of all matter in machines.
+
+It is one map, and the answers of the world changed after day 3 and day 20.
+
 ## Two faults mended, in worlds after 1650
 
 Marek asked for this on 1 January 2027. Map 1650 goes on to day 30 as it is, from its own copy of the code.
