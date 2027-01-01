@@ -8,12 +8,17 @@ const NIGHT = 24;
 
 export const FAMILIES = [['all', 'All'], ['words', 'Words'], ['gifts', 'Gifts'], ['books', 'Books'], ['news', 'News'], ['work', 'Work']];
 
-/** Gives every act the moment at which it is shown. The acts of the night follow one another. */
-export function timeActs(acts, nightSpan = 1.2) {
+/**
+ * Gives every act the moment at which it is shown. What the history puts at hour 24 is the night: it is
+ * shown one thing after another in the last stretch before midnight, in the same hours as on the globe.
+ */
+export function timeActs(acts) {
   const inTime = acts.map((a) => ({ ...a, hour: Number(a.hour ?? 0) })).sort((a, b) => a.hour - b.hour || a.i - b.i);
   const groups = groupActs(inTime).map((g, k) => ({ ...g, k, family: actFamily(g.kind) }));
   const night = groups.filter((g) => g.hour >= NIGHT);
-  night.forEach((g, j) => { g.t = NIGHT + ((j + 1) / night.length) * nightSpan; });
+  const latest = Math.max(0, ...groups.filter((g) => g.hour < NIGHT).map((g) => g.hour));
+  const dusk = Math.max(21.4, Math.min(23, latest + 0.4));
+  night.forEach((g, j) => { g.t = dusk + ((j + 1) / night.length) * (NIGHT - dusk); });
   let seen = 0;
   for (const g of groups) {
     g.t ??= g.hour;

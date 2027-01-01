@@ -14,7 +14,7 @@ import { sfx } from './sfx.js';
 const FIRST_CHOICE = 'free-live-shared-1600'; // when the server names no default
 const SECONDS_A_DAY = 24; // at 1x: one hour a second
 const SECONDS_A_DAY_WHOLE = 5; // at 1x, for a day that comes without hours
-const NIGHT_END = 25.5; // the night (hour 24) is held this much longer, so that its acts can be seen
+const DAY_END = 24.6; // the evening is held for a moment before the next day begins
 const SHOT = 4.2; // seconds the camera stays with one act
 
 async function apiJson(url, opts = {}) {
@@ -123,9 +123,24 @@ class WorldLabApp {
       this._frameOf = f;
       this._frameMorning = morning;
       this._frame = { ...f, ...(morning ? this._asInTheMorning(f, s.frames[s.replayIdx - 1]) : {}), mode: s.mode, seed: s.recording?.seed, terrain: s.recording?.terrain };
-      this.planet._syncKey = ''; // figures that fall asleep or die in the night have to be drawn anew
     }
     return this._frame;
+  }
+
+  /**
+   * The frame for the globe, which works out the hours of a day by itself from its evening and its acts.
+   * As long as the acts are not here it shows the evening before, which is how the day begins.
+   */
+  get _globeFrame() {
+    const s = this.state;
+    if (s.mode === 'live') return s.liveSnap;
+    const f = s.frames[this._loading && !this.words.noActs ? Math.max(0, s.replayIdx - 1) : s.replayIdx];
+    if (!f) return null;
+    if (this._globeOf !== f) {
+      this._globeOf = f;
+      this._globe = { ...f, mode: s.mode, seed: s.recording?.seed, terrain: s.recording?.terrain };
+    }
+    return this._globe;
   }
 
   /** A frame tells how things stood when its day was over. Until the night, the evening before still holds. */
@@ -268,7 +283,7 @@ class WorldLabApp {
     this._materials = undefined;
     this._seen.clear();
     this._frameOf = null;
-    this.planet._syncKey = ''; // the globe compares days and counts only, and two worlds can agree in these
+    this._globeOf = null;
     this.planet.setDayActs?.(null);
     this.feed.setDay([], false);
     this._hideCaption();
@@ -481,9 +496,9 @@ class WorldLabApp {
     s.acts = timeActs(got ? got.acts : this._actsOfFrame(this.currentFrame));
     this.feed.setDay(s.acts, s.timed);
     this.feed.show(s.hour);
-    this.planet.setDayActs?.(got?.start ? got : null);
+    this.planet.setDayActs?.(got?.start ? got : null, s.frames[s.replayIdx - 1] || null);
     this._dayLast = s.acts.length ? s.acts[s.acts.length - 1].t : 0;
-    this._dayEnd = NIGHT_END;
+    this._dayEnd = DAY_END;
     s.hour = Math.min(s.hour, this._dayEnd);
     this.refresh();
   }
@@ -642,7 +657,7 @@ class WorldLabApp {
     if (!best) return;
     this._nextShot = nowSec + SHOT;
     this._recentShots = [best, ...this._recentShots].slice(0, 4);
-    this.planet.slewTo(best.at[0], best.at[1]);
+    if (!this.planet.follow?.(best.by)) this.planet.slewTo(best.at[0], best.at[1]);
     const m = machineNumber(best.by);
     s.shown = m === null ? { type: 'agent', id: best.by } : { type: 'machine', id: m };
     this._coming = best;
@@ -755,9 +770,11 @@ class WorldLabApp {
     return { x: here[0], y: here[1] };
   }
 
-  _lookAt(sel) {
+  _lookAt(sel, alt = null) {
+    if (sel && sel.type !== 'site' && this.planet.focusOn?.(sel.type === 'machine' ? `program ${sel.id}` : sel.id, alt)) return;
     const at = this._where(sel);
-    if (at) this.planet.slewTo(at.x, at.y);
+    if (at && alt !== null) this.planet.diveTo(at.x, at.y, alt);
+    else if (at) this.planet.slewTo(at.x, at.y);
     else if (sel?.type === 'agent') this.toast(`${sel.id} is dead on this day.`, 'warn');
   }
 
@@ -976,8 +993,10 @@ class WorldLabApp {
       return;
     }
     const f = this.currentFrame;
-    const at = this._where(this.state.selection || this.state.shown) || f?.machines?.[0] || f?.people?.find((p) => p.alive);
-    if (at) this.planet.diveTo(at.x, at.y, 20);
+    const sel = this.state.selection || this.state.shown;
+    const at = f?.machines?.[0] || f?.people?.find((p) => p.alive);
+    if (this._where(sel)) this._lookAt(sel, 20);
+    else if (at) this.planet.diveTo(at.x, at.y, 20);
   }
 
   _help(show = document.getElementById('wl-help').hidden) {
@@ -1032,12 +1051,11 @@ class WorldLabApp {
     c.addEventListener('pointercancel', () => { drag = null; });
     c.addEventListener('dblclick', (e) => {
       const hit = this.planet.raycastScreen(e.clientX, e.clientY);
-      const at = this._where(hit);
-      if (!at) return;
+      if (!this._where(hit)) return;
       this._closeChooser();
       sfx.order();
       this._userMovedCamera();
-      this.planet.diveTo(at.x, at.y, this.planet.camAlt > 45 ? 20 : Math.max(11, this.planet.camAlt * 0.65));
+      this._lookAt(hit, this.planet.camAlt > 45 ? 20 : Math.max(11, this.planet.camAlt * 0.65));
     });
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
@@ -1045,31 +1063,27 @@ class WorldLabApp {
     }, { passive: false });
   }
 
-  /**
-   * Beings drawn within r pixels of a point, the nearest first: [{ id, d }].
-   * Uses planet.beingsNear(x, y, r) when the globe has it; else reads its figures.
-   */
+  /** Beings whose figures stand within r pixels of a point, the nearest first: [{ id, d }]. */
   _beingsNear(x, y, r) {
-    if (this.planet.beingsNear) return this.planet.beingsNear(x, y, r);
-    const { camera, unitMeshes, canvas } = this.planet;
-    if (!camera || !unitMeshes) return [];
+    const { camera, figures, canvas } = this.planet;
+    if (!camera || !figures) return [];
     const rect = canvas.getBoundingClientRect();
-    const eye = camera.position.clone().normalize();
-    const onScreen = (entry, height) => {
-      const v = entry.mesh.position.clone().addScaledVector(entry.normal, height).project(camera);
-      return v.z > 1 ? null : { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
+    const far = camera.position.length();
+    const eye = camera.position.clone().divideScalar(far);
+    const onScreen = (m, height) => {
+      const v = m.pos.clone().addScaledVector(m.nrm, height).project(camera);
+      return { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
     };
     const found = [];
-    for (const [id, entry] of unitMeshes) {
-      if (!entry.mesh?.visible || !entry.normal || entry.normal.dot(eye) < 0.08) continue;
-      const foot = onScreen(entry, 0.1);
-      const head = onScreen(entry, 1.7);
-      if (!foot || !head) continue;
+    for (const m of figures) {
+      if (m.kind !== 'agent' || m.nrm.dot(eye) < m.pos.length() / far) continue; // beyond the edge of the globe
+      const foot = onScreen(m, 0);
+      const head = onScreen(m, m.size);
       // How far the point is from the line between foot and head.
       const long = (head.x - foot.x) ** 2 + (head.y - foot.y) ** 2;
       const f = long ? Math.max(0, Math.min(1, ((x - foot.x) * (head.x - foot.x) + (y - foot.y) * (head.y - foot.y)) / long)) : 0;
       const d = Math.hypot(foot.x + f * (head.x - foot.x) - x, foot.y + f * (head.y - foot.y) - y);
-      if (d <= Math.max(r, Math.sqrt(long) * 0.3)) found.push({ id, d });
+      if (d <= r) found.push({ id: m.name, d });
     }
     return found.sort((a, b) => a.d - b.d);
   }
@@ -1077,13 +1091,12 @@ class WorldLabApp {
   _clickGlobe(e) {
     const ground = this.planet.isGroundMode();
     const hit = this.planet.raycastScreen(e.clientX, e.clientY);
-    const all = this._beingsNear(e.clientX, e.clientY, ground ? 10 : 14);
-    const near = all.filter((n) => n.d <= Math.max(ground ? 2 : 8, all[0].d + (ground ? 2 : 7)));
-    const machine = hit?.type === 'machine';
-    if (near.length + (machine && !(ground && near.length) ? 1 : 0) > 1) this._choose(e, near, hit);
-    else if (near.length) this.showBeing(near[0].id, false);
-    else if (machine) this.showMachine(hit.id, false);
+    const near = ground ? [] : this._beingsNear(e.clientX, e.clientY, 9);
+    if (hit?.type === 'agent' && near.length && !near.some((n) => n.id === hit.id)) near.unshift({ id: hit.id, d: 0 });
+    if (near.length + (hit?.type === 'machine' ? 1 : 0) > 1) this._choose(e, near, hit);
     else if (hit?.type === 'agent') this.showBeing(hit.id, false);
+    else if (hit?.type === 'machine') this.showMachine(hit.id, false);
+    else if (near.length) this.showBeing(near[0].id, false);
     else if (hit) this.select(hit);
   }
 
@@ -1112,8 +1125,12 @@ class WorldLabApp {
       const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const v = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       const size = this.planet.worldSize || 200;
+      // The map lies between these two heights of the picture, above and below is land nobody lives on.
+      const top = this.planet.gridToUV?.(-0.5, -0.5).v ?? 0.11;
+      const low = this.planet.gridToUV?.(size - 0.5, size - 0.5).v ?? 0.89;
+      const square = (f) => Math.max(0, Math.min(size - 1, Math.floor(f * size)));
       this._userMovedCamera();
-      this.planet.slewTo(Math.floor(u * (size - 1)), Math.floor(Math.max(0, Math.min(1, (v - 0.11) / 0.78)) * (size - 1)));
+      this.planet.slewTo(square(u), square((v - top) / (low - top)));
     };
     mm.addEventListener('pointerdown', (e) => { down = true; go(e); });
     mm.addEventListener('pointermove', (e) => { if (down) go(e); });
@@ -1341,7 +1358,7 @@ class WorldLabApp {
       this._tickClock(Math.min(1, dt));
       this._direct(now / 1000);
 
-      const frame = this.currentFrame;
+      const frame = this._globeFrame;
       // Under the reader the globe is hardly seen: it is drawn seldom, and the page stays quick.
       if (frame && (!this.reader.isOpen || now - drawn > 2500)) {
         const step = Math.min(0.08, (now - drawn) / 1000);
