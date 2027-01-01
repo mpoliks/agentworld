@@ -4,11 +4,19 @@ import json
 import pickle
 import re
 from collections import Counter
+from typing import ClassVar
 
 import pytest
 
 from engine.tests.test_native_crews import act, hours, machine, place, world
-from scripts.swarm.native import coase_compare, sandbox_run
+from scripts.swarm.native import (
+    anything_run,
+    coase_compare,
+    console,
+    hive_run,
+    problems,
+    sandbox_run,
+)
 from scripts.swarm.native.crews import Crews, CrewsGround
 from scripts.swarm.native.orders import read, told
 from scripts.swarm.native.relays import FAR, KEPT, Relays, RelaysGround
@@ -238,3 +246,52 @@ def test_days_go_by_and_the_history_has_what_the_others_read():
     assert len(events(w, "leak")) == 13 and {"beings", "machines"} < set(events(w, "leak")[0])
     json.dumps(w.log)
     assert coase_compare.summarize_run({"name": "x", "seed": 5, "days": 13, "minds": {n: "m" for n in w.people}, "designs": {}, "log": w.log})["energy_leaked_total"] >= 0
+
+
+# ---------------------------------------------------------------- the run with models, rehearsed without any
+class Scripted:
+    """Everybody works for ten hours a day. What is told to them is kept."""
+
+    rules: ClassVar[set] = set()
+
+    def __init__(self, *a, **k):
+        pass
+
+    def __call__(self, payload):
+        if len(payload["messages"]) == 2 and "RELAYS" in payload["messages"][0]["content"]:
+            self.rules.add(payload["messages"][0]["content"])
+        do = [act("orders", "self", text="work 10 hours; stop")]
+        return {"content": json.dumps({"think": "", "acts": do, "then": "done"}), "tokens": 200, "cost": 0}
+
+
+@pytest.mark.parametrize("scale", ["1.0", "0.25"])
+def test_the_smoke_test_runs_and_its_gate_reads_it(tmp_path, monkeypatch, scale):
+    monkeypatch.setattr(hive_run, "OUT", tmp_path)
+    for name in ("Room", "Brief"):
+        monkeypatch.setattr(sandbox_run, name, Scripted)
+    monkeypatch.setattr(sandbox_run, "host", lambda m: None)
+    monkeypatch.setattr(problems, "run", lambda code: ("2\n", ""))
+    monkeypatch.setattr(anything_run.subprocess, "check_output", lambda *a, **k: "")
+    monkeypatch.setattr(Scripted, "rules", set())
+    monkeypatch.setattr("sys.argv", ["x", *["--ground", "shared", "--live", "--words", "free", "--hands", "bare", "--crews", "--relays", "--seed", "801", "--days", "3", "--cap", "1", "--spend-approved", "--think-scale"], scale])
+    anything_run.main()
+    folder = tmp_path / ("sandbox-relays-crews-bare-free-live-shared-801" + ("" if scale == "1.0" else "-think25"))
+    game = json.loads((folder / "game.json").read_text())
+    gate = coase_compare.check_split_gate(game)
+    assert gate["passed"], gate["checks"]
+    assert gate["think_scale"] == float(scale)
+    assert len(Scripted.rules) == 1 and "At four places on the map stand old relays" in next(iter(Scripted.rules))
+    assert all(len(e["relays"]) == 4 for e in game["log"] if e["kind"] == "day") and sum(e["kind"] == "leak" for e in game["log"]) == 3
+    w = pickle.loads((folder / "days" / "4.pkl").read_bytes())
+    assert type(w) is Relays and getattr(w, "think_scale", 1.0) == float(scale)
+    w.audit()
+    console.build_recorded_payload(folder / "game.json")
+
+
+def test_relays_go_with_crews_and_not_with_the_legend(monkeypatch):
+    monkeypatch.setattr(problems, "run", lambda code: ("2\n", ""))
+    monkeypatch.setattr(anything_run.subprocess, "check_output", lambda *a, **k: "")
+    for more in ([], ["--crews", "--legend"]):
+        monkeypatch.setattr("sys.argv", ["x", *["--ground", "shared", "--live", "--words", "free", "--hands", "bare", "--relays", "--seed", "801", "--days", "3", "--cap", "1", "--spend-approved"], *more])
+        with pytest.raises(SystemExit, match="--relays goes with --crews"):
+            anything_run.main()

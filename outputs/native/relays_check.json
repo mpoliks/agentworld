@@ -1,0 +1,682 @@
+{
+ "maps": [
+  5301,
+  5316
+ ],
+ "the plan": "0fff0d2534aef27ff20a5724a790d1c82272f8098c1c0bf22f6740bb65fa25b4",
+ "passed": true,
+ "holds": {
+  "1 nobody is lost early": true,
+  "2 then it presses": true,
+  "3 it does not collapse": true,
+  "4 machines and relays carry further": true,
+  "5 not at the cost of the others": true,
+  "6 nothing comes from nothing": true
+ },
+ "measured": {
+  "1 awake by hand on day 15": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "1 points lost on days 1-15 against the old rules": {
+   "hand": 0,
+   "owner": 0.003,
+   "far": 0.011,
+   "everybody": 0.005
+  },
+  "2 maps on which it presses": 16,
+  "3 awake by hand on day 50": [
+   0.66,
+   0.7,
+   0.66,
+   0.76,
+   0.78,
+   0.64,
+   0.7,
+   0.64,
+   0.66,
+   0.66,
+   0.62,
+   0.72,
+   0.66,
+   0.66,
+   0.62,
+   0.56
+  ],
+  "4 times what the same have by hand": {
+   "owner": {
+    "30": {
+     "median": 1.45,
+     "maps ahead": 12,
+     "each": [
+      1.33,
+      1.16,
+      2.46,
+      0.71,
+      0.85,
+      1.43,
+      1.66,
+      5.62,
+      1.19,
+      0.88,
+      2.77,
+      0.67,
+      1.49,
+      1.47,
+      6.05,
+      164.5
+     ]
+    },
+    "50": {
+     "median": 2.87,
+     "maps ahead": 15,
+     "each": [
+      2.75,
+      2.21,
+      7.23,
+      1.33,
+      2.56,
+      4.45,
+      2.98,
+      7.35,
+      3.82,
+      2.53,
+      8.24,
+      0.94,
+      2.21,
+      2.39,
+      7.55,
+      109.5
+     ]
+    }
+   },
+   "far": {
+    "30": {
+     "median": 3.48,
+     "maps ahead": 13,
+     "each": [
+      3.11,
+      1.3,
+      15.03,
+      0.73,
+      3.86,
+      5.96,
+      5.77,
+      19.13,
+      1.19,
+      0.95,
+      2.18,
+      0.94,
+      1.58,
+      8.82,
+      20.09,
+      585.0
+     ]
+    },
+    "50": {
+     "median": 8.63,
+     "maps ahead": 16,
+     "each": [
+      11.1,
+      2.51,
+      18.51,
+      1.41,
+      5.78,
+      22.16,
+      17.15,
+      14.69,
+      3.82,
+      2.32,
+      6.17,
+      2.53,
+      4.33,
+      20.61,
+      16.27,
+      604.5
+     ]
+    }
+   }
+  },
+  "5 share awake on day 50, far less hand": 0.02
+ },
+ "ways": {
+  "hand": {
+   "awake on day 15, 30, 40, 50": [
+    1,
+    0.691,
+    0.68,
+    0.669
+   ],
+   "the worst map": [
+    1,
+    0.58,
+    0.56,
+    0.56
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    10.3,
+    2.4,
+    1.1,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    10.9,
+    3.3,
+    2.2,
+    1.8
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.7,
+    0.6,
+    0.6
+   ],
+   "income a day": {
+    "hands": 53.1,
+    "machines": 10.2,
+    "relays": 0.0
+   },
+   "leaked a day": 9.3,
+   "used a day": 71.5,
+   "machines": 6,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.03
+  },
+  "owner": {
+   "awake on day 15, 30, 40, 50": [
+    0.984,
+    0.675,
+    0.671,
+    0.656
+   ],
+   "the worst map": [
+    0.96,
+    0.62,
+    0.58,
+    0.58
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    10.3,
+    2.3,
+    1.1,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    5.2,
+    4.3,
+    4.4,
+    4.4
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.7,
+    0.6,
+    0.6
+   ],
+   "income a day": {
+    "hands": 50.9,
+    "machines": 11.8,
+    "relays": 0.0
+   },
+   "leaked a day": 8.9,
+   "used a day": 70.6,
+   "machines": 36.3,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.04
+  },
+  "far": {
+   "awake on day 15, 30, 40, 50": [
+    0.984,
+    0.714,
+    0.705,
+    0.689
+   ],
+   "the worst map": [
+    0.96,
+    0.64,
+    0.62,
+    0.62
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    10.3,
+    2.4,
+    1.1,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    10.7,
+    9.7,
+    9.1,
+    11.5
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "income a day": {
+    "hands": 46.1,
+    "machines": 11.0,
+    "relays": 18.6
+   },
+   "leaked a day": 11.9,
+   "used a day": 77.4,
+   "machines": 37.3,
+   "got nothing": 0.9,
+   "mixes used up in 50 days": {
+    "raw": 57.6,
+    "one fired": 0.2,
+    "two fired": 0.1
+   },
+   "first on day": [
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "the slowest day": 0.08
+  },
+  "everybody": {
+   "awake on day 15, 30, 40, 50": [
+    0.978,
+    0.724,
+    0.7,
+    0.68
+   ],
+   "the worst map": [
+    0.94,
+    0.62,
+    0.6,
+    0.56
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    11.5,
+    3.6,
+    1.9,
+    1.6
+   ],
+   "energy of the one in the middle of the owners": [
+    6.0,
+    4.6,
+    4.5,
+    4.3
+   ],
+   "how deep the stores lie": [
+    0.7,
+    0.6,
+    0.6,
+    0.5
+   ],
+   "income a day": {
+    "hands": 44.1,
+    "machines": 11.3,
+    "relays": 23.3
+   },
+   "leaked a day": 13.0,
+   "used a day": 78.7,
+   "machines": 37.1,
+   "got nothing": 2.2,
+   "mixes used up in 50 days": {
+    "raw": 69.3,
+    "one fired": 0.9,
+    "two fired": 0.8
+   },
+   "first on day": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "the slowest day": 0.04
+  }
+ },
+ "under the old rules": {
+  "hand": {
+   "awake on day 15, 30, 40, 50": [
+    1,
+    0.708,
+    0.676,
+    0.669
+   ],
+   "the worst map": [
+    1,
+    0.6,
+    0.54,
+    0.54
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    13.4,
+    3.6,
+    1.6,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    14.2,
+    4.9,
+    2.9,
+    2.1
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.7,
+    0.6,
+    0.6
+   ],
+   "income a day": {
+    "hands": 53.3,
+    "machines": 10.2,
+    "relays": 0.0
+   },
+   "leaked a day": 0.0,
+   "used a day": 74.3,
+   "machines": 6,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.03
+  },
+  "owner": {
+   "awake on day 15, 30, 40, 50": [
+    0.99,
+    0.696,
+    0.676,
+    0.662
+   ],
+   "the worst map": [
+    0.96,
+    0.58,
+    0.54,
+    0.52
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    13.5,
+    3.4,
+    1.5,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    5.8,
+    4.7,
+    5.0,
+    5.0
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "income a day": {
+    "hands": 51.1,
+    "machines": 12.2,
+    "relays": 0.0
+   },
+   "leaked a day": 0.0,
+   "used a day": 73.2,
+   "machines": 37.6,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.05
+  }
+ },
+ "by hand, with machines of nobody from day 10": {
+  "ten pumps": {
+   "awake on day 15, 30, 40, 50": [
+    1,
+    0.688,
+    0.676,
+    0.664
+   ],
+   "the worst map": [
+    1,
+    0.58,
+    0.56,
+    0.56
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    10.3,
+    2.4,
+    1.1,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    10.9,
+    3.2,
+    2.2,
+    1.7
+   ],
+   "how deep the stores lie": [
+    1.4,
+    1.2,
+    1.1,
+    1.0
+   ],
+   "income a day": {
+    "hands": 52.9,
+    "machines": 39.4,
+    "relays": 0.0
+   },
+   "leaked a day": 21.7,
+   "used a day": 73.0,
+   "machines": 16,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.03
+  },
+  "ten windmills": {
+   "awake on day 15, 30, 40, 50": [
+    1,
+    0.691,
+    0.68,
+    0.669
+   ],
+   "the worst map": [
+    1,
+    0.58,
+    0.56,
+    0.56
+   ],
+   "energy of the one in the middle of those who live by hand": [
+    10.3,
+    2.4,
+    1.1,
+    1.1
+   ],
+   "energy of the one in the middle of the owners": [
+    10.9,
+    3.3,
+    2.2,
+    1.8
+   ],
+   "how deep the stores lie": [
+    0.8,
+    0.7,
+    0.6,
+    0.6
+   ],
+   "income a day": {
+    "hands": 53.1,
+    "machines": 18.1,
+    "relays": 0.0
+   },
+   "leaked a day": 11.4,
+   "used a day": 73.9,
+   "machines": 16,
+   "got nothing": 0.0,
+   "mixes used up in 50 days": {
+    "raw": 0,
+    "one fired": 0,
+    "two fired": 0
+   },
+   "first on day": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "the slowest day": 0.04
+  }
+ }
+}
