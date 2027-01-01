@@ -34,6 +34,7 @@ class Timely:
     """What a world needs besides to be lived in hour by hour."""
 
     head, most_looks, hour = 6, 10, 0.0
+    ahead = AHEAD  # by how many hours one may be ahead of anybody else
     tells_thought = False  # is each being told what thinking its answer over took
     plain_again = False  # is an answer that was cut off asked for again without thinking, where the model allows it
 
@@ -41,6 +42,16 @@ class Timely:
         text, day = super().view(name), f"DAY {self.day}."
         assert text.startswith(day)
         return f"DAY {self.day}, hour {self.hour:.0f} of {DAY}." + text[len(day) :]
+
+    def pass_time(self, hour):
+        """Everybody has come as far as this hour. In worlds where machines act by the hour, they do so here."""
+
+    def free_at(self, p, works):
+        """The hour at which the acts of an answer are done; works: what it had left before them."""
+        return self.hour + MOMENT + WORK * max(0, works - p.works)
+
+    def left(self, p):
+        return f"{p.works} pieces of work"
 
     def glance(self, name):
         """The places and beings in sight, as they are now."""
@@ -103,7 +114,7 @@ def ripe(w, n, due, busy, pairs):
     for m, k in [*due.items(), *busy.items()]:
         if m == n:
             continue
-        if h > k + AHEAD:
+        if h > k + w.ahead:
             return False
         if dist(at, w.people[m].at) <= NEAR and (m in busy or (k, m) < (h, n) if frozenset((n, m)) in pairs else k < h - WINDOW):
             return False
@@ -119,7 +130,7 @@ def one_day(w, minds, pool, whole=False):
     from scripts.swarm.native import sandbox_run as run  # it knows this module's worlds
 
     rules, form = w.rules() + w.how(run.HOW), run.say(w)
-    minds.matter = w.matter
+    minds.matter, minds.jobs = w.matter, w.jobs
     due = {p.name: w.rng.uniform(0, MORNING) for p in w.awake()}
     turn, talk, came_of, waits, told, busy, flying, reached = Counter(), {}, {}, {}, {}, {}, {}, Counter()
     pairs, read = contacts(w, [e for e in w.log if e.get("day", 0) >= w.day - 1]), len(w.log)
@@ -132,7 +143,7 @@ def one_day(w, minds, pool, whole=False):
             return
         news, mail, p.news, p.mail = p.news[-w.hears[0] :], p.mail[-w.hears[1] :], [], []
         talk[n].append({"role": "user", "content": f"DAY {w.day}, hour {w.hour:.0f} of {DAY}. WHAT CAME OF IT\n" + ("\n".join(came_of[n]) or "You did nothing.") + ("\n\nSINCE THEN\n" + "\n".join(f"- {t}" for t in news + mail) if news + mail else "")
-                        + f"\n\n{w.glance(n)}\nYou are at {p.at[0]},{p.at[1]}, hold {coin(p.has[E])} energy" + "".join(f", {coin(k)} {t}" for t, k in p.has.items() if k and t != E) + f", and have {p.works} pieces of work left. This is answer {turn[n] + 1} of at most {w.looks(p)} today."})  # fmt: skip
+                        + f"\n\n{w.glance(n)}\nYou are at {p.at[0]},{p.at[1]}, hold {coin(p.has[E])} energy" + "".join(f", {coin(k)} {t}" for t, k in p.has.items() if k and t != E) + f", and have {w.left(p)} left. This is answer {turn[n] + 1} of at most {w.looks(p)} today."})  # fmt: skip
 
     def ask(n):
         """In a thread of its own; it reads nothing of the world but what was put into talk."""
@@ -184,7 +195,7 @@ def one_day(w, minds, pool, whole=False):
                 if q in due:
                     due[q] = max(due[q], w.hour)
         talk[n].append({"role": "assistant", "content": reply["content"]})
-        free = max(w.hour + MOMENT + WORK * max(0, works - p.works), reached[n])
+        free = max(w.free_at(p, works), reached[n])
         if not x:  # it never took in what it was told
             p.news[:0], p.mail[:0] = [*told[n][0], f"You were lost in thought on day {w.day} and did nothing{' more' if turn[n] > 1 else ''}."], told[n][1]
         elif p.gone or turn[n] >= w.looks(p) or free >= DAY:
@@ -206,6 +217,7 @@ def one_day(w, minds, pool, whole=False):
             close(n)
 
     while due or flying:
+        w.pass_time(min([*due.values(), *busy.values()]))
         for n in sorted(due, key=lambda n: (due[n], n)):
             if w.people[n].gone:
                 due.pop(n)

@@ -1,0 +1,104 @@
+# A world that moves: machines that walk and work by the hour
+
+Status: the plan was written on 1 January 2027, before any code. The numbers and the rules below were fixed on practice maps, before the sixteen maps of the check were played. No model plays it before the
+free check has passed.
+
+## Why
+
+Map 1600 was still. Fifty agents, 30 days, counted from the history:
+
+| | |
+|---|---|
+| acts by one agent in a day | 5.7, of which 1.9 are talk |
+| days on which all three pieces of work were used | 73% |
+| mornings on which an agent stood where it had stood the morning before | 67% |
+| way in a day | 1.2 tiles |
+| all acts in the whole world in a day | about 267 |
+| machines that ever walked | 0 |
+
+The cause is in the rules and not in the agents. A day holds three pieces of work, digging uses them up, and a machine does one thing a night where it stands. A machine could walk only
+with a program in Python, once a night. Nobody did that. So one mind moved one pair of hands, three times a day.
+
+What we want to study needs more than that. Whether firms, prices or credit come about, and whether agents dissolve them again, cannot show where nobody has anything to organise. One
+mind has to be able to direct much more work than its own hands do, and somebody has to get things from where they are to where they are needed.
+
+## What changes
+
+1. **The hour is the unit, for everybody.** A body does one thing an hour: a being's own body and every machine's. There are 24 in a day. What hands and machines bring in a day stays
+   about what it was; it comes in 24 small parts instead of one or three.
+2. **Machines can walk.** "Go" is one more thing that a machine can be good at. As with everything else, the engineer judges from what it is and what it is made of. What weighs more
+   goes slower and takes more energy for a tile.
+3. **Orders.** A being can give a machine, or several at once, a short list of steps in plain words: go to a place or to somebody, work, take, give, build, wait until something is there.
+   The machine goes through the list again and again, hour by hour, until it is told otherwise. A being's own body can have orders too, and goes on with them while its mind rests.
+4. **Machines hear from afar** whoever built them or last set their word. So nobody has to walk from one to the next each day.
+5. **Machines can build machines,** if they are made for it and hold the matter.
+6. **Any size works.** What a machine gets done is in proportion to its matter. Ten small ones do as much as one that is ten times as big, in ten places.
+
+## What stays
+
+The ground, the stores that all share, the wells, rust, the locks, force, the books, the writings, free words, the clock by which beings answer one another, and that hands get little
+energy out of the ground. All older worlds stay as they are and replay as before.
+
+## What we do not say, and do not count
+
+- The rules say what bodies and machines can do. They do not say what a fleet is good for, and name no job, wage, price, firm, debt or deal.
+- No amount anywhere depends on how many beings take part. One being with ten machines gets what ten beings with one machine each get.
+- "giver" in the orders is whoever last put something into a machine. That makes a machine possible that hands something out for something else. The rules do not mention such a use.
+
+## The numbers, as found on the practice maps
+
+| | |
+|---|---|
+| hands | 0.37 matter in an hour at a full place, if practised; 0.11 energy |
+| a machine | in proportion to its matter: for each 24.00 of it, 9.00 of matter a day at a full place if it could not be better; the engineer usually says 0.5 to 0.7 of that |
+| way | a being goes 1 tile an hour, a machine up to 3; the heavier the load, the slower |
+| springs | dry when the store lies 8 deep (it was 4) |
+| inflow into the stores | 90,000 hundredths a day for 50 beings if they were empty (it was 45,000) |
+
+Three things were changed on the way, and why:
+
+- **Springs and inflow.** With the old numbers, scripted fleets drew the stores down to 4 deep within 60 days. There every spring ran dry, and who had no machine over the deep died.
+- **Hands get half of the energy they got.** With richer springs and hands that work all day, somebody living by hand laid by 154 energy in 100 days, and 42 in the last world. The last change to the
+  rules had been made so that this should not pay so well. Now it is 55.
+- **The scripted owners got some sense.** The first ones dug matter that nobody used and did not serve their wells, and came out poorer than hands. That was the script. Models get no such advice.
+
+## The free check
+
+Scripted beings, no model, no cost. 100 days on each map, with `python -m scripts.swarm.native.crews_check`.
+
+**It was played twice.** The first time, on maps 5001 to 5016, rule 1 failed: living by hand, 87.7% were awake on day 100, and the rule asks for 90%. The other five held. That result is kept in
+`outputs/native/crews_check_first.json`. Practice had been on four maps (801 to 804) with 92% awake, which was too few to know; on sixteen practice maps it was 90%. Nearly all who fell asleep shared a few
+half-empty springs with others. So the inflow was raised from 60,000 to 90,000, which gives 94% on the sixteen practice maps (801 to 816), and nothing else was changed, no rule either. The second time it is
+played on sixteen maps that nobody has seen, 5101 to 5116.
+
+- **hand**: gathers energy at the best spring it knows, all day. Everybody does.
+- **still**: six owners on each map build up to eight machines that dig where they stand, and go round to collect. All others live by hand.
+- **crew**: the same six owners, but their machines also walk, and they build one over the deep, which two others serve with salt.
+- **crews everywhere**: everybody who can is such an owner.
+
+The rules. All have to hold:
+
+1. **By hand it is still a living.** On day 100, 90% are awake on average, and 75% on the worst map.
+2. **Machines with orders pay.** The six owners have laid by more with a crew than the same beings by hand, on 12 of 16 maps, on day 30 and on day 100.
+3. **Walking pays.** They have laid by more with a crew than with machines that stay where they are, on 12 of 16 maps, on day 100. In the first version of this rule the day was 30. On the practice maps the
+   two are about even by then, and the crew is ahead later.
+4. **It moves.** With crews everywhere, bodies do at least 20 times as many things in a day as there were acts on map 1600 (267), on every map, on average from day 21 on.
+5. **It holds.** With crews everywhere, 80% are awake on day 100 on average, no world's stores are less than 30% full, and the one in the middle has at least 80% of what it would have by hand.
+6. **It can be played.** No day takes the computer more than 3 seconds.
+
+**What came out**, on maps 5101 to 5116 (`outputs/native/crews_check.json`): all six hold.
+
+| | by hand | machines that stay | a crew |
+|---|---|---|---|
+| laid by after 30 days, the same six owners | 13 | 80 | 78 |
+| after 100 days | 44 | 390 | 612 |
+
+With crews everywhere, 94% are awake on day 100 (by hand 96%), the one in the middle has laid by 214 (by hand 57), there are about 320 machines from day 30 on, and bodies do about 7,900 things in a day, at
+least 6,978 on every map, against 267 on map 1600. The stores are 72% full. A day takes the computer less than a second.
+
+What it does not show: whether models will give orders at all; and whether the number of machines levels off by itself, since a scripted owner stops at nine.
+
+## After that
+
+If it passes, the next step is a short trial with models: three days, to see whether they can write orders that work. That needs a yes from Marek first. Maps 1701 to 1703, which were planned
+with the older rules, wait until then.

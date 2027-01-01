@@ -177,7 +177,7 @@ def test_radar_points_out_what_the_history_shows():
     assert not re.search("aquifer|water|imminent|perish", " ".join(a["title"] + a["sub"] for a in alerts), re.IGNORECASE)
 
 
-def test_a_hub_needs_a_machine_that_gave_energy_and_swaps_close_in_time():
+def test_a_hub_needs_a_machine_that_worked_and_a_swap_close_in_time():
     machine = [{"day": 1, "kind": "program", "number": 10, "by": "alice", "about": "a windmill"}, {"day": 1, "kind": "build", "number": 10, "by": "alice", "what": "iron", "units": 600}]
     gives = [{"day": 2, "kind": "gather", "by": "program 10", "what": "energy", "got": 90, "source": "wind"}]
 
@@ -212,10 +212,8 @@ def test_radar_and_scorecard_count_the_same(path: Path):
     got = {kind: {a["target_id"] for a in alerts if a["kind"] == kind} for kind in ("enterprise_hub", "multi_builder_machine", "deep_well_strike")}
     assert got["enterprise_hub"] == {h["owner"] for h in card["firms"]["enterprise_hubs"]}
     assert sum(a["kind"] == "setoff_mention" for a in alerts) == card["credit"]["setoff_and_deposit_candidates_count"]
-    # Where beings placed every machine, the scorecard still takes the first six for what was there at the beginning. The radar does not.
-    first = set() if radar.first else set(range(1, len(FIRST) + 1))
-    assert got["multi_builder_machine"] - first == {m["machine"] for m in card["firms"]["multi_builder_machines"]} - first
-    assert got["deep_well_strike"] - first == {w["well"] for w in card["continuity"]["wells"]} - first
+    assert got["multi_builder_machine"] == {m["machine"] for m in card["firms"]["multi_builder_machines"]}
+    assert got["deep_well_strike"] == {w["well"] for w in card["continuity"]["wells"]}
 
 
 def test_pause_for_human_turn_gating_and_end_turn():
@@ -461,8 +459,8 @@ def test_recorded_payload_compiles_map_1600():
     assert data["terrain"]["size"] == 28
     last = data["frames"][-1]
     assert last["metrics"]["living"] == 49
-    assert [a["title"] for f in data["frames"] for a in f["incidents"] if a["kind"] == "enterprise_hub"] == ["Enterprise hub: Usk"]
-    assert data["scorecard"]["firms"]["enterprise_hubs_count"] == 1
+    assert [a["title"] for f in data["frames"] for a in f["incidents"] if a["kind"] == "enterprise_hub"] == [f"Enterprise hub: {h}" for h in ("Vint", "Usk", "Isko", "Orla")]
+    assert data["scorecard"]["firms"]["enterprise_hubs_count"] == 4
 
 
 # ---------------------------------------------------------------------- frames

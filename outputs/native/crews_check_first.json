@@ -1,0 +1,76 @@
+{
+ "maps": 16,
+ "laid by in 30 and in 100 days by the same six owners": {
+  "hand": [
+   10.3,
+   37.2
+  ],
+  "still": [
+   72.0,
+   360.7
+  ],
+  "crew": [
+   75.5,
+   513.6
+  ]
+ },
+ "maps on which the crew is ahead of hands, on day 30 and 100": [
+  16,
+  16
+ ],
+ "maps on which the crew is ahead of machines that stay, on day 30 and 100": [
+  9,
+  16
+ ],
+ "laid by in the middle of all, by hand and with crews everywhere": {
+  "30": [
+   13.5,
+   34.6
+  ],
+  "100": [
+   42.7,
+   141.1
+  ]
+ },
+ "awake on day 100, mean and least": {
+  "hand": [
+   0.877,
+   0.8
+  ],
+  "still": [
+   0.848,
+   0.72
+  ],
+  "crew": [
+   0.866,
+   0.72
+  ],
+  "crews everywhere": [
+   0.859,
+   0.78
+  ]
+ },
+ "machines with crews everywhere, on day 10, 30, 60, 100": [
+  198,
+  331,
+  335,
+  340
+ ],
+ "things that bodies did in a day with crews everywhere, from day 21 on, mean and least": [
+  8367,
+  7238
+ ],
+ "how full the stores are on day 100 with crews everywhere, mean and least": [
+  0.68,
+  0.66
+ ],
+ "the slowest day, in seconds": 0.87,
+ "rules": {
+  "1 by hand it is still a living": false,
+  "2 machines with orders pay": true,
+  "3 walking pays": true,
+  "4 it moves": true,
+  "5 it holds": true,
+  "6 it can be played": true
+ }
+}
