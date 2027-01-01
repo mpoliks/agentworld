@@ -130,3 +130,18 @@ Not asked, but seen:
 - **Energy falls.** Beings held 25 each at the start and 20 after three days. Of 318 energy used, 157 went into thinking, 75 into staying awake, 49 into gathering and 34 into walking. They dig matter for machines and live on what they had. The free check took 0.75 a day for thinking; the models use about 1.05. At this pace the first ones fall asleep in the second week, unless their machines pay by then.
 
 Mended after this, before anything longer: a machine without work says what it lacks, with the depth and its reach; a spring from which the store cannot be reached is said to be one; a place written into the wrong field of "move" is understood; "take" from the ground says that the word is "gather"; who gives matter to a machine is told that it lies in the store and that the machine grows by "build", and the page says so too. None of this changes what anything costs or yields.
+
+
+## On to day 30
+
+Marek said yes on 1 January 2027. The same world goes on from the morning of day 4, with the four mended answers and no other change: `--seed 1650 --days 30`, in stretches of ten days, with a hard stop on what it may cost. If fewer than 15 of the 50 are awake when a stretch ends, it is not carried on.
+
+It is still one map, on which the answers of the world changed after day 3. It can show what comes about and where the world is broken. It cannot show how often anything comes about. Written down before it goes on:
+
+1. **Do machines pay before the reserves are gone?** Awake beings, energy held by beings, and energy brought in by hands and by machines, for days 1 to 3, 10, 20 and 30. The free check had 94% awake and about 320 machines in the end, all of them by scripted owners. If more than a third sleep on day 30, the start is too poor for models, and that is mended before three more maps are played.
+2. **Does it move more as it goes on?** Things done a day by hand, by order and by machines, and machines that did something, next to scripted owners on the same map (229 machines and 6,651 things on day 12).
+3. **Did the four mended answers help?** Acts refused a day (27 until now). Matter that lies unused in the store of a machine that does not use it. Is the common machine at 5,14 finished, and by whom?
+4. **Trade.** Pairs that paid energy for matter, deals handed over by order, what was asked and paid for salt, clay and fibre over time, and who buys in order to sell again. A price counts only when energy and matter both changed hands.
+5. **Does anybody work for somebody else?** Beings that were paid more than once by the same one for matter or for work, whose machines bring energy to whom, and how much of all matter in machines the five largest owners have. Counted with the scorecard as it stands (revision 2), and read in the history.
+
+Nothing is added to the list afterwards without saying so.
