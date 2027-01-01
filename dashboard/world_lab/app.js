@@ -62,6 +62,7 @@ class WorldLabApp {
       // both
       speed: 1,
       follow: true,
+      cinema: false,
       selection: null, // { type: 'agent'|'machine'|'site', id?, x?, y? }
       shown: null, // what the camera shows when nobody was chosen
     };
@@ -943,6 +944,7 @@ class WorldLabApp {
 
   nav(to) {
     sfx.click();
+    if (this.state.cinema) this.setCinema(false);
     const who = this.state.selection?.type === 'agent' ? this.state.selection.id : undefined;
     if (['worlds', 'words', 'scorecard', 'shocks'].includes(to)) {
       this.reader.close();
@@ -958,6 +960,19 @@ class WorldLabApp {
   }
 
   // --- clicks on the page ---------------------------------------------------------------------------------
+
+  setCinema(on) {
+    const next = Boolean(on);
+    if (this.state.cinema === next) return;
+    this.state.cinema = next;
+    document.body.classList.toggle('cinema', next);
+    if (next) {
+      this.reader.close();
+      this.hud.closeDrawer();
+      this.hud.markNav();
+    }
+    this.refresh();
+  }
 
   _bindPage() {
     const acts = {
@@ -1058,9 +1073,16 @@ class WorldLabApp {
         if (this.planet.autoSpin && this.state.follow) this.setFollow(false);
       } else this.planet.layers[k] = !this.planet.layers[k];
       this.hud.renderRightRail(this.hudState);
+      this.hud.renderTopBar(this.hudState);
     }));
 
     const on = (id, f) => document.getElementById(id).addEventListener('click', () => { sfx.click(); f(); this.hud.renderTopBar(this.hudState); });
+    on('btn-watch', () => this.setCinema(!this.state.cinema));
+    on('btn-watch-exit', () => this.setCinema(false));
+    on('btn-watch-talk', () => {
+      this.planet.layers.callouts = !this.planet.layers.callouts;
+      this.hud.renderRightRail(this.hudState);
+    });
     on('btn-view-mode', () => this._toggleGround());
     on('btn-zoom-in', () => this.planet.zoomByFactor(1.38));
     on('btn-zoom-out', () => this.planet.zoomByFactor(1 / 1.38));
@@ -1100,7 +1122,7 @@ class WorldLabApp {
     if (!show) return;
     const live = this.state.mode === 'live';
     const keys = [
-      ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'],
+      ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'], ['V', 'watch mode: hide or show the side panels'],
       ...(live ? [['P M G S W T B K', 'orders to the chosen being: command, move, dig, say, write, give, build, use']] : [['N', 'list of beings'], ['B', 'books'], ['T', 'conversations'], ['P', 'shared pages'], ['C', "the day's words"]]),
       ['/', 'search all words'], ['L', 'look at the chosen one'], ['Tab', 'go through the buttons'], ['Esc', 'close what is open'],
       ['Mouse', 'drag turns the globe, the wheel goes nearer, a click on a figure shows who it is, a double click goes down to them'], ['Arrows, Q, E', 'move and turn the view. On the ground also W, A, S, D'],
@@ -1265,7 +1287,7 @@ class WorldLabApp {
       }
       const live = this.state.mode === 'live';
       const any = {
-        '?': () => this._help(), '/': () => { if (this.reader.view?.v !== 'search') this.nav('search'); }, f: () => this.setFollow(!this.state.follow), l: () => this._lookAt(this.state.selection || this.state.shown),
+        '?': () => this._help(), '/': () => { if (this.reader.view?.v !== 'search') this.nav('search'); }, f: () => this.setFollow(!this.state.follow), v: () => this.setCinema(!this.state.cinema), l: () => this._lookAt(this.state.selection || this.state.shown),
         ',': () => this.replayStep(-1), '.': () => (live ? this.stepDay() : this.replayStep(1)), 1: () => this.setSpeed(1), 2: () => this.setSpeed(2), 3: () => this.setSpeed(4), 4: () => this.setSpeed(live ? 4 : 8),
         backspace: () => { if (reading) this.reader.back(); },
       };
@@ -1292,7 +1314,8 @@ class WorldLabApp {
     else if (this.hud.activeDrawer) {
       this.hud.closeDrawer();
       this.hud.markNav();
-    } else if (this.state.selection) this.select(null);
+    } else if (this.state.cinema) this.setCinema(false);
+    else if (this.state.selection) this.select(null);
   }
 
   // --- play and speed --------------------------------------------------------------------------------------------

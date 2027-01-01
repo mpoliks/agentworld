@@ -890,23 +890,27 @@ void main() {
   vec3 col = texture2D(uColour, fray).rgb;
   vec4 kind = texture2D(uCharacter, fray);
 
-  // grit and rock up close, each kind of ground with its own
+  // grit and rock up close, each kind of ground with its own (dry mineral geology, zero water)
+  vec3 V = normalize(cameraPosition - vP);
   float grain = mix(close.r, close.g, kind.b) - 0.5;
   float broad = mix(far.r, far.g, kind.b) - 0.5;
-  float crack = smoothstep(0.35, 0.95, close.a);
-  float tone = 1.0 + grain * 0.95 + broad * 0.75 + (close.b - 0.5) * 0.20 * kind.r;
-  tone *= 1.0 - 0.30 * crack * kind.g - 0.22 * crack * kind.b * smoothstep(0.35, 0.65, far.g);
+  float crack = smoothstep(0.38, 0.94, close.a);
+  float rimCrack = smoothstep(0.16, 0.42, close.a) * (1.0 - crack);
+  float strata = sin(vP.y * 1.85 + far.r * 6.4) * 0.045 * uNear * (1.0 - kind.g * 0.7);
+  float tone = 1.0 + grain * mix(0.95, 1.10, uNear) + broad * 0.72 + (close.b - 0.5) * mix(0.20, 0.34, uNear) * kind.r + strata;
+  tone *= 1.0 - 0.30 * crack * kind.g + 0.14 * rimCrack * kind.g * uNear - 0.24 * crack * kind.b * smoothstep(0.34, 0.66, far.g);
   float tuft = smoothstep(0.46, 0.74, close.g + broad * 0.6) * kind.a;
   col *= tone;
   col = mix(col, col * vec3(0.50, 0.62, 0.34), tuft * 0.75);
-  n = normalize(n + smallSlopes(vP * 0.105, w, kind.r * 1.6) * mix(0.35, 1.5, uNear));
+  n = normalize(n + smallSlopes(vP * 0.105, w, kind.r * 1.75) * mix(0.35, 1.55, uNear));
 
-  // energy deep below shows through the cracks; where it has been lifted out the ground is left grey
+  // energy deep below shows through focused geological seams; where lifted out the ground turns grey
   vec2 deep = texture2D(uGlow, vUv).rg * uGlowOn;
-  float patchy = 0.35 + 0.9 * smoothstep(0.40, 0.62, far.g);
-  float seam = (pow(far.a, 9.0) * 1.15 + pow(far.a, 2.0) * 0.20) * patchy + pow(close.a, 6.0) * 0.50 * uNear * patchy;
+  float coreDeep = smoothstep(0.22, 0.78, deep.r);
+  float patchy = 0.32 + 0.92 * smoothstep(0.42, 0.64, far.g);
+  float seam = (pow(far.a, 9.5) * 1.05 + pow(far.a, 2.6) * 0.14) * patchy + pow(close.a, 9.5) * 0.30 * uNear * patchy * coreDeep;
   col = mix(col, vec3(dot(col, vec3(0.3, 0.5, 0.2))) * 0.72, deep.g * 0.62);
-  col *= 1.0 - 0.45 * seam * max(deep.g, deep.r * 0.4);
+  col *= 1.0 - 0.42 * seam * max(deep.g, deep.r * 0.38);
 
   float up = sunUp(N);
   float lamb = max(0.0, dot(n, uSun));
@@ -914,10 +918,13 @@ void main() {
   // a faint light from behind, so that the dark side keeps its shape
   light += vec3(0.19, 0.215, 0.275) * uNight * (1.0 - up) * max(0.0, dot(n, normalize(N * 0.7 + E * 0.5 - S * 0.5)));
   vec3 lit = col * light;
+  // subtle dry mineral glint on fractured basalt/ore slopes up close
+  float glint = pow(max(0.0, dot(reflect(-uSun, n), V)), 20.0) * 0.11 * kind.b * up * uNear;
+  lit += sunTint(N) * glint * (0.45 + 0.55 * col);
 
   float breath = 0.93 + 0.07 * sin(uTime * 0.7 + far.r * 9.0);
   vec3 ember = mix(vec3(1.0, 0.33, 0.05), vec3(1.0, 0.66, 0.20), deep.r);
-  lit += ember * deep.r * (seam * mix(1.15, 0.58, uNear) + 0.06) * breath * mix(1.0, 0.45, up);
+  lit += ember * deep.r * (seam * mix(1.05, 0.34, uNear) + 0.03 * coreDeep) * breath * mix(0.95, 0.36, up);
 
   // squares of the map: thin lines up close, every fifth one from afar, and the edge of the map always
   vec2 g = (vUv - uMap.xy) / (uMap.zw - uMap.xy) * uSize;
@@ -932,7 +939,6 @@ void main() {
   lit = mix(lit, vec3(0.42, 0.74, 0.82) * (0.45 + 0.45 * up), uGrid * max(max(thin * 0.10, wide * 0.12) * within, side * 0.38));
 
   // air between the eye and the limb
-  vec3 V = normalize(cameraPosition - vP);
   float rim = pow(1.0 - max(0.0, dot(N, V)), 4.0);
   lit = mix(lit, vec3(0.34, 0.40, 0.45) * (0.08 + 0.95 * up), rim * mix(0.50, 0.42, uNear));
 
