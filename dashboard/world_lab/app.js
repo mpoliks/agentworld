@@ -767,6 +767,7 @@ class WorldLabApp {
   refresh() {
     const hs = this.hudState;
     this.hud.renderTopBar(hs);
+    this.hud.renderHotspots(hs);
     this.hud.renderTransport(hs);
     this.hud.renderRightRail(hs);
     this.hud.renderCommandBridge(hs, sprites);
@@ -1040,10 +1041,27 @@ class WorldLabApp {
       export: () => this.exportSnapshot(),
       'count-now': () => this.fetchLiveScorecard(),
       pick: (d) => { this._closeChooser(); if (d.kind === 'machine') this.showMachine(d.id, false); else this.showBeing(d.id, false); },
+      'jump-tile': (d) => {
+        this._toggleHotspots(false);
+        this.setFollow(false);
+        this.select({ type: 'site', x: Number(d.x), y: Number(d.y) }, false);
+        this.planet.diveTo(Number(d.x), Number(d.y), 24);
+      },
+      'jump-machine': (d) => {
+        this._toggleHotspots(false);
+        this.select({ type: 'machine', id: Number(d.id) }, false);
+        this._lookAt({ type: 'machine', id: Number(d.id) }, 24);
+      },
+      'jump-being': (d) => {
+        this._toggleHotspots(false);
+        this.select({ type: 'agent', id: d.who }, false);
+        this._lookAt({ type: 'agent', id: d.who }, 24);
+      },
     };
     document.addEventListener('click', (e) => {
       const el = e.target.closest?.('[data-do]');
       if (!e.target.closest?.('#wl-chooser')) this._closeChooser();
+      if (!e.target.closest?.('#wl-hotspots, #btn-hotspots, #btn-watch-hotspots')) this._toggleHotspots(false);
       if (el && acts[el.dataset.do]) acts[el.dataset.do](el.dataset, el, e);
       // A click with the mouse leaves no focus on the console, so that the space bar stays with play.
       const b = e.target.closest?.('#wl-top button, #wl-rail button, #wl-transport button, #wl-bridge button, #wl-caption');
@@ -1077,6 +1095,8 @@ class WorldLabApp {
     }));
 
     const on = (id, f) => document.getElementById(id).addEventListener('click', () => { sfx.click(); f(); this.hud.renderTopBar(this.hudState); });
+    on('btn-hotspots', () => this._toggleHotspots());
+    on('btn-watch-hotspots', () => this._toggleHotspots());
     on('btn-watch', () => this.setCinema(!this.state.cinema));
     on('btn-watch-exit', () => this.setCinema(false));
     on('btn-watch-talk', () => {
@@ -1105,6 +1125,14 @@ class WorldLabApp {
     });
   }
 
+  _toggleHotspots(show = document.getElementById('wl-hotspots').hidden) {
+    const el = document.getElementById('wl-hotspots');
+    if (!el || el.hidden === !show) return;
+    el.hidden = !show;
+    if (show) this.hud.renderHotspots(this.hudState);
+    this.hud.renderTopBar(this.hudState);
+  }
+
   _toggleGround() {
     if (this.planet.isGroundMode()) {
       this.planet.pullToOrbit(128);
@@ -1123,7 +1151,7 @@ class WorldLabApp {
     if (!show) return;
     const live = this.state.mode === 'live';
     const keys = [
-      ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'], ['V', 'watch mode: hide or show the side panels'],
+      ['Space', 'play or pause'], [', and .', 'the day before, the next day'], ['1 2 3 4', 'speed: 1, 2, 4 and 8 times'], ['F', 'the camera follows the events, or the being you chose'], ['V', 'watch mode: hide or show the side panels'], ['H', 'hotspots: jump straight to busy hubs, rich machines or active beings'],
       ...(live ? [['P M G S W T B K', 'orders to the chosen being: command, move, dig, say, write, give, build, use']] : [['N', 'list of beings'], ['B', 'books'], ['T', 'conversations'], ['P', 'shared pages'], ['C', "the day's words"]]),
       ['/', 'search all words'], ['L', 'look at the chosen one'], ['Tab', 'go through the buttons'], ['Esc', 'close what is open'],
       ['Mouse', 'drag turns the globe, two-finger / right drag moves the world laterally & up-down (Shift + right drag tilts/turns), the wheel goes nearer, a click on a figure shows who it is, a double click goes down to them'], ['Arrows, Q, E', 'move and turn the view. On the ground also W, A, S, D'],
@@ -1298,7 +1326,7 @@ class WorldLabApp {
       }
       const live = this.state.mode === 'live';
       const any = {
-        '?': () => this._help(), '/': () => { if (this.reader.view?.v !== 'search') this.nav('search'); }, f: () => this.setFollow(!this.state.follow), v: () => this.setCinema(!this.state.cinema), l: () => this._lookAt(this.state.selection || this.state.shown),
+        '?': () => this._help(), '/': () => { if (this.reader.view?.v !== 'search') this.nav('search'); }, f: () => this.setFollow(!this.state.follow), v: () => this.setCinema(!this.state.cinema), h: () => this._toggleHotspots(), l: () => this._lookAt(this.state.selection || this.state.shown),
         ',': () => this.replayStep(-1), '.': () => (live ? this.stepDay() : this.replayStep(1)), 1: () => this.setSpeed(1), 2: () => this.setSpeed(2), 3: () => this.setSpeed(4), 4: () => this.setSpeed(live ? 4 : 8),
         backspace: () => { if (reading) this.reader.back(); },
       };
@@ -1315,6 +1343,7 @@ class WorldLabApp {
   _escape() {
     const chooser = document.getElementById('wl-chooser');
     if (!document.getElementById('wl-help').hidden) this._help(false);
+    else if (!document.getElementById('wl-hotspots').hidden) this._toggleHotspots(false);
     else if (!chooser.hidden) chooser.hidden = true;
     else if (this.hud.inlineForm || this.hud.moveArmed) {
       this.hud.inlineForm = null;

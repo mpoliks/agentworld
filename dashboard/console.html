@@ -428,6 +428,15 @@
   #wl-order-bar.open { display: flex; }
   .ob-title { font-weight: 800; color: var(--amber); white-space: nowrap; }
   #wl-chooser { position: fixed; z-index: 30; min-width: 190px; max-height: 300px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+  #wl-hotspots { position: fixed; z-index: 38; top: calc(var(--top) + 6px); right: 12px; width: min(336px, calc(100vw - 24px)); max-height: calc(100vh - var(--top) - var(--bottom) - 24px); overflow-y: auto; padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  #wl-hotspots h3 { margin: 4px 0 2px; font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--amber); border-bottom: 1px solid #2b4452; padding-bottom: 2px; }
+  #wl-hotspots h3:first-child { margin-top: 0; }
+  .hs-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: #07131a; border: 1px solid #243e4c; border-left: 3px solid var(--c, var(--cyan)); padding: 5px 7px; color: var(--text); cursor: pointer; }
+  .hs-row:hover { background: #102632; border-color: var(--cyan); }
+  .hs-main { min-width: 0; flex: 1; }
+  .hs-title { font-weight: 700; font-size: 12px; color: #f0f9ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-sub { font-family: var(--read); font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hs-tag { font-size: 11px; color: var(--amber); white-space: nowrap; font-variant-numeric: tabular-nums; }
   #wl-help { position: fixed; z-index: 45; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(660px, calc(100vw - 40px)); max-height: calc(100vh - 60px); overflow-y: auto; padding: 14px 20px 18px; }
   #wl-help h2 { margin: 0 0 8px; font-size: 16px; color: var(--cyan); display: flex; justify-content: space-between; align-items: center; }
   #wl-help dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 8px 0 0; }
@@ -487,6 +496,7 @@
       <button class="xbtn" data-nav="scorecard">Scorecard</button>
       <button class="xbtn amber" data-nav="shocks" id="nav-shocks" hidden>Change the demo</button>
       <span class="gap"></span>
+      <button class="xbtn" id="btn-hotspots" title="Jump to busy hubs, rich machines, or active beings (H)">Hotspots</button>
       <button class="xbtn" id="btn-watch" title="Hide side panels to watch the globe (V)">Watch</button>
       <button class="xbtn" id="btn-share" title="Copy a link to this world, day and being">Copy link</button>
       <button class="xbtn" id="btn-sfx">Sound: off</button>
@@ -496,6 +506,7 @@
       <span id="wl-mode-badge" class="wl-badge badge-replay">Opening</span>
       <span id="wl-world"></span>
       <div id="wl-top-stats"></div>
+      <button class="xbtn watch-only" id="btn-watch-hotspots" title="Jump to busy hubs, rich machines, or active beings (H)">Hotspots</button>
       <button class="xbtn watch-only" id="btn-watch-talk" title="Brief speech and deal tags on the globe">Talk</button>
       <button class="xbtn active watch-only" id="btn-watch-exit" title="Show side panels again (V or Esc)">Exit watch</button>
     </div>
@@ -545,6 +556,7 @@
   </section>
 
   <footer id="wl-transport" class="plate"></footer>
+  <div id="wl-hotspots" class="plate" hidden aria-label="Hotspots"></div>
   <div id="wl-chooser" class="plate" hidden></div>
   <section id="wl-help" class="plate" role="dialog" aria-label="Keys" hidden></section>
   <div id="wl-toast" class="wl-toast" role="status"></div>

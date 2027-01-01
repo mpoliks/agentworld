@@ -124,6 +124,75 @@ export class WorldLabHUD {
     text('btn-sfx', state.sfxOn ? 'Sound: on' : 'Sound: off');
     document.getElementById('btn-watch')?.classList.toggle('active', Boolean(state.cinema));
     document.getElementById('btn-watch-talk')?.classList.toggle('active', Boolean(state.layers?.callouts));
+    const hsOpen = !document.getElementById('wl-hotspots')?.hidden;
+    document.getElementById('btn-hotspots')?.classList.toggle('active', hsOpen);
+    document.getElementById('btn-watch-hotspots')?.classList.toggle('active', hsOpen);
+  }
+
+  renderHotspots(state) {
+    const el = document.getElementById('wl-hotspots');
+    if (!el || el.hidden) return;
+    const snap = state.currentFrame;
+    if (!snap) {
+      put(el, '<p class="empty">Open a world first.</p>');
+      return;
+    }
+    const living = (snap.people || []).filter((p) => p.alive && p.x >= 0);
+    const machines = snap.machines || [];
+    // 1. Busiest hubs by combined machine + being density
+    const tiles = new Map();
+    const bucket = (x, y) => {
+      const k = `${x},${y}`;
+      if (!tiles.has(k)) tiles.set(k, { x, y, m: [], p: [] });
+      return tiles.get(k);
+    };
+    for (const m of machines) bucket(m.x, m.y).m.push(m);
+    for (const p of living) bucket(p.x, p.y).p.push(p);
+    const hubs = [...tiles.values()]
+      .filter((t) => t.m.length + t.p.length >= 2)
+      .sort((a, b) => (b.m.length * 2.2 + b.p.length) - (a.m.length * 2.2 + a.p.length))
+      .slice(0, 4);
+
+    // 2. Top machines by stored energy + deep production
+    const topMachines = [...machines]
+      .sort((a, b) => ((b.energy || 0) + (b.deep_energy || 0) * 0.6) - ((a.energy || 0) + (a.deep_energy || 0) * 0.6))
+      .slice(0, 4);
+
+    // 3. Most active beings on the current day (by say/give/build/orders acts)
+    const byBeing = new Map();
+    for (const a of state.acts || []) {
+      if (!a.by || !['say', 'give', 'build', 'program', 'orders', 'force'].includes(a.kind)) continue;
+      byBeing.set(a.by, (byBeing.get(a.by) || 0) + (a.n || 1));
+    }
+    const activeBeings = living
+      .map((p) => ({ p, n: byBeing.get(p.name) || 0 }))
+      .sort((a, b) => b.n - a.n || (b.p.energy || 0) - (a.p.energy || 0))
+      .slice(0, 4);
+
+    const hubHtml = hubs.length
+      ? hubs.map((h) => {
+        const who = [...h.m.slice(0, 2).map((m) => `#${m.id}`), ...h.p.slice(0, 3).map((p) => p.name)].join(', ');
+        return `<button type="button" class="hs-row" style="--c:#ffca44" data-do="jump-tile" data-x="${esc(h.x)}" data-y="${esc(h.y)}">
+          <div class="hs-main"><div class="hs-title">Hub ${esc(h.x)},${esc(h.y)}</div><div class="hs-sub">${esc(who)}</div></div>
+          <span class="hs-tag">${count(h.m.length)}m · ${count(h.p.length)}b</span></button>`;
+      }).join('')
+      : '<p class="dim">No crowded hubs on this day.</p>';
+
+    const machHtml = topMachines.length
+      ? topMachines.map((m) => `<button type="button" class="hs-row" style="--c:#5ceeff" data-do="jump-machine" data-id="${esc(m.id)}">
+          <div class="hs-main"><div class="hs-title">${esc((m.kind || 'dig').toUpperCase())} #${esc(m.id)} ${m.boss || m.maker ? `· ${esc(m.boss || m.maker)}` : ''}</div>
+          <div class="hs-sub">at ${esc(m.x)},${esc(m.y)}${m.about ? ` — ${esc(m.about.slice(0, 48))}` : ''}</div></div>
+          <span class="hs-tag">${num(m.energy || 0, 1)}E</span></button>`).join('')
+      : '<p class="dim">No machines on this day.</p>';
+
+    const beingHtml = activeBeings.length
+      ? activeBeings.map(({ p, n }) => `<button type="button" class="hs-row" style="--c:${modelColor(p.model)}" data-do="jump-being" data-who="${esc(p.name)}">
+          <div class="hs-main"><div class="hs-title">${esc(p.name)} <span class="dim">${esc(p.model)}</span></div>
+          <div class="hs-sub">at ${esc(p.x)},${esc(p.y)} · ${num(p.energy || 0, 1)}E${p.awake ? '' : ' (asleep)'}</div></div>
+          <span class="hs-tag">${n ? `${count(n)} acts` : `${num(p.energy || 0, 0)}E`}</span></button>`).join('')
+      : '<p class="dim">No living beings.</p>';
+
+    put(el, `<h3>Busy hubs (day ${esc(snap.day)})</h3>${hubHtml}<h3>Top machines</h3>${machHtml}<h3>Active beings</h3>${beingHtml}`);
   }
 
   /** The parts that move with the clock. */
@@ -558,6 +627,7 @@ export class WorldLabHUD {
     const reading = get('continuity.strict_rule.reading');
     const prices = Object.entries(get('firms.price_dispersion_by_matter') || {}).filter(([, v]) => v?.n_swaps).sort((x, y) => y[1].n_swaps - x[1].n_swaps);
     const days = get('overview.days_completed') ?? get('overview.days_in_log');
+    const thinkScale = state.recording?.think_scale;
     const machineEnergy = get('overview.energy_in_machines_end');
     const windows = get('overview.matter_built_by_10d_window');
     const lastWinDays = get('overview.days_in_last_window');
@@ -581,7 +651,7 @@ export class WorldLabHUD {
       ? Object.entries(modelAct).sort((a, b) => (b[1].builds || 0) - (a[1].builds || 0) || (b[1].orders || 0) - (a[1].orders || 0))
       : [];
     const body = `
-      <p class="explain">Counted over the whole history${Number.isFinite(days) ? ` (${plural(days, 'day')})` : ''}, not for the day shown.</p>
+      <p class="explain">Counted over the whole history${Number.isFinite(days) ? ` (${plural(days, 'day')})` : ''}, not for the day shown.${thinkScale && thinkScale !== 1 ? ` <b>Thinking cost arm: ${num(thinkScale, 2)}×.</b>` : ''}</p>
       <h3>Where the energy came from</h3>${bars(sources, 1)}
       <h3>The end</h3>${table(
     `<tr><td>Beings alive</td><td>${num(get('overview.living_end'), 0)} of ${num(get(first('overview.beings_ever', 'overview.beings_start')), 0)}</td></tr>`,
