@@ -1042,3 +1042,16 @@ def test_day0_starter_machines_colocate_with_owners_and_preserve_locks():
                 assert z.at in w.sites and w.sites[z.at]["what"] == E and w.sites[z.at].get("deep")
                 assert w.depth(z.at) is not None
         w.audit()
+
+
+def test_owners_of_old_machines_remember_the_land_where_they_stand():
+    """They are moved beside their machines after their memory was written, and it has to be true of the new place."""
+    for seed in (2102, 3101, 3102, 3103):
+        w = OpenWorld(seed, people=50)
+        assert len(w.programs) == 6
+        for z in w.programs.values():
+            p = w.people[z.by]
+            assert tuple(p.at) == tuple(z.at) and f'opens to the word "{z.lock}"' in p.memory
+            assert p.memory.startswith(f"You woke in the {w.biomes.info(p.at)['label']}: ")
+            told = [a for a in w.anomalies.values() if a.clue in p.memory]
+            assert not told or any(w._rumour(a, p.at) in p.memory for a in told)

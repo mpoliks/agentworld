@@ -573,6 +573,7 @@ class OpenWorldMixin:
             p = self.people.get(z.by)
             if not p:
                 continue
+            woke = tuple(p.at)
             if centers and all(dist(p.at, c) > 8 for c in centers):
                 cx, cy = centers[(z.n - 1) % len(centers)]
                 p.at = (
@@ -586,6 +587,9 @@ class OpenWorldMixin:
             else:
                 z.at = tuple(p.at)
             moved[z.n] = tuple(z.at)
+            if tuple(p.at) != woke:  # what they remember of the land is told of where they stand now
+                for told in (lambda at: "You woke in the {label}: {sense}.".format(**self.biomes.info(at)), *(lambda at, a=a: self._rumour(a, at) for a in self.anomalies.values())):
+                    p.memory = p.memory.replace(told(woke), told(p.at), 1)
             own_note = f'{z.name[0].upper()}{z.name[1:]} at {z.at[0]},{z.at[1]} is mine: {z.about}. Its lock opens to the word "{z.lock}".'
             if z.lock and z.lock not in p.memory:
                 p.memory = f"{p.memory} {own_note}".strip()
@@ -679,15 +683,18 @@ class OpenWorldMixin:
             mem_bits = [f"You woke in the {b_info['label']}: {b_info['sense']}."]
             if self.anomalies and rng.random() < 0.45:
                 anom = rng.choice(list(self.anomalies.values()))
-                dx, dy = anom.at[0] - p.at[0], anom.at[1] - p.at[1]
-                ns = "south" if dy > 4 else "north" if dy < -4 else ""
-                ew = "east" if dx > 4 else "west" if dx < -4 else ""
-                direction = f"{ns}{ew}" or "nearby"
-                mem_bits.append(f"A half-remembered rumour speaks of {anom.clue} somewhere to the {direction}.")
+                mem_bits.append(self._rumour(anom, p.at))
             p.memory = " ".join(mem_bits)
 
             # Axis 4: Existential temperament (non-economic)
             self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
+
+    def _rumour(self, anom, at):
+        dx, dy = anom.at[0] - at[0], anom.at[1] - at[1]
+        ns = "south" if dy > 4 else "north" if dy < -4 else ""
+        ew = "east" if dx > 4 else "west" if dx < -4 else ""
+        direction = f"{ns}{ew}" or "nearby"
+        return f"A half-remembered rumour speaks of {anom.clue} somewhere to the {direction}."
 
     def _plan_regional_drift(self):
         """Schedule a deterministic continental push+pull (desiccation in one valley, bloom in a distant valley)."""
