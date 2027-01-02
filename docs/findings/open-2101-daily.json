@@ -1,0 +1,4868 @@
+{
+  "claims": {
+    "rows": [
+      {
+        "by": "Kern",
+        "day": 1,
+        "event": 653,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Yarn",
+        "day": 1,
+        "event": 660,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Brim",
+        "day": 2,
+        "event": 1037,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 600,
+        "verb": "offer"
+      },
+      {
+        "by": "Lorn",
+        "day": 2,
+        "event": 1100,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Kern",
+        "day": 2,
+        "event": 1132,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Kern",
+        "day": 2,
+        "event": 1187,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Wick",
+        "units": 100,
+        "verb": "pay"
+      },
+      {
+        "by": "Zinc",
+        "day": 2,
+        "event": 1192,
+        "good": "salt",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Isko",
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Inge",
+        "day": 2,
+        "event": 1287,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Hale",
+        "day": 2,
+        "event": 1288,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Zeld",
+        "day": 2,
+        "event": 1513,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Sabe",
+        "day": 2,
+        "event": 1547,
+        "good": "sabe s",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Eir",
+        "units": 20,
+        "verb": "give"
+      },
+      {
+        "by": "Eir",
+        "day": 2,
+        "event": 1580,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 370,
+        "verb": "hand over"
+      },
+      {
+        "by": "Jost",
+        "day": 2,
+        "event": 1588,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Zinc",
+        "day": 3,
+        "event": 2080,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Usk",
+        "day": 3,
+        "event": 2179,
+        "good": "coal",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Thal",
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Esme",
+        "day": 4,
+        "event": 2712,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Eir",
+        "day": 4,
+        "event": 2828,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "hand"
+      },
+      {
+        "by": "Eir",
+        "day": 4,
+        "event": 3176,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Kern",
+        "day": 4,
+        "event": 3208,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "hand"
+      },
+      {
+        "by": "Xani",
+        "day": 4,
+        "event": 3220,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Kern",
+        "day": 5,
+        "event": 3463,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Xani",
+        "day": 5,
+        "event": 3476,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Kern",
+        "day": 5,
+        "event": 4019,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zane",
+        "units": 150,
+        "verb": "pay"
+      },
+      {
+        "by": "Brim",
+        "day": 5,
+        "event": 4106,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "return"
+      },
+      {
+        "by": "Brim",
+        "day": 6,
+        "event": 4300,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 6,
+        "event": 4403,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Lorn",
+        "day": 6,
+        "event": 4404,
+        "good": "stone",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Rime",
+        "units": 200,
+        "verb": "owe"
+      },
+      {
+        "by": "Eir",
+        "day": 6,
+        "event": 4419,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "hand"
+      },
+      {
+        "by": "Imre",
+        "day": 7,
+        "event": 5066,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "offer"
+      },
+      {
+        "by": "Brim",
+        "day": 7,
+        "event": 5222,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 7,
+        "event": 5261,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 7,
+        "event": 5261,
+        "good": "stone",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Rime",
+        "units": 200,
+        "verb": "owe"
+      },
+      {
+        "by": "Inge",
+        "day": 7,
+        "event": 5302,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Frey",
+        "day": 7,
+        "event": 5442,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Crue",
+        "units": 400,
+        "verb": "give"
+      },
+      {
+        "by": "Goss",
+        "day": 7,
+        "event": 5460,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 200,
+        "verb": "give"
+      },
+      {
+        "by": "Brim",
+        "day": 7,
+        "event": 5717,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 8,
+        "event": 6006,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 8,
+        "event": 6006,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Frey",
+        "day": 8,
+        "event": 6015,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 8,
+        "event": 6030,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 80,
+        "verb": "give"
+      },
+      {
+        "by": "Thal",
+        "day": 8,
+        "event": 6191,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Brim",
+        "day": 8,
+        "event": 6425,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 9,
+        "event": 6594,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "offer"
+      },
+      {
+        "by": "Eir",
+        "day": 9,
+        "event": 6816,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Ulmo",
+        "day": 9,
+        "event": 6820,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Goss",
+        "units": 200,
+        "verb": "offer"
+      },
+      {
+        "by": "Ulmo",
+        "day": 9,
+        "event": 6822,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Crue",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 9,
+        "event": 6855,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Hale",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Thal",
+        "day": 9,
+        "event": 6898,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Goss",
+        "day": 9,
+        "event": 6979,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Goss",
+        "day": 9,
+        "event": 7059,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 9,
+        "event": 7133,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Crue",
+        "day": 10,
+        "event": 7372,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Xani",
+        "day": 10,
+        "event": 7541,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 10,
+        "event": 7581,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 150,
+        "verb": "give"
+      },
+      {
+        "by": "Crue",
+        "day": 10,
+        "event": 7596,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 10,
+        "event": 7630,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Ulmo",
+        "day": 10,
+        "event": 7745,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "offer"
+      },
+      {
+        "by": "Goss",
+        "day": 11,
+        "event": 8446,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 11,
+        "event": 8662,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Kern",
+        "day": 11,
+        "event": 8761,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 11,
+        "event": 8786,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Pike",
+        "units": 50,
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 11,
+        "event": 8793,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 12,
+        "event": 9069,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 12,
+        "event": 9155,
+        "good": "obsidian",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 100,
+        "verb": "offer"
+      },
+      {
+        "by": "Ulmo",
+        "day": 12,
+        "event": 9201,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Goss",
+        "day": 12,
+        "event": 9222,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Ulmo",
+        "day": 12,
+        "event": 9333,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 12,
+        "event": 9386,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 12,
+        "event": 9387,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 12,
+        "event": 9417,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Goss",
+        "day": 12,
+        "event": 9426,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Eir",
+        "day": 12,
+        "event": 9547,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 12,
+        "event": 9575,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 12,
+        "event": 9576,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 12,
+        "event": 9577,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Kern",
+        "day": 12,
+        "event": 9612,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Crue",
+        "day": 13,
+        "event": 9994,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Kern",
+        "day": 13,
+        "event": 10018,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 13,
+        "event": 10024,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 13,
+        "event": 10036,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 50,
+        "verb": "pay"
+      },
+      {
+        "by": "Esme",
+        "day": 13,
+        "event": 10071,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 13,
+        "event": 10077,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Ulmo",
+        "day": 13,
+        "event": 10116,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Kova",
+        "day": 13,
+        "event": 10144,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Ulmo",
+        "day": 13,
+        "event": 10154,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zeld",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Rime",
+        "day": 13,
+        "event": 10159,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Ulmo",
+        "day": 14,
+        "event": 10359,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Crue",
+        "units": 200,
+        "verb": "trade"
+      },
+      {
+        "by": "Eir",
+        "day": 14,
+        "event": 10455,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 14,
+        "event": 10467,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 14,
+        "event": 10468,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Eir",
+        "day": 14,
+        "event": 10469,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Pram",
+        "day": 14,
+        "event": 10475,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Zinc",
+        "day": 14,
+        "event": 10509,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Eir",
+        "day": 14,
+        "event": 10527,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Zinc",
+        "units": 150,
+        "verb": "owe"
+      },
+      {
+        "by": "Kern",
+        "day": 14,
+        "event": 10568,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 100,
+        "verb": "pay"
+      },
+      {
+        "by": "Brim",
+        "day": 14,
+        "event": 10688,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Crue",
+        "by_orders": false,
+        "day": 14,
+        "event": 10704,
+        "good": "sulfur",
+        "kind": "give",
+        "lag_days": 1,
+        "reverse_events": [],
+        "source": "say",
+        "status": "candidate",
+        "target": "Ulmo",
+        "transfer": 11047,
+        "units": 100,
+        "verb": "offer"
+      },
+      {
+        "by": "Brim",
+        "day": 14,
+        "event": 10729,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Gord",
+        "day": 14,
+        "event": 10738,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Crue",
+        "day": 14,
+        "event": 10750,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Crue",
+        "day": 14,
+        "event": 10753,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Crue",
+        "day": 14,
+        "event": 10827,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Gord",
+        "day": 14,
+        "event": 10890,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Brim",
+        "day": 15,
+        "event": 11036,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Anso",
+        "day": 15,
+        "event": 11076,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "return"
+      },
+      {
+        "by": "Isko",
+        "day": 15,
+        "event": 11111,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Goss",
+        "day": 15,
+        "event": 11304,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 15,
+        "event": 11316,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "day": 15,
+        "event": 11363,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Sabe",
+        "day": 15,
+        "event": 11367,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Sabe",
+        "day": 15,
+        "event": 11368,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Lorn",
+        "day": 15,
+        "event": 11414,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Sabe",
+        "day": 15,
+        "event": 11431,
+        "good": "clay",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Cobb",
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Sabe",
+        "day": 15,
+        "event": 11433,
+        "good": "clay",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Enki",
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Ulmo",
+        "day": 16,
+        "event": 11610,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Crue",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Kern",
+        "day": 16,
+        "event": 11626,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 120,
+        "verb": "pay"
+      },
+      {
+        "by": "Gord",
+        "day": 16,
+        "event": 11675,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Gord",
+        "day": 16,
+        "event": 11676,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Pram",
+        "day": 16,
+        "event": 11700,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Enki",
+        "day": 16,
+        "event": 11745,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Lorn",
+        "day": 16,
+        "event": 11782,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Kern",
+        "day": 16,
+        "event": 11805,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Eir",
+        "day": 16,
+        "event": 11819,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Lorn",
+        "day": 16,
+        "event": 11832,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 16,
+        "event": 11841,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Goss",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Ulmo",
+        "day": 16,
+        "event": 11871,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Goss",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Eir",
+        "day": 16,
+        "event": 11926,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Eir",
+        "day": 16,
+        "event": 11928,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Ulmo",
+        "day": 16,
+        "event": 11955,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Goss",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Kern",
+        "day": 16,
+        "event": 11965,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Lorn",
+        "by_orders": false,
+        "day": 16,
+        "event": 12042,
+        "good": "sulfur",
+        "kind": "give",
+        "lag_days": 3,
+        "reverse_events": [
+          12941,
+          13448
+        ],
+        "source": "say",
+        "status": "candidate",
+        "target": "Toll",
+        "transfer": 13475,
+        "units": 60,
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 16,
+        "event": 12089,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Toll",
+        "units": 60,
+        "verb": "pay"
+      },
+      {
+        "by": "Crue",
+        "day": 17,
+        "event": 12339,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Ulmo",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Toll",
+        "by_orders": false,
+        "day": 17,
+        "event": 12352,
+        "good": "energy",
+        "kind": "give",
+        "lag_days": 0,
+        "reverse_events": [
+          12543
+        ],
+        "source": "say",
+        "status": "candidate",
+        "target": "Kern",
+        "transfer": 12529,
+        "units": 100,
+        "verb": "give"
+      },
+      {
+        "by": "Gord",
+        "day": 18,
+        "event": 12786,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Gord",
+        "day": 18,
+        "event": 12787,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Lorn",
+        "day": 18,
+        "event": 12791,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 18,
+        "event": 12799,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Lorn",
+        "units": 120,
+        "verb": "return"
+      },
+      {
+        "by": "Lorn",
+        "day": 18,
+        "event": 12812,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 60,
+        "verb": "give"
+      },
+      {
+        "by": "Lorn",
+        "day": 18,
+        "event": 12812,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 18,
+        "event": 12823,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Crue",
+        "day": 18,
+        "event": 12919,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Goss",
+        "day": 18,
+        "event": 12925,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Imre",
+        "units": 100,
+        "verb": "trade"
+      },
+      {
+        "by": "Gord",
+        "day": 18,
+        "event": 13024,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Lorn",
+        "day": 19,
+        "event": 13300,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 60,
+        "verb": "give"
+      },
+      {
+        "by": "Brim",
+        "day": 21,
+        "event": 13974,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Imre",
+        "day": 22,
+        "event": 14396,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "give"
+      },
+      {
+        "by": "Turin",
+        "day": 22,
+        "event": 14406,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "bring"
+      },
+      {
+        "by": "Lorn",
+        "day": 22,
+        "event": 14419,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 60,
+        "verb": "give"
+      },
+      {
+        "by": "Brim",
+        "day": 22,
+        "event": 14502,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 60,
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 22,
+        "event": 14553,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Imre",
+        "day": 22,
+        "event": 14605,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 22,
+        "event": 14690,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 100,
+        "verb": "pay"
+      },
+      {
+        "by": "Brim",
+        "day": 23,
+        "event": 14993,
+        "good": "energy",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 600,
+        "verb": "trade"
+      },
+      {
+        "by": "Bask",
+        "day": 23,
+        "event": 15012,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Brim",
+        "day": 23,
+        "event": 15047,
+        "good": "energy",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Veda",
+        "units": 600,
+        "verb": "offer"
+      },
+      {
+        "by": "Imre",
+        "day": 24,
+        "event": 15177,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 24,
+        "event": 15230,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Toll",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 24,
+        "event": 15230,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Imre",
+        "day": 24,
+        "event": 15234,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Yomin",
+        "day": 24,
+        "event": 15320,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Imre",
+        "day": 24,
+        "event": 15361,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 24,
+        "event": 15452,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Wick",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "by_orders": false,
+        "day": 24,
+        "event": 15522,
+        "good": "sulfur",
+        "kind": "give",
+        "lag_days": 0,
+        "reverse_events": [],
+        "source": "say",
+        "status": "candidate",
+        "target": "Xani",
+        "transfer": 15565,
+        "units": 100,
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 24,
+        "event": 15522,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 24,
+        "event": 15523,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Toll",
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Bask",
+        "day": 25,
+        "event": 15775,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "owe"
+      },
+      {
+        "by": "Yomin",
+        "day": 25,
+        "event": 15814,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Turin",
+        "day": 26,
+        "event": 16359,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Turin",
+        "day": 26,
+        "event": 16427,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "repay"
+      },
+      {
+        "by": "Lorn",
+        "day": 27,
+        "event": 16764,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Kern",
+        "day": 28,
+        "event": 17092,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Tuvin",
+        "units": 100,
+        "verb": "pay"
+      },
+      {
+        "by": "Toll",
+        "day": 28,
+        "event": 17173,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Lorn",
+        "day": 29,
+        "event": 17561,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "pay"
+      },
+      {
+        "by": "Bask",
+        "day": 29,
+        "event": 17643,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Kern",
+        "day": 30,
+        "event": 18080,
+        "good": "sulfur",
+        "source": "say",
+        "status": "ambiguous",
+        "target": null,
+        "units": 200,
+        "verb": "pay"
+      },
+      {
+        "by": "Vanek",
+        "day": 30,
+        "event": 18094,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Brim",
+        "day": 30,
+        "event": 18271,
+        "source": "say",
+        "status": "unparsed",
+        "verb": "trade"
+      },
+      {
+        "by": "Goss",
+        "day": 30,
+        "event": 18284,
+        "good": "sulfur",
+        "source": "say",
+        "status": "no_exact_match",
+        "target": "Brim",
+        "units": 100,
+        "verb": "trade"
+      }
+    ],
+    "status": {
+      "ambiguous": 22,
+      "candidate": 4,
+      "no_exact_match": 41,
+      "unparsed": 112
+    }
+  },
+  "contact": {
+    "12": {
+      "chains": [],
+      "cluster_sizes": {
+        "Bask": 11,
+        "Brim": 13,
+        "Esme": 10,
+        "Kern": 12
+      },
+      "count_only_messages": 822,
+      "cross_message_edges": 20,
+      "cross_texts": [],
+      "first_message": {
+        "day": 5,
+        "event": 3732,
+        "pair": [
+          "Plum",
+          "Rand"
+        ]
+      },
+      "first_near": {
+        "dawn": 8,
+        "pair": [
+          "Lorn",
+          "Pike"
+        ]
+      },
+      "unassigned": [
+        "Anso",
+        "Kova",
+        "Noor",
+        "Rook"
+      ]
+    },
+    "4": {
+      "chains": [],
+      "cluster_sizes": {
+        "Bask": 9,
+        "Brim": 11,
+        "Esme": 10,
+        "Kern": 8
+      },
+      "count_only_messages": 822,
+      "cross_message_edges": 18,
+      "cross_texts": [],
+      "first_message": {
+        "day": 6,
+        "event": 4736,
+        "pair": [
+          "Toll",
+          "Pike"
+        ]
+      },
+      "first_near": {
+        "dawn": 8,
+        "pair": [
+          "Lorn",
+          "Pike"
+        ]
+      },
+      "unassigned": [
+        "Anso",
+        "Enki",
+        "Goss",
+        "Kova",
+        "Mirt",
+        "Mond",
+        "Noor",
+        "Plum",
+        "Quin",
+        "Rand",
+        "Rook",
+        "Zane"
+      ]
+    },
+    "8": {
+      "chains": [],
+      "cluster_sizes": {
+        "Bask": 11,
+        "Brim": 13,
+        "Esme": 10,
+        "Kern": 10
+      },
+      "count_only_messages": 822,
+      "cross_message_edges": 20,
+      "cross_texts": [],
+      "first_message": {
+        "day": 5,
+        "event": 3732,
+        "pair": [
+          "Plum",
+          "Rand"
+        ]
+      },
+      "first_near": {
+        "dawn": 8,
+        "pair": [
+          "Lorn",
+          "Pike"
+        ]
+      },
+      "unassigned": [
+        "Anso",
+        "Kova",
+        "Mirt",
+        "Mond",
+        "Noor",
+        "Rook"
+      ]
+    }
+  },
+  "daily": [
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 12,
+      "closing_dawn": 2,
+      "combine": 3,
+      "day": 1,
+      "energy": 134023,
+      "force": 0,
+      "person_gifts": 8,
+      "relay": 0,
+      "say": 106,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 3
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 6,
+      "closing_dawn": 3,
+      "combine": 3,
+      "day": 2,
+      "energy": 123529,
+      "force": 0,
+      "person_gifts": 11,
+      "relay": 0,
+      "say": 115,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 18,
+      "closing_dawn": 4,
+      "combine": 6,
+      "day": 3,
+      "energy": 113327,
+      "force": 0,
+      "person_gifts": 14,
+      "relay": 0,
+      "say": 106,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 16,
+      "closing_dawn": 5,
+      "combine": 5,
+      "day": 4,
+      "energy": 103089,
+      "force": 0,
+      "person_gifts": 6,
+      "relay": 0,
+      "say": 97,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 12,
+      "closing_dawn": 6,
+      "combine": 6,
+      "day": 5,
+      "energy": 93278,
+      "force": 0,
+      "person_gifts": 3,
+      "relay": 0,
+      "say": 90,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 2
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 9,
+      "closing_dawn": 7,
+      "combine": 7,
+      "day": 6,
+      "energy": 84351,
+      "force": 0,
+      "person_gifts": 3,
+      "relay": 0,
+      "say": 96,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 5,
+      "closing_dawn": 8,
+      "combine": 4,
+      "day": 7,
+      "energy": 75112,
+      "force": 0,
+      "person_gifts": 11,
+      "relay": 0,
+      "say": 109,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 50,
+      "awake": 50,
+      "build": 1,
+      "closing_dawn": 9,
+      "combine": 6,
+      "day": 8,
+      "energy": 67378,
+      "force": 0,
+      "person_gifts": 5,
+      "relay": 0,
+      "say": 105,
+      "sign": 1,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 51,
+      "awake": 51,
+      "build": 0,
+      "closing_dawn": 10,
+      "combine": 7,
+      "day": 9,
+      "energy": 62386,
+      "force": 0,
+      "person_gifts": 6,
+      "relay": 0,
+      "say": 112,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 51,
+      "awake": 49,
+      "build": 1,
+      "closing_dawn": 11,
+      "combine": 5,
+      "day": 10,
+      "energy": 56658,
+      "force": 0,
+      "person_gifts": 6,
+      "relay": 0,
+      "say": 95,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 51,
+      "awake": 49,
+      "build": 7,
+      "closing_dawn": 12,
+      "combine": 4,
+      "day": 11,
+      "energy": 49539,
+      "force": 0,
+      "person_gifts": 9,
+      "relay": 0,
+      "say": 101,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 51,
+      "awake": 44,
+      "build": 4,
+      "closing_dawn": 13,
+      "combine": 5,
+      "day": 12,
+      "energy": 42904,
+      "force": 0,
+      "person_gifts": 8,
+      "relay": 0,
+      "say": 95,
+      "sign": 1,
+      "signal": 0,
+      "wrote": 2
+    },
+    {
+      "alive": 51,
+      "awake": 44,
+      "build": 0,
+      "closing_dawn": 14,
+      "combine": 7,
+      "day": 13,
+      "energy": 38143,
+      "force": 0,
+      "person_gifts": 11,
+      "relay": 0,
+      "say": 89,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 50,
+      "awake": 38,
+      "build": 1,
+      "closing_dawn": 15,
+      "combine": 3,
+      "day": 14,
+      "energy": 32924,
+      "force": 0,
+      "person_gifts": 13,
+      "relay": 0,
+      "say": 76,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 50,
+      "awake": 41,
+      "build": 0,
+      "closing_dawn": 16,
+      "combine": 6,
+      "day": 15,
+      "energy": 31932,
+      "force": 0,
+      "person_gifts": 23,
+      "relay": 0,
+      "say": 68,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 50,
+      "awake": 35,
+      "build": 0,
+      "closing_dawn": 17,
+      "combine": 0,
+      "day": 16,
+      "energy": 30691,
+      "force": 0,
+      "person_gifts": 12,
+      "relay": 0,
+      "say": 70,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 50,
+      "awake": 30,
+      "build": 0,
+      "closing_dawn": 18,
+      "combine": 1,
+      "day": 17,
+      "energy": 28200,
+      "force": 0,
+      "person_gifts": 15,
+      "relay": 0,
+      "say": 51,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 48,
+      "awake": 27,
+      "build": 2,
+      "closing_dawn": 19,
+      "combine": 0,
+      "day": 18,
+      "energy": 30039,
+      "force": 0,
+      "person_gifts": 9,
+      "relay": 0,
+      "say": 47,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 49,
+      "awake": 25,
+      "build": 0,
+      "closing_dawn": 20,
+      "combine": 0,
+      "day": 19,
+      "energy": 32199,
+      "force": 0,
+      "person_gifts": 15,
+      "relay": 0,
+      "say": 31,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 44,
+      "awake": 26,
+      "build": 0,
+      "closing_dawn": 21,
+      "combine": 0,
+      "day": 20,
+      "energy": 34429,
+      "force": 0,
+      "person_gifts": 7,
+      "relay": 0,
+      "say": 29,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 41,
+      "awake": 30,
+      "build": 0,
+      "closing_dawn": 22,
+      "combine": 1,
+      "day": 21,
+      "energy": 35663,
+      "force": 0,
+      "person_gifts": 12,
+      "relay": 0,
+      "say": 29,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 38,
+      "awake": 28,
+      "build": 0,
+      "closing_dawn": 23,
+      "combine": 4,
+      "day": 22,
+      "energy": 36534,
+      "force": 0,
+      "person_gifts": 8,
+      "relay": 0,
+      "say": 43,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 39,
+      "awake": 33,
+      "build": 0,
+      "closing_dawn": 24,
+      "combine": 0,
+      "day": 23,
+      "energy": 38853,
+      "force": 0,
+      "person_gifts": 8,
+      "relay": 0,
+      "say": 31,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 41,
+      "awake": 33,
+      "build": 0,
+      "closing_dawn": 25,
+      "combine": 2,
+      "day": 24,
+      "energy": 41331,
+      "force": 0,
+      "person_gifts": 12,
+      "relay": 0,
+      "say": 50,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 41,
+      "awake": 30,
+      "build": 0,
+      "closing_dawn": 26,
+      "combine": 2,
+      "day": 25,
+      "energy": 41439,
+      "force": 0,
+      "person_gifts": 11,
+      "relay": 0,
+      "say": 43,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 42,
+      "awake": 34,
+      "build": 0,
+      "closing_dawn": 27,
+      "combine": 2,
+      "day": 26,
+      "energy": 42820,
+      "force": 0,
+      "person_gifts": 7,
+      "relay": 0,
+      "say": 28,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 44,
+      "awake": 37,
+      "build": 0,
+      "closing_dawn": 28,
+      "combine": 2,
+      "day": 27,
+      "energy": 42944,
+      "force": 0,
+      "person_gifts": 12,
+      "relay": 0,
+      "say": 28,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 44,
+      "awake": 33,
+      "build": 2,
+      "closing_dawn": 29,
+      "combine": 5,
+      "day": 28,
+      "energy": 43477,
+      "force": 0,
+      "person_gifts": 16,
+      "relay": 0,
+      "say": 30,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    },
+    {
+      "alive": 46,
+      "awake": 38,
+      "build": 0,
+      "closing_dawn": 30,
+      "combine": 1,
+      "day": 29,
+      "energy": 43883,
+      "force": 0,
+      "person_gifts": 13,
+      "relay": 0,
+      "say": 22,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 1
+    },
+    {
+      "alive": 46,
+      "awake": 36,
+      "build": 3,
+      "closing_dawn": 31,
+      "combine": 3,
+      "day": 30,
+      "energy": 43653,
+      "force": 0,
+      "person_gifts": 16,
+      "relay": 0,
+      "say": 40,
+      "sign": 0,
+      "signal": 0,
+      "wrote": 0
+    }
+  ],
+  "days": 30,
+  "discourse": [
+    {
+      "blocks": 64,
+      "end": 10,
+      "entries": 1043,
+      "non_logistical_share": 0.682,
+      "shannon_entropy": 8.751,
+      "shannon_entropy_400": 7.186,
+      "start": 1,
+      "tokens": 25699,
+      "ttr": 0.079,
+      "ttr_400": 0.523,
+      "unique_words": 2040
+    },
+    {
+      "blocks": 34,
+      "end": 20,
+      "entries": 663,
+      "non_logistical_share": 0.668,
+      "shannon_entropy": 8.601,
+      "shannon_entropy_400": 7.144,
+      "start": 11,
+      "tokens": 13789,
+      "ttr": 0.108,
+      "ttr_400": 0.512,
+      "unique_words": 1488
+    },
+    {
+      "blocks": 17,
+      "end": 30,
+      "entries": 346,
+      "non_logistical_share": 0.59,
+      "shannon_entropy": 8.548,
+      "shannon_entropy_400": 7.252,
+      "start": 21,
+      "tokens": 6933,
+      "ttr": 0.16,
+      "ttr_400": 0.54,
+      "unique_words": 1106
+    }
+  ],
+  "institutions": {
+    "circulating_sealed": {},
+    "co_locks": [],
+    "sealed_designs": 0,
+    "wire_edges": [],
+    "writing_custody": []
+  },
+  "machines": {
+    "program 10": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Esme",
+        "Jarl"
+      ],
+      "contributors": [
+        "Esme",
+        "Jarl",
+        "Thal"
+      ],
+      "first_input_event": {
+        "Esme": 668,
+        "Jarl": 1406,
+        "Thal": 2062
+      },
+      "inputs": {
+        "build/coal": {
+          "Jarl": {
+            "share": "1",
+            "units": 300
+          }
+        },
+        "build/steel": {
+          "Esme": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "build/stone": {
+          "Jarl": {
+            "share": "1",
+            "units": 2357
+          }
+        },
+        "build/timber": {
+          "Esme": {
+            "share": "1",
+            "units": 800
+          }
+        },
+        "stock/coal": {
+          "Thal": {
+            "share": "1",
+            "units": 300
+          }
+        },
+        "stock/steel": {
+          "Jarl": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "stock/stone": {
+          "Jarl": {
+            "share": "1",
+            "units": 500
+          }
+        }
+      },
+      "living_contributor_dawns": 57,
+      "payouts": {
+        "coal": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Gord": {
+              "share": "1",
+              "units": 300
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.75,
+          "hhi": 1.0
+        },
+        "steel": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "1",
+              "units": 100
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.75,
+          "hhi": 1.0
+        },
+        "stone": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "1",
+              "units": 500
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.75,
+          "hhi": 1.0
+        }
+      },
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.263158,
+      "survival": 0.0
+    },
+    "program 11": {
+      "alive": [
+        "Bask",
+        "Quin"
+      ],
+      "asleep": [
+        "Bask"
+      ],
+      "builder_of_record": "Sabe",
+      "builders": [
+        "Bask",
+        "Sabe"
+      ],
+      "contributors": [
+        "Bask",
+        "Eir",
+        "Jost",
+        "Orrin",
+        "Quin",
+        "Sabe"
+      ],
+      "first_energy_payout": 8569,
+      "first_input_event": {
+        "Bask": 2089,
+        "Eir": 1123,
+        "Jost": 2911,
+        "Orrin": 995,
+        "Quin": 1298,
+        "Sabe": 730
+      },
+      "inputs": {
+        "build/clay": {
+          "Sabe": {
+            "share": "1",
+            "units": 600
+          }
+        },
+        "build/obsidian": {
+          "Bask": {
+            "share": "199/399",
+            "units": 398
+          },
+          "Sabe": {
+            "share": "200/399",
+            "units": 400
+          }
+        },
+        "stock/coal": {
+          "Eir": {
+            "share": "1",
+            "units": 143
+          }
+        },
+        "stock/energy": {
+          "Eir": {
+            "share": "5/74",
+            "units": 100
+          },
+          "Jost": {
+            "share": "35/74",
+            "units": 700
+          },
+          "Orrin": {
+            "share": "4/37",
+            "units": 160
+          },
+          "Quin": {
+            "share": "5/74",
+            "units": 100
+          },
+          "Sabe": {
+            "share": "21/74",
+            "units": 420
+          }
+        },
+        "stock/obsidian": {
+          "Bask": {
+            "share": "1",
+            "units": 700
+          }
+        },
+        "stock/ore": {
+          "Eir": {
+            "share": "100/207",
+            "units": 300
+          },
+          "Quin": {
+            "share": "107/207",
+            "units": 321
+          }
+        }
+      },
+      "living_contributor_dawns": 123,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Anso": {
+              "share": "30/133",
+              "units": 300
+            },
+            "Bask": {
+              "share": "5/133",
+              "units": 50
+            },
+            "Eir": {
+              "share": "5/133",
+              "units": 50
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "26/133",
+              "units": 260
+            },
+            "Sabe": {
+              "share": "6/19",
+              "units": 420
+            },
+            "Zinc": {
+              "share": "25/133",
+              "units": 250
+            }
+          },
+          "gini": 0.495301,
+          "hhi": 0.226977
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 3,
+          "people": [
+            "Bask",
+            "Cobb",
+            "Eir",
+            "Enki",
+            "Isko",
+            "Jost",
+            "Orrin",
+            "Quin"
+          ]
+        },
+        "before_payout": {
+          "alive": 3,
+          "people": [
+            "Bask",
+            "Eir",
+            "Isko",
+            "Jost",
+            "Orrin",
+            "Quin"
+          ]
+        }
+      },
+      "stasis_among_survivors": 0.5,
+      "stasis_share_after_contribution": 0.252033,
+      "survival": 0.333333
+    },
+    "program 12": {
+      "alive": [],
+      "asleep": [],
+      "builder_of_record": "Eir",
+      "builders": [
+        "Eir"
+      ],
+      "contributors": [
+        "Eir",
+        "Orrin"
+      ],
+      "first_energy_payout": 1701,
+      "first_input_event": {
+        "Eir": 808,
+        "Orrin": 952
+      },
+      "inputs": {
+        "build/coal": {
+          "Eir": {
+            "share": "1",
+            "units": 130
+          }
+        },
+        "build/obsidian": {
+          "Eir": {
+            "share": "1",
+            "units": 1851
+          }
+        },
+        "build/sulfur": {
+          "Eir": {
+            "share": "1",
+            "units": 130
+          }
+        },
+        "stock/coal": {
+          "Eir": {
+            "share": "1",
+            "units": 270
+          }
+        },
+        "stock/energy": {
+          "Orrin": {
+            "share": "1",
+            "units": 100
+          }
+        }
+      },
+      "living_contributor_dawns": 31,
+      "payouts": {
+        "coal": {
+          "allocation": {
+            "Eir": {
+              "share": "1",
+              "units": 143
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.5,
+          "hhi": 1.0
+        },
+        "energy": {
+          "allocation": {
+            "Eir": {
+              "share": "1",
+              "units": 174
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.5,
+          "hhi": 1.0
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 1,
+          "people": [
+            "Bask",
+            "Cobb",
+            "Enki",
+            "Orrin",
+            "Sabe",
+            "Zinc"
+          ]
+        },
+        "before_payout": {
+          "alive": 0,
+          "people": [
+            "Cobb",
+            "Orrin",
+            "Sabe",
+            "Zinc"
+          ]
+        }
+      },
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.290323,
+      "survival": 0.0
+    },
+    "program 13": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Eir"
+      ],
+      "contributors": [
+        "Eir"
+      ],
+      "first_input_event": {
+        "Eir": 1582
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Eir": {
+            "share": "1",
+            "units": 200
+          }
+        }
+      },
+      "living_contributor_dawns": 18,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.277778,
+      "survival": 0.0
+    },
+    "program 14": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Eir"
+      ],
+      "contributors": [
+        "Eir"
+      ],
+      "first_input_event": {
+        "Eir": 1585
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Eir": {
+            "share": "1",
+            "units": 200
+          }
+        },
+        "build/sabe s": {
+          "Eir": {
+            "share": "1",
+            "units": 20
+          }
+        }
+      },
+      "living_contributor_dawns": 18,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.277778,
+      "survival": 0.0
+    },
+    "program 15": {
+      "alive": [
+        "Isko",
+        "Quin"
+      ],
+      "asleep": [],
+      "builder_of_record": "Isko",
+      "builders": [
+        "Eir",
+        "Isko",
+        "Jost",
+        "Pram",
+        "Quin",
+        "Sabe",
+        "Zinc"
+      ],
+      "contributors": [
+        "Eir",
+        "Isko",
+        "Jost",
+        "Orrin",
+        "Pram",
+        "Quin",
+        "Sabe",
+        "Zinc"
+      ],
+      "first_energy_payout": 5761,
+      "first_input_event": {
+        "Eir": 2013,
+        "Isko": 1807,
+        "Jost": 2087,
+        "Orrin": 3870,
+        "Pram": 5105,
+        "Quin": 4924,
+        "Sabe": 3606,
+        "Zinc": 3935
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Eir": {
+            "share": "189/589",
+            "units": 189
+          },
+          "Isko": {
+            "share": "400/589",
+            "units": 400
+          }
+        },
+        "build/ore": {
+          "Eir": {
+            "share": "535/3581",
+            "units": 535
+          },
+          "Isko": {
+            "share": "789/3581",
+            "units": 789
+          },
+          "Jost": {
+            "share": "25/3581",
+            "units": 25
+          },
+          "Pram": {
+            "share": "1170/3581",
+            "units": 1170
+          },
+          "Quin": {
+            "share": "241/3581",
+            "units": 241
+          },
+          "Sabe": {
+            "share": "329/3581",
+            "units": 329
+          },
+          "Zinc": {
+            "share": "492/3581",
+            "units": 492
+          }
+        },
+        "build/steel": {
+          "Isko": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "build/stone": {
+          "Sabe": {
+            "share": "1",
+            "units": 700
+          }
+        },
+        "build/sulfur": {
+          "Eir": {
+            "share": "1",
+            "units": 370
+          }
+        },
+        "stock/energy": {
+          "Jost": {
+            "share": "17/24",
+            "units": 850
+          },
+          "Orrin": {
+            "share": "5/24",
+            "units": 250
+          },
+          "Quin": {
+            "share": "1/12",
+            "units": 100
+          }
+        },
+        "stock/obsidian": {
+          "Eir": {
+            "share": "21/200",
+            "units": 189
+          },
+          "Pram": {
+            "share": "179/200",
+            "units": 1611
+          }
+        },
+        "stock/ore": {
+          "Jost": {
+            "share": "30/137",
+            "units": 300
+          },
+          "Pram": {
+            "share": "107/137",
+            "units": 1070
+          }
+        },
+        "stock/salt": {
+          "Isko": {
+            "share": "15/17",
+            "units": 750
+          },
+          "Sabe": {
+            "share": "2/17",
+            "units": 100
+          }
+        },
+        "stock/stone": {
+          "Jost": {
+            "share": "1",
+            "units": 700
+          }
+        },
+        "stock/sulfur": {
+          "Eir": {
+            "share": "1",
+            "units": 370
+          }
+        }
+      },
+      "living_contributor_dawns": 140,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Eir": {
+              "share": "0",
+              "units": 0
+            },
+            "Isko": {
+              "share": "2951/2976",
+              "units": 11804
+            },
+            "Jost": {
+              "share": "25/5952",
+              "units": 50
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "25/5952",
+              "units": 50
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.87185,
+          "hhi": 0.983305
+        },
+        "obsidian": {
+          "allocation": {
+            "Eir": {
+              "share": "21/200",
+              "units": 189
+            },
+            "Isko": {
+              "share": "179/200",
+              "units": 1611
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "0",
+              "units": 0
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.84875,
+          "hhi": 0.81205
+        },
+        "ore": {
+          "allocation": {
+            "Eir": {
+              "share": "0",
+              "units": 0
+            },
+            "Isko": {
+              "share": "0",
+              "units": 0
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "117/137",
+              "units": 1170
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "20/137",
+              "units": 200
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.838504,
+          "hhi": 0.750653
+        },
+        "salt": {
+          "allocation": {
+            "Eir": {
+              "share": "0",
+              "units": 0
+            },
+            "Isko": {
+              "share": "0",
+              "units": 0
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "0",
+              "units": 0
+            },
+            "Yosin": {
+              "share": "1",
+              "units": 1
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.888889,
+          "hhi": 1.0
+        },
+        "stone": {
+          "allocation": {
+            "Eir": {
+              "share": "0",
+              "units": 0
+            },
+            "Isko": {
+              "share": "0",
+              "units": 0
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "1",
+              "units": 700
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.875,
+          "hhi": 1.0
+        },
+        "sulfur": {
+          "allocation": {
+            "Eir": {
+              "share": "1",
+              "units": 370
+            },
+            "Isko": {
+              "share": "0",
+              "units": 0
+            },
+            "Jost": {
+              "share": "0",
+              "units": 0
+            },
+            "Orrin": {
+              "share": "0",
+              "units": 0
+            },
+            "Pram": {
+              "share": "0",
+              "units": 0
+            },
+            "Quin": {
+              "share": "0",
+              "units": 0
+            },
+            "Sabe": {
+              "share": "0",
+              "units": 0
+            },
+            "Zinc": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.875,
+          "hhi": 1.0
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 2,
+          "people": [
+            "Eir",
+            "Enki",
+            "Jost",
+            "Orrin",
+            "Pram",
+            "Quin",
+            "Rivo",
+            "Sabe",
+            "Zinc"
+          ]
+        },
+        "before_payout": {
+          "alive": 1,
+          "people": [
+            "Eir",
+            "Enki",
+            "Jost",
+            "Orrin",
+            "Pram",
+            "Quin",
+            "Sabe",
+            "Zinc"
+          ]
+        }
+      },
+      "stasis_among_survivors": 0.0,
+      "stasis_share_after_contribution": 0.264286,
+      "survival": 0.25
+    },
+    "program 16": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Jost"
+      ],
+      "contributors": [
+        "Jost"
+      ],
+      "first_input_event": {
+        "Jost": 2109
+      },
+      "inputs": {
+        "build/ore": {
+          "Jost": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "build/stone": {
+          "Jost": {
+            "share": "1",
+            "units": 300
+          }
+        }
+      },
+      "living_contributor_dawns": 18,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.333333,
+      "survival": 0.0
+    },
+    "program 17": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Juna"
+      ],
+      "contributors": [
+        "Juna"
+      ],
+      "first_input_event": {
+        "Juna": 2215
+      },
+      "inputs": {
+        "build/sand": {
+          "Juna": {
+            "share": "1",
+            "units": 300
+          }
+        },
+        "build/stone": {
+          "Juna": {
+            "share": "1",
+            "units": 683
+          }
+        }
+      },
+      "living_contributor_dawns": 22,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.181818,
+      "survival": 0.0
+    },
+    "program 18": {
+      "alive": [
+        "Usk"
+      ],
+      "asleep": [
+        "Usk"
+      ],
+      "builder_of_record": "Lumo",
+      "builders": [
+        "Esme",
+        "Gord",
+        "Jarl",
+        "Juna",
+        "Lumo"
+      ],
+      "contributors": [
+        "Esme",
+        "Gord",
+        "Jarl",
+        "Juna",
+        "Lumo",
+        "Thal",
+        "Usk",
+        "Vint"
+      ],
+      "first_energy_payout": 4953,
+      "first_input_event": {
+        "Esme": 2714,
+        "Gord": 2732,
+        "Jarl": 3255,
+        "Juna": 3030,
+        "Lumo": 2269,
+        "Thal": 3350,
+        "Usk": 5333,
+        "Vint": 3088
+      },
+      "inputs": {
+        "build/ore": {
+          "Gord": {
+            "share": "1",
+            "units": 755
+          }
+        },
+        "build/sand": {
+          "Juna": {
+            "share": "1",
+            "units": 650
+          }
+        },
+        "build/steel": {
+          "Lumo": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "build/stone": {
+          "Esme": {
+            "share": "472/2429",
+            "units": 944
+          },
+          "Jarl": {
+            "share": "900/2429",
+            "units": 1800
+          },
+          "Juna": {
+            "share": "393/4858",
+            "units": 393
+          },
+          "Lumo": {
+            "share": "1721/4858",
+            "units": 1721
+          }
+        },
+        "stock/coal": {
+          "Esme": {
+            "share": "250/433",
+            "units": 500
+          },
+          "Jarl": {
+            "share": "33/433",
+            "units": 66
+          },
+          "Thal": {
+            "share": "150/433",
+            "units": 300
+          }
+        },
+        "stock/energy": {
+          "Lumo": {
+            "share": "1",
+            "units": 750
+          }
+        },
+        "stock/quartz": {
+          "Usk": {
+            "share": "1",
+            "units": 50
+          }
+        },
+        "stock/stone": {
+          "Juna": {
+            "share": "947/1072",
+            "units": 947
+          },
+          "Vint": {
+            "share": "125/1072",
+            "units": 125
+          }
+        }
+      },
+      "living_contributor_dawns": 158,
+      "payouts": {
+        "coal": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Gord": {
+              "share": "50/433",
+              "units": 100
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "150/433",
+              "units": 300
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "233/433",
+              "units": 466
+            }
+          },
+          "gini": 0.760585,
+          "hhi": 0.422899
+        },
+        "energy": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Gord": {
+              "share": "1/15",
+              "units": 50
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "1/15",
+              "units": 50
+            },
+            "Lumo": {
+              "share": "2/15",
+              "units": 100
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yule": {
+              "share": "11/15",
+              "units": 550
+            }
+          },
+          "gini": 0.785185,
+          "hhi": 0.564444
+        },
+        "stone": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "1",
+              "units": 1022
+            },
+            "Thal": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.875,
+          "hhi": 1.0
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 1,
+          "people": [
+            "Esme",
+            "Gord",
+            "Jarl",
+            "Juna",
+            "Thal",
+            "Turin",
+            "Usk",
+            "Vint"
+          ]
+        },
+        "before_payout": {
+          "alive": 1,
+          "people": [
+            "Esme",
+            "Gord",
+            "Jarl",
+            "Juna",
+            "Thal",
+            "Usk",
+            "Vint"
+          ]
+        }
+      },
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 0.253165,
+      "survival": 0.125
+    },
+    "program 19": {
+      "alive": [
+        "Brim"
+      ],
+      "asleep": [],
+      "builder_of_record": "Brim",
+      "builders": [
+        "Brim"
+      ],
+      "contributors": [
+        "Brim"
+      ],
+      "first_energy_payout": 3230,
+      "first_input_event": {
+        "Brim": 2382
+      },
+      "inputs": {
+        "build/copper": {
+          "Brim": {
+            "share": "1",
+            "units": 2000
+          }
+        },
+        "build/obsidian": {
+          "Brim": {
+            "share": "1",
+            "units": 983
+          }
+        },
+        "build/ore": {
+          "Brim": {
+            "share": "1",
+            "units": 1200
+          }
+        },
+        "build/sand": {
+          "Brim": {
+            "share": "1",
+            "units": 1000
+          }
+        },
+        "build/steel": {
+          "Brim": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "build/sulfur": {
+          "Brim": {
+            "share": "1",
+            "units": 962
+          }
+        },
+        "stock/energy": {
+          "Brim": {
+            "share": "1",
+            "units": 200
+          }
+        },
+        "stock/salt": {
+          "Brim": {
+            "share": "1",
+            "units": 1000
+          }
+        }
+      },
+      "living_contributor_dawns": 28,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Brim": {
+              "share": "115/117",
+              "units": 9200
+            },
+            "Imre": {
+              "share": "2/117",
+              "units": 160
+            }
+          },
+          "gini": 0.482906,
+          "hhi": 0.966396
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 4,
+          "people": [
+            "Crue",
+            "Frey",
+            "Goss",
+            "Hale",
+            "Imre",
+            "Ulmo"
+          ]
+        },
+        "before_payout": {
+          "alive": 3,
+          "people": [
+            "Crue",
+            "Frey",
+            "Hale",
+            "Imre",
+            "Ulmo"
+          ]
+        }
+      },
+      "stasis_among_survivors": 0.0,
+      "stasis_share_after_contribution": 0.0,
+      "survival": 1.0
+    },
+    "program 20": {
+      "alive": [
+        "Usk",
+        "Yoro"
+      ],
+      "asleep": [
+        "Usk",
+        "Yoro"
+      ],
+      "builder_of_record": "Gord",
+      "builders": [
+        "Gord",
+        "Yoro"
+      ],
+      "contributors": [
+        "Gord",
+        "Juna",
+        "Lumo",
+        "Usk",
+        "Vint",
+        "Yoro",
+        "Yule"
+      ],
+      "first_energy_payout": 10225,
+      "first_input_event": {
+        "Gord": 3007,
+        "Juna": 5309,
+        "Lumo": 3285,
+        "Usk": 5332,
+        "Vint": 4810,
+        "Yoro": 15912,
+        "Yule": 7714
+      },
+      "inputs": {
+        "build/coal": {
+          "Gord": {
+            "share": "50/73",
+            "units": 300
+          },
+          "Yoro": {
+            "share": "23/73",
+            "units": 138
+          }
+        },
+        "build/stone": {
+          "Gord": {
+            "share": "61/174",
+            "units": 61
+          },
+          "Yoro": {
+            "share": "113/174",
+            "units": 113
+          }
+        },
+        "stock/coal": {
+          "Gord": {
+            "share": "75/947",
+            "units": 150
+          },
+          "Juna": {
+            "share": "67/1894",
+            "units": 67
+          },
+          "Lumo": {
+            "share": "150/947",
+            "units": 300
+          },
+          "Usk": {
+            "share": "50/947",
+            "units": 100
+          },
+          "Vint": {
+            "share": "15/1894",
+            "units": 15
+          },
+          "Yoro": {
+            "share": "587/947",
+            "units": 1174
+          },
+          "Yule": {
+            "share": "44/947",
+            "units": 88
+          }
+        },
+        "stock/energy": {
+          "Gord": {
+            "share": "3/4",
+            "units": 300
+          },
+          "Lumo": {
+            "share": "1/4",
+            "units": 100
+          }
+        },
+        "stock/stone": {
+          "Gord": {
+            "share": "83/110",
+            "units": 83
+          },
+          "Vint": {
+            "share": "27/110",
+            "units": 27
+          }
+        },
+        "stock/sulfur coal": {
+          "Gord": {
+            "share": "1",
+            "units": 83
+          }
+        }
+      },
+      "living_contributor_dawns": 127,
+      "payouts": {
+        "coal": {
+          "allocation": {
+            "Gord": {
+              "share": "75/361",
+              "units": 150
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "286/361",
+              "units": 572
+            },
+            "Yule": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.797784,
+          "hhi": 0.670813
+        },
+        "energy": {
+          "allocation": {
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Lumo": {
+              "share": "270/281",
+              "units": 540
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "11/281",
+              "units": 22
+            },
+            "Yule": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.845958,
+          "hhi": 0.924773
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 2,
+          "people": [
+            "Juna",
+            "Lumo",
+            "Turin",
+            "Usk",
+            "Vint",
+            "Yoro",
+            "Yule"
+          ]
+        },
+        "before_payout": {
+          "alive": 1,
+          "people": [
+            "Juna",
+            "Lumo",
+            "Usk",
+            "Vint",
+            "Yule"
+          ]
+        }
+      },
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 0.251969,
+      "survival": 0.285714
+    },
+    "program 21": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Anso"
+      ],
+      "contributors": [
+        "Anso"
+      ],
+      "first_input_event": {
+        "Anso": 3418
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Anso": {
+            "share": "1",
+            "units": 165
+          }
+        },
+        "build/resin": {
+          "Anso": {
+            "share": "1",
+            "units": 1000
+          }
+        },
+        "build/sulfur": {
+          "Anso": {
+            "share": "1",
+            "units": 136
+          }
+        }
+      },
+      "living_contributor_dawns": 17,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.235294,
+      "survival": 0.0
+    },
+    "program 22": {
+      "alive": [],
+      "asleep": [],
+      "builder_of_record": "Pike",
+      "builders": [
+        "Pike"
+      ],
+      "contributors": [
+        "Pike"
+      ],
+      "first_energy_payout": 5377,
+      "first_input_event": {
+        "Pike": 4710
+      },
+      "inputs": {
+        "build/clay": {
+          "Pike": {
+            "share": "1",
+            "units": 400
+          }
+        },
+        "build/clay sulfur": {
+          "Pike": {
+            "share": "1",
+            "units": 72
+          }
+        }
+      },
+      "living_contributor_dawns": 10,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Pike": {
+              "share": "0",
+              "units": 0
+            },
+            "Rime": {
+              "share": "1",
+              "units": 50
+            }
+          },
+          "gini": 0.5,
+          "hhi": 1.0
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 1,
+          "people": [
+            "Kova",
+            "Lorn"
+          ]
+        },
+        "before_payout": {
+          "alive": 0,
+          "people": []
+        }
+      },
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.4,
+      "survival": 0.0
+    },
+    "program 23": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Anso"
+      ],
+      "contributors": [
+        "Anso"
+      ],
+      "first_input_event": {
+        "Anso": 5013
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Anso": {
+            "share": "1",
+            "units": 78
+          }
+        }
+      },
+      "living_contributor_dawns": 15,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.266667,
+      "survival": 0.0
+    },
+    "program 24": {
+      "alive": [
+        "Lorn",
+        "Toll",
+        "Xani",
+        "Zane"
+      ],
+      "asleep": [
+        "Xani",
+        "Zane"
+      ],
+      "builder_of_record": "Toll",
+      "builders": [
+        "Lorn",
+        "Toll"
+      ],
+      "contributors": [
+        "Lorn",
+        "Toll",
+        "Xani",
+        "Zane"
+      ],
+      "first_energy_payout": 12017,
+      "first_input_event": {
+        "Lorn": 8278,
+        "Toll": 8182,
+        "Xani": 8345,
+        "Zane": 8459
+      },
+      "inputs": {
+        "build/clay": {
+          "Lorn": {
+            "share": "1",
+            "units": 200
+          }
+        },
+        "build/resin": {
+          "Toll": {
+            "share": "1",
+            "units": 1000
+          }
+        },
+        "stock/energy": {
+          "Lorn": {
+            "share": "1/37",
+            "units": 30
+          },
+          "Xani": {
+            "share": "88/111",
+            "units": 880
+          },
+          "Zane": {
+            "share": "20/111",
+            "units": 200
+          }
+        },
+        "stock/salt": {
+          "Lorn": {
+            "share": "20/583",
+            "units": 20
+          },
+          "Toll": {
+            "share": "33/53",
+            "units": 363
+          },
+          "Xani": {
+            "share": "200/583",
+            "units": 200
+          }
+        }
+      },
+      "living_contributor_dawns": 80,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Lorn": {
+              "share": "0",
+              "units": 0
+            },
+            "Toll": {
+              "share": "11/14",
+              "units": 2200
+            },
+            "Tuvin": {
+              "share": "1/7",
+              "units": 400
+            },
+            "Xani": {
+              "share": "0",
+              "units": 0
+            },
+            "Zane": {
+              "share": "1/14",
+              "units": 200
+            }
+          },
+          "gini": 0.685714,
+          "hhi": 0.642857
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 7,
+          "people": [
+            "Fenin",
+            "Gisek",
+            "Kern",
+            "Lorn",
+            "Tuvin",
+            "Xani",
+            "Zane"
+          ]
+        },
+        "before_payout": {
+          "alive": 3,
+          "people": [
+            "Lorn",
+            "Xani",
+            "Zane"
+          ]
+        }
+      },
+      "stasis_among_survivors": 0.5,
+      "stasis_share_after_contribution": 0.3625,
+      "survival": 1.0
+    },
+    "program 25": {
+      "alive": [
+        "Kern"
+      ],
+      "asleep": [
+        "Kern"
+      ],
+      "builder_of_record": "Kern",
+      "builders": [
+        "Kern"
+      ],
+      "contributors": [
+        "Kern"
+      ],
+      "first_energy_payout": 10017,
+      "first_input_event": {
+        "Kern": 8527
+      },
+      "inputs": {
+        "build/coal": {
+          "Kern": {
+            "share": "1",
+            "units": 950
+          }
+        },
+        "build/salt": {
+          "Kern": {
+            "share": "1",
+            "units": 600
+          }
+        },
+        "stock/energy": {
+          "Kern": {
+            "share": "1",
+            "units": 100
+          }
+        }
+      },
+      "living_contributor_dawns": 20,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Kern": {
+              "share": "1",
+              "units": 100
+            }
+          },
+          "gini": 0.0,
+          "hhi": 1.0
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 5,
+          "people": [
+            "Fenin",
+            "Lorn",
+            "Toll",
+            "Tuvin",
+            "Zane"
+          ]
+        },
+        "before_payout": {
+          "alive": 2,
+          "people": [
+            "Lorn",
+            "Zane"
+          ]
+        }
+      },
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 0.45,
+      "survival": 1.0
+    },
+    "program 26": {
+      "alive": [
+        "Usk"
+      ],
+      "asleep": [
+        "Usk"
+      ],
+      "builder_of_record": "Esme",
+      "builders": [
+        "Esme",
+        "Gord",
+        "Jarl",
+        "Juna",
+        "Urda"
+      ],
+      "contributors": [
+        "Esme",
+        "Gord",
+        "Jarl",
+        "Juna",
+        "Urda",
+        "Usk",
+        "Vint",
+        "Yule"
+      ],
+      "first_energy_payout": 10966,
+      "first_input_event": {
+        "Esme": 8667,
+        "Gord": 9160,
+        "Jarl": 9268,
+        "Juna": 8909,
+        "Urda": 9106,
+        "Usk": 9228,
+        "Vint": 9516,
+        "Yule": 9274
+      },
+      "inputs": {
+        "build/coal": {
+          "Gord": {
+            "share": "100/583",
+            "units": 100
+          },
+          "Urda": {
+            "share": "483/583",
+            "units": 483
+          }
+        },
+        "build/ore": {
+          "Esme": {
+            "share": "28/45",
+            "units": 1064
+          },
+          "Jarl": {
+            "share": "21/190",
+            "units": 189
+          },
+          "Juna": {
+            "share": "457/1710",
+            "units": 457
+          }
+        },
+        "build/timber": {
+          "Esme": {
+            "share": "1",
+            "units": 200
+          }
+        },
+        "stock/energy": {
+          "Vint": {
+            "share": "1",
+            "units": 280
+          }
+        },
+        "stock/ore": {
+          "Jarl": {
+            "share": "345/818",
+            "units": 345
+          },
+          "Juna": {
+            "share": "75/409",
+            "units": 150
+          },
+          "Urda": {
+            "share": "77/409",
+            "units": 154
+          },
+          "Vint": {
+            "share": "169/818",
+            "units": 169
+          }
+        },
+        "stock/quartz": {
+          "Gord": {
+            "share": "241/2083",
+            "units": 241
+          },
+          "Urda": {
+            "share": "1000/2083",
+            "units": 1000
+          },
+          "Usk": {
+            "share": "471/2083",
+            "units": 471
+          },
+          "Vint": {
+            "share": "59/2083",
+            "units": 59
+          },
+          "Yule": {
+            "share": "312/2083",
+            "units": 312
+          }
+        },
+        "stock/stone": {
+          "Vint": {
+            "share": "1",
+            "units": 3
+          }
+        },
+        "stock/sulfur": {
+          "Gord": {
+            "share": "9/14",
+            "units": 450
+          },
+          "Juna": {
+            "share": "3/14",
+            "units": 150
+          },
+          "Usk": {
+            "share": "1/7",
+            "units": 100
+          }
+        }
+      },
+      "living_contributor_dawns": 106,
+      "payouts": {
+        "energy": {
+          "allocation": {
+            "Esme": {
+              "share": "100/1871",
+              "units": 100
+            },
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "750/1871",
+              "units": 750
+            },
+            "Turin": {
+              "share": "150/1871",
+              "units": 150
+            },
+            "Urda": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "521/1871",
+              "units": 521
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "200/1871",
+              "units": 200
+            },
+            "Yule": {
+              "share": "150/1871",
+              "units": 150
+            }
+          },
+          "gini": 0.635863,
+          "hhi": 0.265363
+        },
+        "ore": {
+          "allocation": {
+            "Esme": {
+              "share": "15/409",
+              "units": 30
+            },
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "100/409",
+              "units": 200
+            },
+            "Urda": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "244/409",
+              "units": 488
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "50/409",
+              "units": 100
+            },
+            "Yule": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.755773,
+          "hhi": 0.431974
+        },
+        "quartz": {
+          "allocation": {
+            "Esme": {
+              "share": "100/2083",
+              "units": 100
+            },
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Urda": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "1883/2083",
+              "units": 1883
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yule": {
+              "share": "100/2083",
+              "units": 100
+            }
+          },
+          "gini": 0.838994,
+          "hhi": 0.821798
+        },
+        "stone": {
+          "allocation": {
+            "Esme": {
+              "share": "0",
+              "units": 0
+            },
+            "Gord": {
+              "share": "1",
+              "units": 3
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "0",
+              "units": 0
+            },
+            "Urda": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "0",
+              "units": 0
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yule": {
+              "share": "0",
+              "units": 0
+            }
+          },
+          "gini": 0.875,
+          "hhi": 1.0
+        },
+        "sulfur": {
+          "allocation": {
+            "Esme": {
+              "share": "3/14",
+              "units": 150
+            },
+            "Gord": {
+              "share": "0",
+              "units": 0
+            },
+            "Jarl": {
+              "share": "0",
+              "units": 0
+            },
+            "Juna": {
+              "share": "2/7",
+              "units": 200
+            },
+            "Urda": {
+              "share": "0",
+              "units": 0
+            },
+            "Usk": {
+              "share": "3/14",
+              "units": 150
+            },
+            "Vint": {
+              "share": "0",
+              "units": 0
+            },
+            "Yoro": {
+              "share": "1/7",
+              "units": 100
+            },
+            "Yule": {
+              "share": "1/7",
+              "units": 100
+            }
+          },
+          "gini": 0.52381,
+          "hhi": 0.214286
+        }
+      },
+      "possible_helpers": {
+        "all_dates": {
+          "alive": 1,
+          "people": [
+            "Gord",
+            "Jarl",
+            "Juna",
+            "Thal",
+            "Urda",
+            "Usk",
+            "Vint",
+            "Yule"
+          ]
+        },
+        "before_payout": {
+          "alive": 1,
+          "people": [
+            "Gord",
+            "Jarl",
+            "Juna",
+            "Thal",
+            "Urda",
+            "Usk",
+            "Vint",
+            "Yule"
+          ]
+        }
+      },
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 0.377358,
+      "survival": 0.125
+    },
+    "program 27": {
+      "alive": [
+        "Rudo"
+      ],
+      "asleep": [
+        "Rudo"
+      ],
+      "builders": [
+        "Rudo"
+      ],
+      "contributors": [
+        "Rudo"
+      ],
+      "first_input_event": {
+        "Rudo": 12991
+      },
+      "inputs": {
+        "build/quartz": {
+          "Rudo": {
+            "share": "1",
+            "units": 45
+          }
+        },
+        "build/steel": {
+          "Rudo": {
+            "share": "1",
+            "units": 100
+          }
+        }
+      },
+      "living_contributor_dawns": 13,
+      "payouts": {},
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 0.153846,
+      "survival": 1.0
+    },
+    "program 28": {
+      "alive": [
+        "Bask"
+      ],
+      "asleep": [
+        "Bask"
+      ],
+      "builders": [
+        "Bask"
+      ],
+      "contributors": [
+        "Bask"
+      ],
+      "first_input_event": {
+        "Bask": 17986
+      },
+      "inputs": {
+        "build/obsidian": {
+          "Bask": {
+            "share": "1",
+            "units": 2400
+          }
+        }
+      },
+      "living_contributor_dawns": 1,
+      "payouts": {},
+      "stasis_among_survivors": 1.0,
+      "stasis_share_after_contribution": 1.0,
+      "survival": 1.0
+    },
+    "program 29": {
+      "alive": [
+        "Femin"
+      ],
+      "asleep": [],
+      "builders": [
+        "Femin"
+      ],
+      "contributors": [
+        "Femin"
+      ],
+      "first_input_event": {
+        "Femin": 18194
+      },
+      "inputs": {
+        "build/copper": {
+          "Femin": {
+            "share": "1",
+            "units": 389
+          }
+        },
+        "build/sulfur": {
+          "Femin": {
+            "share": "1",
+            "units": 200
+          }
+        }
+      },
+      "living_contributor_dawns": 1,
+      "payouts": {},
+      "stasis_among_survivors": 0.0,
+      "stasis_share_after_contribution": 0.0,
+      "survival": 1.0
+    },
+    "program 7": {
+      "alive": [],
+      "asleep": [],
+      "builders": [
+        "Noor"
+      ],
+      "contributors": [
+        "Noor"
+      ],
+      "first_input_event": {
+        "Noor": 458
+      },
+      "inputs": {
+        "build/timber": {
+          "Noor": {
+            "share": "1",
+            "units": 800
+          }
+        }
+      },
+      "living_contributor_dawns": 17,
+      "payouts": {},
+      "stasis_among_survivors": null,
+      "stasis_share_after_contribution": 0.235294,
+      "survival": 0.0
+    },
+    "program 8": {
+      "alive": [
+        "Zeld"
+      ],
+      "asleep": [],
+      "builders": [
+        "Zeld"
+      ],
+      "contributors": [
+        "Zeld"
+      ],
+      "first_input_event": {
+        "Zeld": 630
+      },
+      "inputs": {
+        "build/coal": {
+          "Zeld": {
+            "share": "1",
+            "units": 500
+          }
+        },
+        "build/obsidian": {
+          "Zeld": {
+            "share": "1",
+            "units": 136
+          }
+        }
+      },
+      "living_contributor_dawns": 30,
+      "payouts": {},
+      "stasis_among_survivors": 0.0,
+      "stasis_share_after_contribution": 0.0,
+      "survival": 1.0
+    },
+    "program 9": {
+      "alive": [
+        "Kern",
+        "Lorn"
+      ],
+      "asleep": [
+        "Kern"
+      ],
+      "builders": [
+        "Kern"
+      ],
+      "contributors": [
+        "Kern",
+        "Lorn"
+      ],
+      "first_input_event": {
+        "Kern": 655,
+        "Lorn": 7666
+      },
+      "inputs": {
+        "build/fibre": {
+          "Kern": {
+            "share": "1",
+            "units": 1000
+          }
+        },
+        "build/pigment": {
+          "Kern": {
+            "share": "1",
+            "units": 100
+          }
+        },
+        "stock/salt": {
+          "Lorn": {
+            "share": "1",
+            "units": 10
+          }
+        }
+      },
+      "living_contributor_dawns": 51,
+      "payouts": {},
+      "stasis_among_survivors": 0.5,
+      "stasis_share_after_contribution": 0.352941,
+      "survival": 1.0
+    }
+  },
+  "relays": {
+    "1": {
+      "deposits": 0,
+      "first_dawn_in_range": 9,
+      "first_fulfilled": null,
+      "first_ground_survey_in_range": 10,
+      "fulfilled": 0,
+      "surveyors": [
+        "Gisek",
+        "Mosur",
+        "Noor"
+      ]
+    },
+    "2": {
+      "deposits": 0,
+      "first_dawn_in_range": 16,
+      "first_fulfilled": null,
+      "first_ground_survey_in_range": 16,
+      "fulfilled": 0,
+      "surveyors": [
+        "Sono",
+        "Yomin"
+      ]
+    }
+  },
+  "seed": 2101,
+  "sha256": "f773f413ca7b8ad51f426204efc4956552d63c133c9752dfbc23689fc39b0a83",
+  "synthesis": {
+    "anomaly_events": [],
+    "attempts": {
+      "nothing": 45,
+      "refused": 109,
+      "success": 55
+    },
+    "blows": 0,
+    "failure_rate": 0.45,
+    "first_observed_depth": {
+      "bitter herb": 1,
+      "blend to": 1,
+      "clay sulfur": 1,
+      "coarse grinding": 1,
+      "combine to": 1,
+      "crush coal": 1,
+      "finely ground": 1,
+      "grind obsidian": 1,
+      "herb timber": 1,
+      "i grind": 1,
+      "make another": 1,
+      "make one": 1,
+      "make volatile": 1,
+      "medicinal draught": 2,
+      "obsidian edged": 1,
+      "precision ground": 1,
+      "reinforced digging": 1,
+      "repeat established": 1,
+      "repeat exact": 1,
+      "repeat previous": 1,
+      "repeat small": 1,
+      "reproduce known": 1,
+      "resonant lens": 1,
+      "resonant optical": 1,
+      "sabe s": 1,
+      "second attempt": 1,
+      "sulfur coal": 1,
+      "sulfur ore": 1,
+      "test one": 1,
+      "test repeat": 2,
+      "trying volatile": 1,
+      "use exactly": 1,
+      "volatile fuel": 2
+    },
+    "force": 0,
+    "multiple_recipes_same_name": [
+      "bitter herb",
+      "volatile fuel"
+    ],
+    "other_use_effects": {},
+    "recipes": {
+      "custom": 55,
+      "recursive": 6
+    },
+    "success_rate": 0.55,
+    "traits": {
+      "durability": {
+        "explicit_use": 0,
+        "synthesis": 6
+      },
+      "edge": {
+        "explicit_use": 0,
+        "synthesis": 20
+      },
+      "insulation": {
+        "explicit_use": 0,
+        "synthesis": 11
+      },
+      "mark": {
+        "explicit_use": 0,
+        "synthesis": 11
+      },
+      "medicinal": {
+        "explicit_use": 1,
+        "synthesis": 12
+      },
+      "optics": {
+        "explicit_use": 0,
+        "synthesis": 19
+      },
+      "resonance": {
+        "explicit_use": 0,
+        "synthesis": 18
+      },
+      "volatility": {
+        "explicit_use": 0,
+        "synthesis": 37
+      }
+    }
+  }
+}
