@@ -1024,3 +1024,21 @@ def test_bidirectional_wire_energy_and_remote_let_for_programs():
     assert "You passed" in sent and "lost on the way" in sent
     assert any(isinstance(m, dict) and m.get("from") == p2.name and m.get("text") == "settlement" for m in hub.mail)
     w.audit()
+
+
+def test_day0_starter_machines_colocate_with_owners_and_preserve_locks():
+    for seed in (2101, 3101, 3102, 3103):
+        w = OpenWorld(seed, people=50)
+        centers = w.settlement_centers
+        prog_logs = {e["number"]: e for e in w.log if e.get("kind") == "program" and e.get("day") == 1}
+        for z in w.programs.values():
+            owner = w.people[z.by]
+            assert z.at == owner.at
+            assert any(dist(z.at, c) <= 8 for c in centers)
+            assert prog_logs[z.n]["at"] == tuple(z.at)
+            assert z.lock and z.lock in owner.memory
+            assert f"{z.at[0]},{z.at[1]}" in owner.memory
+            if z.does.get("deep"):
+                assert z.at in w.sites and w.sites[z.at]["what"] == E and w.sites[z.at].get("deep")
+                assert w.depth(z.at) is not None
+        w.audit()

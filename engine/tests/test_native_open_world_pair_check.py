@@ -27,8 +27,8 @@ def test_preflight_and_negative_controls():
         check_arrivals(a, b)
 
 
-def test_admission_depends_on_survival_at_day_40():
-    """Controlled occupancy contrast with no intervening economic activity."""
+def test_exogenous_admission_is_independent_of_survival_at_day_40():
+    """Controlled occupancy contrast with replace_dead=False emits identical arrivals."""
     a, b = [OpenWorld(5401, people=50) for _ in range(2)]
     for day in (10, 20, 30):
         for w in (a, b):
@@ -41,6 +41,5 @@ def test_admission_depends_on_survival_at_day_40():
     for w in (a, b):
         w.day = 40
         w._process_arrivals()
-    assert [len(w.arrivals) for w in (a, b)] == [3, 4]
-    with pytest.raises(ValueError, match="arrival"):
-        check_arrivals(a, b)
+    assert [len(w.arrivals) for w in (a, b)] == [4, 4]
+    check_arrivals(a, b)

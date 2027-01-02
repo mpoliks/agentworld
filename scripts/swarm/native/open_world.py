@@ -504,6 +504,7 @@ class OpenWorldMixin:
         self._apply_starting_diversity()
         self._seed_biome_deposits()
         self._join_stores()
+        self._relocate_starter_machines()
         self._plan_regional_drift()
         self.audit()
 
@@ -559,6 +560,49 @@ class OpenWorldMixin:
             if s["what"] == E and a not in self.of:
                 self.of[a] = min(range(len(self.stores)), key=lambda i: (dist(a, self.stores[i]["at"]), i))
         self.level()
+
+    def _relocate_starter_machines(self):
+        """Co-locate Day-0 starter machines with their owners inside settlements and preserve lock words in memory."""
+        if not self.programs:
+            return
+        rng = random.Random(f"{self.seed}:starter_machines")
+        centers = list(getattr(self, "settlement_centers", ()))
+        deep_sites = sorted(a for a, s in self.sites.items() if s["what"] == E and s.get("deep"))
+        moved: dict[int, tuple[int, int]] = {}
+        for z in sorted(self.programs.values(), key=lambda m: m.n):
+            p = self.people.get(z.by)
+            if not p:
+                continue
+            if centers and all(dist(p.at, c) > 8 for c in centers):
+                cx, cy = centers[(z.n - 1) % len(centers)]
+                p.at = (
+                    max(1, min(self.size - 2, cx + rng.randint(-3, 3))),
+                    max(1, min(self.size - 2, cy + rng.randint(-3, 3))),
+                )
+            if z.does.get("deep") and deep_sites:
+                deep_at = min(deep_sites, key=lambda a: (dist(a, p.at), a))
+                z.at = deep_at
+                p.at = deep_at
+            else:
+                z.at = tuple(p.at)
+            moved[z.n] = tuple(z.at)
+            own_note = f'{z.name[0].upper()}{z.name[1:]} at {z.at[0]},{z.at[1]} is mine: {z.about}. Its lock opens to the word "{z.lock}".'
+            if z.lock and z.lock not in p.memory:
+                p.memory = f"{p.memory} {own_note}".strip()
+        for entry in self.log:
+            if entry.get("kind") == "program" and entry.get("number") in moved:
+                entry["at"] = moved[entry["number"]]
+            elif entry.get("kind") == "day" and entry.get("day") == self.day:
+                entry["people"] = {q.name: [list(q.at), int(q.awake), q.has[E], len(q.memory)] for q in self.living()}
+                if "programs" in entry and isinstance(entry["programs"], dict):
+                    for key in list(entry["programs"]):
+                        n = int(key) if str(key).isdigit() else None
+                        if n in moved:
+                            row = entry["programs"][key]
+                            if isinstance(row, list) and row:
+                                row[0] = list(moved[n])
+                            elif isinstance(row, dict) and "at" in row:
+                                row["at"] = list(moved[n])
 
     def _place_anomalies(self):
         """Place spaced, unlabeled sensory anomalies across the continent (isolated RNG)."""
@@ -1050,6 +1094,15 @@ class OpenWorldMixin:
         z.code, z.about = raw, str(x.get("what") or z.about)[:80]
         self.note("rewrite", by=p.name, number=z.n, maker=z.by, code=raw)
         return f"{z.name} now runs this code. It keeps what it kept."
+
+    def program_act(self, z, x):
+        if isinstance(x, dict) and str(x.get("do", "")) == "remove" and self.is_writing(x.get("to") or ""):
+            try:
+                full = {"to": "", "what": "", "units": 0, "text": "", **x}
+                return f"remove: {self.do_remove(z, full)}"
+            except No as e:
+                return f"not done: remove: {e}"
+        return super().program_act(z, x)
 
     def do_remove(self, p, x):
         if self.is_writing(x.get("to") or ""):
@@ -2005,7 +2058,7 @@ class OpenWorldMixin:
         if self.replace_dead and living_now < self.initial_people:
             need = min(2, self.initial_people - living_now)
             to_spawn.extend(["replacement"] * need)
-        elif self.day % ARRIVAL_INTERVAL == 0 and living_now < max_pop:
+        elif self.day % ARRIVAL_INTERVAL == 0 and (not self.replace_dead or living_now < max_pop):
             to_spawn.append("frontier_wanderer")
 
         if not to_spawn:
