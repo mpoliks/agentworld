@@ -35,7 +35,7 @@ HOSTS = {  # name: (model, endpoint)
 }
 
 NONE = {"deepseek41": HOSTS["deepseek41"], "qwen4": HOSTS["qwen4"], "nemotron35": HOSTS["nemotron35"], "inkling2mini": HOSTS["inkling2mini"], "solarmini": HOSTS["solarmini"], "hy41flash": ("tencent/hy4.1-flash", "deepinfra/fp4"),
-        "gemma4": ("google/gemma-4-26b-a4b-it", "inworld/us"), "particle1": ("particle-ai/particle-1", "particle-ai/fp8"), "ling31flash": ("inclusionai/ling-3.1-flash", "antdigital/fp8")}  # fmt: skip
+        "gemma4": ("google/gemma-4-26b-a4b-it", "primeintellect/bf16"), "particle1": ("particle-ai/particle-1", "particle-ai/fp8"), "ling31flash": ("inclusionai/ling-3.1-flash", "antdigital/fp8")}  # fmt: skip
 
 
 MORE = {"kimi31pro": ("moonshotai/kimi-k3.1-pro", "kt/mxfp4"), "sonnet56": ("anthropic/claude-sonnet-5.6", "anthropic"), "sol62": ("openai/gpt-6.2-sol", "openai"), "grok47": ("x-ai/grok-4.7", "xai"), "minimax4": ("minimax/minimax-m4", "fireworks"),

@@ -30,3 +30,7 @@ Nothing about credit, firms or the price of thinking. Three days on one map are 
 - **A relay is hidden until somebody has come within 8 tiles of it.** Before that no act, order, refusal or list gives away where it stands or what it takes.
 - **What comes into sight on the way is told during the day:** relays, landmarks, steles and writings on the ground. Until now only places and beings were, and the rest was seen the next morning. The scenes of the shootout were played that way.
 - The old stones on this map say nothing of trade or truces. Antigravity rewords those that do before the long run.
+
+## Before the first answer
+
+The host that served gemma4 until 1 January (`inworld/us`) is no longer listed. From here on the same model is asked at `primeintellect/bf16`, which serves it at full precision. Gemma's answers in older worlds came from the old host.
