@@ -498,7 +498,7 @@ def test_frames_hold_every_day_whole_and_end_as_it_ended(path: Path):
 
     shown = [c["i"] for f in frames for c in f["comms"]]
     drawn = [a["i"] for f in frames for a in f["arcs"]]
-    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] in ("say", "give", "wrote", "orders", "force", "build", "born", "broken", "asleep", "woke", "died", "relay") and not (e["kind"] == "give" and carried(e))]  # what machines hand over by order is told at the machine
+    assert sorted({*shown, *drawn}) == [i for i, e in enumerate(log) if e["kind"] == "combine" and e["outcome"] != "nothing" or e["kind"] in ("signal", "post", "say", "give", "wrote", "orders", "force", "build", "born", "broken", "asleep", "woke", "died", "relay") and not (e["kind"] == "give" and carried(e))]  # what machines hand over by order is told at the machine
     assert len(shown) == len(set(shown)) and len(drawn) == len(set(drawn))
     for f in frames:
         assert f["comms_total"] == len(f["comms"]) and f["arcs_total"] == len(f["arcs"])
@@ -585,6 +585,9 @@ def test_the_ground_is_the_one_the_history_was_played_on(path: Path):
     left = next((e for e in game["log"] if e["kind"] == "stores"), None)
     assert [s["most"] for s in ground["stores"]] == ([round(m / 100, 1) for m in left["most"]] if left else [])
     old = path.stem.startswith("grown")
+    if path.stem.startswith("open"):
+        assert ground["size"] == 139
+        return
     assert ground["size"] == (20 if old else 28) and ("regions" not in ground if old else {r["what"] for r in ground["regions"]} == {"energy", "ore", "coal", "sand", "copper", "salt"})
     for region in ground.get("regions", []):
         assert 0 <= region["x"] < 28 and 0 <= region["y"] < 28 and 0 < region["places"] <= region["of"]

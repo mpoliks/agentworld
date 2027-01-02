@@ -521,3 +521,19 @@ def test_every_spring_is_fed_from_a_store_also_one_that_opens_later():
         if any(w.sites[x]["what"] == E for x in w.sites.keys() - before):
             break
     assert any(w.sites[x]["what"] == E for x in w.sites.keys() - before) and all(w.depth(x) is not None for x in wells())
+
+
+def test_whether_there_is_a_way_down_is_said_in_words_that_cannot_mean_too_deep():
+    w = OpenWorld(2101, people=50)
+    a = w.awake()[0]
+    w.engineer = lambda text, shares: ({"deep": 0.7}, "pump")
+    a.at = (16, 115)  # on this map ten beings fed a pump here that could never work
+    w.bring(a, "iron", 4800)
+    assert "there is no way down to it from this place, for any machine" in w.view(a.name)
+    w.act(a.name, {"do": "build", "to": "new", "what": "48 iron", "units": 0, "text": "a deep pump"})
+    z = list(w.programs.values())[-1]
+    w.bring(z, E, 500)
+    assert "no way down to the deep energy from this place" in w.lacks(z, w.sites[z.at], z.at)
+    a.at = (11, 112)
+    page = w.view(a.name)
+    assert "a machine for it gets down to it from this place" in page and "reached from here" not in page

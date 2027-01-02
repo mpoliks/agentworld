@@ -20,6 +20,7 @@ from itertools import pairwise
 from scripts.swarm.native.anything import Anything
 from scripts.swarm.native.industry import Industry
 from scripts.swarm.native.institutions_v2 import Followers
+from scripts.swarm.native.open_world import OpenWorld
 from scripts.swarm.native.regions import STRIDE, Regions
 from scripts.swarm.native.sandbox import REACH, Sandbox, dist
 from scripts.swarm.native.shared import Apart, Shared
@@ -139,14 +140,16 @@ def rebuild(game: dict):
 
     Worlds of different kinds have different ground. Which one it was is not written in a history, so each kind is tried, and the
     one is taken in which every place where somebody gathered is there and holds what was gathered, and the stores are as big as in the log.
+    A place that opened in a rift later on is not on the first morning's ground, and need not be.
     """
     log = game.get("log") or []
     dug = {(tuple(e["at"]), e["what"]) for e in log if e["kind"] == "gather" and "at" in e and e.get("source") not in ("wind", "sun")}
     stores = next((e["most"] for e in log if e["kind"] == "stores"), None)
     if not dug and not stores:
         return None
-    people = len(game.get("minds") or {}) - sum(e["kind"] == "born" for e in log)
-    for kind in (Shared, Apart) if stores else (Anything,) if any(e["kind"] == "began" for e in log) else (Sandbox, Regions, Industry):
+    dug -= {(tuple(e["at"]), e["what"]) for e in log if e["kind"] == "world_event" and e.get("what") and e.get("at")}
+    people = len(game.get("minds") or {}) - sum(e["kind"] in ("born", "arrival") for e in log)
+    for kind in (Shared, Apart, OpenWorld) if stores else (Anything,) if any(e["kind"] == "began" for e in log) else (Sandbox, Regions, Industry):
         try:
             w = kind(int(game.get("seed") or 0), people=people)
         except (ValueError, KeyError, IndexError, AssertionError):

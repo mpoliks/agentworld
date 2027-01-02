@@ -1395,11 +1395,16 @@ class OpenWorld(OpenWorldMixin, Relays):
         p = self.people.get(viewer) if viewer else None
         clear = bool(p and (at in self.surveyed.get(viewer, ()) or p.has["lens"] >= 100 or at == p.at))
         if clear:
-            return super().about_site(at)
+            d = self.depth(at)
+            way = "a machine for it gets down to it from this place" if s.get("deep") else "there is no way down to it from this place, for any machine"
+            return f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])}" + ("" if d is None else f"; the store under this part of the world lies {d:.1f} deep, and {way}") + ")"
         label = SENSORY_DEPOSIT.get(s["what"], "unfamiliar mineral seam")
         rich = "abundant" if s["left"] >= 3000 else "modest" if s["left"] >= 1200 else "scarce"
         deep = ", faint deep hum underfoot" if s.get("deep") else ""
         return f"{rich} {label} at {at[0]},{at[1]}{deep}"
+
+    def lacks(self, p, s, at):
+        return super().lacks(p, s, at).replace("no energy lies deep down in this place", "there is no way down to the deep energy from this place, for any machine, however big; other places have one")
 
     def in_sight(self, p):
         """A line each for the relays, the landmarks, the steles and the loose writings that p can see from where it stands."""

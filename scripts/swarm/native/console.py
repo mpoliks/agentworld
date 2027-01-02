@@ -339,6 +339,9 @@ def _pieces(day: int, rows: list[tuple[int, dict]], where: dict, minds: dict[str
         if k == "give" and e["to"] == GROUND:
             units, said = round(float(e.get("units", 0)) / 100.0, 2), words(e)
             comms.append({**piece, "kind": "put down", "to": GROUND, "what": e["what"], "units": units, **said, "text": f"put {units:g} {e['what']} on the ground{': ' if said['text'] else ''}{said['text']}"})
+        elif k == "give" and str(e["to"]).startswith("anomaly"):  # a landmark has no place among the people and the machines to draw a line to
+            units, said = round(float(e.get("units", 0)) / 100.0, 2), words(e)
+            comms.append({**piece, "to": e["to"], "what": e["what"], "units": units, **said, "text": f"put {units:g} {e['what']} into {e['to']}{': ' if said['text'] else ''}{said['text']}"})
         elif k == "give":
             arc(i, "give", by, e["to"], what=e["what"], units=round(float(e.get("units", 0)) / 100.0, 2), **words(e), **{k: e[k] for k in ("by_orders", "times") if k in e})
             gifts += by in minds and e["to"] in minds
