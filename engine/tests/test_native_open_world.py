@@ -59,9 +59,12 @@ def test_diverse_starting_states_and_freed_voice():
     assert "with names and numbers, so that a reader who knows nothing else" not in how_text
     assert "in your own words" in how_text and "what you noticed, remember, suspect, doubt or intend" in how_text
     rules_text = w.rules()
-    assert "THE WIDE LAND, BIOMES & STRANGE PLACES" in rules_text
+    assert "THE WIDE LAND" in rules_text
     assert "LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS" in rules_text
     assert "reaches them wherever they are" not in rules_text
+    # No prescriptive physics spoilers in rules() — let agents discover terrain, hearth, anomaly, and recipe physics!
+    for spoiler in ("heat furnaces further", "regrow faster", "sharing a shelter", "anomaly 1", "place matter into them"):
+        assert spoiler not in rules_text, spoiler
     # the form of acts says the same as the rules, and neither speaks of what holds for the whole land
     assert "wherever they are" not in how_text and f"for those within {HEAR_LOCAL} tiles" in how_text
     assert "search all writings" not in how_text and "all public books" not in how_text and "all that can be read from where you are" in how_text
@@ -201,9 +204,12 @@ def test_open_compound_synthesis_local_recipes_tonic_and_sealant():
     assert "waking takes less energy" in used
     assert w.cost(a, "live", w.live) < cost_before
 
-    # Failed synthesis consumes small sample and preserves audit
+    # Failed synthesis consumes small sample and preserves audit (procedural chatter is rejected, not named as a substance!)
     fail = w.act(a.name, {"do": "combine", "to": "", "what": "stone and resin", "units": 1, "text": ""})
-    assert "nothing new formed" in fail
+    assert "nothing new held together" in fail
+    chatter = w.act(a.name, {"do": "combine", "to": "", "what": "stone and resin", "units": 1, "text": "test one repeat small"})
+    assert "nothing new held together" in chatter
+    assert "test one" not in w.matter and "repeat small" not in w.matter
     w.audit()
 
 
@@ -437,7 +443,8 @@ def test_view_register_fogged_relays_ruin_steles_and_equal_length_metrics():
     assert "Wind here:" not in v
     how = w.how(sandbox_run.HOW)
     assert "writes in both with every answer" in w.rules() and "you write in both with every answer" in how and "leave either" not in how
-    assert any(getattr(r, "ancient", False) and r.n >= 101 for r in w.writings.values())
+    # Zero Day-0 researcher-authored ruin steles: all steles are 100% agent-authored!
+    assert not w.writings
 
     # Visiting near a relay reveals it and remembers it in KNOWN RELAYS
     r1 = next(iter(w.relays.values()))
@@ -480,12 +487,15 @@ def test_nothing_gives_a_relay_away_before_it_is_seen():
 
 def test_what_comes_into_sight_during_the_day_is_told_during_the_day():
     w = OpenWorld(2014, people=50)
-    a, x = w.awake()[0], next(iter(w.anomalies.values()))
-    old = next(r for r in w.writings.values() if r.posted)
+    a, b = w.awake()[:2]
+    x = next(iter(w.anomalies.values()))
+    w.bring(b, "clay", 100)
+    assert "Posted writing 1" in w.act(b.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Water lies south."})
+    posted = w.writings[1]
     w.be_at(a, x.at)
     assert f"Strange landmarks in sight: {x.name}" in w.glance(a.name)
-    w.be_at(a, old.at)
-    assert f"{old.name} at" in w.glance(a.name)
+    w.be_at(a, posted.at)
+    assert f"{posted.name} at" in w.glance(a.name)
 
 
 def test_a_copy_knows_what_its_parent_knew():

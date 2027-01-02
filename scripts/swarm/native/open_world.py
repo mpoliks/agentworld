@@ -200,18 +200,6 @@ ANOMALY_KINDS: dict[str, dict] = {
 }
 ANOMALY_ORDER = tuple(ANOMALY_KINDS)
 
-# Weathered Day-0 ruin steles left by vanished predecessors (strictly atmospheric & non-coaching)
-RUIN_FRAGMENTS = (
-    "Three seasons after the western springs sank two palms, we cached our iron by the ridge and walked south. Whoever reads this: test the salt before you trust it.",
-    "Whoever feeds the dark pillars without a witness feeds a mouth they cannot shut. We argued seven nights and left it cold.",
-    "Boundary of the red gully. Strangers welcome to share the hearth until first light; those who take without asking are remembered here by name.",
-    "We counted nineteen days from the basalt escarpment to the salt pans. Half turned back when the dust closed in. Do not travel without resin or clear glass.",
-    "The first mark on this stone was carved by Sela, who swore the hollow smelled of rain before any mist appeared. Nobody believed her until the moss woke.",
-    "Here stood the old bell-post before the wind tore its frame down. Leave word of which passes stay open when the rifts tremble.",
-    "Two caravans swore a truce on this slab and broke it before the moon turned. A mark on stone outlives the hand that cuts it.",
-    "If you find clear six-sided shards in the pale gravel, keep them dry. We traded ours too cheaply to travellers from the east.",
-)
-
 # ------------------------------------------------------------------ 12 Non-Economic Existential Temperaments
 
 TEMPERAMENTS = (
@@ -227,15 +215,6 @@ TEMPERAMENTS = (
     "You are bold and willing to take risks that others shy away from when something unusual appears.",
     "You are curious about how different substances react and like experimenting with raw matter.",
     "You care about reputation and keeping your word once you have put your hand to a mark.",
-)
-
-CRAFT_RUMORS = (
-    "Somebody once mentioned that fusing iron with coal in a hot fire makes something far tougher than iron alone.",
-    "An old traveller swore that baking clay with clear quartz yields a shell that shrugs off heat and weather.",
-    "Word in the scrub says steeping bitter herbs with salt makes a draught that steadies a fading mind.",
-    "A glassmaker once claimed that grinding glass with quartz sharpens distant sight and carries signals far.",
-    "You half-remember a trick: mixing amber resin with yellow sulfur makes a dark pitch that stops leaks and rust.",
-    "Someone stained a boundary stone with red clay and resin; the mark never weathered away.",
 )
 
 
@@ -267,23 +246,50 @@ MAT_TRAITS: dict[str, set[str]] = {
 }
 
 
-def _offline_chemist(mats: list[str], text: str) -> dict:
-    """Deterministic physical-property composer for open-ended custom synthesis (replaceable with an LLM judge live)."""
+CRAFT_NOUNS = frozenset({
+    "alloy", "slag", "paste", "tar", "pitch", "mortar", "plaster", "cement", "glaze", "glass",
+    "prism", "scope", "mirror", "lens", "lamp", "beacon", "optic", "salve", "balm", "draught",
+    "tea", "elixir", "remedy", "tonic", "poultice", "tincture", "powder", "flare", "fuel", "charge",
+    "torch", "spark", "bomb", "ash", "char", "ink", "dye", "stain", "paint", "varnish", "wax",
+    "oil", "grease", "brick", "tile", "shell", "plate", "blade", "edge", "cord", "rope", "cloth",
+    "seal", "mask", "banner", "charm", "idol", "totem", "relic", "mosaic", "crystal", "shard",
+    "wire", "foil", "flux", "dust", "cake", "rod", "tube", "compound", "resin", "metal",
+})
+CHEMIST_NOISE = frozenset({
+    "a", "an", "the", "of", "with", "and", "from", "made", "for", "into", "using", "to", "in",
+    "on", "by", "or", "as", "is", "it", "this", "that", "my", "our", "their", "your", "try",
+    "test", "testing", "make", "making", "repeat", "another", "small", "large", "big", "one",
+    "two", "three", "check", "see", "sample", "batch", "experiment", "mix", "combine", "blend",
+    "first", "second", "third", "again", "just", "some", "more", "little", "quick", "simple",
+    "trial", "run", "new", "attempt", "craft",
+})
+
+
+def _offline_chemist(mats: list[str], text: str) -> dict | None:
+    """Deterministic physical-property composer for open-ended custom synthesis (returns None for non-craft chatter)."""
     low = text.lower()
+    raw_words = re.findall(r"[a-z]+", low)
+    nouns = [w for w in raw_words if w in CRAFT_NOUNS]
+    if not nouns:
+        return None
     traits: set[str] = set()
     for m in mats:
         traits |= MAT_TRAITS.get(m, set())
     if any(w in low for w in ("lamp", "prism", "mirror", "scope", "optic", "glass", "beacon")):
         traits.add("optics")
-    if any(w in low for w in ("balm", "draught", "salve", "tea", "elixir", "remedy", "tonic")):
+    if any(w in low for w in ("balm", "draught", "salve", "tea", "elixir", "remedy", "tonic", "tincture", "poultice")):
         traits.add("medicinal")
     if any(w in low for w in ("bomb", "flare", "fuel", "charge", "spark", "powder", "torch")):
         traits.add("volatility")
-    if any(w in low for w in ("mask", "banner", "idol", "charm", "seal", "mosaic", "totem", "relic")):
+    if any(w in low for w in ("mask", "banner", "idol", "charm", "seal", "mosaic", "totem", "relic", "ink", "dye", "stain", "paint")):
         traits.add("mark")
-    # Build a clean canonical short name from the description or materials
-    words = [w for w in re.findall(r"[a-z]+", low) if w not in ("a", "an", "the", "of", "with", "and", "from", "made", "for", "into", "using")]
-    slug = " ".join(words[:2]) if words else f"{mats[0]}-{mats[1]} blend"
+    noun = nouns[0]
+    idx = raw_words.index(noun)
+    prev = raw_words[idx - 1] if idx > 0 else ""
+    if prev and prev not in CHEMIST_NOISE and len(prev) >= 3:
+        slug = f"{prev} {noun}"
+    else:
+        slug = f"{mats[0]} {noun}"
     if slug in OPEN_MATTER or slug == E:
         slug = f"{mats[0]} {slug}"
     return {"name": slug[:28], "traits": sorted(traits)[:3], "yield": 0.72, "desc": text[:100]}
@@ -413,7 +419,6 @@ class OpenWorldMixin:
         self._apply_starting_diversity()
         self._seed_biome_deposits()
         self._join_stores()
-        self._seed_ruin_steles()
         self._plan_regional_drift()
         self.audit()
 
@@ -540,49 +545,19 @@ class OpenWorldMixin:
             for skill in rng.sample((*b_info["native"], "building"), k=min(2, len(b_info["native"]) + 1)):
                 p.habit[skill] = rng.randint(6, 16)
 
-            # Axis 3: Fragmentary prior memories & rumors (no global omniscient map)
+            # Axis 3: Fragmentary sensory memory (no global map or recipe spoilers)
             mem_bits = [f"You woke in the {b_info['label']}: {b_info['sense']}."]
-            if self.anomalies and rng.random() < 0.65:
+            if self.anomalies and rng.random() < 0.45:
                 anom = rng.choice(list(self.anomalies.values()))
                 dx, dy = anom.at[0] - p.at[0], anom.at[1] - p.at[1]
                 ns = "south" if dy > 4 else "north" if dy < -4 else ""
                 ew = "east" if dx > 4 else "west" if dx < -4 else ""
                 direction = f"{ns}{ew}" or "nearby"
                 mem_bits.append(f"A half-remembered rumour speaks of {anom.clue} somewhere to the {direction}.")
-            if rng.random() < 0.45:
-                mem_bits.append(rng.choice(CRAFT_RUMORS))
             p.memory = " ".join(mem_bits)
 
             # Axis 4: Existential temperament (non-economic)
             self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
-
-    def _seed_ruin_steles(self):
-        """Place weathered Day-0 ruin steles (IDs 101+) near regional valleys to break blank-page cold start."""
-        rng = random.Random(f"{self.seed}:ruins")
-        centers = list(getattr(self, "settlement_centers", ()))
-        if not centers:
-            return
-        occupied = {*self.sites, *(r.at for r in self.relays.values()), *(a.at for a in self.anomalies.values())}
-        fragments = list(RUIN_FRAGMENTS)
-        rng.shuffle(fragments)
-        count = min(len(centers), len(fragments))
-        for idx in range(count):
-            cx, cy = centers[idx]
-            at = None
-            for _ in range(25):
-                ax = max(1, min(self.size - 2, cx + rng.randint(-3, 3)))
-                ay = max(1, min(self.size - 2, cy + rng.randint(-3, 3)))
-                if (ax, ay) not in occupied:
-                    at = (ax, ay)
-                    occupied.add(at)
-                    break
-            if at is None:
-                continue
-            wid = 101 + idx
-            r = Writing(wid, "stone", holder=None)
-            r.at, r.posted, r.ancient = at, True, True
-            r.lines.append(("ancient hand", fragments[idx]))
-            self.writings[wid] = r
 
     def _plan_regional_drift(self):
         """Schedule a deterministic continental push+pull (desiccation in one valley, bloom in a distant valley)."""
@@ -1117,33 +1092,33 @@ class OpenWorldMixin:
         if recipe:
             out_name, eff, desc = recipe
             traits = sorted(MAT_TRAITS.get(out_name, set()))
-        elif len(desc_text) >= 6:
-            # Open-ended custom synthesis! Judge physical properties & register as a conserved substance
-            judge = self.chemist or _offline_chemist
-            spec = judge(chosen, desc_text)
-            out_name = re.sub(r"\s+", " ", str(spec.get("name") or "").strip().lower())[:28]
-            if not out_name or out_name == E:
-                out_name = f"{chosen[0]}-{chosen[1]} craft"
-            eff = max(0.35, min(0.90, float(spec.get("yield", 0.72))))
-            traits = list(spec.get("traits") or ())
-            desc = str(spec.get("desc") or desc_text)[:120]
-            if out_name not in self.matter:
-                self.matter = (*self.matter, out_name)
-                self.custom_compounds[out_name] = {
-                    "inputs": chosen,
-                    "traits": traits,
-                    "desc": desc,
-                    "maker": p.name,
-                    "day": self.day,
-                }
         else:
-            # Failed blind trial without a craft description consumes a small sample (0.50 of each)
-            sample = min(50, qty)
-            for m in chosen:
-                p.has[m] -= sample
-                self.used[m] += sample
-            self.note("combine", by=p.name, inputs=chosen, outcome="nothing", got=0)
-            return f"You tried combining {', '.join(chosen)} (using {coin(sample)} of each), and nothing new formed. Describe what you are crafting in \"text\" to try a custom blend."
+            spec = (self.chemist or _offline_chemist)(chosen, desc_text) if len(desc_text) >= 4 else None
+            if spec:
+                # Open-ended custom synthesis! Judge physical properties & register as a conserved substance
+                out_name = re.sub(r"\s+", " ", str(spec.get("name") or "").strip().lower())[:28]
+                if not out_name or out_name == E:
+                    out_name = f"{chosen[0]}-{chosen[1]} compound"
+                eff = max(0.35, min(0.90, float(spec.get("yield", 0.72))))
+                traits = list(spec.get("traits") or ())
+                desc = str(spec.get("desc") or desc_text)[:120]
+                if out_name not in self.matter:
+                    self.matter = (*self.matter, out_name)
+                    self.custom_compounds[out_name] = {
+                        "inputs": chosen,
+                        "traits": traits,
+                        "desc": desc,
+                        "maker": p.name,
+                        "day": self.day,
+                    }
+            else:
+                # Failed trial without a physical craft form consumes a small sample (0.50 of each)
+                sample = min(50, qty)
+                for m in chosen:
+                    p.has[m] -= sample
+                    self.used[m] += sample
+                self.note("combine", by=p.name, inputs=chosen, outcome="nothing", got=0)
+                return f"You tried combining {', '.join(chosen)} (using {coin(sample)} of each), and nothing new held together."
 
         bonus = 1.15 if any(not z.gone and z.does.get("fire") and dist(p.at, z.at) <= REACH for z in self.programs.values()) else 1.0
         for m in chosen:
@@ -1494,11 +1469,10 @@ class OpenWorld(OpenWorldMixin, Relays):
         base = super().rules()
         extra = f"""
 
-THE WIDE LAND, BIOMES & STRANGE PLACES
-- This land spans {self.size} by {self.size} tiles across six distinct terrains (Basalt Highlands, Alkali Flats, Red Badlands, Volcanic Rift, Scrub Steppe, and Crystalline Frontier). Steep basalt and volcanic rifts take more effort to cross; cold ridges take more energy to endure; volcanic rifts heat furnaces further; scrub steppes regrow faster; sharing a shelter with awake companions eases the night.
-- Deposits at a distance look only as they appear to the eye until you inspect them or carry a lens.
-- Across the frontier stand unexplained ancient landmarks (called "anomaly 1", "anomaly 2", ...). Nobody knows from the outset what they do; you may inspect them or place matter into them to see how they answer.
-- Beyond raw matter ({", ".join(OPEN_RAWS)}) and fired iron and glass, pairs of materials can be tested together with "combine" to discover new compounds. Only those who discover or learn a combination know it.
+THE WIDE LAND
+- This land spans {self.size} by {self.size} tiles across varied terrain, weather, and seasons. What each place yields, hides, or demands is learned by walking and working it.
+- Deposits at a distance look only as they appear to the eye until you look closer with "inspect".
+- Raw matter ({", ".join(OPEN_RAWS)}) and fired goods can be tested together with "combine"; what forms or holds depends on the materials themselves.
 
 LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
 - Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
