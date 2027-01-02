@@ -1092,6 +1092,12 @@ class OpenWorldMixin:
         bits += [r.name for r in sorted(self.writings.values(), key=lambda w: w.n) if not r.gone and r.holder == q.name]
         return ", ".join(bits)
 
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+        for attr in ("known_sites", "known_machines", "known_anomalies", "known_steles", "known_recipe_pairs"):
+            if not hasattr(self, attr):
+                setattr(self, attr, {})
+
     def _record_sightings(self, p):
         """Record strictly personal, as-last-observed ground truth so beings never forget places/landmarks they saw."""
         if getattr(p, "kind", None) != "being":
@@ -1102,7 +1108,14 @@ class OpenWorldMixin:
         k_sites = self.known_sites.setdefault(p.name, {})
         for at, s in self.sites.items():
             if at == p.at or (dist(at, p.at) <= reach_site and (at in surveyed or has_lens)):
-                k_sites[at] = {"what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
+                k_sites[at] = {"measured": True, "what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
+            elif dist(at, p.at) <= SEE:
+                prev = k_sites.get(at)
+                if prev is None or not prev.get("measured", "what" in prev):
+                    label = SENSORY_DEPOSIT.get(s["what"], "unfamiliar mineral seam")
+                    rich = "abundant" if s["left"] >= 3000 else "modest" if s["left"] >= 1200 else "scarce"
+                    deep_hint = ", faint deep hum" if s.get("deep") else ""
+                    k_sites[at] = {"measured": False, "looks": f"{rich} {label}{deep_hint}", "day": self.day}
         k_mach = self.known_machines.setdefault(p.name, {})
         for z in self.programs.values():
             if not z.gone and not z.carrier and dist(z.at, p.at) <= SEE:
@@ -1123,6 +1136,7 @@ class OpenWorldMixin:
         if getattr(p, "kind", None) == "being" and p.at in self.sites:
             s = self.sites[p.at]
             self.known_sites.setdefault(p.name, {})[tuple(p.at)] = {
+                "measured": True,
                 "what": s["what"],
                 "left": s["left"],
                 "deep": bool(s.get("deep")),
@@ -1518,12 +1532,12 @@ class OpenWorldMixin:
         return said
 
     def look_up(self, p, whose, which, text):
-        """Free book lookup (matching 'Words take nothing'), supporting 'early'/'oldest'/'first' to read the start."""
+        """Free book lookup (matching 'Words take nothing'), supporting 'early'/'oldest' to read the start."""
         every = self.book(whose)[which]
         raw = str(text or "").strip().lower()
         words = re.findall(r"\w+", raw)
         name = f"your {which} book" if whose == p.name else f"the public book of {whose}"
-        if raw in ("early", "oldest", "first", "start"):
+        if raw in ("early", "oldest"):
             found = list(every)
             room = self.rooms["found"]
             some = []
@@ -1732,7 +1746,7 @@ class OpenWorldMixin:
         for at, s in self.sites.items():
             if dist(at, p.at) <= reach:
                 seen_set.add(at)
-                k_sites[at] = {"what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
+                k_sites[at] = {"measured": True, "what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
                 found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
         for r in self.relays.values():
             if dist(r.at, p.at) <= max(reach, SEE_RELAY):
@@ -2123,31 +2137,46 @@ class OpenWorldMixin:
                 for p in self.awake():
                     d_here = dist(p.at, tuple(dr["at"]))
                     if dr["event"] == "regional_desiccation" and d_here <= dr["radius"]:
-                        self.tell(p, "The local springs run noticeably shallower this morning; dry salt crust widens along the vents.")
+                        self.tell(p, "The local springs run noticeably shallower this morning.")
                     elif dr["event"] == "regional_bloom" and d_here <= dr["radius"]:
                         self.tell(p, "Warm subterranean tremors open richer seepage through the ground around you.")
                     elif dr["event"] == "regional_bloom" and d_here > dr["radius"] and rng.random() < 0.20:
                         dx, dy = dr["at"][0] - p.at[0], dr["at"][1] - p.at[1]
                         ns = "south" if dy > 6 else "north" if dy < -6 else ""
                         ew = "east" if dx > 6 else "west" if dx < -6 else ""
-                        self.tell(p, f"Distant low tremors roll in from the {ns}{ew or 'horizon'}, and the air smells faintly of damp clay and fresh sulfur.")
+                        self.tell(p, f"Distant low tremors roll in from the {ns}{ew or 'horizon'}.")
 
-    def _spawn_newcomer(self, rng: random.Random, at: tuple[int, int], reason: str):
-        """Spawn a blank-slate newcomer through super().born() using isolated arrivals RNG (zero self.rng perturbation)."""
+    def _arrival_name(self, name_rng: random.Random) -> str:
+        """Disjoint newcomer name namespace so founder copies can never collide with or shift arrival endowments."""
+        onsets = ("Ar", "Br", "Cl", "Dr", "El", "Fr", "Gr", "Hr", "Il", "Kr", "Or", "Pr", "Qu", "Sr", "Tr", "Ul", "Vr", "Wr", "Yr", "Zr")
+        vowels = ("a", "e", "i", "o", "u")
+        codas = ("ld", "nd", "rk", "st", "th", "vn")
+        for _ in range(1000):
+            cand = name_rng.choice(onsets) + name_rng.choice(vowels) + name_rng.choice(codas)
+            if cand not in self.people:
+                return cand
+        idx = 1
+        while f"Arr{idx}" in self.people:
+            idx += 1
+        return f"Arr{idx}"
+
+    def _spawn_newcomer(self, name_rng: random.Random, endow_rng: random.Random, at: tuple[int, int], reason: str):
+        """Spawn a blank-slate newcomer with independent name and endowment RNG streams (zero cross-arm coupling)."""
+        chosen_name = self._arrival_name(name_rng)
         saved_rng, saved_names = self.rng, self.names
         try:
-            self.rng, self.names = rng, []
+            self.rng, self.names = name_rng, [chosen_name]
             p = super().born(at, parent=None)
         finally:
             self.rng, self.names = saved_rng, saved_names
         name = p.name
-        start_e = rng.randint(1800, 2800)
+        start_e = endow_rng.randint(1800, 2800)
         self.bring(p, E, start_e)
         b_info = self.biomes.info(at)
-        if rng.random() < 0.55:
-            self.bring(p, rng.choice(b_info["native"]), 200)
-        p.habit = Counter({rng.choice((*b_info["native"], "building")): rng.randint(6, 12)})
-        self.temperaments[name] = rng.choice(TEMPERAMENTS)
+        if endow_rng.random() < 0.55:
+            self.bring(p, endow_rng.choice(b_info["native"]), 200)
+        p.habit = Counter({endow_rng.choice((*b_info["native"], "building")): endow_rng.randint(6, 12)})
+        self.temperaments[name] = endow_rng.choice(TEMPERAMENTS)
         p.memory = (
             f"You arrived on day {self.day} at the rim of the {b_info['label']} ({b_info['sense']}), "
             f"knowing nobody here and carrying no record of what came before. "
@@ -2162,12 +2191,11 @@ class OpenWorldMixin:
         return p
 
     def _process_arrivals(self):
-        """Generational / frontier newcomer turnover using isolated seed:arrivals:day RNG.
+        """Generational / frontier newcomer turnover using isolated per-slot RNG streams.
 
         By default (replace_dead=False), arrivals follow a strictly exogenous fixed schedule every ARRIVAL_INTERVAL
-        days so matched --think-scale arms receive identical newcomer energy inflows regardless of deaths.
+        days so matched --think-scale arms receive identical newcomers, endowments, and traits regardless of copies or deaths.
         """
-        rng = random.Random(f"{self.seed}:arrivals:{self.day}")
         living_now = len(self.living())
         max_pop = self.initial_people + max(3, self.initial_people // 25)
         to_spawn: list[str] = []
@@ -2182,16 +2210,18 @@ class OpenWorldMixin:
             return
 
         centers = list(getattr(self, "settlement_centers", ()))
-        for reason in to_spawn:
-            if centers and rng.random() < 0.75:
-                cx, cy = rng.choice(centers)
+        for wave_idx, reason in enumerate(to_spawn):
+            name_rng = random.Random(f"{self.seed}:arrival_name:{self.day}:{wave_idx}")
+            endow_rng = random.Random(f"{self.seed}:arrival_endow:{self.day}:{wave_idx}")
+            if centers and endow_rng.random() < 0.75:
+                cx, cy = endow_rng.choice(centers)
                 # Spawn at valley rim (5-10 tiles out) so newcomers walk in as strangers and encounter steles/locals
-                dx = rng.choice((-1, 1)) * rng.randint(5, 10)
-                dy = rng.choice((-1, 1)) * rng.randint(5, 10)
+                dx = endow_rng.choice((-1, 1)) * endow_rng.randint(5, 10)
+                dy = endow_rng.choice((-1, 1)) * endow_rng.randint(5, 10)
                 at = (max(1, min(self.size - 2, cx + dx)), max(1, min(self.size - 2, cy + dy)))
             else:
-                at = (rng.randrange(2, self.size - 2), rng.randrange(2, self.size - 2))
-            self._spawn_newcomer(rng, at, reason)
+                at = (endow_rng.randrange(2, self.size - 2), endow_rng.randrange(2, self.size - 2))
+            self._spawn_newcomer(name_rng, endow_rng, at, reason)
 
         # Keep latest morning "day" log snapshot synchronized with arriving newcomers
         for entry in reversed(self.log):
@@ -2325,7 +2355,7 @@ class OpenWorld(OpenWorldMixin, Relays):
                 lines.append(f"Biome: {b['label']} ({b['sense']}).")
                 drift_kind, drift_sev = self._active_drift_at(p.at)
                 if drift_kind == "regional_desiccation" and drift_sev > 0.0:
-                    lines.append("Seasonal shift here: local springs are drying out and dry salt crust widens along the vents.")
+                    lines.append("Seasonal shift here: local springs are drying out.")
                 elif drift_kind == "regional_bloom" and drift_sev > 0.0:
                     lines.append("Seasonal shift here: warm tremors and rich seepage swell the ground.")
                 lines.append(fog_places)
@@ -2347,12 +2377,18 @@ class OpenWorld(OpenWorldMixin, Relays):
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
         seen_lines = []
-        far_sites = sorted(
-            ((at, rec) for at, rec in self.known_sites.get(name, {}).items() if dist(at, p.at) > SEE),
+        far_measured = sorted(
+            ((at, rec) for at, rec in self.known_sites.get(name, {}).items() if dist(at, p.at) > SEE and rec.get("measured", "what" in rec)),
             key=lambda kv: (dist(kv[0], p.at), -kv[1]["day"]),
         )[:14]
-        if far_sites:
-            seen_lines.append("Places you have seen: " + "; ".join(f"{rec['what']} at {at[0]},{at[1]} (about {coin(rec['left'])}{', deep' if rec.get('deep') else ''}, day {rec['day']})" for at, rec in far_sites) + ".")
+        if far_measured:
+            seen_lines.append("Places you have measured: " + "; ".join(f"{rec['what']} at {at[0]},{at[1]} (about {coin(rec['left'])}{', deep' if rec.get('deep') else ''}, day {rec['day']})" for at, rec in far_measured) + ".")
+        far_unmeasured = sorted(
+            ((at, rec) for at, rec in self.known_sites.get(name, {}).items() if dist(at, p.at) > SEE and not rec.get("measured", "what" in rec)),
+            key=lambda kv: (dist(kv[0], p.at), -kv[1]["day"]),
+        )[:14]
+        if far_unmeasured:
+            seen_lines.append("Unmeasured places you have seen: " + "; ".join(f"{rec['looks']} at {at[0]},{at[1]} (day {rec['day']})" for at, rec in far_unmeasured) + ".")
         far_mach = sorted(
             ((n, rec) for n, rec in self.known_machines.get(name, {}).items() if dist(rec["at"], p.at) > SEE),
             key=lambda kv: (dist(kv[1]["at"], p.at), -kv[1]["day"]),
@@ -2391,7 +2427,8 @@ THE WIDE LAND
 LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
 - Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
 - Your private book is yours alone; your public mark is seen only by those who come within {SEE} tiles of you. There is no global wall of shared pages.
-- With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign". A scroll can also be handed to a machine (and handed out again by it), and a program sees the writings it holds."""
+- With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign". A scroll can also be handed to a machine (and handed out again by it), and a program sees the writings it holds.
+- What matter, made things, machines or writings you carry can be seen by anybody within {REACH} tiles of you (and looked at with "inspect"). How much energy you hold is seen by nobody but you."""
         # Remove contradictory global-reach line from legacy Crews rules
         base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
         base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
@@ -2433,6 +2470,8 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             ('"all" to search all writings and all public books,', '"all" to search all that can be read from where you are,'),
             ('lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away.', 'lock: "to" a machine, several, or "all", "text" the word (or "co-lock Name" to share a two-key lock with someone in sight so neither can change its lock or orders alone; "co-lock transfer Name" passes your seat with another holder in reach; "co-lock drop" steps down); "" takes the lock away.'),
             ('"text" what it is, "to" its parts', '"text" what it is (start with "seal: " for an unforgeable personal mark), "to" its parts'),
+            ("You know nothing of earlier days but that note and what stands in your books.", "You know nothing of earlier days but that note, what stands in your books, and the places, machines, landmarks, relays and mixtures you have seen."),
+            ('or "" for the last lines.', '"" for the last lines, or "early" for the earliest lines.'),
         ):
             out = out.replace(old, new)
         out += (

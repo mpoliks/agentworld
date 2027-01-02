@@ -1144,6 +1144,88 @@ def test_face_to_face_visible_carry_inspect_rumor_distance_free_lookup_and_step_
     w2.audit()
 
 
+def test_claude_review_memory_wording_docs_pickle_and_unmeasured_sightings():
+    import pickle
+
+    w = OpenWorld(2028, people=50)
+    a = w.awake()[0]
+    sulfur_at = next(at for at, s in w.sites.items() if s["what"] == "sulfur")
+    near_at = (min(w.size - 2, sulfur_at[0] + 2), sulfur_at[1])
+    far_at = ((sulfur_at[0] + 40) % w.size, (sulfur_at[1] + 40) % w.size)
+
+    # 1. Unmeasured site seen from afar is remembered by look only, never reveals material/amount, never overwrites measured
+    a.at = near_at
+    w._record_sightings(a)
+    a.at = far_at
+    v_unm = w.view(a.name)
+    assert "Unmeasured places you have seen:" in v_unm
+    assert f"pungent yellow crust at {sulfur_at[0]},{sulfur_at[1]}" in v_unm
+    assert f"sulfur at {sulfur_at[0]},{sulfur_at[1]}" not in v_unm
+
+    a.at = sulfur_at
+    w.act(a.name, {"do": "inspect", "to": "", "what": "", "units": 0, "text": ""})
+    a.at = far_at
+    assert "Places you have measured: " in w.view(a.name) and f"sulfur at {sulfur_at[0]},{sulfur_at[1]}" in w.view(a.name)
+    assert f"pungent yellow crust at {sulfur_at[0]},{sulfur_at[1]}" not in w.view(a.name)
+
+    # Re-visiting within SEE without re-inspecting MUST NOT overwrite measured entry
+    a.at = near_at
+    w._record_sightings(a)
+    a.at = far_at
+    assert f"sulfur at {sulfur_at[0]},{sulfur_at[1]}" in w.view(a.name)
+    assert w.known_sites[a.name][sulfur_at]["measured"] is True
+
+    # 2. Seasonal desiccation / far bloom tremor notices contain no spurious material names
+    dry = next(dr for dr in w.regional_drifts if dr["event"] == "regional_desiccation")
+    bloom = next(dr for dr in w.regional_drifts if dr["event"] == "regional_bloom")
+    w.day = dry["start"] + 1
+    for p in w.awake():
+        p.news.clear()
+        p.at = tuple(dry["at"])
+    w.awake()[-1].at = ((bloom["at"][0] + 50) % w.size, (bloom["at"][1] + 50) % w.size)
+    dry["announced"] = bloom["announced"] = False
+    w._continental_events()
+    dry_news = " ".join(w.awake()[0].news).lower()
+    assert "shallower" in dry_news and "salt" not in dry_news
+    v_dry = w.view(w.awake()[0].name).lower()
+    assert "local springs are drying out." in v_dry and "salt crust" not in v_dry
+    bloom_src = w._continental_events.__code__.co_consts
+    assert not any(isinstance(c, str) and "clay" in c and "sulfur" in c for c in bloom_src)
+
+    # 3. how() does not contradict personal recall
+    how = w.how(sandbox_run.HOW)
+    assert "You know nothing of earlier days but that note and what stands in your books." not in how
+    assert "places, machines, landmarks, relays and mixtures you have seen" in how
+
+    # 4. rules() explains visible carried goods & hidden energy
+    rules = w.rules()
+    assert "can be seen by anybody within 2 tiles of you" in rules
+    assert "How much energy you hold is seen by nobody but you." in rules
+
+    # 5. 'early' documented in how(), and 'first'/'start' still search as ordinary words
+    assert '"early" for the earliest lines.' in how
+    w.book(a.name)["private"] = [
+        (1, "plain opening note"),
+        (2, "second entry here"),
+        (3, "this has the word first inside"),
+        (4, "this has the word start inside"),
+    ]
+    res_first = w.act(a.name, {"do": "read", "to": "private", "what": "", "units": 0, "text": "first"})
+    assert "third" not in res_first and "word first inside" in res_first and "plain opening note" not in res_first
+    res_start = w.act(a.name, {"do": "read", "to": "private", "what": "", "units": 0, "text": "start"})
+    assert "word start inside" in res_start and "plain opening note" not in res_start
+
+    # 6. Pre-c90d612 saved pickle missing the five recall dicts loads & views cleanly via __setstate__
+    raw = pickle.dumps(w)
+    w_old = pickle.loads(raw)
+    for attr in ("known_sites", "known_machines", "known_anomalies", "known_steles", "known_recipe_pairs"):
+        delattr(w_old, attr)
+    w_old.__setstate__(w_old.__dict__.copy())
+    w_old.come_near(w_old.awake()[0])
+    assert "DAY" in w_old.view(w_old.awake()[0].name)
+    w.audit()
+
+
 def test_owners_of_old_machines_remember_the_land_where_they_stand():
     """They are moved beside their machines after their memory was written, and it has to be true of the new place."""
     for seed in (2102, 3101, 3102, 3103):
