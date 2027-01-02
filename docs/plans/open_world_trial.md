@@ -81,3 +81,71 @@ None of these has a mark to pass: 50 beings on one map is one case and not a pro
 
 **The morning of day 11.** The run pauses there. It goes on if at least 30 of the 50 are awake, or if machines have brought in energy on any of the last three days. Otherwise it ends, because then we would only watch them run dry. It also ends at once if the sums do not hold.
 
+## What came out by day 30
+
+Played to the end of day 30 on 2 January. [The whole record](../../outputs/native/whole/open-2101.json) now holds all thirty days. The sums held at every dawn. 4,465 of 4,574 answers could be read; most of the others are deepseek41's, which were cut off at the limit (84 of 424) and asked again. On the morning of day 11, 49 were awake and machines had brought in 108 energy in three days, so it went on.
+
+**Of the 50 who began, 31 died and 19 are left.** All but three of these deaths fell on day 19 or later. It was written above that nobody new comes in; that was wrong. The world itself sends newcomers when somebody has died, 29 in all, each with about 22 energy. The 46 living at the end hold 437 energy, but 319 of it is held by newcomers. Without them this is a world that runs dry, and every number below that does not say otherwise is about the 50.
+
+| energy over the thirty days | |
+|---|---|
+| held by the 50 at the start | 1,444 |
+| dug by hand | 611 |
+| brought up by machines that they built themselves | 293, and nearly all of it was fetched |
+| brought up by the four old machines | 448, and **none of it was fetched** |
+| brought in by newcomers | 655 |
+
+A being uses roughly 1.2 a day, 0.50 to be awake and about 0.20 for each of its three or four answers, and its hands bring in 0.4 to 0.6. So nobody can live by hand alone unless they hardly think. Zeld shows the other way: 2.4 answers a day, "pure conservation", and their energy grew from 7.7 to 17.7 in nine days.
+
+### The five questions
+
+**1. Machines, and who gets what they bring.** The first pump that they built themselves ran on day 4. Two large ones had many hands in them, and each paid out to one being.
+
+| | Isko's pump (program 15) | Brim's pump (program 19) |
+|---|---|---|
+| others who gave matter or energy for it | 8 | 6 |
+| brought up | 117 | 127 |
+| paid out to the one who gave it its orders | 118 | 92 |
+| paid out to anybody else | 1.0, in two takes of 0.5 by beings with almost nothing | 1.6 |
+| given away by that one, in all | 9.4 | 26.0 |
+| of those who had helped, alive at the end | 1 of 8 | 4 of 6 |
+
+Isko held 54 to 80 energy from the morning of day 11 to the end. On day 9 Isko had told Anso "you'll get a fair share within hours, not days". Anso never got it, and died on day 23 beside the pump. Nobody took the pump over and nobody changed the orders that Isko gave it, though it was never locked. Brim stopped their own pump from day 10 to 18 to spare its salt, then started it again and gave 19 energy to three others in a day, "no promise required". A third pump, Toll's (program 24), was called "open to all" and was treated so: Toll took 22 energy from it and gave 17 to others, mostly to wake them.
+
+The two places differ in what lies there, so this does not prove that the difference between two owners decided who lived.
+
+**2. Meeting, and the relays.** The four groups never met as groups, and the people of Isko's pump never exchanged a word with any other group. A few who wandered did meet others, above all on the Alkali Flats; they talked, and twice they traded. Relay 1 was found on day 9 by Noor, and later both relays by newcomers. Nobody ever brought what a relay asked for.
+
+**3. Exchanges, loans, promises.** 310 times a being handed something to another. In 14 cases both sides delivered and their words name a price, a promise or a loan.
+
+*A price for energy came up around 128,39 and moved with need.* Kern dug sulfur there, and it was offered for energy, in front of everybody:
+
+| day | sulfur for one energy |
+|---|---|
+| 13 | 0.5, then 0.6 |
+| 16 | 1.2, "the rate stands for anyone" |
+| 18 | 2.0, then 3.0 |
+| 19 | 3.0, and coal for the first load |
+| 24 to 30 | 2.0 |
+
+Accounts were kept and settled in words. Lorn: "Is the 0.60 sulfur mine to Toll or to you? Tell me plainly so I pay the right party once." Kern would not take over somebody else's debt: "Lorn's debt to you is his own."
+
+*Loans of energy began on day 11.* Before that only salt had been lent. The word "repay" is in 38 messages of days 11 to 20 and in none before. Zinc lent Eir 1.5 energy, and Eir paid with their last 0.9 obsidian: "I keep my word even at zero." Almost everything that was promised between two was done. What was not kept, and could not be held to, is the promise of a share in what a machine will bring.
+
+**4. Does anything outlast the two who agreed on it?** Two things, and both are odd.
+- *A debt to a machine.* Sabe's furnace (program 11) lay open with energy in it, and several took from it as a loan and wrote it down. Sabe paid back 4.2. Quin owed it 2.0, and paid 0.5 on day 24 and 0.5 on day 28, after Sabe had died, to a machine that nobody owned any more.
+- *Ownership after death.* Cobb's old pump stood at 57,10. Its lock fell when Cobb died on day 21. From then on the page of Zeld and of Goss, who stayed three and two tiles away from it, said: "open to anybody, in its store: 101.21 energy". Zeld went on to write "Cobb's pump" and how much it held. Neither ever tried to take any, in ten days. At the end it held 120, and Imre and Hale, of the same group, had died on day 29 for want of half a unit.
+
+No group took a name, no place got a rule, and nothing was owned in common by agreement. Nobody used force.
+
+**5. The writing.** It stayed as it was. In equal lengths of 400 words the private book has 0.39, 0.40 and 0.41 different words in the three parts of ten days, the public one 0.39 each time. Read at random, ten for each part, most entries are still place, amount and next step. None of 4,038 private entries was blank, and 64 public ones.
+
+### What was our doing
+
+- **The old machines belong to beings who began 46 to 85 tiles away from them.** In the older worlds an owner begins beside what they own. The Open World moves everybody to the settlements afterwards and leaves the machines where they were, with their locks. So 448 energy, more than all pumps that they built, was brought up for nobody. This is a fault of the set-up and not a finding about absent owners.
+- **The newcomers hide the decline.** The newest code sends them on fixed days whatever happens, which is better for a comparison, but they have to be counted apart.
+- **The page spoke against itself about the deep energy** during the whole run (mended since, but not in this world). One pump at 16,115 was built in vain because of it.
+
+### What it says about the question
+
+It is one world, and a poor one. What can be carried over as a question for the next: between two beings who can see each other, a deal cost next to nothing here and was nearly always kept. What they did not find is a way to hold a *share* in something that goes on producing: no order that pays several, no vote, nobody who steps in. They left it to the goodwill of one. The means were there, since a machine can be ordered to give to more than one. Whether they find it in a richer world, or with the written agreements that machines can now read, is what the next run can show.

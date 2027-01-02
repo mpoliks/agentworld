@@ -135,6 +135,9 @@ def words_of(e: dict) -> dict[str, str]:
     return {k: str(v) for k, v in said.items() if v}
 
 
+AT_DAWN = ("stores", "arrival", "world_event", "drought")  # written down right after a dawn, before anybody has done anything
+
+
 def rebuild(game: dict):
     """The world as it was on the first morning, made again from its seed; None if what the log says does not agree with it.
 
@@ -309,7 +312,7 @@ class Archive:
         if not self.mornings:
             return 1, max((e["day"] for e in self.log), default=1)
         last = max(self.mornings)
-        begun = self.game.get("demo") or any(e["kind"] != "stores" for e in self.log[self.mornings[last] + 1 :])
+        begun = self.game.get("demo") or any(e["kind"] not in AT_DAWN for e in self.log[self.mornings[last] + 1 :])
         return max(1, min(self.mornings) - 1), last if begun else last - 1
 
     def rows(self, day: int) -> list[tuple[int, dict]]:

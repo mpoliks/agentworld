@@ -1392,12 +1392,12 @@ def _summary(path: Path) -> dict:
     except ValueError:  # the log does not stand last
         head = json.loads(raw)
     gap = b" " if b'"kind": "' in raw else b""
-    n = {k: raw.count(b'"kind":' + gap + b'"' + k.encode() + b'"') for k in ("day", "look", "gather", "say", "book", "wrote", "born", "orders", "ways")}
+    n = {k: raw.count(b'"kind":' + gap + b'"' + k.encode() + b'"') for k in ("day", "look", "gather", "say", "book", "wrote", "born", "arrival", "orders", "ways")}
     name = str(head.get("name") or path.stem)
     return {
         "name": name,
         "days": n["day"],
-        "beings": len(head.get("minds") or {}) - n["born"],
+        "beings": len(head.get("minds") or {}) - n["born"] - n["arrival"],  # who was there at the beginning
         "models": n["look"] > 0 and not head.get("demo"),
         "books": n["book"] > 0,
         "pages": n["wrote"] > 0,

@@ -40,6 +40,6 @@ To be read with one fault of the engine in mind: a body that walks by itself sta
 
 `relays-crews-bare-free-live-shared-1752b.json` and `relays-crews-bare-free-live-shared-1752b-think25.json` are the same three days played again, after that fault was mended. What changed and how the four compare is at the end of [the plan for crews](../../../docs/plans/crews.md).
 
-# The first three days of the Open World
+# Thirty days of the Open World
 
-`open-2101.json` is the trial of the Open World on map 2101: 50 beings and nine models. What it was to show, and what came out, is in [the plan](../../../docs/plans/open_world_trial.md).
+`open-2101.json` is the Open World on map 2101, days 1 to 30: 50 beings, 29 newcomers and nine models. The first three days were a trial. What it was to show, and what came out, is in [the plan](../../../docs/plans/open_world_trial.md).

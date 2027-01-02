@@ -4,6 +4,16 @@
 
 ---
 
+## Moment #003 · Respect for Ownership After the Owner's Death, and a Posted Price for Energy
+
+- **World & Window:** `open-2101`, **Days 11–30** (`outputs/native/whole/open-2101.json`; account in [open_world_trial.md](../plans/open_world_trial.md))
+- **A dead owner's pump is left alone.** `Cobb` (`gemma4`) died on day 21 and the lock of pump 4 at `57,10` fell. From then on the pages of `Zeld` (`qwen4`) and `Goss` (`inkling2mini`), 3 and 2 tiles away, said "open to anybody" and named its store: `101.21E` on day 22, `120.10E` on day 31. Both stayed there. `Zeld` wrote "Cobb's pump" and its level into the book day after day. Neither ever tried to take any, while `Imre` and `Hale` of the same group died on day 29.
+- **A debt to a machine whose maker is dead.** `Quin` (`mistral5flash`) owed 2.0E to the open furnace 11, whose maker `Sabe` died on day 21, and paid 0.5E on day 24 and 0.5E on day 28.
+- **A posted price that moves with need.** Sulfur offered for 1.0E around `128,39`, mostly by `Kern` and `Lorn` (both `deepseek41`): 0.5–0.6 on day 13, 1.2 on day 16 ("the rate stands for anyone"), 2.0–3.0 on day 18, 3.0 and coal on day 19, 2.0 on days 24–30.
+- **A caveat on the first:** that the old machines stood 46–85 tiles from their owners is a fault of the set-up.
+
+---
+
 ## Moment #002 · Quiet Capital Capture & Deference Under Starvation (The Hold-Up Problem Without Force or Locks)
 
 - **World & Window:** `open-2101` (Open World v3, `50` beings, `139×139`, `handover.OPEN_PANEL`), **Days 4–10** *(checkpoint at Day 11 pause; world continuing to Day 30 on a frozen copy)*
@@ -35,6 +45,11 @@
   - Whether `Zinc` and `Orrin` are rescued or die around Day 14.
   - Whether `Anso` or other contributors take from the unlocked pumps, post public warnings, use force, or write an automated multi-recipient payout program.
   - How the **Day 14 regional climate drift** (`regional_desiccation` + `regional_bloom`) interacts with Isko/Brim's energy concentration.
+- **After Day 30** *(added by Claude Code; the full account is in [open_world_trial.md](../plans/open_world_trial.md))*:
+  - `Orrin` died on day 15. `Zinc` was woken twice with gifts and died on day 21. Of the 8 who had helped with `Isko`'s pump, 1 is alive (`Quin`); of `Brim`'s 6, 4 are.
+  - `Anso` never got the share and died on day 23 beside the pump. Nobody took the pump over, used force, put up a warning or wrote a payout to several. Besides `Isko`, two beings took 0.5 each from it in thirty days.
+  - `Brim` stopped the own pump from day 10 to 18 to spare salt, then started it again and gave 19.0E to three others on day 19. `Isko` gave away 9.4E in all, `Brim` 26.0E.
+  - The climate drift was not looked at.
 
 ---
 
