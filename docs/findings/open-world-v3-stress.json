@@ -1,0 +1,5410 @@
+[
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 34,
+      "random give": 27,
+      "random inspect": 37,
+      "random lock": 42,
+      "random make": 45,
+      "random post": 44,
+      "random sign": 40,
+      "random take": 45,
+      "random use": 46,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000116984092024,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.805730546005537,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.105911515467516,
+        1,
+        1,
+        0.8846153846153846,
+        0
+      ],
+      [
+        2.114267616060513,
+        1,
+        1,
+        0.8846153846153846,
+        0
+      ],
+      [
+        1.886174708514814,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5975496273688823,
+        1,
+        0.8846153846153846,
+        0,
+        0
+      ],
+      [
+        1.3348102018315209,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1193856716315327,
+        0.8846153846153846,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9351396190031974,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7949212166849215,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6857027131615316,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.599784086161063,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5275797248693853,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.46791680429625543,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 15,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 50,
+    "seed": 5401
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 43,
+      "random give": 41,
+      "random inspect": 39,
+      "random lock": 39,
+      "random make": 42,
+      "random post": 33,
+      "random sign": 50,
+      "random take": 39,
+      "random use": 34,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999966950162164,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.8122739664332674,
+        1,
+        1,
+        0.34615384615384615,
+        0
+      ],
+      [
+        2.1212686868738966,
+        1,
+        1,
+        0.34615384615384615,
+        0
+      ],
+      [
+        2.179955079510987,
+        1,
+        1,
+        0.34615384615384615,
+        0.34615384615384615
+      ],
+      [
+        2.049562538886652,
+        1,
+        0.34615384615384615,
+        0.34615384615384615,
+        0.34615384615384615
+      ],
+      [
+        1.724096862034758,
+        1,
+        0.34615384615384615,
+        0.34615384615384615,
+        0
+      ],
+      [
+        1.3899398926366784,
+        1,
+        0.34615384615384615,
+        0.34615384615384615,
+        0
+      ],
+      [
+        1.1216920905267236,
+        0.34615384615384615,
+        0.34615384615384615,
+        0,
+        0
+      ],
+      [
+        0.9430667077267652,
+        0.34615384615384615,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8017756521128421,
+        0.34615384615384615,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6876833835305418,
+        0.34615384615384615,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5901299614951114,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5062819738531515,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.43353841272217514,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 50,
+    "seed": 5402
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 30,
+      "random give": 47,
+      "random inspect": 41,
+      "random lock": 39,
+      "random make": 34,
+      "random post": 44,
+      "random sign": 31,
+      "random take": 40,
+      "random use": 46,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999999999999997,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6645397838670888,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.906125783506359,
+        1,
+        1,
+        0.11538461538461539,
+        0
+      ],
+      [
+        1.9201757916468207,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.7742929580723383,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.602574125746827,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.393669025136366,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.2097555123673365,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9997886928466976,
+        0.11538461538461539,
+        0,
+        0,
+        0
+      ],
+      [
+        0.829354859542032,
+        0.11538461538461539,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6948911550280361,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5897534892693247,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5066626046216506,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.44018820715687584,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 9,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 9
+    },
+    "n": 50,
+    "seed": 5403
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 53,
+      "random give": 38,
+      "random inspect": 33,
+      "random lock": 47,
+      "random make": 46,
+      "random post": 23,
+      "random sign": 39,
+      "random take": 46,
+      "random use": 35,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.200012954007263,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.8076486592836463,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.1052145804821736,
+        1,
+        1,
+        0.8846153846153846,
+        0
+      ],
+      [
+        2.095934591259863,
+        1,
+        1,
+        0.8846153846153846,
+        0
+      ],
+      [
+        1.8294989134765756,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5624524425338535,
+        1,
+        0.8846153846153846,
+        0,
+        0
+      ],
+      [
+        1.3139283074953176,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1057796140902305,
+        0.8846153846153846,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9247522307353048,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7774488335950995,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6627898462860004,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.572989982013902,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5019950505570833,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.44533138810445516,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 50,
+    "seed": 5404
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 39,
+      "random give": 54,
+      "random inspect": 28,
+      "random lock": 38,
+      "random make": 50,
+      "random post": 37,
+      "random sign": 32,
+      "random take": 42,
+      "random use": 40,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999999999999997,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7488701350150455,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0138365781668806,
+        1,
+        1,
+        0.8461538461538461,
+        0
+      ],
+      [
+        1.9328671140902431,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.690490263087587,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.4390341536180797,
+        1,
+        0.15384615384615385,
+        0,
+        0
+      ],
+      [
+        1.203586238308266,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0067376623966575,
+        0.15384615384615385,
+        0,
+        0,
+        0
+      ],
+      [
+        0.84590099713295,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.708573877248968,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5965197926129119,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5052350648668862,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4337797931973639,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3774492967696019,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 3,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 9
+    },
+    "n": 50,
+    "seed": 5405
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 48,
+      "random give": 47,
+      "random inspect": 35,
+      "random lock": 43,
+      "random make": 35,
+      "random post": 36,
+      "random sign": 35,
+      "random take": 46,
+      "random use": 35,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000080589593616,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7596973511445912,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0419808407723865,
+        1,
+        1,
+        0.8461538461538461,
+        0
+      ],
+      [
+        1.9683954144434086,
+        1,
+        1,
+        0.8461538461538461,
+        0
+      ],
+      [
+        1.6936668564358308,
+        1,
+        0.8461538461538461,
+        0,
+        0
+      ],
+      [
+        1.5053524476375895,
+        1,
+        0.8461538461538461,
+        0,
+        0
+      ],
+      [
+        1.3254684447164853,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1421603250231493,
+        0.8461538461538461,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9659662203593221,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8163055205669152,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.693640291479699,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5938254528138861,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5125605802667262,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4476087009093818,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 14,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 50,
+    "seed": 5406
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 42,
+      "random give": 39,
+      "random inspect": 49,
+      "random lock": 27,
+      "random make": 31,
+      "random post": 47,
+      "random sign": 49,
+      "random take": 39,
+      "random use": 37,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.199994652489577,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.683180231612247,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9081832725178682,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9412250619482474,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.7676163312103388,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5794891361517454,
+        1,
+        0.8461538461538461,
+        0,
+        0
+      ],
+      [
+        1.3583191234651104,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1708586285403553,
+        0.8461538461538461,
+        0,
+        0,
+        0
+      ],
+      [
+        0.998053904246573,
+        0.8461538461538461,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8374351359518258,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7066241665354726,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6012080466449061,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5145620634319059,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4463373754651847,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 50,
+    "seed": 5407
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 35,
+      "random give": 48,
+      "random inspect": 43,
+      "random lock": 29,
+      "random make": 35,
+      "random post": 46,
+      "random sign": 46,
+      "random take": 44,
+      "random use": 34,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000006216241517,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7489860597388958,
+        1,
+        1,
+        0.15384615384615385,
+        0
+      ],
+      [
+        1.9906755747830647,
+        1,
+        1,
+        0.15384615384615385,
+        0
+      ],
+      [
+        1.912914948057422,
+        1,
+        1,
+        0.15384615384615385,
+        0
+      ],
+      [
+        1.7243357006782474,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.4833532322631373,
+        1,
+        0.18518518518518517,
+        0,
+        0
+      ],
+      [
+        1.2534138409085271,
+        1,
+        0.18518518518518517,
+        0,
+        0
+      ],
+      [
+        1.04826758710788,
+        0.18518518518518517,
+        0,
+        0,
+        0
+      ],
+      [
+        0.883626214188237,
+        0.18518518518518517,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7561362727365728,
+        0.18518518518518517,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6566079727467632,
+        0.18518518518518517,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5756698361703831,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5081474836571639,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4535732821147814,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 7
+    },
+    "n": 50,
+    "seed": 5408
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 43,
+      "random give": 43,
+      "random inspect": 41,
+      "random lock": 47,
+      "random make": 29,
+      "random post": 44,
+      "random sign": 40,
+      "random take": 31,
+      "random use": 42,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999859448340038,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7783339715594049,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0463692806079625,
+        1,
+        1,
+        0.8076923076923077,
+        0
+      ],
+      [
+        2.0001573141242694,
+        1,
+        1,
+        0.8076923076923077,
+        0
+      ],
+      [
+        1.7616208343519928,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5171214581734895,
+        1,
+        0.8076923076923077,
+        0,
+        0
+      ],
+      [
+        1.3199498017179996,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1272019991278996,
+        0.8076923076923077,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9566725430402765,
+        0.8076923076923077,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8159129899096697,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7043663952390207,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.616700958093504,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5405136413745063,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4754149868596136,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 12,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 50,
+    "seed": 5409
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 5,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 43,
+      "random give": 33,
+      "random inspect": 43,
+      "random lock": 42,
+      "random make": 40,
+      "random post": 31,
+      "random sign": 39,
+      "random take": 53,
+      "random use": 34,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000060390417149,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.704541440263885,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0568170953420575,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2.136781110785917,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1.9257020092974277,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.6662977257150509,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.454824231619971,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.2565812357416988,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0793218588503863,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9178397834608596,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7704841110409207,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6542094800771615,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5568524411424877,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.47695193139061154,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 50,
+    "seed": 5410
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 36,
+      "random give": 39,
+      "random inspect": 36,
+      "random lock": 44,
+      "random make": 49,
+      "random post": 44,
+      "random sign": 29,
+      "random take": 45,
+      "random use": 37,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000065147294923,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.8237540943588695,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.2011924598476065,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2.237282254775708,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1.9487580228792443,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.6299984543837522,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.371938276449931,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.159472252346273,
+        0.7307692307692307,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9866527393842485,
+        0.7307692307692307,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8451417183047235,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7330721928583444,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6407043072262146,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5548513440214116,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4710657824128487,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 50,
+    "seed": 5411
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 31,
+      "random give": 46,
+      "random inspect": 42,
+      "random lock": 31,
+      "random make": 36,
+      "random post": 50,
+      "random sign": 45,
+      "random take": 35,
+      "random use": 41,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000168759602796,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7557349176718924,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.8840706277636587,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.7778492182754733,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.59805297554375,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.398050209194461,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.228874244842774,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0360560527242162,
+        0.7777777777777778,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8819168850692541,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7617676879348094,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6675927476328058,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5832557118477985,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5075981430733191,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.44445401411707036,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 50,
+    "seed": 5412
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 39,
+      "random give": 37,
+      "random inspect": 52,
+      "random lock": 31,
+      "random make": 33,
+      "random post": 45,
+      "random sign": 33,
+      "random take": 43,
+      "random use": 39,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999979776367993,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6625964496827987,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9576795190853442,
+        1,
+        1,
+        0.19230769230769232,
+        0
+      ],
+      [
+        2.063344560002735,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1.8902311633290094,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.6570858359327094,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.410595917905074,
+        1,
+        0.19230769230769232,
+        0,
+        0
+      ],
+      [
+        1.1809860205580718,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9867962655876346,
+        0.19230769230769232,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8354615788570564,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7176964657618468,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6231607492232869,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5369961198200124,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.46459294729740086,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 3,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 50,
+    "seed": 5413
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 5,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 34,
+      "random give": 45,
+      "random inspect": 46,
+      "random lock": 34,
+      "random make": 45,
+      "random post": 42,
+      "random sign": 29,
+      "random take": 48,
+      "random use": 37,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999999999999997,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7283820398635574,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0498328371060257,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1.995136120988837,
+        1,
+        1,
+        0.6923076923076923,
+        0
+      ],
+      [
+        1.8028180653995698,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5728226137846855,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.330146739634799,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1105102019867963,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9182804427811099,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7695005576604071,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6514215911774098,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5572146463236556,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4829719248605907,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.42388127927419156,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 7,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 9
+    },
+    "n": 50,
+    "seed": 5414
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 43,
+      "random give": 45,
+      "random inspect": 36,
+      "random lock": 46,
+      "random make": 46,
+      "random post": 32,
+      "random sign": 33,
+      "random take": 44,
+      "random use": 35,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000076261561639,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7943014862985067,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.119502931247169,
+        1,
+        1,
+        0.7307692307692307,
+        0
+      ],
+      [
+        2.09730751759467,
+        1,
+        1,
+        0.7307692307692307,
+        0
+      ],
+      [
+        1.8332497643859387,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5756726082763217,
+        1,
+        0.7307692307692307,
+        0,
+        0
+      ],
+      [
+        1.339617840123639,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.1476296462760485,
+        0.7307692307692307,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9815504303307263,
+        0.7307692307692307,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8348943956718831,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7043072056532599,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5974254992834059,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5057213280843403,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.42732560324176583,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 8
+    },
+    "n": 50,
+    "seed": 5415
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 38,
+      "random give": 38,
+      "random inspect": 46,
+      "random lock": 46,
+      "random make": 38,
+      "random post": 39,
+      "random sign": 31,
+      "random take": 44,
+      "random use": 38,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999961240184196,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.73006873532373,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9998085556276795,
+        1,
+        1,
+        0.15384615384615385,
+        0
+      ],
+      [
+        1.955747181689551,
+        1,
+        1,
+        0.15384615384615385,
+        0
+      ],
+      [
+        1.7759015248520709,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5192145702746873,
+        1,
+        0.15384615384615385,
+        0,
+        0
+      ],
+      [
+        1.2776314124155461,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0728062183010472,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8961455448514757,
+        0.15384615384615385,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7560783565876908,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6448739055527628,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5565007370726736,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4867947003752317,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.42851910018515504,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 6,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 50,
+    "seed": 5416
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 46,
+      "random give": 36,
+      "random inspect": 39,
+      "random lock": 28,
+      "random make": 39,
+      "random post": 50,
+      "random sign": 44,
+      "random take": 39,
+      "random use": 39,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999951445636845,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7384281664753283,
+        1,
+        0.9868421052631579,
+        0,
+        0
+      ],
+      [
+        1.9691482467998103,
+        1,
+        0.9868421052631579,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.9594520980467287,
+        1,
+        0.9868421052631579,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.7216748202806418,
+        1,
+        0.9210526315789473,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.485389677090296,
+        0.9868421052631579,
+        0.8421052631578947,
+        0,
+        0
+      ],
+      [
+        1.235537247062427,
+        0.9736842105263158,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0212564147445826,
+        0.8421052631578947,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8351119834960411,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6904151496953278,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.576208329778574,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.48251109911247897,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.40564090798010544,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3422882865095193,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 15,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 6
+    },
+    "n": 150,
+    "seed": 5401
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 38,
+      "random give": 37,
+      "random inspect": 36,
+      "random lock": 50,
+      "random make": 38,
+      "random post": 33,
+      "random sign": 40,
+      "random take": 38,
+      "random use": 49,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999911255403348,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6925923228302275,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.9623685331053542,
+        1,
+        1,
+        0.17105263157894737,
+        0
+      ],
+      [
+        1.994166164955301,
+        1,
+        1,
+        0.17105263157894737,
+        0
+      ],
+      [
+        1.7784036379816248,
+        1,
+        1,
+        0.17105263157894737,
+        0
+      ],
+      [
+        1.50986493305122,
+        1,
+        0.2631578947368421,
+        0.17105263157894737,
+        0
+      ],
+      [
+        1.2498633606150262,
+        1,
+        0.17105263157894737,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.03826470469834,
+        0.2727272727272727,
+        0.11688311688311688,
+        0,
+        0
+      ],
+      [
+        0.8538156236642744,
+        0.16883116883116883,
+        0.05194805194805195,
+        0,
+        0
+      ],
+      [
+        0.6950119752355765,
+        0.11688311688311688,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5666825162593404,
+        0.05194805194805195,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4621333880114157,
+        0.05194805194805195,
+        0,
+        0,
+        0
+      ],
+      [
+        0.37545219758521664,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.30557981175468224,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 2
+    },
+    "n": 150,
+    "seed": 5402
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 45,
+      "random give": 44,
+      "random inspect": 34,
+      "random lock": 33,
+      "random make": 35,
+      "random post": 48,
+      "random sign": 41,
+      "random take": 39,
+      "random use": 41,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000016346171876,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6996323601947507,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9716602857981211,
+        1,
+        1,
+        0.6578947368421053,
+        0
+      ],
+      [
+        1.9909182630937345,
+        1,
+        1,
+        0.618421052631579,
+        0
+      ],
+      [
+        1.7872141912187125,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.5577760002607925,
+        1,
+        0.7763157894736842,
+        0,
+        0
+      ],
+      [
+        1.3148641095493825,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0885640545711077,
+        0.9605263157894737,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8721069534465524,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7012924891607216,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5654529075977471,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4571526934383624,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.37253223401705865,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.30309069022463353,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 9,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 9
+    },
+    "n": 150,
+    "seed": 5403
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 40,
+      "random give": 31,
+      "random inspect": 45,
+      "random lock": 42,
+      "random make": 26,
+      "random post": 42,
+      "random sign": 46,
+      "random take": 41,
+      "random use": 45,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999967084908643,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.799928763413397,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.095705571212545,
+        1,
+        1,
+        0.7236842105263158,
+        0
+      ],
+      [
+        2.098086002023123,
+        1,
+        1,
+        0.7236842105263158,
+        0
+      ],
+      [
+        1.8618973613950869,
+        1,
+        0.8026315789473685,
+        0.6842105263157895,
+        0
+      ],
+      [
+        1.5441772704400891,
+        1,
+        0.7236842105263158,
+        0,
+        0
+      ],
+      [
+        1.2770217506050516,
+        0.868421052631579,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0508985086256404,
+        0.7763157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8635301863044308,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.705776104542512,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5825514915911751,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.48421896303434764,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4040693434045326,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.33970589835066234,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 150,
+    "seed": 5404
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 41,
+      "random give": 34,
+      "random inspect": 41,
+      "random lock": 42,
+      "random make": 45,
+      "random post": 46,
+      "random sign": 28,
+      "random take": 49,
+      "random use": 34,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.200002397084896,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7677570366597073,
+        1,
+        0.9868421052631579,
+        0,
+        0
+      ],
+      [
+        2.0124252061021277,
+        1,
+        1,
+        0.8947368421052632,
+        0
+      ],
+      [
+        1.987333290001781,
+        1,
+        1,
+        0.8552631578947368,
+        0
+      ],
+      [
+        1.753287413578335,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.4664085465590504,
+        1,
+        0.07894736842105263,
+        0,
+        0
+      ],
+      [
+        1.1863582889260087,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0.9522155884212782,
+        0.13157894736842105,
+        0,
+        0,
+        0
+      ],
+      [
+        0.763542125979917,
+        0.07894736842105263,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6114854215795723,
+        0.07894736842105263,
+        0,
+        0,
+        0
+      ],
+      [
+        0.48837640335140325,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3925772726529416,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3171351305776531,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.25719011752149484,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 3,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 9
+    },
+    "n": 150,
+    "seed": 5405
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 48,
+      "random give": 42,
+      "random inspect": 40,
+      "random lock": 37,
+      "random make": 37,
+      "random post": 44,
+      "random sign": 41,
+      "random take": 35,
+      "random use": 36,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000029825779688,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6966836596160575,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9509905387167195,
+        1,
+        1,
+        0.039473684210526314,
+        0
+      ],
+      [
+        1.8984492290061534,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.6709593534450335,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.441614847057076,
+        1,
+        0.039473684210526314,
+        0,
+        0
+      ],
+      [
+        1.2185708863987597,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0089500497774273,
+        0.8157894736842105,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8285515802796154,
+        0.11842105263157894,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6818872491352562,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5596504622634375,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4558346512664091,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3746373152571606,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.31108652416600807,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 14,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 150,
+    "seed": 5406
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 46,
+      "random give": 42,
+      "random inspect": 28,
+      "random lock": 37,
+      "random make": 43,
+      "random post": 41,
+      "random sign": 31,
+      "random take": 38,
+      "random use": 47,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999975290091607,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6619561979316377,
+        1,
+        1,
+        0.06578947368421052,
+        0
+      ],
+      [
+        1.8601797555815833,
+        1,
+        1,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.8398285251039788,
+        1,
+        1,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.6578764490766291,
+        1,
+        0.9210526315789473,
+        0.10526315789473684,
+        0
+      ],
+      [
+        1.4066878195587362,
+        1,
+        0.10526315789473684,
+        0,
+        0
+      ],
+      [
+        1.1719721429869514,
+        1,
+        0.10526315789473684,
+        0,
+        0
+      ],
+      [
+        0.9699973925801401,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.794058734560291,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6536778242107039,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5369936390578979,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.44454941336221765,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3688401968382804,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.30763979332797164,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 150,
+    "seed": 5407
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 27,
+      "random give": 34,
+      "random inspect": 36,
+      "random lock": 50,
+      "random make": 41,
+      "random post": 39,
+      "random sign": 49,
+      "random take": 37,
+      "random use": 42,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999962710868837,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6591914653786222,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.8772837602340262,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.826368164575209,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.661363227677645,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.4198742530473518,
+        1,
+        0.10526315789473684,
+        0,
+        0
+      ],
+      [
+        1.167650571689551,
+        1,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        0.9489586468926098,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7744831274657245,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6333861494199085,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5241881335345495,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.43671747956415974,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.36756930670189286,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.31044111967180216,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 6
+    },
+    "n": 150,
+    "seed": 5408
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 4,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 42,
+      "random give": 40,
+      "random inspect": 35,
+      "random lock": 44,
+      "random make": 35,
+      "random post": 46,
+      "random sign": 37,
+      "random take": 35,
+      "random use": 46,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000112046142106,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7289369571843651,
+        1,
+        0.9605263157894737,
+        0,
+        0
+      ],
+      [
+        2.0085822949061813,
+        1,
+        1,
+        0.7105263157894737,
+        0
+      ],
+      [
+        2.015619815522924,
+        1,
+        0.9605263157894737,
+        0.6710526315789473,
+        0
+      ],
+      [
+        1.8038240929054972,
+        1,
+        0.9605263157894737,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.519994659861996,
+        1,
+        0.7763157894736842,
+        0,
+        0
+      ],
+      [
+        1.2616882654269448,
+        0.9605263157894737,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        1.0353355883003714,
+        0.3026315789473684,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        0.8432712173177029,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6806883942850696,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5502481517409666,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4453062977393456,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.36236326893299353,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.2959176983578192,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 12,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 3
+    },
+    "n": 150,
+    "seed": 5409
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 5,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 34,
+      "random give": 42,
+      "random inspect": 34,
+      "random lock": 49,
+      "random make": 44,
+      "random post": 33,
+      "random sign": 28,
+      "random take": 51,
+      "random use": 43,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000000567350206,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6885300615605374,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9537705092843736,
+        1,
+        1,
+        0.13157894736842105,
+        0
+      ],
+      [
+        1.9765822738338141,
+        1,
+        1,
+        0.13157894736842105,
+        0
+      ],
+      [
+        1.7410174822021733,
+        1,
+        0.8947368421052632,
+        0.07894736842105263,
+        0
+      ],
+      [
+        1.4747957418468367,
+        1,
+        0.17105263157894737,
+        0,
+        0
+      ],
+      [
+        1.2229577238379619,
+        1,
+        0.07894736842105263,
+        0,
+        0
+      ],
+      [
+        1.0063470771102971,
+        0.17105263157894737,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8280620610211727,
+        0.11842105263157894,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6756152200271544,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5520662725303144,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4547964621575189,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.37641250678769567,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3136907585585592,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 150,
+    "seed": 5410
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 7,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 52,
+      "random give": 44,
+      "random inspect": 39,
+      "random lock": 33,
+      "random make": 40,
+      "random post": 41,
+      "random sign": 36,
+      "random take": 38,
+      "random use": 37,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999982955703572,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.77123645868253,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.0854286719499524,
+        1,
+        1,
+        0.8421052631578947,
+        0
+      ],
+      [
+        2.1148601292837705,
+        1,
+        1,
+        0.8421052631578947,
+        0
+      ],
+      [
+        1.8897504282313329,
+        1,
+        0.9210526315789473,
+        0.618421052631579,
+        0
+      ],
+      [
+        1.5826044157217911,
+        1,
+        0.7368421052631579,
+        0,
+        0
+      ],
+      [
+        1.3162114352777432,
+        0.9210526315789473,
+        0,
+        0,
+        0
+      ],
+      [
+        1.0989284368983354,
+        0.7368421052631579,
+        0,
+        0,
+        0
+      ],
+      [
+        0.907244447785398,
+        0.11842105263157894,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7414530675781805,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.606626492082482,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5009312164587139,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4154714001899388,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.34661631508003465,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 7
+    },
+    "n": 150,
+    "seed": 5411
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 38,
+      "random give": 55,
+      "random inspect": 41,
+      "random lock": 40,
+      "random make": 37,
+      "random post": 46,
+      "random sign": 39,
+      "random take": 42,
+      "random use": 22,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999928461504712,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7053455683237686,
+        1,
+        0.9736842105263158,
+        0,
+        0
+      ],
+      [
+        1.9038496483678582,
+        1,
+        1,
+        0.02631578947368421,
+        0
+      ],
+      [
+        1.8304430725037566,
+        1,
+        0.9736842105263158,
+        0.02631578947368421,
+        0
+      ],
+      [
+        1.6213414035431781,
+        1,
+        0.948051948051948,
+        0.025974025974025976,
+        0
+      ],
+      [
+        1.3645416878192205,
+        1,
+        0.14285714285714285,
+        0,
+        0
+      ],
+      [
+        1.1368336952180735,
+        0.948051948051948,
+        0.025974025974025976,
+        0,
+        0
+      ],
+      [
+        0.9391817756602722,
+        0.19480519480519481,
+        0,
+        0,
+        0
+      ],
+      [
+        0.775754445168349,
+        0.025974025974025976,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6349786862575773,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5229929654672907,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4329421495090494,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3614447824195609,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.30387130278891566,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 10,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 150,
+    "seed": 5412
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 43,
+      "random give": 36,
+      "random inspect": 42,
+      "random lock": 43,
+      "random make": 50,
+      "random post": 48,
+      "random sign": 26,
+      "random take": 36,
+      "random use": 32,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.1999917257807002,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.811263609389425,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2.1349422042150032,
+        1,
+        1,
+        0.618421052631579,
+        0
+      ],
+      [
+        2.16510414657956,
+        1,
+        0.9868421052631579,
+        0.618421052631579,
+        0
+      ],
+      [
+        1.9608409718112787,
+        1,
+        0.9868421052631579,
+        0.618421052631579,
+        0
+      ],
+      [
+        1.647891024386607,
+        1,
+        0.618421052631579,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.3636929741284185,
+        0.9868421052631579,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        1.0996898448429784,
+        0.618421052631579,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        0.8912599838386756,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7298252431337434,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6024954591542862,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5013008475600287,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4187266418424065,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.351640537209723,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 3,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 5
+    },
+    "n": 150,
+    "seed": 5413
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 5,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 58,
+      "random give": 36,
+      "random inspect": 39,
+      "random lock": 38,
+      "random make": 38,
+      "random post": 29,
+      "random sign": 31,
+      "random take": 50,
+      "random use": 36,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.199990292288836,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.7005539585266747,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.9816355479777639,
+        1,
+        1,
+        0.09210526315789473,
+        0
+      ],
+      [
+        1.9262623992176218,
+        1,
+        1,
+        0.09210526315789473,
+        0
+      ],
+      [
+        1.7345910498710184,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.4845017918457182,
+        1,
+        0.18421052631578946,
+        0,
+        0
+      ],
+      [
+        1.2349806304179796,
+        1,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        1.0208838859726588,
+        0.18421052631578946,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8412939679051604,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6900498828234883,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.569982268023579,
+        0.05263157894736842,
+        0,
+        0,
+        0
+      ],
+      [
+        0.46960155306446305,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3878368717331378,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.32340072416969834,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 7,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 7
+    },
+    "n": 150,
+    "seed": 5414
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 29,
+      "random give": 38,
+      "random inspect": 39,
+      "random lock": 42,
+      "random make": 43,
+      "random post": 38,
+      "random sign": 48,
+      "random take": 41,
+      "random use": 38,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000055276912653,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6855365522208017,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.9102898824290926,
+        1,
+        1,
+        0.2236842105263158,
+        0
+      ],
+      [
+        1.8691153069509667,
+        1,
+        1,
+        0.27631578947368424,
+        0
+      ],
+      [
+        1.6736978328745136,
+        1,
+        0.3684210526315789,
+        0.17105263157894737,
+        0
+      ],
+      [
+        1.4418035116444592,
+        1,
+        0.3684210526315789,
+        0,
+        0
+      ],
+      [
+        1.2118699478405455,
+        1,
+        0.10526315789473684,
+        0,
+        0
+      ],
+      [
+        0.9969669841571307,
+        0.3684210526315789,
+        0,
+        0,
+        0
+      ],
+      [
+        0.8225879667668725,
+        0.25,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6765828258665817,
+        0.10526315789473684,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5603692985401986,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4637319747259637,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3807944510793821,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.313400558690452,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 8,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 7
+    },
+    "n": 150,
+    "seed": 5415
+  },
+  {
+    "counts": {
+      "build refused": 1,
+      "burn refused": 1,
+      "combine": 3,
+      "combine refused": 1,
+      "copy refused": 1,
+      "force refused": 1,
+      "gather refused": 1,
+      "give": 4,
+      "give refused": 1,
+      "guard refused": 1,
+      "inspect": 2,
+      "let refused": 1,
+      "lock": 5,
+      "lock refused": 1,
+      "make": 1,
+      "make refused": 1,
+      "merge": 2,
+      "merge refused": 1,
+      "move refused": 1,
+      "open refused": 1,
+      "orders refused": 1,
+      "pick up refused": 1,
+      "place refused": 1,
+      "post": 1,
+      "post refused": 1,
+      "random combine": 40,
+      "random give": 49,
+      "random inspect": 39,
+      "random lock": 41,
+      "random make": 32,
+      "random post": 45,
+      "random sign": 53,
+      "random take": 25,
+      "random use": 36,
+      "read refused": 1,
+      "recursive": 1,
+      "remember": 1,
+      "remove": 1,
+      "remove refused": 1,
+      "retired after retrieval": 1,
+      "rewrite refused": 1,
+      "say refused": 1,
+      "sign": 2,
+      "sign refused": 1,
+      "smelt refused": 1,
+      "take": 2,
+      "take refused": 1,
+      "test": 1,
+      "think refused": 1,
+      "use": 1,
+      "use refused": 1,
+      "wire give": 1,
+      "wire take": 1,
+      "write": 2,
+      "write refused": 1
+    },
+    "curve": [
+      [
+        1.2000016064742622,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1.6769069869419306,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1.8932584179290775,
+        1,
+        1,
+        0.2236842105263158,
+        0
+      ],
+      [
+        1.8596300015244431,
+        1,
+        1,
+        0.2236842105263158,
+        0
+      ],
+      [
+        1.6563576181179467,
+        1,
+        1,
+        0.05263157894736842,
+        0
+      ],
+      [
+        1.3928645043977235,
+        1,
+        0.2236842105263158,
+        0,
+        0
+      ],
+      [
+        1.150454684278908,
+        1,
+        0.05263157894736842,
+        0,
+        0
+      ],
+      [
+        0.943191318841944,
+        0.27631578947368424,
+        0,
+        0,
+        0
+      ],
+      [
+        0.7717750695312715,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.6290151891195328,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5165811946259643,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.4288592993790721,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.35789643730666326,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.3002672832489348,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "days": 60,
+    "events": {
+      "anomaly_surge": 8,
+      "dust_storm": 6,
+      "regional_bloom": 1,
+      "regional_desiccation": 1,
+      "seismic_rift": 4
+    },
+    "n": 150,
+    "seed": 5416
+  }
+]
