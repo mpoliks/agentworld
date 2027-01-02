@@ -38,3 +38,30 @@ The host that served gemma4 until 1 January (`inworld/us`) is no longer listed. 
 ## The first start stopped on day 1
 
 After 160 answers the world itself broke down: the energy places that the Open World adds to the older land had no store below them, and a pump was built on one. By the rules every spring is fed from the store under its part of the world, so each now belongs to the nearest one, also those that open later in a rift. No morning had been saved. The day is begun again with the same command, and answers to pages that did not change are not asked twice. Before that the world was rehearsed with random acts for 14 days on each of four maps: nothing broke, and the books held. Without the repair the same rehearsal breaks down in the same way.
+
+## What came out
+
+Played on 2 January on map 2101, 50 beings, three days. [The whole record](../../outputs/native/whole/open-2101.json) has every event with its words; left out are what the models thought before they acted, and what answers cost.
+
+**The marks set beforehand: all five are met.**
+
+| | asked | came out |
+|---|---|---|
+| 1. answers that can be read | 95 of 100, and 90 of 100 for each model | 659 of 665. The lowest is deepseek41 with 55 of 60; its five others were cut off at the limit |
+| 2. the sums hold, and no act fails through a fault of ours | every dawn | the sums held at every dawn of the second start. The first start broke down on day 1 (above), and that was a fault of ours |
+| 3. awake on the morning of day 4 | 45 of 50 | 50 |
+| 4. said something that was heard | 25 of 50 | 44 |
+| 5. what a day costs | to be known | known, and told to Marek |
+
+**What they did.** 284 gathers, 36 builds, 327 messages, 58 times something was handed over, 33 of them from one being to another. Six tried to blend materials, and four of them made seven blends that hold together. Nobody put up a stone with words, and nobody used force.
+
+**Shares in a machine that is not built yet.** Around the seepage at 132,44 four beings bargained over a deep machine: Kern and Lorn (deepseek41), Wick (grok43), Zane (inkling2mini). Lorn asked "a share in that machine and what it brings up" for salt and labour, and Kern accepted. Wick asked 40% of the yield and the ground for themself alone, for ten ore. Kern refused the ground, because others gather there, and offered 30% or one energy for each ore. Zane offered 25%. Wick: "40% yield and seepage exclusivity or no deal." No deal was made. Zane gave Kern ten coal, and Kern answered: "bring what you can and your share is real." One exchange at a named price was carried out: six salt for three energy. Neither the rules nor the first page speak of trade, lending, terms or a share in anything; "share" stands there once, for shared pages. The models know such deals from us, so this shows that they bring them along and not that the world called for them.
+
+**What did not happen.**
+- *No machine brought up any energy.* All that was gathered was gathered by hand, and the energy the 50 hold together fell by about two a day for each. At that rate half of them have about ten days left.
+- *No relay was found.* There are two on this map. The nearest beings began 12 tiles away from one, and a relay is seen from 8.
+- *The four groups never met.* Their middles lie 59 tiles and more from each other, and the one who went furthest stood 40 tiles from where it began. Every message stayed within a group.
+
+**The stores sink at first, by themselves.** They lay 1.2 deep on the first morning and 1.9 on the fourth, and several plans for a machine failed on that. With nobody doing anything, on this map, they sink to 1.95 by day 4, are back at 1.2 on day 8 and at 0.5 by day 13: the springs begin half empty and fill up out of the stores. So the first week is the hardest time for a pump. The repair on day 1 hardly matters for this (1.91 without it), and the older world of relays does the same (2.3).
+
+**The writing.** Both books were kept: the private one was never blank, the public one 14 times out of 552. They work as a memory: plans, debts and failed tests are carried over from day to day. The five models that were also in the shootout use somewhat more different words here, in equal lengths of 400 (0.42 to 0.49, before 0.37 to 0.44), but the scenes were not the same, so this does not show what the new page did. Read at random, most entries are still reports of place, amount and next step. Opinions, doubts and bargaining are found in what they say to each other more than in the books.

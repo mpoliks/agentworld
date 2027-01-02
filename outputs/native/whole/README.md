@@ -39,3 +39,7 @@ To watch it: `python -m scripts.swarm.native.console`, and choose it under "Worl
 To be read with one fault of the engine in mind: a body that walks by itself stands at its goal as soon as it sets out, while its being thinks again only when the way is over. So on day 3 Ossa paid Opal, and then used force against them, hours before Opal had arrived and could answer.
 
 `relays-crews-bare-free-live-shared-1752b.json` and `relays-crews-bare-free-live-shared-1752b-think25.json` are the same three days played again, after that fault was mended. What changed and how the four compare is at the end of [the plan for crews](../../../docs/plans/crews.md).
+
+# The first three days of the Open World
+
+`open-2101.json` is the trial of the Open World on map 2101: 50 beings and nine models. What it was to show, and what came out, is in [the plan](../../../docs/plans/open_world_trial.md).
