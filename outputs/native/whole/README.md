@@ -43,3 +43,5 @@ To be read with one fault of the engine in mind: a body that walks by itself sta
 # Thirty days of the Open World
 
 `open-2101.json` is the Open World on map 2101, days 1 to 30: 50 beings, 29 newcomers and nine models. The first three days were a trial. What it was to show, and what came out, is in [the plan](../../../docs/plans/open_world_trial.md).
+
+`open-2102.json` is the Open World on map 2102, days 1 to 30: the same 50 seats and nine models, and 3 newcomers. The rules had changed in several points since 2101. What was asked beforehand, and what came out, is in [its plan](../../../docs/plans/open_world_2102.md). `python -m scripts.swarm.native.open_world_audit --out OUT outputs/native/whole/open-2102.json` counts machines, gifts and talk again; its closing sentence about features that came too late is about 2101, not about this world.

@@ -95,7 +95,7 @@ Played to the end of day 30 on 2 January. [The whole record](../../outputs/nativ
 | brought up by the four old machines | 448, and **none of it was fetched** |
 | brought in by newcomers | 655 |
 
-A being uses roughly 1.2 a day, 0.50 to be awake and about 0.20 for each of its three or four answers, and its hands bring in 0.4 to 0.6. So nobody can live by hand alone unless they hardly think. Zeld shows the other way: 2.4 answers a day, "pure conservation", and their energy grew from 7.7 to 17.7 in nine days.
+A being uses about 2.3 for each day it is awake: 0.7 to think, 0.5 to be awake, and the rest to move, to gather and in leaks. Its hands bring in 0.4 to 0.6. (Corrected on 2 January after the run on [map 2102](open_world_2102.md). This said "roughly 1.2", which counted only being awake and thinking.) So nobody can live by hand alone unless they hardly think. Zeld shows the other way: 2.4 answers a day, "pure conservation", and their energy grew from 7.7 to 17.7 in nine days.
 
 ### The five questions
 

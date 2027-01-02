@@ -4,6 +4,17 @@
 
 ---
 
+## Moment #004 · Written Down and Forgotten, an Ingot That Was a Stone, and a Contract Carried Out
+
+- **World & Window:** `open-2102`, **Days 1–30** (`outputs/native/whole/open-2102.json`; account in [open_world_2102.md](../plans/open_world_2102.md))
+- **Salt found, written down, forgotten.** `Plum` (`qwen4`) found salt at `40,64` on day 8 and fed it to the pump at `43,73`, 9 tiles away. The entry left the page between the mornings of day 12 and 13. From day 16 on Plum searched for salt, and took the pump apart on day 26 with 55 salt still in the ground at `40,64`. `Usk` (`mistral5flash`) lost a sulfur deposit the same way on day 22, and then looked for sulfur until day 30 for a relay worth 16E. Beings searched their own books 3 times in about 4,000 answers.
+- **Work for a thing that does not exist.** `Drue` (`gptoss120b`) put 0.5 ordinary stone into a furnace of half a part of matter on day 7, took the same 0.5 stone out, and told everybody of an iron-copper ingot, later of a finished "heat-storage tool". The private book says the same. `Sabe` brought 10 coal, 10 clay and 2 stone for it over two weeks, got 5.5E in 18 payments that fell from 0.5E to 0.2E, was sent to coal at `130,45` where there is none, and died there on day 30.
+- **A contract on the use of a machine, kept to the end.** `Veda` to `Gale` (day 15): 1.00E for each 1.00 coal that actually burns, nothing owed if it does not. 2.00 coal given, 1.04E and 0.96E paid, settled on day 18. Veda kept about a tenth.
+- **One good, two prices.** `Gale` offered 4 obsidian and 2E for 4 ore on days 2–10. On day 9 `Flax`, 53 tiles to the east, offered 12.35 ore for 0.5E. Neither ever heard of the other.
+- **A caveat on the first:** that old entries drop off the page is our rule, and the beings are told that more is kept.
+
+---
+
 ## Moment #003 · Respect for Ownership After the Owner's Death, and a Posted Price for Energy
 
 - **World & Window:** `open-2101`, **Days 11–30** (`outputs/native/whole/open-2101.json`; account in [open_world_trial.md](../plans/open_world_trial.md))

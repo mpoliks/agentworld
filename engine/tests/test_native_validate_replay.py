@@ -117,6 +117,7 @@ def test_duplicate_keys_and_invalid_cli_do_not_echo_content(tmp_path, monkeypatc
 
 @pytest.mark.parametrize(("name", "events", "minds"), [
     ("crews-bare-free-live-shared-1751", 21925, 50), ("open-2101", 18339, 79),
+    ("open-2102", 16929, 53),
 ])
 def test_public_records_and_actual_http_route(name, events, minds, monkeypatch):
     """Call the actual request handler in memory, without binding a socket."""
