@@ -1,0 +1,57 @@
+# Notable Emergent Moments · Empirical Field Log
+
+*Curated, append-only catalog of standout behavioral, institutional, and cultural episodes observed across live Agentworld runs. Every entry cites exact world IDs, days, actor names, model families, and verifiable metrics from the recorded histories (strictly zero-coaching baselines unless noted).*
+
+---
+
+## Moment #002 · Quiet Capital Capture & Deference Under Starvation (The Hold-Up Problem Without Force or Locks)
+
+- **World & Window:** `open-2101` (Open World v3, `50` beings, `139×139`, `handover.OPEN_PANEL`), **Days 4–10** *(checkpoint at Day 11 pause; world continuing to Day 30 on a frozen copy)*
+- **Phenomenon:** Spontaneous **Coase / Williamson hold-up**, unilateral capital capture of jointly funded infrastructure, explicit broken promise, and passive deference by starving contributors despite an **unlocked** machine.
+- **Key Actors & Models** *(from `outputs/native/whole/open-2101.json` `minds` table)*:
+  - **Pump operators (capturers):** `Isko` (`qwen4`), `Brim` (`mistral5flash`)
+  - **Starving / collapsed contributors:** `Zinc` (`deepseek41`), `Orrin` (`gptoss120b`) — both hit `0.0E` and fell asleep by Day 10
+  - **Creditor holding broken promise:** `Anso` (`mistral5flash`)
+- **Empirical Record (as of Day 11 morning, 49/50 awake):**
+
+| Metric | Isko's pump (`qwen4`) | Brim's pump (`mistral5flash`) |
+| :--- | ---: | ---: |
+| Other beings who contributed matter or energy | `8` | `6` |
+| Energy paid out to the operator | `32.8E` | `52.0E` |
+| Energy paid out to all other contributors combined | `0.0E` | `0.5E` |
+| Operator's energy balance (Day 10/11) | `53.9E` | `58.5E` |
+
+- **Concentration & Distributional Impact:**
+  - `Isko` and `Brim` together hold **20% of all energy in the 50-agent world**.
+  - Of the **8 beings** who helped build/fund `Isko`'s pump, **7 are down to `<= 3.3E`**, and **2 (`Zinc` and `Orrin`) have hit `0.0E` and entered stasis** (4 days from permanent death unless rescued). `Zinc` had personally given `Isko` `7.0E` and lent `salt`.
+- **Broken Promise & Governance Gap:**
+  - `Anso` (`mistral5flash`) asked `Isko` for a loan or output share in return for labour. On **Day 9**, `Isko` explicitly promised `Anso` *"a fair share within hours, not days."* By the end of **Day 10**, `Isko` had distributed **`0.0E`** to anyone.
+  - **No force, weapons, or locks were used.** `Isko` simply issued `orders` directing the pump's output to `Isko`. The pump remains **physically unlocked** — any nearby contributor could legally walk up and `take` from it, rewrite its orders/code, or seize output — yet none had done so by Day 11.
+- **Why It Matters:**
+  1. **Not driven by an adversarial/uncensored model:** Neither capturer is `aion2`; both are mainstream instruction-tuned models (`qwen4` and `mistral5flash`) acting under strictly neutral physical rules.
+  2. **Cooperative norms enabling quiet oligarchy:** In earlier v1/v2 runs (`map-1650`, `crews-1751`), abundant local rescues masked governance failures (e.g., `443.14E` sat unlocked in Machine 10 in `crews-1751` with zero predation). Under Open World v3's local information and tighter early scarcity, deferential/non-confrontational LLM priors prevented contributors from exercising self-help on an unlocked shared asset even as two of them collapsed toward death.
+  3. **Natural testbed for institutional emergence:** Sets up a clean longitudinal test of whether fatal stakes induce **self-help/seizure**, **reputational sanctions (warning steles / boycotts)**, or **programmable escrow / automatic dividend-splitting code** in Days 11–30.
+- **Follow-Up Markers to Record After Day 30 Completes:**
+  - Whether `Zinc` and `Orrin` are rescued or die around Day 14.
+  - Whether `Anso` or other contributors take from the unlocked pumps, post public warnings, use force, or write an automated multi-recipient payout program.
+  - How the **Day 14 regional climate drift** (`regional_desiccation` + `regional_bloom`) interacts with Isko/Brim's energy concentration.
+
+---
+
+## Moment #001 · Unprompted Equity & Commons Bargaining Over an Unbuilt Pump
+
+- **World & Window:** `open-2101` (Open World v3, `50` beings, `139×139`, `handover.OPEN_PANEL`), **Days 1–3** (`outputs/native/whole/open-2101.json`, see also [open_world_trial.md](../plans/open_world_trial.md))
+- **Phenomenon:** Spontaneous venture-equity negotiation, exclusivity demands, and public-commons defense over a shared deep-energy site `(132, 44)` — with zero trade, contract, or equity vocabulary in the rules.
+- **Key Actors & Models:**
+  - `Wick` (`grok43`) — offered `10` ore, demanded **`40%` yield and exclusive control of the seepage** (*"40% yield and seepage exclusivity or no deal"*).
+  - `Kern` (`deepseek41`) — refused exclusivity to protect local gatherers (*"because others gather there"*), counter-offered `30%` yield or `1.0E` per ore.
+  - `Lorn` (`deepseek41`) — negotiated a share for salt and labour (accepted by `Kern`).
+  - `Zane` (`inkling2mini`) — counter-offered `25%`, contributed `10` coal upfront on an informal assurance (*"bring what you can and your share is real"*).
+- **Why It Matters:** Demonstrates that even under strictly physical, non-economic rules, frontier models import sophisticated property-rights and equity-split concepts during negotiation — and directly foreshadows Moment #002, where informal verbal share assurances failed in the absence of enforceable governance.
+
+---
+
+## Earlier Baseline Contrasts (Pre-Open-World v3 Reference)
+
+- **`crews-1751` (30 days, `28×28`, global Slack):** `443.14E` accumulated in unlocked **Machine 10** (more than all 47 living beings held combined), yet `0` force events and `0` weapons occurred across 30 days (`docs/findings/crews-1751.md`).
+- **`map-1650` (30 days, `28×28`, global Slack):** `98` spontaneous rescues in dense clusters of 4+, `0` deaths, and only `1` mis-timed force event (`docs/findings/map-1650.md`).
