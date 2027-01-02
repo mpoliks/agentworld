@@ -23,15 +23,15 @@ from scripts.swarm.native.crews import JOBS as CREWS_JOBS
 from scripts.swarm.native.crews import CrewsGround
 from scripts.swarm.native.free_words import READ
 from scripts.swarm.native.industry import FROM, LOSS, RAWS, RUST
-from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
+from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest, shown
 from scripts.swarm.native.relays import Relayed, Relays
 from scripts.swarm.native.sandbox import (
     GATHER,
-    PAGE,
     PLACE,
     REACH,
     RUN,
     SEE,
+    STEP,
     TEXT,
     E,
     Ground,
@@ -475,28 +475,20 @@ class OpenWorldMixin:
     head = 6  # full look budget so real-time negotiations and exploration don't get cut off mid-day
     many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
     replace_dead = False  # default False so matched --think-scale arms get identical exogenous arrivals
-    memory_horizon: int | None = None  # optional rolling day limit on personal books (None = permanent)
-    mortal_cycle: int | None = None  # optional days before personal context clears anew (None = never)
 
-    def __init__(self, seed, people=150, size=None, replace_dead=None, memory_horizon=None, mortal_cycle=None, **k):
+    def __init__(self, seed, people=150, size=None, replace_dead=None, **k):
         self.initial_people = people
         if replace_dead is not None:
             self.replace_dead = bool(replace_dead)
-        if memory_horizon is not None:
-            mh = int(memory_horizon)
-            if mh < 1:
-                raise ValueError("memory_horizon must be >= 1")
-            self.memory_horizon = mh
-        if mortal_cycle is not None:
-            mc = int(mortal_cycle)
-            if mc < 3:
-                raise ValueError("mortal_cycle must be >= 3")
-            self.mortal_cycle = mc
-        self.cycle_ends: dict[str, int] = {}  # being -> day of next personal context reset
         self.biomes = None
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
         self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
+        self.known_recipe_pairs: dict[str, dict[str, list[str]]] = {}  # being -> compound -> [in_a, in_b]
+        self.known_sites: dict[str, dict[tuple[int, int], dict]] = {}  # being -> last-seen deposits
+        self.known_machines: dict[str, dict[int, dict]] = {}  # being -> last-seen machines
+        self.known_anomalies: dict[str, dict[int, dict]] = {}  # being -> last-seen landmarks
+        self.known_steles: dict[str, dict[int, dict]] = {}  # being -> last-seen posted steles
         self.known_relays: dict[str, set[int]] = {}  # being -> discovered relay IDs (fog-of-world)
         self.world_recipes: dict[tuple[str, str], dict] = _build_world_chemistry(seed)  # deterministic pair physics
         self.custom_compounds: dict[str, dict] = {}  # name -> {inputs, traits, desc, maker, day}
@@ -520,7 +512,6 @@ class OpenWorldMixin:
         self._join_stores()
         self._relocate_starter_machines()
         self._plan_regional_drift()
-        self._init_context_cycles()
         self.audit()
 
     # ------------------------------------------------------------------ deterministic world enrichment
@@ -608,6 +599,7 @@ class OpenWorldMixin:
             own_note = f'{z.name[0].upper()}{z.name[1:]} at {z.at[0]},{z.at[1]} is mine: {z.about}. Its lock opens to the word "{z.lock}".'
             if z.lock and z.lock not in p.memory:
                 p.memory = f"{p.memory} {own_note}".strip()
+            self.known_machines.setdefault(p.name, {})[z.n] = {"at": tuple(z.at), "about": (z.about or "machine")[:60], "day": self.day}
         for entry in self.log:
             if entry.get("kind") == "program" and entry.get("number") in moved:
                 entry["at"] = moved[entry["number"]]
@@ -705,11 +697,15 @@ class OpenWorldMixin:
             self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
 
     def _rumour(self, anom, at):
+        d = dist(anom.at, at)
         dx, dy = anom.at[0] - at[0], anom.at[1] - at[1]
         ns = "south" if dy > 4 else "north" if dy < -4 else ""
         ew = "east" if dx > 4 else "west" if dx < -4 else ""
         direction = f"{ns}{ew}" or "nearby"
-        return f"A half-remembered rumour speaks of {anom.clue} somewhere to the {direction}."
+        band = "nearby" if d <= 12 else "about a day's walk away" if d <= 28 else "far away (several days' walk)"
+        if direction == "nearby":
+            return f"A half-remembered rumour speaks of {anom.clue} nearby."
+        return f"A half-remembered rumour speaks of {anom.clue} to the {direction}, {band}."
 
     def _plan_regional_drift(self):
         """Schedule a deterministic continental push+pull (desiccation in one valley, bloom in a distant valley)."""
@@ -776,7 +772,7 @@ class OpenWorldMixin:
         )
 
     def way(self, p, load):
-        base = super().way(p, load)
+        base = load / 1000 + (STEP / 2 if p.kind == "being" else 0)
         storm = 1.30 if self._in_dust_storm(p.at) else 1.0
         return base * self.biomes.info(p.at)["walk"] * storm
 
@@ -1089,6 +1085,51 @@ class OpenWorldMixin:
             return "", f"{OPEN_CODE} characters are the most"
         return problems.run("import json as _j\nhere = _j.loads(" + repr(json.dumps(given or {})) + ")\n" + code, most=OPEN_BOX_MOST)
 
+    def _visible_carry(self, q) -> str:
+        """Strictly physical items visibly carried by q (never energy or private books)."""
+        bits = [f"{coin(v)} {k}" for k, v in sorted(q.has.items()) if k != E and v > 0]
+        bits += [z.name for z in sorted(self.programs.values(), key=lambda m: m.n) if not z.gone and z.carrier == q.name]
+        bits += [r.name for r in sorted(self.writings.values(), key=lambda w: w.n) if not r.gone and r.holder == q.name]
+        return ", ".join(bits)
+
+    def _record_sightings(self, p):
+        """Record strictly personal, as-last-observed ground truth so beings never forget places/landmarks they saw."""
+        if getattr(p, "kind", None) != "being":
+            return
+        surveyed = self.surveyed.get(p.name, ())
+        has_lens = p.has["lens"] >= 100
+        reach_site = SEE + (2 if has_lens else 0)
+        k_sites = self.known_sites.setdefault(p.name, {})
+        for at, s in self.sites.items():
+            if at == p.at or (dist(at, p.at) <= reach_site and (at in surveyed or has_lens)):
+                k_sites[at] = {"what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
+        k_mach = self.known_machines.setdefault(p.name, {})
+        for z in self.programs.values():
+            if not z.gone and not z.carrier and dist(z.at, p.at) <= SEE:
+                k_mach[z.n] = {"at": tuple(z.at), "about": (z.about or "machine")[:60], "day": self.day}
+        k_anom = self.known_anomalies.setdefault(p.name, {})
+        for a in self.anomalies.values():
+            if dist(a.at, p.at) <= reach_site:
+                k_anom[a.n] = {"at": tuple(a.at), "clue": a.looks(self.day), "day": self.day}
+        k_stele = self.known_steles.setdefault(p.name, {})
+        for r in self.writings.values():
+            if not r.gone and getattr(r, "posted", False) and r.at:
+                sr = SEE + 4 if getattr(r, "vivid", False) else SEE
+                if dist(r.at, p.at) <= sr:
+                    k_stele[r.n] = {"at": tuple(r.at), "begins": r.begins(), "day": self.day}
+
+    def do_gather(self, p, x):
+        said = super().do_gather(p, x)
+        if getattr(p, "kind", None) == "being" and p.at in self.sites:
+            s = self.sites[p.at]
+            self.known_sites.setdefault(p.name, {})[tuple(p.at)] = {
+                "what": s["what"],
+                "left": s["left"],
+                "deep": bool(s.get("deep")),
+                "day": self.day,
+            }
+        return said
+
     def do_place(self, p, x):
         code = str(x["text"]).strip()
         if not code or len(code) > OPEN_CODE:
@@ -1100,6 +1141,9 @@ class OpenWorldMixin:
         self.programs[n] = Program(n, p.at, p.name, code, str(x["what"])[:80], self.day)
         if hasattr(self, "works"):
             self.programs[n].__class__ = self.works
+        if getattr(p, "kind", None) == "being":
+            z = self.programs[n]
+            self.known_machines.setdefault(p.name, {})[n] = {"at": tuple(z.at), "about": (z.about or "machine")[:60], "day": self.day}
         self.note("program", number=n, by=p.name, at=p.at, about=str(x["what"])[:80], code=code)
         return f"Program {n} stands at {p.at[0]},{p.at[1]}. It holds nothing yet."
 
@@ -1379,6 +1423,7 @@ class OpenWorldMixin:
         for r in self.relays.values():
             if dist(r.at, p.at) <= SEE_RELAY:
                 self.known_relays.setdefault(p.name, set()).add(r.n)
+        self._record_sightings(p)
 
     def relay_for(self, p, name):
         """The relay that is meant, None if no relay is meant, and a refusal that gives nothing away if p has never seen it. A machine knows those that its builder or whoever gave it its orders knows."""
@@ -1458,61 +1503,6 @@ class OpenWorldMixin:
         super().an_hour(p)
         self.come_near(p)
 
-    def _init_context_cycles(self):
-        """Stagger deterministic personal context reset schedules across founders (isolated RNG)."""
-        if not self.mortal_cycle:
-            return
-        rng = random.Random(f"{self.seed}:context_cycle")
-        lo = max(3, self.mortal_cycle // 2)
-        for p in self.living():
-            self.cycle_ends[p.name] = 1 + rng.randint(lo, self.mortal_cycle)
-
-    def do_remember(self, p, x):
-        said = super().do_remember(p, x)
-        if self.memory_horizon and len(p.memory) > PAGE:
-            p.memory = p.memory[:PAGE]
-            said += f" (only {PAGE} characters hold in your note)"
-        return said
-
-    def _fade_personal_context(self):
-        """Apply optional ephemeral personal context rules while leaving external steles, scrolls, and machine keeps intact."""
-        changed = False
-        if self.memory_horizon:
-            cutoff = self.day - self.memory_horizon
-            faded = 0
-            for p in self.living():
-                b = self.books.get(p.name)
-                if not b:
-                    continue
-                for k in ("private", "public"):
-                    before = len(b[k])
-                    b[k] = [(d, t) for d, t in b[k] if d > cutoff]
-                    faded += before - len(b[k])
-            if faded:
-                self.note("context_fade", faded=faded, horizon=self.memory_horizon)
-        if self.mortal_cycle:
-            for p in self.living():
-                due = self.cycle_ends.get(p.name)
-                if due is not None and self.day >= due:
-                    if p.name in self.books:
-                        self.books[p.name] = {"private": [], "public": []}
-                    self.surveyed.pop(p.name, None)
-                    self.known_relays.pop(p.name, None)
-                    self.known_recipes.pop(p.name, None)
-                    p.memory = (
-                        f"You woke afresh on day {self.day} at {p.at[0]},{p.at[1]} with no memory of earlier days. "
-                        f"Physical things you hold, nearby steles, writings, machines, and companions remain."
-                    )
-                    self.cycle_ends[p.name] = self.day + self.mortal_cycle
-                    changed = True
-                    self.note("context_reset", name=p.name, at=list(p.at), next_reset=self.cycle_ends[p.name])
-                    self.tell(p, "Your earlier memory cleared in the night; you wake afresh.")
-        if changed:
-            for entry in reversed(self.log):
-                if entry.get("kind") == "day" and entry.get("day") == self.day:
-                    entry["people"] = {p.name: [list(p.at), int(p.awake), p.has[E], len(p.memory)] for p in self.living()}
-                    break
-
     def do_copy(self, p, x):
         """A copy starts with what its parent knows."""
         before = set(self.people)
@@ -1520,9 +1510,39 @@ class OpenWorldMixin:
         for name in self.people.keys() - before:
             for known in (self.surveyed, self.known_recipes, self.known_relays):
                 known[name] = set(known.get(p.name, ()))
-            if self.mortal_cycle:
-                self.cycle_ends[name] = self.day + self.mortal_cycle
+            self.known_recipe_pairs[name] = {k: list(v) for k, v in self.known_recipe_pairs.get(p.name, {}).items()}
+            self.known_sites[name] = {k: dict(v) for k, v in self.known_sites.get(p.name, {}).items()}
+            self.known_machines[name] = {k: dict(v) for k, v in self.known_machines.get(p.name, {}).items()}
+            self.known_anomalies[name] = {k: dict(v) for k, v in self.known_anomalies.get(p.name, {}).items()}
+            self.known_steles[name] = {k: dict(v) for k, v in self.known_steles.get(p.name, {}).items()}
         return said
+
+    def look_up(self, p, whose, which, text):
+        """Free book lookup (matching 'Words take nothing'), supporting 'early'/'oldest'/'first' to read the start."""
+        every = self.book(whose)[which]
+        raw = str(text or "").strip().lower()
+        words = re.findall(r"\w+", raw)
+        name = f"your {which} book" if whose == p.name else f"the public book of {whose}"
+        if raw in ("early", "oldest", "first", "start"):
+            found = list(every)
+            room = self.rooms["found"]
+            some = []
+            for d, t in found:
+                room -= len(t)
+                if some and room < 0:
+                    break
+                some.append((d, t))
+            self.note("looked up", by=p.name, whose=whose, which=which, words=raw, found=len(found), shown=len(some))
+            if not some:
+                return f"In {name} there is nothing yet."
+            return f"In {name}, {len(found)} entries; the first {len(some)}:\n{shown(some)}"
+        has = lambda entry, ask: [bool(re.search(rf"\b{re.escape(a)}\b", f"day {entry[0]} {entry[1]}".lower())) for a in ask]
+        found = [e for e in every if all(has(e, words))] or [e for e in every if any(has(e, [a for a in words if len(a) > 3]))]
+        some = newest(found, self.rooms["found"])
+        self.note("looked up", by=p.name, whose=whose, which=which, words=" ".join(words), found=len(found), shown=len(some))
+        if not some:
+            return f"In {name} there is nothing" + (" with these words." if words and every else " yet.")
+        return f"In {name}, {len(found)} of {len(every)} entries" + (f" have these words; the last {len(some)}" if words else f"; the last {len(some)}") + f":\n{shown(some)}"
 
     # ------------------------------------------------------------------ Local Public Books & Physical Charters
     def do_read(self, p, x):
@@ -1626,6 +1646,7 @@ class OpenWorldMixin:
             self.writings[r.n] = r
             if to.lower() in ("stele", "post"):
                 r.holder, r.at, r.posted = None, tuple(p.at), True
+                self.known_steles.setdefault(p.name, {})[r.n] = {"at": tuple(p.at), "begins": r.begins(), "day": self.day}
                 self.note("post", by=p.name, number=r.n, at=list(p.at), of=what, text=text)
                 return f"Posted {r.name} at {p.at[0]},{p.at[1]}."
             self.note("wrote", by=p.name, number=r.n, of=what, on=None, line=1, text=text)
@@ -1658,6 +1679,7 @@ class OpenWorldMixin:
         if r.holder != p.name:
             raise No(f"you must hold {r.name} to post it here")
         r.holder, r.at, r.posted = None, tuple(p.at), True
+        self.known_steles.setdefault(p.name, {})[r.n] = {"at": tuple(p.at), "begins": r.begins(), "day": self.day}
         self.note("post", by=p.name, number=r.n, at=list(p.at), of=r.stuff, text=r.lines[0][1][:200] if r.lines else "")
         return f"{r.name} now stands posted at {p.at[0]},{p.at[1]}."
 
@@ -1680,11 +1702,23 @@ class OpenWorldMixin:
         return None
 
     def do_inspect(self, p, x):
-        """Examine an opaque deposit, biome tile, or unlabeled Anomaly within sight."""
+        """Examine an opaque deposit, a nearby being's visibly carried goods, or an unlabeled Anomaly."""
         to = str(x.get("to") or "").strip()
+        if to and not to.lower().startswith("anomaly"):
+            try:
+                q = self.find(p, to, REACH)
+            except No:
+                q = None
+            if q is not None and q.kind == "being" and q is not p:
+                carry = self._visible_carry(q)
+                self.note("inspect", by=p.name, target=q.name, at=list(q.at))
+                return f"{q.name} at {q.at[0]},{q.at[1]} visibly carries: {carry or 'no matter or writings'}."
+            if q is None and any(n.lower() == to.lower() and not b.gone for n, b in self.people.items()):
+                raise No("that being is not within reach")
         a = self._anomaly_target(p, to, near=SEE) if to.lower().startswith("anomaly") else next((an for an in self.anomalies.values() if dist(p.at, an.at) <= REACH), None)
         if a is not None:
             a.inspected_by.add(p.name)
+            self.known_anomalies.setdefault(p.name, {})[a.n] = {"at": tuple(a.at), "clue": a.looks(self.day), "day": self.day}
             self.note("inspect", by=p.name, target=a.name, at=list(a.at), archetype=a.archetype)
             held = ", ".join(f"{coin(k)} {m}" for m, k in a.has.items() if k) or "nothing"
             state = f"active until day {a.active_until}" if a.active(self.day) else "dormant"
@@ -1694,14 +1728,17 @@ class OpenWorldMixin:
         reach = SEE + (2 if p.has["lens"] >= 100 else 0)
         found = []
         seen_set = self.surveyed.setdefault(p.name, set())
+        k_sites = self.known_sites.setdefault(p.name, {})
         for at, s in self.sites.items():
             if dist(at, p.at) <= reach:
                 seen_set.add(at)
+                k_sites[at] = {"what": s["what"], "left": s["left"], "deep": bool(s.get("deep")), "day": self.day}
                 found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
         for r in self.relays.values():
             if dist(r.at, p.at) <= max(reach, SEE_RELAY):
                 self.known_relays.setdefault(p.name, set()).add(r.n)
                 found.append(self.about_relay(p, r))
+        self._record_sightings(p)
         self.note("inspect", by=p.name, target="ground", at=list(p.at), sites=len(found))
         b = self.biomes.info(p.at)
         return f"Biome: {b['label']} ({b['sense']}). Surveyed: " + ("; ".join(found[:10]) or "bare ground") + "."
@@ -1918,6 +1955,7 @@ class OpenWorldMixin:
         got = max(1, min(qty * 2 - 1, round(qty * eff * bonus)))
         self.bring(p, out_name, got)
         self.known_recipes.setdefault(p.name, set()).add(out_name)
+        self.known_recipe_pairs.setdefault(p.name, {})[out_name] = list(chosen)
         self.note("combine", by=p.name, inputs=chosen, outcome=out_name, traits=traits, units=qty, got=got, custom=out_name in self.custom_compounds)
         trait_str = f" [{', '.join(traits)}]" if traits else ""
         return f"You combined {coin(qty)} each of {', '.join(chosen)} into {coin(got)} {out_name}{trait_str} ({desc})."
@@ -2092,7 +2130,7 @@ class OpenWorldMixin:
                         dx, dy = dr["at"][0] - p.at[0], dr["at"][1] - p.at[1]
                         ns = "south" if dy > 6 else "north" if dy < -6 else ""
                         ew = "east" if dx > 6 else "west" if dx < -6 else ""
-                        self.tell(p, f"Distant low tremors roll in from the {ns}{ew or 'horizon'}, carrying warm mineral dust.")
+                        self.tell(p, f"Distant low tremors roll in from the {ns}{ew or 'horizon'}, and the air smells faintly of damp clay and fresh sulfur.")
 
     def _spawn_newcomer(self, rng: random.Random, at: tuple[int, int], reason: str):
         """Spawn a blank-slate newcomer through super().born() using isolated arrivals RNG (zero self.rng perturbation)."""
@@ -2118,8 +2156,6 @@ class OpenWorldMixin:
         # Ensure blank local books exist and zero private recipes are pre-known
         if hasattr(self, "book"):
             self.book(name)
-        if self.mortal_cycle:
-            self.cycle_ends[name] = self.day + self.mortal_cycle
         rec = {"day": self.day, "name": name, "at": list(at), "biome": self.biomes.at(at), "reason": reason, "energy": start_e}
         self.arrivals.append(rec)
         self.note("arrival", **rec)
@@ -2167,7 +2203,6 @@ class OpenWorldMixin:
     def end_day(self):
         self._continental_events()
         super().end_day()
-        self._fade_personal_context()
         self._process_arrivals()
 
     def note(self, kind, **more):
@@ -2297,20 +2332,51 @@ class OpenWorld(OpenWorldMixin, Relays):
                 lines += [x for x in near if not x.startswith("Writings on the ground: ")]
             elif line.startswith("Writings: "):  # the steles among them have their own line above
                 lines += [x for x in near if x.startswith("Writings on the ground: ")]
+            elif line.startswith("Beings: "):
+                for q in self.living():
+                    if q is p or dist(q.at, p.at) > REACH:
+                        continue
+                    carry = self._visible_carry(q)
+                    if not carry:
+                        continue
+                    marker = f"{q.name} at {q.at[0]},{q.at[1]}"
+                    if marker in line:
+                        line = line.replace(marker, f"{marker} (carries {carry})", 1)
+                lines.append(line)
             else:
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
-        if self.mortal_cycle:
-            due = self.cycle_ends.get(name)
-            left = (due - self.day) if due is not None else None
-            if left is not None and 0 < left <= 2:
-                warn = f"Your memory grows thin; in {'1 day' if left == 1 else f'{left} days'} it will clear anew."
-                head_extra = f"{head_extra}\n{warn}" if head_extra else f"\n{warn}"
+        seen_lines = []
+        far_sites = sorted(
+            ((at, rec) for at, rec in self.known_sites.get(name, {}).items() if dist(at, p.at) > SEE),
+            key=lambda kv: (dist(kv[0], p.at), -kv[1]["day"]),
+        )[:14]
+        if far_sites:
+            seen_lines.append("Places you have seen: " + "; ".join(f"{rec['what']} at {at[0]},{at[1]} (about {coin(rec['left'])}{', deep' if rec.get('deep') else ''}, day {rec['day']})" for at, rec in far_sites) + ".")
+        far_mach = sorted(
+            ((n, rec) for n, rec in self.known_machines.get(name, {}).items() if dist(rec["at"], p.at) > SEE),
+            key=lambda kv: (dist(kv[1]["at"], p.at), -kv[1]["day"]),
+        )[:10]
+        if far_mach:
+            seen_lines.append("Machines you have seen: " + "; ".join(f"program {n} at {rec['at'][0]},{rec['at'][1]} ({rec['about']}, day {rec['day']})" for n, rec in far_mach) + ".")
+        far_marks = []
+        for aid, rec in sorted(self.known_anomalies.get(name, {}).items()):
+            if dist(rec["at"], p.at) > SEE:
+                far_marks.append(f"anomaly {aid} at {rec['at'][0]},{rec['at'][1]} ({rec['clue'][:48]}, day {rec['day']})")
+        for wid, rec in sorted(self.known_steles.get(name, {}).items()):
+            if dist(rec["at"], p.at) > SEE:
+                far_marks.append(f"stele {wid} at {rec['at'][0]},{rec['at'][1]} ({rec['begins'][:40]}, day {rec['day']})")
+        if far_marks:
+            seen_lines.append("Landmarks & steles you have seen: " + "; ".join(far_marks[:6]) + ".")
+        recipes = self.known_recipe_pairs.get(name, {})
+        if recipes:
+            seen_lines.append("Mixtures you know: " + "; ".join(f"{out_m} ({' + '.join(ins)})" for out_m, ins in sorted(recipes.items())) + ".")
+        seen_extra = ("\n\nWHAT YOU HAVE SEEN\n" + "\n".join(seen_lines)) if seen_lines else ""
         relay_extra = ("\n\nKNOWN RELAYS\n" + "\n".join(f"- {r}" for r in far_known_relays)) if far_known_relays else ""
         out = "\n".join(lines)
         out = out.replace("\n\nYOUR MEMORY", f"{head_extra}\n\nYOUR MEMORY", 1)
-        if relay_extra:
-            out = out.replace("\n\nSINCE YOU LAST LOOKED", f"{relay_extra}\n\nSINCE YOU LAST LOOKED", 1)
+        if seen_extra or relay_extra:
+            out = out.replace("\n\nSINCE YOU LAST LOOKED", f"{seen_extra}{relay_extra}\n\nSINCE YOU LAST LOOKED", 1)
         return out
 
     def rules(self):
@@ -2326,8 +2392,6 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
 - Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
 - Your private book is yours alone; your public mark is seen only by those who come within {SEE} tiles of you. There is no global wall of shared pages.
 - With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign". A scroll can also be handed to a machine (and handed out again by it), and a program sees the writings it holds."""
-        if self.mortal_cycle:
-            extra += f"\n- Every {self.mortal_cycle} days a being's personal memory, books, and mental maps clear anew (with two days' warning). Physical holdings, steles, writings, and machines remain where they stand."
         # Remove contradictory global-reach line from legacy Crews rules
         base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
         base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
@@ -2335,11 +2399,8 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             "Earlier ones, and the public books of others, can be looked up by words or by day. When somebody is gone, their public book can still be read.",
             f"Earlier ones, and the public books of those within {SEE} tiles, can be looked up by words or by day. When somebody is gone, their public book can still be read where they fell.",
         )
-        if self.memory_horizon:
-            base = base.replace(
-                "What is written stays, word for word, with its day. Nobody can change it or take it out, and neither sleep nor wounds touch it.",
-                f"Entries in your personal books fade after {self.memory_horizon} days, and your short note holds at most {PAGE} characters. Physical writings (scrolls and steles) and what a powered program keeps do not fade.",
-            )
+        base = base.replace("and 0.08 for a tile of way", "and 0.04 for a tile of way")
+        base = base.replace("for 0.05 energy for each 400 characters that you get to read.", "at no energy cost.")
         base = base.replace("2500 characters", f"{OPEN_CODE} characters")
         base = base.replace("1500 characters to keep", f"{OPEN_STATE} characters to keep")
         base = base.replace("up to 20 acts", f"up to {OPEN_ACTS} acts")
@@ -2375,7 +2436,7 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
         ):
             out = out.replace(old, new)
         out += (
-            '\n- inspect: examine nearby ground deposits or an unexplained landmark ("to" = "anomaly 1" or "").'
+            '\n- inspect: examine nearby ground deposits, a nearby being\'s carried goods, or an unexplained landmark ("to" = "anomaly 1", a name, or "").'
             '\n- combine: test two materials together ("what" = e.g. "iron and coal", "units" = amount of each).'
             '\n- sign: add your unforgeable hand-mark to a physical scroll or stele within reach ("to" = "writing 1", "text" = your mark).'
             '\n- post: bolt a scroll you carry onto the current tile as a permanent stele ("to" = "writing 1").'

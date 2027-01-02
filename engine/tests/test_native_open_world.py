@@ -1044,77 +1044,104 @@ def test_day0_starter_machines_colocate_with_owners_and_preserve_locks():
         w.audit()
 
 
-def test_ephemeral_context_memory_horizon_and_mortal_cycle():
-    # 1. Default OpenWorld leaves personal context permanent and untouched
-    w_def = OpenWorld(2025, people=50)
-    assert w_def.memory_horizon is None and w_def.mortal_cycle is None
-    assert "fade after" not in w_def.rules() and "clear anew" not in w_def.rules()
+def test_personal_factual_recall_persists_without_amnesia():
+    w = OpenWorld(2025, people=50)
+    a, b = w.awake()[:2]
+    salt_at = next(at for at, s in w.sites.items() if s["what"] == "salt")
+    a.at = salt_at
+    w.bring(a, E, 3000)
+    w.bring(a, "coal", 200)
+    w.bring(a, "iron", 200)
+    w.bring(a, "clay", 200)
 
-    # 2. Rolling memory_horizon fades old personal books while preserving external steles & machine keeps
-    w_mh = OpenWorld(2025, people=50, memory_horizon=3)
-    assert "fade after 3 days" in w_mh.rules()
-    assert "firm" not in w_mh.rules().lower() and "corporation" not in w_mh.rules().lower()
-    a = w_mh.awake()[0]
-    w_mh.bring(a, E, 3000)
-    w_mh.bring(a, "clay", 200)
-    said = w_mh.act(a.name, {"do": "remember", "to": "", "what": "", "units": 0, "text": "x" * 700})
-    assert "only 400 characters" in said and len(a.memory) == 400
-    w_mh.book(a.name)["private"].append((1, "day one secret"))
-    w_mh.book(a.name)["public"].append((1, "day one mark"))
-    assert "Posted writing 1" in w_mh.act(a.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Permanent stele"})
-    assert "stands" in w_mh.act(a.name, {"do": "place", "to": "", "what": "ledger", "units": 0, "text": 'print("{}")'})
-    ledger = w_mh.programs[max(w_mh.programs)]
-    ledger.state = '{"balance": 42}'
-    w_mh.day = 3
-    w_mh._fade_personal_context()
-    assert any(t == "day one secret" for _, t in w_mh.book(a.name)["private"])
-    w_mh.day = 4
-    w_mh._fade_personal_context()
-    assert all(t != "day one secret" for _, t in w_mh.book(a.name)["private"])
-    assert all(t != "day one mark" for _, t in w_mh.book(a.name)["public"])
-    assert any(e["kind"] == "context_fade" and e["horizon"] == 3 for e in w_mh.log)
-    # External stele and machine keeps persist completely untouched
-    assert not w_mh.writings[1].gone and w_mh.writings[1].lines[0][1] == "Permanent stele"
-    assert ledger.state == '{"balance": 42}'
-    w_mh.audit()
+    # Inspect salt, build a machine, post a stele, discover steel
+    w.act(a.name, {"do": "inspect", "to": "", "what": "", "units": 0, "text": ""})
+    assert "stands" in w.act(a.name, {"do": "place", "to": "", "what": "mill", "units": 0, "text": 'print("{}")'})
+    m = w.programs[max(w.programs)]
+    assert "Posted writing 1" in w.act(a.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Salt vein marker"})
+    assert "steel" in w.act(a.name, {"do": "combine", "to": "", "what": "coal and iron", "units": 1, "text": ""})
 
-    # 3. mortal_cycle gives deterministic staggered resets across matched arms, 2-day warning, and preserves external state
-    w1 = OpenWorld(2025, people=50, mortal_cycle=6)
-    w2 = OpenWorld(2025, people=50, mortal_cycle=6)
-    assert w1.cycle_ends == w2.cycle_ends
-    assert "Every 6 days" in w1.rules()
-    a, b = w1.awake()[:2]
-    b.at = a.at
-    w1.bring(a, E, 3000)
-    w1.bring(a, "clay", 200)
-    w1.surveyed.setdefault(a.name, set()).add(a.at)
-    w1.known_relays.setdefault(a.name, set()).add(next(iter(w1.relays)))
-    w1.known_recipes.setdefault(a.name, set()).add("steel")
-    w1.book(a.name)["private"].append((1, "private fact"))
-    assert "Created writing 1" in w1.act(a.name, {"do": "write", "to": "new", "what": "clay", "units": 0, "text": "Hold this charter"})
-    assert "stands" in w1.act(a.name, {"do": "place", "to": "", "what": "vault", "units": 0, "text": 'print("{}")'})
-    vault = w1.programs[max(w1.programs)]
-    vault.state = '{"charter": "active"}'
-    assert "jointly locked" in w1.act(a.name, {"do": "lock", "to": vault.name, "what": "", "units": 0, "text": f"co-lock {b.name}"})
+    orig_left = w.sites[salt_at]["left"]
+    # Move far away (> SEE) and mutate salt site remotely -> recall MUST stay as last observed!
+    far = ((salt_at[0] + 40) % w.size, (salt_at[1] + 40) % w.size)
+    a.at = far
+    b.at = far
+    w.sites[salt_at]["left"] = 123
 
-    due = w1.cycle_ends[a.name]
-    w1.day = due - 2
-    assert "Your memory grows thin" in w1.view(a.name)
+    va = w.view(a.name)
+    assert "WHAT YOU HAVE SEEN" in va
+    assert f"salt at {salt_at[0]},{salt_at[1]} (about {orig_left / 100:.2f}, day 1)" in va
+    assert f"program {m.n} at {salt_at[0]},{salt_at[1]}" in va
+    assert f"stele 1 at {salt_at[0]},{salt_at[1]}" in va
+    assert "steel (coal + iron)" in va
 
+    # No global leak to b who never visited
+    vb = w.view(b.name)
+    assert f"{salt_at[0]},{salt_at[1]}" not in vb
+
+    # do_copy copies recall ledgers cleanly
+    before = set(w.people)
+    assert not w.act(a.name, {"do": "copy", "to": "", "what": "", "units": 6, "text": ""}).startswith("Not done")
+    (child,) = w.people.keys() - before
+    assert salt_at in w.known_sites[child] and m.n in w.known_machines[child]
+    assert w.known_sites[child] is not w.known_sites[a.name]
+    w.audit()
+
+
+def test_face_to_face_visible_carry_inspect_rumor_distance_free_lookup_and_step_cost():
+    w = OpenWorld(2026, people=50)
+    a, b = w.awake()[:2]
+    a.at = (40, 40)
+    b.at = (41, 40)  # within REACH (2)
+    w.bring(a, E, 2000)
+    w.bring(b, E, 2000)
+    w.bring(a, "stone", 50)
+    w.bring(a, "clay", 100)
+    assert "Created writing 1" in w.act(a.name, {"do": "write", "to": "new", "what": "clay", "units": 0, "text": "Receipt"})
+
+    # Visible carry annotated on Beings line within REACH (never leaks energy)
+    vb = w.view(b.name)
+    assert "carries" in vb and "0.50 stone" in vb and "writing 1" in vb
+    assert f"{a.has[E] / 100:.2f} energy" not in vb
+
+    # inspect <Being> works at REACH, fails outside REACH without leaking coords
+    insp = w.act(b.name, {"do": "inspect", "to": a.name, "what": "", "units": 0, "text": ""})
+    assert "0.50 stone" in insp and "writing 1" in insp
+    b.at = (48, 40)
+    bad = w.act(b.name, {"do": "inspect", "to": a.name, "what": "", "units": 0, "text": ""})
+    assert "Not done" in bad and "40" not in bad
+
+    # Rumor distance band + no colliding tremor wording
+    anom = next(iter(w.anomalies.values()))
+    r_near = w._rumour(anom, (anom.at[0] + 6, anom.at[1]))
+    r_far = w._rumour(anom, ((anom.at[0] + 60) % w.size, (anom.at[1] + 60) % w.size))
+    assert "nearby" in r_near
+    assert "day's walk" in r_far or "several days' walk" in r_far
+
+    # Free book lookup & 'early' mode
+    w.book(a.name)["private"] = [(i, f"entry number {i}") for i in range(1, 30)]
     e_before = a.has[E]
-    w1.day = due
-    w1._fade_personal_context()
-    assert w1.book(a.name)["private"] == [] and w1.book(a.name)["public"] == []
-    assert a.name not in w1.surveyed and a.name not in w1.known_relays and a.name not in w1.known_recipes
-    assert "no memory of earlier days" in a.memory
-    assert w1.cycle_ends[a.name] == due + 6
-    assert any(e["kind"] == "context_reset" and e["name"] == a.name for e in w1.log)
-    # Physical assets, scrolls, co-lock custodianship, and machine keeps survive the reset
-    assert a.has[E] == e_before
-    assert w1.writings[1].holder == a.name
-    assert a.name in w1._custodians(vault)
-    assert vault.state == '{"charter": "active"}'
-    w1.audit()
+    earl = w.act(a.name, {"do": "read", "to": "private", "what": "", "units": 0, "text": "early"})
+    assert "the first" in earl and "entry number 1" in earl
+    assert a.has[E] == e_before  # zero energy cost!
+    found = w.act(a.name, {"do": "read", "to": "private", "what": "", "units": 0, "text": "entry number 3"})
+    assert "entry number 3" in found and a.has[E] == e_before
+
+    # Continental walking cost = 0.04E/tile (half of legacy 0.08E) and rules() matches
+    assert "and 0.04 for a tile of way" in w.rules()
+    assert "for 0.05 energy for each 400 characters" not in w.rules()
+    w2 = OpenWorld(2027, people=50)
+    wk = w2.awake()[0]
+    for m in list(wk.has):
+        if m != E:
+            w2.used[m] += wk.has[m]
+            wk.has[m] = 0
+    wk.at = (50, 50)
+    e0 = wk.has[E]
+    moved = w2.act(wk.name, {"do": "move", "to": "56 50", "what": "", "units": 0, "text": ""})
+    assert "On foot to 56,50" in moved
+    assert e0 - wk.has[E] == 22  # steppe (0.95): 6 * 3.8 -> 22 (half of legacy 0.08E/tile)
+    w2.audit()
 
 
 def test_owners_of_old_machines_remember_the_land_where_they_stand():
