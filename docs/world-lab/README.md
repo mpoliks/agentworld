@@ -1,16 +1,24 @@
 # World Lab  /  Agentworld
 
-**Last checked 1 January 2027 · 17:29 UTC**
+**Last checked 2 January 2027 · 10:49 UTC**
 
 | Study | Latest verified status |
 | --- | --- |
 | [Crews 1751](https://github.com/mpoliks/agentworld/blob/ws/H6-crews-audit/docs/findings/crews-1751.md) | Day 30 complete. 34 of 47 survivors awake. 5,232 readable looks, 101 swaps, 20 recurring supplier pairs. Exploratory extension after the failed day-three gate. Maps 1752–1754 held. |
 | Six-model comprehension | 96/96 complete. Current wording vs legend yielded 45/48 readable each, 4 vs 3 format refusals and 16 vs 15 transfer passes out of 18. All six unreadable replies came from Gemma. No clear transfer improvement. [Scoring caveats](https://github.com/mpoliks/agentworld/blob/e32ef12/docs/plans/phase2_review_roberto.md). |
-| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Map 1602 completed 100 days. Zero wells met the continuity criterion. Maps 1601 and 1603 paused after days 85 and 92 and remain unscored. |
+| [Free words](https://github.com/mpoliks/agentworld/blob/756ee34/docs/plans/free_words.md) | Closed as diagnostic pilots. Only 1602 reached day 100. The three-world comparison is inconclusive. |
 | [Shared Ground](seat/GROUND.md) | Map 1501 complete, day 100. Zero wells met the continuity criterion. Well 40 kept producing after a late loss. |
 | [Written 1401](seat/WRITTEN.md) | Final day 177, short of the planned day 200. All 20 survivors were awake on morning 178. |
 | [Fuel gauge](seat/gauge_check.py) | Independently verified. The reminder missed the prespecified threshold. |
 | [NIGHT1](seat/NIGHT1.md) | Stopped after 11 matched days. The primary observation window was never reached. No inference is running here. |
+
+## 2 January 2027 · Free Words closed
+
+**Model decisions.** Maps 1601 and 1603 ended early after days 85 and 92. Both remain unscored. All three checkpoints are preserved.
+
+On map 1602, 12 wells produced energy with multiple builders. Five lost a builder. Only two had ten days of follow-up, and neither retained two original builders through that window. Zero wells qualified. We learned little about whether surviving builders would share proceeds because the required group never survived long enough to observe that choice.
+
+See the [Open World review and proposed follow-up](https://github.com/mpoliks/agentworld/issues/57) for the separate investigation of who contributes to machines and who receives their output.
 
 ## 1 January 2027 · Crews at day 30
 
