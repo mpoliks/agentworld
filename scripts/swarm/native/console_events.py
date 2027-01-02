@@ -71,6 +71,8 @@ class Radar:
         self.suppliers: dict[str, set[str]] = defaultdict(set)
         self.hubs: set[str] = set()
         self.low: dict[int, int] = {}  # of each store that is low: since which day
+        self.payouts: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+        self.concentrated: set[int] = set()
 
     def day(self, day: int, rows: Iterable[tuple[int, dict]], asleep: dict[str, int] | None = None, stores: list[dict] | None = None) -> list[dict[str, Any]]:
         """All alerts of a day, the most serious first. ``asleep``: for how many mornings each sleeper has not woken, as it stands at the end of the day."""
@@ -124,13 +126,54 @@ class Radar:
             self._hub(self.maker.get(n, ""), tell, i)
         elif kind == "lock":
             self.locker[number] = by
+        elif kind == "co_lock":
+            cust = ", ".join(e.get("custodians") or ())
+            tell("inst", "co_lock", "machine", number, f"Machine {number} jointly locked", f"Shared lock held by {cust}", i=i)
+        elif kind == "co_lock_transfer":
+            cust = ", ".join(e.get("custodians") or ())
+            tell("inst", "co_lock_transfer", "machine", number, f"Machine {number} lock seat transferred", f"{by} passed their seat to {e.get('to')} ({cust})", i=i)
+        elif kind == "co_lock_drop":
+            cust = ", ".join(e.get("custodians") or ()) or "open"
+            tell("info", "co_lock_drop", "machine", number, f"{by} stepped down from machine {number}'s lock", f"Remaining holders: {cust}", i=i)
+        elif kind == "sealed_design":
+            thing = e.get("thing") or "item"
+            tell("inst", "sealed_design", "agent", by, f"{by} stamped an unforgeable mark: {thing}", f"Only {e.get('sealed_by') or by} (or their machines) can make more of {thing}", i=i)
+        elif kind == "writing handed":
+            to_name = str(e.get("to") or "")
+            if to_name.startswith("program ") and to_name.split()[-1].isdigit():
+                n = int(to_name.split()[-1])
+                tell("inst", "vault_scroll", "machine", n, f"Writing {number} deposited in machine {n}", f"Handed over by {by}", i=i)
+            elif by.startswith("program ") and by.split()[-1].isdigit():
+                n = int(by.split()[-1])
+                tell("inst", "vault_scroll", "machine", n, f"Machine {n} handed out writing {number}", f"Delivered to {to_name}", i=i)
+        elif kind == "writing destroyed" and by.startswith("program ") and by.split()[-1].isdigit():
+            n = int(by.split()[-1])
+            tell("inst", "vault_scroll", "machine", n, f"Machine {n} retired writing {number}", "Held writing removed by program", i=i)
         elif kind == "open" and e.get("good"):
             if by != self.maker.get(number) and (number, by) not in self.opened:
                 self.opened.add((number, by))
                 lock = self.locker.get(number)
                 tell("inst", "lock_shared", "machine", number, f"{by} can open machine {number}", f"They knew the word. {'The lock is their own' if lock == by else f'The lock is from {lock}'}", i=i)
-        elif kind == "give":
-            self._gift(day, i, e, tell)
+        elif kind in ("give", "take"):
+            if kind == "give":
+                self._gift(day, i, e, tell)
+            other = str(e.get("to" if kind == "give" else "of") or "")
+            lost = int(e.get("lost") or 0)
+            units = int(e.get("units") or 0)
+            if lost > 0 and e.get("what") == E:
+                m_src = by if by.startswith("program ") else other if other.startswith("program ") else ""
+                if m_src and m_src.split()[-1].isdigit():
+                    m_num = int(m_src.split()[-1])
+                    peer = other if by == m_src else by
+                    tell("info", "wire_clearing", "machine", m_num, f"Wire transfer via machine {m_num}", f"{units / 100:.2f} energy delivered ({lost / 100:.2f} lost on the line) between {m_src} and {peer}", i=i)
+            if kind == "take" and other.startswith("program ") and other.split()[-1].isdigit() and by in self.beings and e.get("what") == E:
+                n = int(other.split()[-1])
+                self.payouts[n][by] += units
+                self._check_concentration(n, tell, i)
+            elif kind == "give" and by.startswith("program ") and by.split()[-1].isdigit() and other in self.beings and e.get("what") == E:
+                n = int(by.split()[-1])
+                self.payouts[n][other] += units
+                self._check_concentration(n, tell, i)
         elif kind in ("say", "wrote"):
             text = str(e.get("text") or "")
             if kind == "wrote":
@@ -160,6 +203,17 @@ class Radar:
             buyer, seller = (a, z) if what == E else (z, a)
             self.suppliers[buyer].add(seller)
             self._hub(buyer, tell, i)
+
+    def _check_concentration(self, n: int, tell: Callable[..., None], i: int) -> None:
+        if n in self.first or n in self.concentrated or len(self.builders[n]) < 2:
+            return
+        tot = sum(self.payouts[n].values())
+        if tot < 2000:
+            return
+        top_who, top_amt = max(self.payouts[n].items(), key=lambda kv: kv[1])
+        if top_amt / tot >= 0.90:
+            self.concentrated.add(n)
+            tell("inst", "concentrated_payout", "machine", n, f"Machine {n} payouts concentrated in {top_who}", f"{len(self.builders[n])} builders; {top_amt / 100:.2f} of {tot / 100:.2f} energy ({100 * top_amt / tot:.0f}%) went to {top_who}", i=i)
 
     def _hub(self, who: str, tell: Callable[..., None], i: int) -> None:
         """A being whose own new machine works and who has bought matter for energy, from however many: the scorecard's rule."""

@@ -394,10 +394,12 @@ export class WorldLabHUD {
     : `<div class="unit-help">${state.mode === 'live' ? 'Take command of them, or press a key of an order. Right click on the globe sends them there.' : agent.alive ? 'They have done nothing yet today.' : 'They died before this day. Their books and words remain.'}</div>`}`);
     } else if (machine) {
       const weak = (machine.strength || 0) < 0.4;
+      const joint = (machine.custodians || []).length >= 2 ? `<span class="st-pill inst">Joint lock: ${esc(machine.custodians.join(', '))}</span>` : '';
+      const scrolls = (machine.held_writings || []).length ? `<span class="unit-model">Vault scrolls: ${esc(machine.held_writings.map((id) => `writing ${id}`).join(', '))}</span>` : '';
       put(box, `<div class="crt-bldg-wrap"><img class="crt-bldg" src="/world_lab/assets/buildings/${esc(machine.kind || 'dig')}.png" alt=""></div>${tag(`machine ${machine.id}`, weak ? '#ff9c9c' : '#9ef3ff')}`);
       put(info, `
-        <div class="unit-head"><span class="unit-name">Machine ${esc(machine.id)}</span><span class="unit-model">${machine.boss ? `listens to ${esc(machine.boss)}` : machine.maker ? `begun by ${esc(machine.maker)}` : ''}</span><span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'Locked' : 'Open'}</span></div>
-        <div class="unit-line">${machine.boss && !machine.deep_energy ? '' : `<span><b>${num(machine.deep_energy, 1)}</b> deep energy so far</span>`}<span><b>${num(machine.energy, 1)}</b> energy in store</span><span class="opt-col">strength <b>${num(machine.strength, 2)}</b></span></div>
+        <div class="unit-head"><span class="unit-name">Machine ${esc(machine.id)}</span><span class="unit-model">${machine.boss ? `listens to ${esc(machine.boss)}` : machine.maker ? `begun by ${esc(machine.maker)}` : ''}</span><span class="st-pill ${machine.locked ? 'warn' : 'ok'}">${machine.locked ? 'Locked' : 'Open'}</span>${joint}</div>
+        <div class="unit-line">${machine.boss && !machine.deep_energy ? '' : `<span><b>${num(machine.deep_energy, 1)}</b> deep energy so far</span>`}<span><b>${num(machine.energy, 1)}</b> energy in store</span><span class="opt-col">strength <b>${num(machine.strength, 2)}</b></span>${scrolls}</div>
         <button type="button" class="unit-say" data-do="machine" data-id="${esc(machine.id)}">${esc(machine.orders ? `Orders: ${machine.orders}` : machine.about)}</button>`);
     } else if (site) {
       const store = (snap?.stores || snap?.terrain?.stores || []).find((st) => st.x === site.x && st.y === site.y);

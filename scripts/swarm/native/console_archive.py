@@ -27,7 +27,7 @@ from scripts.swarm.native.shared import Apart, Shared
 
 BOOK = ("book", "added to book")
 TALK = ("say", "wrote", "give")
-SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "arrival", "orders", "force", "broken", "fell apart", "relay", "inspect", "combine", "sign", "post", "signal", "anomaly", "use", "world_event")  # the acts that a played day has
+SHOWN = ("gather", "move", "say", "wrote", *BOOK, "give", "take", "build", "program", "open", "lock", "co_lock", "co_lock_transfer", "co_lock_drop", "co_lock_pruned", "sealed_design", "writing handed", "writing taken", "writing destroyed", "smelt", "burn", "rewrite", "removed", "picked up", "ran", "asleep", "woke", "died", "born", "arrival", "orders", "force", "broken", "fell apart", "relay", "inspect", "combine", "sign", "post", "signal", "anomaly", "use", "world_event")  # the acts that a played day has
 FELL = ("broken", "fell apart")  # two words for the same: so little matter is left that the machine is none any more
 NIGHT, PIECE = 24, 3  # the hour at which machines work and sleep begins; hours for a piece of work, as in live.py
 LIGHT = (6, 22)  # where no hour was recorded, the acts of a day are spread between these
@@ -477,10 +477,12 @@ class Archive:
             to = e["on"]
         elif kind == "wrote":
             label = f"page {number}"
-        elif kind in ("program", "build", "open", "lock", "rewrite", "removed"):
+        elif kind in ("program", "build", "open", "lock", "co_lock", "co_lock_transfer", "co_lock_drop", "co_lock_pruned", "rewrite", "removed"):
             to = f"program {number}"
             if kind == "program":
                 at[to] = list(e["at"])
+        elif kind in ("writing handed", "writing taken", "writing destroyed"):
+            to = e.get("to") or e.get("of") or ""
         if isinstance(to, str) and kind == "say":
             to, label = [], to  # so many heard it that the history does not name them
         to = to if isinstance(to, list) else [to] if to else []
@@ -542,6 +544,20 @@ class Archive:
             took = re.fullmatch(r"took ([\d.]+) (.+)", act["did"])
             if took and float(took[1]):
                 act |= {"what": took[2], "units": float(took[1])}
+        if kind in ("co_lock", "co_lock_transfer", "co_lock_drop", "co_lock_pruned"):
+            act["custodians"] = list(e.get("custodians") or ())
+            if e.get("partner"):
+                act["partner"] = e["partner"]
+            if e.get("to"):
+                act["target_to"] = e["to"]
+        elif kind == "sealed_design":
+            act["what"] = e.get("thing")
+            if e.get("sealed_by"):
+                act["sealed_by"] = e["sealed_by"]
+        elif kind in ("writing handed", "writing taken", "writing destroyed"):
+            act["what"] = f"writing {number}"
+        if kind in ("give", "take") and e.get("lost"):
+            act["lost"] = round(float(e["lost"]) / 100, 2)
         if kind == "lock":
             act["on"] = bool(e.get("on"))
         for key, text in words_of(e).items():

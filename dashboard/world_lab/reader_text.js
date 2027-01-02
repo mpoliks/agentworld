@@ -117,7 +117,7 @@ export function toLabel(to) {
 
 const WORDS = new Set(['say', 'wrote', 'signal', 'post', 'sign']);
 const BOOKS = new Set(['book', 'added to book']);
-const NEWS = new Set(['force', 'died', 'born', 'arrival', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay', 'anomaly', 'combine', 'world_event']);
+const NEWS = new Set(['force', 'died', 'born', 'arrival', 'asleep', 'woke', 'program', 'removed', 'broken', 'drought', 'relay', 'anomaly', 'combine', 'world_event', 'co_lock', 'co_lock_transfer', 'co_lock_drop', 'co_lock_pruned', 'sealed_design', 'writing handed', 'writing taken', 'writing destroyed']);
 
 /** The family of an act, used for filters and colours. */
 export function actFamily(kind) {
@@ -159,10 +159,14 @@ export function actWords(a) {
     case 'move':
       if (a.till !== undefined && a.till <= a.hour) return say(`stays at ${Array.isArray(a.at) ? a.at.join(',') : 'their place'}`);
       return say(`walks to ${Array.isArray(a.at) ? a.at.join(',') : 'another place'}`);
-    case 'give':
-      return machineNumber(first) === null ? say(`gives ${actTo(a)} ${stuff}${often}`, a.text) : say(`puts ${stuff} into ${partyName(first)}${often}`, a.text);
-    case 'take':
-      return say(`takes ${stuff} ${first && machineNumber(first) === null ? 'from' : 'out of'} ${first ? partyName(first) : mach}${often}`);
+    case 'give': {
+      const loss = a.lost ? ` (${num(a.lost, 2)} lost on line)` : '';
+      return machineNumber(first) === null ? say(`gives ${actTo(a)} ${stuff}${loss}${often}`, a.text) : say(`puts ${stuff} into ${partyName(first)}${loss}${often}`, a.text);
+    }
+    case 'take': {
+      const loss = a.lost ? ` (${num(a.lost, 2)} lost on line)` : '';
+      return say(`takes ${stuff} ${first && machineNumber(first) === null ? 'from' : 'out of'} ${first ? partyName(first) : mach}${loss}${often}`);
+    }
     case 'say':
       return say(`to ${actTo(a)}`, a.text);
     case 'wrote':
@@ -199,6 +203,22 @@ export function actWords(a) {
       return say(`picks up ${stuff}`);
     case 'lock':
       return say(a.on === false ? `takes the lock off ${mach}` : `locks ${mach}`);
+    case 'co_lock':
+      return say(`shares a two-key lock on ${mach}${a.custodians?.length ? ` (${a.custodians.join(', ')})` : ''}`);
+    case 'co_lock_transfer':
+      return say(`transfers their lock seat on ${mach}${a.target_to ? ` to ${partyName(a.target_to)}` : ''}${a.custodians?.length ? ` (${a.custodians.join(', ')})` : ''}`);
+    case 'co_lock_drop':
+      return say(`steps down from the joint lock on ${mach}`);
+    case 'co_lock_pruned':
+      return say(`joint lock on ${mach} updates (${a.custodians?.length ? a.custodians.join(', ') : 'open'})`);
+    case 'sealed_design':
+      return say(`creates a personal-marked design: ${a.what || 'item'}`);
+    case 'writing handed':
+      return say(`hands ${a.what || `writing ${a.number ?? ''}`} to ${actTo(a) || 'the ground'}`);
+    case 'writing taken':
+      return say(`takes ${a.what || `writing ${a.number ?? ''}`} from ${actTo(a)}`);
+    case 'writing destroyed':
+      return say(`retires ${a.what || `writing ${a.number ?? ''}`}`);
     case 'open':
       return say(a.good === false ? `tries the lock of ${mach}, and the word is wrong` : `opens the lock of ${mach}`);
     case 'ran':

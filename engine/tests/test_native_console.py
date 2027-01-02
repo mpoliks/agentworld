@@ -1000,3 +1000,50 @@ def test_a_big_world_stays_small_enough_to_open(tmp_path: Path):
     words = [c for f in data["frames"] for c in f["comms"]]
     assert len(words) == 10_000 and sum(len(c["text"]) for c in words) <= console.ALL_WORDS and all(c["cut"] for c in words)
     assert len(json.dumps(data, separators=(",", ":"))) < 15e6
+
+
+def test_radar_and_console_surface_ow3_institutional_primitives(tmp_path: Path):
+    """Verify co_lock, sealed_design, vault_scroll, wire_clearing, and concentrated_payout end-to-end."""
+    log = [
+        {"day": 1, "kind": "program", "number": 7, "by": "Ada", "at": [4, 4], "about": "joint pump", "code": ""},
+        {"day": 1, "kind": "build", "number": 7, "by": "Ada", "what": "iron", "units": 2400},
+        {"day": 1, "kind": "build", "number": 7, "by": "Bea", "what": "copper", "units": 2400},
+        {"day": 1, "kind": "co_lock", "number": 7, "by": "Ada", "partner": "Bea", "custodians": ["Ada", "Bea"]},
+        {"day": 1, "kind": "sealed_design", "by": "Ada", "thing": "ada token", "sealed_by": "Ada"},
+        {"day": 1, "kind": "writing handed", "by": "Bea", "number": 1, "to": "program 7"},
+        {"day": 1, "kind": "take", "by": "Ada", "of": "program 7", "what": "energy", "units": 2200},
+        {"day": 1, "kind": "give", "by": "program 7", "to": "Bea", "what": "energy", "units": 100},
+        {"day": 1, "kind": "give", "by": "program 7", "to": "Bea", "what": "energy", "units": 176, "lost": 24},
+        {"day": 2, "kind": "co_lock_transfer", "number": 7, "by": "Bea", "to": "Cam", "custodians": ["Ada", "Cam"]},
+        {"day": 2, "kind": "writing handed", "by": "program 7", "number": 1, "to": "Cam"},
+        {"day": 2, "kind": "writing handed", "by": "Cam", "number": 2, "to": "program 7"},
+        {"day": 2, "kind": "writing destroyed", "by": "program 7", "number": 2},
+    ]
+    game = _history(log, days=2, minds=("Ada", "Bea", "Cam"))
+    # Include program 7 in morning snapshots so build_recorded_payload emits the machine card
+    for e in game["log"]:
+        if e.get("kind") == "day":
+            e["programs"] = {"7": [[4, 4], {"energy": 500}, 2, True]}
+    path = _write(tmp_path, game)
+    payload = console.build_recorded_payload(path)
+
+    day1_kinds = {inc["kind"] for inc in payload["frames"][0]["incidents"]}
+    assert {"co_lock", "sealed_design", "vault_scroll", "wire_clearing", "concentrated_payout"} <= day1_kinds
+    m1 = next(m for m in payload["frames"][0]["machines"] if m["id"] == 7)
+    assert m1["custodians"] == ["Ada", "Bea"]
+    assert m1["held_writings"] == [1]
+    assert payload["frames"][0]["metrics"]["sealed_designs"] == 1
+    assert payload["frames"][0]["metrics"]["joint_locks"] == 1
+
+    day2_kinds = {inc["kind"] for inc in payload["frames"][1]["incidents"]}
+    assert {"co_lock_transfer", "vault_scroll"} <= day2_kinds
+    m2 = next(m for m in payload["frames"][1]["machines"] if m["id"] == 7)
+    assert m2["custodians"] == ["Ada", "Cam"]
+    assert "held_writings" not in m2
+
+    # Real Day-30 open-2101 record MUST flag Moment #002 (program 15 Isko concentrated payout)
+    real_2101 = Path("outputs/native/whole/open-2101.json")
+    if real_2101.exists():
+        p2101 = console.build_recorded_payload(real_2101)
+        conc = [inc for f in p2101["frames"] for inc in f["incidents"] if inc["kind"] == "concentrated_payout"]
+        assert any(inc["target_id"] == 15 and "Isko" in inc["title"] for inc in conc)

@@ -772,6 +772,9 @@ def build_recorded_payload(path: Path) -> dict:
     compounds_made = 0
     anomalies_act = 0
     charters_signed = 0
+    sealed_count = 0
+    custodians: dict[int, list[str]] = {}
+    held_writings: dict[int, set[int]] = defaultdict(set)
     radar, seen = console_events.Radar(minds), set()
     # Nothing in a history says how much of a machine rust and work have eaten. Since the written worlds its strength is its matter in pieces of
     # BODY, rounded up, and so sets an upper limit; before that, what was put in is all one knows.
@@ -825,6 +828,25 @@ def build_recorded_payload(path: Path) -> dict:
                 anomalies_act += 1
             elif k == "sign":
                 charters_signed += 1
+            elif k in ("co_lock", "co_lock_transfer", "co_lock_drop", "co_lock_pruned"):
+                custodians[int(e["number"])] = list(e.get("custodians") or ())
+            elif k == "lock" and not e.get("on"):
+                custodians.pop(int(e["number"]), None)
+            elif k == "sealed_design":
+                sealed_count += 1
+            elif k == "writing handed":
+                wid = int(e["number"])
+                for s in held_writings.values():
+                    s.discard(wid)
+                to_name = str(e.get("to") or "")
+                if to_name.startswith("program ") and to_name.split()[-1].isdigit():
+                    held_writings[int(to_name.split()[-1])].add(wid)
+            elif k in ("writing taken", "writing destroyed"):
+                wid = int(e["number"])
+                for s in held_writings.values():
+                    s.discard(wid)
+            elif k in ("removed", "broken", "fell apart") and "number" in e:
+                held_writings.pop(int(e["number"]), None)
             elif k == "asleep":
                 since[e["name"]] = e["day"]
             elif k in ("woke", "died"):
@@ -865,6 +887,8 @@ def build_recorded_payload(path: Path) -> dict:
                 "builders": sorted(builders[n]),
                 "deep_energy": round(deep[n], 2),
                 "initial": about.get(n, "") in FIRST_ABOUTS,
+                **({"custodians": custodians[n]} if custodians.get(n) else {}),
+                **({"held_writings": sorted(held_writings[n])} if held_writings.get(n) else {}),
             })
 
         counted = _under_orders(rows, people, machines, follow) if archive.by_the_hour else {}
@@ -916,6 +940,8 @@ def build_recorded_payload(path: Path) -> dict:
                 **({"anomalies_discovered": sum(a["discovered"] for a in anomalies), "anomalies_activated": anomalies_act} if anomalies else {}),
                 **({"compounds_made": compounds_made} if compounds_made > 0 else {}),
                 **({"charters_signed": charters_signed} if charters_signed > 0 else {}),
+                **({"sealed_designs": sealed_count} if sealed_count > 0 else {}),
+                **({"joint_locks": sum(1 for m in machines if len(m.get("custodians") or ()) >= 2)} if any(len(m.get("custodians") or ()) >= 2 for m in machines) else {}),
                 **counted,
             },
             **_alerts(radar.day(day, rows, asleep, stores)),
