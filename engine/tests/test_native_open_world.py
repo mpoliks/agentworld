@@ -273,7 +273,36 @@ def test_open_ended_custom_synthesis_and_use_traits():
     assert opt_name in res2 and "optics" in res2
     scan = w.act(a.name, {"do": "use", "to": "", "what": opt_name, "units": 0, "text": ""})
     assert f"Scanning through {opt_name}" in scan
+
+    # Recursive higher-order blending: discoveries can be blended further, and chemistry depends on composition, NOT name!
+    w_alt = OpenWorld(2008, people=50)
+    a2 = next(iter(w_alt.people.values()))
+    w_alt.bring(a2, "sulfur", 400)
+    w_alt.bring(a2, "coal", 400)
+    # Give the EXACT same coal+sulfur discovery a completely different name in w_alt ("brimstone charge" vs "black powder")
+    w_alt.act(a2.name, {"do": "combine", "to": "", "what": "coal and sulfur", "units": 2, "text": "brimstone charge"})
+    assert "brimstone charge" in w_alt.matter
+    # Test combining the discovery with every raw material in both worlds: identical set of reactions must succeed!
+    hits_1, hits_2 = [], []
+    for raw in ("ore", "copper", "quartz", "clay", "salt", "timber", "obsidian", "resin", "herbs", "iron", "glass"):
+        w.bring(a, "black powder", 200)
+        w.bring(a, raw, 200)
+        w_alt.bring(a2, "brimstone charge", 200)
+        w_alt.bring(a2, raw, 200)
+        r1 = w.act(a.name, {"do": "combine", "to": "", "what": f"black powder and {raw}", "units": 1, "text": ""})
+        r2 = w_alt.act(a2.name, {"do": "combine", "to": "", "what": f"brimstone charge and {raw}", "units": 1, "text": ""})
+        if "nothing new held together" not in r1:
+            hits_1.append(raw)
+        if "nothing new held together" not in r2:
+            hits_2.append(raw)
+    assert hits_1 == hits_2 and len(hits_1) >= 1  # recursive higher-order reactions work & are name-independent!
+
+    # Longest-match parser: "clay-fibre mortar and coal" parses ["clay-fibre mortar", "coal"], NOT ["clay", "clay-fibre mortar"]!
+    w.matter = (*w.matter, "clay-fibre mortar")
+    assert w._parse_combine_materials("clay-fibre mortar and coal") == ["clay-fibre mortar", "coal"]
+    assert w._parse_combine_materials("coal with clay-fibre mortar") == ["coal", "clay-fibre mortar"]
     w.audit()
+    w_alt.audit()
 
 
 def test_continental_events_dust_storm_and_matched_determinism():
