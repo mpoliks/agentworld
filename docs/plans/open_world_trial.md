@@ -65,3 +65,19 @@ Played on 2 January on map 2101, 50 beings, three days. [The whole record](../..
 **The stores sink at first, by themselves.** They lay 1.2 deep on the first morning and 1.9 on the fourth, and several plans for a machine failed on that. With nobody doing anything, on this map, they sink to 1.95 by day 4, are back at 1.2 on day 8 and at 0.5 by day 13: the springs begin half empty and fill up out of the stores. So the first week is the hardest time for a pump. The repair on day 1 hardly matters for this (1.91 without it), and the older world of relays does the same (2.3).
 
 **The writing.** Both books were kept: the private one was never blank, the public one 14 times out of 552. They work as a memory: plans, debts and failed tests are carried over from day to day. The five models that were also in the shootout use somewhat more different words here, in equal lengths of 400 (0.42 to 0.49, before 0.37 to 0.44), but the scenes were not the same, so this does not show what the new page did. Read at random, most entries are still reports of place, amount and next step. Opinions, doubts and bargaining are found in what they say to each other more than in the books.
+
+# On to day 30
+
+Marek approved on 2 January that this world goes on to day 30, with a hard stop on what it may cost. The same world, the same code, nobody new and nothing told to anybody. It runs from a frozen copy of the code, so that later changes do not reach it. Written down before the first answer of day 4:
+
+**What we look at**
+1. Does a machine ever bring in energy, on which day for the first time, and who gets it? If several gave matter for it: is what was said about shares kept?
+2. Do any two of the four groups hear of each other or meet? Is a relay found, and is it used?
+3. Exchanges at a named price, things lent and given back, promises kept and broken. Each is counted from the record with its words, not from what the books claim.
+4. Does anything last longer than the two who agreed on it: a name for a group, a rule for a place, a debt that is passed on, something owned in common?
+5. Do the book entries get less flat, more so, or stay as they are? Equal lengths of 400 words, and ten entries read at random for each ten days.
+
+None of these has a mark to pass: 50 beings on one map is one case and not a proof.
+
+**The morning of day 11.** The run pauses there. It goes on if at least 30 of the 50 are awake, or if machines have brought in energy on any of the last three days. Otherwise it ends, because then we would only watch them run dry. It also ends at once if the sums do not hold.
+
