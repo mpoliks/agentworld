@@ -256,8 +256,13 @@ def test_open_ended_custom_synthesis_and_use_traits():
     res_b = w.act(b.name, {"do": "combine", "to": "", "what": "coal and sulfur", "units": 2, "text": ""})
     assert "black powder" in res_b and b.has["black powder"] >= 100
     e_before = a.has[E]
+    works_before = a.works
     used = w.act(a.name, {"do": "use", "to": "", "what": "black powder", "units": 0, "text": ""})
-    assert "3.50 energy" in used and a.has[E] == e_before + 350
+    assert "1.60 energy" in used and a.has[E] == e_before + 160 and a.works == works_before - 1
+    # Second volatile use on the same day is blocked (no infinite energy spam!)
+    w.bring(a, "black powder", 200)
+    blocked_use = w.act(a.name, {"do": "use", "to": "", "what": "black powder", "units": 0, "text": ""})
+    assert "Not done" in blocked_use and "already ignited" in blocked_use
 
     # Pure optics reaction in this world's deterministic table works with noisy wording (never named "any compound"!)
     opt_pair = next(
@@ -383,17 +388,68 @@ def test_generational_newcomer_turnover_blank_slate_and_conservation():
     last_day = next(e for e in reversed(w.log) if e["kind"] == "day")
     assert newcomer_name in last_day["people"]
 
-    # Force a death and verify replacement arrival spawns next morning with exact audit
+    # Default mode (replace_dead=False): deaths do NOT inject confounding replacement energy across matched arms
     victim = next(p for p in w.living() if p.name != newcomer_name)
     victim.gone = "died"
     w.fall(victim)
-    # Also mark one more dead so living < initial_people (since 1 wanderer was already added)
     victim2 = next(p for p in w.living() if p.name != newcomer_name)
     victim2.gone = "died"
     w.fall(victim2)
     before_repl = sum(a["reason"] == "replacement" for a in w.arrivals)
     w.end_day()
+    assert sum(a["reason"] == "replacement" for a in w.arrivals) == before_repl
+    # Explicit opt-in replace_dead=True spawns replacements cleanly with exact audit
+    w.replace_dead = True
+    w.end_day()
     assert sum(a["reason"] == "replacement" for a in w.arrivals) > before_repl
+    w.audit()
+
+
+def test_adversarial_hardening_cooldowns_no_gps_leaks_room_cap_and_horizon():
+    w = OpenWorld(2016, people=50)
+    a = w.awake()[0]
+
+    # 1. Pitch dome cannot be spammed while active (no same-day +100E ATM!)
+    dome = next(an for an in w.anomalies.values() if an.archetype == "pitch_dome")
+    a.at = dome.at
+    w.bring(a, "coal", 600)
+    w.bring(a, "sulfur", 600)
+    w.act(a.name, {"do": "give", "to": dome.name, "what": "coal", "units": 2, "text": ""})
+    resp = w.act(a.name, {"do": "give", "to": dome.name, "what": "sulfur", "units": 2, "text": ""})
+    assert "It responds!" in resp and dome.active(w.day)
+    spam = w.act(a.name, {"do": "give", "to": dome.name, "what": "coal", "units": 2, "text": ""})
+    assert "Not done" in spam and "already active" in spam
+
+    # 2. Zero GPS trilateration distance leaks on distant beings or undiscovered anomalies
+    far_p = max(w.awake(), key=lambda q: dist(q.at, a.at))
+    far_a = max(w.anomalies.values(), key=lambda an: dist(an.at, a.at))
+    for msg in (
+        w.act(a.name, {"do": "say", "to": far_p.name, "what": "", "units": 0, "text": "ping"}),
+        w.act(a.name, {"do": "read", "to": far_p.name, "what": "", "units": 0, "text": ""}),
+        w.act(a.name, {"do": "inspect", "to": far_a.name, "what": "", "units": 0, "text": ""}),
+        w.act(a.name, {"do": "give", "to": far_a.name, "what": "coal", "units": 1, "text": ""}),
+    ):
+        assert "Not done" in msg and "tiles away" not in msg, msg
+
+    # 3. do_sign enforces ROOM=2000 (no context-bomb stele bloat!)
+    w.bring(a, "clay", 100)
+    w.act(a.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Boundary charter"})
+    blocked_sign = None
+    for _ in range(15):
+        out = w.act(a.name, {"do": "sign", "to": "writing 1", "what": "", "units": 0, "text": "X" * 220})
+        if "Not done" in out:
+            blocked_sign = out
+            break
+    assert blocked_sign and "room for only" in blocked_sign
+    assert w.writings[1].size() <= 2000
+
+    # 4. Distant undiscovered relay within 9..22 tiles gives subtle horizon silhouette without leaking coordinates or 'relay '
+    r1 = next(iter(w.relays.values()))
+    w.known_relays.pop(a.name, None)
+    a.at = (max(1, r1.at[0] - 14), r1.at[1]) if r1.at[0] > 16 else (min(w.size - 2, r1.at[0] + 14), r1.at[1])
+    page = w.view(a.name)
+    assert "tall metallic mast glints" in page
+    assert "relay " not in page.lower() and f"{r1.at[0]},{r1.at[1]}" not in page
     w.audit()
 
 

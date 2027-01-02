@@ -57,12 +57,14 @@ OPEN_JOBS = {
 
 HEAR_LOCAL = 5  # local voice radius in tiles (breaks global Slack)
 SEE_RELAY = SEE + 4  # an old relay stands out over the land from this far
+SEE_RELAY_HORIZON = 22  # subtle compass-only silhouette distance (no coordinates, IDs, or recipes)
 SIGNAL_RANGE = 24  # base hop distance of a working signal tower
 SIGNAL_LENS_BONUS = 12  # extra hop range when tower holds >= 1.00 lens
 SIGNAL_COST = 10  # 0.10E per tower hop out of the tower's store
 MONOLITH_BEACON_RANGE = 32  # range of an activated grooved monolith
 COMBINE_MIN = 100  # minimum 1.00 of each input to attempt synthesis
 TONIC_COST = 100  # 1.00 tonic consumed by use
+VOLATILE_BURST = 160  # 1.60E portable field burst (~raw coal burn; never obsoletes furnaces/pumps)
 DRIFT_START = 14  # day when slow regional desiccation + distant bloom begin
 DRIFT_RAMP = 14  # days over which regional drift ramps to full strength
 DRIFT_END = 52  # day through which the continental shift persists
@@ -453,9 +455,12 @@ class OpenWorldMixin:
     jobs = OPEN_JOBS
     head = 4  # token-efficient baseline for 150 agents; expandable up to 10 via mind machines
     many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
+    replace_dead = False  # default False so matched --think-scale arms get identical exogenous arrivals
 
-    def __init__(self, seed, people=150, size=None, **k):
+    def __init__(self, seed, people=150, size=None, replace_dead=None, **k):
         self.initial_people = people
+        if replace_dead is not None:
+            self.replace_dead = bool(replace_dead)
         self.biomes = None
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
@@ -469,6 +474,7 @@ class OpenWorldMixin:
         self.chemist = None  # optional LLM naturalist judge(mats, text) -> {name, traits, yield, desc}
         self.temperaments: dict[str, str] = {}
         self.tonic_until: dict[str, int] = {}  # being -> day through which tonic eases living cost
+        self.used_day: dict[tuple[str, str], int] = {}  # (being, effect) -> last day used (1/day cap)
         self.matter = OPEN_MATTER  # instance-level tuple so open synthesis can register new conserved substances
         # Planetary continental scale: 240x240 (57,600 tiles, 73x old 28x28) at 150 beings (~15-25 days to traverse on foot!)
         world_size = size or max(80, round(math.sqrt(people * 384)))
@@ -855,7 +861,7 @@ class OpenWorldMixin:
 
         chain = self._reachable_via_signal(p, q.at)
         if not chain:
-            raise No(f"{q.name} is {far_dist} tiles away (voice carries {HEAR_LOCAL} tiles; stand beside a powered signal tower or send a courier)")
+            raise No(f"{q.name} is not within earshot (voice carries {HEAR_LOCAL} tiles; stand beside a powered signal tower or send a courier)")
         hops = []
         for kind, obj, _ in chain:
             if kind == "tower":
@@ -937,7 +943,7 @@ class OpenWorldMixin:
         q = next((q for n, q in self.people.items() if n.lower() == name and q.gone != "merged"), None)
         if q:
             if dist(q.at, p.at) > SEE:
-                raise No(f"{q.name} is {dist(q.at, p.at)} tiles away; you can only read someone's public mark when within {SEE} tiles")
+                raise No(f"{q.name} is not in sight; you can only read someone's public mark when within {SEE} tiles")
             return self.look_up(p, q.name, "public", x.get("text") or "")
         return super().do_read(p, x)
 
@@ -972,7 +978,7 @@ class OpenWorldMixin:
         if getattr(r, "posted", False) and any(a.archetype == "grooved_monolith" and a.active(self.day) and dist(r.at, a.at) <= REACH for a in self.anomalies.values()):
             reach = MONOLITH_BEACON_RANGE
         if dist(r.at, p.at) > reach:
-            raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+            raise No(f"{r.name} is not within reach")
         return r
 
     def do_write(self, p, x):
@@ -988,7 +994,7 @@ class OpenWorldMixin:
         if self.is_writing(to):
             r = self._find_physical_writing(p, to)
             if not r.holder and dist(r.at, p.at) > REACH:
-                raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+                raise No(f"{r.name} is not within reach")
             if r.size() + len(text) > ROOM:
                 raise No(f"there is room for only {ROOM - r.size()} characters more on {r.name}")
             r.lines.append((p.name, text))
@@ -1022,9 +1028,12 @@ class OpenWorldMixin:
             raise No('name the writing to sign in "to", like "writing 1"')
         r = self._find_physical_writing(p, to)
         if not r.holder and dist(r.at, p.at) > REACH:
-            raise No(f"{r.name} is {dist(r.at, p.at)} tiles away")
+            raise No(f"{r.name} is not within reach")
         note = str(x.get("text") or "signed").strip()[:240]
-        r.lines.append((p.name, f"[signed day {self.day}] {note}"))
+        entry = f"[signed day {self.day}] {note}"
+        if r.size() + len(entry) > ROOM:
+            raise No(f"there is room for only {max(0, ROOM - r.size())} characters more on {r.name}")
+        r.lines.append((p.name, entry))
         signers = sorted({h for h, _ in r.lines})
         self.note("sign", by=p.name, number=r.n, signers=signers, text=note)
         return f"Signed {r.name} ({len(signers)} distinct hands on it now)."
@@ -1049,10 +1058,8 @@ class OpenWorldMixin:
         m = re.fullmatch(r"anomaly\s*#?\s*(\d+)", low)
         if m:
             a = self.anomalies.get(int(m[1]))
-            if not a:
-                raise No(f"there is no anomaly {m[1]}")
-            if dist(p.at, a.at) > near:
-                raise No(f"{a.name} is {dist(p.at, a.at)} tiles away")
+            if not a or dist(p.at, a.at) > near:
+                raise No("you see no such landmark here")
             return a
         if low == "anomaly":
             close = [a for a in self.anomalies.values() if dist(p.at, a.at) <= near]
@@ -1095,6 +1102,8 @@ class OpenWorldMixin:
             return Written.do_give(self, p, x)
         a = self._anomaly_target(p, x.get("to") or "", near=REACH)
         if a is not None:
+            if a.active(self.day):
+                raise No(f"{a.name} is already active and will not take more until it quiets down")
             what, n = self.key(x["what"]), units(x["units"])
             if what == E or what not in self.matter:
                 raise No("it takes physical matter, not energy")
@@ -1237,25 +1246,34 @@ class OpenWorldMixin:
         return f"You combined {coin(qty)} each of {', '.join(chosen)} into {coin(got)} {out_name}{trait_str} ({desc})."
 
     def do_use(self, p, x):
-        """Consume 1.00 tonic or a custom compound with medicinal/volatility/optics traits."""
+        """Consume 1.00 tonic or a custom compound with medicinal/volatility/optics traits (rate-limited, costs work)."""
         what = self.key(x.get("what") or "")
         custom = self.custom_compounds.get(what)
         if what == "tonic" or (custom and "medicinal" in custom.get("traits", ())):
+            if self.used_day.get((p.name, "medicinal")) == self.day:
+                raise No("you have already taken a restorative draught today")
             if p.has[what] < TONIC_COST:
                 raise No(f"you need at least {coin(TONIC_COST)} {what}")
             p.has[what] -= TONIC_COST
             self.used[what] += TONIC_COST
             self.tonic_until[p.name] = max(self.tonic_until.get(p.name, 0), self.day + 2)
+            self.used_day[(p.name, "medicinal")] = self.day
             self.note("use", by=p.name, what=what, units=TONIC_COST, effect="medicinal")
             return f"You used {coin(TONIC_COST)} {what}; waking takes less energy through day {self.tonic_until[p.name]}."
         if custom and "volatility" in custom.get("traits", ()):
+            if self.used_day.get((p.name, "volatility")) == self.day:
+                raise No("you have already ignited a volatile charge today")
+            if p.works < 1:
+                raise No("you have no work left today to handle a volatile charge")
             if p.has[what] < TONIC_COST:
                 raise No(f"you need at least {coin(TONIC_COST)} {what}")
+            p.works -= 1
             p.has[what] -= TONIC_COST
             self.used[what] += TONIC_COST
-            self.bring(p, E, 350)
-            self.note("use", by=p.name, what=what, units=TONIC_COST, effect="volatility", got=350)
-            return f"You ignited {coin(TONIC_COST)} {what}, releasing 3.50 energy."
+            self.bring(p, E, VOLATILE_BURST)
+            self.used_day[(p.name, "volatility")] = self.day
+            self.note("use", by=p.name, what=what, units=TONIC_COST, effect="volatility", got=VOLATILE_BURST)
+            return f"You ignited {coin(TONIC_COST)} {what}, releasing {coin(VOLATILE_BURST)} energy."
         if custom and "optics" in custom.get("traits", ()):
             if p.has[what] < TONIC_COST:
                 raise No(f"you need at least {coin(TONIC_COST)} {what}")
@@ -1404,17 +1422,19 @@ class OpenWorldMixin:
         return p
 
     def _process_arrivals(self):
-        """Generational / frontier newcomer turnover using isolated seed:arrivals:day RNG."""
+        """Generational / frontier newcomer turnover using isolated seed:arrivals:day RNG.
+
+        By default (replace_dead=False), arrivals follow a strictly exogenous fixed schedule every ARRIVAL_INTERVAL
+        days so matched --think-scale arms receive identical newcomer energy inflows regardless of deaths.
+        """
         rng = random.Random(f"{self.seed}:arrivals:{self.day}")
         living_now = len(self.living())
         max_pop = self.initial_people + max(3, self.initial_people // 25)
         to_spawn: list[str] = []
 
-        # 1. Replace fallen seats (up to 2 per morning) so dynasties/legacy continue without shrinking to zero
-        if living_now < self.initial_people:
+        if self.replace_dead and living_now < self.initial_people:
             need = min(2, self.initial_people - living_now)
             to_spawn.extend(["replacement"] * need)
-        # 2. Periodic frontier wanderers every ARRIVAL_INTERVAL days (bounded by max_pop cap)
         elif self.day % ARRIVAL_INTERVAL == 0 and living_now < max_pop:
             to_spawn.append("frontier_wanderer")
 
@@ -1487,9 +1507,17 @@ class OpenWorld(OpenWorldMixin, Relays):
         return super().lacks(p, s, at).replace("no energy lies deep down in this place", "there is no way down to the deep energy from this place, for any machine, however big; other places have one")
 
     def in_sight(self, p):
-        """A line each for the relays, the landmarks, the steles and the loose writings that p can see from where it stands."""
+        """A line each for the relays, horizon silhouettes, landmarks, steles and loose writings visible from here."""
         self.come_near(p)
         relays = [self.about_relay(p, r) for r in self.relays.values() if dist(r.at, p.at) <= SEE_RELAY]
+        horizon = []
+        for r in self.relays.values():
+            d = dist(r.at, p.at)
+            if SEE_RELAY < d <= SEE_RELAY_HORIZON and r.n not in self.known_relays.get(p.name, ()):
+                dx, dy = r.at[0] - p.at[0], r.at[1] - p.at[1]
+                ns = "south" if dy > 3 else "north" if dy < -3 else ""
+                ew = "east" if dx > 3 else "west" if dx < -3 else ""
+                horizon.append(f"a tall metallic mast glints to the {ns}{ew or 'distance'}")
         marks = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
         lies = sorted((r for r in self.writings.values() if not r.gone and r.at and dist(r.at, p.at) <= SEE), key=lambda r: (dist(r.at, p.at), r.n))
         steles, loose = [r for r in lies if getattr(r, "posted", False)], [r for r in lies if not getattr(r, "posted", False)]
@@ -1497,6 +1525,7 @@ class OpenWorld(OpenWorldMixin, Relays):
             f"{what}: {'; '.join(some)}."
             for what, some in (
                 ("Relays in sight", relays),
+                ("Far on the horizon", horizon),
                 ("Strange landmarks in sight", [f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.looks(self.day)}" for a in marks]),
                 ("Posted steles in sight", [f'{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): "{r.lines[0][1][:160]}"' for r in steles]),
                 ("Writings on the ground", [f"{r.name} at {r.at[0]},{r.at[1]}, of {r.stuff}, begins {r.begins()}" for r in loose]),
