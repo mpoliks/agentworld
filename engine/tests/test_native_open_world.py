@@ -497,3 +497,27 @@ def test_a_copy_knows_what_its_parent_knew():
     assert not w.act(a.name, {"do": "copy", "to": "", "what": "", "units": 6, "text": ""}).startswith("Not done")
     (new,) = w.people.keys() - before
     assert w.known_relays[new] == {1} and w.known_recipes[new] == {"steel"} and w.known_relays[new] is not w.known_relays[a.name]
+
+
+def test_every_spring_is_fed_from_a_store_also_one_that_opens_later():
+    w = OpenWorld(2101, people=50)
+    wells = lambda: [a for a, s in w.sites.items() if s["what"] == E]
+    assert len(wells()) > 26 and all(w.depth(a) is not None for a in wells())
+    # a pump works on a place that was added to the older land: this stopped the first trial
+    a = w.awake()[0]
+    w.engineer = lambda text, shares: ({"deep": 0.7}, "pump")
+    a.at = (132, 44)
+    w.bring(a, "iron", 4800)
+    assert "program" in w.act(a.name, {"do": "build", "to": "new", "what": "48 iron", "units": 0, "text": "a deep pump"})
+    z = list(w.programs.values())[-1]
+    w.bring(z, E, 500)
+    w.work_here(z)
+    # and so does one on ground that has just opened
+    before = set(w.sites)
+    w.day = 3
+    for day in range(3, 400):
+        w.day = day
+        w._continental_events()
+        if any(w.sites[x]["what"] == E for x in w.sites.keys() - before):
+            break
+    assert any(w.sites[x]["what"] == E for x in w.sites.keys() - before) and all(w.depth(x) is not None for x in wells())

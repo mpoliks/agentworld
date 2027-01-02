@@ -34,3 +34,7 @@ Nothing about credit, firms or the price of thinking. Three days on one map are 
 ## Before the first answer
 
 The host that served gemma4 until 1 January (`inworld/us`) is no longer listed. From here on the same model is asked at `primeintellect/bf16`, which serves it at full precision. Gemma's answers in older worlds came from the old host.
+
+## The first start stopped on day 1
+
+After 160 answers the world itself broke down: the energy places that the Open World adds to the older land had no store below them, and a pump was built on one. By the rules every spring is fed from the store under its part of the world, so each now belongs to the nearest one, also those that open later in a rift. No morning had been saved. The day is begun again with the same command, and answers to pages that did not change are not asked twice. Before that the world was rehearsed with random acts for 14 days on each of four maps: nothing broke, and the books held. Without the repair the same rehearsal breaks down in the same way.

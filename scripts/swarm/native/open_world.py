@@ -412,6 +412,7 @@ class OpenWorldMixin:
         self._place_anomalies()
         self._apply_starting_diversity()
         self._seed_biome_deposits()
+        self._join_stores()
         self._seed_ruin_steles()
         self._plan_regional_drift()
         self.audit()
@@ -461,6 +462,13 @@ class OpenWorldMixin:
                 "most": 7000,
             }
             placed += 1
+
+    def _join_stores(self):
+        """Under each part of the world lies one store of energy, and every spring above it is fed from it: those that were added here too, by the rule of the older worlds."""
+        for a, s in self.sites.items():
+            if s["what"] == E and a not in self.of:
+                self.of[a] = min(range(len(self.stores)), key=lambda i: (dist(a, self.stores[i]["at"]), i))
+        self.level()
 
     def _place_anomalies(self):
         """Place spaced, unlabeled sensory anomalies across the continent (isolated RNG)."""
@@ -1212,6 +1220,7 @@ class OpenWorldMixin:
                 if at not in self.sites and at not in {r.at for r in self.relays.values()}:
                     what = rng.choice(("obsidian", "quartz", "copper", "sulfur", E))
                     self.sites[at] = {"what": what, "left": 5000, "flow": 180, "most": 6500, **({"deep": 15000} if what == E else {})}
+                    self._join_stores()
                     ev = {
                         "event": "seismic_rift",
                         "at": list(at),
