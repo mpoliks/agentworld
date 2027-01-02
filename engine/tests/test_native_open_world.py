@@ -657,3 +657,118 @@ def test_whether_there_is_a_way_down_is_said_in_words_that_cannot_mean_too_deep(
     a.at = (11, 112)
     page = w.view(a.name)
     assert "a machine for it gets down to it from this place" in page and "reached from here" not in page
+
+
+def test_open_discovery_all_traits_program_sight_and_colock():
+    w = OpenWorld(2017, people=50)
+    w.engineer = lambda text, shares: ({"signal": 0.8}, "signal tower") if "signal" in text else ({"deep": 0.7}, "pump")
+    a, b = w.awake()[:2]
+    b.at = a.at
+
+    # 1. No 0.72 crumb deadlock + strict mass dissipation + head == 6
+    assert w.head == 6
+    w.bring(a, "coal", 400)
+    w.bring(a, "sulfur", 400)
+    w.act(a.name, {"do": "combine", "to": "", "what": "coal and sulfur", "units": 1, "text": "flash powder"})
+    got = a.has["flash powder"]
+    assert 115 <= got < 200  # immediately usable & recursively blendable, strictly < 2.00 input mass!
+    w.bring(a, "salt", 100)
+    w.bring(a, "herbs", 100)
+    half = w.act(a.name, {"do": "combine", "to": "", "what": "salt and herbs", "units": 0.5, "text": ""})
+    assert "tonic" in half
+
+    # 2. All 8 traits functional + use lens
+    w.bring(a, "lens", 100)
+    scan = w.act(a.name, {"do": "use", "to": "", "what": "lens", "units": 0, "text": ""})
+    assert "Scanning through lens" in scan
+
+    w.bring(a, "pigment", 100)
+    post = w.act(a.name, {"do": "write", "to": "stele", "what": "pigment", "units": 0, "text": "Vivid marker"})
+    assert "Posted writing 1" in post and a.has["pigment"] == 50  # 0.50 sheet cost for mark compound!
+    assert getattr(w.writings[1], "vivid", False)
+    far_reader_at = (min(w.size - 2, a.at[0] + 7), a.at[1]) if a.at[0] + 7 < w.size - 1 else (max(1, a.at[0] - 7), a.at[1])
+    b.at = far_reader_at
+    assert "Vivid marker" in w.act(b.name, {"do": "read", "to": "writing 1", "what": "", "units": 0, "text": ""})
+    b.at = a.at
+
+    # Resonance + optics extend signal tower range; durability/steel repairs worn machines (1/day cap, 1 work)
+    tower = w.stand(a, "signal tower")
+    tower.body["copper"] = 1200
+    w.made["copper"] += 1200
+    w.judged(tower)
+    base_range = w._tower_range(tower)
+    # Add a custom resonance compound first (+8), then lens (optics +12, resonance already present -> +20 total!)
+    w.matter = (*w.matter, "res chime", "tar seal")
+    w.custom_compounds["res chime"] = {"inputs": ["copper", "quartz"], "formula": "(copper+quartz)", "traits": ["resonance"], "desc": "chime", "maker": a.name, "day": w.day}
+    w.custom_compounds["tar seal"] = {"inputs": ["clay", "resin"], "formula": "(clay+resin)", "traits": ["insulation"], "desc": "seal", "maker": a.name, "day": w.day}
+    w.bring(tower, "res chime", 100)
+    assert w._tower_range(tower) == base_range + 8
+    w.bring(tower, "lens", 100)
+    assert w._tower_range(tower) == base_range + 20
+    w.bring(tower, "tar seal", 100)
+    assert w._has_trait_mat(tower, "insulation", 100)
+    tower.whole = 300
+    w.bring(a, "steel", 200)
+    rep = w.act(a.name, {"do": "use", "to": "", "what": "steel", "units": 0, "text": ""})
+    assert "reinforced" in rep and tower.whole == 450
+    rep2 = w.act(a.name, {"do": "use", "to": "", "what": "steel", "units": 0, "text": ""})
+    assert "Not done" in rep2 and "already used" in rep2
+
+    # 3. Trait-responsive anomalies + force rupture on pitch_dome
+    dome = next(an for an in w.anomalies.values() if an.archetype == "pitch_dome")
+    a.at = dome.at
+    w.bring(a, "flash powder", 200)
+    trig = w.act(a.name, {"do": "give", "to": dome.name, "what": "flash powder", "units": 2, "text": ""})
+    assert "It responds!" in trig and dome.active(w.day)
+
+    # Reset dome to test force rupture spilling 12.00E + 2.00 sulfur onto ground with backblast
+    dome.active_until = 0
+    w.bring(a, E, 1000)
+    e_before = a.has[E]
+    rup = w.act(a.name, {"do": "force", "to": dome.name, "what": "break", "units": 3, "text": ""})
+    assert "ruptures" in rup and dome.active(w.day)
+    g = w.ground[dome.at]
+    assert g.has[E] >= 1200 and g.has["sulfur"] >= 200
+    assert a.has[E] < e_before - 300  # spent 3.00 force + backblast
+
+    # 4. Unblinded Python program sight() & with_hands execution
+    w.known_relays.setdefault(a.name, set()).add(next(iter(w.relays)))
+    w.be_at(tower, dome.at)
+    s = w.sight(tower)
+    assert "biome" in s and s["anomalies"] and s["anomalies"][0]["name"] == dome.name
+    assert s["relays"]
+    assert "inspect" in w.with_hands and "combine" in w.with_hands
+    tower.body["iron"] = 2400
+    w.made["iron"] += 2400
+    insp = w.program_act(tower, {"do": "inspect", "to": dome.name})
+    assert dome.name in insp
+
+    # 5. Non-coder two-key joint lock (co-lock)
+    a.at = (25, 25)
+    b.at = (25, 25)
+    pump = w.stand(a, "deep pump")
+    pump.body["iron"] = 2400
+    w.made["iron"] += 2400
+    w.bring(pump, E, 500)
+    colock = w.act(a.name, {"do": "lock", "to": pump.name, "what": "", "units": 0, "text": f"co-lock {b.name}"})
+    assert "jointly locked" in colock
+    assert w.may(a, pump) is None and w.may(b, pump) is None
+
+    # Move partner away -> unilateral lock, orders, rewrite, and remove are blocked!
+    b.at = (35, 35)
+    for bad in (
+        w.act(a.name, {"do": "lock", "to": pump.name, "what": "", "units": 0, "text": ""}),
+        w.act(a.name, {"do": "orders", "to": pump.name, "what": "", "units": 0, "text": "work"}),
+        w.act(a.name, {"do": "rewrite", "to": pump.name, "what": "", "units": 0, "text": "print('{}')"}),
+        w.act(a.name, {"do": "remove", "to": pump.name, "what": "", "units": 0, "text": ""}),
+    ):
+        assert "Not done" in bad and "jointly locked" in bad, bad
+    # Both still keep take access when visiting
+    assert "You took" in w.act(a.name, {"do": "take", "to": pump.name, "what": "energy", "units": 1})
+    # Return partner within REACH -> joint consent succeeds
+    b.at = (26, 25)
+    ok_ord = w.act(a.name, {"do": "orders", "to": pump.name, "what": "", "units": 0, "text": "work"})
+    assert "Not done" not in ok_ord
+    ok_unlock = w.act(a.name, {"do": "lock", "to": pump.name, "what": "", "units": 0, "text": ""})
+    assert "open" in ok_unlock.lower()
+    w.audit()

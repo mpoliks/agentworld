@@ -28,6 +28,7 @@ from scripts.swarm.native.sandbox import (
     SEE,
     TEXT,
     E,
+    Ground,
     No,
     coin,
     dist,
@@ -40,12 +41,12 @@ from scripts.swarm.native.written import LINE, ROOM, SHEET, Writing, Written
 EXTRA_RAWS = ("timber", "obsidian", "sulfur", "quartz", "resin", "herbs")
 OPEN_RAWS = (*RAWS, *EXTRA_RAWS)  # 14 raw materials
 COMPOUND_RECIPES: dict[tuple[str, str], tuple[str, float, str]] = {
-    ("coal", "iron"): ("steel", 0.80, "dense, hard alloy for heavy frames and edges"),
-    ("clay", "quartz"): ("ceramic", 0.80, "heatproof, weather-resistant fired shell"),
-    ("herbs", "salt"): ("tonic", 0.75, "sharp restorative draught; eases waking and steadies memory"),
-    ("glass", "quartz"): ("lens", 0.70, "clear optic; sharpens sight and stretches signal reach"),
-    ("resin", "sulfur"): ("sealant", 0.75, "dark pitch; slows rust and energy leak in a machine"),
-    ("clay", "resin"): ("pigment", 0.85, "vivid lasting stain for steles and permanent marks"),
+    ("coal", "iron"): ("steel", 1.35, "dense, hard alloy for heavy frames and edges"),
+    ("clay", "quartz"): ("ceramic", 1.35, "heatproof, weather-resistant fired shell"),
+    ("herbs", "salt"): ("tonic", 1.25, "sharp restorative draught; eases waking and steadies memory"),
+    ("glass", "quartz"): ("lens", 1.20, "clear optic; sharpens sight and stretches signal reach"),
+    ("resin", "sulfur"): ("sealant", 1.30, "dark pitch; slows rust and energy leak in a machine"),
+    ("clay", "resin"): ("pigment", 1.40, "vivid lasting stain for steles and permanent marks"),
 }
 OPEN_COMPOUNDS = tuple(v[0] for v in COMPOUND_RECIPES.values())
 OPEN_MATTER = (*OPEN_RAWS, *FROM.values(), *OPEN_COMPOUNDS)  # 22 total materials
@@ -62,7 +63,7 @@ SIGNAL_RANGE = 24  # base hop distance of a working signal tower
 SIGNAL_LENS_BONUS = 12  # extra hop range when tower holds >= 1.00 lens
 SIGNAL_COST = 10  # 0.10E per tower hop out of the tower's store
 MONOLITH_BEACON_RANGE = 32  # range of an activated grooved monolith
-COMBINE_MIN = 100  # minimum 1.00 of each input to attempt synthesis
+COMBINE_MIN = 50  # minimum 0.50 of each input to attempt synthesis
 TONIC_COST = 100  # 1.00 tonic consumed by use
 VOLATILE_BURST = 160  # 1.60E portable field burst (~raw coal burn; never obsoletes furnaces/pumps)
 DRIFT_START = 14  # day when slow regional desiccation + distant bloom begin
@@ -172,6 +173,7 @@ ANOMALY_KINDS: dict[str, dict] = {
         "stirred": "a ring of warm vitrified pillars humming softly; dust drifts inward",
         "inspected": "shallow sockets of fused copper and clear crystal ring the inner plinth",
         "need": {"quartz": 300, "copper": 300},
+        "traits": ("resonance", "optics"),
         "duration": 10,
         "radius": 5,
     },
@@ -180,6 +182,7 @@ ANOMALY_KINDS: dict[str, dict] = {
         "clue": "a cracked basalt dome seeping dark viscous pitch with a sharp smell",
         "inspected": "hollow vents beneath the crust hiss whenever black coal-dust or yellow brimstone touches them",
         "need": {"coal": 200, "sulfur": 200},
+        "traits": ("volatility",),
         "duration": 10,
         "radius": 5,
     },
@@ -188,6 +191,7 @@ ANOMALY_KINDS: dict[str, dict] = {
         "clue": "tall weathered slate slabs cut with deep geometric channels",
         "inspected": "a recessed optical cradle near the crown catches light across the whole valley; stained grooves hold lasting marks",
         "need": {"lens": 100, "pigment": 200},
+        "traits": ("optics", "mark"),
         "duration": 15,
         "radius": MONOLITH_BEACON_RANGE,
     },
@@ -196,6 +200,7 @@ ANOMALY_KINDS: dict[str, dict] = {
         "clue": "a sunken hollow lined with pale faintly glowing moss",
         "inspected": "brittle pale stems drink up white salt crust and fine clay dust along the rim",
         "need": {"salt": 300, "clay": 300},
+        "traits": ("medicinal", "insulation"),
         "duration": 10,
         "radius": 5,
     },
@@ -335,7 +340,7 @@ def _eval_pair_chemistry(seed, fa: str, fb: str, ta: set[str], tb: set[str], lab
     traits = sorted((ta | tb) or {"durability"})[:3]
     return {
         "traits": traits,
-        "yield": round(rng.uniform(0.65, 0.80), 2),
+        "yield": round(rng.uniform(1.15, 1.45), 2),
         "default_name": _default_compound_name(label_a, label_b, traits),
         "name": None,  # locked once by the first discoverer
         "desc": f"fused from {label_a} and {label_b}",
@@ -407,11 +412,12 @@ class Anomaly:
 
     kind, gone, guard, mail, lock = "anomaly", None, 0, (), ""
 
-    def __init__(self, n: int, at: tuple[int, int], archetype: str):
+    def __init__(self, n: int, at: tuple[int, int], archetype: str, bonus_trait: str | None = None):
         self.n = n
         self.name = f"anomaly {n}"
         self.at = tuple(at)
         self.archetype = archetype
+        self.bonus_trait = bonus_trait
         spec = ANOMALY_KINDS[archetype]
         self.title = spec["title"]
         self.clue = spec["clue"]
@@ -453,7 +459,8 @@ class OpenWorldMixin:
     raws = OPEN_RAWS
     matter = OPEN_MATTER
     jobs = OPEN_JOBS
-    head = 4  # token-efficient baseline for 150 agents; expandable up to 10 via mind machines
+    with_hands = (*Relays.with_hands, "inspect", "combine", "post", "sign", "use")
+    head = 6  # full look budget so real-time negotiations and exploration don't get cut off mid-day
     many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
     replace_dead = False  # default False so matched --think-scale arms get identical exogenous arrivals
 
@@ -558,9 +565,10 @@ class OpenWorldMixin:
             return
         candidates = [rng.sample(pool, count) for _ in range(120)]
         spots = sorted(max(candidates, key=lambda c: min((dist(a, b) for i, a in enumerate(c) for b in c[:i]), default=0)))
+        bonus_traits = ("optics", "resonance", "volatility", "insulation", "medicinal", "mark", "edge", "durability")
         for idx, at in enumerate(spots, 1):
             arch = ANOMALY_ORDER[(idx - 1) % len(ANOMALY_ORDER)]
-            self.anomalies[idx] = Anomaly(idx, at, arch)
+            self.anomalies[idx] = Anomaly(idx, at, arch, bonus_trait=rng.choice(bonus_traits))
 
     def _apply_starting_diversity(self):
         """Four orthogonal axes of deterministic starting diversity (isolated seed:origins RNG)."""
@@ -719,14 +727,17 @@ class OpenWorldMixin:
             boost *= 1.25
         super().fired(p, k, good * boost)
 
+    def _has_trait_mat(self, holder, trait: str, minimum: int = 100) -> bool:
+        return any(v >= minimum and trait in self._mat_traits(m) for m, v in holder.has.items())
+
     def rub(self, z, n=30):
-        # Sealant in a machine cuts wear & rust in half
-        if z.kind == "program" and z.has["sealant"] >= 100:
+        # Sealant or any insulation compound in a machine cuts wear & rust in half
+        if z.kind == "program" and self._has_trait_mat(z, "insulation", 100):
             n = n * 0.5
         super().rub(z, n)
 
     def leak(self):
-        """Nightly leak respects vitrified_ring resonance (halves leak nearby) and sealant in machines."""
+        """Nightly leak respects vitrified_ring resonance (halves leak nearby) and sealant/insulation in machines."""
         saved_leaks = self.leaks
         # Temporarily track per-holder leak adjustments by overriding with exact conservation
         lost = {"beings": 0, "machines": 0, "ground": 0}
@@ -736,7 +747,7 @@ class OpenWorldMixin:
             r = self.leaks
             if any(dist(h.at, a.at) <= a.radius for a in ring_zones):
                 r *= 0.5
-            if kind == "machines" and h.has["sealant"] >= 100:
+            if kind == "machines" and self._has_trait_mat(h, "insulation", 100):
                 r *= 0.5
             return r
 
@@ -793,7 +804,7 @@ class OpenWorldMixin:
 
     def _tower_range(self, z) -> int:
         good = z.does.get("signal", 0) * z.fill()
-        bonus = SIGNAL_LENS_BONUS if z.has["lens"] >= 100 else 0
+        bonus = (SIGNAL_LENS_BONUS if self._has_trait_mat(z, "optics", 100) else 0) + (8 if self._has_trait_mat(z, "resonance", 100) else 0)
         return max(HEAR_LOCAL, round(SIGNAL_RANGE * max(0.4, good)) + bonus)
 
     def _reachable_via_signal(self, p, target_at: tuple[int, int]) -> list:
@@ -872,6 +883,123 @@ class OpenWorldMixin:
         q.mail.append({"from": p.name, "text": text} if q.kind == "program" else f"[signal via {', '.join(hops)}] {p.name} (day {self.day}): {text}")
         self.note("signal", by=p.name, to=[q.name], via=hops, far=far_dist, text=text)
         return f"Relayed to {q.name} via {' -> '.join(hops)}."
+
+    # ------------------------------------------------------------------ Two-key joint custody (co-lock)
+    def _custodians(self, z) -> set[str]:
+        return getattr(z, "custodians", set())
+
+    def _check_joint_consent(self, p, z, action: str):
+        cust = self._custodians(z)
+        if len(cust) < 2:
+            return
+        if p.name not in cust:
+            raise No(f"{z.name} is jointly locked")
+        partner_here = any(
+            other != p.name and other in self.people and not self.people[other].gone and self.people[other].awake and dist(self.people[other].at, z.at) <= REACH
+            for other in cust
+        )
+        if not partner_here:
+            raise No(f"{z.name} is jointly locked by {', '.join(sorted(cust))}; another holder must be within reach to {action}")
+
+    def may(self, p, z):
+        if z.kind == "program" and p.name in self._custodians(z):
+            return
+        super().may(p, z)
+
+    def listens(self, p, z):
+        return super().listens(p, z) or (p.kind == "being" and p.name in self._custodians(z))
+
+    def do_lock(self, p, x):
+        txt = str(x.get("text") or "").strip()
+        m = re.fullmatch(r"(?:co-?lock|with)\s+(.+)", txt, re.IGNORECASE)
+        if m:
+            q = self.find(p, m[1], SEE)
+            if q.kind != "being" or q is p:
+                raise No("name another being within sight to share the lock")
+            targets = self.these(p, x["to"])
+            done = []
+            for z in targets:
+                if dist(p.at, z.at) > REACH:
+                    raise No(f"{z.name} is not within reach")
+                self.may(p, z)
+                self._check_joint_consent(p, z, "change its lock")
+                z.lock = z.lock or f"joint:{z.n}"
+                z.custodians = set(self._custodians(z)) | {p.name, q.name}
+                z.opened[p.name] = z.opened[q.name] = self.day
+                self.note("co_lock", by=p.name, partner=q.name, number=z.n, custodians=sorted(z.custodians))
+                done.append(f"{z.name} is now jointly locked by {', '.join(sorted(z.custodians))}.")
+            return " ".join(done)
+        targets = self.these(p, x["to"])
+        for z in targets:
+            self._check_joint_consent(p, z, "change its lock")
+        said = super().do_lock(p, x)
+        if not txt:
+            for z in targets:
+                z.custodians = set()
+        return said
+
+    def do_orders(self, p, x):
+        to = str(x.get("to") or "").strip()
+        if to.lower() not in ("", "self", "me", "myself", "my body", p.name.lower()):
+            for z in self.these(p, to):
+                self._check_joint_consent(p, z, "change its orders")
+        return super().do_orders(p, x)
+
+    def do_rewrite(self, p, x):
+        z = self.machine(p, x["to"])
+        self._check_joint_consent(p, z, "rewrite it")
+        return super().do_rewrite(p, x)
+
+    def do_remove(self, p, x):
+        z = self.machine(p, x["to"])
+        self._check_joint_consent(p, z, "remove it")
+        return super().do_remove(p, x)
+
+    def do_force(self, p, x):
+        to_raw = str(x.get("to") or "").strip()
+        if to_raw.lower().startswith("anomaly"):
+            a = self._anomaly_target(p, to_raw, near=REACH)
+            if a.archetype != "pitch_dome":
+                raise No(f"force has no effect on {a.name}")
+            if a.active(self.day):
+                raise No(f"{a.name} is already spent and venting")
+            n = units(x.get("units") or 0)
+            if n < 200:
+                raise No("cracking the dome takes at least 2.00 energy of force")
+            self.spend(p, n, "force")
+            a.active_until = self.day + a.duration
+            a.activations += 1
+            g = self.ground.setdefault(a.at, Ground(a.at))
+            self.bring(g, E, 1200)
+            self.bring(g, "sulfur", 200)
+            back = max(0, 400 - p.guard)
+            hit = min(p.has[E], back)
+            if hit:
+                self.spend(p, hit, "backblast")
+            self.note("anomaly", by=p.name, id=a.n, at=list(a.at), archetype=a.archetype, rupture=True, active_until=a.active_until)
+            return f"The crust of {a.name} ruptures, spilling 12.00 energy and 2.00 sulfur onto the ground" + (f"; scorching heat takes {coin(hit)} energy from you." if hit else ".")
+        return super().do_force(p, x)
+
+    def sight(self, z):
+        """Extend Python program perception with biome, nearby anomalies, steles, and known relays."""
+        d = super().sight(z)
+        d["biome"] = self.biomes.at(z.at)
+        d["anomalies"] = [
+            {"name": a.name, "at": list(a.at), "active": a.active(self.day), "clue": a.looks(self.day)}
+            for a in self.anomalies.values()
+            if dist(a.at, z.at) <= SEE
+        ]
+        d["steles"] = [
+            {"name": r.name, "at": list(r.at), "hands": len({h for h, _ in r.lines}), "begins": r.begins()}
+            for r in self.writings.values()
+            if not r.gone and getattr(r, "posted", False) and r.at and dist(r.at, z.at) <= (SEE + 4 if getattr(r, "vivid", False) else SEE)
+        ]
+        d["relays"] = [
+            {"id": r.n, "at": list(r.at), "need": {k: v / 100 for k, v in r.need.items()}, "reward": r.reward / 100}
+            for r in self.relays.values()
+            if dist(r.at, z.at) <= SEE_RELAY or r.n in self.known_relays.get(z.by, ())
+        ]
+        return d
 
     # ------------------------------------------------------------------ Relays are hidden until somebody has come near one
     def come_near(self, p):
@@ -973,8 +1101,8 @@ class OpenWorldMixin:
             if r.holder != p.name:
                 raise No(f"{r.holder} holds {r.name}")
             return r
-        # Posted stele can be read from SEE, or from MONOLITH_BEACON_RANGE if posted next to an active monolith
-        reach = SEE
+        # Posted stele can be read from SEE (SEE + 4 if inscribed with a mark compound), or MONOLITH_BEACON_RANGE near an active monolith
+        reach = SEE + 4 if getattr(r, "vivid", False) else SEE
         if getattr(r, "posted", False) and any(a.archetype == "grooved_monolith" and a.active(self.day) and dist(r.at, a.at) <= REACH for a in self.anomalies.values()):
             reach = MONOLITH_BEACON_RANGE
         if dist(r.at, p.at) > reach:
@@ -1003,14 +1131,17 @@ class OpenWorldMixin:
         if to.lower() in ("", "new", "scroll", "new writing", "writing", "stele", "post"):
             what = str(x.get("what") or "").strip().lower()
             if not what or what not in self.matter:
-                what = next((m for m in ("pigment", "clay", "fibre", "stone", "timber", *self.matter) if p.has[m] >= SHEET), "")
-            if not what or p.has[what] < SHEET:
-                raise No(f'a new physical writing takes {coin(SHEET)} of matter that you hold; name it in "what"')
-            p.has[what] -= SHEET
-            self.used[what] += SHEET
+                what = next((m for m in ("pigment", "clay", "fibre", "stone", "timber", *self.matter) if p.has[m] >= (SHEET // 2 if "mark" in self._mat_traits(m) else SHEET)), "")
+            is_mark = bool(what) and "mark" in self._mat_traits(what)
+            cost = SHEET // 2 if is_mark else SHEET
+            if not what or p.has[what] < cost:
+                raise No(f'a new physical writing takes {coin(cost)} of matter that you hold; name it in "what"')
+            p.has[what] -= cost
+            self.used[what] += cost
             wid = next(i for i in range(1, 10**6) if i not in self.writings)
             r = Writing(wid, what, holder=p.name)
             r.posted = False
+            r.vivid = is_mark
             r.lines.append((p.name, text))
             self.writings[r.n] = r
             if to.lower() in ("stele", "post"):
@@ -1109,11 +1240,28 @@ class OpenWorldMixin:
                 raise No("it takes physical matter, not energy")
             self.pass_on(p, a, what, n)
             self.note("give", by=p.name, to=a.name, what=what, units=n, text=str(x.get("text") or "")[:TEXT])
-            if all(a.has[m] >= q for m, q in a.need.items()):
-                for m, q in a.need.items():
-                    a.has[m] -= q
-                    self.used[m] += q
-                a.active_until = self.day + a.duration
+            accepted_traits = set(ANOMALY_KINDS[a.archetype].get("traits", ()))
+            trait_match = next(
+                (
+                    m
+                    for m, amt in a.has.items()
+                    if amt >= 200 and (m in self.custom_compounds or m in OPEN_COMPOUNDS) and (accepted_traits & self._mat_traits(m))
+                ),
+                None,
+            )
+            canonical_match = all(a.has[m] >= q for m, q in a.need.items())
+            if canonical_match or trait_match is not None:
+                dur = a.duration
+                if canonical_match:
+                    for m, q in a.need.items():
+                        a.has[m] -= q
+                        self.used[m] += q
+                else:
+                    a.has[trait_match] -= 200
+                    self.used[trait_match] += 200
+                    if a.bonus_trait and a.bonus_trait in self._mat_traits(trait_match):
+                        dur += 4
+                a.active_until = self.day + dur
                 a.activations += 1
                 extra = ""
                 if a.archetype == "pitch_dome":
@@ -1125,9 +1273,9 @@ class OpenWorldMixin:
                     self.bring(p, "resin", 200)
                     extra = " The hollow blooms with 2.00 herbs and 2.00 resin."
                 elif a.archetype == "vitrified_ring":
-                    extra = f" The pillars hum brightly for {a.duration} days."
+                    extra = f" The pillars hum brightly for {dur} days."
                 elif a.archetype == "grooved_monolith":
-                    extra = f" The channels flare into a valley beacon for {a.duration} days."
+                    extra = f" The channels flare into a valley beacon for {dur} days."
                 self.note("anomaly", by=p.name, id=a.n, at=list(a.at), archetype=a.archetype, active_until=a.active_until)
                 return f"You placed {coin(n)} {what} into {a.name}. It responds!{extra}"
             return f"You placed {coin(n)} {what} into {a.name}. Nothing stirs yet."
@@ -1238,7 +1386,7 @@ class OpenWorldMixin:
         for m in chosen:
             p.has[m] -= qty
             self.used[m] += qty
-        got = max(1, round(qty * eff * bonus))
+        got = max(1, min(qty * 2 - 1, round(qty * eff * bonus)))
         self.bring(p, out_name, got)
         self.known_recipes.setdefault(p.name, set()).add(out_name)
         self.note("combine", by=p.name, inputs=chosen, outcome=out_name, traits=traits, units=qty, got=got, custom=out_name in self.custom_compounds)
@@ -1274,7 +1422,7 @@ class OpenWorldMixin:
             self.used_day[(p.name, "volatility")] = self.day
             self.note("use", by=p.name, what=what, units=TONIC_COST, effect="volatility", got=VOLATILE_BURST)
             return f"You ignited {coin(TONIC_COST)} {what}, releasing {coin(VOLATILE_BURST)} energy."
-        if custom and "optics" in custom.get("traits", ()):
+        if what == "lens" or (custom and "optics" in custom.get("traits", ())):
             if p.has[what] < TONIC_COST:
                 raise No(f"you need at least {coin(TONIC_COST)} {what}")
             found = []
@@ -1285,6 +1433,31 @@ class OpenWorldMixin:
                     found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
             self.note("use", by=p.name, what=what, units=0, effect="optics", sites=len(found))
             return f"Scanning through {what} reveals: " + ("; ".join(found[:12]) or "open ground") + "."
+        if what in ("steel", "ceramic") or (custom and ({"durability", "edge"} & set(custom.get("traits", ())))):
+            if self.used_day.get((p.name, "repair")) == self.day:
+                raise No("you have already used hard stock to repair or sharpen today")
+            if p.works < 1:
+                raise No("you have no work left today to work that material")
+            if p.has[what] < TONIC_COST:
+                raise No(f"you need at least {coin(TONIC_COST)} {what}")
+            p.works -= 1
+            p.has[what] -= TONIC_COST
+            self.used[what] += TONIC_COST
+            self.used_day[(p.name, "repair")] = self.day
+            worn = sorted(
+                (z for z in self.programs.values() if not z.gone and not z.carrier and dist(z.at, p.at) <= REACH and z.whole < 500),
+                key=lambda z: z.whole,
+            )
+            if worn:
+                z = worn[0]
+                z.whole = min(500, z.whole + 150)
+                self.note("use", by=p.name, what=what, units=TONIC_COST, effect="repair", number=z.n)
+                return f"You reinforced {z.name} with {coin(TONIC_COST)} {what}."
+            if p.kind == "being":
+                p.habit = getattr(p, "habit", None) or Counter()
+                p.habit["building"] += 3
+            self.note("use", by=p.name, what=what, units=TONIC_COST, effect="edge")
+            return f"You worked {coin(TONIC_COST)} {what} into sharper hand tools."
         raise No(f'"{what}" cannot be used directly with "use"')
 
     # ------------------------------------------------------------------ Dynamic Continental Events & Snapshot
@@ -1519,7 +1692,10 @@ class OpenWorld(OpenWorldMixin, Relays):
                 ew = "east" if dx > 3 else "west" if dx < -3 else ""
                 horizon.append(f"a tall metallic mast glints to the {ns}{ew or 'distance'}")
         marks = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
-        lies = sorted((r for r in self.writings.values() if not r.gone and r.at and dist(r.at, p.at) <= SEE), key=lambda r: (dist(r.at, p.at), r.n))
+        lies = sorted(
+            (r for r in self.writings.values() if not r.gone and r.at and dist(r.at, p.at) <= (SEE + 4 if getattr(r, "vivid", False) else SEE)),
+            key=lambda r: (dist(r.at, p.at), r.n),
+        )
         steles, loose = [r for r in lies if getattr(r, "posted", False)], [r for r in lies if not getattr(r, "posted", False)]
         return [
             f"{what}: {'; '.join(some)}."
@@ -1642,6 +1818,7 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             ('"to" a name, wherever they are, or "all" for those who can hear you;', f'"to" a name or "all", for those within {HEAR_LOCAL} tiles; farther only to a name, and from beside a powered signal machine;'),
             ('a name for the public book of that being,', f'a name for the public book of that being, within {SEE} tiles,'),
             ('"all" to search all writings and all public books,', '"all" to search all that can be read from where you are,'),
+            ('lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away.', 'lock: "to" a machine, several, or "all", "text" the word (or "co-lock Name" to share a two-key lock with someone in sight so neither can change its lock or orders alone); "" takes the lock away.'),
         ):
             out = out.replace(old, new)
         out += (
