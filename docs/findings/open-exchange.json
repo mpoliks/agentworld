@@ -1,0 +1,213 @@
+{
+  "outputs/native/whole/open-2101.json": {
+    "sha256": "f773f413ca7b8ad51f426204efc4956552d63c133c9752dfbc23689fc39b0a83",
+    "all_pairs": {
+      "pairs": 121,
+      "events": 310,
+      "energy_events": 233,
+      "bilateral": 26,
+      "opposite": 20,
+      "repeated": 3,
+      "repeated_same_day": 2
+    },
+    "excluding_busiest": {
+      "pairs": 120,
+      "events": 291,
+      "energy_events": 217,
+      "bilateral": 25,
+      "opposite": 19,
+      "repeated": 2,
+      "repeated_same_day": 2
+    },
+    "busiest": [
+      {
+        "pair": [
+          "Imre",
+          "Ulmo"
+        ],
+        "events": 19,
+        "sent": {
+          "Imre": {
+            "energy": 1500,
+            "sulfur": 100
+          },
+          "Ulmo": {
+            "energy": 400,
+            "sulfur": 200
+          }
+        },
+        "energy_events": 16,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": false
+      }
+    ],
+    "repeated": [
+      {
+        "pair": [
+          "Imre",
+          "Ulmo"
+        ],
+        "events": 19,
+        "sent": {
+          "Imre": {
+            "energy": 1500,
+            "sulfur": 100
+          },
+          "Ulmo": {
+            "energy": 400,
+            "sulfur": 200
+          }
+        },
+        "energy_events": 16,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": false
+      },
+      {
+        "pair": [
+          "Kern",
+          "Toll"
+        ],
+        "events": 9,
+        "sent": {
+          "Kern": {
+            "coal": 100,
+            "sulfur": 330
+          },
+          "Toll": {
+            "energy": 400
+          }
+        },
+        "energy_events": 5,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": true
+      },
+      {
+        "pair": [
+          "Kern",
+          "Lorn"
+        ],
+        "events": 7,
+        "sent": {
+          "Kern": {
+            "energy": 455
+          },
+          "Lorn": {
+            "salt": 600,
+            "sulfur": 300
+          }
+        },
+        "energy_events": 3,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": true
+      }
+    ]
+  },
+  "outputs/native/whole/open-2102.json": {
+    "sha256": "6cd865c91888f83b3771b0189430043f8bc84eb516e899b5c0978a493dc6cd0d",
+    "all_pairs": {
+      "pairs": 67,
+      "events": 203,
+      "energy_events": 133,
+      "bilateral": 15,
+      "opposite": 6,
+      "repeated": 2,
+      "repeated_same_day": 1
+    },
+    "excluding_busiest": {
+      "pairs": 66,
+      "events": 161,
+      "energy_events": 115,
+      "bilateral": 14,
+      "opposite": 5,
+      "repeated": 1,
+      "repeated_same_day": 0
+    },
+    "busiest": [
+      {
+        "pair": [
+          "Drue",
+          "Sabe"
+        ],
+        "events": 42,
+        "sent": {
+          "Drue": {
+            "coal": 100,
+            "energy": 550,
+            "herbs": 130,
+            "stone": 20,
+            "timber": 180
+          },
+          "Sabe": {
+            "clay": 1000,
+            "coal": 1020,
+            "stone": 207
+          }
+        },
+        "energy_events": 18,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": true
+      }
+    ],
+    "repeated": [
+      {
+        "pair": [
+          "Drue",
+          "Sabe"
+        ],
+        "events": 42,
+        "sent": {
+          "Drue": {
+            "coal": 100,
+            "energy": 550,
+            "herbs": 130,
+            "stone": 20,
+            "timber": 180
+          },
+          "Sabe": {
+            "clay": 1000,
+            "coal": 1020,
+            "stone": 207
+          }
+        },
+        "energy_events": 18,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": true
+      },
+      {
+        "pair": [
+          "Flax",
+          "Orrin"
+        ],
+        "events": 9,
+        "sent": {
+          "Flax": {
+            "coal": 200,
+            "energy": 50,
+            "ore": 1635
+          },
+          "Orrin": {
+            "coal": 200,
+            "energy": 240
+          }
+        },
+        "energy_events": 5,
+        "bilateral": true,
+        "opposite": true,
+        "repeated": true,
+        "repeated_same_day": false
+      }
+    ]
+  }
+}
