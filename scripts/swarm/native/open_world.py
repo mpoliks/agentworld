@@ -11,25 +11,31 @@ Core invariants preserved for the research project:
 
 from __future__ import annotations
 
+import json
 import math
 import random
 import re
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
+from scripts.swarm.native import problems
 from scripts.swarm.native.crews import JOBS as CREWS_JOBS
 from scripts.swarm.native.crews import CrewsGround
 from scripts.swarm.native.free_words import READ
-from scripts.swarm.native.industry import FROM, RAWS
+from scripts.swarm.native.industry import FROM, LOSS, RAWS, RUST
 from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
 from scripts.swarm.native.relays import Relayed, Relays
 from scripts.swarm.native.sandbox import (
     GATHER,
+    PLACE,
     REACH,
+    RUN,
     SEE,
     TEXT,
     E,
     Ground,
     No,
+    Program,
     coin,
     dist,
     units,
@@ -66,6 +72,11 @@ MONOLITH_BEACON_RANGE = 32  # range of an activated grooved monolith
 COMBINE_MIN = 50  # minimum 0.50 of each input to attempt synthesis
 TONIC_COST = 100  # 1.00 tonic consumed by use
 VOLATILE_BURST = 160  # 1.60E portable field burst (~raw coal burn; never obsoletes furnaces/pumps)
+OPEN_CODE = 6000  # max chars of a Python program in Open World
+OPEN_STATE = 16000  # max chars of persistent program memory (never silently truncated!)
+OPEN_ACTS = 60  # max acts a program may execute per night
+OPEN_MAIL = 60  # recent mail entries passed into sight(z)
+OPEN_BOX_MOST = 64000  # sandbox script wrapper ceiling passed to problems.run(..., most=...)
 DRIFT_START = 14  # day when slow regional desiccation + distant bloom begin
 DRIFT_RAMP = 14  # days over which regional drift ramps to full strength
 DRIFT_END = 52  # day through which the continental shift persists
@@ -886,7 +897,20 @@ class OpenWorldMixin:
 
     # ------------------------------------------------------------------ Two-key joint custody (co-lock)
     def _custodians(self, z) -> set[str]:
-        return getattr(z, "custodians", set())
+        raw = set(getattr(z, "custodians", set()))
+        if not raw:
+            return set()
+        alive = {name for name in raw if name in self.people and not self.people[name].gone}
+        if alive != raw:
+            z.custodians = alive
+            if len(alive) == 1:
+                sole = next(iter(alive))
+                z.locker = sole
+                z.opened[sole] = self.day
+            elif len(alive) == 0 and str(getattr(z, "lock", "")).startswith("joint:"):
+                z.lock = ""
+            self.note("co_lock_pruned", number=z.n, custodians=sorted(alive))
+        return alive
 
     def _check_joint_consent(self, p, z, action: str):
         cust = self._custodians(z)
@@ -911,6 +935,54 @@ class OpenWorldMixin:
 
     def do_lock(self, p, x):
         txt = str(x.get("text") or "").strip()
+        m_tr = re.fullmatch(r"(?:co-?lock\s+)?transfer\s+(.+)", txt, re.IGNORECASE)
+        if m_tr:
+            q = self.find(p, m_tr[1], SEE)
+            if q.kind != "being" or q is p:
+                raise No("name another being within sight to receive the lock seat")
+            targets = self.these(p, x["to"])
+            done = []
+            for z in targets:
+                if dist(p.at, z.at) > REACH:
+                    raise No(f"{z.name} is not within reach")
+                cust = self._custodians(z)
+                if p.name not in cust:
+                    raise No(f"you are not a joint holder of {z.name}")
+                if q.name in cust:
+                    raise No(f"{q.name} already holds a key to {z.name}")
+                self._check_joint_consent(p, z, "transfer a lock seat")
+                z.custodians = (cust - {p.name}) | {q.name}
+                z.opened.pop(p.name, None)
+                z.opened[q.name] = self.day
+                if len(z.custodians) == 1:
+                    z.locker = q.name
+                self.note("co_lock_transfer", by=p.name, to=q.name, number=z.n, custodians=sorted(z.custodians))
+                done.append(f"Your lock seat on {z.name} passed to {q.name} ({', '.join(sorted(z.custodians))}).")
+            return " ".join(done)
+        m_drop = re.fullmatch(r"co-?lock\s+(?:drop|leave)", txt, re.IGNORECASE)
+        if m_drop:
+            targets = self.these(p, x["to"])
+            done = []
+            for z in targets:
+                if dist(p.at, z.at) > REACH:
+                    raise No(f"{z.name} is not within reach")
+                cust = self._custodians(z)
+                if p.name not in cust:
+                    raise No(f"you are not a joint holder of {z.name}")
+                z.custodians = cust - {p.name}
+                z.opened.pop(p.name, None)
+                if len(z.custodians) == 1:
+                    sole = next(iter(z.custodians))
+                    z.locker = sole
+                    z.opened[sole] = self.day
+                elif not z.custodians and str(getattr(z, "lock", "")).startswith("joint:"):
+                    z.lock = ""
+                self.note("co_lock_drop", by=p.name, number=z.n, custodians=sorted(z.custodians))
+                done.append(
+                    f"You stepped down from {z.name}'s lock"
+                    + (f" ({', '.join(sorted(z.custodians))} remain)." if z.custodians else "; it is open.")
+                )
+            return " ".join(done)
         m = re.fullmatch(r"(?:co-?lock|with)\s+(.+)", txt, re.IGNORECASE)
         if m:
             q = self.find(p, m[1], SEE)
@@ -945,15 +1017,189 @@ class OpenWorldMixin:
                 self._check_joint_consent(p, z, "change its orders")
         return super().do_orders(p, x)
 
+    def boxed(self, code, given=None):
+        """Runs code in the closed box with raised Open World limits; never truncates `here` silently."""
+        if len(code) > OPEN_CODE:
+            return "", f"{OPEN_CODE} characters are the most"
+        return problems.run("import json as _j\nhere = _j.loads(" + repr(json.dumps(given or {})) + ")\n" + code, most=OPEN_BOX_MOST)
+
+    def do_place(self, p, x):
+        code = str(x["text"]).strip()
+        if not code or len(code) > OPEN_CODE:
+            raise No(f"a program needs 1 to {OPEN_CODE} characters")
+        if sum(z.at == p.at and not z.gone for z in self.programs.values()) >= 8:
+            raise No("there is no room for another program here")
+        self.spend(p, PLACE, "placing a program")
+        n = len(self.programs) + 1
+        self.programs[n] = Program(n, p.at, p.name, code, str(x["what"])[:80], self.day)
+        if hasattr(self, "works"):
+            self.programs[n].__class__ = self.works
+        self.note("program", number=n, by=p.name, at=p.at, about=str(x["what"])[:80], code=code)
+        return f"Program {n} stands at {p.at[0]},{p.at[1]}. It holds nothing yet."
+
     def do_rewrite(self, p, x):
         z = self.machine(p, x["to"])
         self._check_joint_consent(p, z, "rewrite it")
-        return super().do_rewrite(p, x)
+        raw = str(x["text"]).strip()
+        if raw.lower() in ("", "none"):
+            return super().do_rewrite(p, x)
+        self.may(p, z)
+        if len(raw) > OPEN_CODE:
+            raise No(f"a program needs 1 to {OPEN_CODE} characters")
+        self.spend(p, PLACE, "placing a program")
+        z.code, z.about = raw, str(x.get("what") or z.about)[:80]
+        self.note("rewrite", by=p.name, number=z.n, maker=z.by, code=raw)
+        return f"{z.name} now runs this code. It keeps what it kept."
 
     def do_remove(self, p, x):
+        if self.is_writing(x.get("to") or ""):
+            r = self._writing_by_name(x["to"])
+            if not r:
+                raise No(f"there is no {' '.join(str(x['to']).lower().split())}")
+            if r.holder != p.name:
+                raise No(f"you do not hold {r.name}")
+            r.gone = True
+            self.note("writing destroyed", by=p.name, number=r.n)
+            return f"{r.name} is no more."
         z = self.machine(p, x["to"])
         self._check_joint_consent(p, z, "remove it")
-        return super().do_remove(p, x)
+        said = super().do_remove(p, x)
+        for r in self.writings.values():
+            if not r.gone and r.holder == z.name:
+                r.holder, r.at, r.posted = p.name, None, False
+        return said
+
+    def do_merge(self, p, x):
+        said = super().do_merge(p, x)
+        merged = {n for n, q in self.people.items() if q.gone == "merged"}
+        for m in self.programs.values():
+            raw = set(getattr(m, "custodians", set()))
+            if raw & merged:
+                m.custodians = (raw - merged) | {p.name}
+                if len(m.custodians) == 1:
+                    m.locker = p.name
+                    m.opened[p.name] = self.day
+        return said
+
+    def fall(self, z):
+        saved_locks = {}
+        if z.kind == "being":
+            for m in self.programs.values():
+                if z.name in set(getattr(m, "custodians", set())):
+                    saved_locks[m.n] = (m.lock, m.locker)
+        super().fall(z)
+        if z.kind == "program":
+            for r in self.writings.values():
+                if not r.gone and r.holder == z.name:
+                    r.holder, r.at, r.posted = None, tuple(z.at), False
+        elif z.kind == "being":
+            for n, (lock, locker) in saved_locks.items():
+                m = self.programs[n]
+                if lock and not m.lock:
+                    m.lock, m.locker = lock, locker
+                self._custodians(m)
+
+    def do_make(self, p, x):
+        name = " ".join(str(x.get("what") or "").lower().split())[:30]
+        old = self.designs.get(name)
+        if old and old.get("sealed_by"):
+            owner = old["sealed_by"]
+            allowed = p.name == owner or (p.kind == "program" and (p.by == owner or owner in self._custodians(p)))
+            if not allowed:
+                raise No(f'"{name}" bears {owner}\'s personal mark and can only be made by {owner}')
+        if not old:
+            raw_text = str(x.get("text") or "").strip()
+            m = re.match(r"^seal\s*:\s*(.*)$", raw_text, re.IGNORECASE | re.DOTALL)
+            if m:
+                clean = m.group(1).strip()[:TEXT]
+                if not clean:
+                    raise No('describe the thing after "seal:"')
+                n = units(x["units"], 2000)
+                super().do_make(p, {**x, "text": clean})
+                owner = p.name if p.kind == "being" else p.by
+                self.designs[name]["sealed_by"] = owner
+                self.note("sealed_design", by=p.name, thing=name, sealed_by=owner)
+                return f"You made {coin(n)} {name}. {self.about(name)}"
+        return super().do_make(p, x)
+
+    def about(self, name):
+        base = super().about(name)
+        owner = self.designs.get(name, {}).get("sealed_by")
+        return f"Bears {owner}'s unforgeable mark. {base}" if owner else base
+
+    def run_programs(self):
+        ready = []
+        for z in self.programs.values():
+            if z.gone:
+                continue
+            z.works, z.gone_today = z.strength(), 0
+            if z.carrier:
+                z.wrong, z.came = "it does not run while it is carried", []
+                continue
+            if not z.code:  # only in worlds where a machine needs no program
+                self.runs_itself(z)
+                continue
+            try:
+                self.spend(z, RUN, "running programs")
+            except No:
+                z.wrong, z.came, z.mail = "it had no energy to run", [], z.mail[-OPEN_MAIL:]
+                continue
+            ready.append((z, self.sight(z)))
+            z.mail = []
+        with ThreadPoolExecutor(4) as pool:
+            got = list(pool.map(lambda r: self.boxed(r[0].code, r[1]), ready))
+        rows = list(zip([z for z, _ in ready], got, strict=True))
+        self.rng.shuffle(rows)
+        for z, (text, wrong) in rows:
+            z.wrong = wrong
+            try:
+                said = json.loads(text.strip().split("\n")[-1]) if text.strip() and not wrong else {}
+            except (ValueError, RecursionError):
+                z.wrong, said = "its last line was not JSON", {}
+            said = said if isinstance(said, dict) else {}
+            if "keeps" in said:
+                raw_keeps = said["keeps"] if isinstance(said["keeps"], str) else json.dumps(said["keeps"])
+                if len(raw_keeps) > OPEN_STATE:
+                    msg = f"keeps exceeded {OPEN_STATE} characters ({len(raw_keeps)}); previous state was kept unchanged"
+                    z.wrong = f"{z.wrong}; {msg}" if z.wrong else msg
+                    z.mail.append({"from": "system", "text": msg})
+                else:
+                    z.state = raw_keeps
+            acts, z.came = said.get("acts"), []
+            for x in (acts if isinstance(acts, list) else [])[:OPEN_ACTS]:
+                if z.gone:
+                    break
+                if z.carrier:
+                    z.wrong = "it was picked up in the night and stopped"
+                    break
+                z.came.append(self.program_act(z, x))
+            self.note("ran", number=z.n, by=z.by, wrong=z.wrong, did=z.came)
+        asked = [z for z in self.programs.values() if z.asked and not z.gone]
+        with ThreadPoolExecutor(16) as pool:
+            said = list(pool.map(lambda z: self.mind(z.asked) if self.mind else "", asked))
+        for z, text in zip(asked, said, strict=True):
+            self.note("thought", number=z.n, by=z.by, asked=z.asked, said=text[:800])
+            z.mail.append({"from": "thought", "text": text[:800]})
+            z.asked = None
+        # Preserve Industry rust pass
+        for z in self.programs.values():
+            if not z.gone and sum(z.body.values()):
+                self.rub(z, sum(z.body.values()) * RUST)
+        # Preserve Relayed leak and relay turn pass
+        self.leak()
+        for r in self.relays.values():
+            r.done = 0
+            if self.day + 1 >= r.until:
+                self.turn(r, self.day + 1)
+
+    def _writing_by_name(self, name: str) -> Writing | None:
+        parts = str(name or "").split()
+        if not parts or not parts[-1].isdigit():
+            return None
+        r = self.writings.get(int(parts[-1]))
+        if not r or r.gone or r.on:
+            return None
+        return r
 
     def do_force(self, p, x):
         to_raw = str(x.get("to") or "").strip()
@@ -981,9 +1227,60 @@ class OpenWorldMixin:
         return super().do_force(p, x)
 
     def sight(self, z):
-        """Extend Python program perception with biome, nearby anomalies, steles, and known relays."""
+        """Extend Python program perception with biome, depth, local events, writings, marks, wired beings, anomalies, steles, and known relays."""
         d = super().sight(z)
+        d["mail"] = z.mail[-OPEN_MAIL:]
         d["biome"] = self.biomes.at(z.at)
+        here_depth = self.depth(z.at)
+        d["depth"] = round(here_depth, 2) if here_depth is not None else None
+        for pl in d.get("places", []):
+            pdep = self.depth(tuple(pl["at"]))
+            if pdep is not None:
+                pl["depth"] = round(pdep, 2)
+        d["events"] = [
+            {
+                "event": ev["event"],
+                "until": ev["until"],
+                **({"severity": ev["severity"]} if "severity" in ev else {}),
+                **({"biome": ev["biome"]} if "biome" in ev else {}),
+            }
+            for ev in self.world_events
+            if ev.get("until", 0) >= self.day and dist(z.at, tuple(ev["at"])) <= ev.get("radius", 0)
+        ]
+        d["writings"] = [
+            {
+                "id": r.n,
+                "name": r.name,
+                "of": r.stuff,
+                "held": r.holder == z.name,
+                "hands": sorted({h for h, _ in r.lines}),
+                "lines": [{"by": h, "text": t} for h, t in r.lines],
+            }
+            for r in self.writings.values()
+            if not r.gone
+            and not r.on
+            and (
+                r.holder == z.name
+                or (r.holder is None and not getattr(r, "posted", False) and r.at and dist(r.at, z.at) <= REACH)
+            )
+        ]
+        mail_gave = {m.get("gave") for m in d["mail"] if isinstance(m, dict) and m.get("gave")}
+        d["marks"] = {
+            name: info["sealed_by"]
+            for name, info in self.designs.items()
+            if info.get("sealed_by") and (z.has.get(name, 0) > 0 or info["sealed_by"] == z.by or name in mail_gave)
+        }
+        wire_reach = self.far(z)
+        if wire_reach > REACH:
+            d["wired"] = [
+                {
+                    "name": q.name,
+                    "dist": dist(q.at, z.at),
+                    "may_take": {t: n / 100 for t, n in q.lets.get(z.n, {}).items()},
+                }
+                for q in self.living()
+                if q.awake and q.lets.get(z.n) and dist(q.at, z.at) <= wire_reach
+            ]
         d["anomalies"] = [
             {"name": a.name, "at": list(a.at), "active": a.active(self.day), "clue": a.looks(self.day)}
             for a in self.anomalies.values()
@@ -1032,6 +1329,46 @@ class OpenWorldMixin:
 
     def do_take(self, p, x):
         self.relay_for(p, x.get("to"))
+        if self.is_writing(x.get("what") or ""):
+            z = self.find(p, x["to"])
+            if z.kind != "program":
+                raise No("a writing can only be taken from a program")
+            self.may(p, z)
+            r = self._writing_by_name(x["what"])
+            if not r or r.holder != z.name:
+                raise No(f"{z.name} does not hold {' '.join(str(x['what']).lower().split())}")
+            r.holder, r.at, r.posted = p.name, None, False
+            self.note("writing taken", by=p.name, of=z.name, number=r.n)
+            return f"You took {r.name} from {z.name}."
+        if p.kind == "program" and str(x.get("what") or "").strip().lower() == E:
+            t = re.sub(r"^\s*machine\b", "program", str(x.get("to") or ""), flags=re.IGNORECASE).strip()
+            if not self.relay(t):
+                try:
+                    z = self.find(p, t, 10**6)
+                except No:
+                    z = None
+                if z is not None and z is not p and z.kind in ("being", "program"):
+                    wire_reach = max(self.far(p), self.far(z) if z.kind == "program" else REACH)
+                    if REACH < dist(p.at, z.at) <= wire_reach:
+                        want = units(x["units"])
+                        if z.kind == "being":
+                            can = z.lets.get(p.n, {}).get(E, 0)
+                            taken = self.taken[p.name, z.name, E]
+                            if want > can - taken:
+                                raise No(f"{z.name} lets you take {coin(can - taken)} more today")
+                        else:
+                            self.may(p, z)
+                        n = min(want, z.has[E])
+                        if n < 1:
+                            raise No("there is no energy to pass on")
+                        d = dist(p.at, z.at)
+                        lost = math.ceil(n * min(1, d * LOSS))
+                        self.spend(z, lost, "lost on the way")
+                        self.pass_on(z, p, E, n - lost)
+                        self.taken[p.name, z.name, E] += n
+                        self.note("take", by=p.name, of=z.name, what=E, units=n - lost, lost=lost, maker=getattr(z, "by", None))
+                        self.tell(z, f"{p.name} took {coin(n)} {E} from you along the line ({coin(lost)} lost on the way), as you let it.")
+                        return f"{coin(n - lost)} energy came through from {z.name}; {coin(lost)} was lost on the way."
         return super().do_take(p, x)
 
     def do_move(self, p, x):
@@ -1073,7 +1410,18 @@ class OpenWorldMixin:
             if dist(q.at, p.at) > SEE:
                 raise No(f"{q.name} is not in sight; you can only read someone's public mark when within {SEE} tiles")
             return self.look_up(p, q.name, "public", x.get("text") or "")
-        return super().do_read(p, x)
+        out = super().do_read(p, x)
+        try:
+            z = self.machine(p, x["to"], SEE)
+            if not (z.lock and z.opened.get(p.name) != self.day):
+                if len(z.state) > 400:
+                    out = out.replace(f"It keeps: {z.state[:400]}", f"It keeps: {z.state[:1200]}", 1)
+                held = [r for r in self.writings.values() if not r.gone and r.holder == z.name]
+                if held:
+                    out += "\nHeld writings: " + ", ".join(f"{r.name} (of {r.stuff}, {len({h for h, _ in r.lines})} hands)" for r in held)
+        except No:
+            pass
+        return out
 
     def search(self, p, words):
         """Through what could also be read one by one from here: writings carried or in sight, and the public books of those near. Never the whole world."""
@@ -1227,10 +1575,59 @@ class OpenWorldMixin:
         return f"Biome: {b['label']} ({b['sense']}). Surveyed: " + ("; ".join(found[:10]) or "bare ground") + "."
 
     def do_give(self, p, x):
-        """Extend give to allow offering matter to an Anomaly and handing physical scrolls."""
+        """Extend give to allow offering matter to an Anomaly, handing physical scrolls to beings or programs, and bidirectional wire energy."""
         self.relay_for(p, x.get("to"))
         if hasattr(self, "is_writing") and self.is_writing(x.get("what") or ""):
-            return Written.do_give(self, p, x)
+            r = self._writing_by_name(x["what"])
+            if not r:
+                raise No(f"there is no {' '.join(str(x['what']).lower().split())}")
+            if r.holder != p.name:
+                raise No(f"you do not hold {r.name}")
+            down = str(x["to"]).strip().lower() == "ground"
+            q = None if down else self.find(p, x["to"])
+            if q is p:
+                raise No("that is yourself")
+            if q is not None and q.kind not in ("being", "program"):
+                raise No("it can be handed to a being or a program, or laid on the ground")
+            r.holder, r.at, r.posted = (None, tuple(p.at), False) if down else (q.name, None, False)
+            self.note("writing handed", by=p.name, number=r.n, to="ground" if down else q.name)
+            msg_text = str(x.get("text") or "")[:TEXT]
+            if q and q.kind == "being":
+                self.tell(q, f"{p.name} handed you {r.name}, of {r.stuff}. It begins {r.begins()}" + (f' "{msg_text}"' if msg_text else ""))
+            elif q and q.kind == "program":
+                q.mail.append({
+                    "from": p.name,
+                    "gave_writing": r.n,
+                    "name": r.name,
+                    "of": r.stuff,
+                    "hands": sorted({h for h, _ in r.lines}),
+                    "lines": [{"by": h, "text": t} for h, t in r.lines],
+                    "text": msg_text,
+                })
+            return f"{r.name} lies here now." if down else f"{q.name} holds {r.name} now."
+        if p.kind == "program" and str(x.get("what") or "").strip().lower() == E:
+            t = re.sub(r"^\s*machine\b", "program", str(x.get("to") or ""), flags=re.IGNORECASE).strip()
+            if t.lower() != "ground":
+                try:
+                    q = self.find(p, t, 10**6)
+                except No:
+                    q = None
+                if q is not None and q is not p and q.kind in ("being", "program"):
+                    wire_reach = max(self.far(p), self.far(q) if q.kind == "program" else REACH)
+                    if REACH < dist(p.at, q.at) <= wire_reach:
+                        n = min(units(x["units"]), p.has[E])
+                        if n < 1:
+                            raise No("there is no energy to pass on")
+                        d = dist(p.at, q.at)
+                        lost = math.ceil(n * min(1, d * LOSS))
+                        self.spend(p, lost, "lost on the way")
+                        self.pass_on(p, q, E, n - lost)
+                        msg_text = str(x.get("text") or "")[:TEXT]
+                        self.note("give", by=p.name, to=q.name, what=E, units=n - lost, lost=lost, text=msg_text)
+                        self.tell(q, f"{p.name} passed {coin(n - lost)} energy on to you." + (f' "{msg_text}"' if msg_text else ""))
+                        if q.kind == "program":
+                            q.mail.append({"from": p.name, "gave": E, "units": (n - lost) / 100, "text": msg_text})
+                        return f"You passed {coin(n - lost)} energy on to {q.name}; {coin(lost)} was lost on the way."
         a = self._anomaly_target(p, x.get("to") or "", near=REACH)
         if a is not None:
             if a.active(self.day):
@@ -1787,13 +2184,20 @@ THE WIDE LAND
 LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
 - Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
 - Your private book is yours alone; your public mark is seen only by those who come within {SEE} tiles of you. There is no global wall of shared pages.
-- With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign"."""
+- With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign". A scroll can also be handed to a machine (and handed out again by it), and a program sees the writings it holds."""
         # Remove contradictory global-reach line from legacy Crews rules
         base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
         base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
         base = base.replace(
             "Earlier ones, and the public books of others, can be looked up by words or by day. When somebody is gone, their public book can still be read.",
             f"Earlier ones, and the public books of those within {SEE} tiles, can be looked up by words or by day. When somebody is gone, their public book can still be read where they fell.",
+        )
+        base = base.replace("2500 characters", f"{OPEN_CODE} characters")
+        base = base.replace("1500 characters to keep", f"{OPEN_STATE} characters to keep")
+        base = base.replace("up to 20 acts", f"up to {OPEN_ACTS} acts")
+        base = base.replace(
+            "Once something has been made, anybody who knows its name can make it.",
+            'Once something has been made, anybody who knows its name can make it, unless its maker began its description with "seal:" to put an unforgeable personal mark on it.',
         )
         base = re.sub(
             r"- At [a-z0-9 ]+ on the map stands? (?:an )?old relays?\. Each names the mix of matter it takes in and the energy it gives back, and that can be read from anywhere\.",
@@ -1818,7 +2222,8 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             ('"to" a name, wherever they are, or "all" for those who can hear you;', f'"to" a name or "all", for those within {HEAR_LOCAL} tiles; farther only to a name, and from beside a powered signal machine;'),
             ('a name for the public book of that being,', f'a name for the public book of that being, within {SEE} tiles,'),
             ('"all" to search all writings and all public books,', '"all" to search all that can be read from where you are,'),
-            ('lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away.', 'lock: "to" a machine, several, or "all", "text" the word (or "co-lock Name" to share a two-key lock with someone in sight so neither can change its lock or orders alone); "" takes the lock away.'),
+            ('lock: "to" a machine, several, or "all", "text" the word; "" takes the lock away.', 'lock: "to" a machine, several, or "all", "text" the word (or "co-lock Name" to share a two-key lock with someone in sight so neither can change its lock or orders alone; "co-lock transfer Name" passes your seat with another holder in reach; "co-lock drop" steps down); "" takes the lock away.'),
+            ('"text" what it is, "to" its parts', '"text" what it is (start with "seal: " for an unforgeable personal mark), "to" its parts'),
         ):
             out = out.replace(old, new)
         out += (

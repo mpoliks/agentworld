@@ -772,3 +772,255 @@ def test_open_discovery_all_traits_program_sight_and_colock():
     ok_unlock = w.act(a.name, {"do": "lock", "to": pump.name, "what": "", "units": 0, "text": ""})
     assert "open" in ok_unlock.lower()
     w.audit()
+
+
+def test_program_limits_and_no_silent_state_truncation():
+    import json
+
+    from scripts.swarm.native.open_world import OPEN_ACTS, OPEN_CODE, OPEN_STATE
+
+    w = OpenWorld(2018, people=50)
+    a = w.awake()[0]
+    w.bring(a, E, 5000)
+
+    # Place & rewrite >2500-char program; reject >OPEN_CODE
+    mid_code = 'print("{}")\n' + ("# " + "x" * 3900)
+    assert len(mid_code) > 2500
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "ledger", "units": 0, "text": mid_code})
+    z = w.programs[max(w.programs)]
+    assert f"Program {z.n} stands" in placed
+    assert "now runs this code" in w.act(a.name, {"do": "rewrite", "to": z.name, "what": "ledger2", "units": 0, "text": mid_code + "y"})
+    too_long = "#" * (OPEN_CODE + 1)
+    assert "Not done" in w.act(a.name, {"do": "place", "to": "", "what": "big", "units": 0, "text": too_long})
+    assert "Not done" in w.act(a.name, {"do": "rewrite", "to": z.name, "what": "big", "units": 0, "text": too_long})
+
+    # Large valid JSON keeps (12,000 chars) survives intact
+    w.bring(z, E, 5000)
+    big_ledger = json.dumps({f"acct_{i}": i * 10 for i in range(600)})
+    assert 10000 < len(big_ledger) < OPEN_STATE
+    w.boxed = lambda code, given=None: (json.dumps({"keeps": big_ledger, "acts": []}), "")
+    w.run_programs()
+    assert json.loads(z.state) == json.loads(big_ledger)
+    assert z.wrong == ""
+
+    # Oversized keeps (>OPEN_STATE) MUST NOT truncate/corrupt previous valid JSON state
+    huge_ledger = "z" * (OPEN_STATE + 500)
+    w.boxed = lambda code, given=None: (json.dumps({"keeps": huge_ledger, "acts": []}), "")
+    w.run_programs()
+    assert z.state == big_ledger
+    assert json.loads(z.state) == json.loads(big_ledger)
+    assert "exceeded" in z.wrong
+    assert any(isinstance(m, dict) and m.get("from") == "system" and "exceeded" in m.get("text", "") for m in z.mail)
+
+    # Execute 35 nightly acts (> legacy 20 cap) cleanly with energy conservation
+    w.bring(z, E, 5000)
+    acts_35 = [{"do": "say", "to": a.name, "what": "", "units": 0, "text": f"msg {i}"} for i in range(35)]
+    assert 20 < len(acts_35) <= OPEN_ACTS
+    w.boxed = lambda code, given=None: (json.dumps({"acts": acts_35}), "")
+    w.run_programs()
+    assert len(z.came) == 35
+    w.audit()
+
+
+def test_program_custody_and_sight_of_signed_writings():
+    w = OpenWorld(2019, people=50)
+    a, b = w.awake()[:2]
+    b.at = a.at
+    w.bring(a, E, 2000)
+    w.bring(b, E, 2000)
+    w.bring(a, "clay", 200)
+
+    # Place a locked vault program
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "vault", "units": 0, "text": 'print("{}")'})
+    vault = w.programs[max(w.programs)]
+    assert f"Program {vault.n} stands" in placed
+    assert "opens only" in w.act(a.name, {"do": "lock", "to": vault.name, "what": "", "units": 0, "text": "secret"})
+
+    # Write and co-sign a scroll, then hand it to the locked program
+    assert "Created writing 1" in w.act(a.name, {"do": "write", "to": "new", "what": "clay", "units": 0, "text": "Pay bearer 5.00 energy"})
+    assert "holds writing 1" in w.act(a.name, {"do": "give", "to": b.name, "what": "writing 1", "units": 0, "text": ""})
+    assert "Signed writing 1" in w.act(b.name, {"do": "sign", "to": "writing 1", "what": "", "units": 0, "text": "witnessed"})
+    gave = w.act(b.name, {"do": "give", "to": vault.name, "what": "writing 1", "units": 0, "text": "deposit"})
+    assert f"{vault.name} holds writing 1" in gave
+    assert any(isinstance(m, dict) and m.get("gave_writing") == 1 and set(m.get("hands", ())) == {a.name, b.name} for m in vault.mail)
+
+    # Program sight exposes full scroll details and unforgeable hands
+    s = w.sight(vault)
+    assert len(s["writings"]) == 1
+    assert s["writings"][0]["held"] is True and set(s["writings"][0]["hands"]) == {a.name, b.name}
+
+    # Program can hand the scroll back out via program_act
+    out = w.program_act(vault, {"do": "give", "what": "writing 1", "to": a.name})
+    assert f"{a.name} holds writing 1" in out
+    assert w.writings[1].holder == a.name
+
+    # do_take respects lock; unlocked program lets being take writing
+    assert "holds writing 1" in w.act(a.name, {"do": "give", "to": vault.name, "what": "writing 1", "units": 0, "text": ""})
+    assert "Not done" in w.act(b.name, {"do": "take", "to": vault.name, "what": "writing 1", "units": 0, "text": ""})
+    assert "You took writing 1" in w.act(a.name, {"do": "take", "to": vault.name, "what": "writing 1", "units": 0, "text": ""})
+
+    # Program readable info lists held writings; fall() drops held writings; do_remove() transfers them
+    assert "holds writing 1" in w.act(a.name, {"do": "give", "to": vault.name, "what": "writing 1", "units": 0, "text": ""})
+    assert "Held writings: writing 1" in w.act(a.name, {"do": "read", "to": vault.name, "what": "", "units": 0, "text": ""})
+    assert f"took {vault.name} apart" in w.act(a.name, {"do": "remove", "to": vault.name, "what": "", "units": 0, "text": ""}).lower()
+    assert w.writings[1].holder == a.name
+
+    # Direct writing removal still works
+    assert "no more" in w.act(a.name, {"do": "remove", "to": "writing 1", "what": "", "units": 0, "text": ""})
+
+    # Program fall() drops held scroll to the ground
+    placed2 = w.act(a.name, {"do": "place", "to": "", "what": "v2", "units": 0, "text": 'print("{}")'})
+    v2 = w.programs[max(w.programs)]
+    assert f"Program {v2.n} stands" in placed2
+    assert "Created writing 2" in w.act(a.name, {"do": "write", "to": "new", "what": "clay", "units": 0, "text": "Bearer note 2"})
+    assert f"{v2.name} holds writing 2" in w.act(a.name, {"do": "give", "to": v2.name, "what": "writing 2", "units": 0, "text": ""})
+    w.fall(v2)
+    assert w.writings[2].holder is None and w.writings[2].at == tuple(v2.at)
+    w.audit()
+
+
+def test_sealed_makers_mark_prevents_counterfeiting():
+    w = OpenWorld(2020, people=50)
+    a, b = w.awake()[:2]
+    b.at = a.at
+    w.bring(a, E, 2000)
+    w.bring(b, E, 2000)
+    w.bring(a, "copper", 500)
+    w.bring(b, "copper", 500)
+
+    # Sealed design by a
+    made = w.act(a.name, {"do": "make", "to": "1 copper", "what": "a disc", "units": 2, "text": "seal: small copper disc"})
+    assert "You made 2.00 a disc" in made and f"Bears {a.name}'s unforgeable mark." in made
+
+    # Counterfeit attempt by b is rejected
+    bad = w.act(b.name, {"do": "make", "to": "", "what": "a disc", "units": 1, "text": ""})
+    assert "Not done" in bad and "personal mark" in bad
+
+    # Original maker a and a's program can mint more
+    more = w.act(a.name, {"do": "make", "to": "", "what": "a disc", "units": 1, "text": ""})
+    assert "You made 1.00 a disc" in more
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "mint", "units": 0, "text": 'print("{}")'})
+    mint = w.programs[max(w.programs)]
+    assert f"Program {mint.n} stands" in placed
+    mint.body["iron"] = 2400
+    w.made["iron"] += 2400
+    mint.works = mint.strength()
+    w.bring(mint, E, 500)
+    w.bring(mint, "copper", 200)
+    assert "You made 1.00 a disc" in w.program_act(mint, {"do": "make", "what": "a disc", "units": 1})
+
+    # Program sight exposes mark authenticity
+    assert w.sight(mint)["marks"]["a disc"] == a.name
+
+    # Unsealed design remains open to anyone
+    assert "You made 1.00 plain ring" in w.act(a.name, {"do": "make", "to": "1 copper", "what": "plain ring", "units": 1, "text": "plain copper ring"})
+    assert "You made 1.00 plain ring" in w.act(b.name, {"do": "make", "to": "", "what": "plain ring", "units": 1, "text": ""})
+    w.audit()
+
+
+def test_colock_dead_partner_pruning_transfer_and_drop():
+    w = OpenWorld(2021, people=50)
+    a, b, c = w.awake()[:3]
+    a.at = b.at = c.at = (25, 25)
+    w.bring(a, E, 2000)
+
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "firm", "units": 0, "text": 'print("{}")'})
+    m = w.programs[max(w.programs)]
+    assert f"Program {m.n} stands" in placed
+
+    # Co-lock between a and b, then b dies -> a MUST NOT be bricked
+    assert "jointly locked" in w.act(a.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": f"co-lock {b.name}"})
+    b.gone = "died"
+    w.fall(b)
+    assert w._custodians(m) == {a.name}
+    assert m.lock.startswith("joint:")
+    assert "open" in w.act(a.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": ""}).lower()
+
+    # Transfer seat a -> c with partner d in reach, then c drops seat
+    d = next(p for p in w.awake() if p not in (a, c))
+    d.at = (25, 25)
+    assert "jointly locked" in w.act(a.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": f"co-lock {d.name}"})
+    # Without partner in reach transfer is blocked
+    d.at = (40, 40)
+    assert "Not done" in w.act(a.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": f"co-lock transfer {c.name}"})
+    # With partner in reach transfer succeeds
+    d.at = (26, 25)
+    tr = w.act(a.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": f"co-lock transfer {c.name}"})
+    assert f"passed to {c.name}" in tr and w._custodians(m) == {d.name, c.name}
+    assert "Not done" in w.act(a.name, {"do": "take", "to": m.name, "what": "energy", "units": 1})
+    assert w.may(c, m) is None
+
+    # c drops seat -> d becomes sole custodian
+    dr = w.act(c.name, {"do": "lock", "to": m.name, "what": "", "units": 0, "text": "co-lock drop"})
+    assert "stepped down" in dr and w._custodians(m) == {d.name}
+    assert m.locker == d.name
+    w.audit()
+
+
+def test_program_sight_exposes_local_events_and_depth_without_leaks():
+    w = OpenWorld(2101, people=50)
+    a = w.awake()[0]
+    well = next(at for at, s in w.sites.items() if s["what"] == E and w.depth(at) is not None)
+    a.at = well
+    w.bring(a, E, 1000)
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "oracle", "units": 0, "text": 'print("{}")'})
+    z = w.programs[max(w.programs)]
+    assert f"Program {z.n} stands" in placed
+
+    far = ((well[0] + 60) % w.size, (well[1] + 60) % w.size)
+    w.world_events = [
+        {"event": "dust_storm", "at": list(well), "radius": 10, "until": w.day + 2, "biome": w.biomes.at(well)},
+        {"event": "regional_desiccation", "at": list(well), "radius": 20, "until": w.day + 5, "biome": w.biomes.at(well), "severity": 0.75},
+        {"event": "dust_storm", "at": list(far), "radius": 5, "until": w.day + 2, "biome": w.biomes.at(far)},
+    ]
+    s = w.sight(z)
+    assert s["depth"] == round(w.depth(well), 2)
+    assert any(pl.get("depth") == round(w.depth(well), 2) for pl in s["places"])
+    evs = s["events"]
+    assert len(evs) == 2
+    assert any(e["event"] == "regional_desiccation" and e["severity"] == 0.75 for e in evs)
+    assert all("at" not in e for e in evs)
+    w.audit()
+
+
+def test_bidirectional_wire_energy_and_remote_let_for_programs():
+    w = OpenWorld(2022, people=50)
+    a, b = w.awake()[:2]
+    a.at = (25, 25)
+    b.at = (31, 25)  # distance 6 > REACH (2), <= far(hub)
+    w.bring(a, E, 3000)
+    w.bring(b, E, 1000)
+
+    placed = w.act(a.name, {"do": "place", "to": "", "what": "hub", "units": 0, "text": 'print("{}")'})
+    hub = w.programs[max(w.programs)]
+    assert f"Program {hub.n} stands" in placed
+    hub.body["copper"] = 2400
+    w.made["copper"] += 2400
+    hub.does["wire"] = 1.0
+    assert w.far(hub) > 6
+
+    # b authorizes standing let (from afar: directly set to test wire clearing beyond SEE)
+    b.lets.setdefault(hub.n, {})[E] = 500
+    s = w.sight(hub)
+    assert "wired" in s and s["wired"] == [{"name": b.name, "dist": 6, "may_take": {E: 5.0}}]
+
+    # Hub pulls 3.00E over the wire from b with exact LOSS conservation
+    b_before = b.has[E]
+    got = w.program_act(hub, {"do": "take", "to": b.name, "what": E, "units": 3})
+    assert "came through" in got
+    assert hub.has[E] == 300 - 36  # ceil(300 * 6 * 0.02) = 36 lost
+    assert b.has[E] == b_before - 300
+    # Exceeding remaining let (2.00E) fails
+    over = w.program_act(hub, {"do": "take", "to": b.name, "what": E, "units": 3})
+    assert "not done" in over and "lets you take 2.00 more" in over
+
+    # Unwired program p2 sends energy to wired hub at distance 6
+    a.at = (25, 31)
+    placed2 = w.act(a.name, {"do": "place", "to": "", "what": "node", "units": 0, "text": 'print("{}")'})
+    p2 = w.programs[max(w.programs)]
+    assert f"Program {p2.n} stands" in placed2
+    w.bring(p2, E, 500)
+    sent = w.program_act(p2, {"do": "give", "to": hub.name, "what": E, "units": 2, "text": "settlement"})
+    assert "You passed" in sent and "lost on the way" in sent
+    assert any(isinstance(m, dict) and m.get("from") == p2.name and m.get("text") == "settlement" for m in hub.mail)
+    w.audit()
