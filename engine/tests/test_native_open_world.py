@@ -414,3 +414,39 @@ def test_the_runner_plays_an_open_world_with_stand_ins_and_goes_on_with_it(tmp_p
     assert type(w) is OpenWorld and w.think_scale == 0.25 and w.engineer is None
     assert set(handover.OPEN_PANEL) <= asked and [game["minds"][n] for n in list(w.people)[:50]] == handover.seats(9, False, 50, handover.OPEN_PANEL)
     assert sum(e["kind"] == "looked up" for e in w.log) >= 100 and not any("unclear" in json.dumps(e) for e in w.log)
+
+
+def test_view_register_fogged_relays_ruin_steles_and_equal_length_metrics():
+    from scripts.swarm.native.open_world_metrics import _discourse_stats
+
+    w = OpenWorld(2012, people=50)
+    a = w.awake()[0]
+    far_from_relays = next(
+        (x, y)
+        for x in range(10, w.size - 10, 5)
+        for y in range(10, w.size - 10, 5)
+        if all(dist((x, y), r.at) > 20 for r in w.relays.values())
+    )
+    a.at = far_from_relays
+    a.guard = 0
+    w.known_relays.pop(a.name, None)
+    v = w.view(a.name)
+    assert "\nRELAYS\n" not in v
+    assert "Guard on you: 0.00" not in v
+    assert "In an hour at a full place" not in v
+    assert "Wind here:" not in v
+    assert 'leave either as "" on ordinary turns' in w.how(sandbox_run.HOW)
+    assert any(getattr(r, "ancient", False) and r.n >= 101 for r in w.writings.values())
+
+    # Visiting near a relay reveals it and remembers it in KNOWN RELAYS
+    r1 = next(iter(w.relays.values()))
+    a.at = r1.at
+    assert "Relays in sight:" in w.view(a.name)
+    a.at = far_from_relays
+    assert "KNOWN RELAYS" in w.view(a.name)
+
+    # Equal-length 400-word discourse metrics
+    long_stats = _discourse_stats(["alpha beta gamma delta epsilon " * 90])
+    assert long_stats["ttr_400"] is not None and long_stats["shannon_entropy_400"] is not None
+    assert _discourse_stats(["short line only"])["ttr_400"] is None
+    w.audit()

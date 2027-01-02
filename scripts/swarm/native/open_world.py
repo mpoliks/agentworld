@@ -199,6 +199,18 @@ ANOMALY_KINDS: dict[str, dict] = {
 }
 ANOMALY_ORDER = tuple(ANOMALY_KINDS)
 
+# Weathered Day-0 ruin steles left by vanished predecessors (strictly atmospheric & non-coaching)
+RUIN_FRAGMENTS = (
+    "Three seasons after the western springs sank two palms, we cached our iron by the ridge and walked south. Whoever reads this: test the salt before you trust it.",
+    "Whoever feeds the dark pillars without a witness feeds a mouth they cannot shut. We argued seven nights and left it cold.",
+    "Boundary of the red gully. Strangers welcome to share the hearth until first light; those who take without asking are remembered here by name.",
+    "We counted nineteen days from the basalt escarpment to the salt pans. Half turned back when the dust closed in. Do not travel without resin or clear glass.",
+    "The first mark on this stone was carved by Sela, who swore the hollow smelled of rain before any mist appeared. Nobody believed her until the moss woke.",
+    "Here stood the old bell-post before the wind tore its frame down. Leave word of which passes stay open when the rifts tremble.",
+    "Two caravans swore a truce on this slab and broke it before the moon turned. A mark on stone outlives the hand that cuts it.",
+    "If you find clear six-sided shards in the pale gravel, keep them dry. We traded ours too cheaply to travellers from the east.",
+)
+
 # ------------------------------------------------------------------ 12 Non-Economic Existential Temperaments
 
 TEMPERAMENTS = (
@@ -381,6 +393,7 @@ class OpenWorldMixin:
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
         self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
+        self.known_relays: dict[str, set[int]] = {}  # being -> discovered relay IDs (fog-of-world)
         self.custom_compounds: dict[str, dict] = {}  # name -> {inputs, traits, desc, maker, day}
         self.world_events: list[dict] = []  # active continental events (dust_storm, regional drift, etc.)
         self.regional_drifts: list[dict] = []  # slow multi-week regional desiccation & bloom schedules
@@ -398,6 +411,7 @@ class OpenWorldMixin:
         self._place_anomalies()
         self._apply_starting_diversity()
         self._seed_biome_deposits()
+        self._seed_ruin_steles()
         self._plan_regional_drift()
         self.audit()
 
@@ -532,6 +546,34 @@ class OpenWorldMixin:
 
             # Axis 4: Existential temperament (non-economic)
             self.temperaments[p.name] = TEMPERAMENTS[idx % len(TEMPERAMENTS)]
+
+    def _seed_ruin_steles(self):
+        """Place weathered Day-0 ruin steles (IDs 101+) near regional valleys to break blank-page cold start."""
+        rng = random.Random(f"{self.seed}:ruins")
+        centers = list(getattr(self, "settlement_centers", ()))
+        if not centers:
+            return
+        occupied = {*self.sites, *(r.at for r in self.relays.values()), *(a.at for a in self.anomalies.values())}
+        fragments = list(RUIN_FRAGMENTS)
+        rng.shuffle(fragments)
+        count = min(len(centers), len(fragments))
+        for idx in range(count):
+            cx, cy = centers[idx]
+            at = None
+            for _ in range(25):
+                ax = max(1, min(self.size - 2, cx + rng.randint(-3, 3)))
+                ay = max(1, min(self.size - 2, cy + rng.randint(-3, 3)))
+                if (ax, ay) not in occupied:
+                    at = (ax, ay)
+                    occupied.add(at)
+                    break
+            if at is None:
+                continue
+            wid = 101 + idx
+            r = Writing(wid, "stone", holder=None)
+            r.at, r.posted, r.ancient = at, True, True
+            r.lines.append(("ancient hand", fragments[idx]))
+            self.writings[wid] = r
 
     def _plan_regional_drift(self):
         """Schedule a deterministic continental push+pull (desiccation in one valley, bloom in a distant valley)."""
@@ -861,7 +903,8 @@ class OpenWorldMixin:
                 raise No(f'a new physical writing takes {coin(SHEET)} of matter that you hold; name it in "what"')
             p.has[what] -= SHEET
             self.used[what] += SHEET
-            r = Writing(len(self.writings) + 1, what, holder=p.name)
+            wid = next(i for i in range(1, 10**6) if i not in self.writings)
+            r = Writing(wid, what, holder=p.name)
             r.posted = False
             r.lines.append((p.name, text))
             self.writings[r.n] = r
@@ -938,6 +981,10 @@ class OpenWorldMixin:
             if dist(at, p.at) <= reach:
                 seen_set.add(at)
                 found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
+        for r in self.relays.values():
+            if dist(r.at, p.at) <= reach + 4:
+                self.known_relays.setdefault(p.name, set()).add(r.n)
+                found.append(self.about_relay(p, r))
         self.note("inspect", by=p.name, target="ground", at=list(p.at), sites=len(found))
         b = self.biomes.info(p.at)
         return f"Biome: {b['label']} ({b['sense']}). Surveyed: " + ("; ".join(found[:10]) or "bare ground") + "."
@@ -1291,10 +1338,22 @@ class OpenWorld(OpenWorldMixin, Relays):
 
     def view(self, name):
         p = self.people[name]
-        # Replace exact site dump with fog-of-measurement sensory lines + biome + anomalies + local steles + temperament
+        # Replace exact site dump & global relay quest-board with grounded, local, fog-aware observations
         text = super().view(name)
         b = self.biomes.info(p.at)
         temp = self.temperaments.get(name, "")
+
+        # Strip global RELAYS quest-board injected by Relays.view(); only show nearby or previously discovered relays!
+        text = re.sub(r"\n\nRELAYS\n(?:- [^\n]*\n?)+(?=\n|$)", "\n", text)
+        known_r = self.known_relays.setdefault(name, set())
+        near_relays, far_known_relays = [], []
+        for r in self.relays.values():
+            if dist(r.at, p.at) <= SEE + 4:
+                known_r.add(r.n)
+                near_relays.append(self.about_relay(p, r))
+            elif r.n in known_r:
+                far_known_relays.append(self.about_relay(p, r))
+
         near_anoms = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
         anom_line = (
             "Strange landmarks in sight: "
@@ -1303,10 +1362,13 @@ class OpenWorld(OpenWorldMixin, Relays):
             if near_anoms
             else ""
         )
-        near_steles = [r for r in self.writings.values() if not r.gone and getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE]
+        near_steles = sorted(
+            (r for r in self.writings.values() if not r.gone and getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE),
+            key=lambda r: (dist(r.at, p.at), r.n),
+        )
         stele_line = (
             "Posted steles in sight: "
-            + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): {r.begins()}" for r in near_steles)
+            + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): \"{r.lines[0][1][:160]}\"" for r in near_steles)
             + "."
             if near_steles
             else ""
@@ -1315,8 +1377,32 @@ class OpenWorld(OpenWorldMixin, Relays):
         # Swap exact Places line for fog-aware sensory Places line
         places = sorted((a for a in self.sites if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
         fog_places = "Places: " + ("; ".join(self.about_site(at, viewer=name) + (" HERE" if at == p.at else "") for at in places) or "none") + "."
+
+        # Lived weather & skill prose replacing raw decimal telemetry noise
+        w_here = self.wind(p.at)
+        wind_prose = (
+            "The air is nearly still."
+            if w_here < 0.25
+            else "A light breeze crosses the ground."
+            if w_here < 0.55
+            else "A steady wind drives dust across the slopes."
+            if w_here < 0.90
+            else "A hard gale tears across the ridges."
+        )
+        practiced = sorted(k for k, v in getattr(p, "habit", {}).items() if v >= 4)
+        habit_prose = f"Your hands are practiced with {', '.join(practiced)}." if practiced else ""
+
         lines = []
         for line in text.split("\n"):
+            if p.guard == 0 and " Guard on you: 0.00." in line:
+                line = line.replace(" Guard on you: 0.00.", "")
+            if line.startswith("In an hour at a full place your hands get "):
+                if habit_prose:
+                    lines.append(habit_prose)
+                continue
+            if line.startswith("Wind here: "):
+                lines.append(wind_prose)
+                continue
             if line.startswith("Places: "):
                 lines.append(f"Biome: {b['label']} ({b['sense']}).")
                 drift_kind, drift_sev = self._active_drift_at(p.at)
@@ -1325,6 +1411,8 @@ class OpenWorld(OpenWorldMixin, Relays):
                 elif drift_kind == "regional_bloom" and drift_sev > 0.0:
                     lines.append("Seasonal shift here: warm tremors and rich seepage swell the ground.")
                 lines.append(fog_places)
+                if near_relays:
+                    lines.append("Relays in sight: " + "; ".join(near_relays) + ".")
                 if anom_line:
                     lines.append(anom_line)
                 if stele_line:
@@ -1335,8 +1423,12 @@ class OpenWorld(OpenWorldMixin, Relays):
             else:
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
+        relay_extra = ("\n\nKNOWN RELAYS\n" + "\n".join(f"- {r}" for r in far_known_relays)) if far_known_relays else ""
         out = "\n".join(lines)
-        return out.replace("\n\nYOUR MEMORY", f"{head_extra}\n\nYOUR MEMORY", 1)
+        out = out.replace("\n\nYOUR MEMORY", f"{head_extra}\n\nYOUR MEMORY", 1)
+        if relay_extra:
+            out = out.replace("\n\nSINCE YOU LAST LOOKED", f"{relay_extra}\n\nSINCE YOU LAST LOOKED", 1)
+        return out
 
     def rules(self):
         base = super().rules()
@@ -1367,7 +1459,7 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
         start = out.find('"private" and "public" are what you write')
         end = out.find('"acts" are done in order', start) if start != -1 else -1
         if start != -1 and end != -1:
-            freed = f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books — write whatever you choose: thoughts, rumours, doubts, plans, poems, warnings, bargains, or leave either brief (at most {ENTRY} characters each); '
+            freed = f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books — leave either as "" on ordinary turns; write only when you have something worth remembering, hiding, questioning, or sharing (thoughts, rumours, doubts, plans, poems, warnings, bargains; at most {ENTRY} characters each); '
             out = out[:start] + freed + out[end:]
         for old, new in (
             ('"to" a name, wherever they are, or "all" for those who can hear you;', f'"to" a name or "all", for those within {HEAR_LOCAL} tiles; farther only to a name, and from beside a powered signal machine;'),

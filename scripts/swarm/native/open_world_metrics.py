@@ -30,18 +30,34 @@ def _shannon_entropy(tokens: list[str]) -> float:
     return round(-sum((c / total) * math.log2(c / total) for c in counts.values()), 3)
 
 
-def _discourse_stats(texts: list[str]) -> dict:
+def _discourse_stats(texts: list[str], sample_words: int = 400) -> dict:
     clean = [str(t).strip() for t in texts if str(t).strip()]
     if not clean:
-        return {"entries": 0, "tokens": 0, "unique_words": 0, "ttr": 0.0, "shannon_entropy": 0.0, "non_logistical_share": 0.0}
+        return {
+            "entries": 0,
+            "tokens": 0,
+            "unique_words": 0,
+            "ttr": 0.0,
+            "shannon_entropy": 0.0,
+            "ttr_400": None,
+            "shannon_entropy_400": None,
+            "non_logistical_share": 0.0,
+        }
     words = [w for t in clean for w in re.findall(r"[a-zA-Z]{3,}", t.lower())]
     non_log = sum(1 for t in clean if len(LOGISTICAL_RE.findall(t)) <= 1)
+    ttr_400, ent_400 = None, None
+    if len(words) >= sample_words:
+        chunks = [words[i : i + sample_words] for i in range(0, len(words) - sample_words + 1, sample_words)]
+        ttr_400 = round(sum(len(set(c)) / sample_words for c in chunks) / len(chunks), 3)
+        ent_400 = round(sum(_shannon_entropy(c) for c in chunks) / len(chunks), 3)
     return {
         "entries": len(clean),
         "tokens": len(words),
         "unique_words": len(set(words)),
         "ttr": round(len(set(words)) / max(1, len(words)), 3),
         "shannon_entropy": _shannon_entropy(words),
+        "ttr_400": ttr_400,
+        "shannon_entropy_400": ent_400,
         "non_logistical_share": round(non_log / len(clean), 3),
     }
 
