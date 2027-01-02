@@ -56,6 +56,7 @@ OPEN_JOBS = {
 }
 
 HEAR_LOCAL = 5  # local voice radius in tiles (breaks global Slack)
+SEE_RELAY = SEE + 4  # an old relay stands out over the land from this far
 SIGNAL_RANGE = 24  # base hop distance of a working signal tower
 SIGNAL_LENS_BONUS = 12  # extra hop range when tower holds >= 1.00 lens
 SIGNAL_COST = 10  # 0.10E per tower hop out of the tower's store
@@ -822,6 +823,60 @@ class OpenWorldMixin:
         self.note("signal", by=p.name, to=[q.name], via=hops, far=far_dist, text=text)
         return f"Relayed to {q.name} via {' -> '.join(hops)}."
 
+    # ------------------------------------------------------------------ Relays are hidden until somebody has come near one
+    def come_near(self, p):
+        """Whoever passes one sees it, also on the way to somewhere else."""
+        for r in self.relays.values():
+            if dist(r.at, p.at) <= SEE_RELAY:
+                self.known_relays.setdefault(p.name, set()).add(r.n)
+
+    def relay_for(self, p, name):
+        """The relay that is meant, None if no relay is meant, and a refusal that gives nothing away if p has never seen it. A machine knows those that its builder or whoever gave it its orders knows."""
+        m = re.fullmatch(r"(?:the\s+)?relay\s*#?\s*(\d+)", " ".join(str(name or "").lower().split()))
+        if not m:
+            return None
+        self.come_near(p)
+        n = int(m[1])
+        if not any(n in self.known_relays.get(who, ()) for who in (p.name, getattr(p, "boss", None), getattr(p, "by", None)) if who):
+            raise No(f"{'you have' if p.kind == 'being' else 'it has'} never seen a relay {n}, and {'do' if p.kind == 'being' else 'does'} not know where it stands")
+        return self.relays[n]
+
+    def named(self, p, name):
+        return self.relay_for(p, name) or super().named(p, name)
+
+    def find(self, p, name, near=REACH):
+        self.relay_for(p, name)
+        return super().find(p, name, near)
+
+    def hand(self, p, n, what, whose):
+        self.relay_for(p, whose)
+        return super().hand(p, n, what, whose)
+
+    def do_take(self, p, x):
+        self.relay_for(p, x.get("to"))
+        return super().do_take(p, x)
+
+    def do_move(self, p, x):
+        self.relay_for(p, x.get("to"))
+        return super().do_move(p, x)
+
+    def be_at(self, p, at):
+        super().be_at(p, at)
+        self.come_near(p)
+
+    def an_hour(self, p):
+        super().an_hour(p)
+        self.come_near(p)
+
+    def do_copy(self, p, x):
+        """A copy starts with what its parent knows."""
+        before = set(self.people)
+        said = super().do_copy(p, x)
+        for name in self.people.keys() - before:
+            for known in (self.surveyed, self.known_recipes, self.known_relays):
+                known[name] = set(known.get(p.name, ()))
+        return said
+
     # ------------------------------------------------------------------ Local Public Books & Physical Charters
     def do_read(self, p, x):
         """Public books are strictly LOCAL (within SEE); physical writings & posted steles work locally or via active monolith."""
@@ -982,7 +1037,7 @@ class OpenWorldMixin:
                 seen_set.add(at)
                 found.append(f"{s['what']} at {at[0]},{at[1]} ({coin(s['left'])})")
         for r in self.relays.values():
-            if dist(r.at, p.at) <= reach + 4:
+            if dist(r.at, p.at) <= max(reach, SEE_RELAY):
                 self.known_relays.setdefault(p.name, set()).add(r.n)
                 found.append(self.about_relay(p, r))
         self.note("inspect", by=p.name, target="ground", at=list(p.at), sites=len(found))
@@ -991,6 +1046,7 @@ class OpenWorldMixin:
 
     def do_give(self, p, x):
         """Extend give to allow offering matter to an Anomaly and handing physical scrolls."""
+        self.relay_for(p, x.get("to"))
         if hasattr(self, "is_writing") and self.is_writing(x.get("what") or ""):
             return Written.do_give(self, p, x)
         a = self._anomaly_target(p, x.get("to") or "", near=REACH)
@@ -1336,6 +1392,29 @@ class OpenWorld(OpenWorldMixin, Relays):
         deep = ", faint deep hum underfoot" if s.get("deep") else ""
         return f"{rich} {label} at {at[0]},{at[1]}{deep}"
 
+    def in_sight(self, p):
+        """A line each for the relays, the landmarks, the steles and the loose writings that p can see from where it stands."""
+        self.come_near(p)
+        relays = [self.about_relay(p, r) for r in self.relays.values() if dist(r.at, p.at) <= SEE_RELAY]
+        marks = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
+        lies = sorted((r for r in self.writings.values() if not r.gone and r.at and dist(r.at, p.at) <= SEE), key=lambda r: (dist(r.at, p.at), r.n))
+        steles, loose = [r for r in lies if getattr(r, "posted", False)], [r for r in lies if not getattr(r, "posted", False)]
+        return [
+            f"{what}: {'; '.join(some)}."
+            for what, some in (
+                ("Relays in sight", relays),
+                ("Strange landmarks in sight", [f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.looks(self.day)}" for a in marks]),
+                ("Posted steles in sight", [f'{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): "{r.lines[0][1][:160]}"' for r in steles]),
+                ("Writings on the ground", [f"{r.name} at {r.at[0]},{r.at[1]}, of {r.stuff}, begins {r.begins()}" for r in loose]),
+            )
+            if some
+        ]
+
+    def glance(self, name):
+        """The word during the day: what the older worlds tell, without the list of all relays, and with what has come into sight on the way."""
+        text = re.sub(r"\nRelays: [^\n]*", "", super().glance(name))
+        return "\n".join([text, *self.in_sight(self.people[name])])
+
     def view(self, name):
         p = self.people[name]
         # Replace exact site dump & global relay quest-board with grounded, local, fog-aware observations
@@ -1345,35 +1424,8 @@ class OpenWorld(OpenWorldMixin, Relays):
 
         # Strip global RELAYS quest-board injected by Relays.view(); only show nearby or previously discovered relays!
         text = re.sub(r"\n\nRELAYS\n(?:- [^\n]*\n?)+(?=\n|$)", "\n", text)
-        known_r = self.known_relays.setdefault(name, set())
-        near_relays, far_known_relays = [], []
-        for r in self.relays.values():
-            if dist(r.at, p.at) <= SEE + 4:
-                known_r.add(r.n)
-                near_relays.append(self.about_relay(p, r))
-            elif r.n in known_r:
-                far_known_relays.append(self.about_relay(p, r))
-
-        near_anoms = [a for a in self.anomalies.values() if dist(a.at, p.at) <= SEE + (2 if p.has["lens"] >= 100 else 0)]
-        anom_line = (
-            "Strange landmarks in sight: "
-            + "; ".join(f"{a.name} at {a.at[0]},{a.at[1]} ({'active' if a.active(self.day) else 'dormant'}): {a.looks(self.day)}" for a in near_anoms)
-            + "."
-            if near_anoms
-            else ""
-        )
-        near_steles = sorted(
-            (r for r in self.writings.values() if not r.gone and getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE),
-            key=lambda r: (dist(r.at, p.at), r.n),
-        )
-        stele_line = (
-            "Posted steles in sight: "
-            + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]} ({len({h for h, _ in r.lines})} hands): \"{r.lines[0][1][:160]}\"" for r in near_steles)
-            + "."
-            if near_steles
-            else ""
-        )
-        loose = [r for r in self.writings.values() if not r.gone and not getattr(r, "posted", False) and r.at and dist(r.at, p.at) <= SEE]
+        near = self.in_sight(p)
+        far_known_relays = [self.about_relay(p, r) for r in self.relays.values() if r.n in self.known_relays.get(name, ()) and dist(r.at, p.at) > SEE_RELAY]
         # Swap exact Places line for fog-aware sensory Places line
         places = sorted((a for a in self.sites if dist(a, p.at) <= SEE), key=lambda a: dist(a, p.at))
         fog_places = "Places: " + ("; ".join(self.about_site(at, viewer=name) + (" HERE" if at == p.at else "") for at in places) or "none") + "."
@@ -1411,15 +1463,9 @@ class OpenWorld(OpenWorldMixin, Relays):
                 elif drift_kind == "regional_bloom" and drift_sev > 0.0:
                     lines.append("Seasonal shift here: warm tremors and rich seepage swell the ground.")
                 lines.append(fog_places)
-                if near_relays:
-                    lines.append("Relays in sight: " + "; ".join(near_relays) + ".")
-                if anom_line:
-                    lines.append(anom_line)
-                if stele_line:
-                    lines.append(stele_line)
+                lines += [x for x in near if not x.startswith("Writings on the ground: ")]
             elif line.startswith("Writings: "):  # the steles among them have their own line above
-                if loose:
-                    lines.append("Writings on the ground: " + "; ".join(f"{r.name} at {r.at[0]},{r.at[1]}, of {r.stuff}, begins {r.begins()}" for r in loose) + ".")
+                lines += [x for x in near if x.startswith("Writings on the ground: ")]
             else:
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
@@ -1451,6 +1497,11 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             "Earlier ones, and the public books of others, can be looked up by words or by day. When somebody is gone, their public book can still be read.",
             f"Earlier ones, and the public books of those within {SEE} tiles, can be looked up by words or by day. When somebody is gone, their public book can still be read where they fell.",
         )
+        base = re.sub(
+            r"- At [a-z0-9 ]+ on the map stands? (?:an )?old relays?\. Each names the mix of matter it takes in and the energy it gives back, and that can be read from anywhere\.",
+            f"- Here and there on the land stand old relays. Nobody knows from the outset where. One can be seen from {SEE_RELAY} tiles away, and whoever has seen it knows from then on where it stands, what mix of matter it takes in, what lies in it and what energy it gives back.",
+            base,
+        )
         return base + extra
 
     def how(self, text):
@@ -1459,7 +1510,11 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
         start = out.find('"private" and "public" are what you write')
         end = out.find('"acts" are done in order', start) if start != -1 else -1
         if start != -1 and end != -1:
-            freed = f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books — leave either as "" on ordinary turns; write only when you have something worth remembering, hiding, questioning, or sharing (thoughts, rumours, doubts, plans, poems, warnings, bargains; at most {ENTRY} characters each); '
+            freed = (
+                f'"private" (only you see it) and "public" (seen by those who meet you within {SEE} tiles) are your two books, and you write in both with every answer, in your own words, at most {ENTRY} characters each. '
+                '"private" is your ongoing chronicle: what you noticed, remember, suspect, doubt or intend. '
+                '"public" is your mark for whoever meets you: whatever you want them to see, think or hear from you, a thought, a rumour, a question, a claim, a warning, or a single line on a quiet turn; '
+            )
             out = out[:start] + freed + out[end:]
         for old, new in (
             ('"to" a name, wherever they are, or "all" for those who can hear you;', f'"to" a name or "all", for those within {HEAR_LOCAL} tiles; farther only to a name, and from beside a powered signal machine;'),

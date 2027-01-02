@@ -57,7 +57,7 @@ def test_diverse_starting_states_and_freed_voice():
     # Freed voice: no forced status-report straitjacket, no economic jargon in rules()
     how_text = w.how(sandbox_run.HOW)
     assert "with names and numbers, so that a reader who knows nothing else" not in how_text
-    assert "thoughts, rumours, doubts" in how_text
+    assert "in your own words" in how_text and "what you noticed, remember, suspect, doubt or intend" in how_text
     rules_text = w.rules()
     assert "THE WIDE LAND, BIOMES & STRANGE PLACES" in rules_text
     assert "LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS" in rules_text
@@ -435,7 +435,8 @@ def test_view_register_fogged_relays_ruin_steles_and_equal_length_metrics():
     assert "Guard on you: 0.00" not in v
     assert "In an hour at a full place" not in v
     assert "Wind here:" not in v
-    assert 'leave either as "" on ordinary turns' in w.how(sandbox_run.HOW)
+    how = w.how(sandbox_run.HOW)
+    assert "writes in both with every answer" in w.rules() and "you write in both with every answer" in how and "leave either" not in how
     assert any(getattr(r, "ancient", False) and r.n >= 101 for r in w.writings.values())
 
     # Visiting near a relay reveals it and remembers it in KNOWN RELAYS
@@ -450,3 +451,49 @@ def test_view_register_fogged_relays_ruin_steles_and_equal_length_metrics():
     assert long_stats["ttr_400"] is not None and long_stats["shannon_entropy_400"] is not None
     assert _discourse_stats(["short line only"])["ttr_400"] is None
     w.audit()
+
+
+def test_nothing_gives_a_relay_away_before_it_is_seen():
+    w = OpenWorld(2013, people=50)
+    a, b = w.awake()[:2]
+    r = max(w.relays.values(), key=lambda r: dist(r.at, a.at))
+    assert dist(r.at, a.at) > 20 and not w.known_relays.get(a.name)
+    act = lambda do, **k: w.act(a.name, {"do": do, "to": "", "what": "", "units": 0, "text": "", **k})
+    spots = [f"{x.at[0]},{x.at[1]}" for x in w.relays.values()]
+    w.bring(a, "clay", 100)
+    for said in (act("move", to=r.name), act("give", to=r.name, what="clay", units=1), act("say", to=r.name, text="hello"), act("take", to=r.name, what="clay", units=1), act("move", to="relay 99")):
+        assert "never seen a relay" in said and "tiles away" not in said and not any(s in said for s in spots), said
+    for page in (w.view(a.name), w.glance(a.name)):
+        assert "relay " not in page.lower()
+    assert "on the map stand" not in w.rules() and "read from anywhere" not in w.rules() and "Nobody knows from the outset where." in w.rules()
+    # orders to go there are given, and the body says why it does not
+    at = a.at
+    act("orders", to="self", text=f"go to {r.name}")
+    w.an_hour(a)
+    assert a.at == at and "never seen a relay" in a.trouble
+    # whoever passes by has seen it, and it is on the page of the day at once
+    w.be_at(a, (r.at[0], max(0, r.at[1] - 8)))
+    assert "Relays in sight: relay" in w.glance(a.name) and r.n in w.known_relays[a.name] and not w.known_relays.get(b.name)
+    w.be_at(a, at)
+    assert "On foot to" in act("move", to=r.name) and r.name in w.view(a.name)
+
+
+def test_what_comes_into_sight_during_the_day_is_told_during_the_day():
+    w = OpenWorld(2014, people=50)
+    a, x = w.awake()[0], next(iter(w.anomalies.values()))
+    old = next(r for r in w.writings.values() if r.posted)
+    w.be_at(a, x.at)
+    assert f"Strange landmarks in sight: {x.name}" in w.glance(a.name)
+    w.be_at(a, old.at)
+    assert f"{old.name} at" in w.glance(a.name)
+
+
+def test_a_copy_knows_what_its_parent_knew():
+    w = OpenWorld(2015, people=50)
+    a = w.awake()[0]
+    w.known_relays[a.name], w.known_recipes[a.name] = {1}, {"steel"}
+    w.bring(a, E, 1000)
+    before = set(w.people)
+    assert not w.act(a.name, {"do": "copy", "to": "", "what": "", "units": 6, "text": ""}).startswith("Not done")
+    (new,) = w.people.keys() - before
+    assert w.known_relays[new] == {1} and w.known_recipes[new] == {"steel"} and w.known_relays[new] is not w.known_relays[a.name]
