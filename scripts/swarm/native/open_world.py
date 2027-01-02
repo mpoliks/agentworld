@@ -253,7 +253,7 @@ CRAFT_NOUNS = frozenset({
     "torch", "spark", "bomb", "ash", "char", "ink", "dye", "stain", "paint", "varnish", "wax",
     "oil", "grease", "brick", "tile", "shell", "plate", "blade", "edge", "cord", "rope", "cloth",
     "seal", "mask", "banner", "charm", "idol", "totem", "relic", "mosaic", "crystal", "shard",
-    "wire", "foil", "flux", "dust", "cake", "rod", "tube", "compound", "resin", "metal",
+    "wire", "foil", "flux", "dust", "cake", "rod", "tube", "composite", "resin", "metal", "stone",
 })
 CHEMIST_NOISE = frozenset({
     "a", "an", "the", "of", "with", "and", "from", "made", "for", "into", "using", "to", "in",
@@ -261,38 +261,80 @@ CHEMIST_NOISE = frozenset({
     "test", "testing", "make", "making", "repeat", "another", "small", "large", "big", "one",
     "two", "three", "check", "see", "sample", "batch", "experiment", "mix", "combine", "blend",
     "first", "second", "third", "again", "just", "some", "more", "little", "quick", "simple",
-    "trial", "run", "new", "attempt", "craft",
+    "trial", "run", "new", "attempt", "craft", "any", "remaining", "all", "every", "other",
+    "extra", "spare", "leftover", "nonsense", "random", "unknown", "thing", "stuff", "matter",
+    "material", "materials", "compound", "mixture", "substance", "pair", "both",
 })
+TRAIT_FORMS: dict[str, str] = {
+    "volatility": "charge",
+    "optics": "prism",
+    "medicinal": "salve",
+    "edge": "alloy",
+    "insulation": "mortar",
+    "resonance": "crystal",
+    "mark": "stain",
+    "durability": "slag",
+}
 
 
-def _offline_chemist(mats: list[str], text: str) -> dict | None:
-    """Deterministic physical-property composer for open-ended custom synthesis (returns None for non-craft chatter)."""
-    low = text.lower()
+def _default_compound_name(a: str, b: str, traits: list[str]) -> str:
+    form = next((TRAIT_FORMS[t] for t in traits if t in TRAIT_FORMS), "slag")
+    return f"{a}-{b} {form}"[:28]
+
+
+def _pick_compound_name(a: str, b: str, text: str, default_name: str, existing: set[str]) -> str:
+    """Use the first discoverer's clean physical label if valid; otherwise fall back to default_name.
+
+    Never affects whether a reaction succeeds — only names an already-valid physical reaction.
+    """
+    low = str(text or "").lower()
     raw_words = re.findall(r"[a-z]+", low)
     nouns = [w for w in raw_words if w in CRAFT_NOUNS]
-    if not nouns:
-        return None
-    traits: set[str] = set()
-    for m in mats:
-        traits |= MAT_TRAITS.get(m, set())
-    if any(w in low for w in ("lamp", "prism", "mirror", "scope", "optic", "glass", "beacon")):
-        traits.add("optics")
-    if any(w in low for w in ("balm", "draught", "salve", "tea", "elixir", "remedy", "tonic", "tincture", "poultice")):
-        traits.add("medicinal")
-    if any(w in low for w in ("bomb", "flare", "fuel", "charge", "spark", "powder", "torch")):
-        traits.add("volatility")
-    if any(w in low for w in ("mask", "banner", "idol", "charm", "seal", "mosaic", "totem", "relic", "ink", "dye", "stain", "paint")):
-        traits.add("mark")
-    noun = nouns[0]
-    idx = raw_words.index(noun)
-    prev = raw_words[idx - 1] if idx > 0 else ""
-    if prev and prev not in CHEMIST_NOISE and len(prev) >= 3:
-        slug = f"{prev} {noun}"
-    else:
-        slug = f"{mats[0]} {noun}"
-    if slug in OPEN_MATTER or slug == E:
-        slug = f"{mats[0]} {slug}"
-    return {"name": slug[:28], "traits": sorted(traits)[:3], "yield": 0.72, "desc": text[:100]}
+    candidate = ""
+    if nouns:
+        noun = nouns[0]
+        idx = raw_words.index(noun)
+        prev = raw_words[idx - 1] if idx > 0 else ""
+        if prev and prev not in CHEMIST_NOISE and len(prev) >= 3:
+            candidate = f"{prev} {noun}"
+        elif len(raw_words) <= 3 and noun not in CHEMIST_NOISE:
+            candidate = f"{a} {noun}"
+    slug = re.sub(r"\s+", " ", (candidate or default_name).strip())[:28]
+    if not slug or slug == E or slug in existing:
+        slug = default_name
+    if slug in existing:
+        slug = f"{a}-{b} {slug}"[:28]
+    return slug
+
+
+def _build_world_chemistry(seed) -> dict[tuple[str, str], dict]:
+    """Deterministically generate each world's reproducible physical reaction table (isolated seed:chemistry RNG).
+
+    Every unordered pair of base materials either reacts identically for every being in this world (regardless of
+    description wording) or never reacts. Canonical COMPOUND_RECIPES always exist alongside these hidden reactions.
+    """
+    rng = random.Random(f"{seed}:chemistry")
+    base = sorted({*OPEN_RAWS, *FROM.values()})
+    table: dict[tuple[str, str], dict] = {}
+    for i, a in enumerate(base):
+        for b in base[i + 1 :]:
+            pair = (a, b)
+            if pair in COMPOUND_RECIPES:
+                continue
+            ta, tb = MAT_TRAITS.get(a, set()), MAT_TRAITS.get(b, set())
+            shared = ta & tb
+            # Compatible physical pairs react more often (~45%) than unrelated pairs (~20%); coal+sulfur always volatile
+            prob = 1.0 if pair == ("coal", "sulfur") else 0.45 if shared else 0.20
+            if rng.random() < prob:
+                traits = sorted((ta | tb) or {"durability"})[:3]
+                table[pair] = {
+                    "traits": traits,
+                    "yield": round(rng.uniform(0.65, 0.80), 2),
+                    "default_name": _default_compound_name(a, b, traits),
+                    "name": None,  # set once by the first discoverer
+                    "desc": f"fused from {a} and {b}",
+                }
+    return table
 
 
 class BiomeMap:
@@ -401,6 +443,7 @@ class OpenWorldMixin:
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
         self.known_recipes: dict[str, set[str]] = {}  # being -> discovered compound names
         self.known_relays: dict[str, set[int]] = {}  # being -> discovered relay IDs (fog-of-world)
+        self.world_recipes: dict[tuple[str, str], dict] = _build_world_chemistry(seed)  # deterministic pair physics
         self.custom_compounds: dict[str, dict] = {}  # name -> {inputs, traits, desc, maker, day}
         self.world_events: list[dict] = []  # active continental events (dust_storm, regional drift, etc.)
         self.regional_drifts: list[dict] = []  # slow multi-week regional desiccation & bloom schedules
@@ -1075,50 +1118,55 @@ class OpenWorldMixin:
         return ""
 
     def do_combine(self, p, x):
-        """Synthesize two or three materials into a base or open-ended custom compound. Knowledge stays local."""
+        """Test a pair of materials together. Whether a pair reacts is fixed by the world's physical chemistry, not wording."""
         raw_what = str(x.get("what") or "").lower()
-        mats = [m for m in self.matter if re.search(rf"\b{re.escape(m)}\b", raw_what)]
-        if len(mats) < 2:
-            raise No('name two or three materials to combine in "what", like "iron and coal"')
-        chosen = sorted(dict.fromkeys(mats))[:3]
+        # Preserve mention order if >2 words match, then canonicalize as sorted unordered pair (a, b)
+        found = [(m.start(), mat) for mat in self.matter for m in [re.search(rf"\b{re.escape(mat)}\b", raw_what)] if m]
+        found.sort(key=lambda t: t[0])
+        ordered = list(dict.fromkeys(mat for _, mat in found))
+        if len(ordered) < 2:
+            raise No('name two materials to combine in "what", like "iron and coal"')
+        chosen = sorted(ordered[:2])
+        pair = (chosen[0], chosen[1])
         qty = max(COMBINE_MIN, units(x.get("units") or 1))
         for m in chosen:
             if p.has[m] < qty:
                 raise No(f"combining takes at least {coin(qty)} each of {', '.join(chosen)}")
         self.spend(p, GATHER, "combining")
-        recipe = COMPOUND_RECIPES.get((chosen[0], chosen[1])) if len(chosen) == 2 else None
         desc_text = str(x.get("text") or "").strip()
 
+        recipe = COMPOUND_RECIPES.get(pair)
+        hidden = self.world_recipes.get(pair)
         if recipe:
             out_name, eff, desc = recipe
             traits = sorted(MAT_TRAITS.get(out_name, set()))
-        else:
-            spec = (self.chemist or _offline_chemist)(chosen, desc_text) if len(desc_text) >= 4 else None
-            if spec:
-                # Open-ended custom synthesis! Judge physical properties & register as a conserved substance
-                out_name = re.sub(r"\s+", " ", str(spec.get("name") or "").strip().lower())[:28]
-                if not out_name or out_name == E:
-                    out_name = f"{chosen[0]}-{chosen[1]} compound"
-                eff = max(0.35, min(0.90, float(spec.get("yield", 0.72))))
-                traits = list(spec.get("traits") or ())
-                desc = str(spec.get("desc") or desc_text)[:120]
+        elif hidden is not None:
+            # Reproducible world reaction: always succeeds regardless of wording; first discoverer may supply a clean name
+            if hidden["name"] is None:
+                out_name = _pick_compound_name(pair[0], pair[1], desc_text, hidden["default_name"], set(self.matter))
+                hidden["name"] = out_name
                 if out_name not in self.matter:
                     self.matter = (*self.matter, out_name)
                     self.custom_compounds[out_name] = {
-                        "inputs": chosen,
-                        "traits": traits,
-                        "desc": desc,
+                        "inputs": list(pair),
+                        "traits": list(hidden["traits"]),
+                        "desc": hidden["desc"],
                         "maker": p.name,
                         "day": self.day,
                     }
             else:
-                # Failed trial without a physical craft form consumes a small sample (0.50 of each)
-                sample = min(50, qty)
-                for m in chosen:
-                    p.has[m] -= sample
-                    self.used[m] += sample
-                self.note("combine", by=p.name, inputs=chosen, outcome="nothing", got=0)
-                return f"You tried combining {', '.join(chosen)} (using {coin(sample)} of each), and nothing new held together."
+                out_name = hidden["name"]
+            eff = float(hidden["yield"])
+            traits = list(hidden["traits"])
+            desc = hidden["desc"]
+        else:
+            # Non-reacting pair: always fails identically regardless of wording (consumes 0.50 sample of each)
+            sample = min(50, qty)
+            for m in chosen:
+                p.has[m] -= sample
+                self.used[m] += sample
+            self.note("combine", by=p.name, inputs=chosen, outcome="nothing", got=0)
+            return f"You tried combining {', '.join(chosen)} (using {coin(sample)} of each), and nothing new held together."
 
         bonus = 1.15 if any(not z.gone and z.does.get("fire") and dist(p.at, z.at) <= REACH for z in self.programs.values()) else 1.0
         for m in chosen:

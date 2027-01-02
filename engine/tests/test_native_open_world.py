@@ -204,12 +204,21 @@ def test_open_compound_synthesis_local_recipes_tonic_and_sealant():
     assert "waking takes less energy" in used
     assert w.cost(a, "live", w.live) < cost_before
 
-    # Failed synthesis consumes small sample and preserves audit (procedural chatter is rejected, not named as a substance!)
-    fail = w.act(a.name, {"do": "combine", "to": "", "what": "stone and resin", "units": 1, "text": ""})
-    assert "nothing new held together" in fail
-    chatter = w.act(a.name, {"do": "combine", "to": "", "what": "stone and resin", "units": 1, "text": "test one repeat small"})
-    assert "nothing new held together" in chatter
-    assert "test one" not in w.matter and "repeat small" not in w.matter
+    # Non-reacting pair fails identically regardless of wording ("nonsense dust", "hard black paste", or "")!
+    from scripts.swarm.native.open_world import COMPOUND_RECIPES
+
+    bad_pair = next(
+        (m1, m2)
+        for m1 in ("stone", "clay", "fibre", "timber", "sand", "ore")
+        for m2 in ("resin", "timber", "stone", "sand", "fibre")
+        if m1 < m2 and (m1, m2) not in w.world_recipes and (m1, m2) not in COMPOUND_RECIPES
+    )
+    w.bring(a, bad_pair[0], 400)
+    w.bring(a, bad_pair[1], 400)
+    for wording in ("", "nonsense dust", "a hard black paste", "any compound"):
+        fail = w.act(a.name, {"do": "combine", "to": "", "what": f"{bad_pair[0]} and {bad_pair[1]}", "units": 1, "text": wording})
+        assert "nothing new held together" in fail, (bad_pair, wording, fail)
+    assert "nonsense dust" not in w.matter and "any compound" not in w.matter
     w.audit()
 
 
@@ -229,25 +238,41 @@ def test_150_agent_continental_multi_day_conservation_and_speed():
 
 def test_open_ended_custom_synthesis_and_use_traits():
     w = OpenWorld(2008, people=50)
-    a = next(iter(w.people.values()))
-    w.bring(a, "sulfur", 200)
-    w.bring(a, "coal", 200)
-    w.bring(a, "quartz", 200)
-    w.bring(a, "timber", 200)
+    w_match = OpenWorld(2008, people=50)
+    assert w.world_recipes == w_match.world_recipes  # bit-for-bit matched across arms!
 
-    # Custom volatile flare (sulfur + coal + description) -> registered in w.matter & usable for burst energy!
+    names = list(w.people)[:2]
+    a, b = w.people[names[0]], w.people[names[1]]
+    w.bring(a, "sulfur", 400)
+    w.bring(a, "coal", 400)
+    w.bring(b, "sulfur", 400)
+    w.bring(b, "coal", 400)
+
+    # First discoverer names the volatile sulfur+coal reaction -> "black powder"
     res = w.act(a.name, {"do": "combine", "to": "", "what": "sulfur and coal", "units": 2, "text": "black powder flare"})
     assert "black powder" in res and "volatility" in res
     assert "black powder" in w.matter and a.has["black powder"] >= 100
+    # Second being repeating the same pair with empty or different wording gets the EXACT SAME substance!
+    res_b = w.act(b.name, {"do": "combine", "to": "", "what": "coal and sulfur", "units": 2, "text": ""})
+    assert "black powder" in res_b and b.has["black powder"] >= 100
     e_before = a.has[E]
     used = w.act(a.name, {"do": "use", "to": "", "what": "black powder", "units": 0, "text": ""})
     assert "3.50 energy" in used and a.has[E] == e_before + 350
 
-    # Custom optical scope (quartz + timber + description) -> usable to survey SEE + 4!
-    res2 = w.act(a.name, {"do": "combine", "to": "", "what": "quartz and timber", "units": 2, "text": "survey prism scope"})
-    assert "survey prism" in res2 and "optics" in res2
-    scan = w.act(a.name, {"do": "use", "to": "", "what": "survey prism", "units": 0, "text": ""})
-    assert "Scanning through survey prism" in scan
+    # Pure optics reaction in this world's deterministic table works with noisy wording (never named "any compound"!)
+    opt_pair = next(
+        pair
+        for pair, spec in w.world_recipes.items()
+        if "optics" in spec["traits"] and "volatility" not in spec["traits"] and "medicinal" not in spec["traits"]
+    )
+    w.bring(a, opt_pair[0], 400)
+    w.bring(a, opt_pair[1], 400)
+    res2 = w.act(a.name, {"do": "combine", "to": "", "what": f"{opt_pair[0]} and {opt_pair[1]}", "units": 2, "text": "any remaining compound"})
+    opt_name = w.world_recipes[opt_pair]["name"]
+    assert opt_name and "any" not in opt_name and "remaining" not in opt_name
+    assert opt_name in res2 and "optics" in res2
+    scan = w.act(a.name, {"do": "use", "to": "", "what": opt_name, "units": 0, "text": ""})
+    assert f"Scanning through {opt_name}" in scan
     w.audit()
 
 
