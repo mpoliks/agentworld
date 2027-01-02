@@ -1044,6 +1044,79 @@ def test_day0_starter_machines_colocate_with_owners_and_preserve_locks():
         w.audit()
 
 
+def test_ephemeral_context_memory_horizon_and_mortal_cycle():
+    # 1. Default OpenWorld leaves personal context permanent and untouched
+    w_def = OpenWorld(2025, people=50)
+    assert w_def.memory_horizon is None and w_def.mortal_cycle is None
+    assert "fade after" not in w_def.rules() and "clear anew" not in w_def.rules()
+
+    # 2. Rolling memory_horizon fades old personal books while preserving external steles & machine keeps
+    w_mh = OpenWorld(2025, people=50, memory_horizon=3)
+    assert "fade after 3 days" in w_mh.rules()
+    assert "firm" not in w_mh.rules().lower() and "corporation" not in w_mh.rules().lower()
+    a = w_mh.awake()[0]
+    w_mh.bring(a, E, 3000)
+    w_mh.bring(a, "clay", 200)
+    said = w_mh.act(a.name, {"do": "remember", "to": "", "what": "", "units": 0, "text": "x" * 700})
+    assert "only 400 characters" in said and len(a.memory) == 400
+    w_mh.book(a.name)["private"].append((1, "day one secret"))
+    w_mh.book(a.name)["public"].append((1, "day one mark"))
+    assert "Posted writing 1" in w_mh.act(a.name, {"do": "write", "to": "stele", "what": "clay", "units": 0, "text": "Permanent stele"})
+    assert "stands" in w_mh.act(a.name, {"do": "place", "to": "", "what": "ledger", "units": 0, "text": 'print("{}")'})
+    ledger = w_mh.programs[max(w_mh.programs)]
+    ledger.state = '{"balance": 42}'
+    w_mh.day = 3
+    w_mh._fade_personal_context()
+    assert any(t == "day one secret" for _, t in w_mh.book(a.name)["private"])
+    w_mh.day = 4
+    w_mh._fade_personal_context()
+    assert all(t != "day one secret" for _, t in w_mh.book(a.name)["private"])
+    assert all(t != "day one mark" for _, t in w_mh.book(a.name)["public"])
+    assert any(e["kind"] == "context_fade" and e["horizon"] == 3 for e in w_mh.log)
+    # External stele and machine keeps persist completely untouched
+    assert not w_mh.writings[1].gone and w_mh.writings[1].lines[0][1] == "Permanent stele"
+    assert ledger.state == '{"balance": 42}'
+    w_mh.audit()
+
+    # 3. mortal_cycle gives deterministic staggered resets across matched arms, 2-day warning, and preserves external state
+    w1 = OpenWorld(2025, people=50, mortal_cycle=6)
+    w2 = OpenWorld(2025, people=50, mortal_cycle=6)
+    assert w1.cycle_ends == w2.cycle_ends
+    assert "Every 6 days" in w1.rules()
+    a, b = w1.awake()[:2]
+    b.at = a.at
+    w1.bring(a, E, 3000)
+    w1.bring(a, "clay", 200)
+    w1.surveyed.setdefault(a.name, set()).add(a.at)
+    w1.known_relays.setdefault(a.name, set()).add(next(iter(w1.relays)))
+    w1.known_recipes.setdefault(a.name, set()).add("steel")
+    w1.book(a.name)["private"].append((1, "private fact"))
+    assert "Created writing 1" in w1.act(a.name, {"do": "write", "to": "new", "what": "clay", "units": 0, "text": "Hold this charter"})
+    assert "stands" in w1.act(a.name, {"do": "place", "to": "", "what": "vault", "units": 0, "text": 'print("{}")'})
+    vault = w1.programs[max(w1.programs)]
+    vault.state = '{"charter": "active"}'
+    assert "jointly locked" in w1.act(a.name, {"do": "lock", "to": vault.name, "what": "", "units": 0, "text": f"co-lock {b.name}"})
+
+    due = w1.cycle_ends[a.name]
+    w1.day = due - 2
+    assert "Your memory grows thin" in w1.view(a.name)
+
+    e_before = a.has[E]
+    w1.day = due
+    w1._fade_personal_context()
+    assert w1.book(a.name)["private"] == [] and w1.book(a.name)["public"] == []
+    assert a.name not in w1.surveyed and a.name not in w1.known_relays and a.name not in w1.known_recipes
+    assert "no memory of earlier days" in a.memory
+    assert w1.cycle_ends[a.name] == due + 6
+    assert any(e["kind"] == "context_reset" and e["name"] == a.name for e in w1.log)
+    # Physical assets, scrolls, co-lock custodianship, and machine keeps survive the reset
+    assert a.has[E] == e_before
+    assert w1.writings[1].holder == a.name
+    assert a.name in w1._custodians(vault)
+    assert vault.state == '{"charter": "active"}'
+    w1.audit()
+
+
 def test_owners_of_old_machines_remember_the_land_where_they_stand():
     """They are moved beside their machines after their memory was written, and it has to be true of the new place."""
     for seed in (2102, 3101, 3102, 3103):

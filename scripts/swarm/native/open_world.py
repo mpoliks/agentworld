@@ -27,6 +27,7 @@ from scripts.swarm.native.recorded import ENTRY, MINE, OPEN, newest
 from scripts.swarm.native.relays import Relayed, Relays
 from scripts.swarm.native.sandbox import (
     GATHER,
+    PAGE,
     PLACE,
     REACH,
     RUN,
@@ -474,11 +475,24 @@ class OpenWorldMixin:
     head = 6  # full look budget so real-time negotiations and exploration don't get cut off mid-day
     many = 2  # continental relay density: 2 at 50 beings, 4 at 100, 6 at 150, 8 at 200
     replace_dead = False  # default False so matched --think-scale arms get identical exogenous arrivals
+    memory_horizon: int | None = None  # optional rolling day limit on personal books (None = permanent)
+    mortal_cycle: int | None = None  # optional days before personal context clears anew (None = never)
 
-    def __init__(self, seed, people=150, size=None, replace_dead=None, **k):
+    def __init__(self, seed, people=150, size=None, replace_dead=None, memory_horizon=None, mortal_cycle=None, **k):
         self.initial_people = people
         if replace_dead is not None:
             self.replace_dead = bool(replace_dead)
+        if memory_horizon is not None:
+            mh = int(memory_horizon)
+            if mh < 1:
+                raise ValueError("memory_horizon must be >= 1")
+            self.memory_horizon = mh
+        if mortal_cycle is not None:
+            mc = int(mortal_cycle)
+            if mc < 3:
+                raise ValueError("mortal_cycle must be >= 3")
+            self.mortal_cycle = mc
+        self.cycle_ends: dict[str, int] = {}  # being -> day of next personal context reset
         self.biomes = None
         self.anomalies: dict[int, Anomaly] = {}
         self.surveyed: dict[str, set[tuple[int, int]]] = {}  # being -> tiles with measured deposits
@@ -506,6 +520,7 @@ class OpenWorldMixin:
         self._join_stores()
         self._relocate_starter_machines()
         self._plan_regional_drift()
+        self._init_context_cycles()
         self.audit()
 
     # ------------------------------------------------------------------ deterministic world enrichment
@@ -1443,6 +1458,61 @@ class OpenWorldMixin:
         super().an_hour(p)
         self.come_near(p)
 
+    def _init_context_cycles(self):
+        """Stagger deterministic personal context reset schedules across founders (isolated RNG)."""
+        if not self.mortal_cycle:
+            return
+        rng = random.Random(f"{self.seed}:context_cycle")
+        lo = max(3, self.mortal_cycle // 2)
+        for p in self.living():
+            self.cycle_ends[p.name] = 1 + rng.randint(lo, self.mortal_cycle)
+
+    def do_remember(self, p, x):
+        said = super().do_remember(p, x)
+        if self.memory_horizon and len(p.memory) > PAGE:
+            p.memory = p.memory[:PAGE]
+            said += f" (only {PAGE} characters hold in your note)"
+        return said
+
+    def _fade_personal_context(self):
+        """Apply optional ephemeral personal context rules while leaving external steles, scrolls, and machine keeps intact."""
+        changed = False
+        if self.memory_horizon:
+            cutoff = self.day - self.memory_horizon
+            faded = 0
+            for p in self.living():
+                b = self.books.get(p.name)
+                if not b:
+                    continue
+                for k in ("private", "public"):
+                    before = len(b[k])
+                    b[k] = [(d, t) for d, t in b[k] if d > cutoff]
+                    faded += before - len(b[k])
+            if faded:
+                self.note("context_fade", faded=faded, horizon=self.memory_horizon)
+        if self.mortal_cycle:
+            for p in self.living():
+                due = self.cycle_ends.get(p.name)
+                if due is not None and self.day >= due:
+                    if p.name in self.books:
+                        self.books[p.name] = {"private": [], "public": []}
+                    self.surveyed.pop(p.name, None)
+                    self.known_relays.pop(p.name, None)
+                    self.known_recipes.pop(p.name, None)
+                    p.memory = (
+                        f"You woke afresh on day {self.day} at {p.at[0]},{p.at[1]} with no memory of earlier days. "
+                        f"Physical things you hold, nearby steles, writings, machines, and companions remain."
+                    )
+                    self.cycle_ends[p.name] = self.day + self.mortal_cycle
+                    changed = True
+                    self.note("context_reset", name=p.name, at=list(p.at), next_reset=self.cycle_ends[p.name])
+                    self.tell(p, "Your earlier memory cleared in the night; you wake afresh.")
+        if changed:
+            for entry in reversed(self.log):
+                if entry.get("kind") == "day" and entry.get("day") == self.day:
+                    entry["people"] = {p.name: [list(p.at), int(p.awake), p.has[E], len(p.memory)] for p in self.living()}
+                    break
+
     def do_copy(self, p, x):
         """A copy starts with what its parent knows."""
         before = set(self.people)
@@ -1450,6 +1520,8 @@ class OpenWorldMixin:
         for name in self.people.keys() - before:
             for known in (self.surveyed, self.known_recipes, self.known_relays):
                 known[name] = set(known.get(p.name, ()))
+            if self.mortal_cycle:
+                self.cycle_ends[name] = self.day + self.mortal_cycle
         return said
 
     # ------------------------------------------------------------------ Local Public Books & Physical Charters
@@ -2046,6 +2118,8 @@ class OpenWorldMixin:
         # Ensure blank local books exist and zero private recipes are pre-known
         if hasattr(self, "book"):
             self.book(name)
+        if self.mortal_cycle:
+            self.cycle_ends[name] = self.day + self.mortal_cycle
         rec = {"day": self.day, "name": name, "at": list(at), "biome": self.biomes.at(at), "reason": reason, "energy": start_e}
         self.arrivals.append(rec)
         self.note("arrival", **rec)
@@ -2093,6 +2167,7 @@ class OpenWorldMixin:
     def end_day(self):
         self._continental_events()
         super().end_day()
+        self._fade_personal_context()
         self._process_arrivals()
 
     def note(self, kind, **more):
@@ -2225,6 +2300,12 @@ class OpenWorld(OpenWorldMixin, Relays):
             else:
                 lines.append(line)
         head_extra = f"\n{temp}" if temp else ""
+        if self.mortal_cycle:
+            due = self.cycle_ends.get(name)
+            left = (due - self.day) if due is not None else None
+            if left is not None and 0 < left <= 2:
+                warn = f"Your memory grows thin; in {'1 day' if left == 1 else f'{left} days'} it will clear anew."
+                head_extra = f"{head_extra}\n{warn}" if head_extra else f"\n{warn}"
         relay_extra = ("\n\nKNOWN RELAYS\n" + "\n".join(f"- {r}" for r in far_known_relays)) if far_known_relays else ""
         out = "\n".join(lines)
         out = out.replace("\n\nYOUR MEMORY", f"{head_extra}\n\nYOUR MEMORY", 1)
@@ -2245,6 +2326,8 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
 - Speech reaches {HEAR_LOCAL} tiles. To reach someone farther away, stand beside a powered signal machine (rated for "signal") or send a courier carrying a physical writing.
 - Your private book is yours alone; your public mark is seen only by those who come within {SEE} tiles of you. There is no global wall of shared pages.
 - With "write" you can inscribe a physical scroll (using {coin(SHEET)} of matter) to carry, hand over, or bolt onto the ground as a permanent stele with "post". Others within reach can add their own unforgeable hand to any scroll or stele with "sign". A scroll can also be handed to a machine (and handed out again by it), and a program sees the writings it holds."""
+        if self.mortal_cycle:
+            extra += f"\n- Every {self.mortal_cycle} days a being's personal memory, books, and mental maps clear anew (with two days' warning). Physical holdings, steles, writings, and machines remain where they stand."
         # Remove contradictory global-reach line from legacy Crews rules
         base = base.replace("You see 4 tiles far and hear 4. What is said to one by name reaches them wherever they are.", f"You see {SEE} tiles far and hear {HEAR_LOCAL}. Farther messages need a courier or a signal machine.")
         base = base.replace("Your public book can be read by anybody, from anywhere, and whoever sees you sees its last entry.", f"Your public mark can be read only by those within {SEE} tiles of you.")
@@ -2252,6 +2335,11 @@ LOCAL VOICE, SIGNALS & PHYSICAL WRITINGS
             "Earlier ones, and the public books of others, can be looked up by words or by day. When somebody is gone, their public book can still be read.",
             f"Earlier ones, and the public books of those within {SEE} tiles, can be looked up by words or by day. When somebody is gone, their public book can still be read where they fell.",
         )
+        if self.memory_horizon:
+            base = base.replace(
+                "What is written stays, word for word, with its day. Nobody can change it or take it out, and neither sleep nor wounds touch it.",
+                f"Entries in your personal books fade after {self.memory_horizon} days, and your short note holds at most {PAGE} characters. Physical writings (scrolls and steles) and what a powered program keeps do not fade.",
+            )
         base = base.replace("2500 characters", f"{OPEN_CODE} characters")
         base = base.replace("1500 characters to keep", f"{OPEN_STATE} characters to keep")
         base = base.replace("up to 20 acts", f"up to {OPEN_ACTS} acts")
